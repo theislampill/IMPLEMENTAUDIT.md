@@ -18,6 +18,460 @@ fail() {
   exit 1
 }
 
+# This source-only bank also runs on the canonical default route. Its optional
+# selector permits bounded changed-subject qualification before the full identity
+# population; it neither builds archives nor changes a real publication ref.
+run_forward_history_bank() {
+  local forward_py
+  if command -v python >/dev/null 2>&1; then forward_py=(python)
+  elif command -v python3 >/dev/null 2>&1; then forward_py=(python3)
+  else forward_py=(py -3); fi
+  "${forward_py[@]}" - "$repo_root" "$tmp_parent" <<'PY'
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+source = Path(sys.argv[1]).resolve()
+bank = Path(sys.argv[2]).resolve() / "forward-history"
+bank.mkdir()
+real_git = shutil.which("git")
+builder = source / "scripts/build-release-asset.sh"
+builder_sha256 = hashlib.sha256(builder.read_bytes()).hexdigest()
+test_sha256 = hashlib.sha256((source / "tests/release-asset.test.sh").read_bytes()).hexdigest()
+environment = dict(os.environ, GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull,
+                   GIT_TERMINAL_PROMPT="0", GIT_ALLOW_PROTOCOL="")
+results = []
+
+
+def command(argv, cwd=None, env=None, check=True):
+    result = subprocess.run([str(x) for x in argv], cwd=cwd, env=env or environment,
+                            text=True, encoding="utf-8", stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                            timeout=30)
+    if check and result.returncode:
+        raise AssertionError((argv, result.returncode, result.stdout, result.stderr))
+    return result
+
+
+def git(root, *args):
+    return command([real_git, "-C", root, *args]).stdout.strip()
+
+
+def commit(root, message):
+    git(root, "add", ".")
+    git(root, "-c", "commit.gpgsign=false", "commit", "-qm", message)
+    return git(root, "rev-parse", "HEAD")
+
+
+def write_utf8(path, text):
+    # Preserve the supplied LF bytes on every host without text-mode newline
+    # translation or a dependency on a newer Path.write_text newline argument.
+    path.write_bytes(text.encode("utf-8"))
+
+
+def runtime(root, value):
+    write_utf8(root / ".claude-plugin/plugin.json", json.dumps({"version": value}) + "\n")
+    write_utf8(root / "skills/implementaudit/SKILL.md",
+        '---\nmetadata:\n  version: "' + value + '"\n---\n')
+
+
+def history(latest="0.3.3", older="0.3.2"):
+    return (f"# Changelog\n\n## [v{latest}] - 2026-08-01\n"
+            "- Published boundary record.\n\n"
+            f"## [v{older}] - 2026-07-18\n- Original publication record.\n")
+
+
+def seed(name, latest="0.3.3", older="0.3.2", text=None, labels=None, absent=False):
+    root = bank / name
+    (root / ".claude-plugin").mkdir(parents=True)
+    (root / "skills/implementaudit").mkdir(parents=True)
+    runtime(root, ".".join(latest.split(".")[:3]))
+    if not absent:
+        write_utf8(root / "CHANGELOG.md", history(latest, older) if text is None else text)
+    write_utf8(root / "payload.txt", "original payload\n")
+    git(root, "init", "-q")
+    for key, value in (("user.email", "t@example.invalid"), ("user.name", "t"),
+                       ("core.autocrlf", "false"), ("gc.auto", "0"), ("tag.gpgsign", "false")):
+        git(root, "config", key, value)
+    boundary = commit(root, "fixture published boundary")
+    for label in (["v" + latest, "v" + older] if labels is None else labels):
+        git(root, "tag", label, boundary)
+    return root, boundary
+
+
+def add_heading(text, value):
+    first = re.search(r"(?m)^## \[v?[0-9]", text)
+    offset = first.start() if first else len(text)
+    return (text[:offset] + f"## [v{value}] - 2026-09-01\n"
+            "- Prepared new runtime family; no replacement pair.\n\n" + text[offset:])
+
+
+def prepare(root, value="0.3.4", heading=True):
+    runtime(root, value)
+    path = root / "CHANGELOG.md"
+    if not path.exists():
+        write_utf8(path, history())
+    if heading:
+        write_utf8(path, add_heading(path.read_text(encoding="utf-8"), value))
+    write_utf8(root / "payload.txt", "candidate payload\n")
+    return commit(root, "fixture forward candidate")
+
+
+def receive(name, root, previous="0.3.3", marker=None, release="HEAD", env=None):
+    result = command(["bash", builder, "--check-release-identity", "forward", previous,
+                      release, root], env=env, check=False)
+    output = result.stdout + result.stderr
+    passed = (result.returncode == 0 and "received source-history boundary" in output
+              if marker is None else result.returncode != 0 and marker in output)
+    record = dict(case=name, expected="PASS" if marker is None else "REFUSE",
+                  exit=result.returncode, matched=passed, stdout=result.stdout.strip(),
+                  stderr=result.stderr.strip())
+    results.append(record)
+    print("forward-history " + json.dumps(record, sort_keys=True), flush=True)
+
+
+def shim_environment(shim_dir):
+    # Only the selected builder child receives this import hook. Native Python
+    # on Windows does not execute extensionless shebang files through PATH.
+    python_path = str(shim_dir)
+    if "PYTHONPATH" in environment:
+        python_path += os.pathsep + environment["PYTHONPATH"]
+    child = dict(environment, PYTHONPATH=python_path)
+    assert child.get("PATH") == environment.get("PATH")
+    return child
+
+
+reuse = "reuses a retained published/history family"
+unqualified = "forward publication history is unqualified: "
+preservation = "historical publication dateline, record or correction context changed"
+for name, latest, older, candidate, marker in (
+        ("original-fresh", "0.3.3", "0.3.2", "0.3.4", None),
+        ("original-older-reuse", "0.3.3", "0.3.2", "0.3.2", reuse),
+        ("independent-fresh", "0.7.2", "0.6.9", "0.7.3", None),
+        ("independent-older-reuse", "0.7.2", "0.6.9", "0.6.9", reuse),
+        ("latest-reuse", "0.3.3", "0.3.2", "0.3.3", reuse),
+        ("leading-zero-reuse", "0.3.3", "0.3.2", "00.03.002", reuse),
+        ("numeric-nine-to-ten", "0.3.9", "0.3.2", "0.3.10", None),
+        ("nonmonotonic-fresh", "0.3.3", "0.3.2", "0.2.7", None)):
+    root, _ = seed(name, latest, older)
+    prepare(root, candidate)
+    receive(name, root, latest, marker)
+
+root, _ = seed("latest-reuse-false-older-caller")
+prepare(root, "0.3.3")
+receive(root.name, root, "0.3.2", "published CHANGELOG authority '0.3.3'")
+root, _ = seed("fresh-without-new-heading")
+prepare(root, heading=False)
+receive(root.name, root)
+
+for order in ("heading-first", "runtime-first"):
+    root, _ = seed(order)
+    if order == "heading-first":
+        path = root / "CHANGELOG.md"
+        write_utf8(path, add_heading(path.read_text(encoding="utf-8"), "0.3.4"))
+        commit(root, "prepare heading independently")
+        prepare(root, heading=False)
+    else:
+        prepare(root, heading=False)
+        path = root / "CHANGELOG.md"
+        write_utf8(path, add_heading(path.read_text(encoding="utf-8"), "0.3.4"))
+        commit(root, "finish heading after runtime")
+    receive(order, root)
+
+for shape in ("same-tree-ancestor", "same-tree-merge", "different-tree", "unrelated-same-tree"):
+    root, boundary = seed(shape)
+    release = prepare(root)
+    tree = git(root, "rev-parse", "HEAD^{tree}")
+    marker = None
+    if shape == "same-tree-ancestor":
+        git(root, "-c", "commit.gpgsign=false", "commit", "--allow-empty", "-qm", "metadata only")
+    elif shape == "same-tree-merge":
+        side = git(root, "commit-tree", tree, "-p", boundary, "-m", "independent metadata parent")
+        merge = git(root, "commit-tree", tree, "-p", side, "-p", release, "-m", "same-tree metadata merge")
+        git(root, "update-ref", "HEAD", merge)
+    elif shape == "different-tree":
+        write_utf8(root / "payload.txt", "changed after named release commit\n")
+        commit(root, "different tree")
+        marker = "release identity commit tree must equal current HEAD tree"
+    else:
+        release = git(root, "commit-tree", tree, "-m", "unrelated same-tree commit")
+        marker = "release identity commit must be an ancestor of current HEAD"
+    receive(shape, root, marker=marker, release=release)
+
+root, boundary = seed("numeric-zero-alias-reuse", text=history("0.3.3.0", "0.3.2.0"),
+                      labels=["v0.3.3.0", "v0.3.2.0"])
+prepare(root, "0.3.2")
+receive(root.name, root, marker=reuse)
+root, boundary = seed("same-target-aliases-fresh")
+git(root, "tag", "0.03.003.0", boundary)
+prepare(root)
+receive(root.name, root, previous="00.03.003")
+root, _ = seed("nonzero-fourth-family-reserved", older="0.2.4.5")
+prepare(root, "0.2.4")
+receive(root.name, root, marker=reuse)
+root, _ = seed("withdrawn-history-only-family", older="0.2.6", labels=["v0.3.3"])
+prepare(root, "0.2.6")
+receive(root.name, root, marker=reuse)
+root, _ = seed("nonzero-fourth-predecessor", latest="0.3.3.3")
+prepare(root)
+receive(root.name, root, marker="nonzero fourth-component predecessor requires the family-aware route")
+
+a, b, c = "a" * 64, "b" * 64, "c" * 64
+first_correction = ("## [v0.3.2 correction] - 2026-07-20\n"
+                    "Release id 123; tag target " + "1" * 40 + ".\n"
+                    f"- `IMPLEMENTAUDIT.skill`: superseded `{a}` (100 bytes) ->\n"
+                    f"  superseding `{b}` (101 bytes).\n\n")
+second_correction = ("## [v0.3.2 correction] - 2026-07-19\n"
+                     "Original publication on 2026-07-18; asset id 456.\n"
+                     f"- `IMPLEMENTAUDIT.skill`: superseded `{c}` (99 bytes) ->\n"
+                     f"  superseding `{a}` (100 bytes).\n\n")
+records = ("# Changelog\n\n## [v0.3.3] - 2026-08-01\n- Published boundary.\n\n"
+           + first_correction + second_correction
+           + "## [v0.3.2] - 2026-07-18\n- Original public release and its retained context.\n")
+for change in ("preserve", "insert-annotation", "drop-duplicate", "reorder-duplicates",
+               "delete-pair", "rewrite-pair", "rewrite-date", "rewrite-release-id"):
+    root, _ = seed("records-" + change, text=records)
+    current = records
+    if change == "insert-annotation":
+        current = current.replace("Release id 123;", "A later explanatory annotation.\nRelease id 123;")
+    elif change == "drop-duplicate":
+        current = current.replace(second_correction, "")
+    elif change == "reorder-duplicates":
+        current = current.replace(first_correction + second_correction, second_correction + first_correction)
+    elif change == "delete-pair":
+        current = current.replace(f"  superseding `{b}` (101 bytes).\n", "")
+    elif change == "rewrite-pair":
+        current = current.replace(f"`{b}` (101 bytes)", f"`{b}` (102 bytes)")
+    elif change == "rewrite-date":
+        current = current.replace("## [v0.3.2] - 2026-07-18", "## [v0.3.2] - 2026-07-17")
+    elif change == "rewrite-release-id":
+        current = current.replace("Release id 123;", "Release id 124;")
+    write_utf8(root / "CHANGELOG.md", current)
+    prepare(root)
+    marker = (None if change in {"preserve", "insert-annotation"} else
+              "historical heading occurrence/order" if change == "drop-duplicate" else preservation)
+    receive(root.name, root, marker=marker)
+
+leading_receipt = history().replace("- Published boundary record.",
+    f"prepublication candidate\n- `IMPLEMENTAUDIT.skill`: superseded `{a}` (100 bytes) -> superseding `{b}` (101 bytes).")
+root, _ = seed("prospective-word-does-not-waive-old-receipt", text=leading_receipt)
+write_utf8(root / "CHANGELOG.md", leading_receipt.replace("2026-08-01", "2026-08-02", 1))
+prepare(root)
+receive(root.name, root, marker=preservation)
+
+# The real retained source/publication dateline transition is a positive input,
+# imported as exact bytes into a small fixture rather than rebuilt or published.
+tagged_history = command([real_git, "-C", source, "show",
+                          "4414d897d40298bc3e0a7778b7ca1b05ca680621:CHANGELOG.md"]).stdout
+accepted_history = command([real_git, "-C", source, "show",
+                            "1d0c64bf25bd2b01094f64353e06713198288133:CHANGELOG.md"]).stdout
+assert hashlib.sha256(tagged_history.encode()).hexdigest() == "5bff2bfe3c69a94dd278187e8316cd17bfbc13a8738fb78a5a373e9e9ef1d8fb"
+assert "## [v0.4.0.0] - 2026-08-13" in tagged_history
+assert "## [v0.4.0.0] - 2026-08-16" in accepted_history
+for change in ("accepted-date-transition", "older-publication-date-rewrite", "old-pair-rewrite"):
+    root, _ = seed("actual-history-" + change, latest="0.4.0", text=tagged_history,
+                   labels=["v0.4.0.0"])
+    current = accepted_history
+    if change == "older-publication-date-rewrite":
+        old_heading = "## [v0.3.2.0] - 2026-07-18"
+        assert current.count(old_heading) == 1
+        current = current.replace(old_heading, "## [v0.3.2.0] - 2026-07-17", 1)
+    elif change == "old-pair-rewrite":
+        old = "bfe323853fcb814530c9f58e078ef09d4e930419d99005af26c9135f936e3536"
+        assert old in current and old in tagged_history
+        current = current.replace(old, "f" * 64, 1)
+    write_utf8(root / "CHANGELOG.md", current)
+    prepare(root, "0.4.1", heading=False)
+    receive(root.name, root, previous="0.4.0",
+            marker=None if change == "accepted-date-transition" else preservation)
+
+for defect in ("absent-tags", "unsupported-tag", "noncommit-tag", "unavailable-tag-object",
+               "missing-boundary-changelog", "missing-tag-heading", "wrong-first-boundary-heading",
+               "malformed-boundary-heading", "malformed-current-heading", "conflicting-alias",
+               "incompatible-boundary", "incomparable-tag-tips", "shallow-history"):
+    options = {}
+    if defect == "absent-tags":
+        options["labels"] = []
+    elif defect == "missing-boundary-changelog":
+        options.update(absent=True, labels=["v0.3.3"])
+    elif defect == "wrong-first-boundary-heading":
+        options["labels"] = ["v0.3.2"]
+    elif defect == "malformed-boundary-heading":
+        options["text"] = history() + "\n## [v0.2] - 2026-07-01\n"
+    root, boundary = seed(defect, **options)
+    prepare(root)
+    reason = {
+        "absent-tags": "no independently received release tags",
+        "unsupported-tag": "unsupported release-shaped tag",
+        "noncommit-tag": "required local Git history is unavailable",
+        "unavailable-tag-object": "required local Git history is unavailable",
+        "missing-boundary-changelog": "required local Git history is unavailable",
+        "missing-tag-heading": "boundary CHANGELOG omits a received release-tag identity",
+        "wrong-first-boundary-heading": "first boundary heading does not identify its tagged publication",
+        "malformed-boundary-heading": "missing or unsupported release headings",
+        "malformed-current-heading": "missing or unsupported release headings",
+        "conflicting-alias": "conflicting numeric aliases",
+        "incompatible-boundary": "publication boundary is not an ancestor",
+        "incomparable-tag-tips": "release tags have no unique descendant-most publication boundary",
+        "shallow-history": "shallow ancestry cannot establish the publication boundary",
+    }[defect]
+    if defect == "unsupported-tag":
+        git(root, "tag", "v0.3", boundary)
+    elif defect == "noncommit-tag":
+        git(root, "tag", "v0.2.8", git(root, "rev-parse", "HEAD:payload.txt"))
+    elif defect == "unavailable-tag-object":
+        write_utf8(root / ".git/refs/tags/v0.2.8", "f" * 40 + "\n")
+    elif defect == "missing-tag-heading":
+        git(root, "tag", "v0.2.8", boundary)
+    elif defect == "malformed-current-heading":
+        with (root / "CHANGELOG.md").open("ab") as stream:
+            stream.write(b"\n## [v0.2] - 2026-07-01\n")
+        commit(root, "unsupported committed heading")
+    elif defect == "conflicting-alias":
+        git(root, "tag", "0.03.003.0", "HEAD")
+    elif defect == "incompatible-boundary":
+        tree = git(root, "rev-parse", "HEAD^{tree}")
+        future = git(root, "commit-tree", tree, "-p", "HEAD", "-m", "unselected later publication")
+        git(root, "tag", "v0.3.5", future)
+    elif defect == "incomparable-tag-tips":
+        tree = git(root, "rev-parse", "HEAD^{tree}")
+        for label in ("v0.3.5", "v0.3.6"):
+            side = git(root, "commit-tree", tree, "-p", boundary, "-m", label)
+            git(root, "tag", label, side)
+    elif defect == "shallow-history":
+        write_utf8(root / ".git/shallow", boundary + "\n")
+    receive(defect, root, marker=unqualified + reason)
+
+root, boundary = seed("unrelated-tag-namespace")
+git(root, "tag", "research/snapshot", boundary)
+prepare(root)
+receive(root.name, root)
+root, _ = seed("unavailable-release-ref")
+prepare(root)
+receive(root.name, root, release="absent-release-ref", marker="release identity commit does not resolve")
+for owner in (".claude-plugin/plugin.json", "skills/implementaudit/SKILL.md", "CHANGELOG.md"):
+    root, _ = seed("dirty-owner-" + Path(owner).name)
+    prepare(root)
+    with (root / owner).open("ab") as stream:
+        stream.write(b"\n")
+    receive(root.name, root, marker="does not match release commit")
+
+# The initial worktree parse must not decide novelty after a different committed
+# owner has passed the equality check. Restore only fixture files at the first
+# release-commit resolution, with both a fresh positive and contrary negatives.
+for shape, committed, initial, marker in (
+        ("committed-reuse", "0.3.2", "0.4.1", reuse),
+        ("committed-fresh", "0.4.1", "0.3.2", None),
+        ("committed-disagreement", "0.3.4", "0.4.1", "forward committed version owners must agree"),
+        ("committed-four-component", "0.3.4.1", "0.4.1", "forward committed version owners must agree")):
+    root, _ = seed("runtime-race-" + shape)
+    prepare(root, committed, heading=False)
+    if shape == "committed-disagreement":
+        path = root / "skills/implementaudit/SKILL.md"
+        write_utf8(path, path.read_text(encoding="utf-8").replace('version: "0.3.4"', 'version: "0.3.5"'))
+        commit(root, "committed runtime-owner disagreement")
+    owners = {name: (root / name).read_text(encoding="utf-8") for name in
+              (".claude-plugin/plugin.json", "skills/implementaudit/SKILL.md")}
+    runtime(root, initial)
+    shim_dir = bank / ("git-shim-runtime-" + shape)
+    shim_dir.mkdir()
+    marker_file = shim_dir / "restored"
+    write_utf8(shim_dir / "sitecustomize.py", "\n".join([
+        "import subprocess", "from pathlib import Path",
+        f"real_git = {real_git!r}", f"root = {str(root)!r}", f"owners = {owners!r}",
+        f"marker = Path({str(marker_file)!r})", "original_run = subprocess.run",
+        "def fixture_run(*popenargs, **kwargs):",
+        "    result = original_run(*popenargs, **kwargs)",
+        "    unchanged = (result.args, result.stdout, result.stderr, result.returncode)",
+        "    argv = popenargs[0] if popenargs else kwargs.get('args')",
+        "    is_git = isinstance(argv, (list, tuple)) and argv and argv[0] in ('git', real_git)",
+        "    if (is_git and list(argv[1:]) == ['-C', root, 'rev-parse', '--verify', 'HEAD^{commit}']",
+        "            and not marker.exists()):",
+        "        for name, text in owners.items(): (Path(root) / name).write_bytes(text.encode('utf-8'))",
+        "        marker.write_bytes(b'restored committed owners')",
+        "    assert unchanged == (result.args, result.stdout, result.stderr, result.returncode)",
+        "    return result",
+        "subprocess.run = fixture_run", ""]))
+    receive(root.name, root, marker=marker,
+            env=shim_environment(shim_dir))
+    assert marker_file.exists(), "runtime restoration did not cross the shared owner-check boundary"
+    assert all((root / name).read_text(encoding="utf-8") == text for name, text in owners.items())
+
+# The import hook changes only its disposable fixture, after the first actual
+# enumeration returns and before its unchanged result reaches the builder.
+# Immutable reads must still reach a final full population recheck. The
+# no-change control rejects generic hook breakage.
+for mutation in ("none", "add", "delete", "retarget", "alias",
+                 "restore-current-control", "restore-committed-date-rewrite"):
+    root, boundary = seed("snapshot-" + mutation)
+    prepare(root)
+    restoration = (root / "CHANGELOG.md").read_text(encoding="utf-8")
+    if mutation == "restore-committed-date-rewrite":
+        write_utf8(root / "CHANGELOG.md", restoration.replace(
+            "## [v0.3.2] - 2026-07-18", "## [v0.3.2] - 2026-07-17", 1))
+        commit(root, "committed old-date rewrite")
+    shim_dir = bank / ("git-shim-" + mutation)
+    shim_dir.mkdir()
+    counter = shim_dir / "enumerations"
+    write_utf8(shim_dir / "sitecustomize.py", "\n".join([
+        "import subprocess",
+        "from pathlib import Path",
+        f"real_git = {real_git!r}", f"root = {str(root)!r}",
+        f"boundary = {boundary!r}", f"mode = {mutation!r}",
+        f"restoration = {restoration!r}",
+        f"counter = Path({str(counter)!r})", "original_run = subprocess.run",
+        "expected_args = ['--no-replace-objects', '-C', root, 'for-each-ref',",
+        "                 '--format=%(refname)%00%(objectname)', 'refs/tags']",
+        "def fixture_run(*popenargs, **kwargs):",
+        "    result = original_run(*popenargs, **kwargs)",
+        "    unchanged = (result.args, result.stdout, result.stderr, result.returncode)",
+        "    argv = popenargs[0] if popenargs else kwargs.get('args')",
+        "    is_git = isinstance(argv, (list, tuple)) and argv and argv[0] in ('git', real_git)",
+        "    if is_git and list(argv[1:]) == expected_args:",
+        "        count = int(counter.read_text(encoding='utf-8')) + 1 if counter.exists() else 1",
+        "        counter.write_bytes(str(count).encode('utf-8'))",
+        "        if count == 1 and result.returncode == 0 and mode != 'none':",
+        "            if mode.startswith('restore-'):",
+        "                (Path(root) / 'CHANGELOG.md').write_bytes(restoration.encode('utf-8'))",
+        "            else:",
+        "                changes = {'add': ['tag', 'v0.2.8', boundary],",
+        "                           'delete': ['tag', '-d', 'v0.3.2'],",
+        "                           'retarget': ['tag', '-f', 'v0.3.2', 'HEAD'],",
+        "                           'alias': ['tag', 'v00.03.003.0', boundary]}",
+        "                original_run([real_git, '-C', root, *changes[mode]], check=True, stdout=subprocess.DEVNULL)",
+        "    assert unchanged == (result.args, result.stdout, result.stderr, result.returncode)",
+        "    return result",
+        "subprocess.run = fixture_run", ""]))
+    marker = (None if mutation in {"none", "restore-current-control"} else preservation
+              if mutation == "restore-committed-date-rewrite" else
+              "release-tag population changed during qualification")
+    receive(root.name, root, env=shim_environment(shim_dir),
+            marker=marker)
+    expected_enumerations = "1" if mutation == "restore-committed-date-rewrite" else "2"
+    if not counter.exists() or counter.read_text(encoding="utf-8") != expected_enumerations:
+        raise AssertionError((mutation, "wrong number of exact release-ref enumerations"))
+
+failed = [row["case"] for row in results if not row["matched"]]
+assert hashlib.sha256(builder.read_bytes()).hexdigest() == builder_sha256, "builder changed during focused bank"
+print("forward-history summary " + json.dumps(dict(cases=len(results), failed=failed,
+      scope="DISPOSABLE_SOURCE_HISTORY_CONTROLS_NO_PUBLICATION", builder_sha256=builder_sha256,
+      test_sha256=test_sha256), sort_keys=True))
+if failed:
+    raise SystemExit("forward history discriminators failed: " + ", ".join(failed))
+PY
+}
+
+run_forward_history_bank
+if [ "${1:-}" = "--forward-history-only" ]; then
+  [ "$#" -eq 1 ] || fail '--forward-history-only accepts no additional arguments'
+  printf 'release-asset.test: forward-history-only ok\n'
+  exit 0
+fi
+
 if [ "${1:-}" = "--identity-only" ]; then
   canonical_receipt='fixtures/release-identity/current-public-v0.3.3.3.json'
   [ -f "$canonical_receipt" ] \
@@ -69,6 +523,9 @@ if [ "${1:-}" = "--identity-only" ]; then
     git -C "$root" config user.name t
     git -C "$root" add .
     git -C "$root" -c user.email=t@example.invalid -c user.name=t commit -qm initial
+    # The independent history owner is explicit in this disposable source
+    # fixture. This tag is not a hosted publication or a real repository tag.
+    git -C "$root" tag "$previous_tag"
   }
 
   make_family_forward_fixture() {
@@ -884,6 +1341,22 @@ if [ "${1:-}" = "--identity-only" ]; then
   case "$verify_output" in
     *"family-forward candidate tag 'v0.3.3.3' != docs/portal/site.json milestone 'v0.3.3.0'"*) : ;;
     *) fail 'verify-package.sh did not expose family-forward identity mode' ;;
+  esac
+
+  # Reuse the existing archived caller fixture for the ordinary history route.
+  # A sentinel after its identity dispatch prevents a guard regression from
+  # starting a nested full canonical bank; only the native history refusal wins.
+  verify_runtime="$(python -c 'import json; print(json.load(open(".claude-plugin/plugin.json"))["version"])')"
+  git -C "$verify_family_forward" tag "v${verify_runtime}.0"
+  rm "$verify_family_forward/scripts/check-public-claim-boundaries.sh"
+  verify_status=0
+  verify_output="$(cd "$verify_family_forward" && \
+    bash scripts/verify-package.sh --release-identity forward 0.3.3 HEAD 2>&1)" \
+    || verify_status=$?
+  [ "$verify_status" -ne 0 ] || fail 'verify-package.sh accepted an older ordinary predecessor'
+  case "$verify_output" in
+    *"declared previous identity '0.3.3' != published CHANGELOG authority '$verify_runtime'"*) : ;;
+    *) fail 'verify-package.sh did not consume the independently tagged ordinary history boundary' ;;
   esac
 
   real_record_commit="$(git log -1 --format=%H -S 'This entry is the one retroactive application' -- CHANGELOG.md)"

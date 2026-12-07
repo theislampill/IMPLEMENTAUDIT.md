@@ -50,6 +50,7 @@ check_release_identity() {
   "${py_cmd[@]}" - "$mode" "$previous_identity" "$candidate_identity" "$current_public_receipt" "$release_commit" "$check_root" "$candidate_asset" <<'PY'
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -176,11 +177,12 @@ elif mode == "same-tag-correction":
 elif mode == "forward":
     if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", previous_identity):
         raise SystemExit("forward previous version must use three numeric components")
-    candidates = [value for value in distinct_headings if value != plugin_version]
-    authoritative_previous = candidates[0] if candidates else ""
+    # Ordinary forward receives its predecessor from immutable published history
+    # after the shared commit/owner checks, never by subtracting candidate text.
+    authoritative_previous = ""
 else:
     authoritative_previous = distinct_headings[0]
-if mode != "same-tag-correction" and previous_identity != authoritative_previous:
+if mode not in {"forward", "same-tag-correction"} and previous_identity != authoritative_previous:
     raise SystemExit(
         f"declared previous identity {previous_identity!r} != CHANGELOG authority {authoritative_previous!r}"
     )
@@ -408,9 +410,159 @@ if mode == "family-forward":
     raise SystemExit(0)
 
 if mode == "forward":
-    if plugin_version == previous_identity:
-        raise SystemExit("forward release must change the prior published version")
-    print(f"build-release-asset: release identity forward {previous_identity} -> {plugin_version} at {commit_sha}")
+    def history_refusal(message):
+        raise SystemExit(f"forward publication history is unqualified: {message}")
+
+    # History is local, independently received source input. Never acquire new
+    # objects implicitly or substitute replacement objects during this check.
+    history_env = dict(os.environ, GIT_NO_LAZY_FETCH="1", GIT_ALLOW_PROTOCOL="")
+
+    def history_git(*args, ancestry=False):
+        result = subprocess.run(
+            ["git", "--no-replace-objects", "-C", str(root), *args],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=history_env,
+        )
+        if ancestry and result.returncode in {0, 1}:
+            return result.returncode == 0
+        if result.returncode:
+            history_refusal(f"required local Git history is unavailable ({args[0]})")
+        try:
+            return result.stdout.decode("utf-8").strip()
+        except UnicodeError:
+            history_refusal("history is not UTF-8")
+
+    # The novelty decision must consume the same immutable candidate as its
+    # history predicate. Earlier worktree parses cannot supply this identity:
+    # those files could have changed before their shared equality checks.
+    plugin_version = str(json.loads(history_git(
+        "show", f"{commit_sha}:.claude-plugin/plugin.json"
+    )).get("version", "")).strip()
+    committed_skill = history_git("show", f"{commit_sha}:skills/implementaudit/SKILL.md")
+    committed_match = re.search(
+        r'(?m)^\s+version:\s*["\']?([^"\'\n]+)["\']?\s*$', committed_skill
+    )
+    if (not committed_match or plugin_version != committed_match.group(1).strip()
+            or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", plugin_version)):
+        raise SystemExit("forward committed version owners must agree on three numeric components")
+
+    def public_key(value):
+        components = tuple(int(part) for part in value.removeprefix("v").split("."))
+        return components + (0,) if len(components) == 3 else components
+
+    def release_refs():
+        population = []
+        aliases = {}
+        for row in history_git("for-each-ref", "--format=%(refname)%00%(objectname)", "refs/tags").splitlines():
+            ref, oid = row.split("\0")
+            label = ref.removeprefix("refs/tags/")
+            if not re.match(r"v?[0-9]", label):
+                continue  # Unrelated tag namespaces are not release identities.
+            if not re.fullmatch(r"v?[0-9]+\.[0-9]+\.[0-9]+(?:\.[0-9]+)?", label):
+                history_refusal(f"unsupported release-shaped tag {label!r}")
+            peeled = history_git("rev-parse", "--verify", f"{oid}^{{commit}}")
+            key = public_key(label)
+            if key in aliases and aliases[key] != peeled:
+                history_refusal(f"conflicting numeric aliases for {label!r}")
+            aliases[key] = peeled
+            population.append((ref, oid, peeled))
+        if not population:
+            history_refusal("no independently received release tags")
+        return tuple(sorted(population))
+
+    if history_git("rev-parse", "--is-shallow-repository") != "false":
+        history_refusal("shallow ancestry cannot establish the publication boundary")
+    refs_before = release_refs()
+    tagged_commits = sorted({row[2] for row in refs_before})
+    boundaries = [
+        candidate for candidate in tagged_commits
+        if all(history_git("merge-base", "--is-ancestor", other, candidate, ancestry=True)
+               for other in tagged_commits)
+    ]
+    if len(boundaries) != 1:
+        history_refusal("release tags have no unique descendant-most publication boundary")
+    boundary = boundaries[0]
+    if not history_git("merge-base", "--is-ancestor", boundary, commit_sha, ancestry=True):
+        history_refusal("publication boundary is not an ancestor of the release commit")
+
+    section_pattern = re.compile(
+        r"(?m)^## \[v?([0-9]+\.[0-9]+\.[0-9]+(?:\.[0-9]+)?)( [^\]]+)?\]([^\n]*)$"
+    )
+
+    def release_sections(text):
+        matches = list(section_pattern.finditer(text))
+        shaped = re.findall(r"(?m)^## \[v?[0-9][^\n]*", text)
+        if not matches or len(matches) != len(shaped):
+            history_refusal("missing or unsupported release headings")
+        sections = []
+        for index, match in enumerate(matches):
+            end = matches[index + 1].start() if index + 1 < len(matches) else len(text)
+            sections.append((public_key(match.group(1)), match.group(2) or "",
+                             match.group(3), text[match.end():end]))
+        return sections
+
+    published = release_sections(history_git("show", f"{boundary}:CHANGELOG.md"))
+    current = release_sections(history_git("show", f"{commit_sha}:CHANGELOG.md"))
+    tag_keys = {public_key(ref.removeprefix("refs/tags/")) for ref, _, _ in refs_before}
+    if not tag_keys <= {section[0] for section in published}:
+        history_refusal("boundary CHANGELOG omits a received release-tag identity")
+    boundary_keys = {public_key(ref.removeprefix("refs/tags/"))
+                     for ref, _, target in refs_before if target == boundary}
+    if published[0][0] not in boundary_keys:
+        history_refusal("first boundary heading does not identify its tagged publication")
+    if published[0][0][3] != 0:
+        history_refusal("nonzero fourth-component predecessor requires the family-aware route")
+    authoritative_previous = ".".join(map(str, published[0][0][:3]))
+    if public_key(previous_identity) != published[0][0]:
+        raise SystemExit(
+            f"declared previous identity {previous_identity!r} != published CHANGELOG authority "
+            f"{authoritative_previous!r} at {boundary}"
+        )
+    candidate_family = public_key(plugin_version)[:3]
+    reserved = {key[:3] for key in tag_keys} | {section[0][:3] for section in published}
+    if candidate_family in reserved:
+        raise SystemExit(f"forward release identity {plugin_version!r} reuses a retained published/history family")
+
+    def nonblank_lines(text):
+        return [line for line in text.splitlines() if line.strip()]
+
+    def retains_lines(old, new):
+        remaining = iter(nonblank_lines(new))
+        return all(any(line == candidate for candidate in remaining) for line in nonblank_lines(old))
+
+    # Preserve whole historical sections, including multiline pairs, original
+    # publication context, annotations and duplicate headings. Only the leading
+    # explicitly prospective section may receive its publication-date update.
+    # Any recognizable historical receipt/context there makes it strict too.
+    historical_context = re.compile(
+        r"[0-9a-f]{40,64}|[0-9]{4}-[0-9]{2}-[0-9]{2}|"
+        r"\b(?:superseded|superseding|same-tag\s+correction|"
+        r"(?:release|asset)[ _-]?id|tag\s+(?:target|object)|published[ _-]?(?:at|on)|"
+        r"(?:original|prior|previous|earlier|historical)\s+publication)\b", re.IGNORECASE,
+    )
+    cursor = 0
+    for index, (key, annotation, dateline, body) in enumerate(published):
+        while cursor < len(current) and current[cursor][:2] != (key, annotation):
+            if index == 0 and current[cursor][0][:3] != candidate_family:
+                history_refusal("publication boundary was displaced by a different history identity")
+            cursor += 1
+        if cursor == len(current):
+            history_refusal("historical heading occurrence/order was removed or rewritten")
+        _, _, new_dateline, new_body = current[cursor]
+        prospective = (index == 0 and "prepublication candidate" in body
+                       and not historical_context.search(body))
+        if prospective:
+            if not all(re.fullmatch(r" - [0-9]{4}-[0-9]{2}-[0-9]{2}", value)
+                       for value in (dateline, new_dateline)):
+                history_refusal("prospective boundary needs well-formed original and publication datelines")
+        elif dateline != new_dateline or not retains_lines(body, new_body):
+            history_refusal("historical publication dateline, record or correction context changed")
+        cursor += 1
+    if release_refs() != refs_before:
+        history_refusal("release-tag population changed during qualification")
+    print(
+        f"build-release-asset: release identity forward {authoritative_previous} -> {plugin_version} "
+        f"at {commit_sha}; received source-history boundary {boundary} ({len(refs_before)} refs)"
+    )
     raise SystemExit(0)
 
 if mode == "republish" and plugin_version != previous_identity:

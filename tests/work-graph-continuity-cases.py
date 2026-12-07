@@ -19,8 +19,10 @@ import os
 from pathlib import Path
 import re
 import shutil
+import signal
 import subprocess
 import tempfile
+import time
 import unittest
 from unittest import mock
 
@@ -71,6 +73,45 @@ def save_result(name, result):
     value = {key: (value.decode("utf-8", "backslashreplace") if isinstance(value, bytes) else value)
              for key, value in result.items()}
     (EVIDENCE / (name + ".json")).write_text(json.dumps(value, indent=2) + "\n")
+
+
+_FIXTURE_LAUNCHER = r'''
+import os, signal, subprocess, sys
+status = subprocess.call(sys.argv[1:])
+if status < 0:
+    signum = -status
+    if signum not in (signal.SIGKILL, signal.SIGSTOP):
+        signal.signal(signum, signal.SIG_DFL)
+    os.kill(os.getpid(), signum)
+sys.exit(status)
+'''
+
+
+def run_fixture_constructor(command, *, timeout=45):
+    """Create the fixture below a small process, retaining the real memory gate.
+
+    Linux peak RSS survives exec. The isolated intermediary must create a child
+    after loading its small image; an exec-only wrapper retains the large test
+    runner's peak. A private group keeps timeout/interruption cleanup complete
+    for this trusted fixture constructor and its ordinary descendants.
+    """
+    with subprocess.Popen([sys.executable, "-I", "-S", "-B", "-c",
+                           _FIXTURE_LAUNCHER, *command],
+                          stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                          env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"),
+                          start_new_session=True) as process:
+        try:
+            stdout, stderr = process.communicate(timeout=timeout)
+        except BaseException as exc:
+            try:
+                os.killpg(process.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            stdout, stderr = process.communicate()
+            if isinstance(exc, subprocess.TimeoutExpired):
+                exc.output, exc.stderr = stdout, stderr
+            raise
+    return subprocess.CompletedProcess(command, process.returncode, stdout, stderr)
 
 
 def require_host():
@@ -179,6 +220,92 @@ def exercise_python_startup(case, label, receipt):
                          "startup read wrote bytecode, objects, refs, or run state")
     finally:
         poison.unlink()
+
+
+@unittest.skipUnless(sys.platform.startswith("linux"), "Linux fixture peak/group controls")
+class FixtureConstructionControls(unittest.TestCase):
+    def test_parent_peak_is_separate_and_child_excess_still_refuses(self):
+        probe = r'''
+import importlib.util, json, resource, sys
+spec = importlib.util.spec_from_file_location("fixture_budget_owner", sys.argv[1])
+helper = importlib.util.module_from_spec(spec); spec.loader.exec_module(helper)
+if sys.argv[2] == "child-excess":
+    held = bytearray(80 * 1024 * 1024)
+    for offset in range(0, len(held), 4096): held[offset] = 1
+result = dict(peak_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024,
+              budget_bytes=helper.calibration_contract_v1()["maximum_memory_bytes"])
+try:
+    helper._check_memory_budget()
+except helper.RotationError as exc:
+    result["refusal"] = str(exc); print(json.dumps(result)); sys.exit(1)
+print(json.dumps(result))
+'''
+        command = [sys.executable, "-B", "-c", probe,
+                   str(SCRIPTS / "rotate-canonical-state.py"), "ordinary"]
+        held = bytearray(80 * 1024 * 1024)
+        for offset in range(0, len(held), 4096):
+            held[offset] = 1
+        direct = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                timeout=45, check=False)
+        fresh = run_fixture_constructor(command)
+        excess = run_fixture_constructor([*command[:-1], "child-excess"])
+        rows = [dict(exit=result.returncode, **json.loads(result.stdout))
+                for result in (direct, fresh, excess)]
+        save_result("fixture-construction-memory", dict(scope="DISPOSABLE_FIXTURE_ONLY", cases=rows))
+        self.assertEqual([row["exit"] for row in rows], [1, 0, 1])
+        self.assertTrue(all(row["budget_bytes"] == 67108864 for row in rows))
+        self.assertLessEqual(rows[1]["peak_bytes"], 67108864)
+        for row in (rows[0], rows[2]):
+            self.assertGreater(row["peak_bytes"], 67108864)
+            self.assertEqual(row["refusal"],
+                             "process peak memory exceeds frozen bound; no publication authorised")
+
+    def test_constructor_preserves_argv_streams_exit_and_signal(self):
+        marker = "literal argument ; $() with spaces"
+        code = "import sys; assert sys.argv[1] == " + repr(marker) + "; " \
+               "sys.stdout.buffer.write(b'out\\x00\\xff'); " \
+               "sys.stderr.buffer.write(b'err\\x00\\xfe'); sys.exit(23)"
+        result = run_fixture_constructor([sys.executable, "-B", "-c", code, marker])
+        self.assertEqual((result.returncode, result.stdout, result.stderr),
+                         (23, b"out\x00\xff", b"err\x00\xfe"))
+        signalled = run_fixture_constructor([sys.executable, "-B", "-c",
+                    "import os,signal; os.kill(os.getpid(),signal.SIGTERM)"])
+        self.assertEqual(signalled.returncode, -signal.SIGTERM)
+
+    def test_timeout_stops_constructor_and_pipe_holding_descendant(self):
+        code = r'''
+import json, os, subprocess, sys, time
+descendant = subprocess.Popen([sys.executable, "-B", "-c", "import time; time.sleep(30)"])
+print(json.dumps(dict(group=os.getpgrp(), pids=[os.getpid(), descendant.pid])), flush=True)
+sys.stderr.write("constructor-ready\n"); sys.stderr.flush()
+time.sleep(30)
+'''
+        with self.assertRaises(subprocess.TimeoutExpired) as caught:
+            run_fixture_constructor([sys.executable, "-B", "-c", code], timeout=5)
+        observed = json.loads(caught.exception.output)
+        self.assertIn(b"constructor-ready\n", caught.exception.stderr)
+        self.assertNotEqual(observed["group"], os.getpgrp())
+        def running(pid):
+            try:
+                state = next(line for line in Path(f"/proc/{pid}/status").read_text().splitlines()
+                             if line.startswith("State:"))
+            except FileNotFoundError:
+                return False
+            return state.split()[1] not in ("Z", "X")
+        try:
+            deadline = time.monotonic() + 2
+            while any(running(pid) for pid in observed["pids"]) and time.monotonic() < deadline:
+                time.sleep(0.01)
+            self.assertFalse(any(running(pid) for pid in observed["pids"]),
+                             "timed-out constructor left a running descendant")
+            save_result("fixture-construction-timeout", dict(
+                scope="DISPOSABLE_FIXTURE_ONLY", running_descendants=0,
+                stdout=caught.exception.output, stderr=caught.exception.stderr))
+        finally:
+            try:
+                os.killpg(observed["group"], signal.SIGKILL)
+            except ProcessLookupError:
+                pass
 
 
 class HostIndependentControls(unittest.TestCase):
@@ -522,9 +649,8 @@ class MigratedControls(unittest.TestCase):
         require_host()
         cls.temp = tempfile.TemporaryDirectory(prefix="r0035-transport-migrated-", dir="/tmp")
         cls.addClassCleanup(cls.temp.cleanup)
-        # Keep fixture construction in its own ordinary process: the unchanged
-        # rotation owner enforces a 64-MiB peak budget, while this test runner has
-        # already imported the large operational reader. Do not weaken that gate.
+        # Construct below a fresh small-process boundary: the unchanged rotation
+        # owner enforces 64 MiB, and a direct exec inherits this reader's peak.
         construction = r'''
 import sys
 sys.dont_write_bytecode=True
@@ -540,10 +666,9 @@ try:
 finally:
     subject.doCleanups()
 '''
-        built = subprocess.run([sys.executable, "-B", "-c", construction,
+        built = run_fixture_constructor([sys.executable, "-B", "-c", construction,
                   str(ROOT / "fixtures/canonical-state-rotation/claim_transaction_test.py"),
-                  str(Path(cls.temp.name) / "repo"), str(SCRIPTS)], stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                  env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"), timeout=45, check=False)
+                  str(Path(cls.temp.name) / "repo"), str(SCRIPTS)])
         if built.returncode:
             raise AssertionError(built.stderr.decode())
         data = json.loads(built.stdout)

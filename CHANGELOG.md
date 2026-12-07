@@ -15,6 +15,10 @@ schema evidence proved four-component plugin manifest versions are accepted.
 
 ### Changed
 
+- Ordinary forward release qualification now checks the independently received
+  published-tag and committed history population, refusing reuse of any retained
+  runtime identity. Historical correction records and source/profile selections
+  remain separately bound; package builds do not establish publication.
 - Current source passes the selected authoritative STATE occurrence log to the
   final lesson-lift check separately from the closure's policy-lift record.
   Composed validation retains its refusal of external host-note dependencies.
