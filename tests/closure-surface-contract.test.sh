@@ -814,7 +814,9 @@ grant_quote: Authorize $action on $target_kind $target_id with independent readb
 scope: $target_kind-$target_id
 lifecycle: standing-authorization
 action: $action
-binds: target_kind,target_id
+binds: host,repository,target_kind,target_id
+host: github.com
+repository: example/project
 target_kind: $target_kind
 target_id: $target_id
 EOF
@@ -971,21 +973,21 @@ printf '%s\n' \
   > "$tmp/legacy-api.md"
 expect_pass "$tmp/legacy-api.md"
 
-printf '%s\n' '{"name":"triage"}' > "$tmp/readback-label.json"
+printf '%s\n' '{"name":"triage","url":"https://api.github.com/repos/example/project/labels/triage"}' > "$tmp/readback-label.json"
 label_sha="$(sha256sum "$tmp/readback-label.json" | awk '{print $1}')"
 label_grant_sha="$(write_external_grant "$tmp/label-create-authorization.txt" create label triage)"
 printf '%s\n%s\n%s\n' \
   'claim: label-create | surface: api | property: behavioral | status: verified | evidence-surface: api | external-kind: mutation | external-mutation-record: label-create | external-authorization-grant: grant-label-create' \
-  "external-mutation-record: label-create | runner: bash | target-kind: label | target-id: triage | mutation-command: gh label create triage | mutation-exit: 0 | mutation-evidence: label-mut | readback-command: gh label list --search triage --json name --jq 'map(select(.name == \"triage\"))[0]' | readback-exit: 0 | readback-file: readback-label.json | readback-sha256: $label_sha | readback-field: name | expected-value: triage | observed-value: triage | readback-evidence: label-read" \
+  "external-mutation-record: label-create | runner: bash | target-kind: label | target-id: triage | mutation-command: gh label create triage --repo github.com\/example\/project | mutation-exit: 0 | mutation-evidence: label-mut | readback-command: gh api repos/example/project/labels/triage --hostname github.com | readback-exit: 0 | readback-file: readback-label.json | readback-sha256: $label_sha | readback-field: name | expected-value: triage | observed-value: triage | readback-evidence: label-read" \
   "external-authorization-grant: grant-label-create | record-file: label-create-authorization.txt | record-sha256: $label_grant_sha" \
   > "$tmp/label-target-noun.md"
 expect_pass "$tmp/label-target-noun.md"
 
-sed 's/--search triage --json name/--search triage --search other --json name/' \
+sed 's/--hostname github.com/--hostname github.com --hostname other.invalid/' \
   "$tmp/label-target-noun.md" > "$tmp/readback-label-duplicate-search.md"
 expect_fail_diag "$tmp/readback-label-duplicate-search.md" \
   'check-closure-surface: external mutation label-create: readback-command is not an approved read-only label query' \
-  'duplicate label search with a different effective last value was accepted'
+  'duplicate API hostname with a different effective last value was accepted'
 
 sed 's/mutation-command: gh issue close 207/mutation-command: gh issue close 208/' \
   "$fx/external-close-readback-PASS.md" > "$tmp/mutation-target-mismatch.md"
@@ -999,31 +1001,31 @@ expect_fail_diag "$tmp/readback-target-mismatch.md" \
   'check-closure-surface: external mutation close-207: readback-command is not an approved read-only issue query' \
   'readback command target mismatch was accepted'
 
-sed 's/readback-command: gh issue view 207 --json state/readback-command: gh issue view 207 --json state (gh issue close 207)/' \
+sed 's/readback-command: gh issue view 207 --json state,url,number --repo github.com\/example\/project/readback-command: gh issue view 207 --json state,url,number --repo github.com\/example\/project (gh issue close 207)/' \
   "$fx/mutation-bash-zero-PASS.md" > "$tmp/readback-bash-parenthesized-expression.md"
 expect_fail_diag "$tmp/readback-bash-parenthesized-expression.md" \
   'check-closure-surface: external mutation bash-close: readback-command is not an approved read-only issue query' \
   'Bash parenthesized expression was accepted as read-back evidence'
 
-sed 's/readback-command: gh issue view 207 --json state/readback-command: gh issue view 207 --json state @(gh issue close 207)/' \
+sed 's/readback-command: gh issue view 207 --json state,url,number --repo github.com\/example\/project/readback-command: gh issue view 207 --json state,url,number --repo github.com\/example\/project @(gh issue close 207)/' \
   "$fx/mutation-bash-zero-PASS.md" > "$tmp/readback-bash-array-expression.md"
 expect_fail_diag "$tmp/readback-bash-array-expression.md" \
   'check-closure-surface: external mutation bash-close: readback-command is not an approved read-only issue query' \
   'Bash at-parenthesized expression was accepted as read-back evidence'
 
-sed 's/readback-command: & gh issue view 207 --json state/readback-command: \& gh issue view 207 --json state @(gh issue close 207)/' \
+sed 's/readback-command: & gh issue view 207 --json state,url,number --repo github.com\/example\/project/readback-command: \& gh issue view 207 --json state,url,number --repo github.com\/example\/project @(gh issue close 207)/' \
   "$fx/mutation-powershell-zero-PASS.md" > "$tmp/readback-powershell-array-subexpression.md"
 expect_fail_diag "$tmp/readback-powershell-array-subexpression.md" \
   'check-closure-surface: external mutation powershell-close: readback-command is not an approved read-only issue query' \
   'PowerShell array-subexpression was accepted as read-back evidence'
 
-sed 's/readback-command: & gh issue view 207 --json state/readback-command: \& gh issue view 207 --json state (gh issue close 207)/' \
+sed 's/readback-command: & gh issue view 207 --json state,url,number --repo github.com\/example\/project/readback-command: \& gh issue view 207 --json state,url,number --repo github.com\/example\/project (gh issue close 207)/' \
   "$fx/mutation-powershell-zero-PASS.md" > "$tmp/readback-powershell-subexpression.md"
 expect_fail_diag "$tmp/readback-powershell-subexpression.md" \
   'check-closure-surface: external mutation powershell-close: readback-command is not an approved read-only issue query' \
   'PowerShell parenthesized expression was accepted as read-back evidence'
 
-sed 's/readback-command: gh issue view 207 --json state/readback-command: gh issue reopen 207/' \
+sed 's/readback-command: gh issue view 207 --json state,url,number --repo github.com\/example\/project/readback-command: gh issue reopen 207/' \
   "$fx/external-close-readback-PASS.md" > "$tmp/readback-issue-reopen.md"
 expect_fail_diag "$tmp/readback-issue-reopen.md" \
   'check-closure-surface: external mutation close-207: readback-command is not an approved read-only issue query' \
@@ -1033,46 +1035,50 @@ pr_grant_sha="$(write_external_grant "$tmp/pr-merge-authorization.txt" merge pr 
 sed \
   -e 's/target-kind: issue/target-kind: pr/' \
   -e 's/mutation-command: gh issue close 207/mutation-command: gh pr merge 207/' \
-  -e 's/readback-command: gh issue view 207 --json state/readback-command: gh pr review 207 --approve/' \
+  -e 's/readback-command: gh issue view 207 --json state,url,number --repo github.com\/example\/project/readback-command: gh pr review 207 --approve/' \
   -e 's/grant-close-207/grant-pr-merge/g' \
   -e 's/external-close-authorization.txt/pr-merge-authorization.txt/' \
-  -e "s/9e4eb798de33536b66b3d84d0672838e7d18d678a23b4608f84faf8df8cc5c7f/$pr_grant_sha/" \
+  -e "s/e6569ac21ad12cc77564c5621a6d75a8eabcdf0f744ff9883a165a3525ccdd89/$pr_grant_sha/" \
   "$fx/external-close-readback-PASS.md" > "$tmp/readback-pr-approve.md"
 expect_fail_diag "$tmp/readback-pr-approve.md" \
   'check-closure-surface: external mutation close-207: readback-command is not an approved read-only pr query' \
   'PR approval was accepted as read-back evidence'
 
+printf '%s\n' '{"state":"CLOSED","number":207,"url":"https://github.com/example/project/pull/207"}' > "$tmp/readback-pr.json"
+pr_readback_sha="$(sha256sum "$tmp/readback-pr.json" | awk '{print $1}')"
 sed \
   -e 's/target-kind: issue/target-kind: pr/' \
   -e 's/mutation-command: gh issue close 207/mutation-command: gh pr merge 207/' \
-  -e 's/readback-command: gh issue view 207 --json state/readback-command: gh pr view 207 --json state/' \
+  -e 's/readback-command: gh issue view 207 --json state,url,number --repo github.com\/example\/project/readback-command: gh pr view 207 --json state,url,number --repo github.com\/example\/project/' \
+  -e 's/external-close-readback-PASS.json/readback-pr.json/' \
+  -e "s/b905bf27fd3f56aed7cc46c40511690425ade51cec5217e4b8e6a16e4a82aeaa/$pr_readback_sha/" \
   -e 's/grant-close-207/grant-pr-merge/g' \
   -e 's/external-close-authorization.txt/pr-merge-authorization.txt/' \
-  -e "s/9e4eb798de33536b66b3d84d0672838e7d18d678a23b4608f84faf8df8cc5c7f/$pr_grant_sha/" \
+  -e "s/e6569ac21ad12cc77564c5621a6d75a8eabcdf0f744ff9883a165a3525ccdd89/$pr_grant_sha/" \
   "$fx/external-close-readback-PASS.md" > "$tmp/readback-pr-view.md"
 expect_pass "$tmp/readback-pr-view.md"
 
-printf '%s\n' '{"tagName":"v1.2.3"}' > "$tmp/readback-release.json"
+printf '%s\n' '{"tagName":"v1.2.3","url":"https://github.com\/example\/project/releases/tag/v1.2.3"}' > "$tmp/readback-release.json"
 release_sha="$(sha256sum "$tmp/readback-release.json" | awk '{print $1}')"
 release_grant_sha="$(write_external_grant "$tmp/release-edit-authorization.txt" edit release v1.2.3)"
 printf '%s\n%s\n%s\n' \
   'claim: release-view | surface: api | property: behavioral | status: verified | evidence-surface: api | external-kind: mutation | external-mutation-record: release-view | external-authorization-grant: grant-release-edit' \
-  "external-mutation-record: release-view | runner: bash | target-kind: release | target-id: v1.2.3 | mutation-command: gh release edit v1.2.3 | mutation-exit: 0 | mutation-evidence: release-mut | readback-command: gh release view v1.2.3 --json tagName | readback-exit: 0 | readback-file: readback-release.json | readback-sha256: $release_sha | readback-field: tagName | expected-value: v1.2.3 | observed-value: v1.2.3 | readback-evidence: release-read" \
+  "external-mutation-record: release-view | runner: bash | target-kind: release | target-id: v1.2.3 | mutation-command: gh release edit v1.2.3 --repo github.com/example/project | mutation-exit: 0 | mutation-evidence: release-mut | readback-command: gh release view v1.2.3 --json tagName,url --repo github.com/example/project | readback-exit: 0 | readback-file: readback-release.json | readback-sha256: $release_sha | readback-field: tagName | expected-value: v1.2.3 | observed-value: v1.2.3 | readback-evidence: release-read" \
   "external-authorization-grant: grant-release-edit | record-file: release-edit-authorization.txt | record-sha256: $release_grant_sha" \
   > "$tmp/readback-release-view.md"
 expect_pass "$tmp/readback-release-view.md"
 
-sed 's/readback-command: gh issue view 207 --json state/readback-command: gh api repos\/example\/project\/issues\/207 --jq .state/' \
+sed 's/readback-command: gh issue view 207 --json state,url,number --repo github.com\/example\/project/readback-command: gh api repos\/example\/project\/issues\/207 --hostname github.com/' \
   "$fx/external-close-readback-PASS.md" > "$tmp/readback-api-get.md"
 expect_pass "$tmp/readback-api-get.md"
 
-sed 's/readback-command: gh issue view 207 --json state/readback-command: gh issue view 207 --json state; gh issue close 207/' \
+sed 's/readback-command: gh issue view 207 --json state,url,number --repo github.com\/example\/project/readback-command: gh issue view 207 --json state,url,number --repo github.com\/example\/project; gh issue close 207/' \
   "$fx/external-close-readback-PASS.md" > "$tmp/readback-shell-chain.md"
 expect_fail_diag "$tmp/readback-shell-chain.md" \
   'check-closure-surface: external mutation close-207: readback-command is not an approved read-only issue query' \
   'shell-chained mutation was accepted as read-back evidence'
 
-sed 's/readback-command: gh issue view 207 --json state/readback-command: gh api repos\/example\/project\/issues\/207 --method POST/' \
+sed 's/readback-command: gh issue view 207 --json state,url,number --repo github.com\/example\/project/readback-command: gh api repos\/example\/project\/issues\/207 --method POST/' \
   "$fx/external-close-readback-PASS.md" > "$tmp/readback-api-write.md"
 expect_fail_diag "$tmp/readback-api-write.md" \
   'check-closure-surface: external mutation close-207: readback-command is not an approved read-only issue query' \
@@ -1090,7 +1096,7 @@ expect_fail_diag "$tmp/readback-nonzero.md" \
   "check-closure-surface: external mutation close-207: readback-exit must be 0, got '4'" \
   'nonzero readback exit was accepted'
 
-sed 's/2a25ed590f602f5941d5ccea2ed27345c83de9184757a91b4b1b93fb635370dc/0000000000000000000000000000000000000000000000000000000000000000/' \
+sed 's/b905bf27fd3f56aed7cc46c40511690425ade51cec5217e4b8e6a16e4a82aeaa/0000000000000000000000000000000000000000000000000000000000000000/' \
   "$fx/external-close-readback-PASS.md" > "$tmp/readback-digest-mismatch.md"
 expect_fail_diag "$tmp/readback-digest-mismatch.md" \
   'check-closure-surface: external mutation close-207: readback SHA-256 does not match external-close-readback-PASS.json' \
@@ -1100,7 +1106,7 @@ printf '%s\n' '{"state":"OPEN","state":"CLOSED"}' > "$tmp/readback-duplicate-key
 duplicate_key_sha="$(sha256sum "$tmp/readback-duplicate-key.json" | awk '{print $1}')"
 sed \
   -e 's/readback-file: external-close-readback-PASS.json/readback-file: readback-duplicate-key.json/' \
-  -e "s/2a25ed590f602f5941d5ccea2ed27345c83de9184757a91b4b1b93fb635370dc/$duplicate_key_sha/" \
+  -e "s/b905bf27fd3f56aed7cc46c40511690425ade51cec5217e4b8e6a16e4a82aeaa/$duplicate_key_sha/" \
   "$fx/external-close-readback-PASS.md" > "$tmp/readback-duplicate-key.md"
 expect_fail_diag "$tmp/readback-duplicate-key.md" \
   "check-closure-surface: external mutation close-207: readback JSON contains duplicate object key 'state'" \
@@ -1110,7 +1116,7 @@ printf '%s\n' '{"state":NaN}' > "$tmp/readback-nan.json"
 nan_sha="$(sha256sum "$tmp/readback-nan.json" | awk '{print $1}')"
 sed \
   -e 's/readback-file: external-close-readback-PASS.json/readback-file: readback-nan.json/' \
-  -e "s/2a25ed590f602f5941d5ccea2ed27345c83de9184757a91b4b1b93fb635370dc/$nan_sha/" \
+  -e "s/b905bf27fd3f56aed7cc46c40511690425ade51cec5217e4b8e6a16e4a82aeaa/$nan_sha/" \
   -e 's/expected-value: CLOSED | observed-value: CLOSED/expected-value: nan | observed-value: nan/' \
   "$fx/external-close-readback-PASS.md" > "$tmp/readback-nan.md"
 expect_fail_diag "$tmp/readback-nan.md" \
@@ -1121,7 +1127,7 @@ printf '%s\n' '{"state":Infinity}' > "$tmp/readback-infinity.json"
 infinity_sha="$(sha256sum "$tmp/readback-infinity.json" | awk '{print $1}')"
 sed \
   -e 's/readback-file: external-close-readback-PASS.json/readback-file: readback-infinity.json/' \
-  -e "s/2a25ed590f602f5941d5ccea2ed27345c83de9184757a91b4b1b93fb635370dc/$infinity_sha/" \
+  -e "s/b905bf27fd3f56aed7cc46c40511690425ade51cec5217e4b8e6a16e4a82aeaa/$infinity_sha/" \
   -e 's/expected-value: CLOSED | observed-value: CLOSED/expected-value: inf | observed-value: inf/' \
   "$fx/external-close-readback-PASS.md" > "$tmp/readback-infinity.md"
 expect_fail_diag "$tmp/readback-infinity.md" \
@@ -1132,7 +1138,7 @@ printf '%s\n' '{"state":-Infinity}' > "$tmp/readback-negative-infinity.json"
 negative_infinity_sha="$(sha256sum "$tmp/readback-negative-infinity.json" | awk '{print $1}')"
 sed \
   -e 's/readback-file: external-close-readback-PASS.json/readback-file: readback-negative-infinity.json/' \
-  -e "s/2a25ed590f602f5941d5ccea2ed27345c83de9184757a91b4b1b93fb635370dc/$negative_infinity_sha/" \
+  -e "s/b905bf27fd3f56aed7cc46c40511690425ade51cec5217e4b8e6a16e4a82aeaa/$negative_infinity_sha/" \
   -e 's/expected-value: CLOSED | observed-value: CLOSED/expected-value: -inf | observed-value: -inf/' \
   "$fx/external-close-readback-PASS.md" > "$tmp/readback-negative-infinity.md"
 expect_fail_diag "$tmp/readback-negative-infinity.md" \
@@ -1492,5 +1498,7 @@ fi
 
 # #89 R0010: publication verification is digest identity, not label identity.
 publication_identity_controls "$tmp"
+
+python3 tests/closure-external-identity-cases.py
 
 printf 'closure-surface-contract: ok (contract + quota, kill-authority, #88 external-state, #78 deferral, and #138 automatic-effect controls)\n'

@@ -138,8 +138,43 @@ external-authorization-grant: <id> | record-file: <bare-relative-authorization-r
 ```
 
 The contained hash-bound grant uses the durable intake format, uniquely binds
-`target_kind,target_id`, and authorizes the structurally parsed mutation action.
+`host,repository,target_kind,target_id`, and authorizes the structurally parsed
+mutation action. Host and owner/repository are normalized case-insensitively;
+object kind, number, label and release tag retain their typed identity. The
+existing generic authorization checker receives the normalized actual values
+through its existing invocation interface. Extra bound parameters still require
+actual supplied values. A grant never supplies missing execution context.
+Existing literal host/repository alternatives are normalized individually;
+the generic owner retains its membership and default-deny decisions.
 Comment or flag text is not an effective target.
+
+For a supported `gh` mutation, resolve its actual destination from a full
+`--repo HOST/OWNER/REPO` / `-R` selector or an object URL. A hostless repository
+requires the original literal `GH_HOST`; a missing selector requires the
+original literal `GH_REPO`. Supported context is carried by the recorded Bash
+prefix assignments, Python `subprocess.run` literal `env` dictionary, or
+PowerShell literal environment prefix. Explicit selectors take precedence over
+irrelevant defaults. The checker's current environment, working directory and
+grant declarations are not observations of the original invocation. Unknown,
+conflicting or executable context refuses the broader verified claim.
+
+Join that destination to the independent read-only query and the returned
+object identity. Exact REST resource paths and explicit API hosts are supported;
+`api.github.com` denotes the public `github.com` destination, while a GHES
+`/api/v3` path belongs to its actual host. Ports, URL credentials, queries,
+fragments, descendant paths and unrelated same-number objects are not accepted
+as exact object identities. Encoded label/tag components remain typed values.
+Every recognized object/repository URL and identifying scalar in the returned
+JSON must agree. Release API numeric IDs join `databaseId` or a numeric REST
+`id`; an opaque GraphQL node ID is a different identifier.
+
+A direct `gh ... view --json` query must request the checked scalar and the
+required returned object identity; captured keys cannot exceed that projection.
+Raw REST object JSON or identity projection `--jq .` is supported. Text/browser
+output, state-only capture, arbitrary JSON fabrication or shaping, pagination,
+headers and other unsupported envelopes cannot prove the object join. The
+checker parses stored commands; it never executes a recorded `gh` mutation or
+readback. Its structural PASS is not independent observation of a real effect.
 
 The mutator's output is not read-back evidence. Resolve the JSON basename
 inside the record file's canonical directory, reject separators, traversal,
@@ -148,6 +183,26 @@ the named top-level field structurally, and require parsed, observed, and
 expected values to agree. The mutation and read-back commands name the same
 target kind and ID; the read-back contains no mutating verb. Both recorded
 exits are zero, and the two evidence IDs differ.
+
+The original same-block checked-return duty also applies to available operation
+blocks. For captured Python mutations, bind the immediate check to that call's
+actual result: `check=True`, its `check_returncode()`, or a nonzero-return guard
+that raises, exits nonzero, or breaks the enclosing literal edit loop. The
+original checked `for n in [...]` / `str(n)` edit-loop remains supported. A
+different result, intervening replacement, swallowed failure, unresolved
+executable/resource/action prefix, or unsupported control flow cannot supply
+the check. PowerShell literal invocations, including `& "gh"`, require the
+immediate `$LASTEXITCODE` failure guard; a reset or another native command in
+between refuses. Unsupported mutating operation blocks refuse instead of
+silently disappearing from the check.
+
+An otherwise adequate record without an attached operation block retains the
+existing structural/reported-exit evidence ceiling; no universal wrapper or
+attachment requirement is added. Receive the authentic original operation and
+its checked result separately before whole acceptance. Do not remove an
+available unchecked block, substitute an unrelated zero, or relabel new work
+as legacy to evade that obligation. Historical accepted scopes and ordinary
+source-only paths keep their original meaning.
 
 Before an authorized push or merge, bind its configured automatic effects to
 the same plan/readback boundary. Run the closure checker with
