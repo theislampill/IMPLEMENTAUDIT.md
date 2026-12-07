@@ -1,0 +1,188 @@
+{
+  "schema": "public-memory-discovery-evidence-manifest-v1",
+  "prepared_utc": "2026-12-06T16:11:56.446380+00:00",
+  "manifest_excludes_itself": true,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 3375,
+      "sha256": "9d094741f6b98b43e1745a9ba39ad5d02c02692fd2b4a75d92545615dcf012de"
+    },
+    {
+      "path": "RIGHTS-AND-PROVENANCE.md",
+      "bytes": 3928,
+      "sha256": "3663f66ad830ad42dc19acd0625ecacb0a31e9af6a73dbff355e1e81b9042033"
+    },
+    {
+      "path": "fiber-report-checks/README.md",
+      "bytes": 4237,
+      "sha256": "701d08cf97e9f5349bc83822762f3f83434fff809eab6dd133a937e7f8abbd96"
+    },
+    {
+      "path": "fiber-report-checks/capsule-manifest.json",
+      "bytes": 4001,
+      "sha256": "ef49a31e720827b1c3fb2c2057f56b7b4c3454a271e92807320ffa1d39b03c13"
+    },
+    {
+      "path": "fiber-report-checks/cases/constant-response/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_network_synthetic.csv",
+      "bytes": 242,
+      "sha256": "842c1e655442ce6ed37d9d20abc978ab15ebb46db51b8c8eeeaaab530a382854"
+    },
+    {
+      "path": "fiber-report-checks/cases/constant-response/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_stress_strain_synthetic.csv",
+      "bytes": 127,
+      "sha256": "dc114986052e915546f33474aa6805323b7765d65476b86eececf68d17820395"
+    },
+    {
+      "path": "fiber-report-checks/cases/isotropic-angles/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_network_synthetic.csv",
+      "bytes": 246,
+      "sha256": "25fbf450ea3edebc9c24432a14315dd28fdaa6e37e136f95ed809eb759bd95f2"
+    },
+    {
+      "path": "fiber-report-checks/cases/isotropic-angles/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_stress_strain_synthetic.csv",
+      "bytes": 158,
+      "sha256": "65589e224a1079f8813206439e7c6406b5c76756d2cabd783f54f733c079f026"
+    },
+    {
+      "path": "fiber-report-checks/cases/original-control/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_network_synthetic.csv",
+      "bytes": 242,
+      "sha256": "842c1e655442ce6ed37d9d20abc978ab15ebb46db51b8c8eeeaaab530a382854"
+    },
+    {
+      "path": "fiber-report-checks/cases/original-control/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_stress_strain_synthetic.csv",
+      "bytes": 158,
+      "sha256": "65589e224a1079f8813206439e7c6406b5c76756d2cabd783f54f733c079f026"
+    },
+    {
+      "path": "fiber-report-checks/cases/symmetric-nonzero-residual/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_network_synthetic.csv",
+      "bytes": 242,
+      "sha256": "842c1e655442ce6ed37d9d20abc978ab15ebb46db51b8c8eeeaaab530a382854"
+    },
+    {
+      "path": "fiber-report-checks/cases/symmetric-nonzero-residual/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_stress_strain_synthetic.csv",
+      "bytes": 137,
+      "sha256": "7d8265392420c6de47e886c142c83dc62d5c51275541db65b2c705f3682bba11"
+    },
+    {
+      "path": "fiber-report-checks/provenance.json",
+      "bytes": 6422,
+      "sha256": "ba57c0f26a531fd433df68aab01abb9c8b83fe8640de93c8b234a55302b01ac9"
+    },
+    {
+      "path": "fiber-report-checks/reproduce.py",
+      "bytes": 6735,
+      "sha256": "17d94e1eaf3a1c543baf0693c20da2812cb3e694b16534793daaff48e74356e6"
+    },
+    {
+      "path": "fiber-report-checks/results.json",
+      "bytes": 32560,
+      "sha256": "cf21c5f2bac5df59e63e2e83f02d5cc55303642b69defec1547dac58fe02f6c4"
+    },
+    {
+      "path": "fiber-report-checks/upstream/LICENSE",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "path": "fiber-report-checks/upstream/categoryscienceclaw/discovery_reports.py",
+      "bytes": 52216,
+      "sha256": "787f737371f3bcab13fe2cb3dd8dbe43e13497e8ca07126d53064be4a10831a4"
+    },
+    {
+      "path": "fiber-report-checks/upstream/categoryscienceclaw/kernel/models.py",
+      "bytes": 8660,
+      "sha256": "df8909349db6cf47d055285e193270535610a5115aebbaed38229477a81b0a74"
+    },
+    {
+      "path": "fiber-report-checks/upstream/categoryscienceclaw/proofs/hashing.py",
+      "bytes": 371,
+      "sha256": "ee6e8aa04159c43b5c938181a8251b31e2ccade052806a41e338c3892739ae1e"
+    },
+    {
+      "path": "fiber-report-checks/upstream-rights-receipt.json",
+      "bytes": 1700,
+      "sha256": "1b298570ba1af88082bdb58e9ce81d5c8d049894a6d26e74848d5bd3b0af053d"
+    },
+    {
+      "path": "memory/README.md",
+      "bytes": 2022,
+      "sha256": "21f35fcdd018e9afdb1d2963ce84bd97b92f00e8013ce21f942690c07b172610"
+    },
+    {
+      "path": "memory/exposure-provenance.json",
+      "bytes": 3744,
+      "sha256": "50be8cbf392ed97c7e0f7c0c2cae2d91728623eae3d4219703e067367c6d8843"
+    },
+    {
+      "path": "memory/pointer-public-v1.md",
+      "bytes": 1677,
+      "sha256": "9103c32793b66b53b64afe5934882875a32ee29949f6add0ac2d1d1654cf12b1"
+    },
+    {
+      "path": "memory/primary-source-receipt.json",
+      "bytes": 3338,
+      "sha256": "b5c98b570b7d25bc219f0d6a14444401929a6acfebe73d6a51e9484978c0acce"
+    },
+    {
+      "path": "memory/procedure-public-v1.md",
+      "bytes": 3313,
+      "sha256": "d3c2af0311abcc9423b811b524ca31d5c6215511e0630209d5839fc00839ce80"
+    },
+    {
+      "path": "primary-methods.md",
+      "bytes": 2553,
+      "sha256": "5a4b989a8483a592b925cce06d24db1f829ce33ac33b3a0f46b6d61f3dc28787"
+    },
+    {
+      "path": "representation-assay/DERIVATION.md",
+      "bytes": 7041,
+      "sha256": "82cf78c13ea0b0f2dd7b5e1b4528c88bfebeacd4bdf8bcc2df47e0ee505e0453"
+    },
+    {
+      "path": "representation-assay/README.md",
+      "bytes": 2940,
+      "sha256": "6fa78584fe13eababb16b7ead484a3494b2a0264b94584e14ca58eda281e72db"
+    },
+    {
+      "path": "representation-assay/constructed-inputs.json",
+      "bytes": 1186,
+      "sha256": "4b895611b8921a4ee179091d50667275162d6ed8c33203bf08345d8732d04cc0"
+    },
+    {
+      "path": "representation-assay/constructed-results.json",
+      "bytes": 7704,
+      "sha256": "0739307a0ef416d119054b6ad9a721dbe29158fd742cc0c02075a23b047e0c19"
+    },
+    {
+      "path": "representation-assay/provenance.json",
+      "bytes": 2081,
+      "sha256": "67ff9f6856a3f3c384d764c3d9d47a545e9363ef8201899f0fe4468b0255b013"
+    },
+    {
+      "path": "representation-assay/representation_assay.py",
+      "bytes": 8095,
+      "sha256": "1ef9d33419b4ec4950b551bf48a71ae3e93d193ec1c67a1e4a7a6b624d873167"
+    },
+    {
+      "path": "supplied-papers.json",
+      "bytes": 1538,
+      "sha256": "95219fda36ba42b2e75f1b4ba439b4f4c788826dd3c771e96ca2e052f8dd4d40"
+    }
+  ],
+  "total_bytes_excluding_manifest": 184155,
+  "validation": {
+    "status": "PASS",
+    "original_capsule_entries_verified": 16,
+    "upstream_modules": 3,
+    "upstream_license_preserved": true,
+    "upstream_git_blob_identities_verified": 4,
+    "new_representation_files_identical_to_executed_subject": 3,
+    "public_memory_variants_distinct_from_original_freeze": 2,
+    "relative_links_valid": true,
+    "private_workspace_identifiers_found": 0,
+    "original_pdfs_included": 0,
+    "new_replays_or_agent_trials": 0
+  },
+  "known_public_upstream_path": "The unchanged discovery_reports.py retains an unused absolute-path constant from public upstream source; it is not a research-workspace locator and is not used by the replay.",
+  "review_correction": "Exposure language narrowed to author receipt, not unverified target creation chronology."
+}

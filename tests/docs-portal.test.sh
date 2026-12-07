@@ -1140,6 +1140,14 @@ else
   ok "build-docs-portal.py refuses unsafe output directories"
 fi
 
+# The selected upstream license and its attribution do not license this repo.
+# Keep the exact source subject and reject additional or broadened claims.
+if "${py_cmd[@]}" tests/claim-boundary-source-license-cases.py; then
+  ok "public claim checker distinguishes received source licensing from repository claims"
+else
+  fail_check "public claim checker source-license discrimination failed"
+fi
+
 # Historical and current scientific source wording is preserved. Exact benign
 # clauses must not suppress a separate unsupported claim on the same line.
 if "${py_cmd[@]}" <<'PY'

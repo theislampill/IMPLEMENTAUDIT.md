@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "received_utc": "2026-12-06T16:00:31.351112+00:00",
+  "scope": "Three selectively followed primary sources beyond previously received ReasoningBank/AWM/SkillsBench; no external experiment replay or native efficacy inference.",
+  "sources": [
+    {
+      "id": "S1",
+      "title": "ExpeL: LLM Agents Are Experiential Learners",
+      "authors": "Andrew Zhao et al.",
+      "version": "arXiv:2308.10144v2",
+      "version_date": "2023-12-18",
+      "url": "https://arxiv.org/html/2308.10144v2",
+      "read_scope": [
+        "Section3 deterministic environments",
+        "Sections4.1\u20134.4 experience collection, insight extraction and transfer adaptation",
+        "Sections5.4\u20135.6 transfer and retrieval/insight comparisons and adverse ablations",
+        "Section6 limitations",
+        "AppendixD evaluation and prompts"
+      ],
+      "claim_use": "Distinguish extraction over successes/failures from retrieval, with limits on target-aware transfer and reflective self-misleading."
+    },
+    {
+      "id": "S2",
+      "title": "Voyager: An Open-Ended Embodied Agent with Large Language Models",
+      "authors": "Guanzhi Wang et al.",
+      "version": "arXiv:2305.16291v2",
+      "version_date": "2023-10-19",
+      "url": "https://arxiv.org/html/2305.16291v2",
+      "read_scope": [
+        "Sections2.2\u20132.3 executable skills and verification",
+        "Section3.3 Table2 new-world tasks and own no-library comparator",
+        "Section3.4 ablation",
+        "Section4 cost, verification error and hallucination limits"
+      ],
+      "claim_use": "Show why a correct incumbent can still have a worthwhile cost/search comparator; no total-lifecycle or native speed inference."
+    },
+    {
+      "id": "S3",
+      "title": "AgentCL: Toward Rigorous Evaluation of Continual Learning in Language Agents",
+      "authors": "Yiheng Shu et al.",
+      "version": "arXiv:2606.02461v3",
+      "version_date": "2026-09-26",
+      "url": "https://arxiv.org/html/2606.02461v3",
+      "pdf_url": "https://arxiv.org/pdf/2606.02461v3",
+      "read_scope": [
+        "Sections3.1\u20133.3 task relations and metrics",
+        "Sections4.1\u20134.2 construction and quality-control limits",
+        "Sections5.1\u20135.4 models, memory adaptation, positive/negative transfer",
+        "Tables4,10,20",
+        "AppendixB.14 reported coding cases"
+      ],
+      "claim_use": "Separate dependent reuse, conventional streams and independent transfer; preserve observed adverse mechanism and adaptation/comparison limits."
+    }
+  ],
+  "access_limits": [
+    "AgentCL v1 HTML and v1 PDF returned internal access errors; v3 was deliberately selected as the new primary source, not silently substituted for a commissioned version.",
+    "CLIN surfaced during discovery but was not followed or used as a fourth evidentiary line.",
+    "Published paper outcome accounts are not independently rerun traces; no raw authors trial outputs were validated here.",
+    "No full primary paper or PDF is republished in this packet."
+  ],
+  "public_wrapper": {
+    "original_receipt_sha256": "90da6b847b8fcfadb2f667d2d0adce25776fea0f874cbdbd8b7b13d162ac54f3",
+    "changes": "Removed session-specific retrieval reference IDs; retained source versions, URLs, reading scope and limitations.",
+    "full_papers_included": false
+  }
+}

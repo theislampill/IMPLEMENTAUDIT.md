@@ -566,11 +566,13 @@ registered as another verifier family, or used by the compiler or runner.
 
 ### Exact supported invocation population
 
-The current profile is `DOCS_PORTAL_TEST_V4`, bound to the exact inspected
+The current profile is `DOCS_PORTAL_TEST_V5`, bound to the exact inspected
 builder, checker, docs test, nested verifier, evolved-programme checker and
-public-claim checker source hashes in `SOURCE_CONTRACTS`. V4 admits the reviewed
-claim-language controls without changing the portal invocation population.
-The V1–V3 source contracts and their limits remain available with their original
+public-claim checker source hashes in `SOURCE_CONTRACTS`, together with the
+source-license control helper invoked by the docs test. V5 admits those reviewed
+source-license controls without changing the portal invocation population.
+V4 retains its separate claim-language control contract. The V1–V4 source
+contracts and their limits remain available with their original
 bindings so retained requests continue to receive the same checks.
 It requires the existing zero-argument mapped node
 `COMMAND:tests/docs-portal.test.sh:0`. Changed executable/test source refuses
@@ -657,7 +659,7 @@ The profile requires Linux process observations, POSIX fork and no-follow
 directory descriptors. Artifact snapshots are limited to 4,096 entries, depth
 32, 16 MiB per file and 64 MiB per tree. Raw streams are limited to 8 MiB each.
 Declared portal source observations have a 64 MiB aggregate byte bound for V1
-and the existing 128 MiB aggregate byte bound for packed profiles V2–V4;
+and the existing 128 MiB aggregate byte bound for packed profiles V2–V5;
 artifact tree bounds remain 64 MiB. The executable observation is limited to
 128 MiB. A child has a 120-second wall
 limit. The session has a 512 MiB retained-artifact/stream bound and at most 64

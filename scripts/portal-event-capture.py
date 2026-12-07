@@ -25,8 +25,9 @@ ENV = "IMPLEMENTAUDIT_PORTAL_CAPTURE"
 PROFILE = "DOCS_PORTAL_TEST_V1"
 COMPOSED_PROFILE = "DOCS_PORTAL_TEST_V2"
 PRIOR_PROFILE = "DOCS_PORTAL_TEST_V3"
-CURRENT_PROFILE = "DOCS_PORTAL_TEST_V4"
-PACKED_PROFILES = (COMPOSED_PROFILE, PRIOR_PROFILE, CURRENT_PROFILE)
+CLAIM_PROFILE = "DOCS_PORTAL_TEST_V4"
+CURRENT_PROFILE = "DOCS_PORTAL_TEST_V5"
+PACKED_PROFILES = (COMPOSED_PROFILE, PRIOR_PROFILE, CLAIM_PROFILE, CURRENT_PROFILE)
 NODE = "COMMAND:tests/docs-portal.test.sh:0"
 SOURCES = ("scripts/build-docs-portal.py", "scripts/check-docs-portal.py",
            "tests/docs-portal.test.sh", "scripts/verify-docs-portal.sh")
@@ -46,10 +47,17 @@ SOURCE_CONTRACTS = {
     PRIOR_PROFILE: PRIOR_SOURCE_PINS,
     # V4 changes the claim-language controls, not the finite portal event plan.
     # Keep V1–V3 bindings intact so their retained requests remain receivable.
-    CURRENT_PROFILE: PRIOR_SOURCE_PINS | {
+    CLAIM_PROFILE: PRIOR_SOURCE_PINS | {
         'tests/docs-portal.test.sh': '93593ea76f6a9519eeb91c4e6895f89dd4fa72f63b2fcaa7e4ca1f1748eaa2fe',
         'scripts/check-public-claim-boundaries.sh': '6c3e4b4f01f7b902d70e1a17a2720aaee6c43933103f5d2b3eac9a3576cf25a5',
     },
+}
+# V5 admits the reviewed source-license controls and their newly invoked helper.
+# The 49 portal invocations, custody checks and V1–V4 bindings stay unchanged.
+SOURCE_CONTRACTS[CURRENT_PROFILE] = SOURCE_CONTRACTS[CLAIM_PROFILE] | {
+    'tests/docs-portal.test.sh': 'd41b12d1876b061538b39b8180412a242583d0739071305dffbf3176b34405e8',
+    'scripts/check-public-claim-boundaries.sh': 'e34b1866bc31c19ca2fbce5d8401045b2320e826f51bd5c33c251d3e91868016',
+    'tests/claim-boundary-source-license-cases.py': 'cd5ba572db1967e8d6a287d315ad034cd566af1e910f24e23e17c35ec6e2e249',
 }
 LIMITS = dict(events=64, entries=4096, depth=32, file_bytes=16 * 1024 * 1024,
               tree_bytes=64 * 1024 * 1024, stream_bytes=8 * 1024 * 1024,

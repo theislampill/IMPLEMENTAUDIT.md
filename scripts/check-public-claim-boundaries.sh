@@ -20,6 +20,7 @@ else
 fi
 
 "${py_cmd[@]}" <<'PY'
+import hashlib
 import re
 import sys
 from pathlib import Path
@@ -262,6 +263,48 @@ def mask_scientific_examples(line):
     return line
 
 
+# This received Apache-2.0 text accompanies only the pinned ScienceClaw
+# sources. It is not the receiving repository's license selection. The digest
+# comes from the retained upstream receipt, not a candidate-authored assertion
+# that an arbitrary LICENSE path should escape claim checking.
+received_license_path = Path(
+    "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/"
+    "fiber-report-checks/upstream/LICENSE"
+)
+received_license_sha256 = (
+    "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+)
+received_license_exact = (
+    received_license_path.is_file()
+    and hashlib.sha256(received_license_path.read_bytes()).hexdigest()
+    == received_license_sha256
+)
+received_rights_path = Path(
+    "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/"
+    "RIGHTS-AND-PROVENANCE.md"
+)
+received_license_attribution = (
+    "They are unchanged files from **lamm-mit/ScienceClaw**, commit "
+    "**`fd48c2fbe1f245abd1859a208edf6ec97cfb59a4`**, with CategoryScienceClaw "
+    "attribution to **Fiona Y. Wang and collaborators**. "
+).lower()
+received_license_sentence = (
+    "The exact original [Apache License, Version 2.0]"
+    "(fiber-report-checks/upstream/LICENSE) is included."
+).lower()
+
+
+def mask_received_license_sentence(path, line):
+    # Qualify only this exact attributed sentence on its received source path.
+    # Other wording, including another claim on the same line, stays visible.
+    if not received_license_exact or path != received_rights_path:
+        return line
+    return line.replace(
+        received_license_attribution + received_license_sentence,
+        received_license_attribution + "The pinned source-license text is included.",
+    )
+
+
 def check_proof_wording(path, text):
     posix = path.as_posix()
     if any(posix.startswith(prefix) for prefix in proof_exempt_prefixes):
@@ -391,6 +434,10 @@ for path in Path(".").rglob("*"):
 
     for phrase, reason in unsupported_claims:
         for line_no, claim_line in enumerate(claim_lines, start=1):
+            if "license claim" in reason:
+                if path == received_license_path and received_license_exact:
+                    continue
+                claim_line = mask_received_license_sentence(path, claim_line)
             if phrase in claim_line and not any(context in claim_line for context in negative_context):
                 failures.append(f"{path}:{line_no}: {reason}: {phrase}")
 

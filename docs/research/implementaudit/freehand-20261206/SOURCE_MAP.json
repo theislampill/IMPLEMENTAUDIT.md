@@ -1,0 +1,1061 @@
+{
+  "record_kind": "local_freehand_source_and_public_content_map",
+  "format_version": 1,
+  "prepared_date": "2026-12-06",
+  "identity_scope": "FH-S identifiers navigate this dossier only; no scientific programme, RLGWO or runtime registry is created.",
+  "current_native_subject": {
+    "commit": "aec858247633e39b843c94713466bb9acf2b2211",
+    "tree": "5099b9a14ca782ddd6e9fe29f4f6f540f7d15729"
+  },
+  "earlier_native_subject": {
+    "commit": "61cd36886d3857f9897f15b4b80185257396834f",
+    "tree": "804317bcbc30b4437eef8a7014f55caf565527a7"
+  },
+  "access_semantics": {
+    "primary_received": "Primary record/body received at the specifically stated extent; not independent replication.",
+    "inherited_targeted_receiving": "The complementary inquiry inspected the stated primary passages; this dossier receives its bounded scientific account without claiming a new full reread.",
+    "source_hash": "Exact selected byte identity only; neither reading, correctness, public availability nor permission.",
+    "cited_only": "Historical citation observed in another received source; no fresh reading of the underlying work."
+  },
+  "public_content_boundary": {
+    "included": [
+      "Complete original authored scientific analysis, genealogy, derivation, constructive specifications, contrary/unresolved findings and evidence limits.",
+      "Original structured numerical/claim extraction with reported-versus-derived labels.",
+      "Exact original merger code/results and a path-adapted explanatory README.",
+      "Public bibliography, pinned native/public-code identities and meaningful review reasons."
+    ],
+    "not_republished": [
+      {
+        "material": "Third-party paper fulltexts, full external repositories and substantial copyrighted figures/code",
+        "reason": "Not needed to deliver the original scientific work; exact redistribution basis has not been established for those complete objects.",
+        "substantive_replacement": "Original critical account, bounded evidence records and primary stable references; no claim that this is the original raw dataset."
+      },
+      {
+        "material": "Raw private memory/review/acquisition archives, local transcripts, signed transport URLs, credentials and source-worker identifiers",
+        "reason": "Private/operational input rather than the authorised authored public science.",
+        "substantive_replacement": "Necessary scientific content, adverse findings and review scope are expressed in original public wording; safe exact identities retained where material."
+      }
+    ],
+    "repository_license": "No root LICENSE selected or changed; publication of this candidate is not a repository-wide licence decision.",
+    "complete_content_limit": "Public possession of the Freehand original trial dataset, original request logs, all ablation implementations and exact experiment configuration is not claimed. These unavailable originals limit external replication; the local original capsule is complete and reusable."
+  },
+  "source_count": 33,
+  "sources": [
+    {
+      "source_id": "FH-S001",
+      "catalogue_label": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+      "source_kind": "supplied_primary_research_paper",
+      "public_urls": [
+        "https://arxiv.org/abs/2612.02442v1",
+        "https://arxiv.org/pdf/2612.02442v1"
+      ],
+      "edition_or_subject": "arXiv:2612.02442v1, 1 December 2026, 31 pages",
+      "actual_receiving_and_reading_scope": "The investigation received and critically read the supplied complete edition, including statistical and implementation appendices. Later cognitive receiving targeted §§1–3, 5.2–5.4, 7 and G.1/G.4–G.5; that targeted reading is not a second full replication.",
+      "scientific_use": "Primary reported outcomes, design, model/harness interaction, bundled ablations, pacing, memory and reproducibility questions.",
+      "limitations": [
+        "Original per-task trial data, complete analysis scripts/configuration archive and exact Freehand executed revision were not recovered; numerical results are reported, not independently replicated.",
+        "Tasks/models/settings share dependencies; cited repetitions are not independent task populations."
+      ],
+      "public_treatment": "Original derived account and bibliographic/pinned-source links; no third-party full-text redistribution.",
+      "received_pdf_sha256": "fae3142460044d19e8d57817cf93eb01a8ffaf31cba3cb2b051c286239d3c68c",
+      "received_text_sha256": "f7d0d2d3aed9a4747f8038ac741d79fb3a0b5623d40116929a930c7a358f7fb2",
+      "authors": [
+        "Zezi Zeng",
+        "Yuke Zhao",
+        "Muzhao Tian",
+        "Yifan Yang",
+        "Qi Dai",
+        "Bei Liu",
+        "Kai Qiu",
+        "Bohan Zhuang",
+        "Jihua Zhu",
+        "Chong Luo"
+      ],
+      "dependence_group": "Freehand-paper-one-experimental-programme",
+      "used_by_evidence": [
+        "FH-E001",
+        "FH-E002",
+        "FH-E003",
+        "FH-E004",
+        "FH-E005",
+        "FH-E006",
+        "FH-E007",
+        "FH-E008",
+        "FH-E009",
+        "FH-E010",
+        "FH-E011",
+        "FH-E012",
+        "FH-E018",
+        "FH-E021"
+      ]
+    },
+    {
+      "source_id": "FH-S002",
+      "catalogue_label": "FreeHand selected public implementation",
+      "source_kind": "primary_code_and_project_documentation",
+      "public_urls": [
+        "https://github.com/microsoft/FreeHand/tree/76605265a2a4e86ded91e1491f138fb24df7fad2"
+      ],
+      "edition_or_subject": "76605265a2a4e86ded91e1491f138fb24df7fad2; 6 December 2026 11:12:21 UTC",
+      "actual_receiving_and_reading_scope": "Selected complete runtime/prompt/meter/adapter/compaction files and README, security and benchmark documentation were inspected without installation or inference.",
+      "scientific_use": "Check how the publicly available mechanism implements active history, shell/wait handling and resource feedback; identify host/security and pricing limits.",
+      "limitations": [
+        "This public revision is not authenticated as the paper experiment revision.",
+        "The README license badge/link is not the acquired license text, and does not establish paper or dataset rights."
+      ],
+      "public_treatment": "Original derived account and bibliographic/pinned-source links; no third-party full-text redistribution.",
+      "selected_members": [
+        {
+          "path": "README.md",
+          "public_url": "https://github.com/microsoft/FreeHand/blob/76605265a2a4e86ded91e1491f138fb24df7fad2/README.md",
+          "git_blob_sha1": "39fc7f1ba44c789aaa25a93b9f466d4fd7cffe9f",
+          "bytes": 17015,
+          "sha256": "67ee68cc28832882043b6a1a59d2a701326dd2621138d5978fa766dd53c2a3ae",
+          "source_bytes": 17014,
+          "source_sha256": "48f1a136e8e46a1359c6f555c53daaf12b3a357f9fd2c7663e2f313fb725d033",
+          "source_reconstruction": "remove exactly one final LF from the retained received bytes"
+        },
+        {
+          "path": "docs/benchmarks.md",
+          "public_url": "https://github.com/microsoft/FreeHand/blob/76605265a2a4e86ded91e1491f138fb24df7fad2/docs/benchmarks.md",
+          "git_blob_sha1": "8e0322889b5757553599c82fc69c8a9891d35d61",
+          "bytes": 1142,
+          "sha256": "75419c2a2b7a1122fe0f2a8e2388adc2a68d2290dd44ed4ff0a597f22d76bb12",
+          "source_bytes": 1141,
+          "source_sha256": "bd07955319f8264e9492351fef7198aaef0ab901d56f7b2f7e0a07913b1e347b",
+          "source_reconstruction": "remove exactly one final LF from the retained received bytes"
+        },
+        {
+          "path": "src/freehand/prompt.md",
+          "public_url": "https://github.com/microsoft/FreeHand/blob/76605265a2a4e86ded91e1491f138fb24df7fad2/src/freehand/prompt.md",
+          "git_blob_sha1": "b4af8931f984fed93caad3b2d1dcc92b593b649a",
+          "bytes": 1153,
+          "sha256": "b539fb0dbb57a0a123e3cf2cd563ff51068b7bf94f56abf21f59de52cd331e04",
+          "source_bytes": 1152,
+          "source_sha256": "aea7a9a804c2c1fa32fc42b90b36dd4cc49cc320afddf1f8ea624766e010802c",
+          "source_reconstruction": "remove exactly one final LF from the retained received bytes"
+        },
+        {
+          "path": "src/freehand/runtime/agent.py",
+          "public_url": "https://github.com/microsoft/FreeHand/blob/76605265a2a4e86ded91e1491f138fb24df7fad2/src/freehand/runtime/agent.py",
+          "git_blob_sha1": "ec5587c32e9c8e6c162c77cdb04ece57a9d59643",
+          "bytes": 100629,
+          "sha256": "3ffc013c19026c06a8e17af67f96dbcdd2a5bd863a9eaf94eb08447d4aa48f0f",
+          "source_bytes": 100628,
+          "source_sha256": "85b74f4e6707e9c12f489cf5c8ea4add19da0466edd07fb48edc0d4936e6e7ef",
+          "source_reconstruction": "remove exactly one final LF from the retained received bytes"
+        },
+        {
+          "path": "src/freehand/runtime/compaction.py",
+          "public_url": "https://github.com/microsoft/FreeHand/blob/76605265a2a4e86ded91e1491f138fb24df7fad2/src/freehand/runtime/compaction.py",
+          "git_blob_sha1": "0bdf2a980da68f5e965eccf16dba03df7a87db3e",
+          "bytes": 12024,
+          "sha256": "72d5dd7e1cf62b3f6c419324f7d9d53ce995444444115ba9103af65d74c4365a",
+          "source_bytes": 12023,
+          "source_sha256": "f7e76a4e452d57f94e6b56a1d545b56e955ed69344e2fdf0d3588d29e08d4010",
+          "source_reconstruction": "remove exactly one final LF from the retained received bytes"
+        },
+        {
+          "path": "src/freehand/meter.py",
+          "public_url": "https://github.com/microsoft/FreeHand/blob/76605265a2a4e86ded91e1491f138fb24df7fad2/src/freehand/meter.py",
+          "git_blob_sha1": "d32b5ca1a7b8908f3d8cb0d130a7fbcf105e5789",
+          "bytes": 18482,
+          "sha256": "d9b4b623aa8aef930d1c61e147d4d93ced39fb98f9a58b2e580fb1f218bc0b44",
+          "source_bytes": 18481,
+          "source_sha256": "183e2430cb18c54da3ff584448fdd2c2922e8f2634176c8a47625ab1dc0f704e",
+          "source_reconstruction": "remove exactly one final LF from the retained received bytes"
+        },
+        {
+          "path": "docs/security.md",
+          "public_url": "https://github.com/microsoft/FreeHand/blob/76605265a2a4e86ded91e1491f138fb24df7fad2/docs/security.md",
+          "git_blob_sha1": "f0f32d5c9c1bbf3a100486af36e470a4aea57c73",
+          "bytes": 3671,
+          "sha256": "0e726426516be3be5909b3995a208374c8bbc13f898fbdedca76bad3f176b147",
+          "source_bytes": 3670,
+          "source_sha256": "aee48e785ec66fa35aba332a4faaee9b92c64626caaf6b6d9b5b0e7dd4814aac",
+          "source_reconstruction": "remove exactly one final LF from the retained received bytes"
+        },
+        {
+          "path": "src/freehand/integrations/harbor.py",
+          "public_url": "https://github.com/microsoft/FreeHand/blob/76605265a2a4e86ded91e1491f138fb24df7fad2/src/freehand/integrations/harbor.py",
+          "git_blob_sha1": "ca803e52138a77dd94ba1fd9c7daa6a20e55b0cd",
+          "bytes": 12861,
+          "sha256": "1c0d2cffe5ce9c5871ddc98a147961c1a81afaadc688a5af0de9189cfa039a8d",
+          "source_bytes": 12860,
+          "source_sha256": "c1a8980749d4008e932c987577d434bb198c776981139f07b3b261a2b7edbb66",
+          "source_reconstruction": "remove exactly one final LF from the retained received bytes"
+        }
+      ],
+      "dependence_group": "Freehand-paper-and-related-public-code",
+      "used_by_evidence": [
+        "FH-E009",
+        "FH-E010",
+        "FH-E011",
+        "FH-E012"
+      ],
+      "selected_member_identity": {
+        "bytes_and_sha256": "These fields identify the retained received UTF-8 text bytes, including their observed extra final LF.",
+        "git_blob_sha1": "These are the originally reported native Git object identifiers; they apply to the source bytes reconstructed by removing exactly one final LF from each retained receipt, not to the unmodified receipt.",
+        "observed_transformation": "All eight retained files end in two LF bytes. Removing exactly one final LF reconstructs every reported native Git blob SHA-1. The actual receiving implementation step that introduced that extra byte is not asserted here.",
+        "verification": "For each reconstructed byte string b, SHA1(UTF8(\"blob \"+str(len(b)))+NUL+b) equals the reported git_blob_sha1. The received bytes are retained, not silently overwritten; source_bytes and source_sha256 below bind the reconstructed native content.",
+        "semantic_limit": "The sole observed difference is a final LF; no substantive code/documentation difference follows. This reconstruction does not identify the paper-executed revision."
+      }
+    },
+    {
+      "source_id": "FH-S003",
+      "catalogue_label": "FreeHand initial public source",
+      "source_kind": "primary_code_history",
+      "public_urls": [
+        "https://github.com/microsoft/FreeHand/tree/a00c66cddd3e558fbc97753ec94a8c0f512ac708"
+      ],
+      "edition_or_subject": "a00c66cddd3e558fbc97753ec94a8c0f512ac708; 2 December 2026 00:54:53 UTC",
+      "actual_receiving_and_reading_scope": "Earlier public tree/history and relevant blob correspondence were received by the scientific investigation.",
+      "scientific_use": "Distinguish initial publication, current code and unknown paper-run configuration; retain unchanged adapter identity where actually compared.",
+      "limitations": [
+        "Public release timing is not evidence of misconduct.",
+        "No exact original experiment configuration or trial execution identity follows from matching one blob."
+      ],
+      "public_treatment": "Original derived account and bibliographic/pinned-source links; no third-party full-text redistribution.",
+      "dependence_group": "Freehand-paper-and-related-public-code",
+      "used_by_evidence": [
+        "FH-E011",
+        "FH-E012"
+      ]
+    },
+    {
+      "source_id": "FH-S004",
+      "catalogue_label": "Nonauthor native-host Freehand port study",
+      "source_kind": "public_third_party_feasibility_data",
+      "public_urls": [
+        "https://github.com/dolphin278/freehand-ports/tree/05ac1985db5d2d8a9b3becbf43b1071292099872"
+      ],
+      "edition_or_subject": "05ac1985db5d2d8a9b3becbf43b1071292099872",
+      "actual_receiving_and_reading_scope": "Public study summary and JSONL results received; aggregate arithmetic reprocessed using the original source rows, without any model calls.",
+      "scientific_use": "Native-host feasibility lead and correction of aggregate units and scored-versus-attempt denominators.",
+      "limitations": [
+        "Six short task types and near-ceiling scored outcomes do not establish broad efficacy or a Freehand replication.",
+        "Prompt, tool and meter changes are bundled and native compaction remains.",
+        "The exact upstream member paths were not preserved in the retained receipt; use the pinned tree and recorded content hashes to locate the received members, rather than infer a root path."
+      ],
+      "public_treatment": "Original derived account and bibliographic/pinned-source links; no third-party full-text redistribution.",
+      "received_members": [
+        {
+          "received_member_name": "SUMMARY.md",
+          "bytes": 7723,
+          "sha256": "b31c55b640102f9f83da3cae84f3011418b09e7c1df46906836dad10594ba7df"
+        },
+        {
+          "received_member_name": "results.jsonl",
+          "bytes": 24717,
+          "sha256": "0760b90e4b40e6d25ea973250f970dc11458147aef7ab5de17bb038caaed1c97"
+        }
+      ],
+      "dependence_group": "native-port-one-study",
+      "used_by_evidence": [
+        "FH-E013"
+      ]
+    },
+    {
+      "source_id": "FH-S005",
+      "catalogue_label": "Finding the Right Fit",
+      "source_kind": "primary_research_record",
+      "public_urls": [
+        "https://arxiv.org/html/2610.00917v1"
+      ],
+      "edition_or_subject": "arXiv:2610.00917v1",
+      "actual_receiving_and_reading_scope": "Targeted primary research receiving of model/task/harness comparison.",
+      "scientific_use": "Conditional task/model/harness fit; rankings depend on task and interface.",
+      "limitations": [
+        "No universal ranking or isolated-component causal claim."
+      ],
+      "public_treatment": "Original derived account and bibliographic/pinned-source links; no third-party full-text redistribution.",
+      "dependence_group": "study-5-not-assumed-independent-of-other-studies",
+      "used_by_evidence": [
+        "FH-E014"
+      ]
+    },
+    {
+      "source_id": "FH-S006",
+      "catalogue_label": "Can Coding Agents Sustain Continual Evolution without Forgetting?",
+      "source_kind": "primary_research_record",
+      "public_urls": [
+        "https://arxiv.org/html/2611.03219v1"
+      ],
+      "edition_or_subject": "arXiv:2611.03219v1",
+      "actual_receiving_and_reading_scope": "Targeted primary research receiving of continual harness evolution and cross-task effects.",
+      "scientific_use": "Retain non-target degradation and negative-transfer controls.",
+      "limitations": [
+        "No longitudinal plugin or governed-production efficacy result."
+      ],
+      "public_treatment": "Original derived account and bibliographic/pinned-source links; no third-party full-text redistribution.",
+      "dependence_group": "study-6-not-assumed-independent-of-other-studies",
+      "used_by_evidence": [
+        "FH-E014",
+        "FH-E015"
+      ]
+    },
+    {
+      "source_id": "FH-S007",
+      "catalogue_label": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "source_kind": "primary_research_record",
+      "public_urls": [
+        "https://arxiv.org/abs/2405.15793"
+      ],
+      "edition_or_subject": "arXiv:2405.15793; received primary record, no extra version claim",
+      "actual_receiving_and_reading_scope": "Primary paper record and bounded scientific receiving; this dossier does not claim a new full replication.",
+      "scientific_use": "Countervailing evidence that useful specialised interfaces can help their studied consumer.",
+      "limitations": [
+        "Does not decide present frontier models, every interface, or this plugin."
+      ],
+      "public_treatment": "Original derived account and bibliographic/pinned-source links; no third-party full-text redistribution.",
+      "dependence_group": "study-7-not-assumed-independent-of-other-studies",
+      "used_by_evidence": [
+        "FH-E010",
+        "FH-E014"
+      ]
+    },
+    {
+      "source_id": "FH-S008",
+      "catalogue_label": "Stop Comparing LLM Agents Without Disclosing the Harness",
+      "source_kind": "primary_research_record",
+      "public_urls": [
+        "https://arxiv.org/abs/2605.23950"
+      ],
+      "edition_or_subject": "arXiv:2605.23950; received primary record",
+      "actual_receiving_and_reading_scope": "Targeted primary record received.",
+      "scientific_use": "Exact harness/model/configuration disclosure and comparison interpretation.",
+      "limitations": [
+        "The broader control thesis is not accepted as a complete causal theory."
+      ],
+      "public_treatment": "Original derived account and bibliographic/pinned-source links; no third-party full-text redistribution.",
+      "dependence_group": "study-8-not-assumed-independent-of-other-studies",
+      "used_by_evidence": [
+        "FH-E014"
+      ]
+    },
+    {
+      "source_id": "FH-S009",
+      "catalogue_label": "How Much of a Harness Does a Strong Agent Need for Autonomous ML Engineering?",
+      "source_kind": "primary_research_record",
+      "public_urls": [
+        "https://arxiv.org/abs/2609.40303"
+      ],
+      "edition_or_subject": "arXiv:2609.40303; received primary record",
+      "actual_receiving_and_reading_scope": "Targeted primary record received.",
+      "scientific_use": "A competent minimal incumbent can be a necessary comparator under a shared backbone/time allowance.",
+      "limitations": [
+        "Domain-specific results do not settle independent review or governed multi-actor engineering."
+      ],
+      "public_treatment": "Original derived account and bibliographic/pinned-source links; no third-party full-text redistribution.",
+      "dependence_group": "study-9-not-assumed-independent-of-other-studies",
+      "used_by_evidence": [
+        "FH-E014"
+      ]
+    },
+    {
+      "source_id": "FH-S010",
+      "catalogue_label": "ACE: Agentic Context Engineering",
+      "source_kind": "primary_research_record",
+      "public_urls": [
+        "https://arxiv.org/html/2510.04618v3"
+      ],
+      "edition_or_subject": "arXiv:2510.04618v3",
+      "actual_receiving_and_reading_scope": "Targeted primary reading of §§3 and 5 and feedback/detail limitations.",
+      "scientific_use": "Keep incrementally developed useful context and constructive guidance admissible; test negative transfer.",
+      "limitations": [
+        "No import of the three-role architecture, automatic reflection or general learning-loop assurance."
+      ],
+      "public_treatment": "Original derived account and bibliographic/pinned-source links; no third-party full-text redistribution.",
+      "dependence_group": "study-10-not-assumed-independent-of-other-studies",
+      "used_by_evidence": [
+        "FH-E015",
+        "FH-E021"
+      ]
+    },
+    {
+      "source_id": "FH-S011",
+      "catalogue_label": "Howard et al.: Time-uniform, nonparametric, nonasymptotic confidence sequences",
+      "source_kind": "primary_research_record",
+      "public_urls": [
+        "https://arxiv.org/html/1810.08240v10"
+      ],
+      "edition_or_subject": "arXiv:1810.08240v10",
+      "actual_receiving_and_reading_scope": "Targeted primary reading of the introduction and §6.",
+      "scientific_use": "Fixed-sample inference is not automatically valid under repeated optional looks; suitable sequential uncertainty requires its assumptions.",
+      "limitations": [
+        "No off-the-shelf guarantee for adaptively cherry-picked tasks, task dependence or uncontrolled multiplicity."
+      ],
+      "public_treatment": "Original derived account and bibliographic/pinned-source links; no third-party full-text redistribution.",
+      "dependence_group": "study-11-not-assumed-independent-of-other-studies",
+      "used_by_evidence": [
+        "FH-E020"
+      ]
+    },
+    {
+      "source_id": "FH-S012",
+      "catalogue_label": "Huang et al.: agent-memory survey",
+      "source_kind": "primary_research_record",
+      "public_urls": [
+        "https://arxiv.org/abs/2602.06052v4"
+      ],
+      "edition_or_subject": "arXiv:2602.06052v4; supplied 90-page edition in complementary receiving",
+      "actual_receiving_and_reading_scope": "Inherited targeted scientific receiving: §§3.1–3.3, 4–6, 7.1–7.2 and 9.1–9.4/9.6. No new full reread in this dossier.",
+      "scientific_use": "Distinguish substrate, function, subject, lifecycle and later-use evaluation.",
+      "limitations": [
+        "Heterogeneous research map, not a controlled architecture comparison or instruction to build separate stores."
+      ],
+      "public_treatment": "Original derived account and bibliographic/pinned-source links; no third-party full-text redistribution.",
+      "dependence_group": "study-12-not-assumed-independent-of-other-studies",
+      "used_by_evidence": [
+        "FH-E018"
+      ]
+    },
+    {
+      "source_id": "FH-S013",
+      "catalogue_label": "ReasoningBank",
+      "source_kind": "primary_research_record",
+      "public_urls": [
+        "https://arxiv.org/html/2509.25140v2",
+        "https://github.com/google-research/reasoning-bank/tree/ed80611788292ea739f1effd31f16c53823b8a0d"
+      ],
+      "edition_or_subject": "arXiv:2509.25140v2",
+      "actual_receiving_and_reading_scope": "Inherited targeted primary receiving of extraction/retrieval/accumulation, Appendix C.2 Table 5, memory-quantity ablation and self-judgment limits; three official source files were inspected in that receiving.",
+      "scientific_use": "Validated procedural-transfer question, successful/failed experience and whole-cost accounting.",
+      "limitations": [
+        "No independent replication, mature retirement guarantee, permission mechanism or general superiority over current notes."
+      ],
+      "public_treatment": "Original derived account and bibliographic/pinned-source links; no third-party full-text redistribution.",
+      "dependence_group": "study-13-not-assumed-independent-of-other-studies",
+      "used_by_evidence": [
+        "FH-E018",
+        "FH-E019"
+      ]
+    },
+    {
+      "source_id": "FH-S014",
+      "catalogue_label": "Agent Workflow Memory — received methods",
+      "source_kind": "primary_research_record",
+      "public_urls": [
+        "https://arxiv.org/html/2409.07429v1"
+      ],
+      "edition_or_subject": "arXiv:2409.07429v1",
+      "actual_receiving_and_reading_scope": "Inherited targeted primary receiving of §§3.2.1 and 5.",
+      "scientific_use": "Adapt workflows to current states; macros can lose intermediate observations.",
+      "limitations": [
+        "Do not transfer numerical or method claims from an unreceived later full text."
+      ],
+      "public_treatment": "Original derived account and bibliographic/pinned-source links; no third-party full-text redistribution.",
+      "dependence_group": "study-14-not-assumed-independent-of-other-studies",
+      "used_by_evidence": [
+        "FH-E018"
+      ]
+    },
+    {
+      "source_id": "FH-S015",
+      "catalogue_label": "Agent Workflow Memory — published ICML record",
+      "source_kind": "primary_research_record",
+      "public_urls": [
+        "https://proceedings.mlr.press/v267/wang25bx.html"
+      ],
+      "edition_or_subject": "PMLR volume 267, wang25bx",
+      "actual_receiving_and_reading_scope": "Publication record checked in complementary receiving; later full text was not successfully received.",
+      "scientific_use": "Identify the later publication separately from received v1 methods.",
+      "limitations": [
+        "No later-edition numerical claim is based on this record alone."
+      ],
+      "public_treatment": "Original derived account and bibliographic/pinned-source links; no third-party full-text redistribution.",
+      "dependence_group": "study-15-not-assumed-independent-of-other-studies",
+      "used_by_evidence": [
+        "FH-E018"
+      ]
+    },
+    {
+      "source_id": "FH-S016",
+      "catalogue_label": "SkillsBench",
+      "source_kind": "primary_research_record",
+      "public_urls": [
+        "https://arxiv.org/html/2602.12670v1"
+      ],
+      "edition_or_subject": "arXiv:2602.12670v1",
+      "actual_receiving_and_reading_scope": "Inherited targeted primary receiving of §3.3, §4.1 and Appendix C.6.",
+      "scientific_use": "Distinguish task-aware self-generated skills from induction on validated earlier episodes before target exposure.",
+      "limitations": [
+        "Uneven current-task skill results do not settle longitudinal experience learning."
+      ],
+      "public_treatment": "Original derived account and bibliographic/pinned-source links; no third-party full-text redistribution.",
+      "dependence_group": "study-16-not-assumed-independent-of-other-studies",
+      "used_by_evidence": [
+        "FH-E018"
+      ]
+    },
+    {
+      "source_id": "FH-S017",
+      "catalogue_label": "IMPLEMENTAUDIT current received source",
+      "source_kind": "public_native_source",
+      "public_urls": [
+        "https://github.com/theislampill/IMPLEMENTAUDIT.md/tree/aec858247633e39b843c94713466bb9acf2b2211"
+      ],
+      "edition_or_subject": {
+        "commit": "aec858247633e39b843c94713466bb9acf2b2211",
+        "tree": "5099b9a14ca782ddd6e9fe29f4f6f540f7d15729"
+      },
+      "actual_receiving_and_reading_scope": "Bounded source/consumer inspection by architecture, cognition, ownership and receiving lanes; exact relevant file hashes below. A file hash is not a claim that every line or all repository science was independently re-adjudicated.",
+      "scientific_use": "Current native constraints, cognitive resources, progressive paths, package contract and publication architecture.",
+      "limitations": [
+        "Source instruction/structure does not establish universal actor compliance, installed behaviour or whole-harness efficacy.",
+        "No product tests or package qualification were rerun for this dossier."
+      ],
+      "public_treatment": "Original derived account and bibliographic/pinned-source links; no third-party full-text redistribution.",
+      "selected_members": [
+        {
+          "path": "AGENTS.md",
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/aec858247633e39b843c94713466bb9acf2b2211/AGENTS.md",
+          "bytes": 15140,
+          "sha256": "108076187c7b700dd415ea6b552d78c64ba5243932bed6f2b5fce6f662409d6e"
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/aec858247633e39b843c94713466bb9acf2b2211/CONTRIBUTING.md",
+          "bytes": 12538,
+          "sha256": "ee3e89c7856eeb4cc010cf0103707367106ca3e294a36307e923ec618c45010f"
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/aec858247633e39b843c94713466bb9acf2b2211/README.md",
+          "bytes": 77770,
+          "sha256": "af8c2068ca3594ca68e286b52768f3b34117eda0da6c638e0cff5569173efe06"
+        },
+        {
+          "path": "package/implementaudit-package.json",
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/aec858247633e39b843c94713466bb9acf2b2211/package/implementaudit-package.json",
+          "bytes": 6206,
+          "sha256": "f343f41a9e8212f432ea8bc1d6527d7f8ceddb0d3bb3b83f07274cb16cf35eb7"
+        },
+        {
+          "path": "skills/implementaudit/SKILL.md",
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/aec858247633e39b843c94713466bb9acf2b2211/skills/implementaudit/SKILL.md",
+          "bytes": 21248,
+          "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7"
+        },
+        {
+          "path": "skills/audit-state/SKILL.md",
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/aec858247633e39b843c94713466bb9acf2b2211/skills/audit-state/SKILL.md",
+          "bytes": 3858,
+          "sha256": "14caf13c42a49b335197fb24a632a9fb3ebc51b26947f311cde4a7e5b6b05a8d"
+        },
+        {
+          "path": "skills/audit-assess/SKILL.md",
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/aec858247633e39b843c94713466bb9acf2b2211/skills/audit-assess/SKILL.md",
+          "bytes": 2039,
+          "sha256": "6f5d5738b9efd5fa5d4c35868400220458a2f81179d4081fce508ef65c3f72e4"
+        },
+        {
+          "path": "skills/audit-implement/SKILL.md",
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/aec858247633e39b843c94713466bb9acf2b2211/skills/audit-implement/SKILL.md",
+          "bytes": 6072,
+          "sha256": "434b8383f3b26b1740e396abbf9652e7ae2951270c2531bc90799f3c09d9d0be"
+        },
+        {
+          "path": "skills/audit-andon/SKILL.md",
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/aec858247633e39b843c94713466bb9acf2b2211/skills/audit-andon/SKILL.md",
+          "bytes": 2950,
+          "sha256": "15beaf5a6209000d1f2dbfd23ba0aa29cce425cf01dcd7fd9b4804d4e0e7bd68"
+        },
+        {
+          "path": "skills/implementaudit/references/planning-depth.md",
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/aec858247633e39b843c94713466bb9acf2b2211/skills/implementaudit/references/planning-depth.md",
+          "bytes": 28581,
+          "sha256": "4dafa19bedfec632b73f101532c05b0e06c2c8bf1db70cb8f918863f00a43062"
+        },
+        {
+          "path": "skills/implementaudit/references/child-agents.md",
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/aec858247633e39b843c94713466bb9acf2b2211/skills/implementaudit/references/child-agents.md",
+          "bytes": 19535,
+          "sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103"
+        },
+        {
+          "path": "skills/implementaudit/references/plan-lifecycle.md",
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/aec858247633e39b843c94713466bb9acf2b2211/skills/implementaudit/references/plan-lifecycle.md",
+          "bytes": 32365,
+          "sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa"
+        },
+        {
+          "path": "skills/implementaudit/references/lean-operating-discipline.md",
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/aec858247633e39b843c94713466bb9acf2b2211/skills/implementaudit/references/lean-operating-discipline.md",
+          "bytes": 22779,
+          "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2"
+        },
+        {
+          "path": "skills/implementaudit/references/audit-playbook.md",
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/aec858247633e39b843c94713466bb9acf2b2211/skills/implementaudit/references/audit-playbook.md",
+          "bytes": 21451,
+          "sha256": "747afd4eb6b5ecccd3060324e487668a4eab98c54175ec6f16d53b333d1f3c98"
+        },
+        {
+          "path": "skills/implementaudit/references/phase-design.md",
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/aec858247633e39b843c94713466bb9acf2b2211/skills/implementaudit/references/phase-design.md",
+          "bytes": 31583,
+          "sha256": "74ec7ca108c442618f14a6c8496f54b3af90dfec67175eb53d199796a805aa44"
+        },
+        {
+          "path": "skills/implementaudit/references/convergence-mode.md",
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/aec858247633e39b843c94713466bb9acf2b2211/skills/implementaudit/references/convergence-mode.md",
+          "bytes": 8668,
+          "sha256": "ecef97598b378e0b34efe988da5237b15fd2af9052cd90d8b0ab857903088f69"
+        },
+        {
+          "path": "skills/implementaudit/references/issue-ready-work-orders.md",
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/aec858247633e39b843c94713466bb9acf2b2211/skills/implementaudit/references/issue-ready-work-orders.md",
+          "bytes": 18210,
+          "sha256": "fc9bf75e9a4274af94b6df4ffc863eeae54dc096ea1422db5740b96030493b04"
+        },
+        {
+          "path": "skills/implementaudit/references/canonical-state-rotation.md",
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/aec858247633e39b843c94713466bb9acf2b2211/skills/implementaudit/references/canonical-state-rotation.md",
+          "bytes": 25561,
+          "sha256": "db72ee6b5cb7550ce02b232a29e2c8c72f8d6bf0d312e475ba4c0efaa01f2f6a"
+        },
+        {
+          "path": "skills/implementaudit/templates/PROTOCOL.md",
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/aec858247633e39b843c94713466bb9acf2b2211/skills/implementaudit/templates/PROTOCOL.md",
+          "bytes": 74549,
+          "sha256": "ecb9b576227d334d3abf6a0a72dab9bfaa73647c872cde19000cf0b0ad65b767"
+        },
+        {
+          "path": "skills/implementaudit/templates/STATE.md",
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/aec858247633e39b843c94713466bb9acf2b2211/skills/implementaudit/templates/STATE.md",
+          "bytes": 10310,
+          "sha256": "96b9b351cf0d0006b234b8ff7d2c82fff70ab99311f38b9bebc85795bf1d1f5b"
+        },
+        {
+          "path": "docs/operational-evidence.md",
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/aec858247633e39b843c94713466bb9acf2b2211/docs/operational-evidence.md",
+          "bytes": 73105,
+          "sha256": "27e24982ff9cc4f7166be08043a67bb23abf9c207eefe7e769b7f43fd61b111e"
+        },
+        {
+          "path": "docs/portal/DESIGN.md",
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/aec858247633e39b843c94713466bb9acf2b2211/docs/portal/DESIGN.md",
+          "bytes": 11869,
+          "sha256": "9c5e255c6f1496cbdde4daeadade6fdbec4ccfa0543bccd077c92be3f4a58280"
+        }
+      ],
+      "dependence_group": "IMPLEMENTAUDIT-one-current-source-subject",
+      "used_by_evidence": [
+        "FH-E015",
+        "FH-E016",
+        "FH-E018",
+        "FH-E021",
+        "FH-E029"
+      ]
+    },
+    {
+      "source_id": "FH-S018",
+      "catalogue_label": "IMPLEMENTAUDIT earlier Freehand receiving source",
+      "source_kind": "public_native_source",
+      "public_urls": [
+        "https://github.com/theislampill/IMPLEMENTAUDIT.md/tree/61cd36886d3857f9897f15b4b80185257396834f"
+      ],
+      "edition_or_subject": {
+        "commit": "61cd36886d3857f9897f15b4b80185257396834f",
+        "tree": "804317bcbc30b4437eef8a7014f55caf565527a7"
+      },
+      "actual_receiving_and_reading_scope": "Earlier full receiving and relevant source comparison retained; current first-parent relationship received.",
+      "scientific_use": "Keep earlier source inspection and historical observations at their actual subject rather than silently update them.",
+      "limitations": [
+        "Current source eligibility and final product acceptance cannot be inferred from an old receipt."
+      ],
+      "public_treatment": "Original derived account and bibliographic/pinned-source links; no third-party full-text redistribution.",
+      "dependence_group": "IMPLEMENTAUDIT-source-history",
+      "used_by_evidence": []
+    },
+    {
+      "source_id": "FH-S019",
+      "catalogue_label": "AMA current forward incorporation and bounded behavioural receiving",
+      "source_kind": "public_native_research_and_evidence",
+      "public_urls": [
+        "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/aec858247633e39b843c94713466bb9acf2b2211/docs/research/implementaudit/ama-current-incorporation/README.md",
+        "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/aec858247633e39b843c94713466bb9acf2b2211/docs/research/implementaudit/ama-current-incorporation/candidate/INCORPORATION.md",
+        "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/aec858247633e39b843c94713466bb9acf2b2211/docs/research/implementaudit/ama-current-incorporation/candidate/CURRENT-OPERANDS.json",
+        "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/341#issuecomment-7454630875",
+        "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/341#issuecomment-7455010168"
+      ],
+      "edition_or_subject": {
+        "public_receiving_commit": "aec858247633e39b843c94713466bb9acf2b2211",
+        "episode_subjects": "e8019 / AMA94be / pendingBWP66d as preserved by the complete public forward account"
+      },
+      "actual_receiving_and_reading_scope": "Forward incorporation report, relevant keyed operands and historical/current precedence inspected. Public observations received; raw original private episodes were not newly reacquired and no complete 278-property re-audit is claimed.",
+      "scientific_use": "Earned finite cognition, replanning, selective method use, partial contribution receiving and stop/ack; current control refinements and retained adverse evidence.",
+      "limitations": [
+        "Guidance correspondence is not fresh current-native execution.",
+        "No native child activation, natural failure/active cancellation, sustained reciprocity, persistent-memory superiority or total lifecycle saving follows.",
+        "This dossier does not settle final AMA actual-main qualification or four accepting acts."
+      ],
+      "public_treatment": "Original derived account and bibliographic/pinned-source links; no third-party full-text redistribution.",
+      "selected_members": [
+        {
+          "path": "docs/research/implementaudit/ama-current-incorporation/README.md",
+          "sha256": "33ef5818b2500038a0b819e4a751b0afec44d9f897c6ddd25a9522ea8694932d"
+        },
+        {
+          "path": "docs/research/implementaudit/ama-current-incorporation/candidate/INCORPORATION.md",
+          "sha256": "4acc86a1faa9684e50ba14c83e4895b0dd0d07553251cb1c56caf4ca9084df7a"
+        },
+        {
+          "path": "docs/research/implementaudit/ama-current-incorporation/candidate/CURRENT-OPERANDS.json",
+          "sha256": "82c1b496b899ccf81a05615b4ad86d229d0b6dd75841be14168c10f003bf7e95"
+        }
+      ],
+      "dependence_group": "AMA-one-bounded-task-family-and-reused-observations",
+      "used_by_evidence": [
+        "FH-E017"
+      ]
+    },
+    {
+      "source_id": "FH-S020",
+      "catalogue_label": "R0022 value/admission and comparison",
+      "source_kind": "public_owner_record",
+      "public_urls": [
+        "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/311"
+      ],
+      "edition_or_subject": "Existing issue #311; captured state and body identity where available",
+      "actual_receiving_and_reading_scope": "Relevant complete governing clauses and binding continuations were received by the investigation; capture metadata is not timeless live authority.",
+      "scientific_use": "Actual owner, applicable predicates, accepted historical versus prospective scope and lawful continuation.",
+      "limitations": [
+        "An issue state/title, published proposal or hash is not product acceptance or a new operational grant."
+      ],
+      "public_treatment": "Original derived account and bibliographic/pinned-source links; no third-party full-text redistribution.",
+      "captured_identity": {
+        "received_at": "2026-12-06T15:46:43.104Z",
+        "issue_updated_at": "2026-12-01T10:35:51Z",
+        "captured_state": "open",
+        "body_sha256": "2e903a3343f512df3c9cf4808a6e513b2475d735b9f9d3ee936a889a8313b210"
+      },
+      "dependence_group": "IMPLEMENTAUDIT-owner-records",
+      "used_by_evidence": [
+        "FH-E016",
+        "FH-E020",
+        "FH-E028"
+      ]
+    },
+    {
+      "source_id": "FH-S021",
+      "catalogue_label": "R0029 capable executor and durable reasoning",
+      "source_kind": "public_owner_record",
+      "public_urls": [
+        "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/297"
+      ],
+      "edition_or_subject": "Existing issue #297; captured state and body identity where available",
+      "actual_receiving_and_reading_scope": "Relevant complete governing clauses and binding continuations were received by the investigation; capture metadata is not timeless live authority.",
+      "scientific_use": "Actual owner, applicable predicates, accepted historical versus prospective scope and lawful continuation.",
+      "limitations": [
+        "An issue state/title, published proposal or hash is not product acceptance or a new operational grant."
+      ],
+      "public_treatment": "Original derived account and bibliographic/pinned-source links; no third-party full-text redistribution.",
+      "captured_identity": {
+        "received_at": "2026-12-06T15:46:43.104Z",
+        "issue_updated_at": "2026-12-01T10:16:18Z",
+        "captured_state": "open",
+        "body_sha256": "4cf998a2e8643f21027f2175851cb1482033dac97e3d3f14562969b8b7d5ec34"
+      },
+      "dependence_group": "IMPLEMENTAUDIT-owner-records",
+      "used_by_evidence": [
+        "FH-E016",
+        "FH-E018",
+        "FH-E028"
+      ]
+    },
+    {
+      "source_id": "FH-S022",
+      "catalogue_label": "R001D public capability, audience and research custody",
+      "source_kind": "public_owner_record",
+      "public_urls": [
+        "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/302"
+      ],
+      "edition_or_subject": "Existing issue #302; captured state and body identity where available",
+      "actual_receiving_and_reading_scope": "Relevant complete governing clauses and binding continuations were received by the investigation; capture metadata is not timeless live authority.",
+      "scientific_use": "Actual owner, applicable predicates, accepted historical versus prospective scope and lawful continuation.",
+      "limitations": [
+        "An issue state/title, published proposal or hash is not product acceptance or a new operational grant."
+      ],
+      "public_treatment": "Original derived account and bibliographic/pinned-source links; no third-party full-text redistribution.",
+      "captured_identity": {
+        "received_at": "2026-12-06T16:12:32Z",
+        "issue_updated_at": "2026-12-01T10:27:51Z",
+        "captured_state": "open",
+        "body_sha256": "7fe00ea3283a4c83a42712409ce6e254ac7b413cdb2ebf8296a877250668dac6"
+      },
+      "dependence_group": "IMPLEMENTAUDIT-owner-records",
+      "used_by_evidence": [
+        "FH-E028",
+        "FH-E029"
+      ]
+    },
+    {
+      "source_id": "FH-S023",
+      "catalogue_label": "R001F complete work order and owner reconciliation",
+      "source_kind": "public_owner_record",
+      "public_urls": [
+        "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/304"
+      ],
+      "edition_or_subject": "Existing issue #304; captured state and body identity where available",
+      "actual_receiving_and_reading_scope": "Relevant complete governing clauses and binding continuations were received by the investigation; capture metadata is not timeless live authority.",
+      "scientific_use": "Actual owner, applicable predicates, accepted historical versus prospective scope and lawful continuation.",
+      "limitations": [
+        "An issue state/title, published proposal or hash is not product acceptance or a new operational grant."
+      ],
+      "public_treatment": "Original derived account and bibliographic/pinned-source links; no third-party full-text redistribution.",
+      "captured_identity": {
+        "received_at": "2026-12-06T15:46:43.104Z",
+        "issue_updated_at": "2026-12-01T10:29:00Z",
+        "captured_state": "open",
+        "body_sha256": "d736f6e51bf64e4637463827f9f52aef65628f7e8a0037fea95484627ad34958"
+      },
+      "dependence_group": "IMPLEMENTAUDIT-owner-records",
+      "used_by_evidence": [
+        "FH-E028"
+      ]
+    },
+    {
+      "source_id": "FH-S024",
+      "catalogue_label": "R0044 actual collective contribution and comparison",
+      "source_kind": "public_owner_record",
+      "public_urls": [
+        "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/318"
+      ],
+      "edition_or_subject": "Existing issue #318; captured state and body identity where available",
+      "actual_receiving_and_reading_scope": "Relevant complete governing clauses and binding continuations were received by the investigation; capture metadata is not timeless live authority.",
+      "scientific_use": "Actual owner, applicable predicates, accepted historical versus prospective scope and lawful continuation.",
+      "limitations": [
+        "An issue state/title, published proposal or hash is not product acceptance or a new operational grant."
+      ],
+      "public_treatment": "Original derived account and bibliographic/pinned-source links; no third-party full-text redistribution.",
+      "captured_identity": {
+        "received_at": "2026-12-06T15:46:43.104Z",
+        "issue_updated_at": "2026-12-05T14:53:45Z",
+        "captured_state": "open",
+        "body_sha256": "cdf7c1b8b03bbdd821c35e9aad99dd4a23ce0796d924510df96511a89aac2918"
+      },
+      "dependence_group": "IMPLEMENTAUDIT-owner-records",
+      "used_by_evidence": [
+        "FH-E028"
+      ]
+    },
+    {
+      "source_id": "FH-S025",
+      "catalogue_label": "Frozen original genealogy",
+      "source_kind": "public_scientific_documentary_architecture",
+      "public_urls": [
+        "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/aec858247633e39b843c94713466bb9acf2b2211/docs/research/genealogy/README.md"
+      ],
+      "edition_or_subject": "aec858247633e39b843c94713466bb9acf2b2211",
+      "actual_receiving_and_reading_scope": "Directory/index, research method and publication architecture substantively inspected; this is not a fresh review of all underlying scientific studies.",
+      "scientific_use": "Keep original 4/12/658 and current 8/24/8 populations, source/publication/target/implementation layers and source safety distinct.",
+      "limitations": [
+        "Freehand is not added to either counted identity set and receives no borrowed scientific qualification."
+      ],
+      "public_treatment": "Original derived account and bibliographic/pinned-source links; no third-party full-text redistribution.",
+      "path": "docs/research/genealogy/README.md",
+      "sha256": "848c7c4f46355ec243551516533204b3f6a29c569f8bce7a253345afc1bd1db5",
+      "dependence_group": "IMPLEMENTAUDIT-genealogy",
+      "used_by_evidence": [
+        "FH-E028",
+        "FH-E029"
+      ]
+    },
+    {
+      "source_id": "FH-S026",
+      "catalogue_label": "Versioned current scientific programme",
+      "source_kind": "public_scientific_documentary_architecture",
+      "public_urls": [
+        "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/aec858247633e39b843c94713466bb9acf2b2211/docs/research/genealogy/current-programme/v1/README.md"
+      ],
+      "edition_or_subject": "aec858247633e39b843c94713466bb9acf2b2211",
+      "actual_receiving_and_reading_scope": "Directory/index, research method and publication architecture substantively inspected; this is not a fresh review of all underlying scientific studies.",
+      "scientific_use": "Keep original 4/12/658 and current 8/24/8 populations, source/publication/target/implementation layers and source safety distinct.",
+      "limitations": [
+        "Freehand is not added to either counted identity set and receives no borrowed scientific qualification."
+      ],
+      "public_treatment": "Original derived account and bibliographic/pinned-source links; no third-party full-text redistribution.",
+      "path": "docs/research/genealogy/current-programme/v1/README.md",
+      "sha256": "f490f2238bbcb94e9df43d30ed5f5706f6e2f51c8539a52678bccf77cb65ca86",
+      "dependence_group": "IMPLEMENTAUDIT-genealogy",
+      "used_by_evidence": [
+        "FH-E028",
+        "FH-E029"
+      ]
+    },
+    {
+      "source_id": "FH-S027",
+      "catalogue_label": "R0038 repository-only operational evidence",
+      "source_kind": "public_owner_record",
+      "public_urls": [
+        "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/300"
+      ],
+      "edition_or_subject": "Existing issue #300; captured state and body identity where available",
+      "actual_receiving_and_reading_scope": "Relevant complete governing clauses and binding continuations were received by the investigation; capture metadata is not timeless live authority.",
+      "scientific_use": "Actual owner, applicable predicates, accepted historical versus prospective scope and lawful continuation.",
+      "limitations": [
+        "An issue state/title, published proposal or hash is not product acceptance or a new operational grant."
+      ],
+      "public_treatment": "Original derived account and bibliographic/pinned-source links; no third-party full-text redistribution.",
+      "captured_identity": {
+        "received_at": "2026-12-06T12:39:09.630Z",
+        "issue_updated_at": "2026-12-01T10:43:59Z",
+        "captured_state": "open",
+        "body_sha256": "6e33875a894f835fa7577a6851f3c2bf420fb234ddbb862f05cc035aaecced14"
+      },
+      "dependence_group": "IMPLEMENTAUDIT-owner-records",
+      "used_by_evidence": []
+    },
+    {
+      "source_id": "FH-S028",
+      "catalogue_label": "DG18 canonical-state continuation",
+      "source_kind": "public_owner_record",
+      "public_urls": [
+        "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/215"
+      ],
+      "edition_or_subject": "Existing issue #215; captured state and body identity where available",
+      "actual_receiving_and_reading_scope": "Relevant complete governing clauses and binding continuations were received by the investigation; capture metadata is not timeless live authority.",
+      "scientific_use": "Actual owner, applicable predicates, accepted historical versus prospective scope and lawful continuation.",
+      "limitations": [
+        "An issue state/title, published proposal or hash is not product acceptance or a new operational grant."
+      ],
+      "public_treatment": "Original derived account and bibliographic/pinned-source links; no third-party full-text redistribution.",
+      "captured_identity": {
+        "received_at": "2026-12-06T12:39:09.636Z",
+        "issue_updated_at": "2026-12-04T04:47:24Z",
+        "captured_state": "open",
+        "body_sha256": "40dbebcc34083f49a49af13e5c6ab50ffe6fbf5a99395d9594926e4668fd09f1"
+      },
+      "dependence_group": "IMPLEMENTAUDIT-owner-records",
+      "used_by_evidence": [
+        "FH-E018"
+      ]
+    },
+    {
+      "source_id": "FH-S029",
+      "catalogue_label": "R0033 bounded cognitive-child qualification",
+      "source_kind": "public_owner_record",
+      "public_urls": [
+        "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/280"
+      ],
+      "edition_or_subject": "Existing issue #280; captured state and body identity where available",
+      "actual_receiving_and_reading_scope": "Relevant complete governing clauses and binding continuations were received by the investigation; capture metadata is not timeless live authority.",
+      "scientific_use": "Actual owner, applicable predicates, accepted historical versus prospective scope and lawful continuation.",
+      "limitations": [
+        "An issue state/title, published proposal or hash is not product acceptance or a new operational grant."
+      ],
+      "public_treatment": "Original derived account and bibliographic/pinned-source links; no third-party full-text redistribution.",
+      "captured_identity": {
+        "received_at": "2026-12-06T12:39:09.628Z",
+        "issue_updated_at": "2026-12-05T09:37:40Z",
+        "captured_state": "open",
+        "body_sha256": "dc9865fc0dd48e7539e019f4c7c841058d80629013c8ec228cbf6a1124c673ee"
+      },
+      "dependence_group": "IMPLEMENTAUDIT-owner-records",
+      "used_by_evidence": [
+        "FH-E016"
+      ]
+    },
+    {
+      "source_id": "FH-S030",
+      "catalogue_label": "Original conditional first-k merger development capsule",
+      "source_kind": "original_research_code_and_observation",
+      "public_urls": [],
+      "edition_or_subject": "Original selected code and result produced 6 December 2026; code SHA-256 cc2dd4f1ed240fdf3d08237894f856845689cfa74245ad93486de8a4ae9e1d13",
+      "actual_receiving_and_reading_scope": "Original code and exact selected deterministic result supplied by the constructive research lane; source hashes independently checked during public assembly. This assembly did not rerun the capsule.",
+      "scientific_use": "Reconstructible adequate incumbent, conditional algorithm, literal and differential oracles, adverse premise and finite comparison population.",
+      "limitations": [
+        "Exposed development fixtures, no held-out model trials, policy efficacy, novel algorithm, timing or peak-memory claim."
+      ],
+      "public_treatment": "Complete original code/result and public-oriented explanation included as local dossier members; no plugin source modification or repository-wide license decision.",
+      "members": [
+        {
+          "path": "constructive-evidence/README.md",
+          "bytes": 6202,
+          "sha256": "d91d9af23c345333516500afc70ea0bbc6ba71187929c3f3537f0522ed580eea"
+        },
+        {
+          "path": "constructive-evidence/merger_capsule.py",
+          "bytes": 10966,
+          "sha256": "cc2dd4f1ed240fdf3d08237894f856845689cfa74245ad93486de8a4ae9e1d13"
+        },
+        {
+          "path": "constructive-evidence/results.json",
+          "bytes": 4023,
+          "sha256": "5337524070e2fa5eae1d77b5ac0369ef7e8ed30d342bdce75ee09f8a6099e123"
+        }
+      ],
+      "explanation_derivative": {
+        "original_received_sha256": "a92b083ef8082ef439ac164a6bbc73e96439c068bbdc62cdf91cbb46acb8df7c",
+        "public_derivative_sha256": "d91d9af23c345333516500afc70ea0bbc6ba71187929c3f3537f0522ed580eea",
+        "changes": "Only public navigation, reproducible relative invocation, original-run wording and retention routes; code/result bytes and scientific claims unchanged."
+      },
+      "dependence_group": "one-original-exposed-development-capsule",
+      "used_by_evidence": [
+        "FH-E021",
+        "FH-E022",
+        "FH-E023",
+        "FH-E024",
+        "FH-E025",
+        "FH-E026",
+        "FH-E027",
+        "FH-E029"
+      ]
+    },
+    {
+      "source_id": "FH-S031",
+      "catalogue_label": "Complementary procedural-transfer research input",
+      "source_kind": "received_advisory_context",
+      "public_urls": [],
+      "edition_or_subject": "Owner-supplied complementary research receiving, 6 December 2026",
+      "actual_receiving_and_reading_scope": "Exact informational comment, advisory and review limitations received; no publication of those private inputs and no independent rerun of their scientific-source investigation.",
+      "scientific_use": "Separate current-context policy, protected custody and validated prior-experience transfer; preserve normal notes, a competent pointer comparator and induction-before-target exposure.",
+      "limitations": [
+        "No final IMKE or Freehand handback or prospective campaign is inferred from an advisory.",
+        "Its necessary scientific content is explained here with direct public bibliography; no private locator is needed to use the dossier."
+      ],
+      "public_treatment": "Original substantive public explanation in GENEALOGY.md, RESEARCH.md, INCORPORATION.md and claim records; raw private advisory, operational records and worker identities excluded.",
+      "dependence_group": "received-memory-inquiry-not-new-independent-study",
+      "used_by_evidence": [
+        "FH-E018",
+        "FH-E019",
+        "FH-E029"
+      ]
+    },
+    {
+      "source_id": "FH-S032",
+      "catalogue_label": "Sutton, The Bitter Lesson, as cited by Freehand",
+      "source_kind": "cited_only_historical_context",
+      "public_urls": [
+        "http://www.incompleteideas.net/IncIdeas/BitterLesson.html"
+      ],
+      "edition_or_subject": "2019 essay; Freehand reference 5",
+      "actual_receiving_and_reading_scope": "Freehand introduction and reference entry inspected; this dossier did not independently reread the essay.",
+      "scientific_use": "Document author-declared intellectual framing only.",
+      "limitations": [
+        "No fuller historical/empirical claim is inferred from the citation."
+      ],
+      "public_treatment": "Original derived account and bibliographic/pinned-source links; no third-party full-text redistribution.",
+      "dependence_group": "Freehand-author-framing",
+      "used_by_evidence": []
+    },
+    {
+      "source_id": "FH-S033",
+      "catalogue_label": "ReAct, as cited by Freehand",
+      "source_kind": "cited_only_historical_context",
+      "public_urls": [],
+      "edition_or_subject": "Shunyu Yao et al., ReAct: Synergizing Reasoning and Acting in Language Models, ICLR 2023; Freehand reference 6",
+      "actual_receiving_and_reading_scope": "Freehand common-loop description and reference entry inspected; no fresh independent ReAct review.",
+      "scientific_use": "Limited reported interface genealogy.",
+      "limitations": [
+        "No implementation equivalence or complete historical lineage is claimed."
+      ],
+      "public_treatment": "Original derived account and bibliographic/pinned-source links; no third-party full-text redistribution.",
+      "dependence_group": "Freehand-author-framing",
+      "used_by_evidence": []
+    }
+  ],
+  "review_and_acceptance": "Actual review subjects/findings belong to PUBLICATION_REVIEW.json; source enumeration does not self-accept the scientific or native claims."
+}

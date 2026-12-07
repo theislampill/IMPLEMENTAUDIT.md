@@ -576,6 +576,15 @@ limit. It cannot determine why an author edited packaged text.
 - Original contracts and the original117 manifest remain unchanged. Source
   regression checks grant no historical bank replay or original live-leaf credit;
   the corresponding live assertions remain separately unexecuted here.
+- CI819 exposed the commit-message wrapper after its current bank expanded from
+  28 to 55 cases. `CONTROLLED_TASK_COMMIT_MESSAGE_V1` still selects the authentic
+  `cbb616cc` 28-case wrapper through the supplemental specimen catalog; its
+  original program pin, data population and bounds remain unchanged. The finite
+  catalog census reads that same selected wrapper. Current qualification keeps
+  its separate 55-case bank. Fixture construction authenticates the retained
+  bytes; acquisition neither substitutes current bytes nor repairs a subject.
+  Controls prove the historical positive before refusing current-wrapper
+  substitution, and preserve specimen-integrity and wrong-selection refusals.
 
 ## G2-REPORT-SLOT-POPULATION
 

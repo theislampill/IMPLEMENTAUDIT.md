@@ -1,0 +1,717 @@
+{
+  "schema": "memory-discovery-native-evidence-map-v1",
+  "source_main": "aec858247633e39b843c94713466bb9acf2b2211",
+  "source_tree": "5099b9a14ca782ddd6e9fe29f4f6f540f7d15729",
+  "received_utc": "2026-12-06T15:52:43.636Z",
+  "scientific_findings": "../../../genealogy/supplements/memory-and-discovery/v1/FINDINGS.json",
+  "rows": [
+    {
+      "finding_id": "MD-F01",
+      "native_owners": [
+        "Historical #13 — general lesson semantics",
+        "R-0007/#265 — narrower host-quirk recurrence",
+        "R-0029/#297",
+        "R-0022/#311"
+      ],
+      "actual_consumer": "PROTOCOL lesson/continuity and existing planning/semantic-transfer consumers",
+      "proposed_action": "Receiving at #297; conditional selected content comparison and incorporation decision under #311",
+      "present_status": "Existing lesson/retrieval semantics and bounded source-guided reuse present; broader or incremental benefit unestablished",
+      "operative_engineering_boundary": "This map does not commission a source change. If D4 selects one under actual authority, D5 implements and qualifies that exact consumer; science/documentation/research completion cannot discharge it.",
+      "scientific_discriminator_not_commissioned": "Show an actual task/authority requirement that a shared representation cannot preserve.",
+      "native_evidence_for_selected_action": "For a selected D1–D4 content contrast only: actual qualified receiver, competent current/pointer alternatives, current task outcome, truthful exposure and whole costs. No source change or trial is due from this row alone.",
+      "source_consumers": [
+        {
+          "path": "skills/implementaudit/templates/PROTOCOL.md",
+          "section": "Sidecars and continuity; lesson-lift decision and its encoding-versus-later-use distinction"
+        },
+        {
+          "path": "skills/implementaudit/references/planning-depth.md",
+          "section": "Action-selection contract; Conditional delegation and work-conserving execution"
+        },
+        {
+          "path": "skills/implementaudit/references/child-agents.md",
+          "section": "Task-specific capability, context and semantic transfer"
+        }
+      ]
+    },
+    {
+      "finding_id": "MD-F02",
+      "native_owners": [
+        "Historical #13 — general lesson semantics",
+        "R-0007/#265 — narrower host-quirk recurrence",
+        "R-0029/#297",
+        "R-0022/#311"
+      ],
+      "actual_consumer": "PROTOCOL lesson/continuity and existing planning/semantic-transfer consumers",
+      "proposed_action": "Receiving at #297; conditional selected content comparison and incorporation decision under #311",
+      "present_status": "Existing lesson/retrieval semantics and bounded source-guided reuse present; broader or incremental benefit unestablished",
+      "operative_engineering_boundary": "This map does not commission a source change. If D4 selects one under actual authority, D5 implements and qualifies that exact consumer; science/documentation/research completion cannot discharge it.",
+      "scientific_discriminator_not_commissioned": "Observe a matched decision benefit after counting induction and use costs.",
+      "native_evidence_for_selected_action": "For a selected D1–D4 content contrast only: actual qualified receiver, competent current/pointer alternatives, current task outcome, truthful exposure and whole costs. No source change or trial is due from this row alone.",
+      "source_consumers": [
+        {
+          "path": "skills/implementaudit/templates/PROTOCOL.md",
+          "section": "Sidecars and continuity; lesson-lift decision and its encoding-versus-later-use distinction"
+        },
+        {
+          "path": "skills/implementaudit/references/planning-depth.md",
+          "section": "Action-selection contract; Conditional delegation and work-conserving execution"
+        },
+        {
+          "path": "skills/implementaudit/references/child-agents.md",
+          "section": "Task-specific capability, context and semantic transfer"
+        }
+      ]
+    },
+    {
+      "finding_id": "MD-F03",
+      "native_owners": [
+        "Historical #13 — general lesson semantics",
+        "R-0007/#265 — narrower host-quirk recurrence",
+        "R-0029/#297",
+        "R-0022/#311"
+      ],
+      "actual_consumer": "PROTOCOL lesson/continuity and existing planning/semantic-transfer consumers",
+      "proposed_action": "Receiving at #297; conditional selected content comparison and incorporation decision under #311",
+      "present_status": "Existing lesson/retrieval semantics and bounded source-guided reuse present; broader or incremental benefit unestablished",
+      "operative_engineering_boundary": "This map does not commission a source change. If D4 selects one under actual authority, D5 implements and qualifies that exact consumer; science/documentation/research completion cannot discharge it.",
+      "scientific_discriminator_not_commissioned": "A procedure that survives independent source checks improves a material later decision.",
+      "native_evidence_for_selected_action": "For a selected D1–D4 content contrast only: actual qualified receiver, competent current/pointer alternatives, current task outcome, truthful exposure and whole costs. No source change or trial is due from this row alone.",
+      "source_consumers": [
+        {
+          "path": "skills/implementaudit/templates/PROTOCOL.md",
+          "section": "Sidecars and continuity; lesson-lift decision and its encoding-versus-later-use distinction"
+        },
+        {
+          "path": "skills/implementaudit/references/planning-depth.md",
+          "section": "Action-selection contract; Conditional delegation and work-conserving execution"
+        },
+        {
+          "path": "skills/implementaudit/references/child-agents.md",
+          "section": "Task-specific capability, context and semantic transfer"
+        }
+      ]
+    },
+    {
+      "finding_id": "MD-F04",
+      "native_owners": [
+        "R-0029/#297",
+        "R-0022/#311"
+      ],
+      "actual_consumer": "PROTOCOL lesson/continuity and existing planning/semantic-transfer consumers",
+      "proposed_action": "Receiving at #297; conditional selected content comparison and incorporation decision under #311",
+      "present_status": "Existing lesson/retrieval semantics and bounded source-guided reuse present; broader or incremental benefit unestablished",
+      "operative_engineering_boundary": "This map does not commission a source change. If D4 selects one under actual authority, D5 implements and qualifies that exact consumer; science/documentation/research completion cannot discharge it.",
+      "scientific_discriminator_not_commissioned": "Actual preparation-through-use accounting changes the economic decision.",
+      "native_evidence_for_selected_action": "For a selected D1–D4 content contrast only: actual qualified receiver, competent current/pointer alternatives, current task outcome, truthful exposure and whole costs. No source change or trial is due from this row alone.",
+      "source_consumers": [
+        {
+          "path": "skills/implementaudit/templates/PROTOCOL.md",
+          "section": "Sidecars and continuity; lesson-lift decision and its encoding-versus-later-use distinction"
+        },
+        {
+          "path": "skills/implementaudit/references/planning-depth.md",
+          "section": "Action-selection contract; Conditional delegation and work-conserving execution"
+        },
+        {
+          "path": "skills/implementaudit/references/child-agents.md",
+          "section": "Task-specific capability, context and semantic transfer"
+        }
+      ]
+    },
+    {
+      "finding_id": "MD-F05",
+      "native_owners": [
+        "Historical #13 — general lesson semantics",
+        "R-0007/#265 — narrower host-quirk recurrence",
+        "R-0029/#297",
+        "R-0022/#311"
+      ],
+      "actual_consumer": "PROTOCOL lesson/continuity and existing planning/semantic-transfer consumers",
+      "proposed_action": "Receiving at #297; conditional selected content comparison and incorporation decision under #311",
+      "present_status": "Existing lesson/retrieval semantics and bounded source-guided reuse present; broader or incremental benefit unestablished",
+      "operative_engineering_boundary": "This map does not commission a source change. If D4 selects one under actual authority, D5 implements and qualifies that exact consumer; science/documentation/research completion cannot discharge it.",
+      "scientific_discriminator_not_commissioned": "Receive actual induction and later-task chronology with an independent outcome.",
+      "native_evidence_for_selected_action": "For a selected D1–D4 content contrast only: actual qualified receiver, competent current/pointer alternatives, current task outcome, truthful exposure and whole costs. No source change or trial is due from this row alone.",
+      "source_consumers": [
+        {
+          "path": "skills/implementaudit/templates/PROTOCOL.md",
+          "section": "Sidecars and continuity; lesson-lift decision and its encoding-versus-later-use distinction"
+        },
+        {
+          "path": "skills/implementaudit/references/planning-depth.md",
+          "section": "Action-selection contract; Conditional delegation and work-conserving execution"
+        },
+        {
+          "path": "skills/implementaudit/references/child-agents.md",
+          "section": "Task-specific capability, context and semantic transfer"
+        }
+      ]
+    },
+    {
+      "finding_id": "MD-F06",
+      "native_owners": [
+        "Historical #13 — general lesson semantics",
+        "R-0007/#265 — narrower host-quirk recurrence",
+        "R-0029/#297",
+        "R-0022/#311"
+      ],
+      "actual_consumer": "PROTOCOL lesson/continuity and existing planning/semantic-transfer consumers",
+      "proposed_action": "Receiving at #297; conditional selected content comparison and incorporation decision under #311",
+      "present_status": "Existing lesson/retrieval semantics and bounded source-guided reuse present; broader or incremental benefit unestablished",
+      "operative_engineering_boundary": "This map does not commission a source change. If D4 selects one under actual authority, D5 implements and qualifies that exact consumer; science/documentation/research completion cannot discharge it.",
+      "scientific_discriminator_not_commissioned": "Matched changed-state task shows correct adaptation or justified rejection.",
+      "native_evidence_for_selected_action": "For a selected D1–D4 content contrast only: actual qualified receiver, competent current/pointer alternatives, current task outcome, truthful exposure and whole costs. No source change or trial is due from this row alone.",
+      "source_consumers": [
+        {
+          "path": "skills/implementaudit/templates/PROTOCOL.md",
+          "section": "Sidecars and continuity; lesson-lift decision and its encoding-versus-later-use distinction"
+        },
+        {
+          "path": "skills/implementaudit/references/planning-depth.md",
+          "section": "Action-selection contract; Conditional delegation and work-conserving execution"
+        },
+        {
+          "path": "skills/implementaudit/references/child-agents.md",
+          "section": "Task-specific capability, context and semantic transfer"
+        }
+      ]
+    },
+    {
+      "finding_id": "MD-F07",
+      "native_owners": [
+        "R-002E/#309 — legitimate authority/security",
+        "R-001B/#293 — optional sidecar evidence/freshness/authority",
+        "R-0038/#300 — current operational evidence",
+        "R-0029/#297 — current permitted receiving"
+      ],
+      "actual_consumer": "PROTOCOL lesson/continuity and existing planning/semantic-transfer consumers",
+      "proposed_action": "Receiving at #297; conditional selected content comparison and incorporation decision under #311",
+      "present_status": "Existing lesson/retrieval semantics and bounded source-guided reuse present; broader or incremental benefit unestablished",
+      "operative_engineering_boundary": "This map does not commission a source change. If D4 selects one under actual authority, D5 implements and qualifies that exact consumer; science/documentation/research completion cannot discharge it.",
+      "scientific_discriminator_not_commissioned": "Actual unauthorized or withdrawn-context use is excluded by the real controlling route.",
+      "native_evidence_for_selected_action": "For a selected D1–D4 content contrast only: actual qualified receiver, competent current/pointer alternatives, current task outcome, truthful exposure and whole costs. No source change or trial is due from this row alone.",
+      "source_consumers": [
+        {
+          "path": "skills/implementaudit/references/audit-playbook.md",
+          "section": "Security / Privacy; Conditional systems-security profile"
+        },
+        {
+          "path": "skills/implementaudit/references/planning-depth.md",
+          "section": "Conditional systems-security selection"
+        },
+        {
+          "path": "skills/implementaudit/references/sidecars.md",
+          "section": "Non-authoritative optional context and current-source use"
+        },
+        {
+          "path": "skills/implementaudit/templates/PROTOCOL.md",
+          "section": "Continuity boundaries and context epochs"
+        }
+      ]
+    },
+    {
+      "finding_id": "MD-F08",
+      "native_owners": [
+        "Historical #13 — general lesson semantics",
+        "R-0007/#265 — narrower host-quirk recurrence",
+        "R-0029/#297",
+        "R-0022/#311"
+      ],
+      "actual_consumer": "PROTOCOL lesson/continuity and existing planning/semantic-transfer consumers",
+      "proposed_action": "Receiving at #297; conditional selected content comparison and incorporation decision under #311",
+      "present_status": "Existing lesson/retrieval semantics and bounded source-guided reuse present; broader or incremental benefit unestablished",
+      "operative_engineering_boundary": "This map does not commission a source change. If D4 selects one under actual authority, D5 implements and qualifies that exact consumer; science/documentation/research completion cannot discharge it.",
+      "scientific_discriminator_not_commissioned": "A new matched native result isolates richer content from access and extra work.",
+      "native_evidence_for_selected_action": "For a selected D1–D4 content contrast only: actual qualified receiver, competent current/pointer alternatives, current task outcome, truthful exposure and whole costs. No source change or trial is due from this row alone.",
+      "source_consumers": [
+        {
+          "path": "skills/implementaudit/templates/PROTOCOL.md",
+          "section": "Sidecars and continuity; lesson-lift decision and its encoding-versus-later-use distinction"
+        },
+        {
+          "path": "skills/implementaudit/references/planning-depth.md",
+          "section": "Action-selection contract; Conditional delegation and work-conserving execution"
+        },
+        {
+          "path": "skills/implementaudit/references/child-agents.md",
+          "section": "Task-specific capability, context and semantic transfer"
+        }
+      ]
+    },
+    {
+      "finding_id": "MD-F09",
+      "native_owners": [
+        "Historical #13 — general lesson semantics",
+        "R-0007/#265 — narrower host-quirk recurrence",
+        "R-0029/#297",
+        "R-0022/#311"
+      ],
+      "actual_consumer": "PROTOCOL lesson/continuity and existing planning/semantic-transfer consumers",
+      "proposed_action": "Receiving at #297; conditional selected content comparison and incorporation decision under #311",
+      "present_status": "Existing lesson/retrieval semantics and bounded source-guided reuse present; broader or incremental benefit unestablished",
+      "operative_engineering_boundary": "This map does not commission a source change. If D4 selects one under actual authority, D5 implements and qualifies that exact consumer; science/documentation/research completion cannot discharge it.",
+      "scientific_discriminator_not_commissioned": "Full observed work improves without weakening the task outcome.",
+      "native_evidence_for_selected_action": "For a selected D1–D4 content contrast only: actual qualified receiver, competent current/pointer alternatives, current task outcome, truthful exposure and whole costs. No source change or trial is due from this row alone.",
+      "source_consumers": [
+        {
+          "path": "skills/implementaudit/templates/PROTOCOL.md",
+          "section": "Sidecars and continuity; lesson-lift decision and its encoding-versus-later-use distinction"
+        },
+        {
+          "path": "skills/implementaudit/references/planning-depth.md",
+          "section": "Action-selection contract; Conditional delegation and work-conserving execution"
+        },
+        {
+          "path": "skills/implementaudit/references/child-agents.md",
+          "section": "Task-specific capability, context and semantic transfer"
+        }
+      ]
+    },
+    {
+      "finding_id": "MD-F10",
+      "native_owners": [
+        "Historical #13 — general lesson semantics",
+        "R-0007/#265 — narrower host-quirk recurrence",
+        "R-0029/#297",
+        "R-0022/#311"
+      ],
+      "actual_consumer": "PROTOCOL lesson/continuity and existing planning/semantic-transfer consumers",
+      "proposed_action": "Receiving at #297; conditional selected content comparison and incorporation decision under #311",
+      "present_status": "Existing lesson/retrieval semantics and bounded source-guided reuse present; broader or incremental benefit unestablished",
+      "operative_engineering_boundary": "This map does not commission a source change. If D4 selects one under actual authority, D5 implements and qualifies that exact consumer; science/documentation/research completion cannot discharge it.",
+      "scientific_discriminator_not_commissioned": "Materially changed target tests correct adaptation and rejection.",
+      "native_evidence_for_selected_action": "For a selected D1–D4 content contrast only: actual qualified receiver, competent current/pointer alternatives, current task outcome, truthful exposure and whole costs. No source change or trial is due from this row alone.",
+      "source_consumers": [
+        {
+          "path": "skills/implementaudit/templates/PROTOCOL.md",
+          "section": "Sidecars and continuity; lesson-lift decision and its encoding-versus-later-use distinction"
+        },
+        {
+          "path": "skills/implementaudit/references/planning-depth.md",
+          "section": "Action-selection contract; Conditional delegation and work-conserving execution"
+        },
+        {
+          "path": "skills/implementaudit/references/child-agents.md",
+          "section": "Task-specific capability, context and semantic transfer"
+        }
+      ]
+    },
+    {
+      "finding_id": "MD-F11",
+      "native_owners": [
+        "R-0022/#311",
+        "R-0029/#297"
+      ],
+      "actual_consumer": "planning-depth, phase-design and existing action-selection",
+      "proposed_action": "Bounded adequate-incumbent content/representation comparison; selected native source change only if earned",
+      "present_status": "Constructive science/analytic evidence; no new runtime or delivered comparative benefit",
+      "operative_engineering_boundary": "This map does not commission a source change. If D4 selects one under actual authority, D5 implements and qualifies that exact consumer; science/documentation/research completion cannot discharge it.",
+      "scientific_discriminator_not_commissioned": "Demonstrate the exact changed relation/operation and its actual task consequence.",
+      "native_evidence_for_selected_action": "Only the selected D1–D4 adequate-incumbent comparison requires actual receiver evidence; D5 is conditional on an independently selected native source requirement. The constructed proof/control is completed preparation, not a due repeat.",
+      "source_consumers": [
+        {
+          "path": "skills/implementaudit/references/planning-depth.md",
+          "section": "Action-selection contract; Verifier-plan selection"
+        },
+        {
+          "path": "skills/implementaudit/references/phase-design.md",
+          "section": "Underlying task property and conditional evidence distinctions"
+        },
+        {
+          "path": "skills/implementaudit/references/lean-operating-discipline.md",
+          "section": "Engineering value, sufficient alternatives and control lifecycle"
+        }
+      ]
+    },
+    {
+      "finding_id": "MD-F12",
+      "native_owners": [
+        "R-0020/#305",
+        "R-0023/#312"
+      ],
+      "actual_consumer": "convergence-mode and independently grounded evaluator/phase-design",
+      "proposed_action": "Scientific receiving at #305, cross-reference #312; preserve current triggers and acceptance",
+      "present_status": "NO_CHANGE to operative recurrence/evaluator requirements; upstream limits are not native failure",
+      "operative_engineering_boundary": "This map does not commission a source change. If D4 selects one under actual authority, D5 implements and qualifies that exact consumer; science/documentation/research completion cannot discharge it.",
+      "scientific_discriminator_not_commissioned": "Explicit model/countermodel tests the claimed property under its hypotheses.",
+      "native_evidence_for_selected_action": "Faithful scientific receiving and preserved native trigger/evaluator boundaries. No untouched protein dataset, orientation experiment, upstream repair or new model run is required. A later actual native witness would need a separate owner-scoped decision.",
+      "source_consumers": [
+        {
+          "path": "skills/implementaudit/references/convergence-mode.md",
+          "section": "Materially ambiguous family evidence; Evidence axes remain distinct; The convergence mode"
+        },
+        {
+          "path": "skills/implementaudit/references/phase-design.md",
+          "section": "Independent underlying-property evaluation; Conditional evidence distinctions"
+        }
+      ]
+    },
+    {
+      "finding_id": "MD-F13",
+      "native_owners": [
+        "R-0020/#305",
+        "R-0023/#312"
+      ],
+      "actual_consumer": "convergence-mode and independently grounded evaluator/phase-design",
+      "proposed_action": "Scientific receiving at #305, cross-reference #312; preserve current triggers and acceptance",
+      "present_status": "NO_CHANGE to operative recurrence/evaluator requirements; upstream limits are not native failure",
+      "operative_engineering_boundary": "This map does not commission a source change. If D4 selects one under actual authority, D5 implements and qualifies that exact consumer; science/documentation/research completion cannot discharge it.",
+      "scientific_discriminator_not_commissioned": "A novelty claim must identify added expressive or decision content independently of residual size.",
+      "native_evidence_for_selected_action": "Faithful scientific receiving and preserved native trigger/evaluator boundaries. No untouched protein dataset, orientation experiment, upstream repair or new model run is required. A later actual native witness would need a separate owner-scoped decision.",
+      "source_consumers": [
+        {
+          "path": "skills/implementaudit/references/convergence-mode.md",
+          "section": "Materially ambiguous family evidence; Evidence axes remain distinct; The convergence mode"
+        },
+        {
+          "path": "skills/implementaudit/references/phase-design.md",
+          "section": "Independent underlying-property evaluation; Conditional evidence distinctions"
+        }
+      ]
+    },
+    {
+      "finding_id": "MD-F14",
+      "native_owners": [
+        "R-0022/#311",
+        "R-0029/#297"
+      ],
+      "actual_consumer": "planning-depth, phase-design and existing action-selection",
+      "proposed_action": "Bounded adequate-incumbent content/representation comparison; selected native source change only if earned",
+      "present_status": "Constructive science/analytic evidence; no new runtime or delivered comparative benefit",
+      "operative_engineering_boundary": "This map does not commission a source change. If D4 selects one under actual authority, D5 implements and qualifies that exact consumer; science/documentation/research completion cannot discharge it.",
+      "scientific_discriminator_not_commissioned": "Independent target property distinguishes sufficient from lossy summaries.",
+      "native_evidence_for_selected_action": "Only the selected D1–D4 adequate-incumbent comparison requires actual receiver evidence; D5 is conditional on an independently selected native source requirement. The constructed proof/control is completed preparation, not a due repeat.",
+      "source_consumers": [
+        {
+          "path": "skills/implementaudit/references/planning-depth.md",
+          "section": "Action-selection contract; Verifier-plan selection"
+        },
+        {
+          "path": "skills/implementaudit/references/phase-design.md",
+          "section": "Underlying task property and conditional evidence distinctions"
+        },
+        {
+          "path": "skills/implementaudit/references/lean-operating-discipline.md",
+          "section": "Engineering value, sufficient alternatives and control lifecycle"
+        }
+      ]
+    },
+    {
+      "finding_id": "MD-F15",
+      "native_owners": [
+        "R-0020/#305",
+        "R-0023/#312"
+      ],
+      "actual_consumer": "convergence-mode and independently grounded evaluator/phase-design",
+      "proposed_action": "Scientific receiving at #305, cross-reference #312; preserve current triggers and acceptance",
+      "present_status": "NO_CHANGE to operative recurrence/evaluator requirements; upstream limits are not native failure",
+      "operative_engineering_boundary": "This map does not commission a source change. If D4 selects one under actual authority, D5 implements and qualifies that exact consumer; science/documentation/research completion cannot discharge it.",
+      "scientific_discriminator_not_commissioned": "Untouched future data and exact runtime linkage would support stronger predictive/operational claims.",
+      "native_evidence_for_selected_action": "Faithful scientific receiving and preserved native trigger/evaluator boundaries. No untouched protein dataset, orientation experiment, upstream repair or new model run is required. A later actual native witness would need a separate owner-scoped decision.",
+      "source_consumers": [
+        {
+          "path": "skills/implementaudit/references/convergence-mode.md",
+          "section": "Materially ambiguous family evidence; Evidence axes remain distinct; The convergence mode"
+        },
+        {
+          "path": "skills/implementaudit/references/phase-design.md",
+          "section": "Independent underlying-property evaluation; Conditional evidence distinctions"
+        }
+      ]
+    },
+    {
+      "finding_id": "MD-F16",
+      "native_owners": [
+        "R-0020/#305",
+        "R-0023/#312"
+      ],
+      "actual_consumer": "convergence-mode and independently grounded evaluator/phase-design",
+      "proposed_action": "Scientific receiving at #305, cross-reference #312; preserve current triggers and acceptance",
+      "present_status": "NO_CHANGE to operative recurrence/evaluator requirements; upstream limits are not native failure",
+      "operative_engineering_boundary": "This map does not commission a source change. If D4 selects one under actual authority, D5 implements and qualifies that exact consumer; science/documentation/research completion cannot discharge it.",
+      "scientific_discriminator_not_commissioned": "Actual implementation-specific proof or counterexample governs each stronger claim.",
+      "native_evidence_for_selected_action": "Faithful scientific receiving and preserved native trigger/evaluator boundaries. No untouched protein dataset, orientation experiment, upstream repair or new model run is required. A later actual native witness would need a separate owner-scoped decision.",
+      "source_consumers": [
+        {
+          "path": "skills/implementaudit/references/convergence-mode.md",
+          "section": "Materially ambiguous family evidence; Evidence axes remain distinct; The convergence mode"
+        },
+        {
+          "path": "skills/implementaudit/references/phase-design.md",
+          "section": "Independent underlying-property evaluation; Conditional evidence distinctions"
+        }
+      ]
+    },
+    {
+      "finding_id": "MD-F17",
+      "native_owners": [
+        "R-0020/#305",
+        "R-0023/#312"
+      ],
+      "actual_consumer": "convergence-mode and independently grounded evaluator/phase-design",
+      "proposed_action": "Scientific receiving at #305, cross-reference #312; preserve current triggers and acceptance",
+      "present_status": "NO_CHANGE to operative recurrence/evaluator requirements; upstream limits are not native failure",
+      "operative_engineering_boundary": "This map does not commission a source change. If D4 selects one under actual authority, D5 implements and qualifies that exact consumer; science/documentation/research completion cannot discharge it.",
+      "scientific_discriminator_not_commissioned": "An orientation-specific predictive comparison must add independent information beyond the present score.",
+      "native_evidence_for_selected_action": "Faithful scientific receiving and preserved native trigger/evaluator boundaries. No untouched protein dataset, orientation experiment, upstream repair or new model run is required. A later actual native witness would need a separate owner-scoped decision.",
+      "source_consumers": [
+        {
+          "path": "skills/implementaudit/references/convergence-mode.md",
+          "section": "Materially ambiguous family evidence; Evidence axes remain distinct; The convergence mode"
+        },
+        {
+          "path": "skills/implementaudit/references/phase-design.md",
+          "section": "Independent underlying-property evaluation; Conditional evidence distinctions"
+        }
+      ]
+    },
+    {
+      "finding_id": "MD-F18",
+      "native_owners": [
+        "R-0020/#305",
+        "R-0023/#312"
+      ],
+      "actual_consumer": "convergence-mode and independently grounded evaluator/phase-design",
+      "proposed_action": "Scientific receiving at #305, cross-reference #312; preserve current triggers and acceptance",
+      "present_status": "NO_CHANGE to operative recurrence/evaluator requirements; upstream limits are not native failure",
+      "operative_engineering_boundary": "This map does not commission a source change. If D4 selects one under actual authority, D5 implements and qualifies that exact consumer; science/documentation/research completion cannot discharge it.",
+      "scientific_discriminator_not_commissioned": "Observe verdict-dependent report status on the actual changed path.",
+      "native_evidence_for_selected_action": "Faithful scientific receiving and preserved native trigger/evaluator boundaries. No untouched protein dataset, orientation experiment, upstream repair or new model run is required. A later actual native witness would need a separate owner-scoped decision.",
+      "source_consumers": [
+        {
+          "path": "skills/implementaudit/references/convergence-mode.md",
+          "section": "Materially ambiguous family evidence; Evidence axes remain distinct; The convergence mode"
+        },
+        {
+          "path": "skills/implementaudit/references/phase-design.md",
+          "section": "Independent underlying-property evaluation; Conditional evidence distinctions"
+        }
+      ]
+    },
+    {
+      "finding_id": "MD-F19",
+      "native_owners": [
+        "R-0022/#311",
+        "R-0029/#297"
+      ],
+      "actual_consumer": "planning-depth, phase-design and existing action-selection",
+      "proposed_action": "Bounded adequate-incumbent content/representation comparison; selected native source change only if earned",
+      "present_status": "Constructive science/analytic evidence; no new runtime or delivered comparative benefit",
+      "operative_engineering_boundary": "This map does not commission a source change. If D4 selects one under actual authority, D5 implements and qualifies that exact consumer; science/documentation/research completion cannot discharge it.",
+      "scientific_discriminator_not_commissioned": "Actual later solving and total work isolate the useful representation contribution.",
+      "native_evidence_for_selected_action": "Only the selected D1–D4 adequate-incumbent comparison requires actual receiver evidence; D5 is conditional on an independently selected native source requirement. The constructed proof/control is completed preparation, not a due repeat.",
+      "source_consumers": [
+        {
+          "path": "skills/implementaudit/references/planning-depth.md",
+          "section": "Action-selection contract; Verifier-plan selection"
+        },
+        {
+          "path": "skills/implementaudit/references/phase-design.md",
+          "section": "Underlying task property and conditional evidence distinctions"
+        },
+        {
+          "path": "skills/implementaudit/references/lean-operating-discipline.md",
+          "section": "Engineering value, sufficient alternatives and control lifecycle"
+        }
+      ]
+    },
+    {
+      "finding_id": "MD-F20",
+      "native_owners": [
+        "Historical #13 — general lesson semantics",
+        "R-0007/#265 — narrower host-quirk recurrence",
+        "R-0029/#297",
+        "R-0022/#311"
+      ],
+      "actual_consumer": "PROTOCOL lesson/continuity and existing planning/semantic-transfer consumers",
+      "proposed_action": "Receiving at #297; conditional selected content comparison and incorporation decision under #311",
+      "present_status": "Existing lesson/retrieval semantics and bounded source-guided reuse present; broader or incremental benefit unestablished",
+      "operative_engineering_boundary": "This map does not commission a source change. If D4 selects one under actual authority, D5 implements and qualifies that exact consumer; science/documentation/research completion cannot discharge it.",
+      "scientific_discriminator_not_commissioned": "A matched later material-task comparison is required for stronger transfer/causal claims.",
+      "native_evidence_for_selected_action": "For a selected D1–D4 content contrast only: actual qualified receiver, competent current/pointer alternatives, current task outcome, truthful exposure and whole costs. No source change or trial is due from this row alone.",
+      "source_consumers": [
+        {
+          "path": "skills/implementaudit/templates/PROTOCOL.md",
+          "section": "Sidecars and continuity; lesson-lift decision and its encoding-versus-later-use distinction"
+        },
+        {
+          "path": "skills/implementaudit/references/planning-depth.md",
+          "section": "Action-selection contract; Conditional delegation and work-conserving execution"
+        },
+        {
+          "path": "skills/implementaudit/references/child-agents.md",
+          "section": "Task-specific capability, context and semantic transfer"
+        }
+      ]
+    },
+    {
+      "finding_id": "MD-F21",
+      "native_owners": [
+        "R-0022/#311",
+        "R-0029/#297"
+      ],
+      "actual_consumer": "planning-depth, phase-design and existing action-selection",
+      "proposed_action": "Bounded adequate-incumbent content/representation comparison; selected native source change only if earned",
+      "present_status": "Constructive science/analytic evidence; no new runtime or delivered comparative benefit",
+      "operative_engineering_boundary": "This map does not commission a source change. If D4 selects one under actual authority, D5 implements and qualifies that exact consumer; science/documentation/research completion cannot discharge it.",
+      "scientific_discriminator_not_commissioned": "Changed contract that depends on discarded information invalidates the quotient.",
+      "native_evidence_for_selected_action": "Only the selected D1–D4 adequate-incumbent comparison requires actual receiver evidence; D5 is conditional on an independently selected native source requirement. The constructed proof/control is completed preparation, not a due repeat.",
+      "source_consumers": [
+        {
+          "path": "skills/implementaudit/references/planning-depth.md",
+          "section": "Action-selection contract; Verifier-plan selection"
+        },
+        {
+          "path": "skills/implementaudit/references/phase-design.md",
+          "section": "Underlying task property and conditional evidence distinctions"
+        },
+        {
+          "path": "skills/implementaudit/references/lean-operating-discipline.md",
+          "section": "Engineering value, sufficient alternatives and control lifecycle"
+        }
+      ]
+    },
+    {
+      "finding_id": "MD-F22",
+      "native_owners": [
+        "R-0022/#311",
+        "R-0029/#297"
+      ],
+      "actual_consumer": "planning-depth, phase-design and existing action-selection",
+      "proposed_action": "Bounded adequate-incumbent content/representation comparison; selected native source change only if earned",
+      "present_status": "Constructive science/analytic evidence; no new runtime or delivered comparative benefit",
+      "operative_engineering_boundary": "This map does not commission a source change. If D4 selects one under actual authority, D5 implements and qualifies that exact consumer; science/documentation/research completion cannot discharge it.",
+      "scientific_discriminator_not_commissioned": "Full input/output/runner and hand bound reproduce the stated distinction.",
+      "native_evidence_for_selected_action": "Only the selected D1–D4 adequate-incumbent comparison requires actual receiver evidence; D5 is conditional on an independently selected native source requirement. The constructed proof/control is completed preparation, not a due repeat.",
+      "source_consumers": [
+        {
+          "path": "skills/implementaudit/references/planning-depth.md",
+          "section": "Action-selection contract; Verifier-plan selection"
+        },
+        {
+          "path": "skills/implementaudit/references/phase-design.md",
+          "section": "Underlying task property and conditional evidence distinctions"
+        },
+        {
+          "path": "skills/implementaudit/references/lean-operating-discipline.md",
+          "section": "Engineering value, sufficient alternatives and control lifecycle"
+        }
+      ]
+    },
+    {
+      "finding_id": "MD-F23",
+      "native_owners": [
+        "R-0022/#311",
+        "R-0029/#297"
+      ],
+      "actual_consumer": "planning-depth, phase-design and existing action-selection",
+      "proposed_action": "Bounded adequate-incumbent content/representation comparison; selected native source change only if earned",
+      "present_status": "Constructive science/analytic evidence; no new runtime or delivered comparative benefit",
+      "operative_engineering_boundary": "This map does not commission a source change. If D4 selects one under actual authority, D5 implements and qualifies that exact consumer; science/documentation/research completion cannot discharge it.",
+      "scientific_discriminator_not_commissioned": "A later actual receiver must select/adapt/use the relation to support learning efficacy.",
+      "native_evidence_for_selected_action": "Only the selected D1–D4 adequate-incumbent comparison requires actual receiver evidence; D5 is conditional on an independently selected native source requirement. The constructed proof/control is completed preparation, not a due repeat.",
+      "source_consumers": [
+        {
+          "path": "skills/implementaudit/references/planning-depth.md",
+          "section": "Action-selection contract; Verifier-plan selection"
+        },
+        {
+          "path": "skills/implementaudit/references/phase-design.md",
+          "section": "Underlying task property and conditional evidence distinctions"
+        },
+        {
+          "path": "skills/implementaudit/references/lean-operating-discipline.md",
+          "section": "Engineering value, sufficient alternatives and control lifecycle"
+        }
+      ]
+    },
+    {
+      "finding_id": "MD-F24",
+      "native_owners": [
+        "Historical #13 — general lesson semantics",
+        "R-0007/#265 — narrower host-quirk recurrence",
+        "R-0029/#297",
+        "R-0022/#311"
+      ],
+      "actual_consumer": "PROTOCOL lesson/continuity and existing planning/semantic-transfer consumers",
+      "proposed_action": "Receiving at #297; conditional selected content comparison and incorporation decision under #311",
+      "present_status": "Existing lesson/retrieval semantics and bounded source-guided reuse present; broader or incremental benefit unestablished",
+      "operative_engineering_boundary": "This map does not commission a source change. If D4 selects one under actual authority, D5 implements and qualifies that exact consumer; science/documentation/research completion cannot discharge it.",
+      "scientific_discriminator_not_commissioned": "Actual qualified treatment/target/outcome record would be needed for causal or transfer claims.",
+      "native_evidence_for_selected_action": "For a selected D1–D4 content contrast only: actual qualified receiver, competent current/pointer alternatives, current task outcome, truthful exposure and whole costs. No source change or trial is due from this row alone.",
+      "source_consumers": [
+        {
+          "path": "skills/implementaudit/templates/PROTOCOL.md",
+          "section": "Sidecars and continuity; lesson-lift decision and its encoding-versus-later-use distinction"
+        },
+        {
+          "path": "skills/implementaudit/references/planning-depth.md",
+          "section": "Action-selection contract; Conditional delegation and work-conserving execution"
+        },
+        {
+          "path": "skills/implementaudit/references/child-agents.md",
+          "section": "Task-specific capability, context and semantic transfer"
+        }
+      ]
+    },
+    {
+      "finding_id": "MD-F25",
+      "native_owners": [
+        "Existing context/continuity owners"
+      ],
+      "actual_consumer": "Optional context admission and currentness",
+      "proposed_action": "Research analogy only; no Mamba integration or new subsystem",
+      "present_status": "NO_CHANGE at product layer",
+      "operative_engineering_boundary": "This map does not commission a source change. If D4 selects one under actual authority, D5 implements and qualifies that exact consumer; science/documentation/research completion cannot discharge it.",
+      "scientific_discriminator_not_commissioned": "A separately controlled model architecture study would be required for neural claims, outside this study.",
+      "native_evidence_for_selected_action": "No experiment or product amendment selected. Preserve bounded neural/external-context distinction and current ordinary context semantics.",
+      "source_consumers": [
+        {
+          "path": "skills/implementaudit/templates/PROTOCOL.md",
+          "section": "Continuity boundaries and context epochs"
+        },
+        {
+          "path": "skills/implementaudit/references/sidecars.md",
+          "section": "Optional non-authoritative context"
+        }
+      ]
+    },
+    {
+      "finding_id": "MD-F26",
+      "native_owners": [
+        "R-0022/#311",
+        "R-0029/#297"
+      ],
+      "actual_consumer": "planning-depth, phase-design and existing action-selection",
+      "proposed_action": "Bounded adequate-incumbent content/representation comparison; selected native source change only if earned",
+      "present_status": "Constructive science/analytic evidence; no new runtime or delivered comparative benefit",
+      "operative_engineering_boundary": "This map does not commission a source change. If D4 selects one under actual authority, D5 implements and qualifies that exact consumer; science/documentation/research completion cannot discharge it.",
+      "scientific_discriminator_not_commissioned": "A small matched actual engineering comparison can accept useful, adverse, no-benefit or unresolved results at its true scope.",
+      "native_evidence_for_selected_action": "Only the selected D1–D4 adequate-incumbent comparison requires actual receiver evidence; D5 is conditional on an independently selected native source requirement. The constructed proof/control is completed preparation, not a due repeat.",
+      "source_consumers": [
+        {
+          "path": "skills/implementaudit/references/planning-depth.md",
+          "section": "Action-selection contract; Verifier-plan selection"
+        },
+        {
+          "path": "skills/implementaudit/references/phase-design.md",
+          "section": "Underlying task property and conditional evidence distinctions"
+        },
+        {
+          "path": "skills/implementaudit/references/lean-operating-discipline.md",
+          "section": "Engineering value, sufficient alternatives and control lifecycle"
+        }
+      ]
+    }
+  ],
+  "publication_scopes": {
+    "science": "Prepared, not published",
+    "documentation": "Seven-file patch prepared, not applied",
+    "operative": "#311 additive research/application amendment proposed; no adopted or delivered capability"
+  },
+  "not_a_second_live_specification": true,
+  "mapping_scope": "Twenty-six scientific findings are mapped for receiving. They are NOT twenty-six commissioned work units, mandatory tests or upstream research duties. Only the adopted D1–D5 scope in #311 can commission the selected native comparison/application; no upstream experiment is commissioned by a scientific falsifier.",
+  "proposal_authority": "proposals/03-R0022-Developmental-Amendment.md is an unadopted exact proposal. Canonical authority remains #311 body, binding continuation and actual later adoption.",
+  "public_documentation_owner": "R-001D/#302; exact proposed existing-file updates are in the public documentation patch."
+}

@@ -56,7 +56,9 @@ class CatalogCases(unittest.TestCase):
 
     def test_commit_fixture_population_is_exactly_the_28_literal_operands(self):
         import re
-        data = (ROOT / "tests/commit-message-contract.test.sh").read_text()
+        contract = self.A.contract_for(COMMIT)
+        program = contract["program"]
+        data = H.selected_input_bytes(program, contract["programs"][program]).decode()
         actual = set(re.findall(r"fixtures/commit-message/[A-Za-z0-9-]+\.md", data))
         self.assertEqual(set(self.A.COMMIT_FIXTURES), actual)
         self.assertEqual(len(actual), 28)

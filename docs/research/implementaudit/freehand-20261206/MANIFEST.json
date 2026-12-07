@@ -1,0 +1,142 @@
+{
+  "record_kind": "freehand_publication_candidate_manifest",
+  "format_version": 1,
+  "prepared_date": "2026-12-06",
+  "status": "independently reviewed local documentary candidate; public incorporation and operative acceptance remain separate unperformed effects",
+  "repository": "https://github.com/theislampill/IMPLEMENTAUDIT.md",
+  "source_currentness": {
+    "base_sha": "61cd36886d3857f9897f15b4b80185257396834f",
+    "base_tree": "804317bcbc30b4437eef8a7014f55caf565527a7",
+    "head_sha": "aec858247633e39b843c94713466bb9acf2b2211",
+    "head_tree": "5099b9a14ca782ddd6e9fe29f4f6f540f7d15729",
+    "meaning": "Actual received source-currentness comparison; neither commit is asserted to contain these proposed publication bytes."
+  },
+  "identity_rule": {
+    "members": "Each member below binds exact local proposed bytes; preimages bind the three existing-source edits. This manifest excludes its own digest to avoid circularity. The final private publication-set record separately binds this manifest and all fifteen proposed repository files.",
+    "review": "PUBLICATION_REVIEW.json independently binds the thirteen primary public files and two comment bodies. Its own metadata and this manifest are documentary derivatives subject to final exact-set receiving; they do not retrospectively create source execution or publication."
+  },
+  "members": [
+    {
+      "path": "docs/portal/pages/research-lineage-overview.html",
+      "action": "modify",
+      "bytes": 19588,
+      "sha256": "fa12d6c592d41a3bb7d4747e425c3b96edef5d704577e11c78c2fc3db6a1dda9",
+      "preimage_sha256": "36a6d552686e5c45e7120cbf89a4262e8548d36edcabc3b58f5b81b78b64cc36"
+    },
+    {
+      "path": "docs/portal/site.json",
+      "action": "modify",
+      "bytes": 77835,
+      "sha256": "e02ecca4136c966b76a18837a9bfc0879ff61f04cbd0fdef93979f46c74f1f21",
+      "preimage_sha256": "87ffcb31aad4c4c3e8529ebd459d6f71495663af1ac21557bd0a5c2dedebab07"
+    },
+    {
+      "path": "docs/research/genealogy/README.md",
+      "action": "modify",
+      "bytes": 3097,
+      "sha256": "39c76cd1336442764349ca6bbf05f4afd525f3d17ca0d5034f702a017cb54ee1",
+      "preimage_sha256": "848c7c4f46355ec243551516533204b3f6a29c569f8bce7a253345afc1bd1db5"
+    },
+    {
+      "path": "docs/research/implementaudit/freehand-20261206/EVIDENCE.json",
+      "action": "add",
+      "bytes": 38073,
+      "sha256": "752e40dd1efa8e1e120651fa1e1fd35e4f48db63c7fb004abc13627d0c221935",
+      "preimage_sha256": null
+    },
+    {
+      "path": "docs/research/implementaudit/freehand-20261206/GENEALOGY.md",
+      "action": "add",
+      "bytes": 21381,
+      "sha256": "77d2a34d395985d3466b36ed3d8515127afe17fa611c6d6385bdc15db02f8fbe",
+      "preimage_sha256": null
+    },
+    {
+      "path": "docs/research/implementaudit/freehand-20261206/INCORPORATION.md",
+      "action": "add",
+      "bytes": 20556,
+      "sha256": "eea3146066d21fef7f3836fe674dc209321bc6cb14fc10d1470000504dbb6696",
+      "preimage_sha256": null
+    },
+    {
+      "path": "docs/research/implementaudit/freehand-20261206/PROTOCOL.md",
+      "action": "add",
+      "bytes": 43252,
+      "sha256": "89a2360968f58f18e376a71dc0bf5d1cf80c49247e53e259fd92d140afcfd545",
+      "preimage_sha256": null
+    },
+    {
+      "path": "docs/research/implementaudit/freehand-20261206/PUBLICATION_REVIEW.json",
+      "action": "add",
+      "bytes": 17333,
+      "sha256": "5969ea970bb41c2ceffdccda1aceb682eab3044553ec17234f82b4a30676b94d",
+      "preimage_sha256": null
+    },
+    {
+      "path": "docs/research/implementaudit/freehand-20261206/README.md",
+      "action": "add",
+      "bytes": 10268,
+      "sha256": "d950d6680a0a4e065d518230f37a249bb7edf22cc330d779a1c251cc33b0b9bf",
+      "preimage_sha256": null
+    },
+    {
+      "path": "docs/research/implementaudit/freehand-20261206/RESEARCH.md",
+      "action": "add",
+      "bytes": 75133,
+      "sha256": "a618f9784ba748f1299f724bd5c7c201448713f54964bc8e9867bafe969f9655",
+      "preimage_sha256": null
+    },
+    {
+      "path": "docs/research/implementaudit/freehand-20261206/SOURCE_MAP.json",
+      "action": "add",
+      "bytes": 59643,
+      "sha256": "ab0aae23b3ef4809371a05f6d04f6deee67208f1779c34d288b4e4a8a11c0c60",
+      "preimage_sha256": null
+    },
+    {
+      "path": "docs/research/implementaudit/freehand-20261206/constructive-evidence/README.md",
+      "action": "add",
+      "bytes": 6202,
+      "sha256": "d91d9af23c345333516500afc70ea0bbc6ba71187929c3f3537f0522ed580eea",
+      "preimage_sha256": null
+    },
+    {
+      "path": "docs/research/implementaudit/freehand-20261206/constructive-evidence/merger_capsule.py",
+      "action": "add",
+      "bytes": 10966,
+      "sha256": "cc2dd4f1ed240fdf3d08237894f856845689cfa74245ad93486de8a4ae9e1d13",
+      "preimage_sha256": null
+    },
+    {
+      "path": "docs/research/implementaudit/freehand-20261206/constructive-evidence/results.json",
+      "action": "add",
+      "bytes": 4023,
+      "sha256": "5337524070e2fa5eae1d77b5ac0369ef7e8ed30d342bdce75ee09f8a6099e123",
+      "preimage_sha256": null
+    }
+  ],
+  "proposed_issue_comments": [
+    {
+      "packet_id": "FREEHAND-R0022-A1-v3",
+      "destination": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/311",
+      "bytes": 42287,
+      "sha256": "5106161414c80e10b5f4a16167f264685b204451a3b5c1456756659790cc178c",
+      "effect": "bounded amendment requiring explicit adoption; not an inference or production grant"
+    },
+    {
+      "packet_id": "FREEHAND-R0029-C1-v3",
+      "destination": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/297",
+      "bytes": 5199,
+      "sha256": "6c83e0eff5cdfbfb82b9d933ff156e04151e953658510d6d7621cb4967b046cf",
+      "effect": "informational receiving; existing requirements unchanged"
+    }
+  ],
+  "external_effect_state": {
+    "repository_commit_or_publication": "not performed",
+    "issue_publication": "not performed",
+    "served_route_readback": "not performed",
+    "comparative_model_campaign": "not run",
+    "plugin_mutation": "none by this study"
+  },
+  "protected_scope": "No counted scientific population, runtime instructions, governor/four-child architecture, canonical custody, package cap/reserve or parallel programme is changed."
+}

@@ -101,6 +101,48 @@ class HistoricalInputCases(unittest.TestCase):
                             H.selected_input_bytes(name, expected)
                     self.assertEqual(path.read_bytes(), changed)
 
+    def test_commit_wrapper_preimage_refuses_current_pin_and_changed_specimen(self):
+        name = "tests/commit-message-contract.test.sh"
+        expected = A.contract_for(A.COMMIT_PROFILE)["programs"][name]
+        old = H.selected_input_bytes(name, expected)
+        self.assertEqual((len(old), hashlib.sha256(old).hexdigest()), (3906, expected))
+        self.assertEqual(H.input_mode(name), 0o644)
+        current = (ROOT / name).read_bytes()
+        self.assertNotEqual(old, current)
+        with self.assertRaisesRegex(ValueError, "selected source pin"):
+            H.selected_input_bytes(name, hashlib.sha256(current).hexdigest())
+        with tempfile.TemporaryDirectory() as temporary:
+            collection = Path(temporary)
+            path = collection / H.SUPPLEMENTAL[name]["specimen"]
+            path.parent.mkdir(parents=True)
+            changed = old[:-1] + b"X"
+            self.assertEqual(len(changed), len(old))
+            path.write_bytes(changed)
+            with mock.patch.object(H, "COLLECTION", collection):
+                with self.assertRaisesRegex(ValueError, "historical specimen changed"):
+                    H.selected_input_bytes(name, expected)
+            self.assertEqual(path.read_bytes(), changed)
+        self.assertEqual((ROOT / name).read_bytes(), current)
+
+    @unittest.skipUnless(sys.platform == "linux", "finite source admission requires Linux")
+    def test_commit_wrapper_current_substitution_refuses_before_session(self):
+        name = "tests/commit-message-contract.test.sh"
+        current = (ROOT / name).read_bytes()
+        with tempfile.TemporaryDirectory() as temporary:
+            source = Path(temporary) / "source"
+            for path in A.source_paths(A.COMMIT_PROFILE):
+                H.copy_input(path, source / path)
+            state, _ = A.snapshot_source(H.P, source, {}, profile=A.COMMIT_PROFILE)
+            self.assertEqual(len(state["files"]), 31)
+            selected = source / name
+            self.assertNotEqual(selected.read_bytes(), current)
+            selected.write_bytes(current)
+            with self.assertRaisesRegex(ValueError, "unsupported finite-leaf executable or registry source"):
+                A.snapshot_source(H.P, source, {}, profile=A.COMMIT_PROFILE)
+            self.assertEqual(selected.read_bytes(), current)
+            self.assertFalse(list(Path(temporary).rglob("receipt.json")))
+        self.assertEqual((ROOT / name).read_bytes(), current)
+
     @unittest.skipUnless(sys.platform == "linux", "physical source descriptors require Linux")
     def test_readme_fixture_preserves_completion_pin_and_refuses_current_substitution(self):
         name = "scripts/work-graph-completion.py"

@@ -1,0 +1,38 @@
+{
+  "schema": "selected-upstream-rights-receipt-v1",
+  "received_date": "2026-12-06",
+  "repository": "lamm-mit/scienceclaw",
+  "commit": "fd48c2fbe1f245abd1859a208edf6ec97cfb59a4",
+  "source_urls": [
+    "https://api.github.com/repos/lamm-mit/scienceclaw/contents?ref=fd48c2fbe1f245abd1859a208edf6ec97cfb59a4",
+    "https://api.github.com/repos/lamm-mit/scienceclaw/git/trees/6d81a5da5bd7127b0015f0abf470af27f9ad6e8a?recursive=1"
+  ],
+  "root_entries_returned": 43,
+  "category_entries_returned": 36,
+  "category_listing_truncated": false,
+  "applicable_notice_search": "No NOTICE, COPYING, COPYRIGHT or overriding license found at the root or in the complete categoryscienceclaw subtree. The root LICENSE is Apache License 2.0 and is preserved byte-for-byte.",
+  "license": {
+    "path": "LICENSE",
+    "git_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+    "bytes": 11357,
+    "url": "https://github.com/lamm-mit/scienceclaw/blob/fd48c2fbe1f245abd1859a208edf6ec97cfb59a4/LICENSE"
+  },
+  "selected_sources": [
+    {
+      "path": "categoryscienceclaw/discovery_reports.py",
+      "git_blob_sha": "d0f1bd5cebb31665b11ed15dcd31bc3a6293f24e",
+      "bytes": 52216
+    },
+    {
+      "path": "categoryscienceclaw/kernel/models.py",
+      "git_blob_sha": "c1bc7d72e51839fe58e7e79f03cc863ba9ada69e",
+      "bytes": 8660
+    },
+    {
+      "path": "categoryscienceclaw/proofs/hashing.py",
+      "git_blob_sha": "bff21c3440ace637f587114755d4550e64c1a829",
+      "bytes": 371
+    }
+  ],
+  "scope": "A selected-source distribution receipt, not a license change for this supplement or its receiving repository. Existing copyright/attribution notices and all selected upstream bytes are preserved."
+}

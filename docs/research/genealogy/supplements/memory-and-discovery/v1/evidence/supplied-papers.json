@@ -1,0 +1,34 @@
+{
+  "schema": "supplied-paper-receipt-v1",
+  "receipt_date": "2026-12-06",
+  "scope": "Identity of the three exact received PDF versions. PDFs are not republished. Digests identify received bytes; a later download may be a different rendering.",
+  "papers": [
+    {
+      "title": "A Survey of Agent Memory in the Second Half: Towards Self-Evolving and Long-Horizon Agents",
+      "version": "arXiv:2602.06052v4",
+      "source_url": "https://arxiv.org/abs/2602.06052v4",
+      "pdf_url": "https://arxiv.org/pdf/2602.06052v4",
+      "received_bytes": 16504342,
+      "received_sha256": "497e95492cb4bd8a8b45f813afabbb1d202c98076fb5f091be316a9b271b46a6",
+      "included_pdf": false
+    },
+    {
+      "title": "Self-Revising Discovery Systems for Science: A Categorical Framework for Agentic Artificial Intelligence",
+      "version": "arXiv:2606.01444v1",
+      "source_url": "https://arxiv.org/abs/2606.01444v1",
+      "pdf_url": "https://arxiv.org/pdf/2606.01444v1",
+      "received_bytes": 2285171,
+      "received_sha256": "c5106018f348958cdc860869b4e0383083654190b72041deb3a459b355b4a470",
+      "included_pdf": false
+    },
+    {
+      "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+      "version": "arXiv:2312.00752v2",
+      "source_url": "https://arxiv.org/abs/2312.00752v2",
+      "pdf_url": "https://arxiv.org/pdf/2312.00752v2",
+      "received_bytes": 1168615,
+      "received_sha256": "adf70ed1803c85b1899dec3e21f3af0b124411439e8654b840ea65f7b9f52b2e",
+      "included_pdf": false
+    }
+  ]
+}

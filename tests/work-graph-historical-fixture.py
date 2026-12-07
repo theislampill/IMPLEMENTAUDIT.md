@@ -37,6 +37,11 @@ SUPPLEMENTAL = {
         "specimen": "shared-successor-retained/skills/implementaudit/scripts/repo-state.sh", "bytes": 22629,
         "sha256": "b2220d0627c5e66d106bb3ce8a9daafb5310b87643b9281d63db5a5aa886df3b", "mode": 0o644,
     },
+    # Exact original117 wrapper before the current evidence-anchor fixture expansion.
+    "tests/commit-message-contract.test.sh": {
+        "specimen": "original117-commit-message/tests/commit-message-contract.test.sh", "bytes": 3906,
+        "sha256": "1ae951cc68bac704d5771e5d91bece6fab0f8793b1f0b79956f403ef03e27c7c", "mode": 0o644,
+    },
     "skills/implementaudit/scripts/validate-phase.sh": {
         "specimen": "original117-validators/validate-phase.sh", "bytes": 45816,
         "sha256": "07b2e04ba9aefffc572ac9cf60ecddf88654a26590aaa045dadf464da7bc7dab", "mode": 0o755,
