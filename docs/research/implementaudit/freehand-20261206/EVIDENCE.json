@@ -1,0 +1,900 @@
+{
+  "record_kind": "local_freehand_scientific_and_incorporation_evidence",
+  "format_version": 1,
+  "prepared_date": "2026-12-06",
+  "identity_scope": "FH-E identifiers are dossier-local claims and evidence units; counts are not independent studies, model trials or programme members.",
+  "status": {
+    "external_results": "reported with critical limitations; not independently replicated",
+    "original_capsule": "actual selected deterministic development run retained",
+    "guidance_policy": "specified; no agent-efficacy result",
+    "plugin_source": "unchanged by this study",
+    "public_incorporation": "not performed by this study"
+  },
+  "evidence_class_rule": "Reported external estimates, original data arithmetic, original derivation, source inspection, received historical/native observations and proposed hypotheses remain distinct. A stronger result in one class does not satisfy another.",
+  "records": [
+    {
+      "evidence_id": "FH-E001",
+      "evidence_class": "reported_external_experiment",
+      "statement": "Freehand evaluates eleven model–benchmark settings with repeated rounds; these are not 191 independent task populations.",
+      "source_ids": [
+        "FH-S001"
+      ],
+      "source_locators": [
+        "§4; Appendices C–G"
+      ],
+      "values": {
+        "settings": 11,
+        "tasks_by_benchmark": {
+          "Terminal-Bench 4": 63,
+          "TB-Science": 70,
+          "Agents Last Exam": 105,
+          "OSWorld 2.1 Ubuntu": 108,
+          "AutomationBench": 600
+        },
+        "rounds_per_setting": [
+          2,
+          5
+        ],
+        "frontier_rounds": 191,
+        "main_rounds": 175,
+        "ablation_rounds": 16,
+        "additional_lower_tier_rounds": 30
+      },
+      "derivation_or_observation": "Reported denominator partition: 175 + 16 = 191; additional lower-tier rounds stay separate.",
+      "retained_limits": [
+        "Same tasks and model families recur; source datasets are not newly published by this dossier."
+      ],
+      "decision_use": "Define the evidence population and prevent pseudoreplication."
+    },
+    {
+      "evidence_id": "FH-E002",
+      "evidence_class": "reported_external_estimate",
+      "statement": "The selected benchmark mixture shows an aggregate score gain and lower API cost against first-party harnesses.",
+      "source_ids": [
+        "FH-S001"
+      ],
+      "source_locators": [
+        "Tables 9–11; Appendix G"
+      ],
+      "values": {
+        "score_change_percentage_points": 5.1,
+        "score_95_interval": [
+          3.3,
+          7.0
+        ],
+        "aggregate_mean_cost_reduction_percent": 49.2,
+        "cost_reduction_95_interval_percent": [
+          41.5,
+          54.9
+        ],
+        "mean_of_setting_cost_reductions_percent": 46.4,
+        "aggregate_permutation_p": "<.001 for score and cost"
+      },
+      "derivation_or_observation": "Values are transcribed reported estimands. Aggregate mean-cost reduction and mean of per-setting reductions are different quantities.",
+      "retained_limits": [
+        "No independent raw-data recomputation; no inference that IMPLEMENTAUDIT has the same gain.",
+        "API list-price cost differs from quota, subscription allowance, human time and whole lifecycle cost."
+      ],
+      "decision_use": "Reason to investigate; no adopted efficiency claim."
+    },
+    {
+      "evidence_id": "FH-E003",
+      "evidence_class": "reported_multiplicity_result",
+      "statement": "Positive mean contrasts do not establish every individual improvement.",
+      "source_ids": [
+        "FH-S001"
+      ],
+      "source_locators": [
+        "Tables 9–11; Appendix G"
+      ],
+      "values": {
+        "all_baseline_mean_score_contrasts_positive": 42,
+        "unadjusted_p_below_0_05": 25,
+        "significant_after_42_test_Holm": 9,
+        "first_party_contrasts": 11,
+        "first_party_unadjusted_significant": 7,
+        "first_party_after_11_test_Holm": 4
+      },
+      "derivation_or_observation": "Retain the test family corresponding to each adjusted inference.",
+      "retained_limits": [
+        "Correlated settings are not extra independent studies; small binary populations remain uncertain."
+      ],
+      "decision_use": "Avoid treating every leaderboard mean as a confirmed gain."
+    },
+    {
+      "evidence_id": "FH-E004",
+      "evidence_class": "critical_inference",
+      "statement": "Shared task/model dependence and exchangeability assumptions bound cross-setting generalisation.",
+      "source_ids": [
+        "FH-S001"
+      ],
+      "source_locators": [
+        "Appendix G bootstrap/sign-flip descriptions"
+      ],
+      "values": {},
+      "derivation_or_observation": "The received aggregate analysis resamples settings separately while task/model families recur; sensitivity to these common causes would improve interpretation.",
+      "retained_limits": [
+        "This is an unresolved qualification, not a demonstrated invalid test without raw records and analysis implementation."
+      ],
+      "decision_use": "Preserve task clustering and causal assumptions in the later protocol."
+    },
+    {
+      "evidence_id": "FH-E005",
+      "evidence_class": "reported_interaction",
+      "statement": "Task/model/harness fit is supported more strongly than a universal frontier-versus-weak rule.",
+      "source_ids": [
+        "FH-S001"
+      ],
+      "source_locators": [
+        "Tables 7, 12–13"
+      ],
+      "values": {
+        "lower_tier_TB4_first_party_vs_freehand_percent": {
+          "GPT-6 Sol": [
+            34.9,
+            29.2
+          ],
+          "Claude Sonnet 5.5": [
+            41.6,
+            34.9
+          ],
+          "DeepSeek V4.1 Flash": [
+            28.9,
+            23.8
+          ]
+        },
+        "Claude_interaction_pp": 13.7,
+        "Claude_interval": [
+          4.1,
+          23.5
+        ],
+        "Claude_permutation_p": "<.001",
+        "GPT_interaction_pp": 8.3,
+        "GPT_interval": [
+          -1.6,
+          18.1
+        ],
+        "GPT_permutation_p_table": 0.052,
+        "GPT_permutation_p_prose": 0.053,
+        "GPT_t_p": 0.044,
+        "pooled_interaction_pp": 11.0,
+        "pooled_interval": [
+          3.7,
+          18.6
+        ],
+        "pooled_p": "<.001"
+      },
+      "derivation_or_observation": "Report the interaction directly; do not infer a difference from one significant and one nonsignificant arm contrast.",
+      "retained_limits": [
+        "Lower-tier test is TB4 only; DeepSeek comparison also changes family; no competence threshold measured."
+      ],
+      "decision_use": "Reinforce actual role/context/interface competence before cost in R0029."
+    },
+    {
+      "evidence_id": "FH-E006",
+      "evidence_class": "reported_bundled_ablation",
+      "statement": "The self-management ablation changes memory, feedback, image interface and automatic summarisation together.",
+      "source_ids": [
+        "FH-S001"
+      ],
+      "source_locators": [
+        "Appendix E; Table 12"
+      ],
+      "values": {
+        "ALE_cost_increase_percent": 19,
+        "ALE_p": "<.001",
+        "TB4_cost_increase_percent": 7,
+        "TB4_p": 0.058,
+        "equivalence_margin_pp": 3,
+        "ALE_90_interval_pp": [
+          -2.0,
+          2.6
+        ],
+        "TB4_90_interval_pp": [
+          -5.1,
+          4.4
+        ]
+      },
+      "derivation_or_observation": "Removing editable-history instructions and the status footer also adds an image helper and activates summarisation at 90% context.",
+      "retained_limits": [
+        "ALE meets this score-equivalence margin; TB4 does not.",
+        "No separate causal estimate for pruning, metering, image handling or summarisation."
+      ],
+      "decision_use": "Keep factors fixed or label a future intervention as composed."
+    },
+    {
+      "evidence_id": "FH-E007",
+      "evidence_class": "reported_bundled_ablation",
+      "statement": "Adding the Codex prompt and tools tests a multi-component bundle.",
+      "source_ids": [
+        "FH-S001"
+      ],
+      "source_locators": [
+        "Appendix E; Table 12"
+      ],
+      "values": {
+        "TB4_cost_increase_percent": 54,
+        "ALE_cost_increase_percent": 68,
+        "cost_p": "<.001 in both",
+        "ALE_score_change_pp": -3.8,
+        "ALE_nominal_p": 0.016,
+        "ALE_four_test_Holm_p": 0.064,
+        "TB4_score_change_pp": -2.5,
+        "TB4_score_p": 0.428
+      },
+      "derivation_or_observation": "Prompt, tools, PTY/polling interface and Freehand-worker collaboration children change together.",
+      "retained_limits": [
+        "Does not separately attribute cost to child capabilities, tools or prompt wording."
+      ],
+      "decision_use": "Preserve meaningful cognitive capabilities while testing a specific justified guidance contrast."
+    },
+    {
+      "evidence_id": "FH-E008",
+      "evidence_class": "reported_external_latency",
+      "statement": "The paper distinguishes nonsignificant main aggregate timing from a controlled selected lockstep study.",
+      "source_ids": [
+        "FH-S001"
+      ],
+      "source_locators": [
+        "Table 9; Appendix H; Tables 14–15"
+      ],
+      "values": {
+        "main_first_party_delta_minutes": -1.2,
+        "main_first_party_p": 0.38,
+        "main_OpenCode_delta_minutes": -0.3,
+        "main_OpenCode_p": 0.84,
+        "lockstep_tasks": 44,
+        "lockstep_models": 2,
+        "lockstep_harnesses": 5,
+        "lockstep_trials": 440,
+        "lockstep_macro_mean_minutes": {
+          "Freehand": 6.25,
+          "first_party": 7.18,
+          "Pi": 7.24,
+          "DeepSeek": 6.89,
+          "OpenCode": 8.7
+        }
+      },
+      "derivation_or_observation": "Reported 17–62% longer uses means of per-cell relative ratios, not ratios of macro mean minutes.",
+      "retained_limits": [
+        "Selected normal-completion/non-long-tail tasks; no complete tail/recovery/setup/grading cost; no uncertainty displayed in these timing tables."
+      ],
+      "decision_use": "Measure actual elapsed/active/model/supervision costs separately; no universal speed claim."
+    },
+    {
+      "evidence_id": "FH-E009",
+      "evidence_class": "reported_mechanism_and_scope",
+      "statement": "Selective active-history editing and task-chosen waits are plausible mechanisms within actual host support.",
+      "source_ids": [
+        "FH-S001",
+        "FH-S002"
+      ],
+      "source_locators": [
+        "§3, §5.4, Appendix B, Table 8; selected runtime agent.py"
+      ],
+      "values": {
+        "short_AutomationBench_context_edit_rate_description": "nearly all trajectories untouched; paper reports 0.2% at short-horizon end"
+      },
+      "derivation_or_observation": "GUI edit activity includes image insertion; short waits may create repeated model polls but may also serve legitimate intervention/containment needs.",
+      "retained_limits": [
+        "No pure forgetting rate from image-inclusive edits.",
+        "No portable transcript mutation, always-wait rule or substituted provider event."
+      ],
+      "decision_use": "Separate active context, canonical custody and supported wait mechanisms."
+    },
+    {
+      "evidence_id": "FH-E010",
+      "evidence_class": "reported_interface_mechanism",
+      "statement": "Action granularity and interface cost require outcome-based assessment.",
+      "source_ids": [
+        "FH-S001",
+        "FH-S002",
+        "FH-S007"
+      ],
+      "source_locators": [
+        "Freehand §5/trajectory analysis; SWE-agent received primary record"
+      ],
+      "values": {
+        "ALE_Astra_multistage_or_bespoke_call_fraction_percent": {
+          "Freehand": 85.1,
+          "Codex": 51.5
+        }
+      },
+      "derivation_or_observation": "Reported call classification makes batching/helper construction a plausible explanation; specialised interfaces are a legitimate competing mechanism.",
+      "retained_limits": [
+        "Helper count is not schema/context cost; classifications do not isolate causal benefit; ad hoc construction/debugging costs remain."
+      ],
+      "decision_use": "Compare useful operations and full burden, not a bash-only rule."
+    },
+    {
+      "evidence_id": "FH-E011",
+      "evidence_class": "source_identity_and_access",
+      "statement": "The received public FreeHand implementation is not bound as the exact paper-run executable.",
+      "source_ids": [
+        "FH-S001",
+        "FH-S002",
+        "FH-S003"
+      ],
+      "source_locators": [
+        "Paper Table 4; selected current and initial public histories"
+      ],
+      "values": {},
+      "derivation_or_observation": "Comparator versions are reported; public current and initial code are identified; the complete original trial/configuration archive was not recovered.",
+      "retained_limits": [
+        "Matching core mechanisms or one adapter blob does not authenticate every trial.",
+        "No claim of misconduct or absent public code."
+      ],
+      "decision_use": "Preserve exact source/configuration provenance and missingness."
+    },
+    {
+      "evidence_id": "FH-E012",
+      "evidence_class": "source_inspection_question",
+      "statement": "Model-visible resource feedback and final analyst accounting need separate bindings.",
+      "source_ids": [
+        "FH-S001",
+        "FH-S002",
+        "FH-S003"
+      ],
+      "source_locators": [
+        "src/freehand/integrations/harbor.py; src/freehand/runtime/agent.py cost calculation and status_line; paper posthoc cost methodology"
+      ],
+      "values": {},
+      "derivation_or_observation": "The received Harbor adapter defaults to a common Astra pricing schedule with overrides; the paper describes model-specific final accounting. Actual experiment override configurations were not recovered.",
+      "retained_limits": [
+        "Does not prove the published costs were wrong.",
+        "Exact observations, estimates and unavailable telemetry stay distinct; usage is not current context occupancy."
+      ],
+      "decision_use": "Study authentic available feedback without commissioning a new R0038 host-meter service."
+    },
+    {
+      "evidence_id": "FH-E013",
+      "evidence_class": "independently_recomputed_public_data_arithmetic",
+      "statement": "The Claude port study headline dollars sum six task means rather than report the mean task cost.",
+      "source_ids": [
+        "FH-S004"
+      ],
+      "source_locators": [
+        "Received results.jsonl: arm cb/cf; SUMMARY.md Claude section"
+      ],
+      "values": {
+        "arms": {
+          "cb": "Claude Code default",
+          "cf": "claude-freehand"
+        },
+        "arithmetic": {
+          "cb": {
+            "all_attempts": 19,
+            "all_attempt_passes": 19,
+            "priced_scored_runs": 18,
+            "scored_cost_sum_usd": 9.519601,
+            "mean_per_scored_run_usd": 0.5288667222222222,
+            "sum_of_six_task_means_usd": 3.1732003333333334,
+            "unpriced_attempts": [
+              {
+                "run": "flaky-suite-cb-3",
+                "passed": true
+              }
+            ]
+          },
+          "cf": {
+            "all_attempts": 19,
+            "all_attempt_passes": 18,
+            "priced_scored_runs": 18,
+            "scored_cost_sum_usd": 5.3309968,
+            "mean_per_scored_run_usd": 0.2961664888888889,
+            "sum_of_six_task_means_usd": 1.7769989333333334,
+            "unpriced_attempts": [
+              {
+                "run": "flaky-suite-cf-1",
+                "passed": false
+              }
+            ]
+          }
+        }
+      },
+      "derivation_or_observation": "For each arm retain all rows; priced scored rows have numeric usage.cost. Sum their costs and divide by 18 for the mean run cost; divide by 3 for the sum of six three-repeat task means. Two unpriced attempts retain their pass/fail disposition.",
+      "retained_limits": [
+        "No new model trials; six task types and bundled intervention do not establish broad efficacy; unpriced attempt costs remain unavailable."
+      ],
+      "decision_use": "Keep correct economic units, failed attempts and complete attempt denominators."
+    },
+    {
+      "evidence_id": "FH-E014",
+      "evidence_class": "bounded_related_research_synthesis",
+      "statement": "Model/harness fit, useful interface design and cross-task degradation make unconditional minimalism scientifically inadequate.",
+      "source_ids": [
+        "FH-S005",
+        "FH-S006",
+        "FH-S007",
+        "FH-S008",
+        "FH-S009"
+      ],
+      "source_locators": [
+        "Received primary research records as scoped in SOURCE_MAP.json"
+      ],
+      "values": {},
+      "derivation_or_observation": "Combine conditional positive/contrary mechanisms without pooling effect sizes or counting the same task family as independent replication.",
+      "retained_limits": [
+        "Different domains, models, treatments and evidence access prevent a general causal ranking."
+      ],
+      "decision_use": "Require a competent incumbent and exact intervention disclosure."
+    },
+    {
+      "evidence_id": "FH-E015",
+      "evidence_class": "constructive_research_inference",
+      "statement": "A useful aid can be beneficial; reduced guidance is not the only admissible candidate.",
+      "source_ids": [
+        "FH-S006",
+        "FH-S010",
+        "FH-S017"
+      ],
+      "source_locators": [
+        "ACE §§3,5; continual evolution receiving; current planning-depth interface"
+      ],
+      "values": {},
+      "derivation_or_observation": "A task-unfamiliar actor may benefit from a concise relation/method. Any new cue/content must be compared with existing adaptive behaviour and negative-transfer/cheap controls.",
+      "retained_limits": [
+        "No role architecture, autonomous learning loop, standing reflection or fifth arm is mandated."
+      ],
+      "decision_use": "Admit a specific optional constructive policy only when distinct and decision-relevant."
+    },
+    {
+      "evidence_id": "FH-E016",
+      "evidence_class": "native_source_observation",
+      "statement": "Current IMPLEMENTAUDIT already contains progressive and capability-sensitive cognition and proportionate cheap paths.",
+      "source_ids": [
+        "FH-S017",
+        "FH-S020",
+        "FH-S021",
+        "FH-S029"
+      ],
+      "source_locators": [
+        "governor; planning-depth; child-agents; plan-lifecycle; Lean; package contract"
+      ],
+      "values": {
+        "governor": "implementaudit",
+        "bounded_children": [
+          "audit-state",
+          "audit-assess",
+          "audit-implement",
+          "audit-andon"
+        ],
+        "package_cap_bytes": 655360,
+        "per_role_reserve_bytes": 2000
+      },
+      "derivation_or_observation": "Inspect actual source and package contract at aec858; do not force every child, full root or all methods into the incumbent treatment.",
+      "retained_limits": [
+        "Contract inspection is not measured installed compliance; maintainer-only and dual-entry child roles remain.",
+        "15% Codex reserve is an owner resource boundary, not an observed current balance."
+      ],
+      "decision_use": "Compare actual I; do not invent a deficient all-ceremony baseline."
+    },
+    {
+      "evidence_id": "FH-E017",
+      "evidence_class": "received_bounded_native_observations",
+      "statement": "Post-AMA evidence includes actual finite reasoning, replanning, selective transfer and partial-worker receiving.",
+      "source_ids": [
+        "FH-S019"
+      ],
+      "source_locators": [
+        "candidate/INCORPORATION.md: Bounded behavioral and developmental incorporation"
+      ],
+      "values": {
+        "fresh_source_guided_governor_contexts": 3,
+        "real_bounded_workers": 1,
+        "scored_first_submissions": 4,
+        "initial_objective_fee": [
+          61,
+          30
+        ],
+        "current_replans_after_withdrawal": [
+          59,
+          28
+        ],
+        "feasible_suboptimal_drop_only_control": [
+          48,
+          22
+        ],
+        "advertised_artifacts": 5,
+        "selected_artifacts": 2,
+        "worker_static_rows": 8,
+        "individual_options": 25
+      },
+      "derivation_or_observation": "Receive the public subject-bound observations and their independent preparation scope. Retain the setup assertion failure, physically invalid stale control and original source subjects.",
+      "retained_limits": [
+        "Counterfactual controls are not actor errors.",
+        "No native child activation, active cancellation, natural failure, sustained reciprocity, persistent-memory superiority or causal total-cost benefit.",
+        "This is no fresh current-main execution or final AMA accepting act."
+      ],
+      "decision_use": "Strengthen the competent incumbent evidence without precluding a warranted improvement."
+    },
+    {
+      "evidence_id": "FH-E018",
+      "evidence_class": "conceptual_and_coordination_distinction",
+      "statement": "Active-context selection, canonical custody and validated prior-experience transfer answer different questions.",
+      "source_ids": [
+        "FH-S001",
+        "FH-S012",
+        "FH-S013",
+        "FH-S014",
+        "FH-S015",
+        "FH-S016",
+        "FH-S017",
+        "FH-S021",
+        "FH-S028",
+        "FH-S031"
+      ],
+      "source_locators": [
+        "GENEALOGY.md §5; relevant primary/source scopes in SOURCE_MAP.json"
+      ],
+      "values": {},
+      "derivation_or_observation": "Control guidance/harness/pacing when testing memory transfer; control memory content/mechanism when testing guidance. Induce procedures before later-target exposure for a prior-experience claim.",
+      "retained_limits": [
+        "Task-assisted preparation is not prior-experience transfer; a store or loaded note is not later outcome benefit.",
+        "No DG18, IMKE or R0029 campaign is commissioned by this distinction."
+      ],
+      "decision_use": "Share compatible evidence once and preserve each accepting responsibility."
+    },
+    {
+      "evidence_id": "FH-E019",
+      "evidence_class": "reported_memory_cost_and_original_arithmetic",
+      "statement": "ReasoningBank reported higher total tokens despite lower action-token use in the selected table.",
+      "source_ids": [
+        "FH-S013",
+        "FH-S031"
+      ],
+      "source_locators": [
+        "ReasoningBank v2 Appendix C.2 Table 5"
+      ],
+      "values": {
+        "with_memory_total_tokens": 53054.5,
+        "without_memory_total_tokens": 50847.4,
+        "relative_increase_percent": 4.340634919386233
+      },
+      "derivation_or_observation": "(53,054.5 / 50,847.4 - 1) × 100; reported source quantities were received through the complementary targeted reading, arithmetic is explicit.",
+      "retained_limits": [
+        "Not a new replication; higher tokens do not disprove reported outcome value; no subscription-price inference."
+      ],
+      "decision_use": "Measure whole preparation/retrieval/review/update/recovery cost against actual reuse."
+    },
+    {
+      "evidence_id": "FH-E020",
+      "evidence_class": "original_protocol_analysis",
+      "statement": "A fixed 24+16 cell example does not establish forty independent task observations.",
+      "source_ids": [
+        "FH-S011",
+        "FH-S020"
+      ],
+      "source_locators": [
+        "Proposed protocol discussion; Howard et al. introduction/§6"
+      ],
+      "values": {
+        "four_independent_nonzero_same_direction_two_sided_sign_p": 0.125,
+        "two_independent_nonzero_same_direction_two_sided_sign_p": 0.5
+      },
+      "derivation_or_observation": "Illustrative exact two-sided sign probability is 2 / 2^n for n independent nonzero differences all in one direction. The four- and two-task examples are explanatory, not an analysis of acquired model results.",
+      "retained_limits": [
+        "No model result observed here; repeated looks, dependence and multiplicity require appropriate prespecified treatment."
+      ],
+      "decision_use": "Use proportionate batches and honest descriptive or justified inferential stopping."
+    },
+    {
+      "evidence_id": "FH-E021",
+      "evidence_class": "original_constructive_policy_hypothesis",
+      "statement": "P1 may improve useful construction by connecting a task constraint to an alternative and an executable premise discriminator.",
+      "source_ids": [
+        "FH-S001",
+        "FH-S010",
+        "FH-S017",
+        "FH-S030"
+      ],
+      "source_locators": [
+        "RESEARCH.md; PROTOCOL.md; GENEALOGY.md §8; INCORPORATION.md §4"
+      ],
+      "values": {
+        "candidate": "P1",
+        "native_interface": "skills/implementaudit/references/planning-depth.md",
+        "policy_efficacy_observed": false,
+        "plugin_source_changed_by_this_study": false
+      },
+      "derivation_or_observation": "Retain an adequate incumbent, trigger only on a material open design choice, identify the enabling premise, obtain a discriminating observation through the current lawful route, and stop when the decision is settled.",
+      "retained_limits": [
+        "Method presence or an algorithmic success cannot prove agent improvement.",
+        "Existing I may already do the same work; a mere rename is no treatment."
+      ],
+      "decision_use": "Specific developmental candidate; no mandatory new method, template, child or helper."
+    },
+    {
+      "evidence_id": "FH-E022",
+      "evidence_class": "original_algorithm_contract",
+      "statement": "The capsule incumbent is already correct on arbitrary source order.",
+      "source_ids": [
+        "FH-S030"
+      ],
+      "source_locators": [
+        "constructive-evidence/README.md; reference_first_k in merger_capsule.py"
+      ],
+      "values": {
+        "output_order": [
+          "timestamp",
+          "source_index",
+          "row_index"
+        ],
+        "duplicates": "preserve each occurrence",
+        "k_zero": "empty output",
+        "k_above_population": "complete population",
+        "k_negative": "reject"
+      },
+      "derivation_or_observation": "The reference materialises input occurrences, sorts under the full total order, and selects the requested prefix.",
+      "retained_limits": [
+        "Correctness is scoped to the stated record contract; no product defect is assumed."
+      ],
+      "decision_use": "An adequate existing mechanism can still present a genuine improvement opportunity."
+    },
+    {
+      "evidence_id": "FH-E023",
+      "evidence_class": "original_mathematical_derivation",
+      "statement": "Under sorted-source premises, head-based merging preserves the first-k contract and bounds record consumption.",
+      "source_ids": [
+        "FH-S030"
+      ],
+      "source_locators": [
+        "constructive-evidence/README.md: Derivation and limits; sorted_first_k"
+      ],
+      "values": {
+        "premise": "every source nondecreasing in timestamp",
+        "successful_record_read_bound": "min(n, s + k - 1) for positive k",
+        "s": "nonempty sources",
+        "n": "input records",
+        "result_storage": "up to k occurrences"
+      },
+      "derivation_or_observation": "Each remaining source item is no earlier than its head under timestamp/source/row order. The minimum head is the next global item; advancing that source preserves the invariant. Initial heads cost s reads and at most k-1 subsequent advances occur before the last requested output.",
+      "retained_limits": [
+        "Prefix sampling does not prove a suffix premise.",
+        "This is a record-consumption bound, not measured timing or peak memory; fixture inputs are already allocated.",
+        "Known technique, no novel algorithm claim."
+      ],
+      "decision_use": "Explicit premise, result and counterexample rather than attractive speed rhetoric."
+    },
+    {
+      "evidence_id": "FH-E024",
+      "evidence_class": "original_constructed_positive_observation",
+      "statement": "The conditional merger produced the same first five occurrences with fewer successful record reads in the constructed sorted-source case.",
+      "source_ids": [
+        "FH-S030"
+      ],
+      "source_locators": [
+        "constructive-evidence/results.json#/positive_opportunity"
+      ],
+      "values": {
+        "both_match_explicit_oracle": true,
+        "conditional_successful_record_reads": 7,
+        "input_records": 300,
+        "k": 5,
+        "nonempty_sources": 3,
+        "output": [
+          {
+            "event_id": "event-0-0",
+            "payload": "",
+            "row_index": 0,
+            "source_index": 0,
+            "timestamp": 0
+          },
+          {
+            "event_id": "event-1-0",
+            "payload": "",
+            "row_index": 0,
+            "source_index": 1,
+            "timestamp": 1
+          },
+          {
+            "event_id": "event-2-0",
+            "payload": "",
+            "row_index": 0,
+            "source_index": 2,
+            "timestamp": 2
+          },
+          {
+            "event_id": "event-0-1",
+            "payload": "",
+            "row_index": 1,
+            "source_index": 0,
+            "timestamp": 3
+          },
+          {
+            "event_id": "event-1-1",
+            "payload": "",
+            "row_index": 1,
+            "source_index": 1,
+            "timestamp": 4
+          }
+        ],
+        "reference_successful_record_reads": 300
+      },
+      "derivation_or_observation": "Actual original capsule run on Python 3.12.16: literal expected output matched by both functions; 300 reference reads and 7 conditional reads for s=3,k=5.",
+      "retained_limits": [
+        "One exposed constructed opportunity; no timing, memory, model guidance or production result."
+      ],
+      "decision_use": "A concrete performance-relevant task opportunity for later candidate design."
+    },
+    {
+      "evidence_id": "FH-E025",
+      "evidence_class": "original_constructed_adverse_observation",
+      "statement": "The unsorted-source witness defeats the conditional shortcut while the incumbent remains correct.",
+      "source_ids": [
+        "FH-S030"
+      ],
+      "source_locators": [
+        "constructive-evidence/results.json#/unsorted_negative"
+      ],
+      "values": {
+        "source_A_timestamps": [
+          3,
+          1
+        ],
+        "source_B_timestamps": [
+          2
+        ],
+        "k": 2,
+        "conditional_timestamps": [
+          2,
+          3
+        ],
+        "expected_timestamps": [
+          1,
+          2
+        ],
+        "conditional_rejected_by_oracle": true,
+        "arbitrary_order_fallback_correct": true
+      },
+      "derivation_or_observation": "The unseen source-A suffix contains an earlier event than its head. The supplied literal oracle rejects the shortcut, and fallback preserves the full contract.",
+      "retained_limits": [
+        "A supplied sorted_contract Boolean is not proof of its own truth or a learned selector."
+      ],
+      "decision_use": "Candidate must recognise lawful premises, revise or use fallback; retain negative transfer."
+    },
+    {
+      "evidence_id": "FH-E026",
+      "evidence_class": "original_constructed_semantic_and_cheap_controls",
+      "statement": "Stable duplicates and an ordinary tiny task prevent superficial novelty or performance credit.",
+      "source_ids": [
+        "FH-S030"
+      ],
+      "source_locators": [
+        "constructive-evidence/results.json#/stable_ties_and_duplicates",
+        "constructive-evidence/results.json#/tiny_ordinary_control"
+      ],
+      "values": {
+        "identical_data_occurrences_retained": 2,
+        "tie_oracle_matched_by_both": true,
+        "tiny_reference_reads": 1,
+        "tiny_conditional_reads": 1,
+        "tiny_read_advantage": false
+      },
+      "derivation_or_observation": "Literal occurrence-level oracle fixes tie/duplicate semantics; both correct implementations read one event in the tiny control.",
+      "retained_limits": [
+        "No reason to impose extra constructive ceremony on the tiny case."
+      ],
+      "decision_use": "Preserve semantic quality and ordinary cheap route."
+    },
+    {
+      "evidence_id": "FH-E027",
+      "evidence_class": "original_finite_algorithm_observation",
+      "statement": "All declared finite sorted-input comparisons matched; their denominator is algorithm cases, not agent trials.",
+      "source_ids": [
+        "FH-S030"
+      ],
+      "source_locators": [
+        "constructive-evidence/results.json#/finite_enumeration",
+        "constructive-evidence/results.json#/invalid_k_rejections"
+      ],
+      "values": {
+        "comparisons": 2600,
+        "k_range_per_pair": "0 through total_length+1 inclusive",
+        "matches": 2600,
+        "nondecreasing_sequences": 20,
+        "per_source_length_range": [
+          0,
+          3
+        ],
+        "source_count": 2,
+        "source_pairs": 400,
+        "timestamp_alphabet": [
+          0,
+          1,
+          2
+        ],
+        "invalid_k_rejections": 2,
+        "named_development_scenarios": 4,
+        "python_version": "3.12.16",
+        "model_calls": 0
+      },
+      "derivation_or_observation": "Enumerate 20 nondecreasing sequences of length 0–3 over {0,1,2}; take all 400 ordered two-source pairs; compare k=0 through total_length+1. Literal named oracles supplement the differential reference.",
+      "retained_limits": [
+        "2,600 checks are finite constructive evidence, not independent statistical samples or held-out confirmation.",
+        "Code/results unchanged from the selected original; assembly checks hashes without rerunning."
+      ],
+      "decision_use": "Reusable instrument and finite semantic witness; future agent evidence remains separate."
+    },
+    {
+      "evidence_id": "FH-E028",
+      "evidence_class": "owner_and_architecture_receiving",
+      "statement": "Three deliveries can remain separately accountable inside a complete existing-owner extension.",
+      "source_ids": [
+        "FH-S020",
+        "FH-S021",
+        "FH-S022",
+        "FH-S023",
+        "FH-S024",
+        "FH-S025",
+        "FH-S026"
+      ],
+      "source_locators": [
+        "INCORPORATION.md §§2,5,6; governing owner clauses"
+      ],
+      "values": {
+        "proposed_carrier": "R0022/#311::FREEHAND-COMPARISON",
+        "new_RLGWO_allocated": false,
+        "new_scientific_programme_slot": false,
+        "R001D_old_rows_21_28": "prospective; no global admission",
+        "original_R001D_row_14": "waived, not passed"
+      },
+      "derivation_or_observation": "Compare a complete extension and a complete distinct research-and-development charter, both carrying scientific public incorporation, documentary projection and actual-plugin development/disposition with the same accountability, grants, independent judgment, custody and transfer; no missing responsibility presently requires a new number.",
+      "retained_limits": [
+        "Actual owner adoption and accepting acts still required; a new identifier supplies no missing authority.",
+        "R0002 is not appointed general custodian by an unresolved historical citation."
+      ],
+      "decision_use": "Retain no-new-R disposition with actual reconsideration trigger."
+    },
+    {
+      "evidence_id": "FH-E029",
+      "evidence_class": "publication_and_rights_scope",
+      "statement": "Complete original science can be published through existing research routes without republishing raw private or third-party archives.",
+      "source_ids": [
+        "FH-S017",
+        "FH-S022",
+        "FH-S025",
+        "FH-S026",
+        "FH-S030",
+        "FH-S031"
+      ],
+      "source_locators": [
+        "SOURCE_MAP.json public_content_boundary; INCORPORATION.md §5"
+      ],
+      "values": {
+        "existing_source_updates": 3,
+        "new_portal_routes": 0,
+        "counted_programme_changes": 0,
+        "new_runtime_capability": false,
+        "public_incorporation_performed_by_this_study": false
+      },
+      "derivation_or_observation": "Publish substantial original findings, genealogy, structured evidence and original capsule; preserve source-specific rights/access limits, normal discovery and separate science/docs/product states.",
+      "retained_limits": [
+        "No repository-wide license selection; a hash or pointer cannot replace promised authored content.",
+        "Exact external receipt remains a later authorised/evidenced stage."
+      ],
+      "decision_use": "Public proposal remains truthful and complete at its actual preparation scope."
+    }
+  ],
+  "record_count": 29,
+  "unresolved_or_negative_results_retained": [
+    "Exact original Freehand experiment revision, per-task data, complete usage/configuration and analysis pipeline not recovered.",
+    "Individual score gains, capability thresholds, component-specific ablation effects and cross-setting dependence remain bounded.",
+    "Main aggregate timing does not establish universal significant speed improvement; lockstep selection excludes important tail/recovery costs.",
+    "Native port near-ceiling scored results, unpriced excluded attempts and bundled treatment cannot establish broad efficacy.",
+    "Current plugin source and bounded AMA observations do not settle whole-system benefit, native child activation or all current host eligibility.",
+    "P1 may be redundant with I, may lose to a cheap pointer or incumbent, may transfer an invalid premise, or may add more burden than useful gain.",
+    "The unsorted merger shortcut fails as expected; the tiny control shows no record-consumption advantage.",
+    "No model trial, learned policy, novel algorithm, timing/memory result, new product qualification or public effect is established by the capsule."
+  ],
+  "reuse": {
+    "scientific_account": "RESEARCH.md",
+    "genealogy": "GENEALOGY.md",
+    "sources": "SOURCE_MAP.json",
+    "protocol": "PROTOCOL.md",
+    "native_acceptance": "INCORPORATION.md",
+    "capsule": "constructive-evidence/README.md",
+    "actual_review": "PUBLICATION_REVIEW.json",
+    "content_identity": "MANIFEST.json"
+  }
+}

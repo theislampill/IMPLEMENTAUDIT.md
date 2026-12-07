@@ -335,7 +335,10 @@
         "skills/implementaudit/SKILL.md",
         "skills/implementaudit/references/planning-depth.md",
         "skills/implementaudit/references/phase-design.md",
-        "skills/implementaudit/templates/phase-goal.txt"
+        "skills/implementaudit/templates/phase-goal.txt",
+        "docs/research/genealogy/supplements/memory-and-discovery/v1/RESEARCH.md",
+        "docs/research/implementaudit/memory-and-discovery/v1/APPLICATION.md",
+        "skills/implementaudit/references/convergence-mode.md"
       ]
     },
     "routing": {
@@ -405,7 +408,10 @@
       "sources": [
         "AGENTS.md",
         "skills/implementaudit/templates/sidecars.md",
-        "skills/implementaudit/references/lean-operating-discipline.md"
+        "skills/implementaudit/references/lean-operating-discipline.md",
+        "docs/research/genealogy/supplements/memory-and-discovery/v1/RESEARCH.md",
+        "docs/research/implementaudit/memory-and-discovery/v1/APPLICATION.md",
+        "skills/implementaudit/templates/PROTOCOL.md"
       ]
     },
     "operating-method": {
@@ -582,7 +588,36 @@
         "docs/research/implementaudit/r0043-eaose-ama-qualification.md",
         "docs/research/genealogy/current-programme/v1/CURRENT_RESEARCH.md",
         "docs/research/genealogy/current-programme/v1/PUBLIC_SCIENCE.json",
-        "docs/research/genealogy/current-programme/v1/PUBLICATION_REVIEW.json"
+        "docs/research/genealogy/current-programme/v1/PUBLICATION_REVIEW.json",
+        "docs/research/genealogy/supplements/memory-and-discovery/v1/RESEARCH.md",
+        "docs/research/implementaudit/memory-and-discovery/v1/APPLICATION.md",
+        "docs/research/implementaudit/freehand-20261206/README.md",
+        "docs/research/implementaudit/freehand-20261206/RESEARCH.md",
+        "docs/research/implementaudit/freehand-20261206/GENEALOGY.md",
+        "docs/research/implementaudit/freehand-20261206/SOURCE_MAP.json",
+        "docs/research/implementaudit/freehand-20261206/EVIDENCE.json",
+        "docs/research/implementaudit/freehand-20261206/constructive-evidence/README.md",
+        "docs/research/implementaudit/freehand-20261206/constructive-evidence/merger_capsule.py",
+        "docs/research/implementaudit/freehand-20261206/constructive-evidence/results.json",
+        "docs/research/implementaudit/freehand-20261206/PROTOCOL.md",
+        "docs/research/implementaudit/freehand-20261206/INCORPORATION.md",
+        "docs/research/implementaudit/freehand-20261206/PUBLICATION_REVIEW.json",
+        "docs/research/implementaudit/freehand-20261206/MANIFEST.json",
+        "docs/research/genealogy/supplements/memory-and-discovery/v1/README.md",
+        "docs/research/genealogy/supplements/memory-and-discovery/v1/REVIEW.md",
+        "docs/research/genealogy/supplements/memory-and-discovery/v1/REVIEW_SUBJECT.json",
+        "docs/research/implementaudit/memory-and-discovery/v1/proposals/README.md",
+        "docs/research/implementaudit/freehand-memory-discovery-20261206/README.md",
+        "docs/research/implementaudit/freehand-memory-discovery-20261206/CORRESPONDENCE.json",
+        "docs/research/implementaudit/freehand-memory-discovery-20261206/proposals/01-R0022-Consolidated-Amendment.md",
+        "docs/research/implementaudit/freehand-memory-discovery-20261206/proposals/02-R0029-Coordinated-Receiving.md",
+        "docs/research/implementaudit/freehand-memory-discovery-20261206/proposals/03-R0020-Discovery-Receiving.md",
+        "docs/research/implementaudit/freehand-memory-discovery-20261206/REVIEW.md",
+        "docs/research/implementaudit/freehand-memory-discovery-20261206/MANIFEST.json",
+        ".gitattributes",
+        "scripts/check-public-claim-boundaries.sh",
+        "tests/docs-portal.test.sh",
+        "tests/claim-boundary-source-license-cases.py"
       ]
     },
     "research-lineage-lean": {
@@ -1052,7 +1087,9 @@
         "docs/research/genealogy/current-programme/v1/families/bwp/current/data/relationships/pairs.json.gz",
         "docs/research/genealogy/current-programme/v1/families/drf/current/DRF-S-DIRECTIONS.json",
         "docs/research/genealogy/current-programme/v1/families/drf/current/DRF-S-DIRECTIONS.json.gz",
-        "docs/research/genealogy/current-programme/v1/SCIENTIFIC_DATA_REVIEW.json"
+        "docs/research/genealogy/current-programme/v1/SCIENTIFIC_DATA_REVIEW.json",
+        "docs/research/genealogy/supplements/memory-and-discovery/v1/RESEARCH.md",
+        "docs/research/implementaudit/memory-and-discovery/v1/APPLICATION.md"
       ]
     },
     "research-lineage-evolved-sss": {

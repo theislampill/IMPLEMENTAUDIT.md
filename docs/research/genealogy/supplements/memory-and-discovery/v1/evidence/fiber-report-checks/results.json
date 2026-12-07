@@ -1,0 +1,799 @@
+{
+  "all_four_match_reviewed_reference": true,
+  "input_formulas": {
+    "branch_degree": "1 + (j % 4); j = 1,...,12",
+    "constant": "stress = 2.5",
+    "isotropic_angles_degrees": [
+      0,
+      15,
+      30,
+      45,
+      60,
+      75,
+      90,
+      105,
+      120,
+      135,
+      150,
+      165
+    ],
+    "length": "42 + 1.8*j + 4*sin(j); j = 1,...,12; rounded to 4 decimal places",
+    "original": "stress = 2.5 + 118*x + 14*x*x; rounded to 5 decimal places",
+    "original_angles_degrees": [
+      12,
+      18,
+      24,
+      31,
+      37,
+      43,
+      51,
+      58,
+      64,
+      72,
+      81,
+      93
+    ],
+    "strain": "x = 0.01*i; i = 0,...,10; rounded to 5 decimal places",
+    "symmetric": "stress = 2.5 + 0.01*((i-5)**2 - 10); rounded to 5 decimal places"
+  },
+  "results": [
+    {
+      "case": "original-control",
+      "inputs": [
+        {
+          "path": "cases/original-control/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_network_synthetic.csv",
+          "sha256": "842c1e655442ce6ed37d9d20abc978ab15ebb46db51b8c8eeeaaab530a382854"
+        },
+        {
+          "path": "cases/original-control/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_stress_strain_synthetic.csv",
+          "sha256": "65589e224a1079f8813206439e7c6406b5c76756d2cabd783f54f733c079f026"
+        }
+      ],
+      "matches_reviewed_reference": true,
+      "observed": {
+        "aic_delta": 123.873782,
+        "gate": "accepted",
+        "model_status": "accepted",
+        "orientation_order": 0.673115,
+        "rss": 0.001682,
+        "stiffness": 119.4
+      },
+      "report": {
+        "candidate_models": [
+          {
+            "diagnostics": {
+              "aic": 31.229352,
+              "bic": 31.627248,
+              "k": 1,
+              "mean": 8.449,
+              "n": 11,
+              "r_squared": 0.0,
+              "rss": 156.821642
+            },
+            "name": "isotropic fiber-count descriptor",
+            "reason": "It cannot represent dominant orientation or anisotropic stiffness direction.",
+            "status": "rejected"
+          },
+          {
+            "diagnostics": {
+              "aic": -92.64443,
+              "bic": -91.848639,
+              "intercept": 2.479,
+              "k": 2,
+              "n": 11,
+              "r_squared": 0.999989,
+              "rss": 0.001682,
+              "slope": 119.4
+            },
+            "name": "orientation-tensor anisotropic stiffness surrogate",
+            "reason": "It combines orientation eigenstructure with the stress-strain stiffness gate.",
+            "status": "accepted"
+          }
+        ],
+        "deeper_analysis": {
+          "anisotropy_ratio": 5.11836,
+          "orientation_eigenvalues": [
+            0.836558,
+            0.163442
+          ],
+          "orientation_order_parameter": 0.673115,
+          "orientation_tensor": [
+            [
+              0.466251,
+              0.334861
+            ],
+            [
+              0.334861,
+              0.533749
+            ]
+          ],
+          "principal_eigenvector": [
+            0.670717,
+            0.741713
+          ],
+          "stiffness_kpa": 119.4
+        },
+        "evidence_label": "formal_computational",
+        "limitations": "The network and loading table are deterministic synthetic_computational inputs, so the result is a mechanics computation, not a biological measurement.",
+        "mechanics_equations_or_formal_descriptors": [
+          "Orientation tensor: A = <n tensor n>, n = (cos theta, sin theta).",
+          "Nematic order: S = sqrt(<cos 2theta>^2 + <sin 2theta>^2).",
+          "Stress-strain surrogate: sigma = E epsilon + sigma0.",
+          "Anisotropy ratio: lambda_max(A) / lambda_min(A)."
+        ],
+        "model_selection_gate": {
+          "accepted_model": "orientation-tensor anisotropic stiffness surrogate",
+          "decision": "accepted",
+          "decision_rule": "Accept the model with lower AIC; require positive improvement over the simpler descriptor.",
+          "gate_type": "AIC model-selection gate",
+          "rejected_model": "isotropic fiber-count descriptor",
+          "scores": {
+            "delta_rejected_minus_accepted": 123.873782,
+            "isotropic fiber-count descriptor": 31.229352,
+            "orientation-tensor anisotropic stiffness surrogate": -92.64443
+          }
+        },
+        "problem_scope": {
+          "candidate_scope": [
+            "isotropic fiber-count descriptor",
+            "orientation-tensor anisotropic stiffness surrogate"
+          ],
+          "input_scope": [
+            "fiber_network_synthetic.csv",
+            "fiber_stress_strain_synthetic.csv",
+            "fiber_computational_model.json"
+          ],
+          "observable_scope": [
+            "2x2 orientation tensor",
+            "orientation eigenvalues/eigenvector",
+            "anisotropy ratio",
+            "linear stiffness kPa",
+            "AIC delta",
+            "perturbed order parameter"
+          ],
+          "out_of_scope": [
+            "real tissue segmentation",
+            "viscoelastic constitutive fitting",
+            "FEM boundary-value solution",
+            "biological calibration"
+          ],
+          "specific_question": "For the deterministic 12-fiber synthetic network, does an orientation-tensor anisotropic stiffness model explain the 11-point stress-strain table better than an isotropic scalar descriptor?",
+          "system_boundary": "Synthetic computational fiber table with 12 fibers, orientations 12-93 degrees, length in um, branch degree 1-4, and uniaxial strain range 0.00-0.10."
+        },
+        "regime_transition_audit": {
+          "audit_claim": "The richer regime preserves the old descriptor artifacts and adds explanatory mechanics content that was not present in the simple regime.",
+          "old_simple_descriptor_regime": "fiber count and mean length descriptors",
+          "residual_content_added_by_new_regime": [
+            "tensor eigenstructure",
+            "anisotropic stiffness surrogate",
+            "perturbation robustness"
+          ],
+          "richer_explanatory_mechanics_regime": "orientation-tensor and anisotropic stiffness regime",
+          "transported_preserved_artifacts": [
+            "fiber geometry table",
+            "stress-strain table",
+            "synthetic_computational label"
+          ]
+        },
+        "rejected_alternatives": [
+          {
+            "name": "isotropic scalar stiffness only",
+            "why_rejected": "It fits stress but does not explain why the network has a dominant load-bearing direction."
+          }
+        ],
+        "run_name": "biomechanics_fiber_network",
+        "scientific_claim": "The fiber-network run supports an anisotropic mechanics claim: orientation eigenstructure defines a dominant load-bearing axis while the stress-strain surrogate supplies the tensile stiffness scale.",
+        "scientific_hypothesis": "The fiber network encodes anisotropic tensile mechanics through its orientation tensor rather than through an isotropic scalar fiber count.",
+        "stress_test_or_ablation": {
+          "baseline_order": 0.673115,
+          "interpretation": "The order parameter remains nonzero under deterministic angle perturbation, so the anisotropic claim is not a single-angle artifact.",
+          "name": "orientation perturbation stress test",
+          "perturbed_order": 0.661231
+        },
+        "title": "Fiber-network anisotropic mechanics",
+        "typed_artifact_schema": {
+          "claims": [
+            "mechanics-language interpretation with stated limits"
+          ],
+          "diagnostics": [
+            "AIC/BIC-style gate or ablation score",
+            "R^2/RSS where applicable",
+            "robustness check"
+          ],
+          "inputs": [
+            "structured artifact payloads",
+            "computational input files",
+            "mechanics sidecar"
+          ],
+          "models": [
+            "simple descriptor",
+            "richer explanatory mechanics model"
+          ],
+          "observables": [
+            "computed mechanics values",
+            "diagnostics",
+            "formal descriptors"
+          ],
+          "transforms": [
+            "deterministic mechanics descriptor extraction",
+            "model comparison",
+            "stress test or ablation"
+          ]
+        }
+      },
+      "response_rule": "original"
+    },
+    {
+      "case": "isotropic-angles",
+      "inputs": [
+        {
+          "path": "cases/isotropic-angles/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_network_synthetic.csv",
+          "sha256": "25fbf450ea3edebc9c24432a14315dd28fdaa6e37e136f95ed809eb759bd95f2"
+        },
+        {
+          "path": "cases/isotropic-angles/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_stress_strain_synthetic.csv",
+          "sha256": "65589e224a1079f8813206439e7c6406b5c76756d2cabd783f54f733c079f026"
+        }
+      ],
+      "matches_reviewed_reference": true,
+      "observed": {
+        "aic_delta": 123.873782,
+        "gate": "accepted",
+        "model_status": "accepted",
+        "orientation_order": 0.0,
+        "rss": 0.001682,
+        "stiffness": 119.4
+      },
+      "report": {
+        "candidate_models": [
+          {
+            "diagnostics": {
+              "aic": 31.229352,
+              "bic": 31.627248,
+              "k": 1,
+              "mean": 8.449,
+              "n": 11,
+              "r_squared": 0.0,
+              "rss": 156.821642
+            },
+            "name": "isotropic fiber-count descriptor",
+            "reason": "It cannot represent dominant orientation or anisotropic stiffness direction.",
+            "status": "rejected"
+          },
+          {
+            "diagnostics": {
+              "aic": -92.64443,
+              "bic": -91.848639,
+              "intercept": 2.479,
+              "k": 2,
+              "n": 11,
+              "r_squared": 0.999989,
+              "rss": 0.001682,
+              "slope": 119.4
+            },
+            "name": "orientation-tensor anisotropic stiffness surrogate",
+            "reason": "It combines orientation eigenstructure with the stress-strain stiffness gate.",
+            "status": "accepted"
+          }
+        ],
+        "deeper_analysis": {
+          "anisotropy_ratio": 1.0,
+          "orientation_eigenvalues": [
+            0.5,
+            0.5
+          ],
+          "orientation_order_parameter": 0.0,
+          "orientation_tensor": [
+            [
+              0.5,
+              -0.0
+            ],
+            [
+              -0.0,
+              0.5
+            ]
+          ],
+          "principal_eigenvector": [
+            1.0,
+            0.0
+          ],
+          "stiffness_kpa": 119.4
+        },
+        "evidence_label": "formal_computational",
+        "limitations": "The network and loading table are deterministic synthetic_computational inputs, so the result is a mechanics computation, not a biological measurement.",
+        "mechanics_equations_or_formal_descriptors": [
+          "Orientation tensor: A = <n tensor n>, n = (cos theta, sin theta).",
+          "Nematic order: S = sqrt(<cos 2theta>^2 + <sin 2theta>^2).",
+          "Stress-strain surrogate: sigma = E epsilon + sigma0.",
+          "Anisotropy ratio: lambda_max(A) / lambda_min(A)."
+        ],
+        "model_selection_gate": {
+          "accepted_model": "orientation-tensor anisotropic stiffness surrogate",
+          "decision": "accepted",
+          "decision_rule": "Accept the model with lower AIC; require positive improvement over the simpler descriptor.",
+          "gate_type": "AIC model-selection gate",
+          "rejected_model": "isotropic fiber-count descriptor",
+          "scores": {
+            "delta_rejected_minus_accepted": 123.873782,
+            "isotropic fiber-count descriptor": 31.229352,
+            "orientation-tensor anisotropic stiffness surrogate": -92.64443
+          }
+        },
+        "problem_scope": {
+          "candidate_scope": [
+            "isotropic fiber-count descriptor",
+            "orientation-tensor anisotropic stiffness surrogate"
+          ],
+          "input_scope": [
+            "fiber_network_synthetic.csv",
+            "fiber_stress_strain_synthetic.csv",
+            "fiber_computational_model.json"
+          ],
+          "observable_scope": [
+            "2x2 orientation tensor",
+            "orientation eigenvalues/eigenvector",
+            "anisotropy ratio",
+            "linear stiffness kPa",
+            "AIC delta",
+            "perturbed order parameter"
+          ],
+          "out_of_scope": [
+            "real tissue segmentation",
+            "viscoelastic constitutive fitting",
+            "FEM boundary-value solution",
+            "biological calibration"
+          ],
+          "specific_question": "For the deterministic 12-fiber synthetic network, does an orientation-tensor anisotropic stiffness model explain the 11-point stress-strain table better than an isotropic scalar descriptor?",
+          "system_boundary": "Synthetic computational fiber table with 12 fibers, orientations 12-93 degrees, length in um, branch degree 1-4, and uniaxial strain range 0.00-0.10."
+        },
+        "regime_transition_audit": {
+          "audit_claim": "The richer regime preserves the old descriptor artifacts and adds explanatory mechanics content that was not present in the simple regime.",
+          "old_simple_descriptor_regime": "fiber count and mean length descriptors",
+          "residual_content_added_by_new_regime": [
+            "tensor eigenstructure",
+            "anisotropic stiffness surrogate",
+            "perturbation robustness"
+          ],
+          "richer_explanatory_mechanics_regime": "orientation-tensor and anisotropic stiffness regime",
+          "transported_preserved_artifacts": [
+            "fiber geometry table",
+            "stress-strain table",
+            "synthetic_computational label"
+          ]
+        },
+        "rejected_alternatives": [
+          {
+            "name": "isotropic scalar stiffness only",
+            "why_rejected": "It fits stress but does not explain why the network has a dominant load-bearing direction."
+          }
+        ],
+        "run_name": "biomechanics_fiber_network",
+        "scientific_claim": "The fiber-network run supports an anisotropic mechanics claim: orientation eigenstructure defines a dominant load-bearing axis while the stress-strain surrogate supplies the tensile stiffness scale.",
+        "scientific_hypothesis": "The fiber network encodes anisotropic tensile mechanics through its orientation tensor rather than through an isotropic scalar fiber count.",
+        "stress_test_or_ablation": {
+          "baseline_order": 0.0,
+          "interpretation": "The order parameter remains nonzero under deterministic angle perturbation, so the anisotropic claim is not a single-angle artifact.",
+          "name": "orientation perturbation stress test",
+          "perturbed_order": 0.0
+        },
+        "title": "Fiber-network anisotropic mechanics",
+        "typed_artifact_schema": {
+          "claims": [
+            "mechanics-language interpretation with stated limits"
+          ],
+          "diagnostics": [
+            "AIC/BIC-style gate or ablation score",
+            "R^2/RSS where applicable",
+            "robustness check"
+          ],
+          "inputs": [
+            "structured artifact payloads",
+            "computational input files",
+            "mechanics sidecar"
+          ],
+          "models": [
+            "simple descriptor",
+            "richer explanatory mechanics model"
+          ],
+          "observables": [
+            "computed mechanics values",
+            "diagnostics",
+            "formal descriptors"
+          ],
+          "transforms": [
+            "deterministic mechanics descriptor extraction",
+            "model comparison",
+            "stress test or ablation"
+          ]
+        }
+      },
+      "response_rule": "original"
+    },
+    {
+      "case": "constant-response",
+      "inputs": [
+        {
+          "path": "cases/constant-response/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_network_synthetic.csv",
+          "sha256": "842c1e655442ce6ed37d9d20abc978ab15ebb46db51b8c8eeeaaab530a382854"
+        },
+        {
+          "path": "cases/constant-response/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_stress_strain_synthetic.csv",
+          "sha256": "dc114986052e915546f33474aa6805323b7765d65476b86eececf68d17820395"
+        }
+      ],
+      "matches_reviewed_reference": true,
+      "observed": {
+        "aic_delta": -2.0,
+        "gate": "review",
+        "model_status": "accepted",
+        "orientation_order": 0.673115,
+        "rss": 0.0,
+        "stiffness": 0.0
+      },
+      "report": {
+        "candidate_models": [
+          {
+            "diagnostics": {
+              "aic": -301.941232,
+              "bic": -301.543337,
+              "k": 1,
+              "mean": 2.5,
+              "n": 11,
+              "r_squared": 0.0,
+              "rss": 0.0
+            },
+            "name": "isotropic fiber-count descriptor",
+            "reason": "It cannot represent dominant orientation or anisotropic stiffness direction.",
+            "status": "rejected"
+          },
+          {
+            "diagnostics": {
+              "aic": -299.941232,
+              "bic": -299.145442,
+              "intercept": 2.5,
+              "k": 2,
+              "n": 11,
+              "r_squared": 1.0,
+              "rss": 0.0,
+              "slope": 0.0
+            },
+            "name": "orientation-tensor anisotropic stiffness surrogate",
+            "reason": "It combines orientation eigenstructure with the stress-strain stiffness gate.",
+            "status": "accepted"
+          }
+        ],
+        "deeper_analysis": {
+          "anisotropy_ratio": 5.11836,
+          "orientation_eigenvalues": [
+            0.836558,
+            0.163442
+          ],
+          "orientation_order_parameter": 0.673115,
+          "orientation_tensor": [
+            [
+              0.466251,
+              0.334861
+            ],
+            [
+              0.334861,
+              0.533749
+            ]
+          ],
+          "principal_eigenvector": [
+            0.670717,
+            0.741713
+          ],
+          "stiffness_kpa": 0.0
+        },
+        "evidence_label": "formal_computational",
+        "limitations": "The network and loading table are deterministic synthetic_computational inputs, so the result is a mechanics computation, not a biological measurement.",
+        "mechanics_equations_or_formal_descriptors": [
+          "Orientation tensor: A = <n tensor n>, n = (cos theta, sin theta).",
+          "Nematic order: S = sqrt(<cos 2theta>^2 + <sin 2theta>^2).",
+          "Stress-strain surrogate: sigma = E epsilon + sigma0.",
+          "Anisotropy ratio: lambda_max(A) / lambda_min(A)."
+        ],
+        "model_selection_gate": {
+          "accepted_model": "orientation-tensor anisotropic stiffness surrogate",
+          "decision": "review",
+          "decision_rule": "Accept the model with lower AIC; require positive improvement over the simpler descriptor.",
+          "gate_type": "AIC model-selection gate",
+          "rejected_model": "isotropic fiber-count descriptor",
+          "scores": {
+            "delta_rejected_minus_accepted": -2.0,
+            "isotropic fiber-count descriptor": -301.941232,
+            "orientation-tensor anisotropic stiffness surrogate": -299.941232
+          }
+        },
+        "problem_scope": {
+          "candidate_scope": [
+            "isotropic fiber-count descriptor",
+            "orientation-tensor anisotropic stiffness surrogate"
+          ],
+          "input_scope": [
+            "fiber_network_synthetic.csv",
+            "fiber_stress_strain_synthetic.csv",
+            "fiber_computational_model.json"
+          ],
+          "observable_scope": [
+            "2x2 orientation tensor",
+            "orientation eigenvalues/eigenvector",
+            "anisotropy ratio",
+            "linear stiffness kPa",
+            "AIC delta",
+            "perturbed order parameter"
+          ],
+          "out_of_scope": [
+            "real tissue segmentation",
+            "viscoelastic constitutive fitting",
+            "FEM boundary-value solution",
+            "biological calibration"
+          ],
+          "specific_question": "For the deterministic 12-fiber synthetic network, does an orientation-tensor anisotropic stiffness model explain the 11-point stress-strain table better than an isotropic scalar descriptor?",
+          "system_boundary": "Synthetic computational fiber table with 12 fibers, orientations 12-93 degrees, length in um, branch degree 1-4, and uniaxial strain range 0.00-0.10."
+        },
+        "regime_transition_audit": {
+          "audit_claim": "The richer regime preserves the old descriptor artifacts and adds explanatory mechanics content that was not present in the simple regime.",
+          "old_simple_descriptor_regime": "fiber count and mean length descriptors",
+          "residual_content_added_by_new_regime": [
+            "tensor eigenstructure",
+            "anisotropic stiffness surrogate",
+            "perturbation robustness"
+          ],
+          "richer_explanatory_mechanics_regime": "orientation-tensor and anisotropic stiffness regime",
+          "transported_preserved_artifacts": [
+            "fiber geometry table",
+            "stress-strain table",
+            "synthetic_computational label"
+          ]
+        },
+        "rejected_alternatives": [
+          {
+            "name": "isotropic scalar stiffness only",
+            "why_rejected": "It fits stress but does not explain why the network has a dominant load-bearing direction."
+          }
+        ],
+        "run_name": "biomechanics_fiber_network",
+        "scientific_claim": "The fiber-network run supports an anisotropic mechanics claim: orientation eigenstructure defines a dominant load-bearing axis while the stress-strain surrogate supplies the tensile stiffness scale.",
+        "scientific_hypothesis": "The fiber network encodes anisotropic tensile mechanics through its orientation tensor rather than through an isotropic scalar fiber count.",
+        "stress_test_or_ablation": {
+          "baseline_order": 0.673115,
+          "interpretation": "The order parameter remains nonzero under deterministic angle perturbation, so the anisotropic claim is not a single-angle artifact.",
+          "name": "orientation perturbation stress test",
+          "perturbed_order": 0.661231
+        },
+        "title": "Fiber-network anisotropic mechanics",
+        "typed_artifact_schema": {
+          "claims": [
+            "mechanics-language interpretation with stated limits"
+          ],
+          "diagnostics": [
+            "AIC/BIC-style gate or ablation score",
+            "R^2/RSS where applicable",
+            "robustness check"
+          ],
+          "inputs": [
+            "structured artifact payloads",
+            "computational input files",
+            "mechanics sidecar"
+          ],
+          "models": [
+            "simple descriptor",
+            "richer explanatory mechanics model"
+          ],
+          "observables": [
+            "computed mechanics values",
+            "diagnostics",
+            "formal descriptors"
+          ],
+          "transforms": [
+            "deterministic mechanics descriptor extraction",
+            "model comparison",
+            "stress test or ablation"
+          ]
+        }
+      },
+      "response_rule": "constant"
+    },
+    {
+      "case": "symmetric-nonzero-residual",
+      "inputs": [
+        {
+          "path": "cases/symmetric-nonzero-residual/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_network_synthetic.csv",
+          "sha256": "842c1e655442ce6ed37d9d20abc978ab15ebb46db51b8c8eeeaaab530a382854"
+        },
+        {
+          "path": "cases/symmetric-nonzero-residual/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_stress_strain_synthetic.csv",
+          "sha256": "7d8265392420c6de47e886c142c83dc62d5c51275541db65b2c705f3682bba11"
+        }
+      ],
+      "matches_reviewed_reference": true,
+      "observed": {
+        "aic_delta": -2.0,
+        "gate": "review",
+        "model_status": "accepted",
+        "orientation_order": 0.673115,
+        "rss": 0.0858,
+        "stiffness": 0.0
+      },
+      "report": {
+        "candidate_models": [
+          {
+            "diagnostics": {
+              "aic": -51.389947,
+              "bic": -50.992052,
+              "k": 1,
+              "mean": 2.5,
+              "n": 11,
+              "r_squared": 0.0,
+              "rss": 0.0858
+            },
+            "name": "isotropic fiber-count descriptor",
+            "reason": "It cannot represent dominant orientation or anisotropic stiffness direction.",
+            "status": "rejected"
+          },
+          {
+            "diagnostics": {
+              "aic": -49.389947,
+              "bic": -48.594156,
+              "intercept": 2.5,
+              "k": 2,
+              "n": 11,
+              "r_squared": 0.0,
+              "rss": 0.0858,
+              "slope": 0.0
+            },
+            "name": "orientation-tensor anisotropic stiffness surrogate",
+            "reason": "It combines orientation eigenstructure with the stress-strain stiffness gate.",
+            "status": "accepted"
+          }
+        ],
+        "deeper_analysis": {
+          "anisotropy_ratio": 5.11836,
+          "orientation_eigenvalues": [
+            0.836558,
+            0.163442
+          ],
+          "orientation_order_parameter": 0.673115,
+          "orientation_tensor": [
+            [
+              0.466251,
+              0.334861
+            ],
+            [
+              0.334861,
+              0.533749
+            ]
+          ],
+          "principal_eigenvector": [
+            0.670717,
+            0.741713
+          ],
+          "stiffness_kpa": 0.0
+        },
+        "evidence_label": "formal_computational",
+        "limitations": "The network and loading table are deterministic synthetic_computational inputs, so the result is a mechanics computation, not a biological measurement.",
+        "mechanics_equations_or_formal_descriptors": [
+          "Orientation tensor: A = <n tensor n>, n = (cos theta, sin theta).",
+          "Nematic order: S = sqrt(<cos 2theta>^2 + <sin 2theta>^2).",
+          "Stress-strain surrogate: sigma = E epsilon + sigma0.",
+          "Anisotropy ratio: lambda_max(A) / lambda_min(A)."
+        ],
+        "model_selection_gate": {
+          "accepted_model": "orientation-tensor anisotropic stiffness surrogate",
+          "decision": "review",
+          "decision_rule": "Accept the model with lower AIC; require positive improvement over the simpler descriptor.",
+          "gate_type": "AIC model-selection gate",
+          "rejected_model": "isotropic fiber-count descriptor",
+          "scores": {
+            "delta_rejected_minus_accepted": -2.0,
+            "isotropic fiber-count descriptor": -51.389947,
+            "orientation-tensor anisotropic stiffness surrogate": -49.389947
+          }
+        },
+        "problem_scope": {
+          "candidate_scope": [
+            "isotropic fiber-count descriptor",
+            "orientation-tensor anisotropic stiffness surrogate"
+          ],
+          "input_scope": [
+            "fiber_network_synthetic.csv",
+            "fiber_stress_strain_synthetic.csv",
+            "fiber_computational_model.json"
+          ],
+          "observable_scope": [
+            "2x2 orientation tensor",
+            "orientation eigenvalues/eigenvector",
+            "anisotropy ratio",
+            "linear stiffness kPa",
+            "AIC delta",
+            "perturbed order parameter"
+          ],
+          "out_of_scope": [
+            "real tissue segmentation",
+            "viscoelastic constitutive fitting",
+            "FEM boundary-value solution",
+            "biological calibration"
+          ],
+          "specific_question": "For the deterministic 12-fiber synthetic network, does an orientation-tensor anisotropic stiffness model explain the 11-point stress-strain table better than an isotropic scalar descriptor?",
+          "system_boundary": "Synthetic computational fiber table with 12 fibers, orientations 12-93 degrees, length in um, branch degree 1-4, and uniaxial strain range 0.00-0.10."
+        },
+        "regime_transition_audit": {
+          "audit_claim": "The richer regime preserves the old descriptor artifacts and adds explanatory mechanics content that was not present in the simple regime.",
+          "old_simple_descriptor_regime": "fiber count and mean length descriptors",
+          "residual_content_added_by_new_regime": [
+            "tensor eigenstructure",
+            "anisotropic stiffness surrogate",
+            "perturbation robustness"
+          ],
+          "richer_explanatory_mechanics_regime": "orientation-tensor and anisotropic stiffness regime",
+          "transported_preserved_artifacts": [
+            "fiber geometry table",
+            "stress-strain table",
+            "synthetic_computational label"
+          ]
+        },
+        "rejected_alternatives": [
+          {
+            "name": "isotropic scalar stiffness only",
+            "why_rejected": "It fits stress but does not explain why the network has a dominant load-bearing direction."
+          }
+        ],
+        "run_name": "biomechanics_fiber_network",
+        "scientific_claim": "The fiber-network run supports an anisotropic mechanics claim: orientation eigenstructure defines a dominant load-bearing axis while the stress-strain surrogate supplies the tensile stiffness scale.",
+        "scientific_hypothesis": "The fiber network encodes anisotropic tensile mechanics through its orientation tensor rather than through an isotropic scalar fiber count.",
+        "stress_test_or_ablation": {
+          "baseline_order": 0.673115,
+          "interpretation": "The order parameter remains nonzero under deterministic angle perturbation, so the anisotropic claim is not a single-angle artifact.",
+          "name": "orientation perturbation stress test",
+          "perturbed_order": 0.661231
+        },
+        "title": "Fiber-network anisotropic mechanics",
+        "typed_artifact_schema": {
+          "claims": [
+            "mechanics-language interpretation with stated limits"
+          ],
+          "diagnostics": [
+            "AIC/BIC-style gate or ablation score",
+            "R^2/RSS where applicable",
+            "robustness check"
+          ],
+          "inputs": [
+            "structured artifact payloads",
+            "computational input files",
+            "mechanics sidecar"
+          ],
+          "models": [
+            "simple descriptor",
+            "richer explanatory mechanics model"
+          ],
+          "observables": [
+            "computed mechanics values",
+            "diagnostics",
+            "formal descriptors"
+          ],
+          "transforms": [
+            "deterministic mechanics descriptor extraction",
+            "model comparison",
+            "stress test or ablation"
+          ]
+        }
+      },
+      "response_rule": "symmetric"
+    }
+  ],
+  "scope": "Bounded unchanged upstream report-function replay; not full platform or scientific replication",
+  "source_hashes_after": {
+    "upstream/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "upstream/categoryscienceclaw/discovery_reports.py": "787f737371f3bcab13fe2cb3dd8dbe43e13497e8ca07126d53064be4a10831a4",
+    "upstream/categoryscienceclaw/kernel/models.py": "df8909349db6cf47d055285e193270535610a5115aebbaed38229477a81b0a74",
+    "upstream/categoryscienceclaw/proofs/hashing.py": "ee6e8aa04159c43b5c938181a8251b31e2ccade052806a41e338c3892739ae1e"
+  },
+  "source_hashes_before": {
+    "upstream/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "upstream/categoryscienceclaw/discovery_reports.py": "787f737371f3bcab13fe2cb3dd8dbe43e13497e8ca07126d53064be4a10831a4",
+    "upstream/categoryscienceclaw/kernel/models.py": "df8909349db6cf47d055285e193270535610a5115aebbaed38229477a81b0a74",
+    "upstream/categoryscienceclaw/proofs/hashing.py": "ee6e8aa04159c43b5c938181a8251b31e2ccade052806a41e338c3892739ae1e"
+  },
+  "upstream_commit": "fd48c2fbe1f245abd1859a208edf6ec97cfb59a4"
+}

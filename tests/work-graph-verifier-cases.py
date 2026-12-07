@@ -1006,7 +1006,7 @@ def portal_capture_cases(directory):
     assert record["schema"] == "implementaudit.verifier-run.v4"
     portal = record["portal_events"]
     assert portal["complete"] and portal["coverage"] == "FINITE_PORTAL_INVOCATIONS_COMPLETE"
-    assert portal["request"]["profile"] == "DOCS_PORTAL_TEST_V4"
+    assert portal["request"]["profile"] == "DOCS_PORTAL_TEST_V5"
     assert len(portal["events"]) == 49
     events = [json.loads((output / "portal-events" / name / "event.json").read_bytes())
               for name in portal["events"]]
@@ -1215,7 +1215,7 @@ def portal_capture_cases(directory):
     # Unsupported source and inherited capture requests refuse before dispatch.
     for relative in ("scripts/build-docs-portal.py", "scripts/check-docs-portal.py", "tests/docs-portal.test.sh",
                      "scripts/verify-docs-portal.sh", "scripts/check-public-claim-boundaries.sh",
-                     "scripts/check-evolved-programme-docs.py"):
+                     "scripts/check-evolved-programme-docs.py", "tests/claim-boundary-source-license-cases.py"):
         producer = root / relative
         with changed_file(producer, producer.read_bytes() + b"\n# unreviewed source successor\n"):
             bad = directory / ("portal-stale-" + producer.name)
@@ -1223,6 +1223,18 @@ def portal_capture_cases(directory):
                                    "--capture-portal-events"], cwd=root, capture_output=True, env=environment)
             assert process.returncode == 2 and not (bad / "exit-code.txt").exists()
             assert f"unsupported portal source contract: {relative}".encode() in process.stderr
+    # The newly invoked helper must be acquired before the registered node runs.
+    missing_helper = root / "tests/claim-boundary-source-license-cases.py"
+    saved_helper = root / "claim-boundary-source-license-cases.py.unavailable"
+    missing_helper.rename(saved_helper)
+    try:
+        bad = directory / "portal-missing-source-license-helper"
+        process = run_command([sys.executable, "-B", "scripts/qualify-work-graph-verifier.py", "dag", str(bad),
+                               "--capture-portal-events"], cwd=root, capture_output=True, env=environment)
+        assert process.returncode == 2 and not (bad / "exit-code.txt").exists()
+        assert missing_helper.name.encode() in process.stderr
+    finally:
+        saved_helper.rename(missing_helper)
     bad = directory / "portal-ambiguous-request"
     process = run_command([sys.executable, "-B", "scripts/qualify-work-graph-verifier.py", "dag", str(bad),
                            "--capture-portal-events"], cwd=root, capture_output=True,

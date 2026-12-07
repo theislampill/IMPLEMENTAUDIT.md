@@ -1,0 +1,206 @@
+{
+  "record_kind": "independent_documentary_publication_review",
+  "format_version": 1,
+  "completed_at_utc": "2026-12-06T16:30:53.924360+00:00",
+  "review_state": "FINAL_FOR_BOUND_PRIMARY_SUBJECT",
+  "disposition": "PASS",
+  "scope": "Independent substantive documentary review of the thirteen exact primary publication members and two exact proposed issue-comment bodies listed below, for local preparation. This is not public delivery, an adopting act, a native runtime occurrence, model-efficacy evidence or product acceptance.",
+  "reviewer": {
+    "reviewer_identity": "final_documentary_review",
+    "identity_meaning": "Assigned identity of the separately dispatched nonauthor final documentary reviewer; not an authenticated personal or provider identity.",
+    "requested_model": "GPT-6 Astra Pro",
+    "actual_model": "GPT-6 Astra Pro",
+    "model_identity_evidence": "self-report",
+    "requested_model_basis": "No override was requested. The lane inherited the parent default; this field uses the visible inherited model descriptor.",
+    "actual_model_basis": "The reviewer independently observed the developer-provided identity GPT-6 Astra Pro. No backend slug or authenticated provider-event claim is made.",
+    "authoring_context_reuse": "no",
+    "other_reviewer_output_seen": "yes",
+    "exposure": "A bounded dispatch packet and factual source/freeze/correction messages were supplied. No authoring transcript or current Freehand convergence reviewer report was read. An initially overbroad read of primary issue #279 exposed part of a historical R0015 documentary review embedded in its public comments. This historical exposure is disclosed and was not used as a substitute for reviewing the Freehand subject.",
+    "contribution_boundary": "The reviewer authored review records only; scientific text, incorporation proposals, comment bodies and their corrections were authored by the separate preparation lane."
+  },
+  "governing_source_currentness": {
+    "repository": "https://github.com/theislampill/IMPLEMENTAUDIT.md",
+    "base_sha": "61cd36886d3857f9897f15b4b80185257396834f",
+    "base_tree": "804317bcbc30b4437eef8a7014f55caf565527a7",
+    "head_sha": "aec858247633e39b843c94713466bb9acf2b2211",
+    "head_tree": "5099b9a14ca782ddd6e9fe29f4f6f540f7d15729",
+    "independent_check": "Both anchors resolve to distinct actual commits in the received Git object repository; base is an ancestor of head. Relevant archived governing source equals head:path.",
+    "identity_limit": "These anchors bind the received governing source and its currentness, not commits containing the uncommitted proposed publication. Proposed content is separately SHA-256 bound."
+  },
+  "subject_binding": {
+    "algorithm": "SHA256 over UTF-8 compact JSON with sorted object keys and no spaces, of {files:[{path,bytes,sha256}],comments:[{issue,packet_id,bytes,sha256}]}; files sorted by path and comments numerically by issue. The complete arrays are reproduced below under primary_files and proposed_comments, with additional descriptive fields excluded from this digest.",
+    "sha256": "723e14a90d985227dbb2cc7cb686829d015760104694cbb49ef21e80b1d72376",
+    "primary_content_manifest_sha256": "4be2e2f920c7f0aee98b99bafdaf393590f051bfc52d54dcefe5faf8008f2d03",
+    "primary_files": [
+      {
+        "path": "docs/portal/pages/research-lineage-overview.html",
+        "bytes": 19588,
+        "sha256": "fa12d6c592d41a3bb7d4747e425c3b96edef5d704577e11c78c2fc3db6a1dda9",
+        "action": "modify",
+        "preimage_sha256": "36a6d552686e5c45e7120cbf89a4262e8548d36edcabc3b58f5b81b78b64cc36"
+      },
+      {
+        "path": "docs/portal/site.json",
+        "bytes": 77835,
+        "sha256": "e02ecca4136c966b76a18837a9bfc0879ff61f04cbd0fdef93979f46c74f1f21",
+        "action": "modify",
+        "preimage_sha256": "87ffcb31aad4c4c3e8529ebd459d6f71495663af1ac21557bd0a5c2dedebab07"
+      },
+      {
+        "path": "docs/research/genealogy/README.md",
+        "bytes": 3097,
+        "sha256": "39c76cd1336442764349ca6bbf05f4afd525f3d17ca0d5034f702a017cb54ee1",
+        "action": "modify",
+        "preimage_sha256": "848c7c4f46355ec243551516533204b3f6a29c569f8bce7a253345afc1bd1db5"
+      },
+      {
+        "path": "docs/research/implementaudit/freehand-20261206/EVIDENCE.json",
+        "bytes": 38073,
+        "sha256": "752e40dd1efa8e1e120651fa1e1fd35e4f48db63c7fb004abc13627d0c221935",
+        "action": "add",
+        "preimage_sha256": null
+      },
+      {
+        "path": "docs/research/implementaudit/freehand-20261206/GENEALOGY.md",
+        "bytes": 21381,
+        "sha256": "77d2a34d395985d3466b36ed3d8515127afe17fa611c6d6385bdc15db02f8fbe",
+        "action": "add",
+        "preimage_sha256": null
+      },
+      {
+        "path": "docs/research/implementaudit/freehand-20261206/INCORPORATION.md",
+        "bytes": 20556,
+        "sha256": "eea3146066d21fef7f3836fe674dc209321bc6cb14fc10d1470000504dbb6696",
+        "action": "add",
+        "preimage_sha256": null
+      },
+      {
+        "path": "docs/research/implementaudit/freehand-20261206/PROTOCOL.md",
+        "bytes": 43252,
+        "sha256": "89a2360968f58f18e376a71dc0bf5d1cf80c49247e53e259fd92d140afcfd545",
+        "action": "add",
+        "preimage_sha256": null
+      },
+      {
+        "path": "docs/research/implementaudit/freehand-20261206/README.md",
+        "bytes": 10268,
+        "sha256": "d950d6680a0a4e065d518230f37a249bb7edf22cc330d779a1c251cc33b0b9bf",
+        "action": "add",
+        "preimage_sha256": null
+      },
+      {
+        "path": "docs/research/implementaudit/freehand-20261206/RESEARCH.md",
+        "bytes": 75133,
+        "sha256": "a618f9784ba748f1299f724bd5c7c201448713f54964bc8e9867bafe969f9655",
+        "action": "add",
+        "preimage_sha256": null
+      },
+      {
+        "path": "docs/research/implementaudit/freehand-20261206/SOURCE_MAP.json",
+        "bytes": 59643,
+        "sha256": "ab0aae23b3ef4809371a05f6d04f6deee67208f1779c34d288b4e4a8a11c0c60",
+        "action": "add",
+        "preimage_sha256": null
+      },
+      {
+        "path": "docs/research/implementaudit/freehand-20261206/constructive-evidence/README.md",
+        "bytes": 6202,
+        "sha256": "d91d9af23c345333516500afc70ea0bbc6ba71187929c3f3537f0522ed580eea",
+        "action": "add",
+        "preimage_sha256": null
+      },
+      {
+        "path": "docs/research/implementaudit/freehand-20261206/constructive-evidence/merger_capsule.py",
+        "bytes": 10966,
+        "sha256": "cc2dd4f1ed240fdf3d08237894f856845689cfa74245ad93486de8a4ae9e1d13",
+        "action": "add",
+        "preimage_sha256": null
+      },
+      {
+        "path": "docs/research/implementaudit/freehand-20261206/constructive-evidence/results.json",
+        "bytes": 4023,
+        "sha256": "5337524070e2fa5eae1d77b5ac0369ef7e8ed30d342bdce75ee09f8a6099e123",
+        "action": "add",
+        "preimage_sha256": null
+      }
+    ],
+    "proposed_comments": [
+      {
+        "issue": 311,
+        "packet_id": "FREEHAND-R0022-A1-v3",
+        "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/311",
+        "bytes": 42287,
+        "sha256": "5106161414c80e10b5f4a16167f264685b204451a3b5c1456756659790cc178c"
+      },
+      {
+        "issue": 297,
+        "packet_id": "FREEHAND-R0029-C1-v3",
+        "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/297",
+        "bytes": 5199,
+        "sha256": "6c83e0eff5cdfbfb82b9d933ff156e04151e953658510d6d7621cb4967b046cf"
+      }
+    ],
+    "excluded_derivatives": [
+      "docs/research/implementaudit/freehand-20261206/PUBLICATION_REVIEW.json",
+      "docs/research/implementaudit/freehand-20261206/MANIFEST.json"
+    ],
+    "nonrecursive_rule": "This review record cannot hash itself. The final manifest receives this actual record and the complete public file set; its own identity and the final composed checks belong to the final receiving record."
+  },
+  "work_actually_performed": [
+    "Read the complete authored scientific manuscript, genealogy, incorporation proposal, dossier entry, protocol, both proposed issue bodies, structured source/evidence maps, constructive README/code/results, modified genealogy entry and overview HTML. Inspected the complete site.json change and independently established semantic equality outside the twelve source additions.",
+    "Resolved the documentary review requirements from current primary governing sources and owner records, including report identity, exposure, real source ancestry and the limited meaning of an embedded attestation-predicate check.",
+    "Spotchecked Freehand paper methods, aggregate and lower-tier estimates, ablation bundles, selected runtime/Harbor mechanisms, current native source and the bounded AMA forward account. Checked selected related primary sources for model/harness fit, constructive context and sequential-inference limitations; did not repeat the whole prior literature investigation.",
+    "Checked all thirteen primary file byte identities, three modified-source preimages and added-path absence at the source head; verified selected native source members against actual Git objects, paper receipt hashes, source/evidence identifiers and reference joins.",
+    "Independently detected the eight FreeHand receipt/native-blob differences and reconstructed every reported native Git object by removing exactly one final LF. Verified the final public source-map clarification and all separate source byte/SHA256 fields.",
+    "Read the original deterministic capsule and executed its exact public code once with normal Python 3.12.16, no output-file mutation. Exit status was zero; stdout was byte-identical to the retained results. No inference, network call, plugin execution, timing benchmark or process-memory experiment was performed.",
+    "Checked local file destinations, registered rendered routes, unique HTML IDs and ordinary discovery through the existing root-README overview and genealogy links. No rendered-page or served-public-target receipt is claimed by these source checks."
+  ],
+  "substantive_judgments": {
+    "science": "The dossier carries the developed scientific argument, derivation, genealogy, numerical/causal limits, adverse and unresolved findings, a meaningful constructive P1 hypothesis and reusable original evidence. Its positive developmental ambition extends beyond reducing overhead. Reported external experiments, received source observations, original finite observations and unrun policy hypotheses remain distinct.",
+    "comparison_and_stopping": "A competent incumbent retains normal progressive/direct/micro paths and legitimate method access. H eligibility preserves substantive protections and binding instructions. Reduced/restructured and evidence-conditioned constructive policies are available when distinct. Acquisition is sequential, decision-sensitive and proportionate; wide intervals, adequacy or exhaustion cannot manufacture equivalence or discharge unresolved developmental value.",
+    "genealogy": "Direct source use, analogy, convergence, inherited advisory receiving and original local derivation are distinguished. The frozen four-family genealogy, versioned eight-family programme and separately reserved ninth undertaking retain their actual populations and responsibilities.",
+    "native_ownership": "The complete existing-owner extension and complete separately numbered alternative carry the same three deliveries and acceptance/resource duties. R0022/#311 can carry the named study with R0029/#297 competence/memory receiving and R001D/#302 public projection; no presently demonstrated missing responsibility requires a new R. The conclusion has a concrete charter/continuation/transfer reversal condition.",
+    "operative_specificity": "P1 names the actual governor planning-depth consumer, the cheapest candidate reference/cue change, a fair incumbent comparison, premise/adverse/cheap controls and authentic installed-route acceptance. Source matching or algorithm results cannot substitute for actor-level evidence. Present adequacy and publication do not silently complete operative development.",
+    "memory_coordination": "Normal notes and competent retrieval/pointer use remain the comparator. Prior-experience induction must precede target exposure; current-task assistance is labelled separately. Compatible evidence may be received once without a duplicate campaign, premature IMKE dependence or changed canonical-state ownership.",
+    "public_projection_and_rights": "The proposal includes complete original content and meaningful normal discovery, accurate prepared/proposed states and explicit source-access/rights limits. Third-party full texts and private raw advisory/operational material are not republished. Existing source and capability surfaces receive scoped NO_CHANGE where no product change is earned; source registration does not imply release or served delivery."
+  },
+  "resolved_findings": [
+    {
+      "finding": "Scientific stop wording could let wide uncertainty plus incumbent adequacy appear to settle developmental value.",
+      "resolution": "The author tightened RESEARCH section 9.2 during review. The final wording requires supported candidate-specific futility or absence of a distinct useful candidate for no adoption; unresolved wide intervals, adequacy and budget exhaustion retain INCONCLUSIVE. Independently checked the exact one-paragraph revision."
+    },
+    {
+      "finding": "The three public delivery descriptions needed full public SCI completion and a symmetric comparison of complete owner routes.",
+      "resolution": "The author revised README, INCORPORATION and FH-E028 during review. The independently reread final text requires actual authorised public content/readback, compares complete three-delivery undertakings, and leaves deferred/revised operative work incomplete."
+    },
+    {
+      "finding": "FH-E012 named the terminal meter file where the cost/status producer was intended, and FH-E027 used an ambiguous bare result fragment.",
+      "resolution": "Independent reviewer requested the exact corrections. FH-E012 now locates runtime/agent.py cost calculation and status_line with Harbor; FH-E027 uses the complete constructive-evidence/results.json pointer. Verified the revised bytes."
+    },
+    {
+      "finding": "All eight FH-S002 receipt bytes matched SHA256 but differed from the unqualified native Git blob identities.",
+      "resolution": "Independent reviewer established the exact one-final-LF reconstruction for every member. The author retained the original receipts and added explicit shared identity semantics plus reconstructed native source byte counts/SHA256. The introducing receiving step is unknown and is not asserted. No semantic source difference remains."
+    },
+    {
+      "finding": "The final proposed #311 body, its wrapper and mirrored public protocol carried one extra final LF.",
+      "resolution": "The author removed exactly one final LF after preparation checks. The independent reviewer reconstructed every preceding affected hash by adding that one LF, verified all other primary members unchanged and re-established exact wrapper/body/protocol equality. Meaning and scientific source content are unchanged; subject bindings below identify the normalized bytes."
+    }
+  ],
+  "remaining_delivery_states": {
+    "SCI": "Complete prepared scientific content passes this bounded documentary review. Commissioned public delivery still requires the exact owner grant, actual public incorporation/content readback and its entitled accepting act.",
+    "DOC": "Source-level public projection passes this bounded documentary review. Final composed checks, exact publication authorization, actual affected-route receipt and R001D accepting responsibilities remain separate.",
+    "OPERATIVE": "Incomplete. Candidate and continuation requirements are concrete; no guidance-policy experiment, plugin adoption or qualified installed behavior is established. The duty needs actual supported incorporation or an entitled evidence-grounded candidate-specific no-adoption/NO_CHANGE decision."
+  },
+  "preserved_constraints": [
+    "One governor and four bounded cognitive-child capabilities; existing authority, independence and genuine accepting responsibility.",
+    "Currentness, effect reconciliation, canonical custody, actual host capabilities, package cap/reserve and applicable resource reserve.",
+    "R0034 suspension and DG18 continuation ownership; no duplicate closure construed as acceptance.",
+    "AMA, retrospective corrective integration and the ninth scientific undertaking keep their own duties; no new R or programme slot is allocated."
+  ],
+  "claim_ceiling": [
+    "PASS applies only to independent documentary readiness of the exact primary content and comment subjects, with the disclosed historical review exposure.",
+    "No full validate-run-root result, native cold-review invocation, provider-authenticated identity, installed-host activation or package qualification is asserted.",
+    "No general harness superiority, causal delegation gain, persistent-memory gain, guidance-policy benefit or whole-lifecycle saving is established.",
+    "No GitHub mutation, repository commit, public publication, served-page receipt, model campaign or product acceptance occurred in this review."
+  ]
+}

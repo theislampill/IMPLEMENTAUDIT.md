@@ -1,0 +1,151 @@
+{
+  "scope": "Bounded unchanged upstream report-function replay; no whole platform or paper-run replication",
+  "repository": "lamm-mit/scienceclaw",
+  "upstream_commit": "fd48c2fbe1f245abd1859a208edf6ec97cfb59a4",
+  "access_date": "2026-12-06",
+  "license": "Apache-2.0; full original LICENSE included",
+  "exact_experiment_commit_binding": "NOT_RECOVERED",
+  "source_files": [
+    {
+      "path": "upstream/categoryscienceclaw/kernel/models.py",
+      "sha256": "df8909349db6cf47d055285e193270535610a5115aebbaed38229477a81b0a74",
+      "git_blob_sha": "c1bc7d72e51839fe58e7e79f03cc863ba9ada69e",
+      "bytes": 8660,
+      "url": "https://github.com/lamm-mit/scienceclaw/blob/fd48c2fbe1f245abd1859a208edf6ec97cfb59a4/categoryscienceclaw/kernel/models.py",
+      "modified": false
+    },
+    {
+      "path": "upstream/categoryscienceclaw/discovery_reports.py",
+      "sha256": "787f737371f3bcab13fe2cb3dd8dbe43e13497e8ca07126d53064be4a10831a4",
+      "git_blob_sha": "d0f1bd5cebb31665b11ed15dcd31bc3a6293f24e",
+      "bytes": 52216,
+      "url": "https://github.com/lamm-mit/scienceclaw/blob/fd48c2fbe1f245abd1859a208edf6ec97cfb59a4/categoryscienceclaw/discovery_reports.py",
+      "modified": false
+    },
+    {
+      "path": "upstream/categoryscienceclaw/proofs/hashing.py",
+      "sha256": "ee6e8aa04159c43b5c938181a8251b31e2ccade052806a41e338c3892739ae1e",
+      "git_blob_sha": "bff21c3440ace637f587114755d4550e64c1a829",
+      "bytes": 371,
+      "url": "https://github.com/lamm-mit/scienceclaw/blob/fd48c2fbe1f245abd1859a208edf6ec97cfb59a4/categoryscienceclaw/proofs/hashing.py",
+      "modified": false
+    },
+    {
+      "path": "upstream/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "git_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "bytes": 11357,
+      "url": "https://github.com/lamm-mit/scienceclaw/blob/fd48c2fbe1f245abd1859a208edf6ec97cfb59a4/LICENSE",
+      "modified": false
+    }
+  ],
+  "cases": [
+    {
+      "case": "original-control",
+      "response_rule": "original",
+      "inputs": [
+        {
+          "path": "cases/original-control/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_network_synthetic.csv",
+          "sha256": "842c1e655442ce6ed37d9d20abc978ab15ebb46db51b8c8eeeaaab530a382854"
+        },
+        {
+          "path": "cases/original-control/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_stress_strain_synthetic.csv",
+          "sha256": "65589e224a1079f8813206439e7c6406b5c76756d2cabd783f54f733c079f026"
+        }
+      ],
+      "expected": {
+        "orientation_order": 0.673115,
+        "stiffness": 119.4,
+        "rss": 0.001682,
+        "aic_delta": 123.873782,
+        "gate": "accepted",
+        "model_status": "accepted"
+      }
+    },
+    {
+      "case": "isotropic-angles",
+      "response_rule": "original",
+      "inputs": [
+        {
+          "path": "cases/isotropic-angles/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_network_synthetic.csv",
+          "sha256": "25fbf450ea3edebc9c24432a14315dd28fdaa6e37e136f95ed809eb759bd95f2"
+        },
+        {
+          "path": "cases/isotropic-angles/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_stress_strain_synthetic.csv",
+          "sha256": "65589e224a1079f8813206439e7c6406b5c76756d2cabd783f54f733c079f026"
+        }
+      ],
+      "expected": {
+        "orientation_order": 0.0,
+        "stiffness": 119.4,
+        "rss": 0.001682,
+        "aic_delta": 123.873782,
+        "gate": "accepted",
+        "model_status": "accepted"
+      }
+    },
+    {
+      "case": "constant-response",
+      "response_rule": "constant",
+      "inputs": [
+        {
+          "path": "cases/constant-response/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_network_synthetic.csv",
+          "sha256": "842c1e655442ce6ed37d9d20abc978ab15ebb46db51b8c8eeeaaab530a382854"
+        },
+        {
+          "path": "cases/constant-response/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_stress_strain_synthetic.csv",
+          "sha256": "dc114986052e915546f33474aa6805323b7765d65476b86eececf68d17820395"
+        }
+      ],
+      "expected": {
+        "orientation_order": 0.673115,
+        "stiffness": 0.0,
+        "rss": 0.0,
+        "aic_delta": -2.0,
+        "gate": "review",
+        "model_status": "accepted"
+      }
+    },
+    {
+      "case": "symmetric-nonzero-residual",
+      "response_rule": "symmetric",
+      "inputs": [
+        {
+          "path": "cases/symmetric-nonzero-residual/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_network_synthetic.csv",
+          "sha256": "842c1e655442ce6ed37d9d20abc978ab15ebb46db51b8c8eeeaaab530a382854"
+        },
+        {
+          "path": "cases/symmetric-nonzero-residual/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_stress_strain_synthetic.csv",
+          "sha256": "7d8265392420c6de47e886c142c83dc62d5c51275541db65b2c705f3682bba11"
+        }
+      ],
+      "expected": {
+        "orientation_order": 0.673115,
+        "stiffness": 0.0,
+        "rss": 0.0858,
+        "aic_delta": -2.0,
+        "gate": "review",
+        "model_status": "accepted"
+      }
+    }
+  ],
+  "independent_reference": {
+    "description": "Historical independent scientific review supplied the symmetric positive-RSS condition and checked all four outputs; that review was not rerun for public packaging.",
+    "sha256": "577be1883fc24000ed5ce72371006dc804dd8945a22687eb4d92f9363c765855",
+    "access_scope": "A historical evidence identity, not a bundled file or a claim that readers have the original full review packet."
+  },
+  "public_packaging": {
+    "date": "2026-12-06",
+    "source_programs_modified": false,
+    "runner_modified": false,
+    "inputs_modified": false,
+    "stored_results_modified": false,
+    "provenance_wrapper_modified": true,
+    "wrapper_changes": [
+      "Replaced an internal historical-review locator with a source-scope description and retained exact digest.",
+      "Added this public packaging receipt."
+    ],
+    "original_wrapper_sha256": "ed80006431c6924f2cf44cb5d642300f7630b6ba491445e94a3384c2c87e108f",
+    "packaging_validation": "File identities, Git blob identities and relative-link/inventory integrity only; no original study or capsule execution repeated."
+  }
+}

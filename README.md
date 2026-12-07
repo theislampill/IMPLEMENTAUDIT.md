@@ -1556,6 +1556,23 @@ provides substantial individual accounts of all 24 constituent studies and eight
 qualified syntheses, with their predicates, guarded interactions, alternatives,
 negative and unresolved findings, exact scientific identities and evidence limits.
 The individual Pages explanations link to these deeper research accounts.
+The [Memory and Discovery supplement](docs/research/genealogy/supplements/memory-and-discovery/v1/RESEARCH.md)
+provides a separate, versioned account of the supplied research, its derivations,
+constructive and negative findings, and its limits. It records scientific receiving
+and constructive analytic evidence. Its
+[native application account](docs/research/implementaudit/memory-and-discovery/v1/APPLICATION.md)
+retains a proposed developmental research amendment and its owner-scoped
+requirements. The supplement does not enlarge the eight-family programme and
+delivers no new memory or discovery capability.
+
+The separate [Freehand target-context dossier](docs/research/implementaudit/freehand-20261206/README.md)
+retains its complete scientific account of guidance, cognition and engineering
+value. The [consolidated proposal and custody account](docs/research/implementaudit/freehand-memory-discovery-20261206/README.md)
+identifies the single current proposed amendment and receiving bodies for both
+studies, preserves their distinct scientific homes and prior review subjects,
+and records the separation between research, public documentation and operative
+plugin acceptance.
+
 The [SSS incorporation record](docs/maintenance/sss-trifecta-incorporation-2026-12-05.md)
 separately maps all 235 SSS identities to current native owners, bounded changes,
 adequate existing controls and continuing research questions. Its final

@@ -1,0 +1,407 @@
+{
+  "schema": "memory-discovery-supplement-source-lock-v1",
+  "date": "2026-12-06",
+  "scope": "Bounded critical receiving, not a systematic or exhaustive field review; exact supplied editions control P1–P3.",
+  "source_count": 19,
+  "sources": [
+    {
+      "title": "A Survey of Agent Memory in the Second Half: Towards Self-Evolving and Long-Horizon Agents",
+      "version": "arXiv:2602.06052v4",
+      "source_url": "https://arxiv.org/abs/2602.06052v4",
+      "pdf_url": "https://arxiv.org/pdf/2602.06052v4",
+      "received_bytes": 16504342,
+      "received_sha256": "497e95492cb4bd8a8b45f813afabbb1d202c98076fb5f091be316a9b271b46a6",
+      "included_pdf": false,
+      "id": "P1",
+      "priority": "high",
+      "receiving_scope": "Complete supplied PDF; focused mechanism, lifecycle, evaluation and future directions; consequential primary sources followed selectively.",
+      "rights": "Cited and analyzed; full PDF deliberately excluded from proposed public payload."
+    },
+    {
+      "title": "Self-Revising Discovery Systems for Science: A Categorical Framework for Agentic Artificial Intelligence",
+      "version": "arXiv:2606.01444v1",
+      "source_url": "https://arxiv.org/abs/2606.01444v1",
+      "pdf_url": "https://arxiv.org/pdf/2606.01444v1",
+      "received_bytes": 2285171,
+      "received_sha256": "c5106018f348958cdc860869b4e0383083654190b72041deb3a459b355b4a470",
+      "included_pdf": false,
+      "id": "P2",
+      "priority": "high",
+      "receiving_scope": "Complete supplied PDF including supplement; formal assumptions, model comparisons and actual public implementations received selectively.",
+      "rights": "Cited and analyzed; full PDF deliberately excluded from proposed public payload."
+    },
+    {
+      "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+      "version": "arXiv:2312.00752v2",
+      "source_url": "https://arxiv.org/abs/2312.00752v2",
+      "pdf_url": "https://arxiv.org/pdf/2312.00752v2",
+      "received_bytes": 1168615,
+      "received_sha256": "adf70ed1803c85b1899dec3e21f3af0b124411439e8654b840ea65f7b9f52b2e",
+      "included_pdf": false,
+      "id": "P3",
+      "priority": "bounded",
+      "receiving_scope": "Complete supplied PDF with focused selection, scan, reset, synthetic results and neural-layer boundaries; no training or runtime experiment.",
+      "rights": "Cited and analyzed; full PDF deliberately excluded from proposed public payload."
+    },
+    {
+      "id": "M1",
+      "title": "ReasoningBank: Scaling Agent Self-Evolving with Reasoning Memory",
+      "version": "arXiv:2509.25140v2",
+      "source_url": "https://arxiv.org/html/2509.25140v2",
+      "receiving_scope": "Methods, self-judgment, accumulation, selected ablations and Appendix C.2 Table 5; v1 also inspected but v2 controls cited claims.",
+      "limit": "External benchmark outcomes; no native causal or full lifecycle benefit.",
+      "identity_basis": "Exact cited edition/URL, not an invented downloaded-file hash.",
+      "redistributed_full_text": false
+    },
+    {
+      "id": "M2",
+      "title": "Agent Workflow Memory",
+      "version": "arXiv:2409.07429v1",
+      "source_url": "https://arxiv.org/html/2409.07429v1",
+      "receiving_scope": "Sections 3.2.1 and 5, adaptation and macro-action observation; later ICML2025 publication record checked separately.",
+      "limit": "Later published full text was not received; v1-specific claims are not silently assigned to it.",
+      "identity_basis": "Exact cited edition/URL, not an invented downloaded-file hash.",
+      "redistributed_full_text": false
+    },
+    {
+      "id": "M3",
+      "title": "SkillsBench",
+      "version": "arXiv:2602.12670v1",
+      "source_url": "https://arxiv.org/html/2602.12670v1",
+      "receiving_scope": "Task-aware skill generation condition, uneven outcomes and evaluated population explanation.",
+      "limit": "Task seen before skill induction; does not test independently validated earlier-episode learning.",
+      "identity_basis": "Exact cited edition/URL, not an invented downloaded-file hash.",
+      "redistributed_full_text": false
+    },
+    {
+      "id": "M4",
+      "title": "ExpeL: LLM Agents Are Experiential Learners",
+      "version": "arXiv:2308.10144v2",
+      "source_url": "https://arxiv.org/html/2308.10144v2",
+      "receiving_scope": "Sections 3–5 and Appendix D; insight vs retrieval, successful/failed attempts, transfer and ablations.",
+      "limit": "Target demonstrations and domain/tool similarity bound transfer; insight vote is not independent causal validation.",
+      "identity_basis": "Exact cited edition/URL, not an invented downloaded-file hash.",
+      "redistributed_full_text": false
+    },
+    {
+      "id": "M5",
+      "title": "Voyager: An Open-Ended Embodied Agent with Large Language Models",
+      "version": "arXiv:2305.16291v2",
+      "source_url": "https://arxiv.org/html/2305.16291v2",
+      "receiving_scope": "Sections 2–4 and Table2; executable skill reuse, new-world correct-incumbent comparison.",
+      "limit": "Small Minecraft comparison; prompting iterations omit wider acquisition/lifecycle cost.",
+      "identity_basis": "Exact cited edition/URL, not an invented downloaded-file hash.",
+      "redistributed_full_text": false
+    },
+    {
+      "id": "M6",
+      "title": "AgentCL: Toward Rigorous Evaluation of Continual Learning in Language Agents",
+      "version": "arXiv:2606.02461v3",
+      "source_url": "https://arxiv.org/html/2606.02461v3",
+      "receiving_scope": "Sections3–5 and Tables4,10,20; dependency relations, coding averages, useful/adverse reuse.",
+      "limit": "V1 access failed; v3 deliberately received; observed cases author-reported and not rerun.",
+      "identity_basis": "Exact cited edition/URL, not an invented downloaded-file hash.",
+      "redistributed_full_text": false
+    },
+    {
+      "id": "M7",
+      "title": "MemoryAgentBench",
+      "version": "arXiv:2507.05257v1",
+      "source_url": "https://arxiv.org/html/2507.05257v1",
+      "receiving_scope": "Constructed fact-consolidation and conflicting-information task.",
+      "limit": "Synthetic latest-information rule does not establish an authority policy; no implementation execution.",
+      "identity_basis": "Exact cited edition/URL, not an invented downloaded-file hash.",
+      "redistributed_full_text": false
+    },
+    {
+      "id": "M8",
+      "title": "Collaborative Memory",
+      "version": "arXiv:2505.18279v1",
+      "source_url": "https://arxiv.org/html/2505.18279v1",
+      "receiving_scope": "Provenance/current-access design and practical evaluation limitations.",
+      "limit": "Simulation/policy-error/cost limits; public implementation not established in this receiving.",
+      "identity_basis": "Exact cited edition/URL, not an invented downloaded-file hash.",
+      "redistributed_full_text": false
+    },
+    {
+      "id": "D1",
+      "title": "Functorial Data Migration",
+      "version": "arXiv:1009.1166v4",
+      "source_url": "https://arxiv.org/html/1009.1166v4",
+      "receiving_scope": "Schema/instance and functorial transport semantics relevant to supplied discovery framework.",
+      "limit": "Formal structure under stated hypotheses; not an empirical learning result.",
+      "identity_basis": "Exact cited edition/URL, not an invented downloaded-file hash.",
+      "redistributed_full_text": false
+    },
+    {
+      "id": "D2",
+      "title": "DreamCoder: Bootstrapping Inductive Program Synthesis with Wake-Sleep Library Learning",
+      "version": "PLDI2021; DOI10.1145/3453483.3454080",
+      "source_url": "https://people.csail.mit.edu/asolar/papers/EllisWNSMHCST21.pdf",
+      "receiving_scope": "16-page author-hosted PLDI paper; introduction, Figure1, Sections5.1–5.2, held-out solving and component ablations.",
+      "limit": "Library and neural search-policy contributions in a domain-specific synthesis system; not generic LLM instruction efficacy.",
+      "identity_basis": "Exact cited edition/URL, not an invented downloaded-file hash.",
+      "redistributed_full_text": false
+    },
+    {
+      "id": "D3",
+      "title": "Top-Down Synthesis for Library Learning",
+      "version": "POPL2023; DOI10.1145/3571234",
+      "source_url": "https://mlb2251.github.io/stitch.pdf",
+      "receiving_scope": "Author-hosted Stitch paper; corpus-guided abstraction, DreamCoder comparison, Section6.2 held-out compression.",
+      "limit": "Compression does not establish later engineering quality or total-work savings.",
+      "identity_basis": "Exact cited edition/URL, not an invented downloaded-file hash.",
+      "redistributed_full_text": false
+    },
+    {
+      "id": "SC",
+      "repository": "lamm-mit/scienceclaw",
+      "commit": "fd48c2fbe1f245abd1859a208edf6ec97cfb59a4",
+      "source_url": "https://github.com/lamm-mit/scienceclaw/tree/fd48c2fbe1f245abd1859a208edf6ec97cfb59a4",
+      "receiving_scope": "Current branch adds HEA results July30; May29 code inspected for paper-era mechanism, no claim this is the exact recorded experimental runtime.",
+      "files": [
+        {
+          "path": "categoryscienceclaw/README.md",
+          "blob_sha": "4584c6d6789b6ffe3484843d4431616b8fd4565e",
+          "url": "https://github.com/lamm-mit/scienceclaw/blob/fd48c2fbe1f245abd1859a208edf6ec97cfb59a4/categoryscienceclaw/README.md",
+          "sha256": "c48b412762052fd82764b4be718c5ad0db4588e40643ede99c05440840b4ed0b",
+          "bytes": 939,
+          "git_blob_verified": true
+        },
+        {
+          "path": "categoryscienceclaw/mechanics_investigation.py",
+          "blob_sha": "b9a77c3f9e3d83302355ee08a26b93ea79b14b30",
+          "url": "https://github.com/lamm-mit/scienceclaw/blob/fd48c2fbe1f245abd1859a208edf6ec97cfb59a4/categoryscienceclaw/mechanics_investigation.py",
+          "sha256": "d3c28b99d375f69a91331d15b87e734eaa30d0abd60e2f52aa8b4363c2977245",
+          "bytes": 44971,
+          "git_blob_verified": true
+        },
+        {
+          "path": "categoryscienceclaw/audit.py",
+          "blob_sha": "40df86fe9f9bad82dd1d37c29161dc484064d6e5",
+          "url": "https://github.com/lamm-mit/scienceclaw/blob/fd48c2fbe1f245abd1859a208edf6ec97cfb59a4/categoryscienceclaw/audit.py",
+          "sha256": "dab056aa375f0f05c999f72d32941c71aad46c0cc33d736e419a9bea5a565938",
+          "bytes": 2772,
+          "git_blob_verified": true
+        },
+        {
+          "path": "categoryscienceclaw/kernel/models.py",
+          "blob_sha": "c1bc7d72e51839fe58e7e79f03cc863ba9ada69e",
+          "url": "https://github.com/lamm-mit/scienceclaw/blob/fd48c2fbe1f245abd1859a208edf6ec97cfb59a4/categoryscienceclaw/kernel/models.py",
+          "sha256": "df8909349db6cf47d055285e193270535610a5115aebbaed38229477a81b0a74",
+          "bytes": 8660,
+          "git_blob_verified": true
+        },
+        {
+          "path": "categoryscienceclaw/proofs/certificates.py",
+          "blob_sha": "3d12eb1768fe4c9cd28d612e7a136318f6a7696f",
+          "url": "https://github.com/lamm-mit/scienceclaw/blob/fd48c2fbe1f245abd1859a208edf6ec97cfb59a4/categoryscienceclaw/proofs/certificates.py",
+          "sha256": "b55c858c3d14e059d03ecf717690c62007b239979c788d294776e3860c1f6796",
+          "bytes": 7476,
+          "git_blob_verified": true
+        },
+        {
+          "path": "categoryscienceclaw/formalize.py",
+          "blob_sha": "8924edcbf59287b9e7780455bcb7896ce9100189",
+          "url": "https://github.com/lamm-mit/scienceclaw/blob/fd48c2fbe1f245abd1859a208edf6ec97cfb59a4/categoryscienceclaw/formalize.py",
+          "sha256": "47221db33f4b46b9cc1179387c2f2c094d5dae2131b18ba66a87b1b03eb3ed15",
+          "bytes": 15011,
+          "git_blob_verified": true
+        },
+        {
+          "path": "categoryscienceclaw/discovery_reports.py",
+          "blob_sha": "d0f1bd5cebb31665b11ed15dcd31bc3a6293f24e",
+          "url": "https://github.com/lamm-mit/scienceclaw/blob/fd48c2fbe1f245abd1859a208edf6ec97cfb59a4/categoryscienceclaw/discovery_reports.py",
+          "sha256": "787f737371f3bcab13fe2cb3dd8dbe43e13497e8ca07126d53064be4a10831a4",
+          "bytes": 52216,
+          "git_blob_verified": true
+        },
+        {
+          "path": "categoryscienceclaw/figure_agent.py",
+          "blob_sha": "14bd101a8a1fe2a7efb409427f6f800df8ee63ed",
+          "url": "https://github.com/lamm-mit/scienceclaw/blob/fd48c2fbe1f245abd1859a208edf6ec97cfb59a4/categoryscienceclaw/figure_agent.py",
+          "sha256": "582e0a4a6b74211aec57007d9733ce8bdf3c08bd3d9da90baf9c7743b9ef0769",
+          "bytes": 48124,
+          "git_blob_verified": true
+        },
+        {
+          "path": "categoryscienceclaw/runtime/executors.py",
+          "blob_sha": "bc4857c95cba56bab42e15a5a990b9ddf47b0452",
+          "url": "https://github.com/lamm-mit/scienceclaw/blob/fd48c2fbe1f245abd1859a208edf6ec97cfb59a4/categoryscienceclaw/runtime/executors.py",
+          "sha256": "b3bb91b2188a6e6dd13b0c23b17e4bff6e621f2d347f8f9cf69382176c7fbc3e",
+          "bytes": 20717,
+          "git_blob_verified": true
+        },
+        {
+          "path": "categoryscienceclaw/proofs/hashing.py",
+          "blob_sha": "bff21c3440ace637f587114755d4550e64c1a829",
+          "url": "https://github.com/lamm-mit/scienceclaw/blob/fd48c2fbe1f245abd1859a208edf6ec97cfb59a4/categoryscienceclaw/proofs/hashing.py",
+          "sha256": "ee6e8aa04159c43b5c938181a8251b31e2ccade052806a41e338c3892739ae1e",
+          "bytes": 371,
+          "git_blob_verified": true
+        }
+      ],
+      "rights": "Public upstream locators and identities. Only three Apache-2.0 modules and their LICENSE are redistributed in the bounded fiber capsule; other inspected files are not copied into this payload."
+    },
+    {
+      "id": "BT",
+      "repository": "lamm-mit/BreakingTheWorld",
+      "commit": "9a3da118b126329ffe950304465e12dc65d99758",
+      "source_url": "https://github.com/lamm-mit/BreakingTheWorld/tree/9a3da118b126329ffe950304465e12dc65d99758",
+      "receiving_scope": "No immutable paper-run execution binding recovered. No runs/ directory in returned current recursive tree; reported 25/388 raw sequence not independently replicated.",
+      "files": [
+        {
+          "path": "README.md",
+          "blob_sha": "9d230ec9887dae4c94739c2005fefbd5f78b8a75",
+          "url": "https://github.com/lamm-mit/BreakingTheWorld/blob/9a3da118b126329ffe950304465e12dc65d99758/README.md",
+          "sha256": "67ef34f194b7e723c01f1d05282ec02f50c4745daf8a0a5ffbeabaa0db5f707c",
+          "bytes": 26904,
+          "git_blob_verified": true
+        },
+        {
+          "path": "src/compute_kan_extension.py",
+          "blob_sha": "3c140173d96fefb4ec6aa44a78e20c895b21d080",
+          "url": "https://github.com/lamm-mit/BreakingTheWorld/blob/9a3da118b126329ffe950304465e12dc65d99758/src/compute_kan_extension.py",
+          "sha256": "05ae84fb8d7671bb252bd77bd97591b8b396ce026a268f685b6b35938af076d9",
+          "bytes": 34963,
+          "git_blob_verified": true
+        },
+        {
+          "path": "src/dag_model.py",
+          "blob_sha": "46f3035d31284f07ef31f261d57a5394d4fb81e4",
+          "url": "https://github.com/lamm-mit/BreakingTheWorld/blob/9a3da118b126329ffe950304465e12dc65d99758/src/dag_model.py",
+          "sha256": "f4ef1724a4710f5150daa40bb95d5bd974f2b0add8beb2f18e97bacc36ca533a",
+          "bytes": 11422,
+          "git_blob_verified": true
+        },
+        {
+          "path": "src/dag_search.py",
+          "blob_sha": "45ebe01b66e50c759b7e5d7f36a79cf80ed16b45",
+          "url": "https://github.com/lamm-mit/BreakingTheWorld/blob/9a3da118b126329ffe950304465e12dc65d99758/src/dag_search.py",
+          "sha256": "dea6ef3fac8a908e0e4a4e96651d3b1ad165f3f245f654aa08df918e8210c844",
+          "bytes": 12222,
+          "git_blob_verified": true
+        },
+        {
+          "path": "src/protein_world_model_cli.py",
+          "blob_sha": "71d509c8cc79005ff2dcb79c8bebb3942562adce",
+          "url": "https://github.com/lamm-mit/BreakingTheWorld/blob/9a3da118b126329ffe950304465e12dc65d99758/src/protein_world_model_cli.py",
+          "sha256": "10957b27be60fbb7c9acb26175247bf40f3dbebd9140b7d4f5b656c6e447fd94",
+          "bytes": 49632,
+          "git_blob_verified": true
+        },
+        {
+          "path": "src/protein_nma_oracle.py",
+          "blob_sha": "3cd54edf5058ff9986a87f56663be26d53d21488",
+          "url": "https://github.com/lamm-mit/BreakingTheWorld/blob/9a3da118b126329ffe950304465e12dc65d99758/src/protein_nma_oracle.py",
+          "sha256": "b9ab26c47affa16c3a52447b70b5b6b4695855efee805fc7d8f94cee26aa85f0",
+          "bytes": 19030,
+          "git_blob_verified": true
+        },
+        {
+          "path": "src/world_model_breaker_cli.py",
+          "blob_sha": "4799df39f8c11e2bc0f7d429f689d4ef3774b5d3",
+          "url": "https://github.com/lamm-mit/BreakingTheWorld/blob/9a3da118b126329ffe950304465e12dc65d99758/src/world_model_breaker_cli.py",
+          "sha256": "6c7da6b230723c8c1a61b76885004bfe0f3f2eea77f66597552ef0664dd55544",
+          "bytes": 107468,
+          "git_blob_verified": true
+        }
+      ],
+      "rights": "Public upstream locators and exact inspected identities only. No BreakingTheWorld source code is redistributed in this payload. The separately attributed Apache-2.0 replay components come from ScienceClaw."
+    },
+    {
+      "id": "SM",
+      "repository": "state-spaces/mamba",
+      "commit": "e9594ce1c732d97440f0332fdc43170a2294dbfa",
+      "receiving_scope": "Current Mamba-1 implementation inspected for layer boundary, not a paper-run replication or update to the supplied v2 paper",
+      "files": [
+        {
+          "path": "mamba_ssm/modules/mamba_simple.py",
+          "bytes": 11710,
+          "sha256": "a17e4c51b582dc0d4d690a649eba521cd0c1ee3dc8f0473a0967cdc9ec0874e3",
+          "git_blob": "4c8a388217c4cd4d21d5ea4704a5d571be294781"
+        },
+        {
+          "path": "mamba_ssm/ops/selective_scan_interface.py",
+          "bytes": 20441,
+          "sha256": "a570f4f15a2eebabf62024a9ffb0d1dde04280300405e1632f43809f448bfb1a",
+          "git_blob": "271b7b15b3e0046cf2dbc93c0df28198c99bd528"
+        }
+      ],
+      "redistributed_code": false,
+      "source_url": "https://github.com/state-spaces/mamba/tree/e9594ce1c732d97440f0332fdc43170a2294dbfa"
+    },
+    {
+      "id": "RB-CODE",
+      "repository": "google-research/reasoning-bank",
+      "commit": "ed80611788292ea739f1effd31f16c53823b8a0d",
+      "files": [
+        "WebArena/memory_management.py",
+        "WebArena/induce_memory.py",
+        "WebArena/pipeline_memory.py"
+      ],
+      "source_url": "https://github.com/google-research/reasoning-bank/tree/ed80611788292ea739f1effd31f16c53823b8a0d",
+      "receiving_scope": "Three source files read, no code run. Similarity retrieval, judged extraction and sequential accumulation.",
+      "redistributed_code": false
+    },
+    {
+      "id": "E1",
+      "title": "Received finite source-guided dispatch and fresh method-reuse episode",
+      "source_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/341#issuecomment-7454630875",
+      "independent_receiving_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/341#issuecomment-7455010168",
+      "archive_name": "AMA_Read_Only_Challenge_Evidence_20261206.zip",
+      "received_bytes": 5330700,
+      "received_sha256": "890a451138a2717c96a176595b7a9cf444c7af92bcf0fc51ff84f462b674d060",
+      "receiving_scope": "Twenty-two selected exact source/result/receiving members inspected by memory challenger; eleven selected members independently inspected by discovery challenger. Original episode not rerun.",
+      "independence": "Solver and verifier share original actor; fresh receiver actually reused both. Controller finite checks and separate receiving corroborate stated result. These are shared-origin observations, not two independent replications.",
+      "public_access_boundary": "Full archive is not redistributed or promised publicly accessible here. Public manuscript supplies algorithms, assumptions, exact outcomes and derivation; new independent analytical control is fully included. Claims about original actor behavior rely on the cited preserved receiving and directly inspected archive.",
+      "source_methods": [
+        {
+          "name": "solve.py",
+          "bytes": 4965,
+          "sha256": "d6789abeb20156a13e114adb814de5a475ae1d1618feba3631e318353696fe44"
+        },
+        {
+          "name": "verify.py",
+          "bytes": 6096,
+          "sha256": "8a17a0c2e2d7156de5bd070e30c77bea53a66dec34410da90d4ffcac3d7debec"
+        }
+      ]
+    }
+  ],
+  "genealogy_relations": [
+    {
+      "from": "D1",
+      "to": "P2",
+      "type": "formal intellectual foundation",
+      "limit": "Transport theory under specified semantics; empirical discovery is a separate claim."
+    },
+    {
+      "from": "D2",
+      "to": "D3",
+      "type": "documented method lineage/comparison",
+      "limit": "Stitch replaces costly refactoring search with corpus-guided top-down synthesis; compression evaluation is not general engineering gain."
+    },
+    {
+      "from": [
+        "M1",
+        "M2",
+        "M4",
+        "M5",
+        "M6",
+        "D2",
+        "D3"
+      ],
+      "to": "RESEARCH.md synthesis",
+      "type": "authors conceptual bridge",
+      "limit": "No claim that all methods descend historically from one mechanism or have interchangeable outcomes."
+    },
+    {
+      "from": "P3",
+      "to": "RESEARCH.md external selection analogy",
+      "type": "bounded analogy",
+      "limit": "Neural selection/scan is not external memory governance."
+    }
+  ],
+  "access_and_rights": "See evidence/RIGHTS-AND-PROVENANCE.md. No new repository-wide license selected. Papers/private raw archives excluded; licensed bounded code retained with attribution."
+}

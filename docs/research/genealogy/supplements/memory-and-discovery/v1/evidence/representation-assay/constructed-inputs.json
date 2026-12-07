@@ -1,0 +1,28 @@
+{
+  "schema": "discovery-query-sufficiency-assay-v1",
+  "status": "author-designed analytic controls; not a native task or agent trial",
+  "source_treatment_freeze": "2026-12-06T15:54:42.270070+00:00",
+  "jobs": [
+    {"id": "A", "value": 10},
+    {"id": "B", "value": 10}
+  ],
+  "waves": ["W1", "W2"],
+  "services": [
+    {"id": "shared", "fee": 1, "shared_resource_use": 1},
+    {"id": "backup", "fee": 3, "shared_resource_use": 0}
+  ],
+  "wave_order_capacity": 1,
+  "task_contract": [
+    "Each indivisible job may be assigned once to either service in either wave or deferred.",
+    "At most one job may be delivered in each wave.",
+    "Every job/service/wave combination is otherwise eligible.",
+    "Fees add; delivered value depends only on the delivered job set.",
+    "Maximize delivered value, then minimize total fee; there is no further tie-break.",
+    "When max_shared_resource_use is non-null, its total across both waves is a hard limit.",
+    "Return a feasible witness plan, not only an objective score."
+  ],
+  "cases": [
+    {"id": "separable_control", "max_shared_resource_use": null},
+    {"id": "changed_cross_wave_resource", "max_shared_resource_use": 1}
+  ]
+}

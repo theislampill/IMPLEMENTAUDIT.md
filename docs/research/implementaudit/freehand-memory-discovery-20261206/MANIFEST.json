@@ -1,0 +1,1225 @@
+{
+  "schema": "consolidated-research-publication-custody-v1",
+  "prepared_at_utc": "2026-12-06T17:54:26.231839+00:00",
+  "status": "Prepared exact source for owner authorization; no external publication or adoption.",
+  "source_commit": "aec858247633e39b843c94713466bb9acf2b2211",
+  "source_tree": "5099b9a14ca782ddd6e9fe29f4f6f540f7d15729",
+  "source_ancestor": "61cd36886d3857f9897f15b4b80185257396834f",
+  "primary_subject_sha256": "dc4ecd17abaedc8934ce848b1a9b0963543a7c9ca0f2fc0834eb44c7b47a8b14",
+  "primary_subject_serialization": "SHA-256 of UTF-8 JSON subject, sorted keys, ensure_ascii=false, separators comma/colon, no terminal LF.",
+  "primary_repository_file_count": 78,
+  "primary_comment_count": 3,
+  "primary_subject": {
+    "repository_base": "aec858247633e39b843c94713466bb9acf2b2211",
+    "repository_files": [
+      {
+        "path": ".gitattributes",
+        "bytes": 3366,
+        "sha256": "60be3f9be3dcc73f754dc16e479a31b96f981e03f2dc678ff1dd2a20efdb87d8",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "README.md",
+        "bytes": 78955,
+        "sha256": "faba0e53249ef5c233da95e06cc1370084e6c0c1cdd1c5b8eabed0029858a3dc",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/portal/pages/continuity-and-sidecars.html",
+        "bytes": 8329,
+        "sha256": "f5cad4703afa99971df5153c66d9668f9db2fe901bc9f20bb63a6a6fe6d3e808",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/portal/pages/planning-and-phases.html",
+        "bytes": 17408,
+        "sha256": "4966f59f3afc516b1b2f8ef59beb79fe11935c81be522338ee7f36459651d40a",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/portal/pages/research-lineage-overview.html",
+        "bytes": 21388,
+        "sha256": "54e0cf98572fd7d1a494c89a85c088b2bee199129f45fe6423ca4124645c89c3",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/portal/pages/research-programme.html",
+        "bytes": 29022,
+        "sha256": "3466c9a780a2317f14dd1764533390d022344c8da9926a45eb625fffaea47bc8",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/portal/site.json",
+        "bytes": 79844,
+        "sha256": "c10bba6c7303b6529125b5899645f3befbb94d04a1d6682955c47b7bdaaeca58",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/genealogy/README.md",
+        "bytes": 4426,
+        "sha256": "d7a4b3353c63fd194a979b3ff59da63a0b934ff97890dc017c8594022b402800",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/EVIDENCE_MANIFEST.json",
+        "bytes": 7566,
+        "sha256": "5367aca11ae44ed620318548105113ffe33c87819e0cc24c5d1b5d99391af205",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/FINDINGS.json",
+        "bytes": 24468,
+        "sha256": "e0f944ee2ae5a90b2c8bbc19ab1bc3163f9f7e8c64964d31427701e2593066f1",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/README.md",
+        "bytes": 5368,
+        "sha256": "a3fce442218ef46cff99d944c54ea9d8c4ac9336f157c7a58e56265ec32a54e4",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/RESEARCH.md",
+        "bytes": 62998,
+        "sha256": "cce55012079a56d4fe3fa1ad6f00078b240a36208d2901a6502bed3bc8622e97",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/REVIEW.md",
+        "bytes": 5445,
+        "sha256": "e1bad42c125b8accc3dde49d472f2557ef5acd55c5babad757f70faf42011ca7",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/REVIEW_SUBJECT.json",
+        "bytes": 14736,
+        "sha256": "6d35cb77beebcc1885d0837054c4ba1af1a54259de4e38e1e850733ca7c85854",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/SOURCE_LOCK.json",
+        "bytes": 21786,
+        "sha256": "34c9a4161c04a86b781b2db1fe702e03eccebf9c27e14652e1f05e29ca64a91f",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/EVIDENCE-MANIFEST.json",
+        "bytes": 7515,
+        "sha256": "50af367c8e00c0ec5d6b17099e7d27b1e7e259b7068708c4622ae9eb273746b0",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/README.md",
+        "bytes": 3375,
+        "sha256": "9d094741f6b98b43e1745a9ba39ad5d02c02692fd2b4a75d92545615dcf012de",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/RIGHTS-AND-PROVENANCE.md",
+        "bytes": 3928,
+        "sha256": "3663f66ad830ad42dc19acd0625ecacb0a31e9af6a73dbff355e1e81b9042033",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/README.md",
+        "bytes": 4237,
+        "sha256": "701d08cf97e9f5349bc83822762f3f83434fff809eab6dd133a937e7f8abbd96",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/capsule-manifest.json",
+        "bytes": 4001,
+        "sha256": "ef49a31e720827b1c3fb2c2057f56b7b4c3454a271e92807320ffa1d39b03c13",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/cases/constant-response/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_network_synthetic.csv",
+        "bytes": 242,
+        "sha256": "842c1e655442ce6ed37d9d20abc978ab15ebb46db51b8c8eeeaaab530a382854",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/cases/constant-response/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_stress_strain_synthetic.csv",
+        "bytes": 127,
+        "sha256": "dc114986052e915546f33474aa6805323b7765d65476b86eececf68d17820395",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/cases/isotropic-angles/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_network_synthetic.csv",
+        "bytes": 246,
+        "sha256": "25fbf450ea3edebc9c24432a14315dd28fdaa6e37e136f95ed809eb759bd95f2",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/cases/isotropic-angles/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_stress_strain_synthetic.csv",
+        "bytes": 158,
+        "sha256": "65589e224a1079f8813206439e7c6406b5c76756d2cabd783f54f733c079f026",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/cases/original-control/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_network_synthetic.csv",
+        "bytes": 242,
+        "sha256": "842c1e655442ce6ed37d9d20abc978ab15ebb46db51b8c8eeeaaab530a382854",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/cases/original-control/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_stress_strain_synthetic.csv",
+        "bytes": 158,
+        "sha256": "65589e224a1079f8813206439e7c6406b5c76756d2cabd783f54f733c079f026",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/cases/symmetric-nonzero-residual/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_network_synthetic.csv",
+        "bytes": 242,
+        "sha256": "842c1e655442ce6ed37d9d20abc978ab15ebb46db51b8c8eeeaaab530a382854",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/cases/symmetric-nonzero-residual/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_stress_strain_synthetic.csv",
+        "bytes": 137,
+        "sha256": "7d8265392420c6de47e886c142c83dc62d5c51275541db65b2c705f3682bba11",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/provenance.json",
+        "bytes": 6422,
+        "sha256": "ba57c0f26a531fd433df68aab01abb9c8b83fe8640de93c8b234a55302b01ac9",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/reproduce.py",
+        "bytes": 6735,
+        "sha256": "17d94e1eaf3a1c543baf0693c20da2812cb3e694b16534793daaff48e74356e6",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/results.json",
+        "bytes": 32560,
+        "sha256": "cf21c5f2bac5df59e63e2e83f02d5cc55303642b69defec1547dac58fe02f6c4",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/upstream/LICENSE",
+        "bytes": 11357,
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/upstream/categoryscienceclaw/discovery_reports.py",
+        "bytes": 52216,
+        "sha256": "787f737371f3bcab13fe2cb3dd8dbe43e13497e8ca07126d53064be4a10831a4",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/upstream/categoryscienceclaw/kernel/models.py",
+        "bytes": 8660,
+        "sha256": "df8909349db6cf47d055285e193270535610a5115aebbaed38229477a81b0a74",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/upstream/categoryscienceclaw/proofs/hashing.py",
+        "bytes": 371,
+        "sha256": "ee6e8aa04159c43b5c938181a8251b31e2ccade052806a41e338c3892739ae1e",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/upstream-rights-receipt.json",
+        "bytes": 1700,
+        "sha256": "1b298570ba1af88082bdb58e9ce81d5c8d049894a6d26e74848d5bd3b0af053d",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/memory/README.md",
+        "bytes": 2022,
+        "sha256": "21f35fcdd018e9afdb1d2963ce84bd97b92f00e8013ce21f942690c07b172610",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/memory/exposure-provenance.json",
+        "bytes": 3744,
+        "sha256": "50be8cbf392ed97c7e0f7c0c2cae2d91728623eae3d4219703e067367c6d8843",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/memory/pointer-public-v1.md",
+        "bytes": 1677,
+        "sha256": "9103c32793b66b53b64afe5934882875a32ee29949f6add0ac2d1d1654cf12b1",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/memory/primary-source-receipt.json",
+        "bytes": 3338,
+        "sha256": "b5c98b570b7d25bc219f0d6a14444401929a6acfebe73d6a51e9484978c0acce",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/memory/procedure-public-v1.md",
+        "bytes": 3313,
+        "sha256": "d3c2af0311abcc9423b811b524ca31d5c6215511e0630209d5839fc00839ce80",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/primary-methods.md",
+        "bytes": 2553,
+        "sha256": "5a4b989a8483a592b925cce06d24db1f829ce33ac33b3a0f46b6d61f3dc28787",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/representation-assay/DERIVATION.md",
+        "bytes": 7041,
+        "sha256": "82cf78c13ea0b0f2dd7b5e1b4528c88bfebeacd4bdf8bcc2df47e0ee505e0453",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/representation-assay/README.md",
+        "bytes": 2940,
+        "sha256": "6fa78584fe13eababb16b7ead484a3494b2a0264b94584e14ca58eda281e72db",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/representation-assay/constructed-inputs.json",
+        "bytes": 1186,
+        "sha256": "4b895611b8921a4ee179091d50667275162d6ed8c33203bf08345d8732d04cc0",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/representation-assay/constructed-results.json",
+        "bytes": 7704,
+        "sha256": "0739307a0ef416d119054b6ad9a721dbe29158fd742cc0c02075a23b047e0c19",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/representation-assay/provenance.json",
+        "bytes": 2081,
+        "sha256": "67ff9f6856a3f3c384d764c3d9d47a545e9363ef8201899f0fe4468b0255b013",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/representation-assay/representation_assay.py",
+        "bytes": 8095,
+        "sha256": "1ef9d33419b4ec4950b551bf48a71ae3e93d193ec1c67a1e4a7a6b624d873167",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/supplied-papers.json",
+        "bytes": 1538,
+        "sha256": "95219fda36ba42b2e75f1b4ba439b4f4c788826dd3c771e96ca2e052f8dd4d40",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/reviews/ADMISSION.md",
+        "bytes": 26174,
+        "sha256": "afa751cfc5b2717f2f22d3e72527720002f0b961a6f694d68b0107ad7cf80aa6",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/reviews/SCIENCE.md",
+        "bytes": 28154,
+        "sha256": "cdd85aa648dc59136873ee7df38d2064bd5370fc4e102c3cdcdb678afde8d49c",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/implementaudit/freehand-20261206/EVIDENCE.json",
+        "bytes": 38073,
+        "sha256": "752e40dd1efa8e1e120651fa1e1fd35e4f48db63c7fb004abc13627d0c221935",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/implementaudit/freehand-20261206/GENEALOGY.md",
+        "bytes": 21381,
+        "sha256": "77d2a34d395985d3466b36ed3d8515127afe17fa611c6d6385bdc15db02f8fbe",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/implementaudit/freehand-20261206/INCORPORATION.md",
+        "bytes": 21544,
+        "sha256": "cf266dd86e2a4d0bf944727eb91f38910bab351dfb0e76c02316b025d3609f05",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/implementaudit/freehand-20261206/MANIFEST.json",
+        "bytes": 6216,
+        "sha256": "088020040f35fc26ce2f4dd781634965270841752985e355fed37b970329a207",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/implementaudit/freehand-20261206/PROTOCOL.md",
+        "bytes": 43252,
+        "sha256": "89a2360968f58f18e376a71dc0bf5d1cf80c49247e53e259fd92d140afcfd545",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/implementaudit/freehand-20261206/PUBLICATION_REVIEW.json",
+        "bytes": 17333,
+        "sha256": "5969ea970bb41c2ceffdccda1aceb682eab3044553ec17234f82b4a30676b94d",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/implementaudit/freehand-20261206/README.md",
+        "bytes": 11200,
+        "sha256": "5629b3737be684c92ed29d9a738a50a66a77fd67d29375e4ab5c56407b9b8147",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/implementaudit/freehand-20261206/RESEARCH.md",
+        "bytes": 75133,
+        "sha256": "a618f9784ba748f1299f724bd5c7c201448713f54964bc8e9867bafe969f9655",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/implementaudit/freehand-20261206/SOURCE_MAP.json",
+        "bytes": 59643,
+        "sha256": "ab0aae23b3ef4809371a05f6d04f6deee67208f1779c34d288b4e4a8a11c0c60",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/implementaudit/freehand-20261206/constructive-evidence/README.md",
+        "bytes": 6202,
+        "sha256": "d91d9af23c345333516500afc70ea0bbc6ba71187929c3f3537f0522ed580eea",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/implementaudit/freehand-20261206/constructive-evidence/merger_capsule.py",
+        "bytes": 10966,
+        "sha256": "cc2dd4f1ed240fdf3d08237894f856845689cfa74245ad93486de8a4ae9e1d13",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/implementaudit/freehand-20261206/constructive-evidence/results.json",
+        "bytes": 4023,
+        "sha256": "5337524070e2fa5eae1d77b5ac0369ef7e8ed30d342bdce75ee09f8a6099e123",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/implementaudit/freehand-memory-discovery-20261206/CORRESPONDENCE.json",
+        "bytes": 73590,
+        "sha256": "0a477f99c4ef74188d1498d8e3c353bfa44cddbaca7e97d25279c23dd806cdb8",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/implementaudit/freehand-memory-discovery-20261206/README.md",
+        "bytes": 20310,
+        "sha256": "7758085ff795af3e64fbdac552ec9fe643dd84dc4eeb80d5242f0c44f6f664a0",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/implementaudit/freehand-memory-discovery-20261206/proposals/01-R0022-Consolidated-Amendment.md",
+        "bytes": 57140,
+        "sha256": "9d73d9c93ee8064d225cabe325ab4e32748f223c1283e3aae9bdfb1508cf2bb2",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/implementaudit/freehand-memory-discovery-20261206/proposals/02-R0029-Coordinated-Receiving.md",
+        "bytes": 13894,
+        "sha256": "31c82a6e9f0de4db6789c434d6fed4e528f547a795cb689ba01e5ecd14871927",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/implementaudit/freehand-memory-discovery-20261206/proposals/03-R0020-Discovery-Receiving.md",
+        "bytes": 11404,
+        "sha256": "70d540cd3f7a5994fc8f4be9e18514f3804b266e3e53261697f20dac1516bcae",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/implementaudit/memory-and-discovery/v1/APPLICATION.md",
+        "bytes": 22636,
+        "sha256": "e17d332b51beb39e7e8f8d0e7524d71003133c2e2eb6a6bd9593d434125bb5c4",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/implementaudit/memory-and-discovery/v1/EVIDENCE_MAP.json",
+        "bytes": 46399,
+        "sha256": "01407ca75bf1f963878b73f9535bbc71873b87aea587934cfe419ab47de4b901",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/implementaudit/memory-and-discovery/v1/SOURCE_SNAPSHOT.json",
+        "bytes": 4327,
+        "sha256": "676589c2761223f6c739f3fa5004e0669753f62d3be092ad6dc8f3ce4d460a2c",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/implementaudit/memory-and-discovery/v1/proposals/01-R0029-Coordinated-Receiving.md",
+        "bytes": 10593,
+        "sha256": "f6676ec0979321d98278cab7d1c26b690ac853a34fc17f2a7f82de6397770fd3",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/implementaudit/memory-and-discovery/v1/proposals/02-R0020-Discovery-Receiving.md",
+        "bytes": 10068,
+        "sha256": "3a05266461f7bd67852c2b3478fdf79db6a18d1d73a5dbb7fce101eed036b2e5",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/implementaudit/memory-and-discovery/v1/proposals/03-R0022-Developmental-Amendment.md",
+        "bytes": 19083,
+        "sha256": "f10725d4ace944c4a20b54eb4d6ddf811a7e4b26985efc98caf03f15b108e1fe",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/implementaudit/memory-and-discovery/v1/proposals/README.md",
+        "bytes": 1422,
+        "sha256": "18033b0dcde621744909b1841cd4be336f4be2cd18bac10761cb998d2e979461",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/check-public-claim-boundaries.sh",
+        "bytes": 19854,
+        "sha256": "e34b1866bc31c19ca2fbce5d8401045b2320e826f51bd5c33c251d3e91868016",
+        "role": "repository-file",
+        "mode": "100755"
+      },
+      {
+        "path": "tests/claim-boundary-source-license-cases.py",
+        "bytes": 6982,
+        "sha256": "cd5ba572db1967e8d6a287d315ad034cd566af1e910f24e23e17c35ec6e2e249",
+        "role": "repository-file",
+        "mode": "100644"
+      },
+      {
+        "path": "tests/docs-portal.test.sh",
+        "bytes": 61548,
+        "sha256": "d41b12d1876b061538b39b8180412a242583d0739071305dffbf3176b34405e8",
+        "role": "repository-file",
+        "mode": "100644"
+      }
+    ],
+    "issue_comments": [
+      {
+        "path": "publication/issue-311-comment.md",
+        "bytes": 57140,
+        "sha256": "9d73d9c93ee8064d225cabe325ab4e32748f223c1283e3aae9bdfb1508cf2bb2",
+        "role": "issue-comment",
+        "destination": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/311"
+      },
+      {
+        "path": "publication/issue-297-comment.md",
+        "bytes": 13894,
+        "sha256": "31c82a6e9f0de4db6789c434d6fed4e528f547a795cb689ba01e5ecd14871927",
+        "role": "issue-comment",
+        "destination": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/297"
+      },
+      {
+        "path": "publication/issue-305-comment.md",
+        "bytes": 11404,
+        "sha256": "70d540cd3f7a5994fc8f4be9e18514f3804b266e3e53261697f20dac1516bcae",
+        "role": "issue-comment",
+        "destination": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/305"
+      }
+    ]
+  },
+  "actual_primary_review": {
+    "path": "docs/research/implementaudit/freehand-memory-discovery-20261206/REVIEW.md",
+    "bytes": 50846,
+    "sha256": "869fcdb16b94550cd16c92a310102fd7ce5a47ff831859ca58bd2fcb62c396c5",
+    "role": "repository-file",
+    "mode": "100644"
+  },
+  "review_scope": "The actual nonauthor report binds the 78 primary source files and three exact bodies. This aggregate manifest and the review itself are excluded from its primary digest. Separate final documentary receiving binds both derivatives and actually observed composition checks.",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 3366,
+      "sha256": "60be3f9be3dcc73f754dc16e479a31b96f981e03f2dc678ff1dd2a20efdb87d8",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "README.md",
+      "bytes": 78955,
+      "sha256": "faba0e53249ef5c233da95e06cc1370084e6c0c1cdd1c5b8eabed0029858a3dc",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/portal/pages/continuity-and-sidecars.html",
+      "bytes": 8329,
+      "sha256": "f5cad4703afa99971df5153c66d9668f9db2fe901bc9f20bb63a6a6fe6d3e808",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/portal/pages/planning-and-phases.html",
+      "bytes": 17408,
+      "sha256": "4966f59f3afc516b1b2f8ef59beb79fe11935c81be522338ee7f36459651d40a",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/portal/pages/research-lineage-overview.html",
+      "bytes": 21388,
+      "sha256": "54e0cf98572fd7d1a494c89a85c088b2bee199129f45fe6423ca4124645c89c3",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/portal/pages/research-programme.html",
+      "bytes": 29022,
+      "sha256": "3466c9a780a2317f14dd1764533390d022344c8da9926a45eb625fffaea47bc8",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/portal/site.json",
+      "bytes": 79844,
+      "sha256": "c10bba6c7303b6529125b5899645f3befbb94d04a1d6682955c47b7bdaaeca58",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/README.md",
+      "bytes": 4426,
+      "sha256": "d7a4b3353c63fd194a979b3ff59da63a0b934ff97890dc017c8594022b402800",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/EVIDENCE_MANIFEST.json",
+      "bytes": 7566,
+      "sha256": "5367aca11ae44ed620318548105113ffe33c87819e0cc24c5d1b5d99391af205",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/FINDINGS.json",
+      "bytes": 24468,
+      "sha256": "e0f944ee2ae5a90b2c8bbc19ab1bc3163f9f7e8c64964d31427701e2593066f1",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/README.md",
+      "bytes": 5368,
+      "sha256": "a3fce442218ef46cff99d944c54ea9d8c4ac9336f157c7a58e56265ec32a54e4",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/RESEARCH.md",
+      "bytes": 62998,
+      "sha256": "cce55012079a56d4fe3fa1ad6f00078b240a36208d2901a6502bed3bc8622e97",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/REVIEW.md",
+      "bytes": 5445,
+      "sha256": "e1bad42c125b8accc3dde49d472f2557ef5acd55c5babad757f70faf42011ca7",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/REVIEW_SUBJECT.json",
+      "bytes": 14736,
+      "sha256": "6d35cb77beebcc1885d0837054c4ba1af1a54259de4e38e1e850733ca7c85854",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/SOURCE_LOCK.json",
+      "bytes": 21786,
+      "sha256": "34c9a4161c04a86b781b2db1fe702e03eccebf9c27e14652e1f05e29ca64a91f",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/EVIDENCE-MANIFEST.json",
+      "bytes": 7515,
+      "sha256": "50af367c8e00c0ec5d6b17099e7d27b1e7e259b7068708c4622ae9eb273746b0",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/README.md",
+      "bytes": 3375,
+      "sha256": "9d094741f6b98b43e1745a9ba39ad5d02c02692fd2b4a75d92545615dcf012de",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/RIGHTS-AND-PROVENANCE.md",
+      "bytes": 3928,
+      "sha256": "3663f66ad830ad42dc19acd0625ecacb0a31e9af6a73dbff355e1e81b9042033",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/README.md",
+      "bytes": 4237,
+      "sha256": "701d08cf97e9f5349bc83822762f3f83434fff809eab6dd133a937e7f8abbd96",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/capsule-manifest.json",
+      "bytes": 4001,
+      "sha256": "ef49a31e720827b1c3fb2c2057f56b7b4c3454a271e92807320ffa1d39b03c13",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/cases/constant-response/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_network_synthetic.csv",
+      "bytes": 242,
+      "sha256": "842c1e655442ce6ed37d9d20abc978ab15ebb46db51b8c8eeeaaab530a382854",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/cases/constant-response/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_stress_strain_synthetic.csv",
+      "bytes": 127,
+      "sha256": "dc114986052e915546f33474aa6805323b7765d65476b86eececf68d17820395",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/cases/isotropic-angles/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_network_synthetic.csv",
+      "bytes": 246,
+      "sha256": "25fbf450ea3edebc9c24432a14315dd28fdaa6e37e136f95ed809eb759bd95f2",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/cases/isotropic-angles/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_stress_strain_synthetic.csv",
+      "bytes": 158,
+      "sha256": "65589e224a1079f8813206439e7c6406b5c76756d2cabd783f54f733c079f026",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/cases/original-control/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_network_synthetic.csv",
+      "bytes": 242,
+      "sha256": "842c1e655442ce6ed37d9d20abc978ab15ebb46db51b8c8eeeaaab530a382854",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/cases/original-control/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_stress_strain_synthetic.csv",
+      "bytes": 158,
+      "sha256": "65589e224a1079f8813206439e7c6406b5c76756d2cabd783f54f733c079f026",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/cases/symmetric-nonzero-residual/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_network_synthetic.csv",
+      "bytes": 242,
+      "sha256": "842c1e655442ce6ed37d9d20abc978ab15ebb46db51b8c8eeeaaab530a382854",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/cases/symmetric-nonzero-residual/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_stress_strain_synthetic.csv",
+      "bytes": 137,
+      "sha256": "7d8265392420c6de47e886c142c83dc62d5c51275541db65b2c705f3682bba11",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/provenance.json",
+      "bytes": 6422,
+      "sha256": "ba57c0f26a531fd433df68aab01abb9c8b83fe8640de93c8b234a55302b01ac9",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/reproduce.py",
+      "bytes": 6735,
+      "sha256": "17d94e1eaf3a1c543baf0693c20da2812cb3e694b16534793daaff48e74356e6",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/results.json",
+      "bytes": 32560,
+      "sha256": "cf21c5f2bac5df59e63e2e83f02d5cc55303642b69defec1547dac58fe02f6c4",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/upstream-rights-receipt.json",
+      "bytes": 1700,
+      "sha256": "1b298570ba1af88082bdb58e9ce81d5c8d049894a6d26e74848d5bd3b0af053d",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/upstream/LICENSE",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/upstream/categoryscienceclaw/discovery_reports.py",
+      "bytes": 52216,
+      "sha256": "787f737371f3bcab13fe2cb3dd8dbe43e13497e8ca07126d53064be4a10831a4",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/upstream/categoryscienceclaw/kernel/models.py",
+      "bytes": 8660,
+      "sha256": "df8909349db6cf47d055285e193270535610a5115aebbaed38229477a81b0a74",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/upstream/categoryscienceclaw/proofs/hashing.py",
+      "bytes": 371,
+      "sha256": "ee6e8aa04159c43b5c938181a8251b31e2ccade052806a41e338c3892739ae1e",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/memory/README.md",
+      "bytes": 2022,
+      "sha256": "21f35fcdd018e9afdb1d2963ce84bd97b92f00e8013ce21f942690c07b172610",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/memory/exposure-provenance.json",
+      "bytes": 3744,
+      "sha256": "50be8cbf392ed97c7e0f7c0c2cae2d91728623eae3d4219703e067367c6d8843",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/memory/pointer-public-v1.md",
+      "bytes": 1677,
+      "sha256": "9103c32793b66b53b64afe5934882875a32ee29949f6add0ac2d1d1654cf12b1",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/memory/primary-source-receipt.json",
+      "bytes": 3338,
+      "sha256": "b5c98b570b7d25bc219f0d6a14444401929a6acfebe73d6a51e9484978c0acce",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/memory/procedure-public-v1.md",
+      "bytes": 3313,
+      "sha256": "d3c2af0311abcc9423b811b524ca31d5c6215511e0630209d5839fc00839ce80",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/primary-methods.md",
+      "bytes": 2553,
+      "sha256": "5a4b989a8483a592b925cce06d24db1f829ce33ac33b3a0f46b6d61f3dc28787",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/representation-assay/DERIVATION.md",
+      "bytes": 7041,
+      "sha256": "82cf78c13ea0b0f2dd7b5e1b4528c88bfebeacd4bdf8bcc2df47e0ee505e0453",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/representation-assay/README.md",
+      "bytes": 2940,
+      "sha256": "6fa78584fe13eababb16b7ead484a3494b2a0264b94584e14ca58eda281e72db",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/representation-assay/constructed-inputs.json",
+      "bytes": 1186,
+      "sha256": "4b895611b8921a4ee179091d50667275162d6ed8c33203bf08345d8732d04cc0",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/representation-assay/constructed-results.json",
+      "bytes": 7704,
+      "sha256": "0739307a0ef416d119054b6ad9a721dbe29158fd742cc0c02075a23b047e0c19",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/representation-assay/provenance.json",
+      "bytes": 2081,
+      "sha256": "67ff9f6856a3f3c384d764c3d9d47a545e9363ef8201899f0fe4468b0255b013",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/representation-assay/representation_assay.py",
+      "bytes": 8095,
+      "sha256": "1ef9d33419b4ec4950b551bf48a71ae3e93d193ec1c67a1e4a7a6b624d873167",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/supplied-papers.json",
+      "bytes": 1538,
+      "sha256": "95219fda36ba42b2e75f1b4ba439b4f4c788826dd3c771e96ca2e052f8dd4d40",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/reviews/ADMISSION.md",
+      "bytes": 26174,
+      "sha256": "afa751cfc5b2717f2f22d3e72527720002f0b961a6f694d68b0107ad7cf80aa6",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/reviews/SCIENCE.md",
+      "bytes": 28154,
+      "sha256": "cdd85aa648dc59136873ee7df38d2064bd5370fc4e102c3cdcdb678afde8d49c",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/implementaudit/freehand-20261206/EVIDENCE.json",
+      "bytes": 38073,
+      "sha256": "752e40dd1efa8e1e120651fa1e1fd35e4f48db63c7fb004abc13627d0c221935",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/implementaudit/freehand-20261206/GENEALOGY.md",
+      "bytes": 21381,
+      "sha256": "77d2a34d395985d3466b36ed3d8515127afe17fa611c6d6385bdc15db02f8fbe",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/implementaudit/freehand-20261206/INCORPORATION.md",
+      "bytes": 21544,
+      "sha256": "cf266dd86e2a4d0bf944727eb91f38910bab351dfb0e76c02316b025d3609f05",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/implementaudit/freehand-20261206/MANIFEST.json",
+      "bytes": 6216,
+      "sha256": "088020040f35fc26ce2f4dd781634965270841752985e355fed37b970329a207",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/implementaudit/freehand-20261206/PROTOCOL.md",
+      "bytes": 43252,
+      "sha256": "89a2360968f58f18e376a71dc0bf5d1cf80c49247e53e259fd92d140afcfd545",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/implementaudit/freehand-20261206/PUBLICATION_REVIEW.json",
+      "bytes": 17333,
+      "sha256": "5969ea970bb41c2ceffdccda1aceb682eab3044553ec17234f82b4a30676b94d",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/implementaudit/freehand-20261206/README.md",
+      "bytes": 11200,
+      "sha256": "5629b3737be684c92ed29d9a738a50a66a77fd67d29375e4ab5c56407b9b8147",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/implementaudit/freehand-20261206/RESEARCH.md",
+      "bytes": 75133,
+      "sha256": "a618f9784ba748f1299f724bd5c7c201448713f54964bc8e9867bafe969f9655",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/implementaudit/freehand-20261206/SOURCE_MAP.json",
+      "bytes": 59643,
+      "sha256": "ab0aae23b3ef4809371a05f6d04f6deee67208f1779c34d288b4e4a8a11c0c60",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/implementaudit/freehand-20261206/constructive-evidence/README.md",
+      "bytes": 6202,
+      "sha256": "d91d9af23c345333516500afc70ea0bbc6ba71187929c3f3537f0522ed580eea",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/implementaudit/freehand-20261206/constructive-evidence/merger_capsule.py",
+      "bytes": 10966,
+      "sha256": "cc2dd4f1ed240fdf3d08237894f856845689cfa74245ad93486de8a4ae9e1d13",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/implementaudit/freehand-20261206/constructive-evidence/results.json",
+      "bytes": 4023,
+      "sha256": "5337524070e2fa5eae1d77b5ac0369ef7e8ed30d342bdce75ee09f8a6099e123",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/implementaudit/freehand-memory-discovery-20261206/CORRESPONDENCE.json",
+      "bytes": 73590,
+      "sha256": "0a477f99c4ef74188d1498d8e3c353bfa44cddbaca7e97d25279c23dd806cdb8",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/implementaudit/freehand-memory-discovery-20261206/README.md",
+      "bytes": 20310,
+      "sha256": "7758085ff795af3e64fbdac552ec9fe643dd84dc4eeb80d5242f0c44f6f664a0",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/implementaudit/freehand-memory-discovery-20261206/REVIEW.md",
+      "bytes": 50846,
+      "sha256": "869fcdb16b94550cd16c92a310102fd7ce5a47ff831859ca58bd2fcb62c396c5",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/implementaudit/freehand-memory-discovery-20261206/proposals/01-R0022-Consolidated-Amendment.md",
+      "bytes": 57140,
+      "sha256": "9d73d9c93ee8064d225cabe325ab4e32748f223c1283e3aae9bdfb1508cf2bb2",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/implementaudit/freehand-memory-discovery-20261206/proposals/02-R0029-Coordinated-Receiving.md",
+      "bytes": 13894,
+      "sha256": "31c82a6e9f0de4db6789c434d6fed4e528f547a795cb689ba01e5ecd14871927",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/implementaudit/freehand-memory-discovery-20261206/proposals/03-R0020-Discovery-Receiving.md",
+      "bytes": 11404,
+      "sha256": "70d540cd3f7a5994fc8f4be9e18514f3804b266e3e53261697f20dac1516bcae",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/implementaudit/memory-and-discovery/v1/APPLICATION.md",
+      "bytes": 22636,
+      "sha256": "e17d332b51beb39e7e8f8d0e7524d71003133c2e2eb6a6bd9593d434125bb5c4",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/implementaudit/memory-and-discovery/v1/EVIDENCE_MAP.json",
+      "bytes": 46399,
+      "sha256": "01407ca75bf1f963878b73f9535bbc71873b87aea587934cfe419ab47de4b901",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/implementaudit/memory-and-discovery/v1/SOURCE_SNAPSHOT.json",
+      "bytes": 4327,
+      "sha256": "676589c2761223f6c739f3fa5004e0669753f62d3be092ad6dc8f3ce4d460a2c",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/implementaudit/memory-and-discovery/v1/proposals/01-R0029-Coordinated-Receiving.md",
+      "bytes": 10593,
+      "sha256": "f6676ec0979321d98278cab7d1c26b690ac853a34fc17f2a7f82de6397770fd3",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/implementaudit/memory-and-discovery/v1/proposals/02-R0020-Discovery-Receiving.md",
+      "bytes": 10068,
+      "sha256": "3a05266461f7bd67852c2b3478fdf79db6a18d1d73a5dbb7fce101eed036b2e5",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/implementaudit/memory-and-discovery/v1/proposals/03-R0022-Developmental-Amendment.md",
+      "bytes": 19083,
+      "sha256": "f10725d4ace944c4a20b54eb4d6ddf811a7e4b26985efc98caf03f15b108e1fe",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/implementaudit/memory-and-discovery/v1/proposals/README.md",
+      "bytes": 1422,
+      "sha256": "18033b0dcde621744909b1841cd4be336f4be2cd18bac10761cb998d2e979461",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/check-public-claim-boundaries.sh",
+      "bytes": 19854,
+      "sha256": "e34b1866bc31c19ca2fbce5d8401045b2320e826f51bd5c33c251d3e91868016",
+      "role": "repository-file",
+      "mode": "100755"
+    },
+    {
+      "path": "tests/claim-boundary-source-license-cases.py",
+      "bytes": 6982,
+      "sha256": "cd5ba572db1967e8d6a287d315ad034cd566af1e910f24e23e17c35ec6e2e249",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/docs-portal.test.sh",
+      "bytes": 61548,
+      "sha256": "d41b12d1876b061538b39b8180412a242583d0739071305dffbf3176b34405e8",
+      "role": "repository-file",
+      "mode": "100644"
+    }
+  ],
+  "file_count_excluding_this_manifest": 79,
+  "existing_source_preimages": [
+    {
+      "path": ".gitattributes",
+      "bytes": 157,
+      "sha256": "08d68f4fe190e5c1cc525472980d61ba601893d0bef4d54092b52cd31639e0bf",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "README.md",
+      "bytes": 77770,
+      "sha256": "af8c2068ca3594ca68e286b52768f3b34117eda0da6c638e0cff5569173efe06",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/portal/pages/continuity-and-sidecars.html",
+      "bytes": 7154,
+      "sha256": "73572ed1885d61640f5018766f0797d54ab4d2895ebe276d5522b098172cbe0e",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/portal/pages/planning-and-phases.html",
+      "bytes": 16214,
+      "sha256": "8725372793f5c810d69664096eb6948bbb3b75d622825e993ee073e5bbf504c2",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/portal/pages/research-lineage-overview.html",
+      "bytes": 18126,
+      "sha256": "36a6d552686e5c45e7120cbf89a4262e8548d36edcabc3b58f5b81b78b64cc36",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/portal/pages/research-programme.html",
+      "bytes": 27978,
+      "sha256": "989974a3383fa39681bf642d7d29b72e53425dbdfa8b0f0c9f9bce303bacd5ea",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/portal/site.json",
+      "bytes": 76924,
+      "sha256": "87ffcb31aad4c4c3e8529ebd459d6f71495663af1ac21557bd0a5c2dedebab07",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/research/genealogy/README.md",
+      "bytes": 2394,
+      "sha256": "848c7c4f46355ec243551516533204b3f6a29c569f8bce7a253345afc1bd1db5",
+      "role": "repository-file",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/check-public-claim-boundaries.sh",
+      "bytes": 17880,
+      "sha256": "6c3e4b4f01f7b902d70e1a17a2720aaee6c43933103f5d2b3eac9a3576cf25a5",
+      "role": "repository-file",
+      "mode": "100755"
+    },
+    {
+      "path": "tests/docs-portal.test.sh",
+      "bytes": 61153,
+      "sha256": "93593ea76f6a9519eeb91c4e6895f89dd4fa72f63b2fcaa7e4ca1f1748eaa2fe",
+      "role": "repository-file",
+      "mode": "100644"
+    }
+  ],
+  "final_repository_file_count_including_this_manifest": 80,
+  "self_hash_policy": "This manifest does not hash itself. The external final publication subject and final canonical receiving record bind its actual complete bytes.",
+  "review_reuse": "Unchanged component reviews remain historical at their exact subjects; CORRESPONDENCE.json supplies changed-occurrence reconstruction. No future test, deployment, experiment or acceptance is asserted."
+}

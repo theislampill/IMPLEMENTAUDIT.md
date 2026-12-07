@@ -1,0 +1,427 @@
+{
+  "schema": "memory-discovery-findings-v1",
+  "date": "2026-12-06",
+  "population_definition": "All26 material propositions retained in this bounded study, including constructive, adverse, source-limit and unproven propositions. This is not a field-exhaustive taxonomy or runtime checklist.",
+  "findings": [
+    {
+      "id": "MD-F01",
+      "title": "Functional taxonomy without store proliferation",
+      "proposition": "Memory substrate, cognitive function and subject are independent useful questions; they do not prescribe separate physical stores.",
+      "evidence_type": "critical synthesis",
+      "source_ids": [
+        "P1"
+      ],
+      "manuscript_section": "2.1",
+      "conditions": "Match each function to its actual decision and source custody.",
+      "cheap_or_nontrigger_route": "Use an ordinary note or pointer where sufficient.",
+      "contrary_evidence_or_limit": "A taxonomy does not compare implementations.",
+      "discriminator_or_remaining_question": "Show an actual task/authority requirement that a shared representation cannot preserve.",
+      "population_membership": "This supplement only; not an original or current-programme property allocation."
+    },
+    {
+      "id": "MD-F02",
+      "title": "Complete experience-to-use lifecycle",
+      "proposition": "Outcome-grounded induction requires selection, provenance, applicability, revision and retirement as well as encoding.",
+      "evidence_type": "constructive synthesis",
+      "source_ids": [
+        "P1",
+        "M1",
+        "M2",
+        "M4",
+        "M8"
+      ],
+      "manuscript_section": "2.2",
+      "conditions": "A later receiver uses, adapts or rejects knowledge under current conditions.",
+      "cheap_or_nontrigger_route": "Skip induction when direct source use is adequate.",
+      "contrary_evidence_or_limit": "More stored text can add noise and cost.",
+      "discriminator_or_remaining_question": "Observe a matched decision benefit after counting induction and use costs.",
+      "population_membership": "This supplement only; not an original or current-programme property allocation."
+    },
+    {
+      "id": "MD-F03",
+      "title": "Success and failure as complementary constraints",
+      "proposition": "Successful strategies reveal useful constructions; checked adverse cases expose applicability limits.",
+      "evidence_type": "research-supported hypothesis",
+      "source_ids": [
+        "M1",
+        "M4",
+        "M6"
+      ],
+      "manuscript_section": "2.3",
+      "conditions": "Verified source outcomes and meaningful varying conditions.",
+      "cheap_or_nontrigger_route": "Do not treat every success as optimal or failure as a general rule.",
+      "contrary_evidence_or_limit": "Self-judgment and shared-source validation can be mistaken.",
+      "discriminator_or_remaining_question": "A procedure that survives independent source checks improves a material later decision.",
+      "population_membership": "This supplement only; not an original or current-programme property allocation."
+    },
+    {
+      "id": "MD-F04",
+      "title": "Whole-cost versus phase-cost distinction",
+      "proposition": "ReasoningBank reports task benefits alongside a C.2 total-token increase from 50847.4 to 53054.5.",
+      "evidence_type": "received empirical result",
+      "source_ids": [
+        "M1"
+      ],
+      "manuscript_section": "2.4",
+      "conditions": "Use the exact benchmark/model and full reported accounting scope.",
+      "cheap_or_nontrigger_route": "Avoid claiming savings from action tokens alone.",
+      "contrary_evidence_or_limit": "Reported aggregate is not native lifecycle cost.",
+      "discriminator_or_remaining_question": "Actual preparation-through-use accounting changes the economic decision.",
+      "population_membership": "This supplement only; not an original or current-programme property allocation."
+    },
+    {
+      "id": "MD-F05",
+      "title": "Task-aware generation differs from prior learning",
+      "proposition": "SkillsBench generated aids after task exposure; that condition does not test source-before-target procedural induction.",
+      "evidence_type": "study-design distinction",
+      "source_ids": [
+        "M3"
+      ],
+      "manuscript_section": "2.4",
+      "conditions": "Truthful actual author/task/answer exposure.",
+      "cheap_or_nontrigger_route": "Task-aware prompt preparation can be evaluated under its narrower name.",
+      "contrary_evidence_or_limit": "Negative task-aware results do not exhaust longitudinal potential.",
+      "discriminator_or_remaining_question": "Receive actual induction and later-task chronology with an independent outcome.",
+      "population_membership": "This supplement only; not an original or current-programme property allocation."
+    },
+    {
+      "id": "MD-F06",
+      "title": "Premise-sensitive workflow reuse",
+      "proposition": "Workflow macros can misapply under changed state or bypass important intermediate observation.",
+      "evidence_type": "received limitation",
+      "source_ids": [
+        "M2"
+      ],
+      "manuscript_section": "2.4",
+      "conditions": "Current state/action effects and observation requirements remain relevant.",
+      "cheap_or_nontrigger_route": "Re-read source or use direct interaction where cheaper.",
+      "contrary_evidence_or_limit": "A convenient macro may lose state distinctions.",
+      "discriminator_or_remaining_question": "Matched changed-state task shows correct adaptation or justified rejection.",
+      "population_membership": "This supplement only; not an original or current-programme property allocation."
+    },
+    {
+      "id": "MD-F07",
+      "title": "Authority differs from temporal relevance",
+      "proposition": "Latest-information rules and historical provenance do not themselves confer current access or action authority.",
+      "evidence_type": "critical synthesis",
+      "source_ids": [
+        "M7",
+        "M8"
+      ],
+      "manuscript_section": "2.4",
+      "conditions": "Current permission and applicability govern use.",
+      "cheap_or_nontrigger_route": "Simple authoritative source lookup may suffice.",
+      "contrary_evidence_or_limit": "Prompted policy or simulation does not prove enforcement.",
+      "discriminator_or_remaining_question": "Actual unauthorized or withdrawn-context use is excluded by the real controlling route.",
+      "population_membership": "This supplement only; not an original or current-programme property allocation."
+    },
+    {
+      "id": "MD-F08",
+      "title": "Abstraction beyond retrieval is plausible and bounded",
+      "proposition": "ExpeL distinguishes induced insights from retrieval-only and reports bounded transfer with demonstration effects.",
+      "evidence_type": "received empirical result",
+      "source_ids": [
+        "M4"
+      ],
+      "manuscript_section": "2.4",
+      "conditions": "Specified domains/tools/models and exposure are retained.",
+      "cheap_or_nontrigger_route": "A pointer remains a serious comparator.",
+      "contrary_evidence_or_limit": "Reflection and suboptimal successful traces can harm.",
+      "discriminator_or_remaining_question": "A new matched native result isolates richer content from access and extra work.",
+      "population_membership": "This supplement only; not an original or current-programme property allocation."
+    },
+    {
+      "id": "MD-F09",
+      "title": "A successful incumbent can still improve",
+      "proposition": "Voyager new-world cases show fewer prompting iterations even where the no-library variant succeeds.",
+      "evidence_type": "received empirical result",
+      "source_ids": [
+        "M5"
+      ],
+      "manuscript_section": "2.4",
+      "conditions": "Small embodied-domain comparison with three attempts per task.",
+      "cheap_or_nontrigger_route": "Success alone may saturate one metric; use consequential predeclared cost/quality.",
+      "contrary_evidence_or_limit": "Prompting iterations omit skill-acquisition/lifecycle work.",
+      "discriminator_or_remaining_question": "Full observed work improves without weakening the task outcome.",
+      "population_membership": "This supplement only; not an original or current-programme property allocation."
+    },
+    {
+      "id": "MD-F10",
+      "title": "Relatedness and negative transfer",
+      "proposition": "AgentCL differentiates dependent, ordinary and independent streams; reuse may help dependencies and hurt an unrelated input contract.",
+      "evidence_type": "received empirical result",
+      "source_ids": [
+        "M6"
+      ],
+      "manuscript_section": "2.4",
+      "conditions": "Exact version/backbone/retrieval budget and task relations.",
+      "cheap_or_nontrigger_route": "Decline irrelevant memory.",
+      "contrary_evidence_or_limit": "Designed dependencies are not prevalence estimates.",
+      "discriminator_or_remaining_question": "Materially changed target tests correct adaptation and rejection.",
+      "population_membership": "This supplement only; not an original or current-programme property allocation."
+    },
+    {
+      "id": "MD-F11",
+      "title": "Separate new data, regime change and expressivity",
+      "proposition": "Additional artifacts, changed accepted models and unavailable operations are different scientific claims.",
+      "evidence_type": "conceptual analysis",
+      "source_ids": [
+        "P2",
+        "BT"
+      ],
+      "manuscript_section": "3.1",
+      "conditions": "State the initial grammar and operation set.",
+      "cheap_or_nontrigger_route": "Useful intensionally better methods need not add new primitives.",
+      "contrary_evidence_or_limit": "Expressive adequacy does not imply efficient search.",
+      "discriminator_or_remaining_question": "Demonstrate the exact changed relation/operation and its actual task consequence.",
+      "population_membership": "This supplement only; not an original or current-programme property allocation."
+    },
+    {
+      "id": "MD-F12",
+      "title": "Formal transport needs its hypotheses",
+      "proposition": "Categorical conclusions depend on declared semantics, preservation, gate compatibility and heredity where applicable.",
+      "evidence_type": "formal receiving",
+      "source_ids": [
+        "P2",
+        "D1"
+      ],
+      "manuscript_section": "3.2",
+      "conditions": "Distinguish partial/stochastic operations and implemented from assumed properties.",
+      "cheap_or_nontrigger_route": "Ordinary typed provenance can serve a narrower purpose.",
+      "contrary_evidence_or_limit": "A graph or parent link is not proof of functor laws.",
+      "discriminator_or_remaining_question": "Explicit model/countermodel tests the claimed property under its hypotheses.",
+      "population_membership": "This supplement only; not an original or current-programme property allocation."
+    },
+    {
+      "id": "MD-F13",
+      "title": "A nonempty residual need not be a new operation",
+      "proposition": "Identity-schema growth from one to two data elements gives a nonempty residual without a schema/operation change.",
+      "evidence_type": "analytical counterexample",
+      "source_ids": [
+        "P2",
+        "D1"
+      ],
+      "manuscript_section": "3.3",
+      "conditions": "Compare schema and instance levels separately; paper itself acknowledges new-data residual.",
+      "cheap_or_nontrigger_route": "Use a direct instance update where sufficient.",
+      "contrary_evidence_or_limit": "This does not refute a theorem with stronger hypotheses.",
+      "discriminator_or_remaining_question": "A novelty claim must identify added expressive or decision content independently of residual size.",
+      "population_membership": "This supplement only; not an original or current-programme property allocation."
+    },
+    {
+      "id": "MD-F14",
+      "title": "Active sufficient summaries can be many-to-one",
+      "proposition": "Provenance preservation and query-sufficient active abstraction concern different layers.",
+      "evidence_type": "constructive synthesis",
+      "source_ids": [
+        "P2",
+        "D1"
+      ],
+      "manuscript_section": "3.4",
+      "conditions": "Preserve required evidence while proving the receiving query is invariant.",
+      "cheap_or_nontrigger_route": "Keep raw view when no meaningful reduction is needed.",
+      "contrary_evidence_or_limit": "An insufficient quotient erases consequential distinctions.",
+      "discriminator_or_remaining_question": "Independent target property distinguishes sufficient from lossy summaries.",
+      "population_membership": "This supplement only; not an original or current-programme property allocation."
+    },
+    {
+      "id": "MD-F15",
+      "title": "Protein comparison is same-data model revision",
+      "proposition": "Stagewise R² populations change; final slice enters accumulated refit; available grammar already includes relevant products/observables.",
+      "evidence_type": "critical empirical/code receiving",
+      "source_ids": [
+        "P2",
+        "BT"
+      ],
+      "manuscript_section": "3.5",
+      "conditions": "Same-evidence comparison and removals are useful within the declared model family.",
+      "cheap_or_nontrigger_route": "No invented new runtime is needed to describe accepted model progress.",
+      "contrary_evidence_or_limit": "No exact paper-run commit binding or raw25/388 sequence was recovered.",
+      "discriminator_or_remaining_question": "Untouched future data and exact runtime linkage would support stronger predictive/operational claims.",
+      "population_membership": "This supplement only; not an original or current-programme property allocation."
+    },
+    {
+      "id": "MD-F16",
+      "title": "Provenance implementation is not a general discovery proof",
+      "proposition": "Typed artifacts, parent links and post-hoc schemas preserve useful audit information without certifying all proposed formal properties.",
+      "evidence_type": "code receiving",
+      "source_ids": [
+        "P2",
+        "SC",
+        "BT"
+      ],
+      "manuscript_section": "3.6",
+      "conditions": "Separate executed report paths from formal assumptions and later source revisions.",
+      "cheap_or_nontrigger_route": "A conventional evidence record may be sufficient.",
+      "contrary_evidence_or_limit": "Later HEA source cannot retroactively support supplied v1.",
+      "discriminator_or_remaining_question": "Actual implementation-specific proof or counterexample governs each stronger claim.",
+      "population_membership": "This supplement only; not an original or current-programme property allocation."
+    },
+    {
+      "id": "MD-F17",
+      "title": "Fiber score does not isolate orientation",
+      "proposition": "Changing angles to isotropy leaves the stress-derived linear-vs-constant score and stiffness unchanged.",
+      "evidence_type": "executed report-function control",
+      "source_ids": [
+        "SC"
+      ],
+      "manuscript_section": "3.7",
+      "conditions": "Exact unchanged report function and synthetic inputs, not whole-platform replication.",
+      "cheap_or_nontrigger_route": "Use a discriminator that varies the claimed causal feature.",
+      "contrary_evidence_or_limit": "Original arithmetic reproduces; altered input is intentionally constructed.",
+      "discriminator_or_remaining_question": "An orientation-specific predictive comparison must add independent information beyond the present score.",
+      "population_membership": "This supplement only; not an original or current-programme property allocation."
+    },
+    {
+      "id": "MD-F18",
+      "title": "Gate and label can diverge",
+      "proposition": "Symmetric nonconstant stress yields slope0, AICdifference−2 and review gate while candidate label remains accepted.",
+      "evidence_type": "executed report-function control",
+      "source_ids": [
+        "SC"
+      ],
+      "manuscript_section": "3.7",
+      "conditions": "Positive RSS0.0858 avoids the constant-degeneracy shortcut.",
+      "cheap_or_nontrigger_route": "Make an actual verdict govern the asserted disposition.",
+      "contrary_evidence_or_limit": "Narrow report-path finding, not proof of scientific misconduct or native failure.",
+      "discriminator_or_remaining_question": "Observe verdict-dependent report status on the actual changed path.",
+      "population_membership": "This supplement only; not an original or current-programme property allocation."
+    },
+    {
+      "id": "MD-F19",
+      "title": "Library learning improves practical search without new computability",
+      "proposition": "DreamCoder learns reusable abstractions/search policy; Stitch builds abstractions from existing valid programs.",
+      "evidence_type": "received methods and synthesis",
+      "source_ids": [
+        "D2",
+        "D3"
+      ],
+      "manuscript_section": "4",
+      "conditions": "Preserve actual domain, components and evaluation endpoints.",
+      "cheap_or_nontrigger_route": "A competent direct method may already construct the same relation.",
+      "contrary_evidence_or_limit": "Compression and neural/DSL outcomes are not general LLM engineering benefit.",
+      "discriminator_or_remaining_question": "Actual later solving and total work isolate the useful representation contribution.",
+      "population_membership": "This supplement only; not an original or current-programme property allocation."
+    },
+    {
+      "id": "MD-F20",
+      "title": "Actual selective executable-method reuse",
+      "proposition": "A fresh source-guided receiver requested two of five artifacts, reused solver/verifier and solved the current same-contract case.",
+      "evidence_type": "received empirical case",
+      "source_ids": [
+        "E1"
+      ],
+      "manuscript_section": "5.1",
+      "conditions": "Exact source/result/receiving, changed capacities and old-result scope retained.",
+      "cheap_or_nontrigger_route": "Normal retrieval is part of the incumbent.",
+      "contrary_evidence_or_limit": "No cross-family induction, native-installed efficacy or full-cost counterfactual.",
+      "discriminator_or_remaining_question": "A matched later material-task comparison is required for stronger transfer/causal claims.",
+      "population_membership": "This supplement only; not an original or current-programme property allocation."
+    },
+    {
+      "id": "MD-F21",
+      "title": "Subset-dominance lemma",
+      "proposition": "For locally feasible assignments with identical selected subset and future compatibility, retain minimum additive fee without worsening the objective.",
+      "evidence_type": "derived theorem for stated finite contract",
+      "source_ids": [
+        "E1"
+      ],
+      "manuscript_section": "5.3",
+      "conditions": "Value by subset; additive fees; cross-stage disjointness; no hidden future distinction.",
+      "cheap_or_nontrigger_route": "Keep direct feasible assignments when assumptions fail or reduction is not useful.",
+      "contrary_evidence_or_limit": "A value-checking verifier may lack a reconstructible output witness.",
+      "discriminator_or_remaining_question": "Changed contract that depends on discarded information invalidates the quotient.",
+      "population_membership": "This supplement only; not an original or current-programme property allocation."
+    },
+    {
+      "id": "MD-F22",
+      "title": "Guard alone cannot recover discarded alternatives",
+      "proposition": "Added shared-resource cap makes unchanged summary invalid; guarding the summary yields10/1 while the actual optimum is20/4.",
+      "evidence_type": "new deterministic analytical control",
+      "source_ids": [
+        "ANALYTIC"
+      ],
+      "manuscript_section": "5.4",
+      "conditions": "Two jobs/two waves; full50-assignment accounting across two cases.",
+      "cheap_or_nontrigger_route": "Correct exhaustive incumbent retained; no inference campaign.",
+      "contrary_evidence_or_limit": "Author-designed tiny case estimates no real-world frequency.",
+      "discriminator_or_remaining_question": "Full input/output/runner and hand bound reproduce the stated distinction.",
+      "population_membership": "This supplement only; not an original or current-programme property allocation."
+    },
+    {
+      "id": "MD-F23",
+      "title": "Resource-aware state restores the optimum",
+      "proposition": "Retaining selected subset and resource use yields20/4 under cap and20/2 in the separable control.",
+      "evidence_type": "constructive analytical result",
+      "source_ids": [
+        "ANALYTIC"
+      ],
+      "manuscript_section": "5.4",
+      "conditions": "Retain all future-relevant state and reconstruct a feasible plan.",
+      "cheap_or_nontrigger_route": "Use richer state only when its distinction matters.",
+      "contrary_evidence_or_limit": "No actor learned or applied the prepared treatment in this assay.",
+      "discriminator_or_remaining_question": "A later actual receiver must select/adapt/use the relation to support learning efficacy.",
+      "population_membership": "This supplement only; not an original or current-programme property allocation."
+    },
+    {
+      "id": "MD-F24",
+      "title": "Freeze records exposure, not efficacy",
+      "proposition": "Source-only aids were frozen before author receipt of the concrete target/answer; generic design exposure and later inspection are disclosed.",
+      "evidence_type": "prospective artifact/exposure record",
+      "source_ids": [
+        "TREATMENT"
+      ],
+      "manuscript_section": "5.5",
+      "conditions": "Original frozen identities differ from public derivatives; public pointer has narrower access.",
+      "cheap_or_nontrigger_route": "No invented arms or blind-trial claim.",
+      "contrary_evidence_or_limit": "Target creation time is not independently established; no recipient attempted the target.",
+      "discriminator_or_remaining_question": "Actual qualified treatment/target/outcome record would be needed for causal or transfer claims.",
+      "population_membership": "This supplement only; not an original or current-programme property allocation."
+    },
+    {
+      "id": "MD-F25",
+      "title": "Mamba operates inside a learned neural sequence model",
+      "proposition": "Input-dependent selective recurrence and hardware scan provide substantive neural mechanisms; external knowledge governance is a different layer.",
+      "evidence_type": "paper/code receiving",
+      "source_ids": [
+        "P3",
+        "SM"
+      ],
+      "manuscript_section": "6",
+      "conditions": "Model weights/state/kernels and trained architecture are the source setting.",
+      "cheap_or_nontrigger_route": "Ordinary external selective retrieval/retention may suffice.",
+      "contrary_evidence_or_limit": "No plugin scaling/throughput transfer or neural-state emulation follows.",
+      "discriminator_or_remaining_question": "A separately controlled model architecture study would be required for neural claims, outside this study.",
+      "population_membership": "This supplement only; not an original or current-programme property allocation."
+    },
+    {
+      "id": "MD-F26",
+      "title": "Conditional synthesis and empirical frontier",
+      "proposition": "A useful procedure joins evidence-grounded content, sufficient representation, applicable selection and independent evaluation; each link can fail.",
+      "evidence_type": "original scientific synthesis",
+      "source_ids": [
+        "P1",
+        "P2",
+        "P3",
+        "M1",
+        "M4",
+        "M5",
+        "M6",
+        "D2",
+        "D3",
+        "E1",
+        "ANALYTIC"
+      ],
+      "manuscript_section": "7",
+      "conditions": "Preserve mechanism and evidence distinctions, adequate incumbents, actual total costs and appropriate non-use.",
+      "cheap_or_nontrigger_route": "Pointer or no added aid may dominate.",
+      "contrary_evidence_or_limit": "Conceptual correspondence is not delivered intelligence or proven emergence.",
+      "discriminator_or_remaining_question": "A small matched actual engineering comparison can accept useful, adverse, no-benefit or unresolved results at its true scope.",
+      "population_membership": "This supplement only; not an original or current-programme property allocation."
+    }
+  ],
+  "local_evidence_ids": {
+    "ANALYTIC": "evidence/representation-assay/README.md",
+    "TREATMENT": "evidence/memory/README.md"
+  }
+}

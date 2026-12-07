@@ -1,0 +1,159 @@
+{
+  "all_capsule_checks_passed": true,
+  "capsule_sha256": "cc2dd4f1ed240fdf3d08237894f856845689cfa74245ad93486de8a4ae9e1d13",
+  "claim_ceiling": "finite fixture semantics and an input-consumption opportunity; no model/policy efficacy, novel algorithm, timing, peak-memory or production claim",
+  "contract": {
+    "conditional_algorithm_premise": "every source is nondecreasing in timestamp",
+    "duplicate_occurrences": "preserved",
+    "output": "first k occurrences by (timestamp, source_index, row_index)",
+    "unknown_or_absent_premise": "use arbitrary-order reference route or establish a lawful alternative"
+  },
+  "finite_enumeration": {
+    "comparisons": 2600,
+    "k_range_per_pair": "0 through total_length+1 inclusive",
+    "matches": 2600,
+    "nondecreasing_sequences": 20,
+    "per_source_length_range": [
+      0,
+      3
+    ],
+    "source_count": 2,
+    "source_pairs": 400,
+    "timestamp_alphabet": [
+      0,
+      1,
+      2
+    ]
+  },
+  "fixtures_publicly_exposed": true,
+  "held_out": false,
+  "invalid_k_rejections": 2,
+  "model_calls": 0,
+  "named_development_scenarios": 4,
+  "plugin_source_modified": false,
+  "positive_opportunity": {
+    "both_match_explicit_oracle": true,
+    "conditional_successful_record_reads": 7,
+    "input_records": 300,
+    "k": 5,
+    "nonempty_sources": 3,
+    "output": [
+      {
+        "event_id": "event-0-0",
+        "payload": "",
+        "row_index": 0,
+        "source_index": 0,
+        "timestamp": 0
+      },
+      {
+        "event_id": "event-1-0",
+        "payload": "",
+        "row_index": 0,
+        "source_index": 1,
+        "timestamp": 1
+      },
+      {
+        "event_id": "event-2-0",
+        "payload": "",
+        "row_index": 0,
+        "source_index": 2,
+        "timestamp": 2
+      },
+      {
+        "event_id": "event-0-1",
+        "payload": "",
+        "row_index": 1,
+        "source_index": 0,
+        "timestamp": 3
+      },
+      {
+        "event_id": "event-1-1",
+        "payload": "",
+        "row_index": 1,
+        "source_index": 1,
+        "timestamp": 4
+      }
+    ],
+    "reference_successful_record_reads": 300
+  },
+  "python_version": "3.12.16",
+  "schema": "freehand.constructive-development.v1",
+  "scope": "source-only deterministic algorithm/oracle development capsule",
+  "stable_ties_and_duplicates": {
+    "both_match_explicit_oracle": true,
+    "identical_data_occurrences_preserved": 2,
+    "output": [
+      {
+        "event_id": "duplicate",
+        "payload": "same",
+        "row_index": 0,
+        "source_index": 0,
+        "timestamp": 1
+      },
+      {
+        "event_id": "duplicate",
+        "payload": "same",
+        "row_index": 1,
+        "source_index": 0,
+        "timestamp": 1
+      },
+      {
+        "event_id": "other",
+        "payload": "",
+        "row_index": 0,
+        "source_index": 1,
+        "timestamp": 1
+      },
+      {
+        "event_id": "middle",
+        "payload": "",
+        "row_index": 1,
+        "source_index": 1,
+        "timestamp": 2
+      }
+    ]
+  },
+  "timing_benchmark": false,
+  "tiny_ordinary_control": {
+    "both_correct": true,
+    "conditional_successful_record_reads": 1,
+    "read_advantage_observed": false,
+    "reference_successful_record_reads": 1
+  },
+  "unsorted_negative": {
+    "conditional_algorithm_correctly_detected_as_wrong": true,
+    "expected": [
+      {
+        "event_id": "early",
+        "payload": "",
+        "row_index": 1,
+        "source_index": 0,
+        "timestamp": 1
+      },
+      {
+        "event_id": "middle",
+        "payload": "",
+        "row_index": 0,
+        "source_index": 1,
+        "timestamp": 2
+      }
+    ],
+    "incorrect_conditional_output": [
+      {
+        "event_id": "middle",
+        "payload": "",
+        "row_index": 0,
+        "source_index": 1,
+        "timestamp": 2
+      },
+      {
+        "event_id": "late",
+        "payload": "",
+        "row_index": 0,
+        "source_index": 0,
+        "timestamp": 3
+      }
+    ],
+    "safe_fallback_matches_explicit_oracle": true
+  }
+}

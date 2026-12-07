@@ -1,3 +1,28 @@
 *.sh text eol=lf
 docs/research/genealogy/**/corpus/** whitespace=-trailing-space
 docs/research/genealogy/method/source-prompts/** whitespace=-trailing-space
+
+# Exact Memory and Discovery component bytes; see the dated joint custody account.
+# Keep CI whitespace validation and every unrelated path/property unchanged.
+
+# Pinned CSV evidence: preserve exact CRLF bytes on checkin/checkout; treat CR as part of the line terminator.
+docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/cases/constant-response/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_network_synthetic.csv -text whitespace=cr-at-eol
+docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/cases/constant-response/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_stress_strain_synthetic.csv -text whitespace=cr-at-eol
+docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/cases/isotropic-angles/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_network_synthetic.csv -text whitespace=cr-at-eol
+docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/cases/isotropic-angles/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_stress_strain_synthetic.csv -text whitespace=cr-at-eol
+docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/cases/original-control/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_network_synthetic.csv -text whitespace=cr-at-eol
+docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/cases/original-control/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_stress_strain_synthetic.csv -text whitespace=cr-at-eol
+docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/cases/symmetric-nonzero-residual/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_network_synthetic.csv -text whitespace=cr-at-eol
+docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/cases/symmetric-nonzero-residual/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_stress_strain_synthetic.csv -text whitespace=cr-at-eol
+
+# Dated Markdown hard breaks: preserve the exact reviewed two-space line endings.
+docs/research/genealogy/supplements/memory-and-discovery/v1/README.md whitespace=-blank-at-eol
+docs/research/genealogy/supplements/memory-and-discovery/v1/RESEARCH.md whitespace=-blank-at-eol
+docs/research/genealogy/supplements/memory-and-discovery/v1/reviews/SCIENCE.md whitespace=-blank-at-eol
+
+# Dated component records: preserve their exact reviewed final blank lines.
+docs/research/genealogy/supplements/memory-and-discovery/v1/REVIEW.md whitespace=-blank-at-eof
+docs/research/implementaudit/memory-and-discovery/v1/APPLICATION.md whitespace=-blank-at-eof
+docs/research/implementaudit/memory-and-discovery/v1/proposals/01-R0029-Coordinated-Receiving.md whitespace=-blank-at-eof
+docs/research/implementaudit/memory-and-discovery/v1/proposals/02-R0020-Discovery-Receiving.md whitespace=-blank-at-eof
+docs/research/implementaudit/memory-and-discovery/v1/proposals/03-R0022-Developmental-Amendment.md whitespace=-blank-at-eof
