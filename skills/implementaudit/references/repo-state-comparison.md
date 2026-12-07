@@ -537,13 +537,38 @@ republication, run:
 scripts/verify-package.sh --release-identity <forward|republish> <previous-version> <release-commit>  # source repo only
 ```
 
-`forward` requires the two canonical version owners to agree and differ from
-the previous published version. `republish` requires them to retain that
+`forward` requires the two canonical version owners to agree and name a runtime
+family absent from all received publication history, including older, replaced
+and correction-only identities. `republish` requires them to retain the prior
 version; both modes require the declared commit to be an ancestor of current
 `HEAD` and its tree to equal current `HEAD` tree, allowing metadata-only merge
 identity without permitting unrelated same-tree authority or byte drift.
-The previous version is derived from the ordered published-version headings in
-`CHANGELOG.md`, not trusted from the caller. `republish` also requires that
+The ordinary forward predecessor comes from the committed `CHANGELOG.md` at
+the unique descendant-most published-tag commit, an ancestor of the candidate.
+The received numeric release-tag namespace and that retained history must cover
+the relevant publications. Reconcile this population independently; the local
+checker cannot discover a publication erased from both tags and history.
+It reads pinned objects, covers every received tag, reserves every historical
+runtime family, and rechecks the complete tag/object/target population before
+success. Three-component and zero-fourth-component numeric aliases compare
+equally; a nonzero fourth-component predecessor uses the existing family route.
+Missing, shallow, unsupported, conflicting or incompatible history refuses
+qualification. Candidate headings and an older caller value cannot substitute
+for the published boundary. A genuinely new heading may be prepared across
+commits or omitted; ordinary forward gains no digest-pair obligation.
+
+Retain historical heading occurrences, order, dates and complete correction
+records with their original publication context; inserted annotations are
+permitted. The leading explicitly prepublication section may receive its dated
+publication update only without historical receipt/context requiring strict
+preservation. This source check does not authenticate publication prose: receive
+that exception and preserve already accepted publication facts in candidate
+review. Earlier records remain strict, including multiline old/new pairs and
+original datelines. Other release modes keep their existing selected scopes;
+ordinary source checks and installation gain no history requirement.
+
+For `republish`, the previous version remains derived from the ordered current
+`CHANGELOG.md` headings. It also requires that
 commit's own `CHANGELOG.md` additions to contain distinct lowercase SHA-256 and
 byte-count values for `IMPLEMENTAUDIT.skill` labeled `superseded` and
 `superseding`. The superseding digest and byte count must equal the
