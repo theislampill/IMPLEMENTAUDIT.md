@@ -3,6 +3,30 @@
 This registry describes source contracts and unresolved transitions. It does not
 establish current runtime state, grant authority, or certify a native episode.
 
+## R0007-FINAL-RECURRENCE-RECEIVING
+
+- Owner: `check-lesson-lift.sh` receives recurrence rows from the explicitly
+  selected STATE input while the closure record supplies the canonical
+  policy-lift decision. Selection follows the existing canonical read rule;
+  migrated root copies cannot replace its verified snapshot.
+- First occurrence, repeat signature, distinct occurrence identity, local
+  memoization or reasoned refusal, and portable policy lift remain separate
+  decisions. The repository-family host-note store and its existing discovery
+  owner are unchanged. A local workaround does not become portable policy.
+- `validate-run-root.sh` passes its already selected STATE snapshot to the same
+  helper. An external host-note dependency in STATE or closure remains outside
+  that composer's supported profile and produces no disposition. The original
+  final-record route can perform the existing local-note check explicitly.
+- Controls: `tests/lesson-lift-contract.test.sh` and
+  `tests/turn-disposition-cases.py` exercise the original route and admitted
+  legacy composition. The canonical reader's selected snapshot call path is
+  separately received in source; no new native Stop or model result is implied.
+- Exact dependency closure follows DG17-SOURCE-PIN-CLOSURE below. Current-main
+  C5 revision `R5_HOSTED_UBUNTU24_R0007_RECURRENCE_SOURCE_20261206_V41` derives
+  only from V38 with its compiler member changed. V39/V40 belong to the distinct
+  DG18 source. Historical tuples, all source bounds and native
+  admission limits remain unchanged.
+
 ## PR255 package reserve escalation
 
 The [package checker](scripts/package-contract.py) measures each final archive
@@ -552,6 +576,15 @@ limit. It cannot determine why an author edited packaged text.
 - Original contracts and the original117 manifest remain unchanged. Source
   regression checks grant no historical bank replay or original live-leaf credit;
   the corresponding live assertions remain separately unexecuted here.
+- CI819 exposed the commit-message wrapper after its current bank expanded from
+  28 to 55 cases. `CONTROLLED_TASK_COMMIT_MESSAGE_V1` still selects the authentic
+  `cbb616cc` 28-case wrapper through the supplemental specimen catalog; its
+  original program pin, data population and bounds remain unchanged. The finite
+  catalog census reads that same selected wrapper. Current qualification keeps
+  its separate 55-case bank. Fixture construction authenticates the retained
+  bytes; acquisition neither substitutes current bytes nor repairs a subject.
+  Controls prove the historical positive before refusing current-wrapper
+  substitution, and preserve specimen-integrity and wrong-selection refusals.
 
 ## G2-REPORT-SLOT-POPULATION
 
@@ -850,3 +883,11 @@ advance it. Interrupted attempts retain their evidence. The operator must
 never reconstruct live custody from those files or reissue a consumed run.
 [Offline controls](tests/native-join-completion-cases.py) use a constructed
 graph. Native campaign evidence belongs to issue #209.
+
+The current reader first admits the exact core-compiler byte identity and
+executes that captured buffer. This fixed-path current-source binding is
+separate from retained C5 revision profiles: historical, route-peer and changed
+compiler bytes do not become current through an old/current allowlist.
+Source-admission controls stop before native acquisition, host receiving,
+custody or workers. The constructed-graph refusal control must reach the
+native-acquisition predicate; a broad earlier exception does not establish it.

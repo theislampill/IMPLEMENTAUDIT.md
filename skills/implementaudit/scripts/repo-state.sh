@@ -536,15 +536,25 @@ has_test_path = re.search(
     r"(?<![A-Za-z0-9_./:-])(?:fixtures|tests)/(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_-]+\.[A-Za-z0-9_.-]+",
     body,
 ) is not None
-has_command_exit = re.search(
-    r"(?im)\b(?:[A-Za-z0-9_.-]+\.(?:sh|test)|[A-Za-z0-9_.-]*check[A-Za-z0-9_.-]*)\b[^\n]*\bexit(?:\s+|:\s*)[0-9]+\b",
-    body,
-) is not None
-has_occurrences = re.search(
-    r"(?im)\boccurrences:\s*[1-9][0-9]*(?=\s|$|[),.;])",
-    body,
-) is not None
 sentinels = {"tbd", "todo", "none", "n/a", "na", "not-applicable", "unknown", "pending"}
+command_text = re.sub(r"(?im)^[ \t]*Evidence:[ \t]*", "", body)
+command_text = re.sub(r"<[^>\n]*>", " TBD ", command_text)
+command_text = re.sub(r"\b[A-Za-z][A-Za-z0-9+.-]*://\S+", " TBD ", command_text)
+command_text = re.sub(r"(?<![A-Za-z0-9_./:-])-\S+", " TBD ", command_text)
+command_names = re.findall(
+    r"(?im)(?<![A-Za-z0-9_./:<-])"
+    r"((?!-)(?:/?[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]*[A-Za-z_][A-Za-z0-9_.-]*)"
+    r"(?![A-Za-z0-9_./-]|:/)[^\n]*\bexit(?:[ \t]+|:[ \t]*)[0-9]+(?=\s|$|[),;]|\.(?![0-9]))",
+    command_text,
+)
+has_command_exit = any(
+    name.lower() not in sentinels and name.rsplit("/", 1)[-1].lower() not in sentinels
+    for name in command_names
+)
+has_occurrences = re.search(
+    r"(?im)\boccurrences:\s*[0-9]+(?=\s|$|[),;]|\.(?![0-9]))",
+    body,
+) is not None
 landed_values = re.findall(
     r"(?im)\b(?:anchor|hunk):\s*([^\s<]+)(?=\s|$)",
     body,

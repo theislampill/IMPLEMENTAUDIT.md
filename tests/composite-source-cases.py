@@ -2138,6 +2138,7 @@ class CompositeSourceCases(unittest.TestCase):
             "composite-20261124-dg17-5s-v1-core",
             "composite-20261125-dg18-or-rotation-v1-core",
             "composite-20261130-closure-f-w-full-v1-core",
+            "composite-20261206-r0007-recurrence-input-v1-core",
         )
         pair = tuple(hashlib.sha256((CORE / name).read_bytes()).hexdigest()
                      for name in ("claim-run.sh", "validate-run-root.sh"))
@@ -2211,8 +2212,17 @@ class CompositeSourceCases(unittest.TestCase):
         s5_core = "composite-20261124-dg17-5s-v1-core"
         or_rotation_core = "composite-20261125-dg18-or-rotation-v1-core"
         closure_f = "composite-20261130-closure-f-w-full-v1-core"
-        self.assertEqual(len(transport.SOURCE_PROFILES_V1), 60)
-        previous = {name: rows for name, rows in transport.SOURCE_PROFILES_V1.items() if name != closure_f}
+        recurrence = "composite-20261206-r0007-recurrence-input-v1-core"
+        self.assertEqual(len(transport.SOURCE_PROFILES_V1), 61)
+        previous = {name: rows for name, rows in transport.SOURCE_PROFILES_V1.items() if name != recurrence}
+        self.assertEqual(len(previous), 60)
+        self.assertEqual(hashlib.sha256(json.dumps(previous, sort_keys=True,
+                         separators=(",", ":")).encode()).hexdigest(),
+                         "865e09f43002838c675ae7c6cb787bb3de1593996b98d401b9f1cba2a2c13a2f")
+        profile = transport.SOURCE_PROFILES_V1[recurrence]
+        self.assertIn(profile, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(profile))
+        previous = {name: rows for name, rows in previous.items() if name != closure_f}
         self.assertEqual(len(previous), 59)
         self.assertEqual(hashlib.sha256(json.dumps(previous, sort_keys=True,
                          separators=(",", ":")).encode()).hexdigest(),
@@ -3028,7 +3038,7 @@ else:
         stop = load("selected_record_pin_guard", CORE / "host-stop-interlock.py")
         helper = CORE / "validate-run-root.sh"
         raw = helper.read_bytes()
-        expected = "14dd009ba3a28fbb63449a50e48b7b81debb057d0d9af1e4b44e985f1ab82961"
+        expected = "11d80e5a89bf09cba88d9a0012e0afaa8d65a3a3b6b6f543ea52c9f53ac2076f"
         self.assertEqual(hashlib.sha256(raw).hexdigest(), expected)
         policy = {"bash": "INERT_NO_EXECUTION", "validator_sha256": expected,
                   "binding": {"repository_identity": str(ROOT)},
@@ -3064,6 +3074,7 @@ else:
                                  ("d6b3c0b268c4b2c0f40f2b718e23a1abf483d79ae8667eb8723b2e3c4b9b781f", raw),
                                  ("abfb621b9683d1e361a662ed43a21cf8841fc9e6496029ea10eb5fa1ad8c9489", raw),
                                  ("e5338b948554aef515f2373950594702cd527c5d9360b0d2589409e7bc9e77e3", raw),
+                                 ("14dd009ba3a28fbb63449a50e48b7b81debb057d0d9af1e4b44e985f1ab82961", raw),
                                  (expected, raw[:-1] + (b"X" if raw[-1:] != b"X" else b"Y"))):
             with self.subTest(digest=digest):
                 held.read.return_value = captured

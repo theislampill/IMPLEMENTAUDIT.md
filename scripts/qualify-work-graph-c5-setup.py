@@ -65,6 +65,7 @@ HOSTED_R5_SSS_PACKAGE_LOADER_PIN = {'bytes': 95966, 'sha256': 'bb1aebebc0497c1bd
 HOSTED_R5_BWP_UNRESOLVED_LOADER_PIN = {'bytes': 96951, 'sha256': 'a6773573ebb3e42da185651e6fdf3a2a6d542b2b9143a541e92653fbdbc1a389'}
 # The corrected metadata producers have their own exact held loader buffer.
 HOSTED_R5_TRIFECTA_METADATA_LOADER_PIN = {'bytes': 98579, 'sha256': '6390d8e9446c7a82c9e0c60e4819c3915618551db8ec8191e63e16c513798a95'}
+HOSTED_R5_R0007_RECURRENCE_LOADER_PIN = {'bytes': 99442, 'sha256': 'be48712c7c40aa54e39936d0edca8bf8a63f8fe599320814391cbb3b392bd217'}
 HOSTED_R5_F_CURRENT_LOADER_PIN = {'bytes': 91684, 'sha256': '68fbb5db2e73d33b02550b0a298ce028a537ba703eb6d0cd866cf1e66dc1bf6c'}
 HOSTED_R5_IMAGE23_CACHE02_RUNTIME_LOADER_PIN = {'bytes': 86773, 'sha256': '128a5d7aa7fbb7ce99c924e29ea2188ec50d095953e3c412941401a1c7b14b3f'}
 HOSTED_R5_HOST02_RUNTIME_LOADER_PIN = {'bytes': 82932, 'sha256': 'ebd225fcfed711cb0546203000977b13489c10eaa89399e947b83d220281ac65'}
@@ -101,7 +102,7 @@ def hosted_current_owner(root):
                 HOSTED_R5_SEALED_QUALIFIER_LOADER_PIN, HOSTED_R5_STAGE_B_COMPILER_LOADER_PIN,
                 HOSTED_R5_CANONICAL02_RUNTIME_LOADER_PIN, HOSTED_R5_HOST02_RUNTIME_LOADER_PIN,
                 HOSTED_R5_IMAGE23_RUNTIME_LOADER_PIN, HOSTED_R5_IMAGE23_CACHE02_RUNTIME_LOADER_PIN,
-                HOSTED_R5_F_CURRENT_LOADER_PIN, HOSTED_R5_BUDGET6_LOADER_PIN, HOSTED_R5_ROUTE_REF_LOADER_PIN, HOSTED_R5_SSS_PACKAGE_LOADER_PIN, HOSTED_R5_BWP_UNRESOLVED_LOADER_PIN, HOSTED_R5_TRIFECTA_METADATA_LOADER_PIN)
+                HOSTED_R5_F_CURRENT_LOADER_PIN, HOSTED_R5_BUDGET6_LOADER_PIN, HOSTED_R5_ROUTE_REF_LOADER_PIN, HOSTED_R5_SSS_PACKAGE_LOADER_PIN, HOSTED_R5_BWP_UNRESOLVED_LOADER_PIN, HOSTED_R5_TRIFECTA_METADATA_LOADER_PIN, HOSTED_R5_R0007_RECURRENCE_LOADER_PIN)
         if not stat.S_ISREG(opening[2]) or opening[3] != 1 or opening[4] not in tuple(pin['bytes'] for pin in pins):
             raise ValueError('hosted current loader pin differs')
         raw = os.pread(fd, max(pin['bytes'] for pin in pins) + 1, 0)
@@ -134,6 +135,9 @@ def hosted_current_owner(root):
         elif observed == HOSTED_R5_WINDOWS_INITIALIZATION_LOADER_PIN:
             current = module._Engine(module.R4_BUILD_CACHE_PROFILE,
                 source_revision=module.R5_WINDOWS_INITIALIZATION_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_R0007_RECURRENCE_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_R0007_RECURRENCE_SOURCE_REVISION).load()
         elif observed == HOSTED_R5_TRIFECTA_METADATA_LOADER_PIN:
             current = module._Engine(module.R5_HOSTED_PROFILE,
                 source_revision=module.R5_TRIFECTA_METADATA_SOURCE_REVISION).load()
