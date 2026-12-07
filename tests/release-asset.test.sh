@@ -50,7 +50,7 @@ results = []
 
 def command(argv, cwd=None, env=None, check=True):
     result = subprocess.run([str(x) for x in argv], cwd=cwd, env=env or environment,
-                            text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                            text=True, encoding="utf-8", stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                             timeout=30)
     if check and result.returncode:
         raise AssertionError((argv, result.returncode, result.stdout, result.stderr))
@@ -67,9 +67,15 @@ def commit(root, message):
     return git(root, "rev-parse", "HEAD")
 
 
+def write_utf8(path, text):
+    # Preserve the supplied LF bytes on every host without text-mode newline
+    # translation or a dependency on a newer Path.write_text newline argument.
+    path.write_bytes(text.encode("utf-8"))
+
+
 def runtime(root, value):
-    (root / ".claude-plugin/plugin.json").write_text(json.dumps({"version": value}) + "\n")
-    (root / "skills/implementaudit/SKILL.md").write_text(
+    write_utf8(root / ".claude-plugin/plugin.json", json.dumps({"version": value}) + "\n")
+    write_utf8(root / "skills/implementaudit/SKILL.md",
         '---\nmetadata:\n  version: "' + value + '"\n---\n')
 
 
@@ -85,8 +91,8 @@ def seed(name, latest="0.3.3", older="0.3.2", text=None, labels=None, absent=Fal
     (root / "skills/implementaudit").mkdir(parents=True)
     runtime(root, ".".join(latest.split(".")[:3]))
     if not absent:
-        (root / "CHANGELOG.md").write_text(history(latest, older) if text is None else text)
-    (root / "payload.txt").write_text("original payload\n")
+        write_utf8(root / "CHANGELOG.md", history(latest, older) if text is None else text)
+    write_utf8(root / "payload.txt", "original payload\n")
     git(root, "init", "-q")
     for key, value in (("user.email", "t@example.invalid"), ("user.name", "t"),
                        ("core.autocrlf", "false"), ("gc.auto", "0"), ("tag.gpgsign", "false")):
@@ -108,10 +114,10 @@ def prepare(root, value="0.3.4", heading=True):
     runtime(root, value)
     path = root / "CHANGELOG.md"
     if not path.exists():
-        path.write_text(history())
+        write_utf8(path, history())
     if heading:
-        path.write_text(add_heading(path.read_text(), value))
-    (root / "payload.txt").write_text("candidate payload\n")
+        write_utf8(path, add_heading(path.read_text(encoding="utf-8"), value))
+    write_utf8(root / "payload.txt", "candidate payload\n")
     return commit(root, "fixture forward candidate")
 
 
@@ -126,6 +132,17 @@ def receive(name, root, previous="0.3.3", marker=None, release="HEAD", env=None)
                   stderr=result.stderr.strip())
     results.append(record)
     print("forward-history " + json.dumps(record, sort_keys=True), flush=True)
+
+
+def shim_environment(shim_dir):
+    # Only the selected builder child receives this import hook. Native Python
+    # on Windows does not execute extensionless shebang files through PATH.
+    python_path = str(shim_dir)
+    if "PYTHONPATH" in environment:
+        python_path += os.pathsep + environment["PYTHONPATH"]
+    child = dict(environment, PYTHONPATH=python_path)
+    assert child.get("PATH") == environment.get("PATH")
+    return child
 
 
 reuse = "reuses a retained published/history family"
@@ -155,13 +172,13 @@ for order in ("heading-first", "runtime-first"):
     root, _ = seed(order)
     if order == "heading-first":
         path = root / "CHANGELOG.md"
-        path.write_text(add_heading(path.read_text(), "0.3.4"))
+        write_utf8(path, add_heading(path.read_text(encoding="utf-8"), "0.3.4"))
         commit(root, "prepare heading independently")
         prepare(root, heading=False)
     else:
         prepare(root, heading=False)
         path = root / "CHANGELOG.md"
-        path.write_text(add_heading(path.read_text(), "0.3.4"))
+        write_utf8(path, add_heading(path.read_text(encoding="utf-8"), "0.3.4"))
         commit(root, "finish heading after runtime")
     receive(order, root)
 
@@ -177,7 +194,7 @@ for shape in ("same-tree-ancestor", "same-tree-merge", "different-tree", "unrela
         merge = git(root, "commit-tree", tree, "-p", side, "-p", release, "-m", "same-tree metadata merge")
         git(root, "update-ref", "HEAD", merge)
     elif shape == "different-tree":
-        (root / "payload.txt").write_text("changed after named release commit\n")
+        write_utf8(root / "payload.txt", "changed after named release commit\n")
         commit(root, "different tree")
         marker = "release identity commit tree must equal current HEAD tree"
     else:
@@ -233,7 +250,7 @@ for change in ("preserve", "insert-annotation", "drop-duplicate", "reorder-dupli
         current = current.replace("## [v0.3.2] - 2026-07-18", "## [v0.3.2] - 2026-07-17")
     elif change == "rewrite-release-id":
         current = current.replace("Release id 123;", "Release id 124;")
-    (root / "CHANGELOG.md").write_text(current)
+    write_utf8(root / "CHANGELOG.md", current)
     prepare(root)
     marker = (None if change in {"preserve", "insert-annotation"} else
               "historical heading occurrence/order" if change == "drop-duplicate" else preservation)
@@ -242,7 +259,7 @@ for change in ("preserve", "insert-annotation", "drop-duplicate", "reorder-dupli
 leading_receipt = history().replace("- Published boundary record.",
     f"prepublication candidate\n- `IMPLEMENTAUDIT.skill`: superseded `{a}` (100 bytes) -> superseding `{b}` (101 bytes).")
 root, _ = seed("prospective-word-does-not-waive-old-receipt", text=leading_receipt)
-(root / "CHANGELOG.md").write_text(leading_receipt.replace("2026-08-01", "2026-08-02", 1))
+write_utf8(root / "CHANGELOG.md", leading_receipt.replace("2026-08-01", "2026-08-02", 1))
 prepare(root)
 receive(root.name, root, marker=preservation)
 
@@ -267,7 +284,7 @@ for change in ("accepted-date-transition", "older-publication-date-rewrite", "ol
         old = "bfe323853fcb814530c9f58e078ef09d4e930419d99005af26c9135f936e3536"
         assert old in current and old in tagged_history
         current = current.replace(old, "f" * 64, 1)
-    (root / "CHANGELOG.md").write_text(current)
+    write_utf8(root / "CHANGELOG.md", current)
     prepare(root, "0.4.1", heading=False)
     receive(root.name, root, previous="0.4.0",
             marker=None if change == "accepted-date-transition" else preservation)
@@ -307,12 +324,12 @@ for defect in ("absent-tags", "unsupported-tag", "noncommit-tag", "unavailable-t
     elif defect == "noncommit-tag":
         git(root, "tag", "v0.2.8", git(root, "rev-parse", "HEAD:payload.txt"))
     elif defect == "unavailable-tag-object":
-        (root / ".git/refs/tags/v0.2.8").write_text("f" * 40 + "\n")
+        write_utf8(root / ".git/refs/tags/v0.2.8", "f" * 40 + "\n")
     elif defect == "missing-tag-heading":
         git(root, "tag", "v0.2.8", boundary)
     elif defect == "malformed-current-heading":
-        with (root / "CHANGELOG.md").open("a") as stream:
-            stream.write("\n## [v0.2] - 2026-07-01\n")
+        with (root / "CHANGELOG.md").open("ab") as stream:
+            stream.write(b"\n## [v0.2] - 2026-07-01\n")
         commit(root, "unsupported committed heading")
     elif defect == "conflicting-alias":
         git(root, "tag", "0.03.003.0", "HEAD")
@@ -326,7 +343,7 @@ for defect in ("absent-tags", "unsupported-tag", "noncommit-tag", "unavailable-t
             side = git(root, "commit-tree", tree, "-p", boundary, "-m", label)
             git(root, "tag", label, side)
     elif defect == "shallow-history":
-        (root / ".git/shallow").write_text(boundary + "\n")
+        write_utf8(root / ".git/shallow", boundary + "\n")
     receive(defect, root, marker=unqualified + reason)
 
 root, boundary = seed("unrelated-tag-namespace")
@@ -339,8 +356,8 @@ receive(root.name, root, release="absent-release-ref", marker="release identity 
 for owner in (".claude-plugin/plugin.json", "skills/implementaudit/SKILL.md", "CHANGELOG.md"):
     root, _ = seed("dirty-owner-" + Path(owner).name)
     prepare(root)
-    with (root / owner).open("a") as stream:
-        stream.write("\n")
+    with (root / owner).open("ab") as stream:
+        stream.write(b"\n")
     receive(root.name, root, marker="does not match release commit")
 
 # The initial worktree parse must not decide novelty after a different committed
@@ -355,79 +372,87 @@ for shape, committed, initial, marker in (
     prepare(root, committed, heading=False)
     if shape == "committed-disagreement":
         path = root / "skills/implementaudit/SKILL.md"
-        path.write_text(path.read_text().replace('version: "0.3.4"', 'version: "0.3.5"'))
+        write_utf8(path, path.read_text(encoding="utf-8").replace('version: "0.3.4"', 'version: "0.3.5"'))
         commit(root, "committed runtime-owner disagreement")
-    owners = {name: (root / name).read_text() for name in
+    owners = {name: (root / name).read_text(encoding="utf-8") for name in
               (".claude-plugin/plugin.json", "skills/implementaudit/SKILL.md")}
     runtime(root, initial)
-    wrapper_dir = bank / ("git-wrapper-runtime-" + shape)
-    wrapper_dir.mkdir()
-    marker_file = wrapper_dir / "restored"
-    wrapper = wrapper_dir / "git"
-    wrapper.write_text("#!" + sys.executable + "\n" + "\n".join([
-        "import os, subprocess, sys", "from pathlib import Path",
+    shim_dir = bank / ("git-shim-runtime-" + shape)
+    shim_dir.mkdir()
+    marker_file = shim_dir / "restored"
+    write_utf8(shim_dir / "sitecustomize.py", "\n".join([
+        "import subprocess", "from pathlib import Path",
         f"real_git = {real_git!r}", f"root = {str(root)!r}", f"owners = {owners!r}",
-        f"marker = Path({str(marker_file)!r})", "args = sys.argv[1:]",
-        "if args == ['-C', root, 'rev-parse', '--verify', 'HEAD^{commit}'] and not marker.exists():",
-        "    result = subprocess.run([real_git, *args], stdout=subprocess.PIPE, stderr=subprocess.PIPE)",
-        "    for name, text in owners.items(): (Path(root) / name).write_text(text)",
-        "    marker.write_text('restored committed owners')",
-        "    sys.stdout.buffer.write(result.stdout); sys.stderr.buffer.write(result.stderr)",
-        "    raise SystemExit(result.returncode)",
-        "os.execv(real_git, [real_git, *args])", ""]))
-    wrapper.chmod(0o755)
+        f"marker = Path({str(marker_file)!r})", "original_run = subprocess.run",
+        "def fixture_run(*popenargs, **kwargs):",
+        "    result = original_run(*popenargs, **kwargs)",
+        "    unchanged = (result.args, result.stdout, result.stderr, result.returncode)",
+        "    argv = popenargs[0] if popenargs else kwargs.get('args')",
+        "    is_git = isinstance(argv, (list, tuple)) and argv and argv[0] in ('git', real_git)",
+        "    if (is_git and list(argv[1:]) == ['-C', root, 'rev-parse', '--verify', 'HEAD^{commit}']",
+        "            and not marker.exists()):",
+        "        for name, text in owners.items(): (Path(root) / name).write_bytes(text.encode('utf-8'))",
+        "        marker.write_bytes(b'restored committed owners')",
+        "    assert unchanged == (result.args, result.stdout, result.stderr, result.returncode)",
+        "    return result",
+        "subprocess.run = fixture_run", ""]))
     receive(root.name, root, marker=marker,
-            env=dict(environment, PATH=str(wrapper_dir) + os.pathsep + os.environ["PATH"]))
+            env=shim_environment(shim_dir))
     assert marker_file.exists(), "runtime restoration did not cross the shared owner-check boundary"
-    assert all((root / name).read_text() == text for name, text in owners.items())
+    assert all((root / name).read_text(encoding="utf-8") == text for name, text in owners.items())
 
-# The wrapper only changes refs inside its disposable fixture, after returning
-# the first enumeration's bytes. Immutable reads must still reach a final full
-# population recheck. The no-change control rejects generic wrapper breakage.
+# The import hook changes only its disposable fixture, after the first actual
+# enumeration returns and before its unchanged result reaches the builder.
+# Immutable reads must still reach a final full population recheck. The
+# no-change control rejects generic hook breakage.
 for mutation in ("none", "add", "delete", "retarget", "alias",
                  "restore-current-control", "restore-committed-date-rewrite"):
     root, boundary = seed("snapshot-" + mutation)
     prepare(root)
-    restoration = (root / "CHANGELOG.md").read_text()
+    restoration = (root / "CHANGELOG.md").read_text(encoding="utf-8")
     if mutation == "restore-committed-date-rewrite":
-        (root / "CHANGELOG.md").write_text(restoration.replace(
+        write_utf8(root / "CHANGELOG.md", restoration.replace(
             "## [v0.3.2] - 2026-07-18", "## [v0.3.2] - 2026-07-17", 1))
         commit(root, "committed old-date rewrite")
-    wrapper_dir = bank / ("git-wrapper-" + mutation)
-    wrapper_dir.mkdir()
-    counter = wrapper_dir / "enumerations"
-    wrapper = wrapper_dir / "git"
-    wrapper.write_text("#!" + sys.executable + "\n" + "\n".join([
-        "import os, subprocess, sys",
+    shim_dir = bank / ("git-shim-" + mutation)
+    shim_dir.mkdir()
+    counter = shim_dir / "enumerations"
+    write_utf8(shim_dir / "sitecustomize.py", "\n".join([
+        "import subprocess",
         "from pathlib import Path",
         f"real_git = {real_git!r}", f"root = {str(root)!r}",
         f"boundary = {boundary!r}", f"mode = {mutation!r}",
         f"restoration = {restoration!r}",
-        f"counter = Path({str(counter)!r})", "args = sys.argv[1:]",
-        "if 'for-each-ref' in args and 'refs/tags' in args and root in args:",
-        "    result = subprocess.run([real_git, *args], stdout=subprocess.PIPE, stderr=subprocess.PIPE)",
-        "    count = int(counter.read_text()) + 1 if counter.exists() else 1",
-        "    counter.write_text(str(count))",
-        "    if count == 1 and result.returncode == 0 and mode != 'none':",
-        "        if mode.startswith('restore-'):",
-        "            (Path(root) / 'CHANGELOG.md').write_text(restoration)",
-        "        else:",
-        "            changes = {'add': ['tag', 'v0.2.8', boundary],",
-        "                       'delete': ['tag', '-d', 'v0.3.2'],",
-        "                       'retarget': ['tag', '-f', 'v0.3.2', 'HEAD'],",
-        "                       'alias': ['tag', 'v00.03.003.0', boundary]}",
-        "            subprocess.run([real_git, '-C', root, *changes[mode]], check=True, stdout=subprocess.DEVNULL)",
-        "    sys.stdout.buffer.write(result.stdout); sys.stderr.buffer.write(result.stderr)",
-        "    raise SystemExit(result.returncode)",
-        "os.execv(real_git, [real_git, *args])", ""]))
-    wrapper.chmod(0o755)
+        f"counter = Path({str(counter)!r})", "original_run = subprocess.run",
+        "expected_args = ['--no-replace-objects', '-C', root, 'for-each-ref',",
+        "                 '--format=%(refname)%00%(objectname)', 'refs/tags']",
+        "def fixture_run(*popenargs, **kwargs):",
+        "    result = original_run(*popenargs, **kwargs)",
+        "    unchanged = (result.args, result.stdout, result.stderr, result.returncode)",
+        "    argv = popenargs[0] if popenargs else kwargs.get('args')",
+        "    is_git = isinstance(argv, (list, tuple)) and argv and argv[0] in ('git', real_git)",
+        "    if is_git and list(argv[1:]) == expected_args:",
+        "        count = int(counter.read_text(encoding='utf-8')) + 1 if counter.exists() else 1",
+        "        counter.write_bytes(str(count).encode('utf-8'))",
+        "        if count == 1 and result.returncode == 0 and mode != 'none':",
+        "            if mode.startswith('restore-'):",
+        "                (Path(root) / 'CHANGELOG.md').write_bytes(restoration.encode('utf-8'))",
+        "            else:",
+        "                changes = {'add': ['tag', 'v0.2.8', boundary],",
+        "                           'delete': ['tag', '-d', 'v0.3.2'],",
+        "                           'retarget': ['tag', '-f', 'v0.3.2', 'HEAD'],",
+        "                           'alias': ['tag', 'v00.03.003.0', boundary]}",
+        "                original_run([real_git, '-C', root, *changes[mode]], check=True, stdout=subprocess.DEVNULL)",
+        "    assert unchanged == (result.args, result.stdout, result.stderr, result.returncode)",
+        "    return result",
+        "subprocess.run = fixture_run", ""]))
     marker = (None if mutation in {"none", "restore-current-control"} else preservation
               if mutation == "restore-committed-date-rewrite" else
               "release-tag population changed during qualification")
-    receive(root.name, root, env=dict(environment, PATH=str(wrapper_dir) + os.pathsep + os.environ["PATH"]),
+    receive(root.name, root, env=shim_environment(shim_dir),
             marker=marker)
     expected_enumerations = "1" if mutation == "restore-committed-date-rewrite" else "2"
-    if not counter.exists() or counter.read_text() != expected_enumerations:
+    if not counter.exists() or counter.read_text(encoding="utf-8") != expected_enumerations:
         raise AssertionError((mutation, "wrong number of exact release-ref enumerations"))
 
 failed = [row["case"] for row in results if not row["matched"]]
