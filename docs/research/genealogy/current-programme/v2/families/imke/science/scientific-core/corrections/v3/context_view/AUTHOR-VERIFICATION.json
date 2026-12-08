@@ -1,0 +1,200 @@
+{
+  "schema": "IMKE-S-v3-context-view-author-verification-1",
+  "role": "Author consistency and receiving verification, not independent scientific qualification",
+  "status": "PASS",
+  "source_and_pointer_checks": [
+    {
+      "check": "source_receipt",
+      "path": "scientific-core/data/CANONICAL-POPULATION.json",
+      "expected": "5eb9998fdcc4690376e51f7c892a1ab3a79ded6c3abf93f8abf67b7e1896a3e4",
+      "actual": "5eb9998fdcc4690376e51f7c892a1ab3a79ded6c3abf93f8abf67b7e1896a3e4",
+      "pass": true
+    },
+    {
+      "check": "source_receipt",
+      "path": "scientific-core/data/PAIR-ACCOUNTING.json",
+      "expected": "7662889667b96bb0818566c29a76ad178e52aa915460252627edbccdecba03d9",
+      "actual": "7662889667b96bb0818566c29a76ad178e52aa915460252627edbccdecba03d9",
+      "pass": true
+    },
+    {
+      "check": "source_receipt",
+      "path": "scientific-core/corrections/qf01/operand-inventory.json",
+      "expected": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588",
+      "actual": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588",
+      "pass": true
+    },
+    {
+      "check": "source_receipt",
+      "path": "scientific-core/studies/information_models/construction-inputs.json",
+      "expected": "6a5af5dbd583440987f1c7953ace720c2a593c03a4e442b338328523f1e6feec",
+      "actual": "6a5af5dbd583440987f1c7953ace720c2a593c03a4e442b338328523f1e6feec",
+      "pass": true
+    },
+    {
+      "check": "source_receipt",
+      "path": "scientific-core/studies/information_models/construction-results.json",
+      "expected": "19b6e738500b840c1d12ddd99c5b47cbb50a377a86058e5a68f2608a26e67f50",
+      "actual": "19b6e738500b840c1d12ddd99c5b47cbb50a377a86058e5a68f2608a26e67f50",
+      "pass": true
+    },
+    {
+      "check": "source_receipt",
+      "path": "scientific-core/studies/information_models/constructions.py",
+      "expected": "52f67d3061d3f1f6ffac841b8bca038e7f284c201eba0e1ed41362623ac43d1e",
+      "actual": "52f67d3061d3f1f6ffac841b8bca038e7f284c201eba0e1ed41362623ac43d1e",
+      "pass": true
+    },
+    {
+      "check": "literal_direction_result",
+      "direction": "A1:DB-07>A2:CMP-01",
+      "pass": true
+    },
+    {
+      "check": "literal_direction_result",
+      "direction": "A1:IR-02>A2:CMP-01",
+      "pass": true
+    },
+    {
+      "check": "literal_direction_result",
+      "direction": "A1:IR-05>A2:CMP-01",
+      "pass": true
+    },
+    {
+      "check": "literal_direction_result",
+      "direction": "A1:IR-07>A2:CMP-01",
+      "pass": true
+    },
+    {
+      "check": "literal_direction_result",
+      "direction": "A1:IR-08>A2:CMP-01",
+      "pass": true
+    },
+    {
+      "check": "literal_direction_result",
+      "direction": "A1:AR-08>A2:CMP-01",
+      "pass": true
+    },
+    {
+      "check": "literal_direction_result",
+      "direction": "A1:CI-01>A2:CMP-01",
+      "pass": true
+    },
+    {
+      "check": "literal_direction_result",
+      "direction": "A1:DB-05>A2:CMP-01",
+      "pass": true
+    },
+    {
+      "check": "literal_direction_result",
+      "direction": "A1:IR-09>A2:CMP-01",
+      "pass": true
+    },
+    {
+      "check": "literal_direction_result",
+      "direction": "A1:DB-13>A2:CMP-01",
+      "pass": true
+    },
+    {
+      "check": "literal_direction_result",
+      "direction": "A1:IR-10>A2:CMP-01",
+      "pass": true
+    },
+    {
+      "check": "literal_direction_result",
+      "direction": "A2:CMP-01>A1:IR-02",
+      "pass": true
+    },
+    {
+      "check": "literal_direction_result",
+      "direction": "A2:CMP-01>A1:IR-05",
+      "pass": true
+    },
+    {
+      "check": "literal_direction_result",
+      "direction": "A2:CMP-01>A1:IR-07",
+      "pass": true
+    },
+    {
+      "check": "literal_direction_result",
+      "direction": "A2:CMP-01>A1:CI-01",
+      "pass": true
+    },
+    {
+      "check": "literal_direction_result",
+      "direction": "A2:CMP-01>A1:DB-05",
+      "pass": true
+    },
+    {
+      "check": "literal_direction_result",
+      "direction": "A2:CMP-01>A1:IR-09",
+      "pass": true
+    },
+    {
+      "check": "literal_direction_result",
+      "direction": "A2:CMP-01>A1:DB-13",
+      "pass": true
+    },
+    {
+      "check": "literal_direction_result",
+      "direction": "A2:CMP-01>A1:IR-10",
+      "pass": true
+    },
+    {
+      "check": "literal_direction_result",
+      "direction": "A2:CMP-01>A1:DB-07",
+      "pass": true
+    },
+    {
+      "check": "literal_direction_result",
+      "direction": "A2:CMP-01>A1:IR-08",
+      "pass": true
+    },
+    {
+      "check": "literal_direction_result",
+      "direction": "A2:CMP-01>A1:AR-08",
+      "pass": true
+    },
+    {
+      "check": "actual_all_22_v2_statuses_unresolved",
+      "pass": true
+    },
+    {
+      "check": "result_binds_input",
+      "pass": true
+    }
+  ],
+  "finite_checks": {
+    "C01_actual_refill_reproduced": true,
+    "C01_actual_counterexample_preserved": true,
+    "C02_actual_negative_list_preserved": true,
+    "C02_existing_completion_answers_preserved": true,
+    "literal_unknown_retained": true,
+    "same_full_selected_rows_in_boolean_carrier": true,
+    "Boolean_q_distinction": true,
+    "warranted_FALSE_UNKNOWN_distinction": true,
+    "witness_refinement_has_scoped_status_decoder": true,
+    "unavailable_r3_does_not_resolve_r5_completion": true,
+    "complete_formal_input_can_answer_its_query": true,
+    "all_11_forward_roles_received": true,
+    "eight_independent_reverse_uses_three_stops": true
+  },
+  "direction_population": {
+    "directions": 22,
+    "forward_material": 11,
+    "reverse_material": 8,
+    "reverse_examined_unresolved": 3,
+    "previous_material_controls": 0,
+    "new_material": 19
+  },
+  "scientific_experiments_rerun": {
+    "A1": 0,
+    "A2": 0,
+    "A3": 0,
+    "QF02": 0,
+    "QF03": 0
+  },
+  "new_author_finite_receiving_instruments_executed": 1,
+  "core_or_prior_lane_mutations": 0,
+  "public_source_scope": "All new values and records are copied from existing scientifically public bodies; historical private file hashes remain historical source identities. This executable consumes only its literal INPUTS."
+}

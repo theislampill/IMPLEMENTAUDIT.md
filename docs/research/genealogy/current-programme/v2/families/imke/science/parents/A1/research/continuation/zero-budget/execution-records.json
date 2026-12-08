@@ -1,0 +1,114 @@
+[
+  {
+    "case": "zero_budget_first_applicable",
+    "phase": "before",
+    "cwd_relative_to_research": "continuation/zero-budget/cases/zero_budget_first_applicable/before",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "run_discriminators.py",
+      "--output",
+      "RESULTS.json"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "files": {
+      "run_discriminators.py": {
+        "bytes": 7560,
+        "sha256": "49c8274c3f6f71d263942f9e72a89debd72a09bff93bbc358ae3048aa3d2b264"
+      },
+      "inputs.json": {
+        "bytes": 4119,
+        "sha256": "e8a5383de8d828ce0b76281d08905bea7b2b2217c001e64c183a8ba22b092da8"
+      },
+      "RESULTS.json": {
+        "bytes": 8563,
+        "sha256": "c79a5da3e159410b8b4ff2ac0a34c9ba6c48c18b23e3494eb7492827eb372707"
+      }
+    }
+  },
+  {
+    "case": "zero_budget_first_applicable",
+    "phase": "after",
+    "cwd_relative_to_research": "continuation/zero-budget/cases/zero_budget_first_applicable/after",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "run_discriminators.py",
+      "--output",
+      "RESULTS.json"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "files": {
+      "run_discriminators.py": {
+        "bytes": 8195,
+        "sha256": "ae34622cd32e1d452789aac317e3ef9f9d10a539c83a0764338e0919bdab32f6"
+      },
+      "inputs.json": {
+        "bytes": 4119,
+        "sha256": "e8a5383de8d828ce0b76281d08905bea7b2b2217c001e64c183a8ba22b092da8"
+      },
+      "RESULTS.json": {
+        "bytes": 8599,
+        "sha256": "cf7fbb08786c93ddd8fcbb01157cedddc9fabc5795a014269d813bcfb9264b74"
+      }
+    }
+  },
+  {
+    "case": "original_k2",
+    "phase": "before",
+    "cwd_relative_to_research": "continuation/zero-budget/cases/original_k2/before",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "run_discriminators.py",
+      "--output",
+      "RESULTS.json"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "files": {
+      "run_discriminators.py": {
+        "bytes": 7560,
+        "sha256": "49c8274c3f6f71d263942f9e72a89debd72a09bff93bbc358ae3048aa3d2b264"
+      },
+      "inputs.json": {
+        "bytes": 2941,
+        "sha256": "c6542726554e6572b26ea25ee66183ba956351a5a1deb6ec8ab3dd64877d1bc6"
+      },
+      "RESULTS.json": {
+        "bytes": 8773,
+        "sha256": "d7a1cbf50e9c2882564d3f68bf89e8223cb6740e9b64f666725595a2e9307423"
+      }
+    }
+  },
+  {
+    "case": "original_k2",
+    "phase": "after",
+    "cwd_relative_to_research": "continuation/zero-budget/cases/original_k2/after",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "run_discriminators.py",
+      "--output",
+      "RESULTS.json"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "files": {
+      "run_discriminators.py": {
+        "bytes": 8195,
+        "sha256": "ae34622cd32e1d452789aac317e3ef9f9d10a539c83a0764338e0919bdab32f6"
+      },
+      "inputs.json": {
+        "bytes": 2941,
+        "sha256": "c6542726554e6572b26ea25ee66183ba956351a5a1deb6ec8ab3dd64877d1bc6"
+      },
+      "RESULTS.json": {
+        "bytes": 8773,
+        "sha256": "d7a1cbf50e9c2882564d3f68bf89e8223cb6740e9b64f666725595a2e9307423"
+      }
+    }
+  }
+]

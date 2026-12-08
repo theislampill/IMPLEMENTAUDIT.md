@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-06",
+  "reason": "Preserved before root-requested partial-input re-screen of all 45 N slots",
+  "files": [
+    {
+      "path": "cross-km-relations.json",
+      "bytes": 665164,
+      "sha256": "a1e059d67f36557df43092169284d07e441f7456b0a63a5d85ad63ee84227595"
+    },
+    {
+      "path": "cross-km-rationale.md",
+      "bytes": 6560,
+      "sha256": "211f78cd3d8d50751bd1c8b09eb130de6169aa1dd043e1217d66982eda4ec8b6"
+    },
+    {
+      "path": "cross_km_assessment.py",
+      "bytes": 51838,
+      "sha256": "7d11fe2d9edb3c5869c8a6ddccec5dd244d4c3fb976033a59817bfad79735f1d"
+    },
+    {
+      "path": "cross-input-vis-properties.json",
+      "bytes": 48378,
+      "sha256": "7ae79f2be2b56591254ea9621fbe241709197d461d743cacd46719945a03d195"
+    },
+    {
+      "path": "cross-input-km-properties.json",
+      "bytes": 134393,
+      "sha256": "e71f3a7afe50c417a452c4e5aeec01e6f37738cef5b73eb2a2725985dee5de52"
+    }
+  ]
+}

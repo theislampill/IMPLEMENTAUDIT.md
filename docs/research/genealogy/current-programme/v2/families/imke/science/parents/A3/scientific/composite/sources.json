@@ -1,0 +1,173 @@
+[
+  {
+    "id": "C-S01",
+    "authors": [
+      "Michael Sedlmair",
+      "Miriah Meyer",
+      "Tamara Munzner"
+    ],
+    "title": "Design Study Methodology: Reflections from the Trenches and the Stacks",
+    "date": "2012",
+    "edition": "IEEE TVCG 18(12), 2431–2440",
+    "doi": "10.1109/TVCG.2012.213",
+    "url": "https://www.cs.ubc.ca/labs/imager/tr/2012/dsm/dsm.pdf",
+    "access": "PRIMARY_SELECTED_TEXT",
+    "inspected": "§3.1–3.3; §4.2.4; §4.3.1–4.3.2; §5 opening; pp2432–2438",
+    "retrieved": "2026-12-06",
+    "claims": [
+      "Problem characterization, evaluated design and reflection are distinguishable contribution forms.",
+      "Real users/data distinguish field design studies from author usage scenarios.",
+      "Task clarification and knowledge articulation can interact."
+    ],
+    "limits": "Reflective methodology informed by 21 studies and literature; no randomized test of the method. Selected passages, not full reanalysis of 21 underlying projects.",
+    "dependence": [
+      "C-S02",
+      "C-S03",
+      "VIS sources by Munzner"
+    ]
+  },
+  {
+    "id": "C-S02",
+    "authors": [
+      "Miriah Meyer",
+      "Jason Dykes"
+    ],
+    "title": "Criteria for Rigor in Visualization Design Study",
+    "date": "2019 online / 2020 volume",
+    "edition": "IEEE TVCG 26(1), 87–97; author PDF includes supplementary criteria",
+    "doi": "10.1109/TVCG.2019.2934539",
+    "url": "https://sci.utah.edu/~vdl/papers/2019_infovis_criteria.pdf",
+    "access": "PRIMARY_SELECTED_TEXT",
+    "inspected": "§4 introduction, §4.4 selected passages; §4.5–4.6; pp4,6–7 of PDF",
+    "retrieved": "2026-12-06",
+    "claims": [
+      "Interpretivist design inquiry assesses situated knowledge by a different warrant than repeatable controlled measurement.",
+      "Contextual description supports a reader's judgment of transferability; it does not guarantee application."
+    ],
+    "limits": "Conceptual/methodological position. Its opposition to reproducing situated interpretations does not forbid reproducible computational checks. No universal efficacy result.",
+    "dependence": [
+      "C-S01",
+      "C-S03"
+    ]
+  },
+  {
+    "id": "C-S03",
+    "authors": [
+      "Nina McCurdy",
+      "Jason Dykes",
+      "Miriah Meyer"
+    ],
+    "title": "Action Design Research and Visualization Design",
+    "date": "2016",
+    "edition": "BELIV 2016, pp10–18; author manuscript",
+    "doi": "10.1145/2993901.2993916",
+    "url": "https://visdesignlab.tugraz.at/papers/2016_beliv_adr4v.pdf",
+    "access": "PRIMARY_SELECTED_TEXT",
+    "inspected": "§1–2.3; §5–6, especially PDF p7 qualification of retrospective Poemage application",
+    "retrieved": "2026-12-06",
+    "claims": [
+      "Documented borrowing of action design research into visualization.",
+      "Reciprocal shaping and reflection can expose design knowledge omitted by a purely artifact account."
+    ],
+    "limits": "Retrospective case interpretation; authors explicitly cannot conclude utility as a prospective guiding methodology. Confirmation-bias risk preserved.",
+    "dependence": [
+      "C-S01",
+      "DSR ADR source"
+    ]
+  },
+  {
+    "id": "C-S04",
+    "authors": [
+      "Martin J. Eppler",
+      "Remo A. Burkhard"
+    ],
+    "title": "Visual representations in knowledge management: framework and cases",
+    "date": "2007",
+    "edition": "Journal of Knowledge Management 11(4), 112–122",
+    "doi": "10.1108/13673270710762756",
+    "url": "https://www.uky.edu/~gmswan3/575/Eppler_and_Burkhard_2007.PDF",
+    "access": "PRIMARY_SELECTED_TEXT",
+    "inspected": "§§1–2; §§3.1–3.3; §§4–5, pp112–120",
+    "retrieved": "2026-12-06",
+    "claims": [
+      "Knowledge visualization already connects recipient, purpose, content, setting and form.",
+      "Its format vocabulary includes structured text and tables; a graphical infrastructure is not required."
+    ],
+    "limits": "Framework and illustrative cases; suitability matrix rests on experience/preliminary tests. Strong claims about images versus text are not adopted as universal perceptual findings.",
+    "dependence": [
+      "KM Alavi–Leidner and practice traditions; shared source references, not replications"
+    ]
+  },
+  {
+    "id": "C-S05",
+    "authors": [
+      "Paul C. Parsons",
+      "Colin M. Gray",
+      "Ali Baigelenov"
+    ],
+    "title": "Design Knowledge in Data Visualization: Mapping the Epistemic Landscape",
+    "date": "2026 author accepted version; VIS 2026; TVCG 2027 forthcoming per author record",
+    "edition": "Author-hosted final-authorversion PDF, retrieved 2026-12-06; DOI fields remain placeholders in PDF",
+    "doi": null,
+    "url": "https://www.dvclab.net/wp-content/uploads/2026/08/VIS26_Design_Knowledge_final-authorversion.pdf",
+    "access": "PRIMARY_SELECTED_TEXT",
+    "inspected": "§1; §2 selected passage; §3 opening/3.1; §5.2–5.3; §6 opening",
+    "retrieved": "2026-12-06",
+    "claims": [
+      "Current conceptual work distinguishes codified resources, intermediate guidance, precedents and situated knowing.",
+      "AI support is framed as differentiated assistance, not a demonstrated replacement for expertise."
+    ],
+    "limits": "Conceptual synthesis, not an empirical evaluation of autonomous knowledge accumulation. No finalized journal DOI asserted. arXiv route failed; author PDF recovered.",
+    "dependence": [
+      "C-S01",
+      "C-S02",
+      "C-S07 and prior visualization/design literature"
+    ]
+  },
+  {
+    "id": "C-S06",
+    "authors": [
+      "S. Surodina",
+      "R. Borgo"
+    ],
+    "title": "Knowledge Graphs for Reusable Domain Knowledge in Visualization Design Studies",
+    "date": "2026",
+    "edition": "Eurographics publication record",
+    "doi": "10.2312/evpd.20261000",
+    "url": "https://diglib.eg.org/items/9605cca5-360d-465d-afe6-a101477ffc5d",
+    "access": "PRIMARY_INDEXED_ABSTRACT",
+    "inspected": "Official indexed abstract and bibliographic record only; direct record/handle retrieval errors",
+    "retrieved": "2026-12-06",
+    "claims": [
+      "A contemporary graph-based reusable-domain-knowledge workflow is a relevant alternative research lead."
+    ],
+    "limits": "No full methods, evaluations or efficiency results received; cannot establish graph superiority, transfer success, or necessity. Reacquire full official paper for any such claim.",
+    "dependence": []
+  },
+  {
+    "id": "C-S07",
+    "authors": [
+      "Nam Wook Kim",
+      "Grace Myers",
+      "Jinhan Choi",
+      "Yoonsuh Cho",
+      "Changhoon Oh",
+      "Yea Seul Kim"
+    ],
+    "title": "Understanding the Research-Practice Gap in Visualization Design Guidelines",
+    "date": "2025 online / 2026 volume",
+    "edition": "IEEE TVCG 32(3), 2467–2482; institutional record",
+    "doi": "10.1109/TVCG.2025.3640072",
+    "url": "https://yonsei.elsevierpure.com/en/publications/understanding-the-research-practice-gap-in-visualization-design-g/",
+    "access": "PRIMARY_ABSTRACT_METADATA",
+    "inspected": "Institutional abstract and bibliographic fields; not full methods/results",
+    "retrieved": "2026-12-06",
+    "claims": [
+      "Current authors report a research-practice guideline mismatch and a mixed-methods inquiry; source lead for a future implementation comparison."
+    ],
+    "limits": "No effect magnitude, causal mechanism or population inference taken from unread methods. Historical mechanism does not depend on this study.",
+    "dependence": [
+      "C-S05 cites this work; not independent replication"
+    ]
+  }
+]

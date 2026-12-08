@@ -1,0 +1,140 @@
+{
+  "schema": "IMKE.FCA.continuation.receipts.v1",
+  "receiving_date": "2026-12-06",
+  "author_role": "A2 coauthor, not an independent reviewer",
+  "receipts": [
+    {
+      "id": "READ-FCA-V2-01",
+      "proposed_source_id": "SRC-FCA-11",
+      "authors": [
+        "Jaume Baixeries",
+        "Amedeo Napoli"
+      ],
+      "title": "A minimal base or a direct base? That is the question!",
+      "version_relied_upon": "arXiv:2404.12229v2, submitted revision 7 March 2025; PDF cover dated 10 March 2025",
+      "primary_url": "https://arxiv.org/pdf/2404.12229",
+      "version_identity_url": "https://arxiv.org/abs/2404.12229",
+      "journal_doi": "10.1016/j.ijar.2025.109509",
+      "journal_identity": "International Journal of Approximate Reasoning 186 (November 2025), article 109509",
+      "actual_access": "Selected primary full-text passages from the 58-page arXiv v2 PDF; journal publisher abstract/metadata and selected indexed university-hosted final-text passages only.",
+      "inspected_sections": [
+        "Section 2, definitions 2.3–2.8, PDF pp5–6: bases, minimality, closure, simultaneous consequence and directness.",
+        "Section 3, PDF pp6–9: Closure, LinClosure indexing/counters and WildClosure; actual algorithm lines inspected.",
+        "Section 4, PDF pp10–12: canonical direct unit basis, D-basis, standard closure condition and DG pseudo-closed definition.",
+        "Section 5.1–5.4, PDF pp12–18: Example 5.1, in-place versus simultaneous evaluation, binary preclosure and direct-algorithm adjustments.",
+        "Sections 6.3–6.4, PDF pp21–23: context reductions, datasets, nine combinations, operation counters, fixed-base and excluded-preparation conventions.",
+        "Selected Section 7.4/concluding comparative passages: algorithm/basis interaction; no universal ranking imported."
+      ],
+      "actual_use": "Distinguish basis size from directness and evaluation order; receive indexed closure and published benchmark boundaries. Independently recheck the finite Example 5.1 in authored code.",
+      "source_limits": [
+        "No full final-journal text receiving or edition equivalence asserted.",
+        "No replication of the UCI/synthetic timing evaluation or paper code.",
+        "D-basis standard-closure premise does not hold for D's a↔b fixture; that fixture's successful compact order is not renamed a D-basis.",
+        "Published fixed-base comparisons exclude constant index construction and precomputed binary closure; they do not price changing contexts or human inquiry."
+      ],
+      "failed_routes_retained": [
+        {
+          "url": "https://arxiv.org/html/2404.12229v2",
+          "outcome": "Failed open",
+          "ref": "[internal retrieval reference omitted; primary locator retained]"
+        },
+        {
+          "url": "https://arxiv.org/pdf/2404.12229v2",
+          "outcome": "Failed open; unversioned URL succeeded and exposed v2",
+          "ref": "[internal retrieval reference omitted; primary locator retained]"
+        },
+        {
+          "url": "https://upcommons.upc.edu/server/api/core/bitstreams/ba690de2-8841-4b05-9083-cc0e2cf9ecfa/content",
+          "outcome": "Direct open failed; selected indexed primary excerpts succeeded",
+          "ref": "[internal retrieval reference omitted; primary locator retained]"
+        }
+      ]
+    },
+    {
+      "id": "READ-FCA-V2-02",
+      "existing_source_id": "SRC-FCA-02",
+      "authors": [
+        "Maximilian Felde",
+        "Gerd Stumme"
+      ],
+      "title": "Interactive Collaborative Exploration using Incomplete Contexts",
+      "version_relied_upon": "arXiv:1908.08740v2, 31 January 2020",
+      "primary_url": "https://arxiv.org/pdf/1908.08740",
+      "actual_access": "Selected primary full-text passages from the 38-page arXiv v2 PDF; extended receiving, not replacement of v1 access history.",
+      "inspected_sections": [
+        "Introduction and formal/incomplete-context definitions, PDF pp1–12, selected passages.",
+        "Section 3.5, PDF pp12–15: fixed finite attribute language; reliable universe-scoped answers; steps E1–E4; distinction between actual and fictitious counterexamples; Fact 3.28.",
+        "Section 4.1, PDF pp15–17, selected universe/expert-knowledge definitions; compatible identity/knowledge boundaries.",
+        "Selected Algorithm 1/strategy passages, PDF pp24–25; no full collaborative algorithm implementation."
+      ],
+      "actual_use": "Receive the oracle and counterexample contract and the possibility of incomplete answers. The authored demonstrator deliberately pauses on unknown rather than implementing the source's fictitious-object completion strategy.",
+      "source_limits": [
+        "No proof audit of every theorem or collaborative strategy.",
+        "No noisy or contradictory expert treatment.",
+        "The journal successor DOI 10.1016/j.datak.2022.102104 remains discovered but not inspected as the same version.",
+        "Source fictitious counterexamples are bookkeeping objects outside the actual universe, not empirical refutations; authored code inserts none."
+      ]
+    }
+  ],
+  "search_and_access_log": [
+    {
+      "id": "SEARCH-FCA-V2-01",
+      "kind": "direct_primary_open",
+      "target": "arXiv 2404.12229v2 HTML/PDF",
+      "outcome": "Versioned routes failed; unversioned PDF and abstract succeeded, actual v2 verified."
+    },
+    {
+      "id": "SEARCH-FCA-V2-02",
+      "kind": "web_search",
+      "engine": "system2",
+      "query": "\"A minimal base or a direct base\" Baixeries Napoli PDF 2025",
+      "outcome": "Publisher metadata and university-hosted final primary excerpts located; final PDF direct open failed."
+    },
+    {
+      "id": "SEARCH-FCA-V2-03",
+      "kind": "direct_primary_open_and_find",
+      "target": "arXiv 2404.12229",
+      "terms_or_sections": [
+        "ordered",
+        "6.4",
+        "Section 3",
+        "Section 4",
+        "Example 5.1",
+        "Section 7.4"
+      ],
+      "outcome": "Selected sections received as above."
+    },
+    {
+      "id": "SEARCH-FCA-V2-04",
+      "kind": "direct_primary_open_and_find",
+      "target": "arXiv 1908.08740",
+      "terms_or_sections": [
+        "Algorithm 1",
+        "3.5",
+        "E1–E4",
+        "Fact 3.28",
+        "4.1"
+      ],
+      "outcome": "Actual exploration and unknown semantics received."
+    },
+    {
+      "id": "SEARCH-FCA-V2-05",
+      "kind": "web_search",
+      "engine": "system2",
+      "query": "site.sciencedirect.com/science/article \"10.1016/j.ijar.2025.109509\"",
+      "outcome": "Primary publisher metadata, abstract and data link verified."
+    },
+    {
+      "id": "SEARCH-FCA-V2-06",
+      "kind": "web_search",
+      "engine": "system2",
+      "query": "site.arxiv.org/abs/1908.08740 \"Interactive Collaborative\"",
+      "outcome": "Primary indexed arXiv v2 identity and university author publication record confirmed; nonprimary hits not relied upon."
+    }
+  ],
+  "optional_route_disposition": {
+    "PAC_OMQA": "Not investigated. The fixed-language exact construction, equal-information controls and graph/context receiving operation answer W01 without this optional route; no claim requires its guarantee.",
+    "general_D_basis_generator": "Not implemented. Source Example 5.1 plus direct/ordered distinctions suffice; the independent main fixture violates the source's standardness hypothesis.",
+    "broad_timing_or_human_campaign": "Not performed: no surviving runtime or human-economy claim is made."
+  }
+}

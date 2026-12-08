@@ -1,0 +1,14 @@
+{
+  "finding": "PREPARATION-V3-AR02-LIMITS",
+  "role": "AUTHOR_CORRECTION_OF_NONAUTHOR_PREPARATION_FINDING",
+  "before_sha256": "a82b1dbd0e36890d6a26c77d14c61229d0ad590e6afc12ea341a47a11bafe17a",
+  "after_sha256": "7fc45938886c5ac9b2d614053f8ba8784330cf7f237b2056d57d6a76feaff1ac",
+  "instrument_builder_sha256": "ad9e2d828f5664bc985dbe6e70a8380650709827843a0105e16bc29bde573c6c",
+  "cause": "Inherited stronger_unresolved string was expanded with iterable unpacking into individual characters.",
+  "correction": "Normalize the inherited limit to a one-element list before appending the separate AR02 facet limitation.",
+  "affected_records": 41,
+  "all_limits_readable": true,
+  "scientific_inputs_instrument_results_changed": false,
+  "scientific_operations_and_dispositions_changed": false,
+  "independent_terminal_acceptance": false
+}

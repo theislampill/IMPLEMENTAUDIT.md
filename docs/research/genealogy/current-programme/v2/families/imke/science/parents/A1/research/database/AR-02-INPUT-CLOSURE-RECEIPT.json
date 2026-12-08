@@ -1,0 +1,62 @@
+{
+  "id": "DB-RECEIVED-AR-02-ATTRIBUTE-CLOSURE",
+  "date": "2026-12-06",
+  "scope": "Targeted receiving closure of exactly one AR-02 field. No matrix or literature re-examination.",
+  "prior_input": {
+    "path": "research/reviews/diagnostic-input-03/research/archives/PROPERTY-REGISTER.json",
+    "sha256": "45e43baa23070fc449809e00330040d981aa2ef79f1005c95de565b09e50fe82"
+  },
+  "current_input": {
+    "path": "research/archives/PROPERTY-REGISTER.json",
+    "sha256": "bc6c3150403d515df99e86c1dd72da48c42509df3fadfaf674cdd8ed88bc80b4"
+  },
+  "exact_change": {
+    "claim_id": "AR-02",
+    "field": "attribute_ids",
+    "before": [
+      "ATTR-AR-04",
+      "ATTR-AR-05",
+      "ATTR-AR-06",
+      "ATTR-AR-07",
+      "ATTR-AR-11"
+    ],
+    "after": [
+      "ATTR-AR-04",
+      "ATTR-AR-05",
+      "ATTR-AR-06",
+      "ATTR-AR-07",
+      "ATTR-AR-11",
+      "ATTR-AR-12",
+      "ATTR-AR-13"
+    ],
+    "added_existing_ids": [
+      "ATTR-AR-12",
+      "ATTR-AR-13"
+    ]
+  },
+  "receiving_analysis": "The already-present AR-02 input Receiver task and interpretation dependencies and already-linked PRED-AR-06 now explicitly close over existing designated-community knowledge and representation-dependency attributes. The receiving operation, output, assumptions, mechanism and evaluation ceiling do not change.",
+  "received_existing_endpoints": {
+    "path": "research/archives/TYPED-SEMANTICS.json",
+    "sha256": "1117479355bcd2eb8c3863ce7dda7a29694720ab7a82947bf3ba934924d78996",
+    "read_ids": [
+      "ATTR-AR-12",
+      "ATTR-AR-13",
+      "PRED-AR-06"
+    ],
+    "same_selected_endpoint_records_as_dia03_freeze": true
+  },
+  "verification": {
+    "reversing_only_attribute_ids_recovers_prior_complete_property_register": true,
+    "all_704_relation_contracts_unchanged": true,
+    "canonical_blocks_sha256": "1971e536f7414e67cdeed94d2e95e61d1943ee22ea11554230c914008f1cc33c",
+    "cross_file_sha256_before_receipt_refresh": "96dcf491522a488936a85b504abe61661e8dc92031d586a6f89f23c2e4ab9011"
+  },
+  "current_census": {
+    "directed_cells": 704,
+    "material": 686,
+    "scoped_negative": 18,
+    "missing": 0,
+    "duplicates": 0
+  },
+  "qualification": "Author source/target receiving closure and identity verification only; no new observation, independent scientific acceptance or terminal qualification."
+}

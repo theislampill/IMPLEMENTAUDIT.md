@@ -1,0 +1,805 @@
+[
+  {
+    "source_id": "SRC-FCA-01",
+    "property_ids": [
+      "FCA-01"
+    ],
+    "profile_ids": [
+      "PROF-FCA-01"
+    ],
+    "dependence_group": "FCA-standard-definitions"
+  },
+  {
+    "source_id": "SRC-FCA-02",
+    "property_ids": [
+      "FCA-02",
+      "FCA-03",
+      "CMP-06"
+    ],
+    "profile_ids": [
+      "PROF-FCA-02",
+      "PROF-FCA-03"
+    ],
+    "dependence_group": "FCA-incomplete-exploration"
+  },
+  {
+    "source_id": "SRC-FCA-03",
+    "property_ids": [
+      "FCA-03"
+    ],
+    "profile_ids": [
+      "PROF-FCA-03"
+    ],
+    "dependence_group": "FCA-incomplete-possibility"
+  },
+  {
+    "source_id": "SRC-FCA-04",
+    "property_ids": [
+      "FCA-01",
+      "FCA-04"
+    ],
+    "profile_ids": [
+      "PROF-FCA-01",
+      "PROF-FCA-04"
+    ],
+    "dependence_group": "FCA-scaling"
+  },
+  {
+    "source_id": "SRC-FCA-05",
+    "property_ids": [
+      "FCA-05"
+    ],
+    "profile_ids": [
+      "PROF-FCA-05"
+    ],
+    "dependence_group": "FCA-stability"
+  },
+  {
+    "source_id": "SRC-FCA-06",
+    "property_ids": [
+      "FCA-05"
+    ],
+    "profile_ids": [
+      "PROF-FCA-05"
+    ],
+    "dependence_group": "FCA-iceberg"
+  },
+  {
+    "source_id": "SRC-FCA-07",
+    "property_ids": [
+      "FCA-05",
+      "FCA-06"
+    ],
+    "profile_ids": [
+      "PROF-FCA-06"
+    ],
+    "dependence_group": "FCA-RCA-AOC"
+  },
+  {
+    "source_id": "SRC-FCA-08",
+    "property_ids": [
+      "FCA-01",
+      "FCA-02",
+      "FCA-06",
+      "ONT-03"
+    ],
+    "profile_ids": [
+      "PROF-FCA-02",
+      "PROF-FCA-06"
+    ],
+    "dependence_group": "FCA-ONT-known-integration"
+  },
+  {
+    "source_id": "SRC-FCA-09",
+    "property_ids": [
+      "FCA-04"
+    ],
+    "profile_ids": [
+      "PROF-FCA-04"
+    ],
+    "dependence_group": "FCA-graded"
+  },
+  {
+    "source_id": "SRC-ONT-01",
+    "property_ids": [
+      "ONT-01",
+      "ONT-04"
+    ],
+    "profile_ids": [
+      "PROF-ONT-01",
+      "PROF-ONT-04"
+    ],
+    "dependence_group": "ONT-knowledge-sharing"
+  },
+  {
+    "source_id": "SRC-ONT-02",
+    "property_ids": [
+      "ONT-01"
+    ],
+    "profile_ids": [
+      "PROF-ONT-01"
+    ],
+    "dependence_group": "ONT-conceptualization-debate"
+  },
+  {
+    "source_id": "SRC-ONT-03",
+    "property_ids": [
+      "ONT-02"
+    ],
+    "profile_ids": [
+      "PROF-ONT-02"
+    ],
+    "dependence_group": "W3C-OWL2"
+  },
+  {
+    "source_id": "SRC-ONT-04",
+    "property_ids": [
+      "ONT-02"
+    ],
+    "profile_ids": [
+      "PROF-ONT-02"
+    ],
+    "dependence_group": "W3C-OWL2"
+  },
+  {
+    "source_id": "SRC-ONT-05",
+    "property_ids": [
+      "ONT-02"
+    ],
+    "profile_ids": [
+      "PROF-ONT-02"
+    ],
+    "dependence_group": "W3C-SHACL"
+  },
+  {
+    "source_id": "SRC-ONT-06",
+    "property_ids": [
+      "ONT-02"
+    ],
+    "profile_ids": [
+      "PROF-ONT-02"
+    ],
+    "dependence_group": "W3C-SHACL"
+  },
+  {
+    "source_id": "SRC-ONT-07",
+    "property_ids": [
+      "ONT-03"
+    ],
+    "profile_ids": [
+      "PROF-ONT-03"
+    ],
+    "dependence_group": "ONT-competency-method"
+  },
+  {
+    "source_id": "SRC-ONT-08",
+    "property_ids": [
+      "ONT-01"
+    ],
+    "profile_ids": [
+      "PROF-ONT-01"
+    ],
+    "dependence_group": "ONT-OntoClean"
+  },
+  {
+    "source_id": "SRC-ONT-09",
+    "property_ids": [
+      "ONT-05"
+    ],
+    "profile_ids": [
+      "PROF-ONT-05"
+    ],
+    "dependence_group": "ONT-modular-reuse"
+  },
+  {
+    "source_id": "SRC-ONT-10",
+    "property_ids": [
+      "ONT-04"
+    ],
+    "profile_ids": [
+      "PROF-ONT-04"
+    ],
+    "dependence_group": "OAEI-biomedical-repair"
+  },
+  {
+    "source_id": "SRC-ONT-11",
+    "property_ids": [
+      "ONT-06"
+    ],
+    "profile_ids": [
+      "PROF-ONT-06"
+    ],
+    "dependence_group": "ONT-evolution"
+  },
+  {
+    "source_id": "SRC-ONT-12",
+    "property_ids": [
+      "ONT-07"
+    ],
+    "profile_ids": [
+      "PROF-ONT-07"
+    ],
+    "dependence_group": "LLMs4OL-programme"
+  },
+  {
+    "source_id": "SRC-ONT-13",
+    "property_ids": [
+      "ONT-07"
+    ],
+    "profile_ids": [
+      "PROF-ONT-07"
+    ],
+    "dependence_group": "LLMs4OL-programme"
+  },
+  {
+    "source_id": "SRC-ONT-14",
+    "property_ids": [
+      "ONT-05"
+    ],
+    "profile_ids": [
+      "PROF-ONT-05",
+      "PRO-REL-V2-01"
+    ],
+    "dependence_group": "ONT-modular-reuse"
+  },
+  {
+    "source_id": "SRC-FCA-10",
+    "property_ids": [],
+    "profile_ids": [],
+    "dependence_group": "FCA-ONT-known-integration"
+  },
+  {
+    "source_id": "SRC-MDE-01",
+    "property_ids": [
+      "MDE-02"
+    ],
+    "profile_ids": [
+      "PRO-MDE-02"
+    ],
+    "dependence_group": "Schmidt-MDE-2006"
+  },
+  {
+    "source_id": "SRC-MDE-02",
+    "property_ids": [
+      "MDE-03"
+    ],
+    "profile_ids": [
+      "PRO-MDE-03",
+      "PRO-REL-V2-02"
+    ],
+    "dependence_group": "Foster-lenses"
+  },
+  {
+    "source_id": "SRC-MDE-03",
+    "property_ids": [
+      "MDE-03"
+    ],
+    "profile_ids": [
+      "PRO-MDE-04"
+    ],
+    "dependence_group": "Stevens-bx; cites Foster-lenses"
+  },
+  {
+    "source_id": "SRC-MDE-04",
+    "property_ids": [
+      "MDE-02",
+      "MDE-03"
+    ],
+    "profile_ids": [
+      "PRO-MDE-02"
+    ],
+    "dependence_group": "OMG-QVT-1.3"
+  },
+  {
+    "source_id": "SRC-MDE-05",
+    "property_ids": [
+      "MDE-01"
+    ],
+    "profile_ids": [
+      "PRO-MDE-01"
+    ],
+    "dependence_group": "OMG-MOF-2.5.1"
+  },
+  {
+    "source_id": "SRC-MDE-06",
+    "property_ids": [
+      "MDE-01"
+    ],
+    "profile_ids": [
+      "PRO-MDE-01"
+    ],
+    "dependence_group": "Kuehne-Hesse-debate"
+  },
+  {
+    "source_id": "SRC-MDE-07",
+    "property_ids": [
+      "MDE-01"
+    ],
+    "profile_ids": [
+      "PRO-MDE-01"
+    ],
+    "dependence_group": "Kuehne-Hesse-debate"
+  },
+  {
+    "source_id": "SRC-MDE-08",
+    "property_ids": [
+      "MDE-04"
+    ],
+    "profile_ids": [
+      "PRO-MDE-05"
+    ],
+    "dependence_group": "COPE-2009"
+  },
+  {
+    "source_id": "SRC-MDE-09",
+    "property_ids": [
+      "MDE-06"
+    ],
+    "profile_ids": [
+      "PRO-MDE-07"
+    ],
+    "dependence_group": "Hutchinson-Whittle-Rouncefield-MDE-practice"
+  },
+  {
+    "source_id": "SRC-MDE-10",
+    "property_ids": [
+      "MDE-05"
+    ],
+    "profile_ids": [
+      "PRO-MDE-06"
+    ],
+    "dependence_group": "Tinnes-RaMc"
+  },
+  {
+    "source_id": "SRC-MDE-11",
+    "property_ids": [
+      "MDE-04",
+      "MDE-05"
+    ],
+    "profile_ids": [
+      "PRO-MDE-06"
+    ],
+    "dependence_group": "Zhang-grammar-adaptation-2026"
+  },
+  {
+    "source_id": "SRC-MDE-12",
+    "property_ids": [
+      "MDE-02",
+      "MDE-07"
+    ],
+    "profile_ids": [
+      "PRO-MDE-02",
+      "PRO-MDE-07"
+    ],
+    "dependence_group": "Adam-Micskei-transform-validation"
+  },
+  {
+    "source_id": "SRC-GTS-01",
+    "property_ids": [
+      "GTS-01"
+    ],
+    "profile_ids": [],
+    "dependence_group": "EPS-algebraic-1973"
+  },
+  {
+    "source_id": "SRC-GTS-02",
+    "property_ids": [
+      "GTS-01",
+      "GTS-02"
+    ],
+    "profile_ids": [],
+    "dependence_group": "Habel-Mueller-Plump-DPO"
+  },
+  {
+    "source_id": "SRC-GTS-03",
+    "property_ids": [
+      "GTS-01",
+      "GTS-02",
+      "GTS-03",
+      "GTS-04"
+    ],
+    "profile_ids": [
+      "PRO-GTS-01",
+      "PRO-GTS-03"
+    ],
+    "dependence_group": "Campbell-Plump-garbage; conference/preprint/final same study"
+  },
+  {
+    "source_id": "SRC-GTS-04",
+    "property_ids": [
+      "GTS-02",
+      "GTS-03"
+    ],
+    "profile_ids": [
+      "PRO-GTS-02"
+    ],
+    "dependence_group": "Lambers-Ehrig-Orejas-NAC"
+  },
+  {
+    "source_id": "SRC-GTS-05",
+    "property_ids": [
+      "GTS-05"
+    ],
+    "profile_ids": [
+      "PRO-GTS-04"
+    ],
+    "dependence_group": "Habel-Pennemann-nested"
+  },
+  {
+    "source_id": "SRC-GTS-06",
+    "property_ids": [
+      "GTS-01"
+    ],
+    "profile_ids": [],
+    "dependence_group": "Loewe-SPO"
+  },
+  {
+    "source_id": "SRC-GTS-07",
+    "property_ids": [
+      "GTS-01"
+    ],
+    "profile_ids": [
+      "PRO-GTS-02"
+    ],
+    "dependence_group": "Loewe-SPO"
+  },
+  {
+    "source_id": "SRC-GTS-08",
+    "property_ids": [
+      "GTS-06",
+      "CMP-06"
+    ],
+    "profile_ids": [
+      "PRO-GTS-05"
+    ],
+    "dependence_group": "Fritsche-repair-ranking; preprint/final same study"
+  },
+  {
+    "source_id": "SRC-GTS-09",
+    "property_ids": [
+      "GTS-07"
+    ],
+    "profile_ids": [],
+    "dependence_group": "Schuerr-TGG-origins"
+  },
+  {
+    "source_id": "SRC-GTS-10",
+    "property_ids": [
+      "MDE-03",
+      "GTS-07"
+    ],
+    "profile_ids": [
+      "PRO-MDE-04",
+      "PRO-GTS-06"
+    ],
+    "dependence_group": "Hermann-TGG-sync; extended/conference same work; related to Stevens and graph algebra"
+  },
+  {
+    "source_id": "SRC-DIA-01",
+    "property_ids": [
+      "DIA-P01",
+      "DIA-P02",
+      "DIA-P03",
+      "DIA-P06"
+    ],
+    "profile_ids": [
+      "DIA-PROF-01",
+      "PRO-REL-V2-01"
+    ],
+    "dependence_group": "DIA-Reiter-foundation"
+  },
+  {
+    "source_id": "SRC-DIA-02",
+    "property_ids": [
+      "DIA-P01",
+      "DIA-P04",
+      "DIA-P10"
+    ],
+    "profile_ids": [
+      "DIA-PROF-03"
+    ],
+    "dependence_group": "DIA-GDE-and-corrected-version"
+  },
+  {
+    "source_id": "SRC-DIA-03",
+    "property_ids": [
+      "DIA-P03",
+      "DIA-P08"
+    ],
+    "profile_ids": [
+      "DIA-PROF-04"
+    ],
+    "dependence_group": "DIA-Reiter-algorithm-correction"
+  },
+  {
+    "source_id": "SRC-DIA-04",
+    "property_ids": [
+      "DIA-P02",
+      "DIA-P03",
+      "DIA-P09"
+    ],
+    "profile_ids": [
+      "DIA-PROF-01"
+    ],
+    "dependence_group": "DIA-general-diagnosis-characterization"
+  },
+  {
+    "source_id": "SRC-DIA-05",
+    "property_ids": [
+      "DIA-P01",
+      "DIA-P02",
+      "DIA-P09"
+    ],
+    "profile_ids": [
+      "DIA-PROF-01",
+      "DIA-PROF-07"
+    ],
+    "dependence_group": "DIA-Poole-normality"
+  },
+  {
+    "source_id": "SRC-DIA-06",
+    "property_ids": [
+      "DIA-P02",
+      "DIA-P05"
+    ],
+    "profile_ids": [],
+    "dependence_group": "DIA-Console-incomplete-model-lineage"
+  },
+  {
+    "source_id": "SRC-DIA-07",
+    "property_ids": [
+      "DIA-P02"
+    ],
+    "profile_ids": [],
+    "dependence_group": "DIA-Console-incomplete-model-lineage"
+  },
+  {
+    "source_id": "SRC-DIA-08",
+    "property_ids": [
+      "DIA-P04",
+      "DIA-P05",
+      "DIA-P08"
+    ],
+    "profile_ids": [
+      "DIA-PROF-02",
+      "DIA-PROF-03"
+    ],
+    "dependence_group": "DIA-Cazes-Kalech-uncertain-observations"
+  },
+  {
+    "source_id": "SRC-DIA-09",
+    "property_ids": [
+      "DIA-P03",
+      "DIA-P08"
+    ],
+    "profile_ids": [
+      "DIA-PROF-04"
+    ],
+    "dependence_group": "DIA-Rodler-memory-journal-preprint-reprint"
+  },
+  {
+    "source_id": "SRC-DIA-10",
+    "property_ids": [
+      "DIA-P08"
+    ],
+    "profile_ids": [],
+    "dependence_group": "DIA-Rodler-memory-journal-preprint-reprint"
+  },
+  {
+    "source_id": "SRC-DIA-11",
+    "property_ids": [
+      "DIA-P04",
+      "DIA-P06",
+      "DIA-P07"
+    ],
+    "profile_ids": [
+      "DIA-PROF-03",
+      "DIA-PROF-05"
+    ],
+    "dependence_group": "DIA-Rodler-sequential-2017-2023"
+  },
+  {
+    "source_id": "SRC-DIA-12",
+    "property_ids": [
+      "DIA-P06",
+      "DIA-P07"
+    ],
+    "profile_ids": [
+      "DIA-PROF-05"
+    ],
+    "dependence_group": "DIA-Rodler-sequential-2017-2023"
+  },
+  {
+    "source_id": "SRC-DIA-13",
+    "property_ids": [
+      "DIA-P06",
+      "DIA-P07",
+      "DIA-P10"
+    ],
+    "profile_ids": [
+      "DIA-PROF-05",
+      "DIA-PROF-06",
+      "DIA-PROF-08"
+    ],
+    "dependence_group": "DIA-Rodler-singleton-query-lineage"
+  },
+  {
+    "source_id": "SRC-DIA-14",
+    "property_ids": [
+      "DIA-P09"
+    ],
+    "profile_ids": [
+      "DIA-PROF-02",
+      "DIA-PROF-07"
+    ],
+    "dependence_group": "DIA-deKleer-intermittent"
+  },
+  {
+    "source_id": "SRC-DIA-15",
+    "property_ids": [
+      "DIA-P01",
+      "DIA-P07",
+      "DIA-P09",
+      "DIA-P10"
+    ],
+    "profile_ids": [
+      "DIA-PROF-06",
+      "DIA-PROF-07",
+      "DIA-PROF-08"
+    ],
+    "dependence_group": "DIA-Pill-deKleer-evaluation"
+  },
+  {
+    "source_id": "SRC-DIA-16",
+    "property_ids": [
+      "DIA-P05",
+      "DIA-P09",
+      "DIA-P10"
+    ],
+    "profile_ids": [
+      "DIA-PROF-02",
+      "DIA-PROF-08"
+    ],
+    "dependence_group": "DIA-Jung-Westny-ensemble-residual"
+  },
+  {
+    "source_id": "SRC-DIA-17",
+    "property_ids": [
+      "DIA-P01"
+    ],
+    "profile_ids": [],
+    "dependence_group": "DIA-Genesereth-antecedent"
+  },
+  {
+    "source_id": "SRC-DIA-18",
+    "property_ids": [],
+    "profile_ids": [],
+    "dependence_group": "DIA-Davis-antecedent"
+  },
+  {
+    "source_id": "SRC-DIA-19",
+    "property_ids": [
+      "DIA-P05"
+    ],
+    "profile_ids": [],
+    "dependence_group": "DIA-Cazes-Kalech-uncertain-observations"
+  },
+  {
+    "source_id": "SRC-DIA-20",
+    "property_ids": [],
+    "profile_ids": [],
+    "dependence_group": "DIA-Rodler-sequential-2017-2023"
+  },
+  {
+    "source_id": "SRC-DIA-S01",
+    "property_ids": [
+      "DIA-P11"
+    ],
+    "profile_ids": [
+      "PRO-DIA-S01"
+    ],
+    "dependence_group": "Ouyang-Huang-Chi-Zhang-Zhao IEEE2026; related low-cost-identification letter discovered, relation not verified from full IEEE text"
+  },
+  {
+    "source_id": "SRC-DIA-S02",
+    "property_ids": [
+      "DIA-P12"
+    ],
+    "profile_ids": [
+      "PRO-DIA-S02",
+      "PRO-DIA-S03"
+    ],
+    "dependence_group": "Tai-Ouyang-Li-Zhou-Zhang DKIPNO; shared authors/institution with SRC-DIA-S03, not independent replication"
+  },
+  {
+    "source_id": "SRC-DIA-S03",
+    "property_ids": [
+      "DIA-P13"
+    ],
+    "profile_ids": [
+      "PRO-DIA-S04",
+      "PRO-DIA-S05"
+    ],
+    "dependence_group": "Tai-Ouyang-Zhang2025; extends cited Discret2Di rather than independent replication; author/institution overlap with SRC-DIA-S02"
+  },
+  {
+    "source_id": "SRC-CMP-01",
+    "property_ids": [
+      "CMP-01"
+    ],
+    "profile_ids": [],
+    "dependence_group": "Provan-hybrid-abstraction-2009"
+  },
+  {
+    "source_id": "SRC-CMP-02",
+    "property_ids": [
+      "CMP-03"
+    ],
+    "profile_ids": [],
+    "dependence_group": "Baldan-Chatain-Haar-Konig-2008-2010"
+  },
+  {
+    "source_id": "SRC-CMP-03",
+    "property_ids": [
+      "CMP-05",
+      "CMP-06"
+    ],
+    "profile_ids": [],
+    "dependence_group": "ontology-debugging-Shchekotykhin-Rodler-2010-2014"
+  },
+  {
+    "source_id": "SRC-CMP-04",
+    "property_ids": [
+      "CMP-05",
+      "CMP-06"
+    ],
+    "profile_ids": [],
+    "dependence_group": "DICE-Schlobach-Cornet-2003"
+  },
+  {
+    "source_id": "SRC-CMP-05",
+    "property_ids": [
+      "CMP-01"
+    ],
+    "profile_ids": [],
+    "dependence_group": "Elimelech-Stern-Kalech-2018"
+  },
+  {
+    "source_id": "SRC-CMP-06",
+    "property_ids": [
+      "CMP-01"
+    ],
+    "profile_ids": [],
+    "dependence_group": "Chittaro-Ranon-hierarchical-2001-2004"
+  },
+  {
+    "source_id": "SRC-PREV-01",
+    "property_ids": [
+      "CMP-01",
+      "CMP-03"
+    ],
+    "profile_ids": [],
+    "dependence_group": "SPR-EPLT-C0003"
+  },
+  {
+    "source_id": "SRC-PREV-02",
+    "property_ids": [
+      "CMP-02"
+    ],
+    "profile_ids": [],
+    "dependence_group": "SPR-ESI-RT10"
+  },
+  {
+    "source_id": "SRC-FCA-11",
+    "property_ids": [
+      "FCA-02",
+      "FCA-05",
+      "CMP-06"
+    ],
+    "profile_ids": [
+      "PROF-FCA-02",
+      "PROF-FCA-05"
+    ],
+    "dependence_group": "FCA-basis-closure-algorithm"
+  }
+]

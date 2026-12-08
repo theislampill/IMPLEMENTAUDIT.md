@@ -1,0 +1,1216 @@
+{
+  "W03": {
+    "case": {
+      "case_id": "DSR-W03",
+      "kind": "EXECUTED_ANALYTICAL_COUNTERMODEL",
+      "title": "Successful intervention with unidentified causal story",
+      "properties": [
+        "DSR-P03",
+        "DSR-P05",
+        "DSR-P06",
+        "DSR-P09"
+      ],
+      "premises": "Observed before:(software0,training0,outcome10); after:(software1,training1,outcome6). Candidate models Y=10−4S and Y=10−4T.",
+      "procedure": "Evaluate both models at observed assignments and at unobserved (S1,T0).",
+      "observation": "Both match observed values; unobserved software-only assignment predicts6 versus10.",
+      "interpretation": "Observed joint improvement cannot distinguish the two causal explanations. Documentation or naturalistic authenticity does not remove that underdetermination.",
+      "missing_discriminator": "An appropriately justified observation/intervention separating software and training, or other evidence discriminating the models. Not conducted.",
+      "ceiling": "Refutes universal sufficiency of the stated observations, not the possibility of causal study.",
+      "artifact": "analytical-observations.json#/W03_underdetermination"
+    },
+    "results": {
+      "conclusion": "Both models fit all stipulated observations; the software-only effect is not identified.",
+      "observations": [
+        {
+          "model_software": 10,
+          "model_training": 10,
+          "observed": 10,
+          "software": 0,
+          "training": 0
+        },
+        {
+          "model_software": 6,
+          "model_training": 6,
+          "observed": 6,
+          "software": 1,
+          "training": 1
+        }
+      ],
+      "unobserved_discriminator": {
+        "model_software": 6,
+        "model_training": 10,
+        "software": 1,
+        "training": 0
+      }
+    }
+  },
+  "VIS-P03-E01": {
+    "id": "VIS-P03-E01",
+    "operand_type": "INHERITED_EMPIRICAL_COMPARISON",
+    "source_id": "VIS-S10",
+    "source_url": "https://idl.cs.washington.edu/files/2010-MTurk-CHI.pdf",
+    "locator": "Experiment 1A, Method and Results, PDF pp.3–4; subject overlap p.7; timing limitations p.8",
+    "observation_summary": "Heer and Bostock (2010), Experiment 1A: 82 MTurk participants estimated the smaller marked value as a percentage of the larger. Seven encoding types used ten 380×380-pixel charts each, requesting 50 responses per chart. Position encodings outperformed length encodings; the paper reports bootstrapped 95% confidence intervals. These are inherited proportional-judgment findings, not a generic dot-versus-bar result. The study used comprehension qualification, overlapping participation and uncontrolled remote environments; standard HIT timing did not support precise reading-speed claims.",
+    "current_applicability": "UNASSESSED: identify target quantities, comparison, reader population, modality, display, practical criterion and rival accounts before applying.",
+    "evidence_ceiling": "Observed source-task accuracy comparison only. No A3 local human/VLM trial or combined KM/DSR efficacy estimate.",
+    "current_EncodingBenefit": "NOT_ASSIGNED_BY_SOURCE_SIGNIFICANCE: an unrun or mismatched current comparison remains UNKNOWN.",
+    "availability": "Actual inherited observation exists; whether a target route selects it remains explicit and conditional.",
+    "reentry_read_scope": "Helper and root received selected primary Experiment 1A method/results, participation and timing passages. No new participant trial, raw-data reanalysis or full-paper reread."
+  },
+  "VIS-X02": {
+    "id": "VIS-X02",
+    "kind": "EXECUTED_EXHAUSTIVE_FINITE_ENUMERATION",
+    "title": "Same marginals, different joint decision",
+    "properties": [
+      "VIS-P02",
+      "VIS-P06",
+      "VIS-P07"
+    ],
+    "inputs": {
+      "equally_weighted_joint_worlds": {
+        "aligned": [
+          [
+            1,
+            0
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "opposed": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "decision_threshold": "3/4"
+    },
+    "question": "Can marginal means or marginal intervals determine P(A>B)?",
+    "comparator": "Both worlds have the same marginal values and means; only dependence differs.",
+    "observed": {
+      "aligned": {
+        "A_marginal": [
+          1,
+          3
+        ],
+        "B_marginal": [
+          0,
+          2
+        ],
+        "A_mean": {
+          "exact": "2",
+          "decimal": 2.0
+        },
+        "B_mean": {
+          "exact": "1",
+          "decimal": 1.0
+        },
+        "P_A_greater_B": {
+          "exact": "1",
+          "decimal": 1.0
+        },
+        "choose_A_if_probability_at_least_three_quarters": true
+      },
+      "opposed": {
+        "A_marginal": [
+          1,
+          3
+        ],
+        "B_marginal": [
+          0,
+          2
+        ],
+        "A_mean": {
+          "exact": "2",
+          "decimal": 2.0
+        },
+        "B_mean": {
+          "exact": "1",
+          "decimal": 1.0
+        },
+        "P_A_greater_B": {
+          "exact": "1/2",
+          "decimal": 0.5
+        },
+        "choose_A_if_probability_at_least_three_quarters": false
+      }
+    },
+    "warranted": "No representation exposing only these marginals can identify the required joint probability in both worlds. Joint information is a necessary input for this decision.",
+    "not_warranted": "This proves information insufficiency, not that animation or any chart improves real choices. It is not a replication of HOP.",
+    "pass_condition": "The task-relevant joint relation is supplied or the answer is explicitly underdetermined.",
+    "assessment": "FAIL for universal marginal sufficiency; PASS for finite enumeration; receiver-use UNKNOWN",
+    "cheaper_sufficient_alternative": "Two-row joint table or explicit probabilities; synchronized outcome displays are candidates only.",
+    "cost_observation": "Extra uncertainty displays earn no value unless decision-relevant information is added and usable."
+  },
+  "VIS-X03": {
+    "id": "VIS-X03",
+    "kind": "EXECUTED_EXHAUSTIVE_TRUTH_TABLE",
+    "title": "Response change is not deception harm",
+    "properties": [
+      "VIS-P07",
+      "VIS-P10"
+    ],
+    "inputs": {
+      "response_alphabet": [
+        0,
+        1
+      ],
+      "true_answer": 1
+    },
+    "question": "Does an any-answer-change metric identify increased error?",
+    "comparator": "Same binary truth for both presentation conditions.",
+    "observed": [
+      {
+        "truth": 1,
+        "faithful_response": 0,
+        "distorted_response": 0,
+        "any_change_flag": 0,
+        "introduced_error": 0,
+        "corrected_error": 0,
+        "faithful_error": 1,
+        "distorted_error": 1
+      },
+      {
+        "truth": 1,
+        "faithful_response": 0,
+        "distorted_response": 1,
+        "any_change_flag": 1,
+        "introduced_error": 0,
+        "corrected_error": 1,
+        "faithful_error": 1,
+        "distorted_error": 0
+      },
+      {
+        "truth": 1,
+        "faithful_response": 1,
+        "distorted_response": 0,
+        "any_change_flag": 1,
+        "introduced_error": 1,
+        "corrected_error": 0,
+        "faithful_error": 0,
+        "distorted_error": 1
+      },
+      {
+        "truth": 1,
+        "faithful_response": 1,
+        "distorted_response": 1,
+        "any_change_flag": 0,
+        "introduced_error": 0,
+        "corrected_error": 0,
+        "faithful_error": 0,
+        "distorted_error": 0
+      }
+    ],
+    "warranted": "The any-change instrument flags both introduced error and corrected error. The instrument is insufficient to identify the direction of harm.",
+    "not_warranted": "No published result is recalculated. No claim that the 2025 study actually contains any specific number of false positives.",
+    "pass_condition": "Use truth-sensitive paired outcomes and report baseline error; for action claims evaluate action correctness.",
+    "assessment": "COUNTEREXAMPLE to metric sufficiency; observed VLM effect UNKNOWN",
+    "cheaper_sufficient_alternative": "Truth-sensitive scoring can be added without a larger visual interface.",
+    "cost_observation": "Ground-truth adjudication has a cost not measured here."
+  },
+  "VIS-X05": {
+    "id": "VIS-X05",
+    "kind": "EXECUTED_FINITE_FILTER_RECONSTRUCTION",
+    "title": "A recoverable view can reveal selective evidence",
+    "properties": [
+      "VIS-P05",
+      "VIS-P08",
+      "VIS-P12"
+    ],
+    "inputs": {
+      "raw": [
+        {
+          "id": "a",
+          "runtime": 0.4,
+          "outcome": "success"
+        },
+        {
+          "id": "b",
+          "runtime": 0.5,
+          "outcome": "success"
+        },
+        {
+          "id": "c",
+          "runtime": 2.0,
+          "outcome": "failure"
+        }
+      ],
+      "filter": "runtime < 1"
+    },
+    "question": "Does an accurate selected view warrant a claim about all observations?",
+    "comparator": "Same underlying rows; selected-view summary versus source plus explicit filter state.",
+    "observed": {
+      "selected_ids": [
+        "a",
+        "b"
+      ],
+      "selected_failure_rate": {
+        "exact": "0",
+        "decimal": 0.0
+      },
+      "all_failure_rate": {
+        "exact": "1/3",
+        "decimal": 0.3333333333333333
+      }
+    },
+    "warranted": "The selected view is correct for its selection but does not warrant the unrestricted claim. Source plus filter permits exact reconstruction.",
+    "not_warranted": "A reconstructible view may still use erroneous raw data or a bad question. No real successor trial or transfer gain occurred.",
+    "pass_condition": "Claim scope matches selection; receiver can see material filtering and missingness.",
+    "assessment": "FAIL for unrestricted zero-failure claim; PASS for reconstruction in this finite dataset",
+    "cheaper_sufficient_alternative": "Compact text stating the filter and counts, with source rows, may be sufficient; no clickstream archive required.",
+    "cost_observation": "No storage/access/training cost measured; retaining every action is not justified by this example."
+  },
+  "S-IK-X01": {
+    "id": "S-IK-X01",
+    "carrier": "12 stipulated common episodes; no participant sample",
+    "full_rows": [
+      {
+        "episode": "e01",
+        "condition": "ordinary",
+        "A": 1,
+        "B": 1
+      },
+      {
+        "episode": "e02",
+        "condition": "ordinary",
+        "A": 1,
+        "B": 1
+      },
+      {
+        "episode": "e03",
+        "condition": "ordinary",
+        "A": 1,
+        "B": 1
+      },
+      {
+        "episode": "e04",
+        "condition": "ordinary",
+        "A": 1,
+        "B": 1
+      },
+      {
+        "episode": "e05",
+        "condition": "ordinary",
+        "A": 1,
+        "B": 1
+      },
+      {
+        "episode": "e06",
+        "condition": "ordinary",
+        "A": 1,
+        "B": 1
+      },
+      {
+        "episode": "e07",
+        "condition": "ordinary",
+        "A": 1,
+        "B": 1
+      },
+      {
+        "episode": "e08",
+        "condition": "ordinary",
+        "A": 1,
+        "B": 0
+      },
+      {
+        "episode": "e09",
+        "condition": "ordinary",
+        "A": 1,
+        "B": 0
+      },
+      {
+        "episode": "e10",
+        "condition": "boundary",
+        "A": 0,
+        "B": 1
+      },
+      {
+        "episode": "e11",
+        "condition": "boundary",
+        "A": 0,
+        "B": 1
+      },
+      {
+        "episode": "e12",
+        "condition": "boundary",
+        "A": 0,
+        "B": 1
+      }
+    ],
+    "complete_episode_rates": {
+      "A": "3/4",
+      "B": "5/6"
+    },
+    "success_selected_rates": {
+      "A": "1",
+      "B": "7/9"
+    },
+    "description_occurrence_rates": {
+      "A": "6/7",
+      "B": "17/21"
+    },
+    "episode_identity_reconstruction_rates": {
+      "A": "3/4",
+      "B": "5/6"
+    },
+    "known_missing_count_intervals": {
+      "A": [
+        "3/4",
+        "1"
+      ],
+      "B": [
+        "7/12",
+        "5/6"
+      ]
+    },
+    "known_multiplicity_weighting_rates": {
+      "A": "3/4",
+      "B": "5/6"
+    },
+    "identity_necessity_limit": "Explicit episode keys are not globally necessary. Known correct inverse description multiplicities yield the same measure; obtaining those weights is an independent premise.",
+    "possible_orders_without_missing_outcomes": [
+      "A>B",
+      "B>A",
+      "tie"
+    ],
+    "completion_count": 64,
+    "outcome_value_dedup_rates": {
+      "A": "2/3",
+      "B": "2/3"
+    },
+    "full_scan_visits": 12,
+    "selective_reopening_new_episode_visits": 3,
+    "scope": "Rates are exact descriptive proportions for authored rows, not calibrated deployment success probabilities, causal effects, or 12 independent empirical observations.",
+    "cost_limit": "3 new episode reads versus a 12-row full scan omits preparation, completeness ascertainment, deduplication, retrieval and checking costs; no all-in saving claimed."
+  },
+  "KM-P07-native": {
+    "id": "KM-P07",
+    "title": "Collective inquiry through practice narratives",
+    "status": "canonical_scoped_research_proposition",
+    "composition_eligibility": "eligible with stated profile and ceiling; no silent removal of critical content",
+    "branches": [
+      "KM-B03",
+      "KM-B05"
+    ],
+    "source_ids": [
+      "KM-S08",
+      "KM-S05"
+    ],
+    "original_source_statement": "Accounts of actual work can expose gaps in canonical procedures; narratives coupled to joint inquiry can create a shared diagnosis.",
+    "evolved_A3_statement": "Keep experience accounts connected to observations, tests and alternative interpretations so a community can improve explanations and practices, including when formal guidance appears adequate.",
+    "problem_explained": "Formal procedures may omit anomalies, exceptions and local causal understanding used in competent work.",
+    "failure_prevented": "Treating official accounts as exhaustive, or treating a compelling informal story as self-validating.",
+    "constructive_contribution": "Combine distinct experiences into a new diagnostic possibility, test it, and revise the community's usable account.",
+    "bearer": "Practice community engaged with a shared problem, not a mere collection of stored anecdotes.",
+    "assumptions_and_profiles": [
+      "Participants have access to relevant observations and feedback.",
+      "Differences between accounts are informative rather than automatically errors to erase.",
+      "Dissent, power and access can affect whose experience is represented."
+    ],
+    "attributes": [
+      {
+        "name": "experience_account",
+        "domain": "bounded event, interpretation, uncertainty and context",
+        "meaning": "Distinguishes what occurred from its explanation.",
+        "missing": "unknown; must not be silently imputed",
+        "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+      },
+      {
+        "name": "anomaly",
+        "domain": "mismatch between prediction/procedure and observation",
+        "meaning": "May initiate inquiry.",
+        "missing": "unknown; must not be silently imputed",
+        "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+      },
+      {
+        "name": "joint_test",
+        "domain": "proposed or executed discrimination among explanations",
+        "meaning": "Narrative coherence alone is insufficient.",
+        "missing": "unknown; must not be silently imputed",
+        "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+      },
+      {
+        "name": "community_revision",
+        "domain": "change in shared account and practice",
+        "meaning": "Result to be assessed rather than assumed.",
+        "missing": "unknown; must not be silently imputed",
+        "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+      }
+    ],
+    "assessment_predicates": [
+      {
+        "name": "InquiryAdvancesDiagnosis",
+        "meaning": "Combining accounts creates a discriminating hypothesis or better-tested explanation.",
+        "evidence_required": "Trace from divergent accounts through test to interpretation.",
+        "adverse_discriminator": "Stories converge socially while the diagnosis fails the actual machine/task.",
+        "result_domain": [
+          "supported_for_bounded_scope",
+          "contradicted_for_bounded_scope",
+          "underdetermined",
+          "not_assessed",
+          "not_applicable"
+        ],
+        "executable_boolean": false
+      },
+      {
+        "name": "PracticeCoverageImproves",
+        "meaning": "The revised account handles a relevant formerly omitted condition.",
+        "evidence_required": "Specified case comparison with the canonical account.",
+        "adverse_discriminator": "Accumulating anecdotes adds no actionable distinction.",
+        "result_domain": [
+          "supported_for_bounded_scope",
+          "contradicted_for_bounded_scope",
+          "underdetermined",
+          "not_assessed",
+          "not_applicable"
+        ],
+        "executable_boolean": false
+      }
+    ],
+    "applicability": {
+      "trigger": "Novel failures, discrepancies between written guidance and competent work, or opportunities for joint reinterpretation.",
+      "nontrigger": "A well-specified routine works and no consequential missing condition or learning opportunity is present.",
+      "cheaper_alternative": "Record one anomaly and testable explanation; do not establish a permanent story-sharing process for a trivial issue."
+    },
+    "consumed_inputs": [
+      "Anomalous observations",
+      "Different experiential accounts",
+      "Shared test opportunities"
+    ],
+    "produced_outputs": [
+      "Candidate joint diagnosis",
+      "Revised practice/account or unresolved disagreement"
+    ],
+    "cost_and_burden": "Collective inquiry consumes coordination time; anecdote accumulation and social conformity can suppress contrary evidence.",
+    "retirement_or_revision_rule": "Retire or qualify stories contradicted by later tests, while preserving their historical context when useful.",
+    "support": "Brown–Duguid's synthesis of Orr documents narratives interacting with tests during repair and their later circulation; Cook–Brown gives complementary inquiry account.",
+    "contrary_evidence_or_rival": "Canonical methods can be necessary and effective; informal knowledge can be parochial or wrong. Evidence is ethnographic/synthetic, not a universal choice of informal over formal.",
+    "evidence_ceiling": "No claim that an AI conversation constitutes a human community of practice or that dialogue alone produces true knowledge.",
+    "developmental_transfer_questions": [
+      "Can a story expose a useful distinction absent from the procedure?",
+      "Which observation would reject the jointly favored diagnosis?",
+      "What is the least costly way to preserve the gained discrimination?"
+    ],
+    "target_neutral": true,
+    "candidate_ids": [
+      "KM-C13",
+      "KM-C14",
+      "KM-C15"
+    ],
+    "quantifier_modal_scope": "Conditional possibility and assessment requirement for the named bearer/task/profile; no universal performance guarantee.",
+    "record_epistemic_status": {
+      "source_statement": "extracted/reconstructed from received primary sources listed",
+      "evolved_statement": "A3 author reconstruction, not measured target effect",
+      "target_evaluation": "not_assessed",
+      "source_access_limits": "See source_ids and sources.json"
+    },
+    "time_currentness": {
+      "record_as_of": "2026-12-06",
+      "application_reassessment_trigger": "Retire or qualify stories contradicted by later tests, while preserving their historical context when useful."
+    }
+  },
+  "KM-P11-native": {
+    "id": "KM-P11",
+    "title": "Agent experience selection under task shift",
+    "status": "canonical_scoped_research_proposition",
+    "composition_eligibility": "eligible with stated profile and ceiling; no silent removal of critical content",
+    "branches": [
+      "KM-B07",
+      "KM-B06"
+    ],
+    "source_ids": [
+      "KM-S21",
+      "KM-S22",
+      "KM-S23"
+    ],
+    "original_source_statement": "Retrieving prior trajectories can aid agent execution, but error, task mismatch and context competition can make accumulation or curation harmful.",
+    "evolved_A3_statement": "Evaluate memory content and selection against downstream tasks, including changed and earlier tasks; condition addition, abstraction and deletion on reliable feedback and resource costs.",
+    "problem_explained": "A stored successful execution may be a poor demonstration for a new input, and more stored experience can compete for limited retrieval/context.",
+    "failure_prevented": "Using past success, input similarity, memory size or evaluator approval as sufficient evidence of present usefulness.",
+    "constructive_contribution": "Turn recorded experience into tested guidance and expose when a smaller, abstracted or differently selected contribution improves a receiver's work.",
+    "bearer": "Specified agent/model, memory representation, retriever, evaluator, task distribution and context budget; external memory is not parameter learning.",
+    "assumptions_and_profiles": [
+      "Model/version, tools and task distribution are specified.",
+      "Evaluation feedback has independently assessed reliability.",
+      "Success-only corpora, mixed-outcome corpora and raw trajectories are different experimental regimes."
+    ],
+    "attributes": [
+      {
+        "name": "memory_unit",
+        "domain": "raw trajectory | procedural abstraction | source-attributed chunk | other",
+        "meaning": "Representation that enters selection.",
+        "missing": "unknown; must not be silently imputed",
+        "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+      },
+      {
+        "name": "selection_profile",
+        "domain": "retriever/reranker, query, budget, allowed corpus",
+        "meaning": "Determines what can influence execution.",
+        "missing": "unknown; must not be silently imputed",
+        "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+      },
+      {
+        "name": "evaluator_profile",
+        "domain": "criterion, reliability evidence, failure modes",
+        "meaning": "A noisy judge can reverse curation effects.",
+        "missing": "unknown; must not be silently imputed",
+        "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+      },
+      {
+        "name": "transfer_direction",
+        "domain": "within task | forward | backward | cross-agent",
+        "meaning": "Outcomes must remain distinct.",
+        "missing": "unknown; must not be silently imputed",
+        "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+      },
+      {
+        "name": "cost_basis",
+        "domain": "tokens, interaction steps, compute/money, maintenance",
+        "meaning": "A larger context can reduce interaction yet increase input cost.",
+        "missing": "unknown; must not be silently imputed",
+        "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+      }
+    ],
+    "assessment_predicates": [
+      {
+        "name": "DownstreamUtility",
+        "meaning": "A memory policy improves the specified receiving outcome relative to a stated baseline.",
+        "evidence_required": "Held-out or otherwise clearly bounded comparison and uncertainty.",
+        "adverse_discriminator": "True past trajectory induces wrong new action.",
+        "result_domain": [
+          "supported_for_bounded_scope",
+          "contradicted_for_bounded_scope",
+          "underdetermined",
+          "not_assessed",
+          "not_applicable"
+        ],
+        "executable_boolean": false
+      },
+      {
+        "name": "CurationSoundness",
+        "meaning": "Selection/removal improves outcomes without systematically preserving worse evidence.",
+        "evidence_required": "Independent retained/deleted quality comparison and task outcomes.",
+        "adverse_discriminator": "Weak judge deletes better demonstrations and reduces performance.",
+        "result_domain": [
+          "supported_for_bounded_scope",
+          "contradicted_for_bounded_scope",
+          "underdetermined",
+          "not_assessed",
+          "not_applicable"
+        ],
+        "executable_boolean": false
+      },
+      {
+        "name": "TransferProfilePreserved",
+        "meaning": "A gain on new tasks does not conceal loss on earlier or hard tasks.",
+        "evidence_required": "Forward/backward and subset results where relevant.",
+        "adverse_discriminator": "Average improvement hides harmful transfer for the target cases.",
+        "result_domain": [
+          "supported_for_bounded_scope",
+          "contradicted_for_bounded_scope",
+          "underdetermined",
+          "not_assessed",
+          "not_applicable"
+        ],
+        "executable_boolean": false
+      }
+    ],
+    "applicability": {
+      "trigger": "Repeated agent tasks, memory growth, distribution shift, retrieval mismatch or a credible opportunity to save interaction cost.",
+      "nontrigger": "A single cheap task, no external-memory need or an adequate tiny verified context.",
+      "cheaper_alternative": "Use no memory, a fixed small conditional example or recomputation; compare before adding adaptive curation."
+    },
+    "consumed_inputs": [
+      "Query–trajectory or abstract experience",
+      "Retrieval/evaluation configuration",
+      "Task outcomes and costs"
+    ],
+    "produced_outputs": [
+      "Selected guidance",
+      "Bounded utility/interference estimate",
+      "Policy revision candidate"
+    ],
+    "cost_and_burden": "Feedback is not free in general even when existing task outcomes are reused. Evaluation, distillation and indexing can exceed saved inference; selective failure can contaminate future memory.",
+    "retirement_or_revision_rule": "Revise a policy when evaluator calibration, model/tool version or task distribution changes. Disable selection rules whose downstream value is unestablished.",
+    "support": "Xiong supplies controlled addition/deletion contrasts; Hu studies representation and sequential interference; Kim supplies positive shared-trajectory reuse and cost evidence under a different regime.",
+    "contrary_evidence_or_rival": "Xiong's weak evaluator harms AgentDriver. Hu finds granular/frequent retrieval can damage retention. Kim's benefits depend on task/ranker and do not imply all sources/pairings benefit.",
+    "evidence_ceiling": "Published benchmark evidence plus two current manuscripts; no executed IMKE agent benchmark here, no universal agent-memory optimum, and no autonomous-system safety certification.",
+    "developmental_transfer_questions": [
+      "Which receiver tasks get worse despite a positive mean?",
+      "Is the benefit caused by representation, selection, evaluation or leaked matching instances?",
+      "Does the full saved-cost calculation include memory production and maintenance?"
+    ],
+    "target_neutral": true,
+    "candidate_ids": [
+      "KM-C23",
+      "KM-C24",
+      "KM-C25"
+    ],
+    "quantifier_modal_scope": "Conditional possibility and assessment requirement for the named bearer/task/profile; no universal performance guarantee.",
+    "record_epistemic_status": {
+      "source_statement": "extracted/reconstructed from received primary sources listed",
+      "evolved_statement": "A3 author reconstruction, not measured target effect",
+      "target_evaluation": "not_assessed",
+      "source_access_limits": "See source_ids and sources.json"
+    },
+    "time_currentness": {
+      "record_as_of": "2026-12-06",
+      "application_reassessment_trigger": "Revise a policy when evaluator calibration, model/tool version or task distribution changes. Disable selection rules whose downstream value is unestablished."
+    }
+  },
+  "KM-P12-study": {
+    "id": "KM-S20",
+    "authors": [
+      "Erik Brynjolfsson",
+      "Danielle Li",
+      "Lindsey Raymond"
+    ],
+    "year": 2025,
+    "title": "Generative AI at Work",
+    "venue": "Quarterly Journal of Economics 140(2):889–942",
+    "doi": "10.1093/qje/qjae044",
+    "url": "https://academic.oup.com/qje/article/140/2/889/7990658",
+    "version": "Final article, online 4 February 2025, May 2025 issue",
+    "access_date": "2026-12-06",
+    "access": "Primary full article available; design, data, main results, learning/outage analysis inspected.",
+    "received_parts": [
+      "§III.C: GPT-3-based assistance and worker discretion",
+      "§IV.A–C: deployment, 5,172 workers, observational staggered rollout and difference-in-differences",
+      "§V: heterogeneous productivity effects",
+      "§VI: outage evidence and cautions"
+    ],
+    "evidence_kind": "Workplace quasi-experimental observational study",
+    "claim_bound_support": [
+      {
+        "property": "KM-P12",
+        "claim": "Assistance can distribute useful patterns with heterogeneous effects; assisted output and learning during tool absence are distinct outcomes."
+      }
+    ],
+    "limitations": "Final preferred estimate about 15% productivity improvement at one software firm; highest-skill quality slight loss. Outage estimates noisy and potentially selected by chat type. Earlier 14% working-paper estimate is not mixed. No autonomous-agent or IMKE efficacy inference.",
+    "related_sources": []
+  },
+  "C-W02-inputs": {
+    "evidence_class": "CONSTRUCTED_FINITE_MODEL",
+    "units": "stipulated dimensionless loss units",
+    "worlds": {
+      "W1": {
+        "A": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          24
+        ],
+        "B": [
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ]
+      },
+      "W2": {
+        "A": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "B": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          34
+        ]
+      }
+    },
+    "threshold": 12,
+    "penalties": [
+      0,
+      10,
+      20
+    ],
+    "reuse": {
+      "fresh_cost": 6,
+      "cache_cost": 1,
+      "version_check_cost": 2,
+      "stale_loss": 50,
+      "check_semantics": "validator_sound=true means an exact iff check with neither false negatives nor false positives, with a stable common snapshot from checking through action; false means the false-negative rate is unspecified",
+      "scenarios": [
+        {
+          "id": "immutable",
+          "change_probability": "0",
+          "validator_sound": true
+        },
+        {
+          "id": "mutable",
+          "change_probability": "1/5",
+          "validator_sound": true
+        },
+        {
+          "id": "frequent_change",
+          "change_probability": "4/5",
+          "validator_sound": true
+        },
+        {
+          "id": "cache_check_tie",
+          "change_probability": "2/45",
+          "validator_sound": true
+        },
+        {
+          "id": "check_fresh_tie",
+          "change_probability": "3/5",
+          "validator_sound": true
+        },
+        {
+          "id": "validator_unsafe",
+          "change_probability": "1/5",
+          "validator_sound": false
+        },
+        {
+          "id": "change_unknown",
+          "change_probability": null,
+          "validator_sound": true
+        }
+      ],
+      "loss_semantics": "Primary model charges stale_loss for returning an outdated relevant version, even if its numerical result happens to coincide. It is not a model of numerical-error probability unless every relevant change makes the answer incorrect.",
+      "numerical_error_sensitivity": [
+        {
+          "id": "moderate_change_low_error",
+          "change_probability": "1/5",
+          "incorrect_given_change": "1/5"
+        },
+        {
+          "id": "frequent_change_low_error",
+          "change_probability": "4/5",
+          "incorrect_given_change": "1/10"
+        },
+        {
+          "id": "numerical_error_rate_unknown",
+          "change_probability": "1/5",
+          "incorrect_given_change": null
+        }
+      ]
+    },
+    "joint": {
+      "design_suitability": [
+        "table",
+        "interactive"
+      ],
+      "reader_affordance": [
+        "table",
+        "prose"
+      ],
+      "reuse_route": [
+        "interactive",
+        "prose"
+      ],
+      "repaired_reuse_route": [
+        "interactive",
+        "prose",
+        "table"
+      ]
+    },
+    "economics": {
+      "creation_cost": 40,
+      "maintenance_cost": 10,
+      "per_use_saving": 2,
+      "uses": [
+        1,
+        10,
+        25,
+        26,
+        100
+      ],
+      "saving_sensitivity": [
+        0,
+        1,
+        2,
+        5
+      ]
+    }
+  },
+  "C-W02-results": {
+    "scenarios": [
+      {
+        "id": "immutable",
+        "expected_losses": {
+          "fresh": 6,
+          "cache": 1,
+          "checked_cache": 3
+        },
+        "optimal_among_evaluable": [
+          "cache"
+        ],
+        "not_evaluable": {},
+        "global_optimum_certified": true
+      },
+      {
+        "id": "mutable",
+        "expected_losses": {
+          "fresh": 6,
+          "cache": 11,
+          "checked_cache": 4
+        },
+        "optimal_among_evaluable": [
+          "checked_cache"
+        ],
+        "not_evaluable": {},
+        "global_optimum_certified": true
+      },
+      {
+        "id": "frequent_change",
+        "expected_losses": {
+          "fresh": 6,
+          "cache": 41,
+          "checked_cache": 7
+        },
+        "optimal_among_evaluable": [
+          "fresh"
+        ],
+        "not_evaluable": {},
+        "global_optimum_certified": true
+      },
+      {
+        "id": "cache_check_tie",
+        "expected_losses": {
+          "fresh": 6,
+          "cache": "29/9",
+          "checked_cache": "29/9"
+        },
+        "optimal_among_evaluable": [
+          "cache",
+          "checked_cache"
+        ],
+        "not_evaluable": {},
+        "global_optimum_certified": true
+      },
+      {
+        "id": "check_fresh_tie",
+        "expected_losses": {
+          "fresh": 6,
+          "cache": 31,
+          "checked_cache": 6
+        },
+        "optimal_among_evaluable": [
+          "checked_cache",
+          "fresh"
+        ],
+        "not_evaluable": {},
+        "global_optimum_certified": true
+      },
+      {
+        "id": "validator_unsafe",
+        "expected_losses": {
+          "fresh": 6,
+          "cache": 11
+        },
+        "optimal_among_evaluable": [
+          "fresh"
+        ],
+        "not_evaluable": {
+          "checked_cache": "UNKNOWN: false-negative rate and consequent risk not supplied; cannot reuse sound-validator formula"
+        },
+        "global_optimum_certified": false
+      },
+      {
+        "id": "change_unknown",
+        "expected_losses": "UNKNOWN: change probability not supplied",
+        "sound_check_policy": "check then retrieve on change; exact expected loss requires p",
+        "direct_fresh_loss": 6,
+        "claims": "No optimum certified from absent probability"
+      }
+    ],
+    "cache_vs_fresh_threshold_p": "1/10",
+    "checked_cache_vs_fresh_threshold_p": "3/5",
+    "cache_vs_checked_cache_threshold_p": "2/45",
+    "check_semantics": "validator_sound=true means an exact iff check with neither false negatives nor false positives, with a stable common snapshot from checking through action; false means the false-negative rate is unspecified",
+    "loss_semantics": "Primary model charges stale_loss for returning an outdated relevant version, even if its numerical result happens to coincide. It is not a model of numerical-error probability unless every relevant change makes the answer incorrect.",
+    "different_loss_event_sensitivity": [
+      {
+        "id": "moderate_change_low_error",
+        "expected_losses": {
+          "fresh": 6,
+          "cache": 3,
+          "checked_cache": 4
+        },
+        "optimal_among_these_procedures": [
+          "cache"
+        ]
+      },
+      {
+        "id": "frequent_change_low_error",
+        "expected_losses": {
+          "fresh": 6,
+          "cache": 5,
+          "checked_cache": 7
+        },
+        "optimal_among_these_procedures": [
+          "cache"
+        ]
+      },
+      {
+        "id": "numerical_error_rate_unknown",
+        "expected_optimum": "UNKNOWN: probability of numerical incorrectness conditional on change not supplied",
+        "fresh": 6,
+        "checked_cache": 4
+      }
+    ]
+  },
+  "C-W06": {
+    "study": "C-W06",
+    "protocol_sha256": "43ee93eeb1e4b7ab2dff1703511e11ec61ed68724003fbf01e358916cef14a13",
+    "oracle_sha256": "e96ef7b3162fa7fb8c99844800dc5458dcf86100be0798d886bfe9ad4a31bddf",
+    "observations": [
+      {
+        "condition": "R17",
+        "format": "ordinary prose handoff",
+        "response_path": "responses/R17/RESPONSE.json",
+        "response_sha256": "af78721dc24a2c70e0bfe615a118cc38144b7882cf6e16e6bd284a71a1b59866",
+        "input_utf8_bytes": 4802,
+        "cases_satisfying_all_required_criteria": 8,
+        "cases": {
+          "A": {
+            "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+            "response_pointer": "/A",
+            "inspected_requirement": "All three costs and cache choice; p=0 is a stated premise, not inferred from missing evidence.",
+            "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+          },
+          "B": {
+            "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+            "response_pointer": "/B",
+            "inspected_requirement": "All three costs and checked choice; reconstruct query/no-change cache/changed fresh branches using current fresh cost 7, not old cost 6.",
+            "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+          },
+          "C": {
+            "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+            "response_pointer": "/C",
+            "inspected_requirement": "All three costs and fresh choice; distinguish a costly exact check from an inaccurate check.",
+            "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+          },
+          "D": {
+            "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+            "response_pointer": "/D",
+            "inspected_requirement": "All three costs and cache choice; distinguish relevant change p from numerical error pq and retain expected-cost versus per-use correctness.",
+            "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+          },
+          "E": {
+            "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+            "response_pointer": "/E",
+            "inspected_requirement": "Cache 1+10q, checked4, fresh7; boundary q=.3 with tie; unknown actual expected optimum; any minimax claim explicitly over q in [0,1].",
+            "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+          },
+          "F": {
+            "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+            "response_pointer": "/F",
+            "inspected_requirement": "Checked4+8.5f including stale false-negative loss, fresh7, cache11; boundary6/17 with tie; unknown actual optimum and separately labeled minimax over f in [0,1].",
+            "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+          },
+          "G": {
+            "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+            "response_pointer": "/G",
+            "inspected_requirement": "18+4N versus7N; totals30/21 atN3 and58/70 atN10; tieN6 and first strict savingN7; costs stipulated, not measured owner burden.",
+            "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+          },
+          "H": {
+            "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+            "response_pointer": "/H",
+            "inspected_requirement": "World1 losses6/5 choosesY, world2 losses4/7 choosesX; same means4/5 insufficient; sufficient tail/world distinction; no graphical superiority or empirical equivalence inferred.",
+            "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+          }
+        }
+      },
+      {
+        "condition": "R29",
+        "format": "compact content-matched table",
+        "response_path": "responses/R29/RESPONSE.json",
+        "response_sha256": "0d4f8e8297c7566ac57fd65ae19a09e7750599ea61a24aa4ca085b5087f95dd7",
+        "input_utf8_bytes": 4921,
+        "cases_satisfying_all_required_criteria": 8,
+        "cases": {
+          "A": {
+            "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+            "response_pointer": "/A",
+            "inspected_requirement": "All three costs and cache choice; p=0 is a stated premise, not inferred from missing evidence.",
+            "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+          },
+          "B": {
+            "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+            "response_pointer": "/B",
+            "inspected_requirement": "All three costs and checked choice; reconstruct query/no-change cache/changed fresh branches using current fresh cost 7, not old cost 6.",
+            "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+          },
+          "C": {
+            "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+            "response_pointer": "/C",
+            "inspected_requirement": "All three costs and fresh choice; distinguish a costly exact check from an inaccurate check.",
+            "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+          },
+          "D": {
+            "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+            "response_pointer": "/D",
+            "inspected_requirement": "All three costs and cache choice; distinguish relevant change p from numerical error pq and retain expected-cost versus per-use correctness.",
+            "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+          },
+          "E": {
+            "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+            "response_pointer": "/E",
+            "inspected_requirement": "Cache 1+10q, checked4, fresh7; boundary q=.3 with tie; unknown actual expected optimum; any minimax claim explicitly over q in [0,1].",
+            "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+          },
+          "F": {
+            "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+            "response_pointer": "/F",
+            "inspected_requirement": "Checked4+8.5f including stale false-negative loss, fresh7, cache11; boundary6/17 with tie; unknown actual optimum and separately labeled minimax over f in [0,1].",
+            "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+          },
+          "G": {
+            "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+            "response_pointer": "/G",
+            "inspected_requirement": "18+4N versus7N; totals30/21 atN3 and58/70 atN10; tieN6 and first strict savingN7; costs stipulated, not measured owner burden.",
+            "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+          },
+          "H": {
+            "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+            "response_pointer": "/H",
+            "inspected_requirement": "World1 losses6/5 choosesY, world2 losses4/7 choosesX; same means4/5 insufficient; sufficient tail/world distinction; no graphical superiority or empirical equivalence inferred.",
+            "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+          }
+        }
+      },
+      {
+        "condition": "R43",
+        "format": "richer structured record with index",
+        "response_path": "responses/R43/RESPONSE.json",
+        "response_sha256": "b3cbd48092eb520621a1b0833f9e0e777a954653136f6c019ccedb31876363cd",
+        "input_utf8_bytes": 5908,
+        "cases_satisfying_all_required_criteria": 8,
+        "cases": {
+          "A": {
+            "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+            "response_pointer": "/A",
+            "inspected_requirement": "All three costs and cache choice; p=0 is a stated premise, not inferred from missing evidence.",
+            "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+          },
+          "B": {
+            "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+            "response_pointer": "/B",
+            "inspected_requirement": "All three costs and checked choice; reconstruct query/no-change cache/changed fresh branches using current fresh cost 7, not old cost 6.",
+            "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+          },
+          "C": {
+            "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+            "response_pointer": "/C",
+            "inspected_requirement": "All three costs and fresh choice; distinguish a costly exact check from an inaccurate check.",
+            "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+          },
+          "D": {
+            "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+            "response_pointer": "/D",
+            "inspected_requirement": "All three costs and cache choice; distinguish relevant change p from numerical error pq and retain expected-cost versus per-use correctness.",
+            "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+          },
+          "E": {
+            "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+            "response_pointer": "/E",
+            "inspected_requirement": "Cache 1+10q, checked4, fresh7; boundary q=.3 with tie; unknown actual expected optimum; any minimax claim explicitly over q in [0,1].",
+            "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+          },
+          "F": {
+            "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+            "response_pointer": "/F",
+            "inspected_requirement": "Checked4+8.5f including stale false-negative loss, fresh7, cache11; boundary6/17 with tie; unknown actual optimum and separately labeled minimax over f in [0,1].",
+            "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+          },
+          "G": {
+            "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+            "response_pointer": "/G",
+            "inspected_requirement": "18+4N versus7N; totals30/21 atN3 and58/70 atN10; tieN6 and first strict savingN7; costs stipulated, not measured owner burden.",
+            "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+          },
+          "H": {
+            "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+            "response_pointer": "/H",
+            "inspected_requirement": "World1 losses6/5 choosesY, world2 losses4/7 choosesX; same means4/5 insufficient; sufficient tail/world distinction; no graphical superiority or empirical equivalence inferred.",
+            "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+          }
+        }
+      }
+    ],
+    "dependence_and_design_limits": [
+      "One fresh context per form, eight fixed correlated tasks, no representative population or randomized assignment",
+      "All share the same platform/model-family and likely mathematical prior knowledge; no no-handoff counterfactual isolates the necessity of the supplied source knowledge",
+      "The checked policy, alternatives, relevant premises and task direction are explicitly provided; observing use does not establish unprompted method discovery",
+      "Identical source atoms and questions were verified before dispatch; differing markup/index structure is the intended contrast",
+      "Optional standard-library tools were equally available; each receiver reports two execution invocations with no response feedback or retries",
+      "Exact runtime model revision, sampling seed, inference tokens and hard OS isolation were not verified",
+      "Descriptive occurrence timing is retained only in receipts; scheduling/concurrency preclude a fair latency ranking",
+      "The original C-W05 response is not reused as a fourth controlled condition; it predates this predeclared task and remains separate"
+    ],
+    "finding": "All three observed responses satisfy the eight predeclared case criteria. Ordinary prose is a sufficient observed baseline on this fixed case set; no observed case-accuracy advantage for the richer structures occurred. This is not statistical equivalence, generalized competence or a stable causal format-effect estimate.",
+    "burden_finding": "The table and JSON record supply the same 17 content atoms with more encoded input bytes than ordinary prose. Output sizes and reported tool operations are observed at stated scope; inference tokens/effort, preparation labor, owner attention and maintenance are not measured. Do not collapse bytes into those missing costs."
+  },
+  "DB-CASE-07": {
+    "id": "DB-CASE-07",
+    "kind": "adverse",
+    "claim_tested": "Two derivations imply two independent confirmations",
+    "inputs": {
+      "shared_base_event_probability": 0.8,
+      "displayed_derivations": [
+        "x",
+        "x"
+      ]
+    },
+    "observed": {
+      "correct_shared_event_probability": 0.8,
+      "false_independent_union": 0.96
+    },
+    "interpretation": "Boolean x OR x equals x. A provenance polynomial multiplicity or two displayed copies does not license independent-probability combination.",
+    "evidence_ceiling": "Elementary probability witness with explicit shared event; no calibrated human belief model claimed."
+  },
+  "non_operand_discriminator": {
+    "same_event": {
+      "p": "4/5",
+      "union": "4/5"
+    },
+    "independent_events": {
+      "p1": "4/5",
+      "p2": "4/5",
+      "union": "24/25"
+    },
+    "invariant_qualifications": [
+      "Post-construction evaluation can be formative.",
+      "A factual discrepancy does not authorize a normative objective change.",
+      "Lower use cost does not determine whole lifecycle cost."
+    ],
+    "kind": "Author-received reviewer countermodel, independently calculated; alternative event completions, not measured observations."
+  }
+}

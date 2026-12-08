@@ -1,0 +1,693 @@
+{
+  "schema_version": "1.0",
+  "scope": "Justified within-Archival-Science relations and configurations. Parent A1 owns the complete cross-discipline pair universe. These within-field records are not claimed to enumerate every pair.",
+  "relationships": [
+    {
+      "id": "REL-AR-01",
+      "left": "AR-01",
+      "right": "AR-02",
+      "left_to_right": "Identity support supplies the subject to which authenticity is assessed.",
+      "right_to_left": "An authenticity assessment can support continuity of the identified record, but does not supply every contextual relation or external content truth.",
+      "type": "Direct dependency with asymmetric scope",
+      "typed_interface": "Record/instantiation and activity evidence; PRED-AR-01 feeds PRED-AR-02",
+      "adverse_or_nontrigger": "Unverified identity metadata makes authentication circular.",
+      "case_id": "CASE-AR-01",
+      "common_context": "Hold record identity, receiving question, community and available evidence comparable when using the relation; changed context creates a new judgment.",
+      "evidence": "Author analysis grounded in source_ids of both parents; not independent empirical replication",
+      "costs": "Retain both parents' material costs plus joining/verifying the interface; no measured cost advantage.",
+      "reentry": "A change in either parent's bearer, scope, evidence or interface invalidates the affected direction.",
+      "assessment_status": "EXAMINED_CONDITIONAL"
+    },
+    {
+      "id": "REL-AR-02",
+      "left": "AR-02",
+      "right": "AR-08",
+      "left_to_right": "Separating quality axes prevents authenticity from being promoted into present applicability.",
+      "right_to_left": "Present applicability does not retroactively establish authenticity or original reliability; it can cite independent current evidence.",
+      "type": "Constraint and clarification",
+      "typed_interface": "ATTR-AR-06/07 versus ATTR-AR-15; time and use remain explicit",
+      "adverse_or_nontrigger": "A historical-only task does not need present-use approval.",
+      "case_id": "CASE-AR-02",
+      "common_context": "Hold record identity, receiving question, community and available evidence comparable when using the relation; changed context creates a new judgment.",
+      "evidence": "Author analysis grounded in source_ids of both parents; not independent empirical replication",
+      "costs": "Retain both parents' material costs plus joining/verifying the interface; no measured cost advantage.",
+      "reentry": "A change in either parent's bearer, scope, evidence or interface invalidates the affected direction.",
+      "assessment_status": "EXAMINED_CONDITIONAL"
+    },
+    {
+      "id": "REL-AR-03",
+      "left": "AR-03",
+      "right": "AR-09",
+      "left_to_right": "Appraisal identifies retained evidential distinctions and limits the population summarized.",
+      "right_to_left": "Projection analysis can reveal consequential lost distinctions and motivate reappraisal, but cannot choose social priorities or predict all future uses.",
+      "type": "Mutual contribution without equivalence",
+      "typed_interface": "Population selection versus within-context projection; ATTR-AR-08/18",
+      "adverse_or_nontrigger": "Selection of records and compression of a record are different bearers; no automatic common optimum.",
+      "case_id": "CASE-AR-06",
+      "common_context": "Hold record identity, receiving question, community and available evidence comparable when using the relation; changed context creates a new judgment.",
+      "evidence": "Author analysis grounded in source_ids of both parents; not independent empirical replication",
+      "costs": "Retain both parents' material costs plus joining/verifying the interface; no measured cost advantage.",
+      "reentry": "A change in either parent's bearer, scope, evidence or interface invalidates the affected direction.",
+      "assessment_status": "EXAMINED_CONDITIONAL"
+    },
+    {
+      "id": "REL-AR-04",
+      "left": "AR-04",
+      "right": "AR-11",
+      "left_to_right": "Attributed descriptions expose whose perspective and source produce a representation.",
+      "right_to_left": "Situated contributions can correct names/omissions, but do not guarantee all assertions true or every contribution authorized.",
+      "type": "Constructive coupling and risk",
+      "typed_interface": "Description assertions plus contributor role/evidence; ATTR-AR-10/20",
+      "adverse_or_nontrigger": "Token attribution without substantive context can leave omission unchanged.",
+      "case_id": "CASE-AR-07",
+      "common_context": "Hold record identity, receiving question, community and available evidence comparable when using the relation; changed context creates a new judgment.",
+      "evidence": "Author analysis grounded in source_ids of both parents; not independent empirical replication",
+      "costs": "Retain both parents' material costs plus joining/verifying the interface; no measured cost advantage.",
+      "reentry": "A change in either parent's bearer, scope, evidence or interface invalidates the affected direction.",
+      "assessment_status": "EXAMINED_CONDITIONAL"
+    },
+    {
+      "id": "REL-AR-05",
+      "left": "AR-05",
+      "right": "AR-06",
+      "left_to_right": "Early capture can preserve representation dependencies before they disappear.",
+      "right_to_left": "Known future interpretation requirements can guide capture, but uncertain future users cannot specify every necessary context.",
+      "type": "Feedback dependency",
+      "typed_interface": "Creation context feeds representation graph under an objective",
+      "adverse_or_nontrigger": "Overcapture imposes creator burden; tacit practices may resist metadata.",
+      "case_id": "CASE-AR-04",
+      "common_context": "Hold record identity, receiving question, community and available evidence comparable when using the relation; changed context creates a new judgment.",
+      "evidence": "Author analysis grounded in source_ids of both parents; not independent empirical replication",
+      "costs": "Retain both parents' material costs plus joining/verifying the interface; no measured cost advantage.",
+      "reentry": "A change in either parent's bearer, scope, evidence or interface invalidates the affected direction.",
+      "assessment_status": "EXAMINED_CONDITIONAL"
+    },
+    {
+      "id": "REL-AR-06",
+      "left": "AR-06",
+      "right": "AR-07",
+      "left_to_right": "Objective and community knowledge define which transformation losses matter.",
+      "right_to_left": "Transformation may change the representation dependencies and force a new community-understanding assessment.",
+      "type": "Mutual dependency across transformation",
+      "typed_interface": "PRED-AR-06 conditions PRED-AR-07; ATTR-AR-14 changes ATTR-AR-13",
+      "adverse_or_nontrigger": "Content-only test can miss layout/behavior; fluent output can hide loss.",
+      "case_id": "CASE-AR-05",
+      "common_context": "Hold record identity, receiving question, community and available evidence comparable when using the relation; changed context creates a new judgment.",
+      "evidence": "Author analysis grounded in source_ids of both parents; not independent empirical replication",
+      "costs": "Retain both parents' material costs plus joining/verifying the interface; no measured cost advantage.",
+      "reentry": "A change in either parent's bearer, scope, evidence or interface invalidates the affected direction.",
+      "assessment_status": "EXAMINED_CONDITIONAL"
+    },
+    {
+      "id": "REL-AR-07",
+      "left": "AR-06",
+      "right": "AR-09",
+      "left_to_right": "Community knowledge and objective determine which summary distinctions must be retained.",
+      "right_to_left": "A projection collision identifies a missing discriminator but does not teach the receiver all tacit interpretation skills.",
+      "type": "Direct constructive constraint",
+      "typed_interface": "Q/profile/representation dependencies indexed into projection criterion",
+      "adverse_or_nontrigger": "A summary can be adequate for one question and insufficient for another without contradiction.",
+      "case_id": "CASE-AR-06",
+      "common_context": "Hold record identity, receiving question, community and available evidence comparable when using the relation; changed context creates a new judgment.",
+      "evidence": "Author analysis grounded in source_ids of both parents; not independent empirical replication",
+      "costs": "Retain both parents' material costs plus joining/verifying the interface; no measured cost advantage.",
+      "reentry": "A change in either parent's bearer, scope, evidence or interface invalidates the affected direction.",
+      "assessment_status": "EXAMINED_CONDITIONAL"
+    },
+    {
+      "id": "REL-AR-08",
+      "left": "AR-06",
+      "right": "AR-10",
+      "left_to_right": "External representation dependencies create stewardship/access responsibilities.",
+      "right_to_left": "Reliable distributed stewardship can make those dependencies available but cannot by itself make them meaningful to the receiver.",
+      "type": "Asymmetric support",
+      "typed_interface": "Representation graph nodes map to holders/tasks; ATTR-AR-13/16",
+      "adverse_or_nontrigger": "A maintained opaque codebook may still be insufficient; a central copy can lack dependencies.",
+      "case_id": "CASE-AR-08",
+      "common_context": "Hold record identity, receiving question, community and available evidence comparable when using the relation; changed context creates a new judgment.",
+      "evidence": "Author analysis grounded in source_ids of both parents; not independent empirical replication",
+      "costs": "Retain both parents' material costs plus joining/verifying the interface; no measured cost advantage.",
+      "reentry": "A change in either parent's bearer, scope, evidence or interface invalidates the affected direction.",
+      "assessment_status": "EXAMINED_CONDITIONAL"
+    },
+    {
+      "id": "REL-AR-09",
+      "left": "AR-01",
+      "right": "AR-04",
+      "left_to_right": "Original activity/context anchors what a description describes and preserves historical relationships.",
+      "right_to_left": "New description can reveal additional context, but its assertions remain interpretations requiring source support.",
+      "type": "Reciprocal evidential enrichment",
+      "typed_interface": "Source relation versus descriptive assertion, separate provenance",
+      "adverse_or_nontrigger": "New search equivalence may wrongly merge entities or erase original terms.",
+      "case_id": "CASE-AR-07",
+      "common_context": "Hold record identity, receiving question, community and available evidence comparable when using the relation; changed context creates a new judgment.",
+      "evidence": "Author analysis grounded in source_ids of both parents; not independent empirical replication",
+      "costs": "Retain both parents' material costs plus joining/verifying the interface; no measured cost advantage.",
+      "reentry": "A change in either parent's bearer, scope, evidence or interface invalidates the affected direction.",
+      "assessment_status": "EXAMINED_CONDITIONAL"
+    },
+    {
+      "id": "REL-AR-10",
+      "left": "AR-03",
+      "right": "AR-11",
+      "left_to_right": "Appraisal defines omissions and beneficiaries that representation criticism can examine.",
+      "right_to_left": "Community/subject perspectives can reveal appraisal gaps, but cannot mechanically resolve all mandate/resource conflicts.",
+      "type": "Normative and evidential feedback",
+      "typed_interface": "Coverage map, mandate and situated contribution",
+      "adverse_or_nontrigger": "A dominant public voice or a single representative can obscure internal diversity.",
+      "case_id": "CASE-AR-10",
+      "common_context": "Hold record identity, receiving question, community and available evidence comparable when using the relation; changed context creates a new judgment.",
+      "evidence": "Author analysis grounded in source_ids of both parents; not independent empirical replication",
+      "costs": "Retain both parents' material costs plus joining/verifying the interface; no measured cost advantage.",
+      "reentry": "A change in either parent's bearer, scope, evidence or interface invalidates the affected direction.",
+      "assessment_status": "EXAMINED_CONDITIONAL"
+    },
+    {
+      "id": "REL-AR-11",
+      "left": "AR-05",
+      "right": "AR-12",
+      "left_to_right": "Early decisions can capture data/rules/state needed to identify dynamic evidence.",
+      "right_to_left": "Dynamic variability analysis specifies what context capture must fix or document; not every output requires whole-system preservation.",
+      "type": "Purpose-relative requirement",
+      "typed_interface": "ATTR-AR-19 boundary feeds capture timing and identity",
+      "adverse_or_nontrigger": "Uncontrolled external state can make later recreation impossible; capturing everything may be excessive.",
+      "case_id": "CASE-AR-09",
+      "common_context": "Hold record identity, receiving question, community and available evidence comparable when using the relation; changed context creates a new judgment.",
+      "evidence": "Author analysis grounded in source_ids of both parents; not independent empirical replication",
+      "costs": "Retain both parents' material costs plus joining/verifying the interface; no measured cost advantage.",
+      "reentry": "A change in either parent's bearer, scope, evidence or interface invalidates the affected direction.",
+      "assessment_status": "EXAMINED_CONDITIONAL"
+    },
+    {
+      "id": "REL-AR-12",
+      "left": "AR-07",
+      "right": "AR-12",
+      "left_to_right": "Migration/emulation can preserve chosen manifestations or generating behavior.",
+      "right_to_left": "Dynamic subject definition determines whether preserved behavior, data/rules or a fixed output is required.",
+      "type": "Conditional composition",
+      "typed_interface": "Transformation plus bounded variable record under common objective",
+      "adverse_or_nontrigger": "Software emulation alone does not recreate missing data or nondeterministic external inputs.",
+      "case_id": "CASE-AR-09",
+      "common_context": "Hold record identity, receiving question, community and available evidence comparable when using the relation; changed context creates a new judgment.",
+      "evidence": "Author analysis grounded in source_ids of both parents; not independent empirical replication",
+      "costs": "Retain both parents' material costs plus joining/verifying the interface; no measured cost advantage.",
+      "reentry": "A change in either parent's bearer, scope, evidence or interface invalidates the affected direction.",
+      "assessment_status": "EXAMINED_CONDITIONAL"
+    },
+    {
+      "id": "REL-AR-13",
+      "left": "AR-08",
+      "right": "AR-09",
+      "left_to_right": "Present task/scope identifies which conditions a compact package must preserve.",
+      "right_to_left": "A summary can communicate scope and supersession, but if its source is insufficient it cannot create present authority.",
+      "type": "Receiving constraint",
+      "typed_interface": "Time-indexed task Q and ATTR-AR-15/18",
+      "adverse_or_nontrigger": "Historical-only summaries can be adequate while current-decision summaries need additional evidence.",
+      "case_id": "CASE-AR-03",
+      "common_context": "Hold record identity, receiving question, community and available evidence comparable when using the relation; changed context creates a new judgment.",
+      "evidence": "Author analysis grounded in source_ids of both parents; not independent empirical replication",
+      "costs": "Retain both parents' material costs plus joining/verifying the interface; no measured cost advantage.",
+      "reentry": "A change in either parent's bearer, scope, evidence or interface invalidates the affected direction.",
+      "assessment_status": "EXAMINED_CONDITIONAL"
+    },
+    {
+      "id": "REL-AR-14",
+      "left": "AR-03",
+      "right": "AR-10",
+      "left_to_right": "Appraisal can choose maintained references, coordinated holdings or copies based on purpose and costs.",
+      "right_to_left": "Distributed holdings broaden possible documentation sources, but add coordination/access costs and do not decide appraisal values.",
+      "type": "Conditional alternative construction",
+      "typed_interface": "Selection and responsibility map",
+      "adverse_or_nontrigger": "Cheap reference fails if no party maintains the required object or context.",
+      "case_id": "CASE-AR-08",
+      "common_context": "Hold record identity, receiving question, community and available evidence comparable when using the relation; changed context creates a new judgment.",
+      "evidence": "Author analysis grounded in source_ids of both parents; not independent empirical replication",
+      "costs": "Retain both parents' material costs plus joining/verifying the interface; no measured cost advantage.",
+      "reentry": "A change in either parent's bearer, scope, evidence or interface invalidates the affected direction.",
+      "assessment_status": "EXAMINED_CONDITIONAL"
+    },
+    {
+      "id": "REL-AR-15",
+      "left": "AR-02",
+      "right": "AR-04",
+      "left_to_right": "Separate factual correctness from authenticity/traceability of a descriptive assertion.",
+      "right_to_left": "A traceable descriptive layer helps inspect quality claims but cannot establish them just by recording them.",
+      "type": "Separation preventing circular evidence",
+      "typed_interface": "PRED-AR-05 does not imply PRED-AR-03",
+      "adverse_or_nontrigger": "Attribution of a machine-generated error is useful but leaves the assertion false.",
+      "case_id": "CASE-AR-11",
+      "common_context": "Hold record identity, receiving question, community and available evidence comparable when using the relation; changed context creates a new judgment.",
+      "evidence": "Author analysis grounded in source_ids of both parents; not independent empirical replication",
+      "costs": "Retain both parents' material costs plus joining/verifying the interface; no measured cost advantage.",
+      "reentry": "A change in either parent's bearer, scope, evidence or interface invalidates the affected direction.",
+      "assessment_status": "EXAMINED_CONDITIONAL"
+    }
+  ],
+  "negative_implications": [
+    {
+      "id": "NEG-AR-01",
+      "parents": [
+        "AR-02",
+        "AR-03"
+      ],
+      "claim_examined": "Authenticity mechanically determines retention priority.",
+      "finding": "NO_DIRECT_IMPLICATION",
+      "reason": "An authentic redundant record can be low priority; an authentic erroneous record can be uniquely informative. Appraisal needs purpose/coverage/cost premises beyond authenticity.",
+      "witness": "CASE-AR-02",
+      "reverse": "Retention does not establish authenticity. A retained doubtful item may be preserved precisely for investigation.",
+      "reentry": "A narrowly specified mandate may condition retention on assessed authenticity but would add a selection rule."
+    },
+    {
+      "id": "NEG-AR-02",
+      "parents": [
+        "AR-04",
+        "AR-07"
+      ],
+      "claim_examined": "A richer description guarantees successful format migration.",
+      "finding": "NO_DIRECT_IMPLICATION",
+      "reason": "Description can identify context but does not by itself preserve software behavior or associations lost by conversion.",
+      "witness": "CASE-AR-05",
+      "reverse": "A successful scoped migration does not guarantee descriptions are neutral/complete.",
+      "reentry": "A precise description supplies an otherwise missing transformation dependency; then investigate the typed interface."
+    },
+    {
+      "id": "NEG-AR-03",
+      "parents": [
+        "AR-11",
+        "AR-12"
+      ],
+      "claim_examined": "Community participation ensures dynamic replayability.",
+      "finding": "NO_DIRECT_IMPLICATION",
+      "reason": "Participation may disclose a rule or meaning, but replay additionally needs data/state/rules and an objective. An attributed perspective cannot restore missing state by itself.",
+      "witness": "CASE-AR-09",
+      "reverse": "Replayable outputs do not ensure represented communities' perspectives are present.",
+      "reentry": "Specific contributor knowledge supplies a missing dynamic dependency; attribute and test it."
+    }
+  ],
+  "configurations": [
+    {
+      "id": "CONFIG-AR-01",
+      "title": "Compact but reopenable evidence package",
+      "parents": [
+        "AR-06",
+        "AR-09",
+        "AR-10"
+      ],
+      "relations": [
+        "REL-AR-07",
+        "REL-AR-08"
+      ],
+      "joint_bearer": "Compact representation plus sustained path to objective-relevant source/dependencies",
+      "criterion": "Receiver can recover distinctions needed for declaredQ without requiring every source detail in the initial summary.",
+      "mechanism": "Retain immediately required conditions, identify source/context and maintain an accessible reopen path for wider inquiry.",
+      "inputs": "Q, community knowledge, projected source domain, maintained source and responsibility map",
+      "output": "Scoped reuse support plus explicit loss/reopening boundary",
+      "case_ids": [
+        "CASE-AR-06",
+        "CASE-AR-08"
+      ],
+      "baseline": "Already adequate exact source/reference or full accessible source",
+      "constructive_gain": "May reduce initial representation and orientation burden while retaining a route to additional evidence; not measured in this constituent.",
+      "adverse": "Broken link, wrong source version or a reader with missing tacit capability invalidates recovery.",
+      "removal_substitution": [
+        {
+          "element": "AR-06",
+          "result": "If knowledge is stipulated adequate, can be discharged as a premise; otherwise apparently complete packet can remain unintelligible."
+        },
+        {
+          "element": "AR-09",
+          "result": "Full source can replace compression; the recovery criterion remains but compactness opportunity changes."
+        },
+        {
+          "element": "AR-10",
+          "result": "Embed all required dependencies in a maintained package to substitute for external access; it is a different storage/cost arrangement."
+        },
+        {
+          "element": "REL-AR-07",
+          "result": "Without aligning preserved distinctions toQ, the summary collision remains."
+        },
+        {
+          "element": "REL-AR-08",
+          "result": "Without a maintained dependency relation, a bare reference does not guarantee recoverability."
+        }
+      ],
+      "actual_arity": "Conditional three-component construction for the chosen compact+external-recovery objective, not necessary three-way synergy in every context.",
+      "novelty_id": "NOV-AR-01",
+      "costs": "Selection/context work, source reopening, access upkeep and review; total unmeasured",
+      "evidence_ceiling": "Primary normative/conceptual roots plus finite reasoning; no receiver benefit measured"
+    },
+    {
+      "id": "CONFIG-AR-02",
+      "title": "Accountable layered description",
+      "parents": [
+        "AR-01",
+        "AR-04",
+        "AR-11"
+      ],
+      "relations": [
+        "REL-AR-04",
+        "REL-AR-09"
+      ],
+      "joint_bearer": "Record plus historical descriptions, attributed revisions and optional situated perspectives",
+      "criterion": "Expose new supported finding/context routes while retaining distinguishable evidence of earlier descriptions.",
+      "mechanism": "Link source wording and additional naming/context with source/date/author and qualified equivalence.",
+      "inputs": "Identified source, historical descriptor, supported alternative term/context",
+      "output": "Navigable multiple descriptions and visible disagreements",
+      "case_ids": [
+        "CASE-AR-07"
+      ],
+      "baseline": "Existing adequate finding aid",
+      "constructive_gain": "Logically adds a supported access route; improved user retrieval is an empirical question.",
+      "adverse": "Wrong equivalence expands false retrieval; unmarked rewriting destroys history; attribution alone cannot correct content.",
+      "removal_substitution": [
+        {
+          "element": "AR-01",
+          "result": "Can be a stable supplied identity premise; absent altogether, description may refer to the wrong object."
+        },
+        {
+          "element": "AR-04",
+          "result": "Without distinguishable assertion layers, added context may overwrite or impersonate source evidence."
+        },
+        {
+          "element": "AR-11",
+          "result": "The participation facet can be untriggered when no affected perspective or stewardship relationship is material to the question; representation/accountability facets can remain active for a routine correction. A missing situated perspective can instead supply otherwise absent context."
+        },
+        {
+          "element": "REL-AR-04",
+          "result": "Unattributed participation cannot be assessed as a distinct perspective."
+        },
+        {
+          "element": "REL-AR-09",
+          "result": "Missing source-to-description identity relation makes finding path unreliable."
+        }
+      ],
+      "actual_arity": "Not universally ternary; two-layer description may suffice, and perspective contribution is conditional.",
+      "novelty_id": "NOV-AR-02",
+      "costs": "Research, attribution, terminology/relation maintenance and review",
+      "evidence_ceiling": "Known critical-description/RiC mechanisms, no novel effectiveness theorem"
+    },
+    {
+      "id": "CONFIG-AR-03",
+      "title": "Purpose-scoped preservation transformation",
+      "parents": [
+        "AR-06",
+        "AR-07",
+        "AR-12"
+      ],
+      "relations": [
+        "REL-AR-06",
+        "REL-AR-12"
+      ],
+      "joint_bearer": "Source/derived instantiations or generating system plus explicit interpretation objective",
+      "criterion": "Preserve specified information/behavior for a receiving community across change.",
+      "mechanism": "Determine the stable subject and required properties, choose transformation, preserve context and compare relevant output.",
+      "inputs": "Source state, objective, community knowledge and transformation",
+      "output": "Derived object plus loss/fidelity account",
+      "case_ids": [
+        "CASE-AR-05",
+        "CASE-AR-09"
+      ],
+      "baseline": "Maintain an already readable fixed object without transformation",
+      "constructive_gain": "Can keep meaningful access where original technical environment becomes unavailable.",
+      "adverse": "Emulation can preserve interface while missing historical data; objective can be opportunistically weakened.",
+      "removal_substitution": [
+        {
+          "element": "AR-06",
+          "result": "A fully specified byte-level objective can discharge interpretation requirements; semantic use cannot silently do so."
+        },
+        {
+          "element": "AR-07",
+          "result": "No transformation is needed if existing source remains adequate."
+        },
+        {
+          "element": "AR-12",
+          "result": "The dynamic facet is untriggered for a fixed static artifact only when the question does not concern generating behavior, prior data/rule state or interaction. Record identity and any transformation fidelity remain separately assessable."
+        },
+        {
+          "element": "REL-AR-06",
+          "result": "Without objective/property mapping, transformation success is the wrong criterion."
+        },
+        {
+          "element": "REL-AR-12",
+          "result": "Without dynamic subject alignment, correct software may reproduce the wrong historical state."
+        }
+      ],
+      "actual_arity": "Often binary; dynamic component conditional. No automatic three-way emergent property.",
+      "novelty_id": "NOV-AR-03",
+      "costs": "Transformation, verification and environment/dependency upkeep",
+      "evidence_ceiling": "OAIS/InterPARES known framework; no universal losslessness"
+    },
+    {
+      "id": "CONFIG-AR-04",
+      "title": "Preserve failed experience for scoped future learning",
+      "parents": [
+        "AR-02",
+        "AR-03",
+        "AR-08",
+        "AR-09"
+      ],
+      "relations": [
+        "REL-AR-02",
+        "REL-AR-03",
+        "REL-AR-13"
+      ],
+      "joint_bearer": "Selected historical successes/failures, contextual conditions and current-use distinction in a compact account",
+      "criterion": "Enable a future user to distinguish what was tried, what was believed, what failed and under which scope without treating old conclusions as current authority.",
+      "mechanism": "Appraise the failed record's unique diagnostic value, retain outcome/condition context, separate historical truth-of-record from fact/use and summarize only where relevant distinctions survive.",
+      "inputs": "Experience records and adverse evidence, scope, current question, selection costs",
+      "output": "Reusable bounded experience account",
+      "case_ids": [
+        "CASE-AR-02",
+        "CASE-AR-03",
+        "CASE-AR-06"
+      ],
+      "baseline": "Raw full records already understandable to same user",
+      "constructive_gain": "Makes adverse experience findable and interpretable; prospective transfer benefit remains unmeasured.",
+      "adverse": "Curating only successful stories distorts scope; overcompressed failure label hides causation; including every record burdens retrieval.",
+      "removal_substitution": [
+        {
+          "element": "AR-02",
+          "result": "If correctness/error distinction is already explicit in supplied premises, no separate mechanism needed; otherwise failure evidence can be discarded as useless."
+        },
+        {
+          "element": "AR-03",
+          "result": "For an already manageable existing corpus, new appraisal is unnecessary."
+        },
+        {
+          "element": "AR-08",
+          "result": "For purely historical inquiry, no current applicability judgment is needed."
+        },
+        {
+          "element": "AR-09",
+          "result": "Use full adequate context instead of summary; reduces compression need at greater potential orientation cost."
+        },
+        {
+          "element": "REL-AR-02",
+          "result": "Without quality/use separation, historical record may improperly authorize a present inference."
+        },
+        {
+          "element": "REL-AR-03",
+          "result": "Without appraisal/projection alignment, retained summary may omit the very failure condition motivating retention."
+        },
+        {
+          "element": "REL-AR-13",
+          "result": "Without current-scope mapping, a concise description can conceal supersession."
+        }
+      ],
+      "actual_arity": "Four known contributions for this richer target; each has conditional substitutes. No irreducibility or original novelty established.",
+      "novelty_id": "NOV-AR-04",
+      "costs": "Appraisal, interpretation, retention, retrieval, review and future reopening",
+      "evidence_ceiling": "Analytical archival configuration; root may investigate later receiving effects"
+    },
+    {
+      "id": "CONFIG-AR-05",
+      "title": "Distributed dynamic record preservation",
+      "parents": [
+        "AR-06",
+        "AR-10",
+        "AR-12"
+      ],
+      "relations": [
+        "REL-AR-08"
+      ],
+      "joint_bearer": "Identified dynamic record/data/rules with distributed representation and maintenance responsibility",
+      "criterion": "Keep the stated evidential subject accessible and interpretable without assuming whole-service central duplication.",
+      "mechanism": "Choose a bounded source/manifestation, identify needed state/rules and assign holders/maintenance paths.",
+      "inputs": "Stable subject definition, state/rules, dependencies, horizon and responsible actors",
+      "output": "Scoped distributed preservation arrangement",
+      "case_ids": [
+        "CASE-AR-08",
+        "CASE-AR-09",
+        "CASE-AR-10"
+      ],
+      "baseline": "Fixed issued record with adequate local context",
+      "constructive_gain": "Can avoid preserving an entire changing service when the historical question only concerns issued artifacts.",
+      "adverse": "Unmaintained references, external state and uncertain rights can defeat access; more elaborate arrangement may cost more than local copy.",
+      "removal_substitution": [
+        {
+          "element": "AR-06",
+          "result": "If all required interpretation is already internal and known, external dependency resolution adds nothing."
+        },
+        {
+          "element": "AR-10",
+          "result": "Central custody can substitute where practical; no inherent distribution superiority."
+        },
+        {
+          "element": "AR-12",
+          "result": "A fixed artifact boundary can replace dynamic preservation if it answers the objective."
+        },
+        {
+          "element": "REL-AR-08",
+          "result": "Without responsibility for dependencies, distribution is a fragile pointer set."
+        }
+      ],
+      "actual_arity": "Conditional ternary arrangement with substitutes; early capture is optional upstream context, not counted as unexplained emergence.",
+      "novelty_id": "NOV-AR-05",
+      "costs": "Coordination, access monitoring, version preservation and failure response",
+      "evidence_ceiling": "Known theoretical/normative construction, no implementation validation"
+    }
+  ],
+  "novelty_candidates": [
+    {
+      "id": "NOV-AR-01",
+      "configuration_id": "CONFIG-AR-01",
+      "candidate": "Compact but reopenable evidence package",
+      "parents": [
+        "AR-06",
+        "AR-09",
+        "AR-10"
+      ],
+      "criterion": "Receiver can recover distinctions needed for declaredQ without requiring every source detail in the initial summary.",
+      "primary_prior_art": [
+        "SRC-AR-05",
+        "SRC-AR-13"
+      ],
+      "search_route": "Actual SEARCH-AR-* and selected source receiving; no separate exhaustive novelty search alleged",
+      "classification": "USEFUL_CONDITIONAL_COMPOSITION_OF_KNOWN_MECHANISMS",
+      "novel_scientific_property_admitted": false,
+      "reason": "Joint bearer/criterion and relationships are substantive, but known primary archival models already express the relevant mechanisms. No evidence of a new general result or empirically established improved method. Conditional value retained rather than discarded.",
+      "competing_explanations": [
+        "Additional input information",
+        "Changed receiver question",
+        "Existing property made explicit",
+        "Unmeasured cost",
+        "Conditional/redundant parent contributions"
+      ],
+      "reentry": "A demonstrably different criterion or constructive method with primary prior-art comparison and suitable receiving evidence would reopen novelty; absence of present novelty is not a prohibition."
+    },
+    {
+      "id": "NOV-AR-02",
+      "configuration_id": "CONFIG-AR-02",
+      "candidate": "Accountable layered description",
+      "parents": [
+        "AR-01",
+        "AR-04",
+        "AR-11"
+      ],
+      "criterion": "Expose new supported finding/context routes while retaining distinguishable evidence of earlier descriptions.",
+      "primary_prior_art": [
+        "SRC-AR-11",
+        "SRC-AR-14",
+        "SRC-AR-19"
+      ],
+      "search_route": "Actual SEARCH-AR-* and selected source receiving; no separate exhaustive novelty search alleged",
+      "classification": "USEFUL_CONDITIONAL_COMPOSITION_OF_KNOWN_MECHANISMS",
+      "novel_scientific_property_admitted": false,
+      "reason": "Joint bearer/criterion and relationships are substantive, but known primary archival models already express the relevant mechanisms. No evidence of a new general result or empirically established improved method. Conditional value retained rather than discarded.",
+      "competing_explanations": [
+        "Additional input information",
+        "Changed receiver question",
+        "Existing property made explicit",
+        "Unmeasured cost",
+        "Conditional/redundant parent contributions"
+      ],
+      "reentry": "A demonstrably different criterion or constructive method with primary prior-art comparison and suitable receiving evidence would reopen novelty; absence of present novelty is not a prohibition."
+    },
+    {
+      "id": "NOV-AR-03",
+      "configuration_id": "CONFIG-AR-03",
+      "candidate": "Purpose-scoped preservation transformation",
+      "parents": [
+        "AR-06",
+        "AR-07",
+        "AR-12"
+      ],
+      "criterion": "Preserve specified information/behavior for a receiving community across change.",
+      "primary_prior_art": [
+        "SRC-AR-05",
+        "SRC-AR-13",
+        "SRC-AR-16"
+      ],
+      "search_route": "Actual SEARCH-AR-* and selected source receiving; no separate exhaustive novelty search alleged",
+      "classification": "USEFUL_CONDITIONAL_COMPOSITION_OF_KNOWN_MECHANISMS",
+      "novel_scientific_property_admitted": false,
+      "reason": "Joint bearer/criterion and relationships are substantive, but known primary archival models already express the relevant mechanisms. No evidence of a new general result or empirically established improved method. Conditional value retained rather than discarded.",
+      "competing_explanations": [
+        "Additional input information",
+        "Changed receiver question",
+        "Existing property made explicit",
+        "Unmeasured cost",
+        "Conditional/redundant parent contributions"
+      ],
+      "reentry": "A demonstrably different criterion or constructive method with primary prior-art comparison and suitable receiving evidence would reopen novelty; absence of present novelty is not a prohibition."
+    },
+    {
+      "id": "NOV-AR-04",
+      "configuration_id": "CONFIG-AR-04",
+      "candidate": "Preserve failed experience for scoped future learning",
+      "parents": [
+        "AR-02",
+        "AR-03",
+        "AR-08",
+        "AR-09"
+      ],
+      "criterion": "Enable a future user to distinguish what was tried, what was believed, what failed and under which scope without treating old conclusions as current authority.",
+      "primary_prior_art": [
+        "SRC-AR-01",
+        "SRC-AR-02",
+        "SRC-AR-05",
+        "SRC-AR-10"
+      ],
+      "search_route": "Actual SEARCH-AR-* and selected source receiving; no separate exhaustive novelty search alleged",
+      "classification": "USEFUL_CONDITIONAL_COMPOSITION_OF_KNOWN_MECHANISMS",
+      "novel_scientific_property_admitted": false,
+      "reason": "Joint bearer/criterion and relationships are substantive, but known primary archival models already express the relevant mechanisms. No evidence of a new general result or empirically established improved method. Conditional value retained rather than discarded.",
+      "competing_explanations": [
+        "Additional input information",
+        "Changed receiver question",
+        "Existing property made explicit",
+        "Unmeasured cost",
+        "Conditional/redundant parent contributions"
+      ],
+      "reentry": "A demonstrably different criterion or constructive method with primary prior-art comparison and suitable receiving evidence would reopen novelty; absence of present novelty is not a prohibition."
+    },
+    {
+      "id": "NOV-AR-05",
+      "configuration_id": "CONFIG-AR-05",
+      "candidate": "Distributed dynamic record preservation",
+      "parents": [
+        "AR-06",
+        "AR-10",
+        "AR-12"
+      ],
+      "criterion": "Keep the stated evidential subject accessible and interpretable without assuming whole-service central duplication.",
+      "primary_prior_art": [
+        "SRC-AR-06",
+        "SRC-AR-13",
+        "SRC-AR-16"
+      ],
+      "search_route": "Actual SEARCH-AR-* and selected source receiving; no separate exhaustive novelty search alleged",
+      "classification": "USEFUL_CONDITIONAL_COMPOSITION_OF_KNOWN_MECHANISMS",
+      "novel_scientific_property_admitted": false,
+      "reason": "Joint bearer/criterion and relationships are substantive, but known primary archival models already express the relevant mechanisms. No evidence of a new general result or empirically established improved method. Conditional value retained rather than discarded.",
+      "competing_explanations": [
+        "Additional input information",
+        "Changed receiver question",
+        "Existing property made explicit",
+        "Unmeasured cost",
+        "Conditional/redundant parent contributions"
+      ],
+      "reentry": "A demonstrably different criterion or constructive method with primary prior-art comparison and suitable receiving evidence would reopen novelty; absence of present novelty is not a prohibition."
+    }
+  ]
+}

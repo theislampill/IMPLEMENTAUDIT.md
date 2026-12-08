@@ -1,0 +1,355 @@
+{
+  "role": "S author preparation verification; no independent terminal judgment",
+  "status": "PASS",
+  "source_digest_checks": [
+    {
+      "path": "scientific-core/data/CANONICAL-POPULATION.json",
+      "sha256": "5eb9998fdcc4690376e51f7c892a1ab3a79ded6c3abf93f8abf67b7e1896a3e4",
+      "matches": true
+    },
+    {
+      "path": "scientific-core/studies/models_knowledge/build_accounting.py",
+      "sha256": "b957d511356629023cd35af28d51e1449d2105ca69e7b55b038b8194e835fe67",
+      "matches": true
+    },
+    {
+      "path": "scientific-core/studies/models_knowledge/a2-semantic-bindings.json",
+      "sha256": "56626e5e1c92cfc2beb2ff6077daf5ec39bb2de4b4740c262ae40000c283310f",
+      "matches": true
+    },
+    {
+      "path": "scientific-core/studies/models_knowledge/pair-accounting.json",
+      "sha256": "25e31d2284da7b1b717d955790f6a4c90be143f23f345ddf055532e04e7c26ae",
+      "matches": true
+    },
+    {
+      "path": "scientific-core/studies/models_knowledge/blocks.json",
+      "sha256": "837982c711cd6cab3779aa457fd98aa9b8889d05007e8afdf73b4e38c3f1ef22",
+      "matches": true
+    },
+    {
+      "path": "scientific-core/studies/models_knowledge/contracts.json",
+      "sha256": "13082c3b092337586cde189e7afb3d80ddc3de424605d1901e6b0cd8fcacbbe7",
+      "matches": true
+    },
+    {
+      "path": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json",
+      "sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "matches": true
+    },
+    {
+      "path": "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/properties.json",
+      "sha256": "af3c37d62c1b3f28e12a53c421cc1ecee8ca3a3a635b1cb0e7ef69de9fb9533c",
+      "matches": true
+    },
+    {
+      "path": "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/cases.json",
+      "sha256": "16461719310df02fa7ed05d222051e8bed946c3b4975403da1f1f07846d65f6a",
+      "matches": true
+    },
+    {
+      "path": "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/analytical-observations.json",
+      "sha256": "89d91487e646e9babb4503067eb96121e9edd4bd065661525380aaaa7a98b2d6",
+      "matches": true
+    },
+    {
+      "path": "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/analytical_probe.py",
+      "sha256": "3de667e5642c20b25ba2e86e6c4c4cea2e4f8b588da42e776223756eae57cf0a",
+      "matches": true
+    },
+    {
+      "path": "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/DSR-Research-Report.md",
+      "sha256": "2a7c5b01a7b1978c9dcb6579eb93db625dd5a8224b2c3b260c02ddd1111541e7",
+      "matches": true
+    },
+    {
+      "path": "scientific-core/studies/models_knowledge/action-cover-results.json",
+      "sha256": "2f3372dcc97208e65ff32b99e26faa430eb0c971431dca03e689748d0b4695ce",
+      "matches": true
+    },
+    {
+      "path": "scientific-core/data/S-CANDIDATES.json",
+      "sha256": "f97f7dc82a110311343bfeb168d80a925e1673d6d340648e3564aff6d751eb85",
+      "matches": true
+    },
+    {
+      "path": "scientific-core/data/CONFIGURATIONS.json",
+      "sha256": "6ad98aad13c91ef5a054f7373230ad7d889324baaa8cc502ddf60630f4a5d74d",
+      "matches": true
+    },
+    {
+      "path": "scientific-core/data/INQUIRY-COVERAGE.json",
+      "sha256": "a52b0f08da35f41dd0d1852c9f6a27dbaf44b0ff6504183c91b83cfb3ec0e802",
+      "matches": true
+    },
+    {
+      "path": "scientific-core/data/DOCUMENTATION-DISPOSITIONS.json",
+      "sha256": "1b46eb88367719ae2463e95c27f3cdde30a3d6349750f4676502e5a2dd08bdef",
+      "matches": true
+    },
+    {
+      "path": "scientific-core/data/NEUTRAL-INTAKE.json",
+      "sha256": "ed10e08c07efe4cf6b368df529a26d1319f65e134a75fa285dc46d6c54177086",
+      "matches": true
+    },
+    {
+      "path": "scientific-core/studies/models_knowledge/material_members.json",
+      "sha256": "ad0c4c9163f6b6d8628ca9c14cec65cc58a4b88c2169deb12a7d3caaf3b4b074",
+      "matches": true
+    }
+  ],
+  "new_receiving_replay": "Matches policy-results.json exactly",
+  "causal_function_checks": [
+    {
+      "target": "A2:FCA-01",
+      "new_status": "material",
+      "source_product_supplied": true,
+      "forward_unchanged": true
+    },
+    {
+      "target": "A2:FCA-02",
+      "new_status": "material",
+      "source_product_supplied": true,
+      "forward_unchanged": true
+    },
+    {
+      "target": "A2:FCA-04",
+      "new_status": "material",
+      "source_product_supplied": true,
+      "forward_unchanged": true
+    },
+    {
+      "target": "A2:FCA-05",
+      "new_status": "material",
+      "source_product_supplied": true,
+      "forward_unchanged": true
+    },
+    {
+      "target": "A2:ONT-05",
+      "new_status": "examined_unresolved",
+      "source_product_supplied": false,
+      "forward_unchanged": true
+    },
+    {
+      "target": "A2:MDE-03",
+      "new_status": "examined_unresolved",
+      "source_product_supplied": false,
+      "forward_unchanged": true
+    },
+    {
+      "target": "A2:MDE-05",
+      "new_status": "material",
+      "source_product_supplied": true,
+      "forward_unchanged": true
+    },
+    {
+      "target": "A2:GTS-01",
+      "new_status": "examined_unresolved",
+      "source_product_supplied": false,
+      "forward_unchanged": true
+    },
+    {
+      "target": "A2:GTS-02",
+      "new_status": "examined_unresolved",
+      "source_product_supplied": false,
+      "forward_unchanged": true
+    },
+    {
+      "target": "A2:GTS-05",
+      "new_status": "examined_unresolved",
+      "source_product_supplied": false,
+      "forward_unchanged": true
+    },
+    {
+      "target": "A2:GTS-06",
+      "new_status": "examined_unresolved",
+      "source_product_supplied": false,
+      "forward_unchanged": true
+    },
+    {
+      "target": "A2:DIA-P03",
+      "new_status": "examined_unresolved",
+      "source_product_supplied": false,
+      "forward_unchanged": true
+    },
+    {
+      "target": "A2:DIA-P07",
+      "new_status": "material",
+      "source_product_supplied": true,
+      "forward_unchanged": true
+    },
+    {
+      "target": "A2:DIA-P10",
+      "new_status": "examined_unresolved",
+      "source_product_supplied": false,
+      "forward_unchanged": true
+    },
+    {
+      "target": "A2:CMP-01",
+      "new_status": "material",
+      "source_product_supplied": true,
+      "forward_unchanged": true
+    },
+    {
+      "target": "A2:CMP-02",
+      "new_status": "material",
+      "source_product_supplied": true,
+      "forward_unchanged": true
+    },
+    {
+      "target": "A2:CMP-03",
+      "new_status": "material",
+      "source_product_supplied": true,
+      "forward_unchanged": true
+    },
+    {
+      "target": "A2:CMP-04",
+      "new_status": "material",
+      "source_product_supplied": true,
+      "forward_unchanged": true
+    },
+    {
+      "target": "A2:CMP-06",
+      "new_status": "material",
+      "source_product_supplied": true,
+      "forward_unchanged": true
+    }
+  ],
+  "integration": {
+    "pairs": 1840,
+    "direction_status_counts": {
+      "material": 919,
+      "examined_unresolved": 2607,
+      "bounded_no_material": 154,
+      "not_examined": 0
+    },
+    "changed_reverse_records": 19,
+    "all_forward_records_unchanged": true,
+    "all_other_pair_records_unchanged": true,
+    "C_P02_FCA01_control_unchanged": true,
+    "source_product_claims_withdrawn": 19
+  },
+  "affected_scientific_discriminators": {
+    "actual_counterexample_changes_implication": {
+      "before_partial_context": true,
+      "after_received_F": false
+    },
+    "fixed_setup_is_consequential": {
+      "true_routing_cost_W10": 84,
+      "incorrect_if_setup_omitted": 19.0,
+      "careful_cost": 80,
+      "result": "Omitting source setup reverses the cost comparison."
+    },
+    "normalized_expected_rate_is_consequential": {
+      "actual_W10_miss_limit": 0.2,
+      "incorrect_fixed_count_limit": 2,
+      "wrong_limit_accepts_fast": true,
+      "actual_limit_rejects_fast": true
+    },
+    "policy_identity_is_consequential": {
+      "actual_common_cost_optimal": [],
+      "false_result_if_C_and_R_relabelled_as_same_action": [
+        "some_feasible_policy"
+      ]
+    },
+    "degenerate_prior_changes_no_query_baseline": {
+      "trusted_known_W10_no_query_best": 80,
+      "perfect_query_processing_best": 80,
+      "value_before_query_cost": 0,
+      "fixed_robust_R_comparator_cost": 84,
+      "scope": "4p-c is the comparison with R; it is not optimal information value after the live denominator collapses to W10."
+    },
+    "nonworsening_control_preserved": {
+      "source_path": "A2:experiments/fca_actions/inputs.json#/existing_action_outputs",
+      "source_sha256": "a6c18eb001e40955aace442c00b7bbabfe04096d3915cddecfa4ad180cfc6592",
+      "actual_H": [
+        "XX",
+        "XY"
+      ],
+      "inherited_common_ground_actions": [
+        [
+          "moveMethod",
+          "a",
+          "X",
+          "Y"
+        ]
+      ],
+      "new_receiver_constraint": "Selected returned action must have delta <= 0 in every compatible state. This added receiver constraint is not asserted to be the A2 goal.",
+      "inherited_selected_transition_rows": [
+        {
+          "from": "XX",
+          "action": [
+            "moveMethod",
+            "a",
+            "X",
+            "Y"
+          ],
+          "to": "YX",
+          "hard_valid_before": true,
+          "hard_valid_after": true,
+          "delta": 1,
+          "leaves_selected_D": true
+        },
+        {
+          "from": "XY",
+          "action": [
+            "moveMethod",
+            "a",
+            "X",
+            "Y"
+          ],
+          "to": "YY",
+          "hard_valid_before": true,
+          "hard_valid_after": true,
+          "delta": -3,
+          "leaves_selected_D": true
+        }
+      ],
+      "filtered_selected_action_menus": {
+        "XX": [],
+        "XY": [
+          "moveMethod|a|X|Y"
+        ]
+      },
+      "received_common": {
+        "status": "COMPLETE",
+        "actions": []
+      },
+      "stronger_claim_withheld": "Not a complete nonworsening menu: other actions lack delta values in this selected excerpt. The result rejects the one inherited common action, sufficient to exclude any common nonworsening action because no other action was common legal."
+    },
+    "no_whole_receiver_required": {
+      "FCA02": "One actual counterexample is credited without claiming complete oracle theory.",
+      "DIA07": "A conditional 4p-c criterion is credited with p,c and actual inquiry reliability independent."
+    },
+    "no_false_graph_credit": {
+      "GTS01": "Valid forward retained; no reverse output without a graph-specific map."
+    }
+  },
+  "installation_API_replay": {
+    "first_call": {
+      "installed": true,
+      "changed_this_call": true,
+      "path": "studies/models_knowledge/build_accounting.py",
+      "sha256": "00bdfaceae6d3832e39549a5a63f0006698af464ffe94b446eef9606159026b3"
+    },
+    "second_call": {
+      "installed": true,
+      "changed_this_call": false,
+      "path": "studies/models_knowledge/build_accounting.py",
+      "sha256": "00bdfaceae6d3832e39549a5a63f0006698af464ffe94b446eef9606159026b3"
+    },
+    "selection_correction": {
+      "path": "studies/models_knowledge/material_members.json",
+      "old_reverse_count_this_call": 19,
+      "current_reverse_count": 11,
+      "all_other_selections_unchanged": true,
+      "original_nineteen_preserved_in": "corrections/qf03/baseline-receipt.json"
+    },
+    "regenerated_U_block_partition_matches_baseline_overlay": true,
+    "idempotent": true,
+    "all_temporary_files_removed_on_exit": true
+  },
+  "unchanged_parent_suites_rerun": 0,
+  "unchanged_S_studies_rerun": 0,
+  "scope": "One finite receiving construction, its exact causal population and preservation controls; no empirical/general-purpose campaign."
+}

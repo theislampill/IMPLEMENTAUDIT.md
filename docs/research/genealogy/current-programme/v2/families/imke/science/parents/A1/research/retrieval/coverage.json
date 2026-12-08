@@ -1,0 +1,202 @@
+[
+  {
+    "id": "BR-IR-01",
+    "question": "Documentation/test collections, relevance and user need",
+    "actual_search_routes": [
+      "SEARCH-IR-01",
+      "SEARCH-IR-02",
+      "SEARCH-IR-04",
+      "SEARCH-IR-05",
+      "SEARCH-IR-08",
+      "SEARCH-IR-09",
+      "SEARCH-IR-10"
+    ],
+    "source_ids": [
+      "SRC-IR-01",
+      "SRC-IR-03",
+      "SRC-IR-04",
+      "SRC-IR-19",
+      "SRC-IR-20",
+      "SRC-IR-22",
+      "SRC-IR-23",
+      "SRC-IR-24",
+      "SRC-IR-25"
+    ],
+    "status": "EXAMINED_WITH_BOUNDED_PRIMARY_ACCESS_GAPS",
+    "finding": "Distinct query, need and judgment retained; historical original access not overstated.",
+    "remaining_burden": "Full scans/text of Cranfield,1977PRP,ASK,Saracevic,Kuhlthau,Furnas could refine precise historical detail; no unsupported full taxonomy or numeric findings used.",
+    "stop_ground": "Material mechanism, strongest received countercase and cheaper alternative dispositioned at stated scope; no paper-count stopping.",
+    "reopen_trigger": "Claim depends on exact original historical method/taxonomy or new readable primary copy received"
+  },
+  {
+    "id": "BR-IR-02",
+    "question": "Lexical/probabilistic/vector/language/dense/hybrid ranking",
+    "actual_search_routes": [
+      "SEARCH-IR-02",
+      "SEARCH-IR-06",
+      "SEARCH-IR-07",
+      "SEARCH-IR-08",
+      "SEARCH-IR-09",
+      "SEARCH-IR-10",
+      "SEARCH-IR-11"
+    ],
+    "source_ids": [
+      "SRC-IR-01",
+      "SRC-IR-02",
+      "SRC-IR-08",
+      "SRC-IR-09",
+      "SRC-IR-11",
+      "SRC-IR-18",
+      "SRC-IR-21"
+    ],
+    "status": "EXAMINED_AND_DISPOSITIONED",
+    "finding": "Method families have distinct assumptions and costs; no linear replacement or calibrated truth score.",
+    "remaining_burden": "Ponte original corrupted; Zhai primary indexed passages support mechanism only. No universal empirical comparison attempted.",
+    "stop_ground": "Material mechanism, strongest received countercase and cheaper alternative dispositioned at stated scope; no paper-count stopping.",
+    "reopen_trigger": "Specific workload/model choice or stronger claimed calibration/efficacy"
+  },
+  {
+    "id": "BR-IR-03",
+    "question": "Feedback, reformulation, exploration and stopping",
+    "actual_search_routes": [
+      "SEARCH-IR-01",
+      "SEARCH-IR-03",
+      "SEARCH-IR-07",
+      "SEARCH-IR-12",
+      "SEARCH-IR-13",
+      "SEARCH-IR-14",
+      "research/continuation/INQUIRY-SOURCE-ANALYSIS.md",
+      "research/continuation/INQUIRY-DECISION-MECHANISM.md"
+    ],
+    "source_ids": [
+      "SRC-IR-01",
+      "SRC-IR-03",
+      "SRC-IR-14",
+      "SRC-IR-15",
+      "SRC-IR-26",
+      "SRC-IR-27",
+      "SRC-IR-28",
+      "SRC-IR-29"
+    ],
+    "status": "SUBSTANTIVELY_DEVELOPED_AND_DISPOSITIONED_AFTER_A1_F02",
+    "finding": "Primary action-cost comparison received and extended to a bounded adaptive D/T/STOP construction. One-step scoring and contingent choice can differ; the competent two-step table equals full finite-policy comparison. Direct-only, STOP, T-first and unresolved cases are exposed by changed assumptions.",
+    "remaining_burden": "Real utility, outcome/resolution and cost forecasts are not calibrated. Their acquisition is a separate unmodeled metainquiry; INQ-OVERHEAD only varies a known prospective information-policy activation charge with forecasts already supplied. No native efficacy, autonomous discovery, universal optimum or wider novelty claimed. Fuhr2008 and the2015 comparison remain access-limited and are not theorem premises.",
+    "stop_ground": "The commissioned action-choice mechanism, strong cheap alternative, decisive assumption change, exact bounded uncertainty and actual receiving transition are developed. A calibrated operational trial or recovery of an unused named theorem is not needed for these conditional conclusions.",
+    "reopen_trigger": "A real task requests efficacy or numerical preference; a source/condition/version, outcome-dependence, cost, policy horizon or material alternative changes the decision; an inaccessible theorem becomes a premise."
+  },
+  {
+    "id": "BR-IR-04",
+    "question": "Diversity, novelty, corroboration and selection",
+    "actual_search_routes": [
+      "SEARCH-IR-04"
+    ],
+    "source_ids": [
+      "SRC-IR-05",
+      "SRC-IR-06"
+    ],
+    "status": "EXAMINED_AND_DISPOSITIONED",
+    "finding": "Marginal relevant information can beat duplicate topical evidence; diversity needs relevance/corroboration constraints.",
+    "remaining_burden": "No learned utility estimator or general net-gain claim.",
+    "stop_ground": "Material mechanism, strongest received countercase and cheaper alternative dispositioned at stated scope; no paper-count stopping.",
+    "reopen_trigger": "Consequential workload needs quantitative diversity/cost calibration"
+  },
+  {
+    "id": "BR-IR-05",
+    "question": "Evaluation, pooling, calibration and domain shift",
+    "actual_search_routes": [
+      "SEARCH-IR-02",
+      "SEARCH-IR-03",
+      "SEARCH-IR-04",
+      "SEARCH-IR-06"
+    ],
+    "source_ids": [
+      "SRC-IR-01",
+      "SRC-IR-04",
+      "SRC-IR-06",
+      "SRC-IR-07",
+      "SRC-IR-11"
+    ],
+    "status": "EXAMINED_AND_DISPOSITIONED",
+    "finding": "Unjudged and irrelevant distinct; direct BEIR pool criticism prevents permanent method ranking.",
+    "remaining_burden": "Cannot estimate unseen relevance or domain transfer from this synthesis; task-specific judgments needed.",
+    "stop_ground": "Material mechanism, strongest received countercase and cheaper alternative dispositioned at stated scope; no paper-count stopping.",
+    "reopen_trigger": "New corpus/label mechanism or claim of comparative system superiority"
+  },
+  {
+    "id": "BR-IR-06",
+    "question": "RAG/long context, actual use, leakage and downstream effects",
+    "actual_search_routes": [
+      "SEARCH-IR-03",
+      "SEARCH-IR-07",
+      "SEARCH-IR-10"
+    ],
+    "source_ids": [
+      "SRC-IR-09",
+      "SRC-IR-10",
+      "SRC-IR-12",
+      "SRC-IR-13",
+      "SRC-IR-17"
+    ],
+    "status": "EXAMINED_AND_DISPOSITIONED",
+    "finding": "Context structure and use matter; paired procedures may have unequal information; filtering failures without context does not identify causal reliance.",
+    "remaining_burden": "No current model competence study; private training exposure remains unknown.",
+    "stop_ground": "Material mechanism, strongest received countercase and cheaper alternative dispositioned at stated scope; no paper-count stopping.",
+    "reopen_trigger": "Task-specific route choice or stronger causal use claim"
+  },
+  {
+    "id": "BR-IR-07",
+    "question": "Current frontier through cutoff: reasoning/conversational/temporal relevance",
+    "actual_search_routes": [
+      "SEARCH-IR-03",
+      "primary ACL/ICLR backward-forward citation followup"
+    ],
+    "source_ids": [
+      "SRC-IR-14",
+      "SRC-IR-15",
+      "SRC-IR-16"
+    ],
+    "status": "EXAMINED_AND_DISPOSITIONED",
+    "finding": "2026 benchmarks materially extend static query assumptions; shared construction/judges limit independence; no-retrieval can be strong comparator.",
+    "remaining_burden": "Selected sections only; no leaderboard reproduction. RECOR evaluation reasoning independence needs inspection before deployment-like causal claim.",
+    "stop_ground": "Material mechanism, strongest received countercase and cheaper alternative dispositioned at stated scope; no paper-count stopping.",
+    "reopen_trigger": "A newer primary result or full implementation is required for a claimed current method ranking"
+  },
+  {
+    "id": "BR-IR-08",
+    "question": "Constructive internal composition and alternatives",
+    "actual_search_routes": [
+      "Cross-reading received sources after provisional branch map; exact finite probes",
+      "SEARCH-IR-13",
+      "SEARCH-IR-14",
+      "research/continuation/INQUIRY-SOURCE-ANALYSIS.md",
+      "research/continuation/INQUIRY-DECISION-MECHANISM.md"
+    ],
+    "source_ids": [
+      "SRC-IR-03",
+      "SRC-IR-05",
+      "SRC-IR-07",
+      "SRC-IR-14",
+      "SRC-IR-16",
+      "SRC-IR-28",
+      "SRC-IR-29"
+    ],
+    "status": "SUBSTANTIVELY_DEVELOPED_AND_DISPOSITIONED_AFTER_A1_F02",
+    "finding": "Primary action-cost comparison received and extended to a bounded adaptive D/T/STOP construction. One-step scoring and contingent choice can differ; the competent two-step table equals full finite-policy comparison. Direct-only, STOP, T-first and unresolved cases are exposed by changed assumptions.",
+    "remaining_burden": "Real utility, outcome/resolution and cost forecasts are not calibrated. Their acquisition is a separate unmodeled metainquiry; INQ-OVERHEAD only varies a known prospective information-policy activation charge with forecasts already supplied. No native efficacy, autonomous discovery, universal optimum or wider novelty claimed. Fuhr2008 and the2015 comparison remain access-limited and are not theorem premises.",
+    "stop_ground": "The commissioned action-choice mechanism, strong cheap alternative, decisive assumption change, exact bounded uncertainty and actual receiving transition are developed. A calibrated operational trial or recovery of an unused named theorem is not needed for these conditional conclusions.",
+    "reopen_trigger": "A real task requests efficacy or numerical preference; a source/condition/version, outcome-dependence, cost, policy horizon or material alternative changes the decision; an inaccessible theorem becomes a premise."
+  },
+  {
+    "id": "BR-IR-09",
+    "question": "Specialist modalities outside commissioned text-evidence mechanism",
+    "actual_search_routes": [
+      "Scope assessment, not claimed literature search"
+    ],
+    "source_ids": [],
+    "status": "EXCLUDED_WITH_SCOPE_RATIONALE",
+    "finding": "Multimedia, multilingual engineering, privacy/security attacks and web-scale serving details are not necessary to the present conditional text-evidence claims.",
+    "remaining_burden": "No conclusions about those fields; reopening mandatory before transferring properties to those settings.",
+    "stop_ground": "Material mechanism, strongest received countercase and cheaper alternative dispositioned at stated scope; no paper-count stopping.",
+    "reopen_trigger": "Task introduces those modalities or risks materially affecting the mechanism"
+  }
+]

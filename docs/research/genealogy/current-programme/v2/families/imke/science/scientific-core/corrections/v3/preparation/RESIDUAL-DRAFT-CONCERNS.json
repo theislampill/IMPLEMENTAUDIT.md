@@ -1,0 +1,74 @@
+{
+  "role": "NONAUTHOR_PREPARATION_FINDINGS",
+  "recorded_at_utc": "2026-12-07T07:55:53.271908+00:00",
+  "findings": [
+    {
+      "id": "PREP-V3-R01",
+      "kind": "UNREADABLE_LIMIT_SERIALIZATION",
+      "source_path": "/workspace/scratch/7547a8aa813d/work-v3/root/SEMANTIC-USABILITY-DISPOSITIONS.json",
+      "initial_sha256": "a82b1dbd0e36890d6a26c77d14c61229d0ad590e6afc12ea341a47a11bafe17a",
+      "observed": "All41 stronger_unresolved arrays had243 single-character entries for the inherited limitation, then one AR02 ceiling string.",
+      "author_correction_readback_sha256": "7fc45938886c5ac9b2d614053f8ba8784330cf7f237b2056d57d6a76feaff1ac",
+      "readback_all41_complete_strings": true,
+      "sample_corrected_limits": [
+        "This is a new bounded S consuming construction using inherited inputs, not a human trial or native software qualification. Source reopening/direct table lookup remains an adequate control. No economy or general handoff sufficiency is inferred.",
+        "AR02 authenticity, creation reliability, integrity beyond the exact supplied bytes, external truth and human/future-community effectiveness remain separate. This is the actually executed finite semantic-usability facet only."
+      ],
+      "status": "ADDRESSED_IN_AUTHOR_DRAFT_PENDING_FINAL_INTEGRATION"
+    },
+    {
+      "id": "PREP-V3-R02",
+      "kind": "C04_SOURCE_PRODUCT_ATTRIBUTION_MISMATCH",
+      "source_path": "/workspace/scratch/7547a8aa813d/work-v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json",
+      "initial_sha256": "d999df00f2eac1c54ad30b1180fe68cff139969e76e009aa972d6f6739f60798",
+      "affected_initial_ids": [
+        "V3A-D020",
+        "V3A-D021"
+      ],
+      "observed": "MDE01/MDE02 source_role names existing C04 occurrence output, while actual_source_product carries default OP08/OP12 tuple/deployment and OP09 uppercase migration. D021 source_premises_preserved describes uppercase renderer.",
+      "native_basis": "Preserved S12-K02 MDE01 distinction map and S12-K04 MDE02 failed pi0/successful pi1 preservation obligation establish available C04 products. No new experiment or status reversal requested.",
+      "status": "PREP_V3_R02_ADDRESSED_IN_AUTHOR_DRAFT_PENDING_FINAL_PACKAGE",
+      "additional_same_adapter_examples": [
+        {
+          "id": "V3A-D025",
+          "role": "ONT02 C05 one-outcome/rejoin",
+          "incorrect_default": "OP06 Sensor/Device models"
+        },
+        {
+          "id": "V3A-D026",
+          "role": "MDE03 C04 lawful role edit to DB02",
+          "incorrect_default": "OP08 bad_put"
+        },
+        {
+          "id": "V3A-D086",
+          "role": "MDE03 C04 lawful role edit to AR04",
+          "incorrect_default": "OP08 bad_put"
+        },
+        {
+          "id": "V3A-D111",
+          "role": "FCA02 C02 typed question",
+          "incorrect_default": "OP02 closure table"
+        },
+        {
+          "id": "V3A-D112",
+          "role": "CMP06 C02 fixed-language unknown/refinement",
+          "incorrect_default": "OP02 closure update"
+        },
+        {
+          "id": "V3A-D022",
+          "role": "CMP01 C04 collision/factorization certificate",
+          "incorrect_default": "New DB05 receiving envelope attributed as source_specific_new_product"
+        }
+      ],
+      "cause": "Source-only default product selection ignores the actual already available S product being received; the missing-producer fallback may attribute the receiver result as source-owned.",
+      "readback": {
+        "path": "/workspace/scratch/7547a8aa813d/work-v3/preparation/RESIDUAL-SOURCE-BINDING-READBACK.json",
+        "sha256": "bf40ff1366121af4d2e80b41f5f5b347815a33d88dcbe3027213f7e6af495323",
+        "readback_at_utc": "2026-12-07T08:03:05.066783+00:00",
+        "corrected_dispositions_sha256": "4e071f7ab3651dbb9c98310468a698dbabf94c56d96ddee18bd9e79710f7b9aa",
+        "all_checks_pass": true
+      }
+    }
+  ],
+  "updated_at_utc": "2026-12-07T07:57:22.708903+00:00"
+}

@@ -1,0 +1,3299 @@
+{
+  "schema": "IMKE-S-v3-qualitative-packet-dispositions",
+  "role": "AUTHOR_BOUNDED_SCIENTIFIC_CONSTRUCTION",
+  "directions": [
+    {
+      "id": "V3Q-D001",
+      "finding": "IMKE-S-V2-QF01-R",
+      "source": "A2:CMP-05",
+      "target": "A1:AR-07",
+      "old_status": "examined_unresolved",
+      "new_status": "material",
+      "before_cell": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-07-CMP-R",
+        "contract_ids": []
+      },
+      "source_native_locator": "A2:data/registry.json#/properties/44",
+      "target_native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/32",
+      "native_receiving_requirement": {
+        "id": "AR-07",
+        "title": "Objective-relative transformation fidelity",
+        "original_statement": "An authentic digital record must retain its original bits.",
+        "evolved_statement": "Preservation may require changed encodings or software environments. A transformation can preserve essential meaning for one objective while losing another; byte fixity and objective-relative informational fidelity must therefore be assessed separately and transformation effects documented.",
+        "bearer": "Source/target instantiations, transformation and preservation objective",
+        "problem": "Technological obsolescence makes unchanged bits unusable; conversion erases required layout, functionality or context.",
+        "failure_mechanism": "Treat any byte change as authenticity failure, or any readable output as complete semantic preservation.",
+        "constructive_mechanism": "Declare required properties, preserve relationships between versions, compare appropriate content/form/behavior, and choose migration, emulation or simpler access copies for the objective.",
+        "inputs": [
+          "Source object",
+          "Transformation or emulated environment",
+          "Required properties",
+          "Receiver knowledge"
+        ],
+        "outputs": [
+          "Derived instantiation with scoped fidelity evidence and stated losses"
+        ],
+        "consumer": "Preserver and later evidential user",
+        "assumptions": [
+          "Essential properties are not chosen merely to guarantee a pass",
+          "Transformation documentation itself remains interpretable"
+        ],
+        "dependencies": [
+          "Objective and representation dependencies",
+          "Suitable comparison instrument"
+        ],
+        "cheap_alternative": "Keep a readable current source and a normal access copy when sufficient; no emulation stack by default.",
+        "benefit": "Maintains useful information through technological change while exposing losses.",
+        "costs": "Conversion/emulation, testing, environment retention, maintenance and residual semantic uncertainty.",
+        "authority_boundary": "Preservation fidelity is not a warrant for original proposition truth or new action.",
+        "criticism": "OAIS informational-property preservation is not alone sufficient to certify all meaning; bit identity is neither necessary nor sufficient for all uses.",
+        "source_ids": [
+          "SRC-AR-05",
+          "SRC-AR-13",
+          "SRC-AR-16"
+        ],
+        "attribute_ids": [
+          "ATTR-AR-04",
+          "ATTR-AR-11",
+          "ATTR-AR-13",
+          "ATTR-AR-14"
+        ],
+        "predicate_ids": [
+          "PRED-AR-07"
+        ],
+        "profile_ids": [
+          "PROFILE-AR-03",
+          "PROFILE-AR-06"
+        ],
+        "cases": [
+          "CASE-AR-05",
+          "CASE-AR-09"
+        ],
+        "open_questions": [
+          "Which behavior or physical form is essential for this research question?"
+        ],
+        "change_reentry": "Changed objective, source, transformation, software environment or property definition requires affected revalidation.",
+        "evidence_strength": "Normative/primary conceptual support and constructive counterexample; no universal migration guarantee.",
+        "disciplines": [
+          "Archival Science"
+        ],
+        "admission_reason": "Distinct scientific mechanism or boundary with a different bearer/criterion or material receiving consequence; preserved even where originating universal hypothesis was rejected.",
+        "retention_status": "RETAINED_SCOPED_CANONICAL_CLAIM",
+        "research_status": "EXAMINED_WITH_DECLARED_LIMITS",
+        "applicability": {
+          "trigger": "A source-to-target transformation is proposed, performed or assessed, or a claim is made that such a transformation preserves objective-relevant properties.",
+          "nontrigger": "No transformation is proposed, performed or assessed and no transformation-fidelity claim is made. A straightforward access-copy transformation remains applicable when its fidelity is assessed, even if it satisfies the objective cheaply.",
+          "adequate_low_burden_realization": "Keep a readable current source and a normal access copy when sufficient; no emulation stack by default.",
+          "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+        },
+        "qualification": {
+          "authorship": "A1 author/coauthor constituent contribution",
+          "independent_review": "PENDING",
+          "target_empirical_evaluation": "NOT_EVALUATED",
+          "novelty": "No established wider-scientific novelty asserted"
+        },
+        "deletion_or_deployment_authorized": false,
+        "record_path": "research/archives/PROPERTY-REGISTER.json"
+      },
+      "carrier": {
+        "existing_request_objects": [
+          "K1_incidence",
+          "DG_basis_and_answers",
+          "CDUB_basis_and_answers",
+          "old_closure_answer_agreement",
+          "CMP01_old_answer_factorization",
+          "u_abc_received_row",
+          "CMP01_changed_answer_factorization"
+        ],
+        "source_root_objects": {
+          "K1_incidence": {
+            "root_id": "K1_incidence",
+            "kind": "author_stipulated_context"
+          },
+          "u_abc_received_row": {
+            "root_id": "u_abc_received_row",
+            "kind": "author_stipulated_context_delta"
+          }
+        }
+      },
+      "interpretation_map": "Identity on the seven native OP14 node IDs, their literal parent edges and the two supplied root IDs/kinds. Count-only is a new S proposed packet; the root sets and kind values come from the actual native source. No occurrence-to-root or world-evidence map is assumed.",
+      "independent_premises": [
+        "The graph edges and node/root kinds have the supplied source semantics.",
+        "The finite symbolic receiver is explicitly given the root-kind dictionary for the positive branch.",
+        "The direct graph is retained as the adequate comparator.",
+        "The chosen root-identity/kind task is explicitly fixed; counts or full derivation paths are distinct questions.",
+        "Missing-dictionary control is an authored withholding, not a historical observation.",
+        "Distinct root IDs or author-stipulated kinds do not establish statistical independence or new empirical evidence."
+      ],
+      "sufficient_cheap_alternative": "Retain the tiny original OP14 DAG and read its two root identities/kinds directly, or use the two-entry root ledger. Count-only is adequate only for the different count question. Packet construction, dictionary custody, interpretation, comparison and later maintenance are costs; no storage, runtime or lifecycle advantage was measured.",
+      "resource_consequences": "Finite bookkeeping and codebook costs are visible; no net lifecycle saving or operational system is established.",
+      "evidence": [
+        "corrections/v3/root/qualitative-packet-inputs.json",
+        "corrections/v3/root/qualitative-packet-results.json"
+      ],
+      "genealogy": "One OP14 genealogy, multiple native partial receiving duties. No additional observation, independent confirmation or wider novelty is counted.",
+      "actual_source_product": {
+        "native_node_ids": [
+          "K1_incidence",
+          "DG_basis_and_answers",
+          "CDUB_basis_and_answers",
+          "old_closure_answer_agreement",
+          "CMP01_old_answer_factorization",
+          "u_abc_received_row",
+          "CMP01_changed_answer_factorization"
+        ],
+        "actual_leaf_dependencies": {
+          "K1_incidence": [
+            "K1_incidence"
+          ],
+          "DG_basis_and_answers": [
+            "K1_incidence"
+          ],
+          "CDUB_basis_and_answers": [
+            "K1_incidence"
+          ],
+          "old_closure_answer_agreement": [
+            "K1_incidence"
+          ],
+          "CMP01_old_answer_factorization": [
+            "K1_incidence"
+          ],
+          "u_abc_received_row": [
+            "u_abc_received_row"
+          ],
+          "CMP01_changed_answer_factorization": [
+            "K1_incidence",
+            "u_abc_received_row"
+          ]
+        },
+        "actual_root_kind_dictionary": {
+          "K1_incidence": {
+            "root_id": "K1_incidence",
+            "kind": "author_stipulated_context"
+          },
+          "u_abc_received_row": {
+            "root_id": "u_abc_received_row",
+            "kind": "author_stipulated_context_delta"
+          }
+        }
+      },
+      "source_role": "Actual premise DAG, root identities, supplied root kinds and leaf-dependency relation; no OP02 numerical closure ownership.",
+      "receiving_operation": "Assess the actual DAG-to-count and DAG-to-root-ID-set packet transformations against the independently fixed significant observation: source-root identities and their supplied kinds. The count-only map has the literal K1/u_abc collision; the root-ID packet with available kind dictionary preserves this observation.",
+      "receiver_output": {
+        "schema": "IMKE-S-v3-qualitative-packet-receiving",
+        "source": "A2:CMP-05 actual OP14 premise DAG/root identities/kinds",
+        "source_outputs": {
+          "native_node_ids": [
+            "K1_incidence",
+            "DG_basis_and_answers",
+            "CDUB_basis_and_answers",
+            "old_closure_answer_agreement",
+            "CMP01_old_answer_factorization",
+            "u_abc_received_row",
+            "CMP01_changed_answer_factorization"
+          ],
+          "actual_leaf_dependencies": {
+            "K1_incidence": [
+              "K1_incidence"
+            ],
+            "DG_basis_and_answers": [
+              "K1_incidence"
+            ],
+            "CDUB_basis_and_answers": [
+              "K1_incidence"
+            ],
+            "old_closure_answer_agreement": [
+              "K1_incidence"
+            ],
+            "CMP01_old_answer_factorization": [
+              "K1_incidence"
+            ],
+            "u_abc_received_row": [
+              "u_abc_received_row"
+            ],
+            "CMP01_changed_answer_factorization": [
+              "K1_incidence",
+              "u_abc_received_row"
+            ]
+          },
+          "actual_root_kind_dictionary": {
+            "K1_incidence": {
+              "root_id": "K1_incidence",
+              "kind": "author_stipulated_context"
+            },
+            "u_abc_received_row": {
+              "root_id": "u_abc_received_row",
+              "kind": "author_stipulated_context_delta"
+            }
+          }
+        },
+        "independently_declared_receiving_task": "For each of the seven named OP14 derivation nodes, recover exactly the source-root identities and their supplied author-stipulated kinds. This is the root-genealogy question already meaningful in CMP05; it is not the numerical closure question or a full derivation-path/physical independence query.",
+        "required_answers": {
+          "K1_incidence": [
+            {
+              "root_id": "K1_incidence",
+              "kind": "author_stipulated_context"
+            }
+          ],
+          "DG_basis_and_answers": [
+            {
+              "root_id": "K1_incidence",
+              "kind": "author_stipulated_context"
+            }
+          ],
+          "CDUB_basis_and_answers": [
+            {
+              "root_id": "K1_incidence",
+              "kind": "author_stipulated_context"
+            }
+          ],
+          "old_closure_answer_agreement": [
+            {
+              "root_id": "K1_incidence",
+              "kind": "author_stipulated_context"
+            }
+          ],
+          "CMP01_old_answer_factorization": [
+            {
+              "root_id": "K1_incidence",
+              "kind": "author_stipulated_context"
+            }
+          ],
+          "u_abc_received_row": [
+            {
+              "root_id": "u_abc_received_row",
+              "kind": "author_stipulated_context_delta"
+            }
+          ],
+          "CMP01_changed_answer_factorization": [
+            {
+              "root_id": "K1_incidence",
+              "kind": "author_stipulated_context"
+            },
+            {
+              "root_id": "u_abc_received_row",
+              "kind": "author_stipulated_context_delta"
+            }
+          ]
+        },
+        "count_only_candidate": {
+          "projection": {
+            "K1_incidence": 1,
+            "DG_basis_and_answers": 1,
+            "CDUB_basis_and_answers": 1,
+            "old_closure_answer_agreement": 1,
+            "CMP01_old_answer_factorization": 1,
+            "u_abc_received_row": 1,
+            "CMP01_changed_answer_factorization": 2
+          },
+          "collision_witnesses": [
+            [
+              "K1_incidence",
+              "u_abc_received_row"
+            ],
+            [
+              "DG_basis_and_answers",
+              "u_abc_received_row"
+            ],
+            [
+              "CDUB_basis_and_answers",
+              "u_abc_received_row"
+            ],
+            [
+              "old_closure_answer_agreement",
+              "u_abc_received_row"
+            ],
+            [
+              "CMP01_old_answer_factorization",
+              "u_abc_received_row"
+            ]
+          ],
+          "verdict": "INSUFFICIENT_FOR_ROOT_IDENTITY_AND_KIND",
+          "adequate_for_the_distinct_count_only_question": true
+        },
+        "root_id_packet": {
+          "projection": {
+            "K1_incidence": [
+              "K1_incidence"
+            ],
+            "DG_basis_and_answers": [
+              "K1_incidence"
+            ],
+            "CDUB_basis_and_answers": [
+              "K1_incidence"
+            ],
+            "old_closure_answer_agreement": [
+              "K1_incidence"
+            ],
+            "CMP01_old_answer_factorization": [
+              "K1_incidence"
+            ],
+            "u_abc_received_row": [
+              "u_abc_received_row"
+            ],
+            "CMP01_changed_answer_factorization": [
+              "K1_incidence",
+              "u_abc_received_row"
+            ]
+          },
+          "available_dictionary": {
+            "K1_incidence": {
+              "root_id": "K1_incidence",
+              "kind": "author_stipulated_context"
+            },
+            "u_abc_received_row": {
+              "root_id": "u_abc_received_row",
+              "kind": "author_stipulated_context_delta"
+            }
+          },
+          "consumed": {
+            "K1_incidence": {
+              "status": "EXACT_FOR_DECLARED_ROOT_ID_AND_KIND_QUESTION",
+              "answer": [
+                {
+                  "root_id": "K1_incidence",
+                  "kind": "author_stipulated_context"
+                }
+              ]
+            },
+            "DG_basis_and_answers": {
+              "status": "EXACT_FOR_DECLARED_ROOT_ID_AND_KIND_QUESTION",
+              "answer": [
+                {
+                  "root_id": "K1_incidence",
+                  "kind": "author_stipulated_context"
+                }
+              ]
+            },
+            "CDUB_basis_and_answers": {
+              "status": "EXACT_FOR_DECLARED_ROOT_ID_AND_KIND_QUESTION",
+              "answer": [
+                {
+                  "root_id": "K1_incidence",
+                  "kind": "author_stipulated_context"
+                }
+              ]
+            },
+            "old_closure_answer_agreement": {
+              "status": "EXACT_FOR_DECLARED_ROOT_ID_AND_KIND_QUESTION",
+              "answer": [
+                {
+                  "root_id": "K1_incidence",
+                  "kind": "author_stipulated_context"
+                }
+              ]
+            },
+            "CMP01_old_answer_factorization": {
+              "status": "EXACT_FOR_DECLARED_ROOT_ID_AND_KIND_QUESTION",
+              "answer": [
+                {
+                  "root_id": "K1_incidence",
+                  "kind": "author_stipulated_context"
+                }
+              ]
+            },
+            "u_abc_received_row": {
+              "status": "EXACT_FOR_DECLARED_ROOT_ID_AND_KIND_QUESTION",
+              "answer": [
+                {
+                  "root_id": "u_abc_received_row",
+                  "kind": "author_stipulated_context_delta"
+                }
+              ]
+            },
+            "CMP01_changed_answer_factorization": {
+              "status": "EXACT_FOR_DECLARED_ROOT_ID_AND_KIND_QUESTION",
+              "answer": [
+                {
+                  "root_id": "K1_incidence",
+                  "kind": "author_stipulated_context"
+                },
+                {
+                  "root_id": "u_abc_received_row",
+                  "kind": "author_stipulated_context_delta"
+                }
+              ]
+            }
+          },
+          "all_declared_answers_preserved": true
+        },
+        "deliberately_unavailable_dictionary_control": {
+          "K1_incidence": {
+            "status": "UNKNOWN_INTERPRETATION_KIND",
+            "received_root_ids": [
+              "K1_incidence"
+            ],
+            "reason": "No kind is inferred from a suggestive root-ID spelling."
+          },
+          "DG_basis_and_answers": {
+            "status": "UNKNOWN_INTERPRETATION_KIND",
+            "received_root_ids": [
+              "K1_incidence"
+            ],
+            "reason": "No kind is inferred from a suggestive root-ID spelling."
+          },
+          "CDUB_basis_and_answers": {
+            "status": "UNKNOWN_INTERPRETATION_KIND",
+            "received_root_ids": [
+              "K1_incidence"
+            ],
+            "reason": "No kind is inferred from a suggestive root-ID spelling."
+          },
+          "old_closure_answer_agreement": {
+            "status": "UNKNOWN_INTERPRETATION_KIND",
+            "received_root_ids": [
+              "K1_incidence"
+            ],
+            "reason": "No kind is inferred from a suggestive root-ID spelling."
+          },
+          "CMP01_old_answer_factorization": {
+            "status": "UNKNOWN_INTERPRETATION_KIND",
+            "received_root_ids": [
+              "K1_incidence"
+            ],
+            "reason": "No kind is inferred from a suggestive root-ID spelling."
+          },
+          "u_abc_received_row": {
+            "status": "UNKNOWN_INTERPRETATION_KIND",
+            "received_root_ids": [
+              "u_abc_received_row"
+            ],
+            "reason": "No kind is inferred from a suggestive root-ID spelling."
+          },
+          "CMP01_changed_answer_factorization": {
+            "status": "UNKNOWN_INTERPRETATION_KIND",
+            "received_root_ids": [
+              "K1_incidence",
+              "u_abc_received_row"
+            ],
+            "reason": "No kind is inferred from a suggestive root-ID spelling."
+          }
+        },
+        "richer_source_observations_not_preserved": {
+          "node_identity_collisions": [
+            [
+              "K1_incidence",
+              "DG_basis_and_answers"
+            ],
+            [
+              "K1_incidence",
+              "CDUB_basis_and_answers"
+            ],
+            [
+              "K1_incidence",
+              "old_closure_answer_agreement"
+            ],
+            [
+              "K1_incidence",
+              "CMP01_old_answer_factorization"
+            ],
+            [
+              "DG_basis_and_answers",
+              "CDUB_basis_and_answers"
+            ],
+            [
+              "DG_basis_and_answers",
+              "old_closure_answer_agreement"
+            ],
+            [
+              "DG_basis_and_answers",
+              "CMP01_old_answer_factorization"
+            ],
+            [
+              "CDUB_basis_and_answers",
+              "old_closure_answer_agreement"
+            ],
+            [
+              "CDUB_basis_and_answers",
+              "CMP01_old_answer_factorization"
+            ],
+            [
+              "old_closure_answer_agreement",
+              "CMP01_old_answer_factorization"
+            ]
+          ],
+          "full_derivation_path": "NOT_PRESERVED_BY_ROOT_SET_ALONE"
+        },
+        "empirical_interpretation": {
+          "independent_empirical_roots": [],
+          "distinct_named_roots_are_independent_measurements": false,
+          "source_root_kinds_preserved": true
+        },
+        "checks": {
+          "native_root_values_match": true,
+          "actual_count_collision": true,
+          "executed_consumer_matches_reference": true,
+          "missing_dictionary_retains_unknown": true,
+          "no_full_graph_recovery_claim": true
+        },
+        "scope": "Authored finite packet/interpretation/fidelity/usability comparison on seven existing derivation-node requests. Missing-dictionary control is an authored withholding control, not an observed historical loss. No OP02 numerical closures, statistical calibration, human comprehension or native deployment is inferred.",
+        "inputs_sha256": "d0fd7403ec8f7d0fb2e1c6a2771e2359f6dda4ae804dd27dffb3d121ee8dde00",
+        "instrument_sha256": "e7652c3d81d80efcc83c7afb78f67007c76a84b6c4819f04b2a4e319d313b151"
+      },
+      "changed_consequence": "Reject count-only as adequate for the declared identity/kind fidelity task; accept only the tested root-ID/kind route at this finite scope. Count-only remains adequate for a different count-only question. Node identity and full derivation path are not preserved by root sets.",
+      "stronger_unresolved": [
+        "No full graph/path/node reconstruction from root sets.",
+        "No external root truth, statistical independence, observed field measurement, human efficacy or native implementation."
+      ],
+      "source_receipts": [
+        {
+          "path": "proposed-public-edition/parents/A2/experiments/composite_receiving/other_ports/results.json",
+          "sha256": "5c47fd1277f8e9026c75805d595573e64f42ac1c5fc83fd7407a6a507eb862e2",
+          "json_pointer": "/constructions/OP14",
+          "value": {
+            "name": "Actual premise lineage received at the external-interpretation boundary",
+            "analytical_dependency_graph": {
+              "K1_incidence": {
+                "kind": "author_stipulated_context",
+                "parents": []
+              },
+              "DG_basis_and_answers": {
+                "kind": "derived",
+                "parents": [
+                  "K1_incidence"
+                ]
+              },
+              "CDUB_basis_and_answers": {
+                "kind": "derived",
+                "parents": [
+                  "K1_incidence"
+                ]
+              },
+              "old_closure_answer_agreement": {
+                "kind": "derived",
+                "parents": [
+                  "DG_basis_and_answers",
+                  "CDUB_basis_and_answers"
+                ]
+              },
+              "CMP01_old_answer_factorization": {
+                "kind": "derived",
+                "parents": [
+                  "old_closure_answer_agreement"
+                ]
+              },
+              "u_abc_received_row": {
+                "kind": "author_stipulated_context_delta",
+                "parents": []
+              },
+              "CMP01_changed_answer_factorization": {
+                "kind": "derived",
+                "parents": [
+                  "K1_incidence",
+                  "u_abc_received_row"
+                ]
+              }
+            },
+            "leaf_dependencies": {
+              "K1_incidence": [
+                "K1_incidence"
+              ],
+              "DG_basis_and_answers": [
+                "K1_incidence"
+              ],
+              "CDUB_basis_and_answers": [
+                "K1_incidence"
+              ],
+              "old_closure_answer_agreement": [
+                "K1_incidence"
+              ],
+              "CMP01_old_answer_factorization": [
+                "K1_incidence"
+              ],
+              "u_abc_received_row": [
+                "u_abc_received_row"
+              ],
+              "CMP01_changed_answer_factorization": [
+                "K1_incidence",
+                "u_abc_received_row"
+              ]
+            },
+            "shared_context_premise": [
+              "K1_incidence"
+            ],
+            "independent_empirical_observation_leaves": [],
+            "receiving_slot": "CMP-01 input: External interpretation if applied",
+            "mathematical_factorization_change": "NONE: the finite theorem and computed fiber verdicts stand",
+            "consequence": "The actual basis/evaluator/factorization outputs reuse K1 and supply no independent empirical observation. They establish the stated finite answer relation; world adequacy remains a distinct premise. The v2 u_abc row adds a stipulated context delta, not a measured field observation.",
+            "limit": "This is a premise-identity ledger, not a statistical independence model or a new inference that all evidence is dependent."
+          }
+        }
+      ],
+      "result_pointer": "corrections/v3/root/qualitative-packet-results.json",
+      "current_integrated_receiving": {
+        "receiving_id": "V3-F0375",
+        "status": "material",
+        "path": "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json",
+        "role": "Final active science; original provisional block/contract IDs are author assembly history."
+      }
+    },
+    {
+      "id": "V3Q-D002",
+      "finding": "IMKE-S-V2-QF01-R",
+      "source": "A1:AR-07",
+      "target": "A2:CMP-05",
+      "old_status": "examined_unresolved",
+      "new_status": "examined_unresolved",
+      "before_cell": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-07-CMP-F",
+        "contract_ids": []
+      },
+      "source_native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/32",
+      "target_native_locator": "A2:data/registry.json#/properties/44",
+      "native_receiving_requirement": {
+        "id": "CMP-05",
+        "disciplines": [
+          "Formal Concept Analysis",
+          "Ontology Engineering",
+          "Model-Based Diagnosis"
+        ],
+        "original_statement": "Agreement between a learned implication, an ontology and its diagnostic model is independent confirmation.",
+        "evolved_statement": "When the layers reuse the same incidence, axiom or oracle, agreement is dependent evidence. A feedback cycle can expose contradictions, but strengthening the external claim requires a new warranted observation or premise whose dependence is recorded.",
+        "bearer": "Evidence and derivation dependencies across context, ontology and diagnostic predictions",
+        "problem": "Re-encoding one assumption can masquerade as repeated independent confirmation.",
+        "failure_mechanism": "Prediction or asserted axiom is fed back as if it were a newly observed incidence.",
+        "mechanism": "Trace premise use; label model predictions separately; ask for a discriminating observation or independently warranted constraint.",
+        "inputs": [
+          "Source/observation identities",
+          "Transform and inference dependencies",
+          "Proposed confirmation"
+        ],
+        "outputs": [
+          "Dependence graph",
+          "Unconfirmed premises",
+          "Candidate new observation"
+        ],
+        "applicability": "Claims of added evidential warrant across representations sharing premises; no statistical independence model is inferred from different tools or conversations.",
+        "trigger": "A model output is proposed as supporting evidence for a premise that generated it",
+        "nontrigger": "A derivation is offered only as a consequence, without extra evidential credit",
+        "cheap_alternative": "Small premise ledger",
+        "assumptions": [
+          "Observation and derived prediction distinguished",
+          "Dependency links are complete for the claimed evidence"
+        ],
+        "profile_ids": [
+          "PROF-CMP-05"
+        ],
+        "attribute_ids": [
+          "ATT-CMP-05"
+        ],
+        "predicate_ids": [
+          "PRED-CMP-05"
+        ],
+        "dependencies": [
+          "FCA-01",
+          "FCA-02",
+          "ONT-02",
+          "ONT-07",
+          "DIA-P05",
+          "DIA-P06"
+        ],
+        "consumer": "A2 composite receiver; later S after independent qualification",
+        "authority_boundary": "Scientific model-relative result. An external effect requires a separate adequacy and authority bridge; neither is a premise of the elementary theorem.",
+        "benefit": "Directs inquiry to what could change the conclusion instead of duplicating representations.",
+        "costs": [
+          "Maintaining premise identities",
+          "Independent evidence can be expensive or unavailable"
+        ],
+        "criticism": "This is a logical/evidential boundary reconstructed from the formal objects, not a measured human debiasing intervention.",
+        "contrary_evidence": [
+          "Reasserting A⇒B into an ontology adds no new example that defeats the EX-C06 counterexample"
+        ],
+        "source_ids": [
+          "SRC-CMP-03",
+          "SRC-CMP-04"
+        ],
+        "evidence_ceiling": "Analytical dependence argument supported by explicit model/observation semantics; no empirical effect estimate",
+        "research_state": "sufficiently_resolved",
+        "disposition": "rejected_universal_retained_boundary",
+        "open_questions": [
+          "OQ-CMP-05"
+        ],
+        "dependency_semantics": "Nonconjunctive scientific receiving/read links; not an AND-gate or proof-premise list. Exact mathematical premises are in the claim and profile; optional composition is specified in configurations.",
+        "typed_dependencies": [
+          {
+            "property_id": "FCA-01",
+            "type": "related_assessment",
+            "obligation": "Consult if the linked mechanism is selected or its semantics change; no universal obligation to instantiate it."
+          },
+          {
+            "property_id": "FCA-02",
+            "type": "related_assessment",
+            "obligation": "Consult if the linked mechanism is selected or its semantics change; no universal obligation to instantiate it."
+          },
+          {
+            "property_id": "ONT-02",
+            "type": "related_assessment",
+            "obligation": "Consult if the linked mechanism is selected or its semantics change; no universal obligation to instantiate it."
+          },
+          {
+            "property_id": "ONT-07",
+            "type": "related_assessment",
+            "obligation": "Consult if the linked mechanism is selected or its semantics change; no universal obligation to instantiate it."
+          },
+          {
+            "property_id": "DIA-P05",
+            "type": "related_assessment",
+            "obligation": "Consult if the linked mechanism is selected or its semantics change; no universal obligation to instantiate it."
+          },
+          {
+            "property_id": "DIA-P06",
+            "type": "related_assessment",
+            "obligation": "Consult if the linked mechanism is selected or its semantics change; no universal obligation to instantiate it."
+          }
+        ],
+        "composite_receiving_convergence": {
+          "subject_id": "IMKE-A2-AUTHOR-20261206-v3",
+          "evidence": "data/composite-receiving-audit.json",
+          "direction_ids": [
+            "CMP-01=>CMP-05",
+            "CMP-05=>CMP-01",
+            "CMP-05=>DIA-P02",
+            "DIA-P02=>CMP-05"
+          ],
+          "scope": "Actual operands and receiving operations in these records. Original disciplinary claims, profiles and source-access ceilings remain; relation status is not a whole-target verdict.",
+          "reverse_rule": "Each reciprocal direction has its own calculation and remaining premises."
+        }
+      },
+      "carrier": {
+        "existing_request_objects": [
+          "K1_incidence",
+          "DG_basis_and_answers",
+          "CDUB_basis_and_answers",
+          "old_closure_answer_agreement",
+          "CMP01_old_answer_factorization",
+          "u_abc_received_row",
+          "CMP01_changed_answer_factorization"
+        ],
+        "source_root_objects": {
+          "K1_incidence": {
+            "root_id": "K1_incidence",
+            "kind": "author_stipulated_context"
+          },
+          "u_abc_received_row": {
+            "root_id": "u_abc_received_row",
+            "kind": "author_stipulated_context_delta"
+          }
+        }
+      },
+      "interpretation_map": "Identity on the seven native OP14 node IDs, their literal parent edges and the two supplied root IDs/kinds. Count-only is a new S proposed packet; the root sets and kind values come from the actual native source. No occurrence-to-root or world-evidence map is assumed.",
+      "independent_premises": [
+        "The graph edges and node/root kinds have the supplied source semantics.",
+        "The finite symbolic receiver is explicitly given the root-kind dictionary for the positive branch.",
+        "The direct graph is retained as the adequate comparator.",
+        "The chosen root-identity/kind task is explicitly fixed; counts or full derivation paths are distinct questions.",
+        "Missing-dictionary control is an authored withholding, not a historical observation.",
+        "Distinct root IDs or author-stipulated kinds do not establish statistical independence or new empirical evidence."
+      ],
+      "sufficient_cheap_alternative": "Retain the tiny original OP14 DAG and read its two root identities/kinds directly, or use the two-entry root ledger. Count-only is adequate only for the different count question. Packet construction, dictionary custody, interpretation, comparison and later maintenance are costs; no storage, runtime or lifecycle advantage was measured.",
+      "resource_consequences": "Finite bookkeeping and codebook costs are visible; no net lifecycle saving or operational system is established.",
+      "evidence": [
+        "corrections/v3/root/qualitative-packet-inputs.json",
+        "corrections/v3/root/qualitative-packet-results.json"
+      ],
+      "genealogy": "One OP14 genealogy, multiple native partial receiving duties. No additional observation, independent confirmation or wider novelty is counted.",
+      "actual_source_product": {
+        "native_outputs": [
+          "Derived instantiation with scoped fidelity evidence and stated losses"
+        ],
+        "native_mechanism": "Declare required properties, preserve relationships between versions, compare appropriate content/form/behavior, and choose migration, emulation or simpler access copies for the objective.",
+        "complete_native_source": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/32"
+      },
+      "source_role": "Independently inherited A1 criterion/source construction, distinguished from the new receiving result derived from CMP05.",
+      "receiving_operation": "Compare the available A1 source-owned product with the actual CMP05 premise-root receiving role; distinguish it from the result of the forward OP14 packet test.",
+      "receiver_output": "NO_ADDITIONAL_INDEPENDENT_REVERSE_PRODUCT_ESTABLISHED_ON_THIS_CARRIER",
+      "changed_consequence": "The native significant-property/fidelity criterion and existing occurrence-role preservation witness are acknowledged. They are not new OP14 premise/event identities. In this construction the AR07 result is the receiver assessment computed from CMP05’s own DAG; returning that same assessment to CMP05 would repeat it. No distinct source-owned fidelity criterion has been mapped to a separately claimed OP14 derivation beyond this already fixed root question.",
+      "stopping": "The native significant-property/fidelity criterion and existing occurrence-role preservation witness are acknowledged. They are not new OP14 premise/event identities. In this construction the AR07 result is the receiver assessment computed from CMP05’s own DAG; returning that same assessment to CMP05 would repeat it. No distinct source-owned fidelity criterion has been mapped to a separately claimed OP14 derivation beyond this already fixed root question.",
+      "stronger_unresolved": [
+        "The native significant-property/fidelity criterion and existing occurrence-role preservation witness are acknowledged. They are not new OP14 premise/event identities. In this construction the AR07 result is the receiver assessment computed from CMP05’s own DAG; returning that same assessment to CMP05 would repeat it. No distinct source-owned fidelity criterion has been mapped to a separately claimed OP14 derivation beyond this already fixed root question."
+      ],
+      "current_integrated_receiving": {
+        "receiving_id": "V3-F0042",
+        "status": "examined_unresolved",
+        "path": "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json",
+        "role": "Final active science; original provisional block/contract IDs are author assembly history."
+      }
+    },
+    {
+      "id": "V3Q-D003",
+      "finding": "IMKE-S-V2-QF01-R",
+      "source": "A2:CMP-05",
+      "target": "A1:AR-06",
+      "old_status": "examined_unresolved",
+      "new_status": "material",
+      "before_cell": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-06-CMP-R",
+        "contract_ids": []
+      },
+      "source_native_locator": "A2:data/registry.json#/properties/44",
+      "target_native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/31",
+      "native_receiving_requirement": {
+        "id": "AR-06",
+        "title": "Community/objective-relative interpretation dependencies",
+        "original_statement": "Preserve data and sufficient metadata so anyone can understand it later.",
+        "evolved_statement": "Intelligibility depends on the information objective, representation information and the knowledge available to a specified receiving community. Dependencies may include schemas, units, software and learned practices. Sufficient support for one community/time may fail for another, and no finite metadata checklist guarantees all tacit knowledge or future uses.",
+        "bearer": "Data plus representation dependencies, receiving community and stated objective",
+        "problem": "Byte-perfect artifacts become undecodable or semantically ambiguous after contextual knowledge disappears.",
+        "failure_mechanism": "Fixity substitutes for meaning; an unnamed expert or missing codebook carries an undisclosed dependency; unfamiliar users receive a summary calibrated to its author.",
+        "constructive_mechanism": "Identify required interpretation steps and recoverable dependencies; assess the receiver's relevant knowledge and preserve/refer to missing support as economically as possible.",
+        "inputs": [
+          "Data object",
+          "Question/objective",
+          "Community knowledge profile",
+          "Representation information and external dependencies"
+        ],
+        "outputs": [
+          "Bounded intelligibility basis and unresolved dependencies"
+        ],
+        "consumer": "Future designated community or unfamiliar current reviewer",
+        "assumptions": [
+          "Objective is specific enough to test",
+          "Community assumptions are explicit and revisable",
+          "Some knowledge can be external and accessible"
+        ],
+        "dependencies": [
+          "Versioned schemas/codebooks/rules",
+          "Maintenance responsibility"
+        ],
+        "cheap_alternative": "Where current community knowledge already suffices, no additional representation information is needed; point to maintained existing documentation.",
+        "benefit": "Enables meaningful reuse and targets documentation to actual gaps.",
+        "costs": "Context production, dependency maintenance, user assessment and drift monitoring; tacit transfer may require teaching/practice.",
+        "authority_boundary": "Meaning recovery does not establish correctness, authenticity or permission.",
+        "criticism": "OAIS is a normative model; independent understandability is objective/community-relative, not a guarantee for every future person. More metadata can remain circular or unintelligible.",
+        "source_ids": [
+          "SRC-AR-05",
+          "SRC-AR-13",
+          "SRC-AR-19"
+        ],
+        "attribute_ids": [
+          "ATTR-AR-11",
+          "ATTR-AR-12",
+          "ATTR-AR-13",
+          "ATTR-AR-16",
+          "ATTR-AR-17"
+        ],
+        "predicate_ids": [
+          "PRED-AR-06",
+          "PRED-AR-10"
+        ],
+        "profile_ids": [
+          "PROFILE-AR-02",
+          "PROFILE-AR-03"
+        ],
+        "cases": [
+          "CASE-AR-04",
+          "CASE-AR-06",
+          "CASE-AR-08"
+        ],
+        "open_questions": [
+          "Which practical tacit capabilities can be taught or represented at acceptable cost?",
+          "What receiver study adequately tests the intended preservation objective?"
+        ],
+        "change_reentry": "New receiver/objective, disappearing dependency or knowledge drift reopens sufficiency.",
+        "evidence_strength": "Current OAIS and authenticity-framework concepts; analytical ambiguity witness, no universal human comprehension result.",
+        "disciplines": [
+          "Archival Science"
+        ],
+        "admission_reason": "Distinct scientific mechanism or boundary with a different bearer/criterion or material receiving consequence; preserved even where originating universal hypothesis was rejected.",
+        "retention_status": "RETAINED_SCOPED_CANONICAL_CLAIM",
+        "research_status": "EXAMINED_WITH_DECLARED_LIMITS",
+        "applicability": {
+          "trigger": "The task requires a specified receiver or community to recover semantic meaning from an artifact for a declared objective, whether or not additional explanation is needed.",
+          "nontrigger": "No semantic interpretation or intelligibility claim is made for a receiver/objective, as in a solely byte-level copy/comparison task whose meaning is demonstrably immaterial. A knowledgeable receiver and already sufficient representation information can satisfy the active criterion without additional metadata; that is not INAPPLICABLE.",
+          "adequate_low_burden_realization": "Where current community knowledge already suffices, no additional representation information is needed; point to maintained existing documentation.",
+          "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+        },
+        "qualification": {
+          "authorship": "A1 author/coauthor constituent contribution",
+          "independent_review": "PENDING",
+          "target_empirical_evaluation": "NOT_EVALUATED",
+          "novelty": "No established wider-scientific novelty asserted"
+        },
+        "deletion_or_deployment_authorized": false,
+        "record_path": "research/archives/PROPERTY-REGISTER.json"
+      },
+      "carrier": {
+        "existing_request_objects": [
+          "K1_incidence",
+          "DG_basis_and_answers",
+          "CDUB_basis_and_answers",
+          "old_closure_answer_agreement",
+          "CMP01_old_answer_factorization",
+          "u_abc_received_row",
+          "CMP01_changed_answer_factorization"
+        ],
+        "source_root_objects": {
+          "K1_incidence": {
+            "root_id": "K1_incidence",
+            "kind": "author_stipulated_context"
+          },
+          "u_abc_received_row": {
+            "root_id": "u_abc_received_row",
+            "kind": "author_stipulated_context_delta"
+          }
+        }
+      },
+      "interpretation_map": "Identity on the seven native OP14 node IDs, their literal parent edges and the two supplied root IDs/kinds. Count-only is a new S proposed packet; the root sets and kind values come from the actual native source. No occurrence-to-root or world-evidence map is assumed.",
+      "independent_premises": [
+        "The graph edges and node/root kinds have the supplied source semantics.",
+        "The finite symbolic receiver is explicitly given the root-kind dictionary for the positive branch.",
+        "The direct graph is retained as the adequate comparator.",
+        "The chosen root-identity/kind task is explicitly fixed; counts or full derivation paths are distinct questions.",
+        "Missing-dictionary control is an authored withholding, not a historical observation.",
+        "Distinct root IDs or author-stipulated kinds do not establish statistical independence or new empirical evidence."
+      ],
+      "sufficient_cheap_alternative": "Retain the tiny original OP14 DAG and read its two root identities/kinds directly, or use the two-entry root ledger. Count-only is adequate only for the different count question. Packet construction, dictionary custody, interpretation, comparison and later maintenance are costs; no storage, runtime or lifecycle advantage was measured.",
+      "resource_consequences": "Finite bookkeeping and codebook costs are visible; no net lifecycle saving or operational system is established.",
+      "evidence": [
+        "corrections/v3/root/qualitative-packet-inputs.json",
+        "corrections/v3/root/qualitative-packet-results.json"
+      ],
+      "genealogy": "One OP14 genealogy, multiple native partial receiving duties. No additional observation, independent confirmation or wider novelty is counted.",
+      "actual_source_product": {
+        "native_node_ids": [
+          "K1_incidence",
+          "DG_basis_and_answers",
+          "CDUB_basis_and_answers",
+          "old_closure_answer_agreement",
+          "CMP01_old_answer_factorization",
+          "u_abc_received_row",
+          "CMP01_changed_answer_factorization"
+        ],
+        "actual_leaf_dependencies": {
+          "K1_incidence": [
+            "K1_incidence"
+          ],
+          "DG_basis_and_answers": [
+            "K1_incidence"
+          ],
+          "CDUB_basis_and_answers": [
+            "K1_incidence"
+          ],
+          "old_closure_answer_agreement": [
+            "K1_incidence"
+          ],
+          "CMP01_old_answer_factorization": [
+            "K1_incidence"
+          ],
+          "u_abc_received_row": [
+            "u_abc_received_row"
+          ],
+          "CMP01_changed_answer_factorization": [
+            "K1_incidence",
+            "u_abc_received_row"
+          ]
+        },
+        "actual_root_kind_dictionary": {
+          "K1_incidence": {
+            "root_id": "K1_incidence",
+            "kind": "author_stipulated_context"
+          },
+          "u_abc_received_row": {
+            "root_id": "u_abc_received_row",
+            "kind": "author_stipulated_context_delta"
+          }
+        }
+      },
+      "source_role": "Actual premise DAG, root identities, supplied root kinds and leaf-dependency relation; no OP02 numerical closure ownership.",
+      "receiving_operation": "Supply the actual root-ID packet and the explicit two-entry kind dictionary taken from OP14. Interpret each root as its native author-stipulated kind. In the authored withheld-dictionary control, retain readable root IDs but return UNKNOWN for their kinds instead of guessing from their spelling.",
+      "receiver_output": {
+        "schema": "IMKE-S-v3-qualitative-packet-receiving",
+        "source": "A2:CMP-05 actual OP14 premise DAG/root identities/kinds",
+        "source_outputs": {
+          "native_node_ids": [
+            "K1_incidence",
+            "DG_basis_and_answers",
+            "CDUB_basis_and_answers",
+            "old_closure_answer_agreement",
+            "CMP01_old_answer_factorization",
+            "u_abc_received_row",
+            "CMP01_changed_answer_factorization"
+          ],
+          "actual_leaf_dependencies": {
+            "K1_incidence": [
+              "K1_incidence"
+            ],
+            "DG_basis_and_answers": [
+              "K1_incidence"
+            ],
+            "CDUB_basis_and_answers": [
+              "K1_incidence"
+            ],
+            "old_closure_answer_agreement": [
+              "K1_incidence"
+            ],
+            "CMP01_old_answer_factorization": [
+              "K1_incidence"
+            ],
+            "u_abc_received_row": [
+              "u_abc_received_row"
+            ],
+            "CMP01_changed_answer_factorization": [
+              "K1_incidence",
+              "u_abc_received_row"
+            ]
+          },
+          "actual_root_kind_dictionary": {
+            "K1_incidence": {
+              "root_id": "K1_incidence",
+              "kind": "author_stipulated_context"
+            },
+            "u_abc_received_row": {
+              "root_id": "u_abc_received_row",
+              "kind": "author_stipulated_context_delta"
+            }
+          }
+        },
+        "independently_declared_receiving_task": "For each of the seven named OP14 derivation nodes, recover exactly the source-root identities and their supplied author-stipulated kinds. This is the root-genealogy question already meaningful in CMP05; it is not the numerical closure question or a full derivation-path/physical independence query.",
+        "required_answers": {
+          "K1_incidence": [
+            {
+              "root_id": "K1_incidence",
+              "kind": "author_stipulated_context"
+            }
+          ],
+          "DG_basis_and_answers": [
+            {
+              "root_id": "K1_incidence",
+              "kind": "author_stipulated_context"
+            }
+          ],
+          "CDUB_basis_and_answers": [
+            {
+              "root_id": "K1_incidence",
+              "kind": "author_stipulated_context"
+            }
+          ],
+          "old_closure_answer_agreement": [
+            {
+              "root_id": "K1_incidence",
+              "kind": "author_stipulated_context"
+            }
+          ],
+          "CMP01_old_answer_factorization": [
+            {
+              "root_id": "K1_incidence",
+              "kind": "author_stipulated_context"
+            }
+          ],
+          "u_abc_received_row": [
+            {
+              "root_id": "u_abc_received_row",
+              "kind": "author_stipulated_context_delta"
+            }
+          ],
+          "CMP01_changed_answer_factorization": [
+            {
+              "root_id": "K1_incidence",
+              "kind": "author_stipulated_context"
+            },
+            {
+              "root_id": "u_abc_received_row",
+              "kind": "author_stipulated_context_delta"
+            }
+          ]
+        },
+        "count_only_candidate": {
+          "projection": {
+            "K1_incidence": 1,
+            "DG_basis_and_answers": 1,
+            "CDUB_basis_and_answers": 1,
+            "old_closure_answer_agreement": 1,
+            "CMP01_old_answer_factorization": 1,
+            "u_abc_received_row": 1,
+            "CMP01_changed_answer_factorization": 2
+          },
+          "collision_witnesses": [
+            [
+              "K1_incidence",
+              "u_abc_received_row"
+            ],
+            [
+              "DG_basis_and_answers",
+              "u_abc_received_row"
+            ],
+            [
+              "CDUB_basis_and_answers",
+              "u_abc_received_row"
+            ],
+            [
+              "old_closure_answer_agreement",
+              "u_abc_received_row"
+            ],
+            [
+              "CMP01_old_answer_factorization",
+              "u_abc_received_row"
+            ]
+          ],
+          "verdict": "INSUFFICIENT_FOR_ROOT_IDENTITY_AND_KIND",
+          "adequate_for_the_distinct_count_only_question": true
+        },
+        "root_id_packet": {
+          "projection": {
+            "K1_incidence": [
+              "K1_incidence"
+            ],
+            "DG_basis_and_answers": [
+              "K1_incidence"
+            ],
+            "CDUB_basis_and_answers": [
+              "K1_incidence"
+            ],
+            "old_closure_answer_agreement": [
+              "K1_incidence"
+            ],
+            "CMP01_old_answer_factorization": [
+              "K1_incidence"
+            ],
+            "u_abc_received_row": [
+              "u_abc_received_row"
+            ],
+            "CMP01_changed_answer_factorization": [
+              "K1_incidence",
+              "u_abc_received_row"
+            ]
+          },
+          "available_dictionary": {
+            "K1_incidence": {
+              "root_id": "K1_incidence",
+              "kind": "author_stipulated_context"
+            },
+            "u_abc_received_row": {
+              "root_id": "u_abc_received_row",
+              "kind": "author_stipulated_context_delta"
+            }
+          },
+          "consumed": {
+            "K1_incidence": {
+              "status": "EXACT_FOR_DECLARED_ROOT_ID_AND_KIND_QUESTION",
+              "answer": [
+                {
+                  "root_id": "K1_incidence",
+                  "kind": "author_stipulated_context"
+                }
+              ]
+            },
+            "DG_basis_and_answers": {
+              "status": "EXACT_FOR_DECLARED_ROOT_ID_AND_KIND_QUESTION",
+              "answer": [
+                {
+                  "root_id": "K1_incidence",
+                  "kind": "author_stipulated_context"
+                }
+              ]
+            },
+            "CDUB_basis_and_answers": {
+              "status": "EXACT_FOR_DECLARED_ROOT_ID_AND_KIND_QUESTION",
+              "answer": [
+                {
+                  "root_id": "K1_incidence",
+                  "kind": "author_stipulated_context"
+                }
+              ]
+            },
+            "old_closure_answer_agreement": {
+              "status": "EXACT_FOR_DECLARED_ROOT_ID_AND_KIND_QUESTION",
+              "answer": [
+                {
+                  "root_id": "K1_incidence",
+                  "kind": "author_stipulated_context"
+                }
+              ]
+            },
+            "CMP01_old_answer_factorization": {
+              "status": "EXACT_FOR_DECLARED_ROOT_ID_AND_KIND_QUESTION",
+              "answer": [
+                {
+                  "root_id": "K1_incidence",
+                  "kind": "author_stipulated_context"
+                }
+              ]
+            },
+            "u_abc_received_row": {
+              "status": "EXACT_FOR_DECLARED_ROOT_ID_AND_KIND_QUESTION",
+              "answer": [
+                {
+                  "root_id": "u_abc_received_row",
+                  "kind": "author_stipulated_context_delta"
+                }
+              ]
+            },
+            "CMP01_changed_answer_factorization": {
+              "status": "EXACT_FOR_DECLARED_ROOT_ID_AND_KIND_QUESTION",
+              "answer": [
+                {
+                  "root_id": "K1_incidence",
+                  "kind": "author_stipulated_context"
+                },
+                {
+                  "root_id": "u_abc_received_row",
+                  "kind": "author_stipulated_context_delta"
+                }
+              ]
+            }
+          },
+          "all_declared_answers_preserved": true
+        },
+        "deliberately_unavailable_dictionary_control": {
+          "K1_incidence": {
+            "status": "UNKNOWN_INTERPRETATION_KIND",
+            "received_root_ids": [
+              "K1_incidence"
+            ],
+            "reason": "No kind is inferred from a suggestive root-ID spelling."
+          },
+          "DG_basis_and_answers": {
+            "status": "UNKNOWN_INTERPRETATION_KIND",
+            "received_root_ids": [
+              "K1_incidence"
+            ],
+            "reason": "No kind is inferred from a suggestive root-ID spelling."
+          },
+          "CDUB_basis_and_answers": {
+            "status": "UNKNOWN_INTERPRETATION_KIND",
+            "received_root_ids": [
+              "K1_incidence"
+            ],
+            "reason": "No kind is inferred from a suggestive root-ID spelling."
+          },
+          "old_closure_answer_agreement": {
+            "status": "UNKNOWN_INTERPRETATION_KIND",
+            "received_root_ids": [
+              "K1_incidence"
+            ],
+            "reason": "No kind is inferred from a suggestive root-ID spelling."
+          },
+          "CMP01_old_answer_factorization": {
+            "status": "UNKNOWN_INTERPRETATION_KIND",
+            "received_root_ids": [
+              "K1_incidence"
+            ],
+            "reason": "No kind is inferred from a suggestive root-ID spelling."
+          },
+          "u_abc_received_row": {
+            "status": "UNKNOWN_INTERPRETATION_KIND",
+            "received_root_ids": [
+              "u_abc_received_row"
+            ],
+            "reason": "No kind is inferred from a suggestive root-ID spelling."
+          },
+          "CMP01_changed_answer_factorization": {
+            "status": "UNKNOWN_INTERPRETATION_KIND",
+            "received_root_ids": [
+              "K1_incidence",
+              "u_abc_received_row"
+            ],
+            "reason": "No kind is inferred from a suggestive root-ID spelling."
+          }
+        },
+        "richer_source_observations_not_preserved": {
+          "node_identity_collisions": [
+            [
+              "K1_incidence",
+              "DG_basis_and_answers"
+            ],
+            [
+              "K1_incidence",
+              "CDUB_basis_and_answers"
+            ],
+            [
+              "K1_incidence",
+              "old_closure_answer_agreement"
+            ],
+            [
+              "K1_incidence",
+              "CMP01_old_answer_factorization"
+            ],
+            [
+              "DG_basis_and_answers",
+              "CDUB_basis_and_answers"
+            ],
+            [
+              "DG_basis_and_answers",
+              "old_closure_answer_agreement"
+            ],
+            [
+              "DG_basis_and_answers",
+              "CMP01_old_answer_factorization"
+            ],
+            [
+              "CDUB_basis_and_answers",
+              "old_closure_answer_agreement"
+            ],
+            [
+              "CDUB_basis_and_answers",
+              "CMP01_old_answer_factorization"
+            ],
+            [
+              "old_closure_answer_agreement",
+              "CMP01_old_answer_factorization"
+            ]
+          ],
+          "full_derivation_path": "NOT_PRESERVED_BY_ROOT_SET_ALONE"
+        },
+        "empirical_interpretation": {
+          "independent_empirical_roots": [],
+          "distinct_named_roots_are_independent_measurements": false,
+          "source_root_kinds_preserved": true
+        },
+        "checks": {
+          "native_root_values_match": true,
+          "actual_count_collision": true,
+          "executed_consumer_matches_reference": true,
+          "missing_dictionary_retains_unknown": true,
+          "no_full_graph_recovery_claim": true
+        },
+        "scope": "Authored finite packet/interpretation/fidelity/usability comparison on seven existing derivation-node requests. Missing-dictionary control is an authored withholding control, not an observed historical loss. No OP02 numerical closures, statistical calibration, human comprehension or native deployment is inferred.",
+        "inputs_sha256": "d0fd7403ec8f7d0fb2e1c6a2771e2359f6dda4ae804dd27dffb3d121ee8dde00",
+        "instrument_sha256": "e7652c3d81d80efcc83c7afb78f67007c76a84b6c4819f04b2a4e319d313b151"
+      },
+      "changed_consequence": "An actual available interpretation resource changes the kind answer while the same root IDs remain available. This partial interpretation consequence does not demand human-community knowledge, full graph recovery or external factual warrant.",
+      "stronger_unresolved": [
+        "No full graph/path/node reconstruction from root sets.",
+        "No external root truth, statistical independence, observed field measurement, human efficacy or native implementation."
+      ],
+      "source_receipts": [
+        {
+          "path": "proposed-public-edition/parents/A2/experiments/composite_receiving/other_ports/results.json",
+          "sha256": "5c47fd1277f8e9026c75805d595573e64f42ac1c5fc83fd7407a6a507eb862e2",
+          "json_pointer": "/constructions/OP14",
+          "value": {
+            "name": "Actual premise lineage received at the external-interpretation boundary",
+            "analytical_dependency_graph": {
+              "K1_incidence": {
+                "kind": "author_stipulated_context",
+                "parents": []
+              },
+              "DG_basis_and_answers": {
+                "kind": "derived",
+                "parents": [
+                  "K1_incidence"
+                ]
+              },
+              "CDUB_basis_and_answers": {
+                "kind": "derived",
+                "parents": [
+                  "K1_incidence"
+                ]
+              },
+              "old_closure_answer_agreement": {
+                "kind": "derived",
+                "parents": [
+                  "DG_basis_and_answers",
+                  "CDUB_basis_and_answers"
+                ]
+              },
+              "CMP01_old_answer_factorization": {
+                "kind": "derived",
+                "parents": [
+                  "old_closure_answer_agreement"
+                ]
+              },
+              "u_abc_received_row": {
+                "kind": "author_stipulated_context_delta",
+                "parents": []
+              },
+              "CMP01_changed_answer_factorization": {
+                "kind": "derived",
+                "parents": [
+                  "K1_incidence",
+                  "u_abc_received_row"
+                ]
+              }
+            },
+            "leaf_dependencies": {
+              "K1_incidence": [
+                "K1_incidence"
+              ],
+              "DG_basis_and_answers": [
+                "K1_incidence"
+              ],
+              "CDUB_basis_and_answers": [
+                "K1_incidence"
+              ],
+              "old_closure_answer_agreement": [
+                "K1_incidence"
+              ],
+              "CMP01_old_answer_factorization": [
+                "K1_incidence"
+              ],
+              "u_abc_received_row": [
+                "u_abc_received_row"
+              ],
+              "CMP01_changed_answer_factorization": [
+                "K1_incidence",
+                "u_abc_received_row"
+              ]
+            },
+            "shared_context_premise": [
+              "K1_incidence"
+            ],
+            "independent_empirical_observation_leaves": [],
+            "receiving_slot": "CMP-01 input: External interpretation if applied",
+            "mathematical_factorization_change": "NONE: the finite theorem and computed fiber verdicts stand",
+            "consequence": "The actual basis/evaluator/factorization outputs reuse K1 and supply no independent empirical observation. They establish the stated finite answer relation; world adequacy remains a distinct premise. The v2 u_abc row adds a stipulated context delta, not a measured field observation.",
+            "limit": "This is a premise-identity ledger, not a statistical independence model or a new inference that all evidence is dependent."
+          }
+        }
+      ],
+      "result_pointer": "corrections/v3/root/qualitative-packet-results.json",
+      "current_integrated_receiving": {
+        "receiving_id": "V3-F0374",
+        "status": "material",
+        "path": "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json",
+        "role": "Final active science; original provisional block/contract IDs are author assembly history."
+      }
+    },
+    {
+      "id": "V3Q-D004",
+      "finding": "IMKE-S-V2-QF01-R",
+      "source": "A1:AR-06",
+      "target": "A2:CMP-05",
+      "old_status": "examined_unresolved",
+      "new_status": "examined_unresolved",
+      "before_cell": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-06-CMP-F",
+        "contract_ids": []
+      },
+      "source_native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/31",
+      "target_native_locator": "A2:data/registry.json#/properties/44",
+      "native_receiving_requirement": {
+        "id": "CMP-05",
+        "disciplines": [
+          "Formal Concept Analysis",
+          "Ontology Engineering",
+          "Model-Based Diagnosis"
+        ],
+        "original_statement": "Agreement between a learned implication, an ontology and its diagnostic model is independent confirmation.",
+        "evolved_statement": "When the layers reuse the same incidence, axiom or oracle, agreement is dependent evidence. A feedback cycle can expose contradictions, but strengthening the external claim requires a new warranted observation or premise whose dependence is recorded.",
+        "bearer": "Evidence and derivation dependencies across context, ontology and diagnostic predictions",
+        "problem": "Re-encoding one assumption can masquerade as repeated independent confirmation.",
+        "failure_mechanism": "Prediction or asserted axiom is fed back as if it were a newly observed incidence.",
+        "mechanism": "Trace premise use; label model predictions separately; ask for a discriminating observation or independently warranted constraint.",
+        "inputs": [
+          "Source/observation identities",
+          "Transform and inference dependencies",
+          "Proposed confirmation"
+        ],
+        "outputs": [
+          "Dependence graph",
+          "Unconfirmed premises",
+          "Candidate new observation"
+        ],
+        "applicability": "Claims of added evidential warrant across representations sharing premises; no statistical independence model is inferred from different tools or conversations.",
+        "trigger": "A model output is proposed as supporting evidence for a premise that generated it",
+        "nontrigger": "A derivation is offered only as a consequence, without extra evidential credit",
+        "cheap_alternative": "Small premise ledger",
+        "assumptions": [
+          "Observation and derived prediction distinguished",
+          "Dependency links are complete for the claimed evidence"
+        ],
+        "profile_ids": [
+          "PROF-CMP-05"
+        ],
+        "attribute_ids": [
+          "ATT-CMP-05"
+        ],
+        "predicate_ids": [
+          "PRED-CMP-05"
+        ],
+        "dependencies": [
+          "FCA-01",
+          "FCA-02",
+          "ONT-02",
+          "ONT-07",
+          "DIA-P05",
+          "DIA-P06"
+        ],
+        "consumer": "A2 composite receiver; later S after independent qualification",
+        "authority_boundary": "Scientific model-relative result. An external effect requires a separate adequacy and authority bridge; neither is a premise of the elementary theorem.",
+        "benefit": "Directs inquiry to what could change the conclusion instead of duplicating representations.",
+        "costs": [
+          "Maintaining premise identities",
+          "Independent evidence can be expensive or unavailable"
+        ],
+        "criticism": "This is a logical/evidential boundary reconstructed from the formal objects, not a measured human debiasing intervention.",
+        "contrary_evidence": [
+          "Reasserting A⇒B into an ontology adds no new example that defeats the EX-C06 counterexample"
+        ],
+        "source_ids": [
+          "SRC-CMP-03",
+          "SRC-CMP-04"
+        ],
+        "evidence_ceiling": "Analytical dependence argument supported by explicit model/observation semantics; no empirical effect estimate",
+        "research_state": "sufficiently_resolved",
+        "disposition": "rejected_universal_retained_boundary",
+        "open_questions": [
+          "OQ-CMP-05"
+        ],
+        "dependency_semantics": "Nonconjunctive scientific receiving/read links; not an AND-gate or proof-premise list. Exact mathematical premises are in the claim and profile; optional composition is specified in configurations.",
+        "typed_dependencies": [
+          {
+            "property_id": "FCA-01",
+            "type": "related_assessment",
+            "obligation": "Consult if the linked mechanism is selected or its semantics change; no universal obligation to instantiate it."
+          },
+          {
+            "property_id": "FCA-02",
+            "type": "related_assessment",
+            "obligation": "Consult if the linked mechanism is selected or its semantics change; no universal obligation to instantiate it."
+          },
+          {
+            "property_id": "ONT-02",
+            "type": "related_assessment",
+            "obligation": "Consult if the linked mechanism is selected or its semantics change; no universal obligation to instantiate it."
+          },
+          {
+            "property_id": "ONT-07",
+            "type": "related_assessment",
+            "obligation": "Consult if the linked mechanism is selected or its semantics change; no universal obligation to instantiate it."
+          },
+          {
+            "property_id": "DIA-P05",
+            "type": "related_assessment",
+            "obligation": "Consult if the linked mechanism is selected or its semantics change; no universal obligation to instantiate it."
+          },
+          {
+            "property_id": "DIA-P06",
+            "type": "related_assessment",
+            "obligation": "Consult if the linked mechanism is selected or its semantics change; no universal obligation to instantiate it."
+          }
+        ],
+        "composite_receiving_convergence": {
+          "subject_id": "IMKE-A2-AUTHOR-20261206-v3",
+          "evidence": "data/composite-receiving-audit.json",
+          "direction_ids": [
+            "CMP-01=>CMP-05",
+            "CMP-05=>CMP-01",
+            "CMP-05=>DIA-P02",
+            "DIA-P02=>CMP-05"
+          ],
+          "scope": "Actual operands and receiving operations in these records. Original disciplinary claims, profiles and source-access ceilings remain; relation status is not a whole-target verdict.",
+          "reverse_rule": "Each reciprocal direction has its own calculation and remaining premises."
+        }
+      },
+      "carrier": {
+        "existing_request_objects": [
+          "K1_incidence",
+          "DG_basis_and_answers",
+          "CDUB_basis_and_answers",
+          "old_closure_answer_agreement",
+          "CMP01_old_answer_factorization",
+          "u_abc_received_row",
+          "CMP01_changed_answer_factorization"
+        ],
+        "source_root_objects": {
+          "K1_incidence": {
+            "root_id": "K1_incidence",
+            "kind": "author_stipulated_context"
+          },
+          "u_abc_received_row": {
+            "root_id": "u_abc_received_row",
+            "kind": "author_stipulated_context_delta"
+          }
+        }
+      },
+      "interpretation_map": "Identity on the seven native OP14 node IDs, their literal parent edges and the two supplied root IDs/kinds. Count-only is a new S proposed packet; the root sets and kind values come from the actual native source. No occurrence-to-root or world-evidence map is assumed.",
+      "independent_premises": [
+        "The graph edges and node/root kinds have the supplied source semantics.",
+        "The finite symbolic receiver is explicitly given the root-kind dictionary for the positive branch.",
+        "The direct graph is retained as the adequate comparator.",
+        "The chosen root-identity/kind task is explicitly fixed; counts or full derivation paths are distinct questions.",
+        "Missing-dictionary control is an authored withholding, not a historical observation.",
+        "Distinct root IDs or author-stipulated kinds do not establish statistical independence or new empirical evidence."
+      ],
+      "sufficient_cheap_alternative": "Retain the tiny original OP14 DAG and read its two root identities/kinds directly, or use the two-entry root ledger. Count-only is adequate only for the different count question. Packet construction, dictionary custody, interpretation, comparison and later maintenance are costs; no storage, runtime or lifecycle advantage was measured.",
+      "resource_consequences": "Finite bookkeeping and codebook costs are visible; no net lifecycle saving or operational system is established.",
+      "evidence": [
+        "corrections/v3/root/qualitative-packet-inputs.json",
+        "corrections/v3/root/qualitative-packet-results.json"
+      ],
+      "genealogy": "One OP14 genealogy, multiple native partial receiving duties. No additional observation, independent confirmation or wider novelty is counted.",
+      "actual_source_product": {
+        "native_outputs": [
+          "Bounded intelligibility basis and unresolved dependencies"
+        ],
+        "native_mechanism": "Identify required interpretation steps and recoverable dependencies; assess the receiver's relevant knowledge and preserve/refer to missing support as economically as possible.",
+        "complete_native_source": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/31"
+      },
+      "source_role": "Independently inherited A1 criterion/source construction, distinguished from the new receiving result derived from CMP05.",
+      "receiving_operation": "Compare the available A1 source-owned product with the actual CMP05 premise-root receiving role; distinguish it from the result of the forward OP14 packet test.",
+      "receiver_output": "NO_ADDITIONAL_INDEPENDENT_REVERSE_PRODUCT_ESTABLISHED_ON_THIS_CARRIER",
+      "changed_consequence": "The native representation-information criterion and actual C08 role-code/codebook witness are acknowledged. C08 draft/approval codes are not the OP14 root IDs or kinds, and no cross-carrier interpretation is supplied. The new OP14 kind dictionary is taken from CMP05 itself; returning it as an independent AR06 product would be a false reverse credit. The available foundational interpretation requirement is preserved without claiming another actual premise-root receiving operation.",
+      "stopping": "The native representation-information criterion and actual C08 role-code/codebook witness are acknowledged. C08 draft/approval codes are not the OP14 root IDs or kinds, and no cross-carrier interpretation is supplied. The new OP14 kind dictionary is taken from CMP05 itself; returning it as an independent AR06 product would be a false reverse credit. The available foundational interpretation requirement is preserved without claiming another actual premise-root receiving operation.",
+      "stronger_unresolved": [
+        "The native representation-information criterion and actual C08 role-code/codebook witness are acknowledged. C08 draft/approval codes are not the OP14 root IDs or kinds, and no cross-carrier interpretation is supplied. The new OP14 kind dictionary is taken from CMP05 itself; returning it as an independent AR06 product would be a false reverse credit. The available foundational interpretation requirement is preserved without claiming another actual premise-root receiving operation."
+      ],
+      "current_integrated_receiving": {
+        "receiving_id": "V3-F0032",
+        "status": "examined_unresolved",
+        "path": "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json",
+        "role": "Final active science; original provisional block/contract IDs are author assembly history."
+      }
+    },
+    {
+      "id": "V3Q-D005",
+      "finding": "IMKE-S-V2-QF01-R",
+      "source": "A2:CMP-05",
+      "target": "A1:CI-02",
+      "old_status": "examined_unresolved",
+      "new_status": "material",
+      "before_cell": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-CI-02-CMP-R",
+        "contract_ids": []
+      },
+      "source_native_locator": "A2:data/registry.json#/properties/44",
+      "target_native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/39",
+      "native_receiving_requirement": {
+        "id": "CI-02",
+        "title": "Recoverable question-relative handoff with an explicit receiving route",
+        "disciplines": [
+          "Database Systems",
+          "Information Retrieval",
+          "Archival Science"
+        ],
+        "membership_basis": "The database determinacy condition identifies lost distinctions; archival objectives/community dependencies identify what interpretation needs; IR need/use analysis fixes the receiving question and checks actual receipt. AR-09 already includes source reopening and receiving conditions. The distinct workflow bearer here joins that preserved-information criterion to an explicit operational receiving contract and a named outcome assessment; it is not a stronger information theorem.",
+        "original_statement": "A universally sufficient short memory can replace full histories for every later receiver.",
+        "evolved_statement": "A handoff can support a declared receiving task when its projection preserves the relevant answer distinctions and the receiver has an accessible interpretation/reconstruction route. Formal determination, actual interpretive recovery and economical useful action are separate tests; a narrower question can require much less information.",
+        "bearer": "Preserved handoff, question family, admissible histories and specified receiving context",
+        "problem": "A later receiver may lack distinctions or an interpretation/access route needed for its question, despite receiving a readable compact package.",
+        "failure_mechanism": "The same short success summary arises from histories requiring different humid answers. The summary also loses authorship. The scoped test projection determines authorship on the three-history domain through distinct test vectors, although it omits the author field and supplies no general reconstruction guarantee.",
+        "constructive_mechanism": "The database determinacy condition identifies lost distinctions; archival objectives/community dependencies identify what interpretation needs; IR need/use analysis fixes the receiving question and checks actual receipt. AR-09 already includes source reopening and receiving conditions. The distinct workflow bearer here joins that preserved-information criterion to an explicit operational receiving contract and a named outcome assessment; it is not a stronger information theorem.",
+        "inputs": [
+          "history domain H",
+          "projection P",
+          "question family F",
+          "representation dependencies and receiver assumptions",
+          "accessible decoder or source reopening route"
+        ],
+        "outputs": [
+          "question-relative adequacy or collision witness",
+          "received answer/action at stated observation scope",
+          "unresolved interpretation or access burden"
+        ],
+        "consumer": "Cold receiver asked to choose an eligible humid-condition method or identify missing evidence; historical identity questions are a distinct profile.",
+        "assumptions": [
+          "H and F are explicit enough to admit meaningful contrary histories",
+          "No unrecorded external information is credited to preservation",
+          "Available dependencies/decoder are assessed separately from the existence of some mathematical function",
+          "Future unknown questions and changing receiver knowledge reopen the result"
+        ],
+        "applicability": {
+          "trigger": "A compact or transformed package is expected to support a later question without the author present.",
+          "nontrigger": "The known receiver already has the exact source and sufficient knowledge for a simple question."
+        },
+        "cheap_alternative": "For which method was tried, a method identifier suffices; use an existing maintained source link when actual receiving access is adequate.",
+        "costs": "Capture, selection, retained bytes, maintaining interpretation dependencies, opening/reading and verification; no global minimum or monetary benefit established.",
+        "source_ids": [
+          "SRC-INT-01",
+          "SRC-INT-02",
+          "SRC-INT-08",
+          "SRC-INT-09"
+        ],
+        "parent_property_ids": [
+          "DB-01",
+          "DB-04",
+          "DB-08",
+          "IR-01",
+          "IR-06",
+          "IR-07",
+          "IR-09",
+          "AR-03",
+          "AR-06",
+          "AR-07",
+          "AR-09",
+          "AR-10"
+        ],
+        "attribute_ids": [
+          "ATTR-CI-02"
+        ],
+        "predicate_ids": [
+          "PRED-CI-02"
+        ],
+        "profile_ids": [
+          "PROFILE-CI-02"
+        ],
+        "positive_witness": "Scoped method/test records distinguish humid PASS, FAIL and UNKNOWN; compact sufficient and over-retained cold arms are evaluated separately in COLD-RESULTS.json.",
+        "adverse_witness": "The same short success summary arises from histories requiring different humid answers. The summary also loses authorship. The scoped test projection determines authorship on the three-history domain through distinct test vectors, although it omits the author field and supplies no general reconstruction guarantee.",
+        "criticism": "The configuration is useful only if its concrete interfaces and common premises hold. Parent mechanisms already contain substantial receiving/support semantics; this workflow does not gain originality by understating them.",
+        "open_questions": [
+          "Does this configuration improve the specified real receiving task over its cheap sufficient alternative?",
+          "Which input acquisition, interpretation, judgment and maintenance costs dominate under the actual workload?",
+          "Which newly received evidence or changed context would invalidate the present scope?"
+        ],
+        "case_ids": [
+          "ROOT-PRESERVATION"
+        ],
+        "change_reentry": "Change to H, F, projection, source access, schema/units, preservation objective or receiver knowledge.",
+        "evidence_ceiling": "Established determinacy ancestry, finite collision/receiving cases, no universally minimal package or generalized cognitive benefit.",
+        "retention_status": "RETAINED_SCOPED_COMPOSITE_CLAIM",
+        "research_status": "AUTHOR_EXAMINED_WITH_STATED_LIMITS",
+        "empirical_deployment_status": "NOT_EVALUATED",
+        "independent_review": "PENDING",
+        "novelty": "USEFUL_COMPOSITION_OF_ESTABLISHED_MECHANISMS; no original scientific priority claimed",
+        "necessity": "All three substantive contributions are represented; all-three necessity is NOT claimed. Lower-arity/direct alternatives are explicit.",
+        "authority_boundary": "Does not authorize implementation, deletion, release or accepting acts.",
+        "finite_projection_correction": "In the original three-history fixture, the scoped test vectors are distinct, so the scoped projection determines all three tested questions, including historical_author. Omission of the author field does not refute determinacy on that injective finite domain. The summary loses humid outcome and authorship; no original data/results changed.",
+        "record_path": "research/integration/COMPOSITE-CLAIMS.json"
+      },
+      "carrier": {
+        "existing_request_objects": [
+          "K1_incidence",
+          "DG_basis_and_answers",
+          "CDUB_basis_and_answers",
+          "old_closure_answer_agreement",
+          "CMP01_old_answer_factorization",
+          "u_abc_received_row",
+          "CMP01_changed_answer_factorization"
+        ],
+        "source_root_objects": {
+          "K1_incidence": {
+            "root_id": "K1_incidence",
+            "kind": "author_stipulated_context"
+          },
+          "u_abc_received_row": {
+            "root_id": "u_abc_received_row",
+            "kind": "author_stipulated_context_delta"
+          }
+        }
+      },
+      "interpretation_map": "Identity on the seven native OP14 node IDs, their literal parent edges and the two supplied root IDs/kinds. Count-only is a new S proposed packet; the root sets and kind values come from the actual native source. No occurrence-to-root or world-evidence map is assumed.",
+      "independent_premises": [
+        "The graph edges and node/root kinds have the supplied source semantics.",
+        "The finite symbolic receiver is explicitly given the root-kind dictionary for the positive branch.",
+        "The direct graph is retained as the adequate comparator.",
+        "The chosen root-identity/kind task is explicitly fixed; counts or full derivation paths are distinct questions.",
+        "Missing-dictionary control is an authored withholding, not a historical observation.",
+        "Distinct root IDs or author-stipulated kinds do not establish statistical independence or new empirical evidence."
+      ],
+      "sufficient_cheap_alternative": "Retain the tiny original OP14 DAG and read its two root identities/kinds directly, or use the two-entry root ledger. Count-only is adequate only for the different count question. Packet construction, dictionary custody, interpretation, comparison and later maintenance are costs; no storage, runtime or lifecycle advantage was measured.",
+      "resource_consequences": "Finite bookkeeping and codebook costs are visible; no net lifecycle saving or operational system is established.",
+      "evidence": [
+        "corrections/v3/root/qualitative-packet-inputs.json",
+        "corrections/v3/root/qualitative-packet-results.json"
+      ],
+      "genealogy": "One OP14 genealogy, multiple native partial receiving duties. No additional observation, independent confirmation or wider novelty is counted.",
+      "actual_source_product": {
+        "native_node_ids": [
+          "K1_incidence",
+          "DG_basis_and_answers",
+          "CDUB_basis_and_answers",
+          "old_closure_answer_agreement",
+          "CMP01_old_answer_factorization",
+          "u_abc_received_row",
+          "CMP01_changed_answer_factorization"
+        ],
+        "actual_leaf_dependencies": {
+          "K1_incidence": [
+            "K1_incidence"
+          ],
+          "DG_basis_and_answers": [
+            "K1_incidence"
+          ],
+          "CDUB_basis_and_answers": [
+            "K1_incidence"
+          ],
+          "old_closure_answer_agreement": [
+            "K1_incidence"
+          ],
+          "CMP01_old_answer_factorization": [
+            "K1_incidence"
+          ],
+          "u_abc_received_row": [
+            "u_abc_received_row"
+          ],
+          "CMP01_changed_answer_factorization": [
+            "K1_incidence",
+            "u_abc_received_row"
+          ]
+        },
+        "actual_root_kind_dictionary": {
+          "K1_incidence": {
+            "root_id": "K1_incidence",
+            "kind": "author_stipulated_context"
+          },
+          "u_abc_received_row": {
+            "root_id": "u_abc_received_row",
+            "kind": "author_stipulated_context_delta"
+          }
+        }
+      },
+      "source_role": "Actual premise DAG, root identities, supplied root kinds and leaf-dependency relation; no OP02 numerical closure ownership.",
+      "receiving_operation": "Pass each of the seven actual node-request packets to the defined finite consumer using only root IDs and the available kind dictionary. Compare its returned root-identity/kind rows with the fixed graph reference; separately test the count-only collision and deliberately withheld dictionary.",
+      "receiver_output": {
+        "schema": "IMKE-S-v3-qualitative-packet-receiving",
+        "source": "A2:CMP-05 actual OP14 premise DAG/root identities/kinds",
+        "source_outputs": {
+          "native_node_ids": [
+            "K1_incidence",
+            "DG_basis_and_answers",
+            "CDUB_basis_and_answers",
+            "old_closure_answer_agreement",
+            "CMP01_old_answer_factorization",
+            "u_abc_received_row",
+            "CMP01_changed_answer_factorization"
+          ],
+          "actual_leaf_dependencies": {
+            "K1_incidence": [
+              "K1_incidence"
+            ],
+            "DG_basis_and_answers": [
+              "K1_incidence"
+            ],
+            "CDUB_basis_and_answers": [
+              "K1_incidence"
+            ],
+            "old_closure_answer_agreement": [
+              "K1_incidence"
+            ],
+            "CMP01_old_answer_factorization": [
+              "K1_incidence"
+            ],
+            "u_abc_received_row": [
+              "u_abc_received_row"
+            ],
+            "CMP01_changed_answer_factorization": [
+              "K1_incidence",
+              "u_abc_received_row"
+            ]
+          },
+          "actual_root_kind_dictionary": {
+            "K1_incidence": {
+              "root_id": "K1_incidence",
+              "kind": "author_stipulated_context"
+            },
+            "u_abc_received_row": {
+              "root_id": "u_abc_received_row",
+              "kind": "author_stipulated_context_delta"
+            }
+          }
+        },
+        "independently_declared_receiving_task": "For each of the seven named OP14 derivation nodes, recover exactly the source-root identities and their supplied author-stipulated kinds. This is the root-genealogy question already meaningful in CMP05; it is not the numerical closure question or a full derivation-path/physical independence query.",
+        "required_answers": {
+          "K1_incidence": [
+            {
+              "root_id": "K1_incidence",
+              "kind": "author_stipulated_context"
+            }
+          ],
+          "DG_basis_and_answers": [
+            {
+              "root_id": "K1_incidence",
+              "kind": "author_stipulated_context"
+            }
+          ],
+          "CDUB_basis_and_answers": [
+            {
+              "root_id": "K1_incidence",
+              "kind": "author_stipulated_context"
+            }
+          ],
+          "old_closure_answer_agreement": [
+            {
+              "root_id": "K1_incidence",
+              "kind": "author_stipulated_context"
+            }
+          ],
+          "CMP01_old_answer_factorization": [
+            {
+              "root_id": "K1_incidence",
+              "kind": "author_stipulated_context"
+            }
+          ],
+          "u_abc_received_row": [
+            {
+              "root_id": "u_abc_received_row",
+              "kind": "author_stipulated_context_delta"
+            }
+          ],
+          "CMP01_changed_answer_factorization": [
+            {
+              "root_id": "K1_incidence",
+              "kind": "author_stipulated_context"
+            },
+            {
+              "root_id": "u_abc_received_row",
+              "kind": "author_stipulated_context_delta"
+            }
+          ]
+        },
+        "count_only_candidate": {
+          "projection": {
+            "K1_incidence": 1,
+            "DG_basis_and_answers": 1,
+            "CDUB_basis_and_answers": 1,
+            "old_closure_answer_agreement": 1,
+            "CMP01_old_answer_factorization": 1,
+            "u_abc_received_row": 1,
+            "CMP01_changed_answer_factorization": 2
+          },
+          "collision_witnesses": [
+            [
+              "K1_incidence",
+              "u_abc_received_row"
+            ],
+            [
+              "DG_basis_and_answers",
+              "u_abc_received_row"
+            ],
+            [
+              "CDUB_basis_and_answers",
+              "u_abc_received_row"
+            ],
+            [
+              "old_closure_answer_agreement",
+              "u_abc_received_row"
+            ],
+            [
+              "CMP01_old_answer_factorization",
+              "u_abc_received_row"
+            ]
+          ],
+          "verdict": "INSUFFICIENT_FOR_ROOT_IDENTITY_AND_KIND",
+          "adequate_for_the_distinct_count_only_question": true
+        },
+        "root_id_packet": {
+          "projection": {
+            "K1_incidence": [
+              "K1_incidence"
+            ],
+            "DG_basis_and_answers": [
+              "K1_incidence"
+            ],
+            "CDUB_basis_and_answers": [
+              "K1_incidence"
+            ],
+            "old_closure_answer_agreement": [
+              "K1_incidence"
+            ],
+            "CMP01_old_answer_factorization": [
+              "K1_incidence"
+            ],
+            "u_abc_received_row": [
+              "u_abc_received_row"
+            ],
+            "CMP01_changed_answer_factorization": [
+              "K1_incidence",
+              "u_abc_received_row"
+            ]
+          },
+          "available_dictionary": {
+            "K1_incidence": {
+              "root_id": "K1_incidence",
+              "kind": "author_stipulated_context"
+            },
+            "u_abc_received_row": {
+              "root_id": "u_abc_received_row",
+              "kind": "author_stipulated_context_delta"
+            }
+          },
+          "consumed": {
+            "K1_incidence": {
+              "status": "EXACT_FOR_DECLARED_ROOT_ID_AND_KIND_QUESTION",
+              "answer": [
+                {
+                  "root_id": "K1_incidence",
+                  "kind": "author_stipulated_context"
+                }
+              ]
+            },
+            "DG_basis_and_answers": {
+              "status": "EXACT_FOR_DECLARED_ROOT_ID_AND_KIND_QUESTION",
+              "answer": [
+                {
+                  "root_id": "K1_incidence",
+                  "kind": "author_stipulated_context"
+                }
+              ]
+            },
+            "CDUB_basis_and_answers": {
+              "status": "EXACT_FOR_DECLARED_ROOT_ID_AND_KIND_QUESTION",
+              "answer": [
+                {
+                  "root_id": "K1_incidence",
+                  "kind": "author_stipulated_context"
+                }
+              ]
+            },
+            "old_closure_answer_agreement": {
+              "status": "EXACT_FOR_DECLARED_ROOT_ID_AND_KIND_QUESTION",
+              "answer": [
+                {
+                  "root_id": "K1_incidence",
+                  "kind": "author_stipulated_context"
+                }
+              ]
+            },
+            "CMP01_old_answer_factorization": {
+              "status": "EXACT_FOR_DECLARED_ROOT_ID_AND_KIND_QUESTION",
+              "answer": [
+                {
+                  "root_id": "K1_incidence",
+                  "kind": "author_stipulated_context"
+                }
+              ]
+            },
+            "u_abc_received_row": {
+              "status": "EXACT_FOR_DECLARED_ROOT_ID_AND_KIND_QUESTION",
+              "answer": [
+                {
+                  "root_id": "u_abc_received_row",
+                  "kind": "author_stipulated_context_delta"
+                }
+              ]
+            },
+            "CMP01_changed_answer_factorization": {
+              "status": "EXACT_FOR_DECLARED_ROOT_ID_AND_KIND_QUESTION",
+              "answer": [
+                {
+                  "root_id": "K1_incidence",
+                  "kind": "author_stipulated_context"
+                },
+                {
+                  "root_id": "u_abc_received_row",
+                  "kind": "author_stipulated_context_delta"
+                }
+              ]
+            }
+          },
+          "all_declared_answers_preserved": true
+        },
+        "deliberately_unavailable_dictionary_control": {
+          "K1_incidence": {
+            "status": "UNKNOWN_INTERPRETATION_KIND",
+            "received_root_ids": [
+              "K1_incidence"
+            ],
+            "reason": "No kind is inferred from a suggestive root-ID spelling."
+          },
+          "DG_basis_and_answers": {
+            "status": "UNKNOWN_INTERPRETATION_KIND",
+            "received_root_ids": [
+              "K1_incidence"
+            ],
+            "reason": "No kind is inferred from a suggestive root-ID spelling."
+          },
+          "CDUB_basis_and_answers": {
+            "status": "UNKNOWN_INTERPRETATION_KIND",
+            "received_root_ids": [
+              "K1_incidence"
+            ],
+            "reason": "No kind is inferred from a suggestive root-ID spelling."
+          },
+          "old_closure_answer_agreement": {
+            "status": "UNKNOWN_INTERPRETATION_KIND",
+            "received_root_ids": [
+              "K1_incidence"
+            ],
+            "reason": "No kind is inferred from a suggestive root-ID spelling."
+          },
+          "CMP01_old_answer_factorization": {
+            "status": "UNKNOWN_INTERPRETATION_KIND",
+            "received_root_ids": [
+              "K1_incidence"
+            ],
+            "reason": "No kind is inferred from a suggestive root-ID spelling."
+          },
+          "u_abc_received_row": {
+            "status": "UNKNOWN_INTERPRETATION_KIND",
+            "received_root_ids": [
+              "u_abc_received_row"
+            ],
+            "reason": "No kind is inferred from a suggestive root-ID spelling."
+          },
+          "CMP01_changed_answer_factorization": {
+            "status": "UNKNOWN_INTERPRETATION_KIND",
+            "received_root_ids": [
+              "K1_incidence",
+              "u_abc_received_row"
+            ],
+            "reason": "No kind is inferred from a suggestive root-ID spelling."
+          }
+        },
+        "richer_source_observations_not_preserved": {
+          "node_identity_collisions": [
+            [
+              "K1_incidence",
+              "DG_basis_and_answers"
+            ],
+            [
+              "K1_incidence",
+              "CDUB_basis_and_answers"
+            ],
+            [
+              "K1_incidence",
+              "old_closure_answer_agreement"
+            ],
+            [
+              "K1_incidence",
+              "CMP01_old_answer_factorization"
+            ],
+            [
+              "DG_basis_and_answers",
+              "CDUB_basis_and_answers"
+            ],
+            [
+              "DG_basis_and_answers",
+              "old_closure_answer_agreement"
+            ],
+            [
+              "DG_basis_and_answers",
+              "CMP01_old_answer_factorization"
+            ],
+            [
+              "CDUB_basis_and_answers",
+              "old_closure_answer_agreement"
+            ],
+            [
+              "CDUB_basis_and_answers",
+              "CMP01_old_answer_factorization"
+            ],
+            [
+              "old_closure_answer_agreement",
+              "CMP01_old_answer_factorization"
+            ]
+          ],
+          "full_derivation_path": "NOT_PRESERVED_BY_ROOT_SET_ALONE"
+        },
+        "empirical_interpretation": {
+          "independent_empirical_roots": [],
+          "distinct_named_roots_are_independent_measurements": false,
+          "source_root_kinds_preserved": true
+        },
+        "checks": {
+          "native_root_values_match": true,
+          "actual_count_collision": true,
+          "executed_consumer_matches_reference": true,
+          "missing_dictionary_retains_unknown": true,
+          "no_full_graph_recovery_claim": true
+        },
+        "scope": "Authored finite packet/interpretation/fidelity/usability comparison on seven existing derivation-node requests. Missing-dictionary control is an authored withholding control, not an observed historical loss. No OP02 numerical closures, statistical calibration, human comprehension or native deployment is inferred.",
+        "inputs_sha256": "d0fd7403ec8f7d0fb2e1c6a2771e2359f6dda4ae804dd27dffb3d121ee8dde00",
+        "instrument_sha256": "e7652c3d81d80efcc83c7afb78f67007c76a84b6c4819f04b2a4e319d313b151"
+      },
+      "changed_consequence": "The actual bounded handoff returns all seven intended qualitative answers with the supplied resource. A smaller count packet loses required identity; withholding the resource leaves kind unknown while retaining the root-ID partial answer. No native deployment or human comprehension trial follows.",
+      "stronger_unresolved": [
+        "No full graph/path/node reconstruction from root sets.",
+        "No external root truth, statistical independence, observed field measurement, human efficacy or native implementation."
+      ],
+      "source_receipts": [
+        {
+          "path": "proposed-public-edition/parents/A2/experiments/composite_receiving/other_ports/results.json",
+          "sha256": "5c47fd1277f8e9026c75805d595573e64f42ac1c5fc83fd7407a6a507eb862e2",
+          "json_pointer": "/constructions/OP14",
+          "value": {
+            "name": "Actual premise lineage received at the external-interpretation boundary",
+            "analytical_dependency_graph": {
+              "K1_incidence": {
+                "kind": "author_stipulated_context",
+                "parents": []
+              },
+              "DG_basis_and_answers": {
+                "kind": "derived",
+                "parents": [
+                  "K1_incidence"
+                ]
+              },
+              "CDUB_basis_and_answers": {
+                "kind": "derived",
+                "parents": [
+                  "K1_incidence"
+                ]
+              },
+              "old_closure_answer_agreement": {
+                "kind": "derived",
+                "parents": [
+                  "DG_basis_and_answers",
+                  "CDUB_basis_and_answers"
+                ]
+              },
+              "CMP01_old_answer_factorization": {
+                "kind": "derived",
+                "parents": [
+                  "old_closure_answer_agreement"
+                ]
+              },
+              "u_abc_received_row": {
+                "kind": "author_stipulated_context_delta",
+                "parents": []
+              },
+              "CMP01_changed_answer_factorization": {
+                "kind": "derived",
+                "parents": [
+                  "K1_incidence",
+                  "u_abc_received_row"
+                ]
+              }
+            },
+            "leaf_dependencies": {
+              "K1_incidence": [
+                "K1_incidence"
+              ],
+              "DG_basis_and_answers": [
+                "K1_incidence"
+              ],
+              "CDUB_basis_and_answers": [
+                "K1_incidence"
+              ],
+              "old_closure_answer_agreement": [
+                "K1_incidence"
+              ],
+              "CMP01_old_answer_factorization": [
+                "K1_incidence"
+              ],
+              "u_abc_received_row": [
+                "u_abc_received_row"
+              ],
+              "CMP01_changed_answer_factorization": [
+                "K1_incidence",
+                "u_abc_received_row"
+              ]
+            },
+            "shared_context_premise": [
+              "K1_incidence"
+            ],
+            "independent_empirical_observation_leaves": [],
+            "receiving_slot": "CMP-01 input: External interpretation if applied",
+            "mathematical_factorization_change": "NONE: the finite theorem and computed fiber verdicts stand",
+            "consequence": "The actual basis/evaluator/factorization outputs reuse K1 and supply no independent empirical observation. They establish the stated finite answer relation; world adequacy remains a distinct premise. The v2 u_abc row adds a stipulated context delta, not a measured field observation.",
+            "limit": "This is a premise-identity ledger, not a statistical independence model or a new inference that all evidence is dependent."
+          }
+        }
+      ],
+      "result_pointer": "corrections/v3/root/qualitative-packet-results.json",
+      "current_integrated_receiving": {
+        "receiving_id": "V3-F0378",
+        "status": "material",
+        "path": "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json",
+        "role": "Final active science; original provisional block/contract IDs are author assembly history."
+      }
+    },
+    {
+      "id": "V3Q-D006",
+      "finding": "IMKE-S-V2-QF01-R",
+      "source": "A1:CI-02",
+      "target": "A2:CMP-05",
+      "old_status": "examined_unresolved",
+      "new_status": "examined_unresolved",
+      "before_cell": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-CI-02-CMP-F",
+        "contract_ids": []
+      },
+      "source_native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/39",
+      "target_native_locator": "A2:data/registry.json#/properties/44",
+      "native_receiving_requirement": {
+        "id": "CMP-05",
+        "disciplines": [
+          "Formal Concept Analysis",
+          "Ontology Engineering",
+          "Model-Based Diagnosis"
+        ],
+        "original_statement": "Agreement between a learned implication, an ontology and its diagnostic model is independent confirmation.",
+        "evolved_statement": "When the layers reuse the same incidence, axiom or oracle, agreement is dependent evidence. A feedback cycle can expose contradictions, but strengthening the external claim requires a new warranted observation or premise whose dependence is recorded.",
+        "bearer": "Evidence and derivation dependencies across context, ontology and diagnostic predictions",
+        "problem": "Re-encoding one assumption can masquerade as repeated independent confirmation.",
+        "failure_mechanism": "Prediction or asserted axiom is fed back as if it were a newly observed incidence.",
+        "mechanism": "Trace premise use; label model predictions separately; ask for a discriminating observation or independently warranted constraint.",
+        "inputs": [
+          "Source/observation identities",
+          "Transform and inference dependencies",
+          "Proposed confirmation"
+        ],
+        "outputs": [
+          "Dependence graph",
+          "Unconfirmed premises",
+          "Candidate new observation"
+        ],
+        "applicability": "Claims of added evidential warrant across representations sharing premises; no statistical independence model is inferred from different tools or conversations.",
+        "trigger": "A model output is proposed as supporting evidence for a premise that generated it",
+        "nontrigger": "A derivation is offered only as a consequence, without extra evidential credit",
+        "cheap_alternative": "Small premise ledger",
+        "assumptions": [
+          "Observation and derived prediction distinguished",
+          "Dependency links are complete for the claimed evidence"
+        ],
+        "profile_ids": [
+          "PROF-CMP-05"
+        ],
+        "attribute_ids": [
+          "ATT-CMP-05"
+        ],
+        "predicate_ids": [
+          "PRED-CMP-05"
+        ],
+        "dependencies": [
+          "FCA-01",
+          "FCA-02",
+          "ONT-02",
+          "ONT-07",
+          "DIA-P05",
+          "DIA-P06"
+        ],
+        "consumer": "A2 composite receiver; later S after independent qualification",
+        "authority_boundary": "Scientific model-relative result. An external effect requires a separate adequacy and authority bridge; neither is a premise of the elementary theorem.",
+        "benefit": "Directs inquiry to what could change the conclusion instead of duplicating representations.",
+        "costs": [
+          "Maintaining premise identities",
+          "Independent evidence can be expensive or unavailable"
+        ],
+        "criticism": "This is a logical/evidential boundary reconstructed from the formal objects, not a measured human debiasing intervention.",
+        "contrary_evidence": [
+          "Reasserting A⇒B into an ontology adds no new example that defeats the EX-C06 counterexample"
+        ],
+        "source_ids": [
+          "SRC-CMP-03",
+          "SRC-CMP-04"
+        ],
+        "evidence_ceiling": "Analytical dependence argument supported by explicit model/observation semantics; no empirical effect estimate",
+        "research_state": "sufficiently_resolved",
+        "disposition": "rejected_universal_retained_boundary",
+        "open_questions": [
+          "OQ-CMP-05"
+        ],
+        "dependency_semantics": "Nonconjunctive scientific receiving/read links; not an AND-gate or proof-premise list. Exact mathematical premises are in the claim and profile; optional composition is specified in configurations.",
+        "typed_dependencies": [
+          {
+            "property_id": "FCA-01",
+            "type": "related_assessment",
+            "obligation": "Consult if the linked mechanism is selected or its semantics change; no universal obligation to instantiate it."
+          },
+          {
+            "property_id": "FCA-02",
+            "type": "related_assessment",
+            "obligation": "Consult if the linked mechanism is selected or its semantics change; no universal obligation to instantiate it."
+          },
+          {
+            "property_id": "ONT-02",
+            "type": "related_assessment",
+            "obligation": "Consult if the linked mechanism is selected or its semantics change; no universal obligation to instantiate it."
+          },
+          {
+            "property_id": "ONT-07",
+            "type": "related_assessment",
+            "obligation": "Consult if the linked mechanism is selected or its semantics change; no universal obligation to instantiate it."
+          },
+          {
+            "property_id": "DIA-P05",
+            "type": "related_assessment",
+            "obligation": "Consult if the linked mechanism is selected or its semantics change; no universal obligation to instantiate it."
+          },
+          {
+            "property_id": "DIA-P06",
+            "type": "related_assessment",
+            "obligation": "Consult if the linked mechanism is selected or its semantics change; no universal obligation to instantiate it."
+          }
+        ],
+        "composite_receiving_convergence": {
+          "subject_id": "IMKE-A2-AUTHOR-20261206-v3",
+          "evidence": "data/composite-receiving-audit.json",
+          "direction_ids": [
+            "CMP-01=>CMP-05",
+            "CMP-05=>CMP-01",
+            "CMP-05=>DIA-P02",
+            "DIA-P02=>CMP-05"
+          ],
+          "scope": "Actual operands and receiving operations in these records. Original disciplinary claims, profiles and source-access ceilings remain; relation status is not a whole-target verdict.",
+          "reverse_rule": "Each reciprocal direction has its own calculation and remaining premises."
+        }
+      },
+      "carrier": {
+        "existing_request_objects": [
+          "K1_incidence",
+          "DG_basis_and_answers",
+          "CDUB_basis_and_answers",
+          "old_closure_answer_agreement",
+          "CMP01_old_answer_factorization",
+          "u_abc_received_row",
+          "CMP01_changed_answer_factorization"
+        ],
+        "source_root_objects": {
+          "K1_incidence": {
+            "root_id": "K1_incidence",
+            "kind": "author_stipulated_context"
+          },
+          "u_abc_received_row": {
+            "root_id": "u_abc_received_row",
+            "kind": "author_stipulated_context_delta"
+          }
+        }
+      },
+      "interpretation_map": "Identity on the seven native OP14 node IDs, their literal parent edges and the two supplied root IDs/kinds. Count-only is a new S proposed packet; the root sets and kind values come from the actual native source. No occurrence-to-root or world-evidence map is assumed.",
+      "independent_premises": [
+        "The graph edges and node/root kinds have the supplied source semantics.",
+        "The finite symbolic receiver is explicitly given the root-kind dictionary for the positive branch.",
+        "The direct graph is retained as the adequate comparator.",
+        "The chosen root-identity/kind task is explicitly fixed; counts or full derivation paths are distinct questions.",
+        "Missing-dictionary control is an authored withholding, not a historical observation.",
+        "Distinct root IDs or author-stipulated kinds do not establish statistical independence or new empirical evidence."
+      ],
+      "sufficient_cheap_alternative": "Retain the tiny original OP14 DAG and read its two root identities/kinds directly, or use the two-entry root ledger. Count-only is adequate only for the different count question. Packet construction, dictionary custody, interpretation, comparison and later maintenance are costs; no storage, runtime or lifecycle advantage was measured.",
+      "resource_consequences": "Finite bookkeeping and codebook costs are visible; no net lifecycle saving or operational system is established.",
+      "evidence": [
+        "corrections/v3/root/qualitative-packet-inputs.json",
+        "corrections/v3/root/qualitative-packet-results.json"
+      ],
+      "genealogy": "One OP14 genealogy, multiple native partial receiving duties. No additional observation, independent confirmation or wider novelty is counted.",
+      "actual_source_product": {
+        "native_outputs": [
+          "question-relative adequacy or collision witness",
+          "received answer/action at stated observation scope",
+          "unresolved interpretation or access burden"
+        ],
+        "native_mechanism": "The database determinacy condition identifies lost distinctions; archival objectives/community dependencies identify what interpretation needs; IR need/use analysis fixes the receiving question and checks actual receipt. AR-09 already includes source reopening and receiving conditions. The distinct workflow bearer here joins that preserved-information criterion to an explicit operational receiving contract and a named outcome assessment; it is not a stronger information theorem.",
+        "complete_native_source": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/39"
+      },
+      "source_role": "Independently inherited A1 criterion/source construction, distinguished from the new receiving result derived from CMP05.",
+      "receiving_operation": "Compare the available A1 source-owned product with the actual CMP05 premise-root receiving role; distinguish it from the result of the forward OP14 packet test.",
+      "receiver_output": "NO_ADDITIONAL_INDEPENDENT_REVERSE_PRODUCT_ESTABLISHED_ON_THIS_CARRIER",
+      "changed_consequence": "The native receiving requirement and actual occurrence/codebook packet construction remain available. The OP14 consumer result is newly computed from the incoming CMP05 graph and task; returning its unchanged result does not supply an additional A1-origin source observation, root, criterion instance or counterexample to CMP05. No independent mapping of the older occurrence packet into these premise-root identities is supplied.",
+      "stopping": "The native receiving requirement and actual occurrence/codebook packet construction remain available. The OP14 consumer result is newly computed from the incoming CMP05 graph and task; returning its unchanged result does not supply an additional A1-origin source observation, root, criterion instance or counterexample to CMP05. No independent mapping of the older occurrence packet into these premise-root identities is supplied.",
+      "stronger_unresolved": [
+        "The native receiving requirement and actual occurrence/codebook packet construction remain available. The OP14 consumer result is newly computed from the incoming CMP05 graph and task; returning its unchanged result does not supply an additional A1-origin source observation, root, criterion instance or counterexample to CMP05. No independent mapping of the older occurrence packet into these premise-root identities is supplied."
+      ],
+      "current_integrated_receiving": {
+        "receiving_id": "V3-F0086",
+        "status": "examined_unresolved",
+        "path": "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json",
+        "role": "Final active science; original provisional block/contract IDs are author assembly history."
+      }
+    },
+    {
+      "id": "V3Q-D007",
+      "finding": "IMKE-S-V2-QF01-R",
+      "source": "A2:CMP-05",
+      "target": "A1:AR-02",
+      "old_status": "examined_unresolved",
+      "new_status": "material",
+      "before_cell": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-02-CMP-R",
+        "contract_ids": []
+      },
+      "source_native_locator": "A2:data/registry.json#/properties/44",
+      "target_native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/27",
+      "native_receiving_requirement": {
+        "id": "AR-02",
+        "title": "Separate authenticity, reliability, integrity, usability and factual truth",
+        "original_statement": "An authentic preserved record is trustworthy evidence.",
+        "evolved_statement": "Authenticity, creation reliability, integrity, present usability and correctness of expressed propositions answer different questions. They require separate evidence and can diverge. An authentic record containing an error can be valuable evidence of the error, belief or action.",
+        "bearer": "Record, its creation/preservation history, an expressed proposition and a specified use",
+        "problem": "A signature, checksum or archive label is promoted into proof of content truth or adequate understanding.",
+        "failure_mechanism": "One successful observation silently substitutes for unrelated quality criteria; copied mistakes become certified facts.",
+        "constructive_mechanism": "Preserve distinct assessment bases and contrary evidence; evaluate the proposition separately when the receiving use requires factual correctness.",
+        "inputs": [
+          "Identity/integrity evidence",
+          "Creation procedures and exceptions",
+          "Independent factual evidence",
+          "Receiver task and interpretation dependencies"
+        ],
+        "outputs": [
+          "Separate defeasible quality assessments and warranted use limits"
+        ],
+        "consumer": "Historian, scientist, archival reviewer",
+        "assumptions": [
+          "Quality terms are operationalized within a profile",
+          "Independent factual evidence may be unavailable"
+        ],
+        "dependencies": [
+          "Creation and preservation provenance",
+          "Receiver objective"
+        ],
+        "cheap_alternative": "For studying what was recorded, retain the original error and its context; do not demand external factual confirmation irrelevant to that task.",
+        "benefit": "Supports useful diagnostic history and prevents inappropriate credibility transfer.",
+        "costs": "Additional distinctions and factual verification where required; no mandatory universal battery of checks.",
+        "authority_boundary": "No quality assessment alone authorizes an action or establishes correctness outside its referent/time.",
+        "criticism": "Duranti1995's blanket dismissal of authentic unreliable records is too broad for error/history uses. Jenkinson's own p.12 footnote warns that apparent receipts can be inaccurate/incomplete.",
+        "source_ids": [
+          "SRC-AR-01",
+          "SRC-AR-03",
+          "SRC-AR-05",
+          "SRC-AR-13"
+        ],
+        "attribute_ids": [
+          "ATTR-AR-04",
+          "ATTR-AR-05",
+          "ATTR-AR-06",
+          "ATTR-AR-07",
+          "ATTR-AR-11",
+          "ATTR-AR-12",
+          "ATTR-AR-13"
+        ],
+        "predicate_ids": [
+          "PRED-AR-02",
+          "PRED-AR-03",
+          "PRED-AR-06"
+        ],
+        "profile_ids": [
+          "PROFILE-AR-01",
+          "PROFILE-AR-02",
+          "PROFILE-AR-03"
+        ],
+        "cases": [
+          "CASE-AR-02",
+          "CASE-AR-04"
+        ],
+        "open_questions": [
+          "How should uncertain authenticity/reliability be communicated for a given user without overloading ordinary use?"
+        ],
+        "change_reentry": "New contrary evidence or changed referent, identity, essential properties or use reopens the corresponding assessment only.",
+        "evidence_strength": "Primary theoretical distinctions plus analytical counterexample; not a universal quantitative trust model.",
+        "disciplines": [
+          "Archival Science"
+        ],
+        "admission_reason": "Distinct scientific mechanism or boundary with a different bearer/criterion or material receiving consequence; preserved even where originating universal hypothesis was rejected.",
+        "retention_status": "RETAINED_SCOPED_CANONICAL_CLAIM",
+        "research_status": "EXAMINED_WITH_DECLARED_LIMITS",
+        "applicability": {
+          "trigger": "At least one authenticity, creation-reliability, integrity, semantic-usability or factual-correctness judgment is made or relied upon; select the relevant facets explicitly.",
+          "nontrigger": "Determine applicability facet by facet. External factual verification is untriggered when the sole question is what the record says and no truth claim about its referent is made. That does not deactivate authenticity, integrity or interpretation facets used to answer the historical question. Each other facet is untriggered only when its quality claim is neither made nor relied upon; the whole property is untriggered only when none is assessed.",
+          "adequate_low_burden_realization": "For studying what was recorded, retain the original error and its context; do not demand external factual confirmation irrelevant to that task.",
+          "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+        },
+        "qualification": {
+          "authorship": "A1 author/coauthor constituent contribution",
+          "independent_review": "PENDING",
+          "target_empirical_evaluation": "NOT_EVALUATED",
+          "novelty": "No established wider-scientific novelty asserted"
+        },
+        "deletion_or_deployment_authorized": false,
+        "record_path": "research/archives/PROPERTY-REGISTER.json"
+      },
+      "carrier": {
+        "existing_request_objects": [
+          "K1_incidence",
+          "DG_basis_and_answers",
+          "CDUB_basis_and_answers",
+          "old_closure_answer_agreement",
+          "CMP01_old_answer_factorization",
+          "u_abc_received_row",
+          "CMP01_changed_answer_factorization"
+        ],
+        "source_root_objects": {
+          "K1_incidence": {
+            "root_id": "K1_incidence",
+            "kind": "author_stipulated_context"
+          },
+          "u_abc_received_row": {
+            "root_id": "u_abc_received_row",
+            "kind": "author_stipulated_context_delta"
+          }
+        }
+      },
+      "interpretation_map": "Identity on the seven native OP14 node IDs, their literal parent edges and the two supplied root IDs/kinds. Count-only is a new S proposed packet; the root sets and kind values come from the actual native source. No occurrence-to-root or world-evidence map is assumed.",
+      "independent_premises": [
+        "The graph edges and node/root kinds have the supplied source semantics.",
+        "The finite symbolic receiver is explicitly given the root-kind dictionary for the positive branch.",
+        "The direct graph is retained as the adequate comparator.",
+        "The chosen root-identity/kind task is explicitly fixed; counts or full derivation paths are distinct questions.",
+        "Missing-dictionary control is an authored withholding, not a historical observation.",
+        "Distinct root IDs or author-stipulated kinds do not establish statistical independence or new empirical evidence."
+      ],
+      "sufficient_cheap_alternative": "Retain the tiny original OP14 DAG and read its two root identities/kinds directly, or use the two-entry root ledger. Count-only is adequate only for the different count question. Packet construction, dictionary custody, interpretation, comparison and later maintenance are costs; no storage, runtime or lifecycle advantage was measured.",
+      "resource_consequences": "Finite bookkeeping and codebook costs are visible; no net lifecycle saving or operational system is established.",
+      "evidence": [
+        "corrections/v3/root/qualitative-packet-inputs.json",
+        "corrections/v3/root/qualitative-packet-results.json"
+      ],
+      "genealogy": "One OP14 genealogy, multiple native partial receiving duties. No additional observation, independent confirmation or wider novelty is counted.",
+      "actual_source_product": {
+        "native_node_ids": [
+          "K1_incidence",
+          "DG_basis_and_answers",
+          "CDUB_basis_and_answers",
+          "old_closure_answer_agreement",
+          "CMP01_old_answer_factorization",
+          "u_abc_received_row",
+          "CMP01_changed_answer_factorization"
+        ],
+        "actual_leaf_dependencies": {
+          "K1_incidence": [
+            "K1_incidence"
+          ],
+          "DG_basis_and_answers": [
+            "K1_incidence"
+          ],
+          "CDUB_basis_and_answers": [
+            "K1_incidence"
+          ],
+          "old_closure_answer_agreement": [
+            "K1_incidence"
+          ],
+          "CMP01_old_answer_factorization": [
+            "K1_incidence"
+          ],
+          "u_abc_received_row": [
+            "u_abc_received_row"
+          ],
+          "CMP01_changed_answer_factorization": [
+            "K1_incidence",
+            "u_abc_received_row"
+          ]
+        },
+        "actual_root_kind_dictionary": {
+          "K1_incidence": {
+            "root_id": "K1_incidence",
+            "kind": "author_stipulated_context"
+          },
+          "u_abc_received_row": {
+            "root_id": "u_abc_received_row",
+            "kind": "author_stipulated_context_delta"
+          }
+        }
+      },
+      "source_role": "Actual premise DAG, root identities, supplied root kinds and leaf-dependency relation; no OP02 numerical closure ownership.",
+      "receiving_operation": "Assess only semantic usability for the exact declared root-identity/kind task from the actual finite consumer outputs: root-ID packet plus dictionary succeeds, count-only cannot determine identity, and absent dictionary leaves kind unknown.",
+      "receiver_output": {
+        "schema": "IMKE-S-v3-qualitative-packet-receiving",
+        "source": "A2:CMP-05 actual OP14 premise DAG/root identities/kinds",
+        "source_outputs": {
+          "native_node_ids": [
+            "K1_incidence",
+            "DG_basis_and_answers",
+            "CDUB_basis_and_answers",
+            "old_closure_answer_agreement",
+            "CMP01_old_answer_factorization",
+            "u_abc_received_row",
+            "CMP01_changed_answer_factorization"
+          ],
+          "actual_leaf_dependencies": {
+            "K1_incidence": [
+              "K1_incidence"
+            ],
+            "DG_basis_and_answers": [
+              "K1_incidence"
+            ],
+            "CDUB_basis_and_answers": [
+              "K1_incidence"
+            ],
+            "old_closure_answer_agreement": [
+              "K1_incidence"
+            ],
+            "CMP01_old_answer_factorization": [
+              "K1_incidence"
+            ],
+            "u_abc_received_row": [
+              "u_abc_received_row"
+            ],
+            "CMP01_changed_answer_factorization": [
+              "K1_incidence",
+              "u_abc_received_row"
+            ]
+          },
+          "actual_root_kind_dictionary": {
+            "K1_incidence": {
+              "root_id": "K1_incidence",
+              "kind": "author_stipulated_context"
+            },
+            "u_abc_received_row": {
+              "root_id": "u_abc_received_row",
+              "kind": "author_stipulated_context_delta"
+            }
+          }
+        },
+        "independently_declared_receiving_task": "For each of the seven named OP14 derivation nodes, recover exactly the source-root identities and their supplied author-stipulated kinds. This is the root-genealogy question already meaningful in CMP05; it is not the numerical closure question or a full derivation-path/physical independence query.",
+        "required_answers": {
+          "K1_incidence": [
+            {
+              "root_id": "K1_incidence",
+              "kind": "author_stipulated_context"
+            }
+          ],
+          "DG_basis_and_answers": [
+            {
+              "root_id": "K1_incidence",
+              "kind": "author_stipulated_context"
+            }
+          ],
+          "CDUB_basis_and_answers": [
+            {
+              "root_id": "K1_incidence",
+              "kind": "author_stipulated_context"
+            }
+          ],
+          "old_closure_answer_agreement": [
+            {
+              "root_id": "K1_incidence",
+              "kind": "author_stipulated_context"
+            }
+          ],
+          "CMP01_old_answer_factorization": [
+            {
+              "root_id": "K1_incidence",
+              "kind": "author_stipulated_context"
+            }
+          ],
+          "u_abc_received_row": [
+            {
+              "root_id": "u_abc_received_row",
+              "kind": "author_stipulated_context_delta"
+            }
+          ],
+          "CMP01_changed_answer_factorization": [
+            {
+              "root_id": "K1_incidence",
+              "kind": "author_stipulated_context"
+            },
+            {
+              "root_id": "u_abc_received_row",
+              "kind": "author_stipulated_context_delta"
+            }
+          ]
+        },
+        "count_only_candidate": {
+          "projection": {
+            "K1_incidence": 1,
+            "DG_basis_and_answers": 1,
+            "CDUB_basis_and_answers": 1,
+            "old_closure_answer_agreement": 1,
+            "CMP01_old_answer_factorization": 1,
+            "u_abc_received_row": 1,
+            "CMP01_changed_answer_factorization": 2
+          },
+          "collision_witnesses": [
+            [
+              "K1_incidence",
+              "u_abc_received_row"
+            ],
+            [
+              "DG_basis_and_answers",
+              "u_abc_received_row"
+            ],
+            [
+              "CDUB_basis_and_answers",
+              "u_abc_received_row"
+            ],
+            [
+              "old_closure_answer_agreement",
+              "u_abc_received_row"
+            ],
+            [
+              "CMP01_old_answer_factorization",
+              "u_abc_received_row"
+            ]
+          ],
+          "verdict": "INSUFFICIENT_FOR_ROOT_IDENTITY_AND_KIND",
+          "adequate_for_the_distinct_count_only_question": true
+        },
+        "root_id_packet": {
+          "projection": {
+            "K1_incidence": [
+              "K1_incidence"
+            ],
+            "DG_basis_and_answers": [
+              "K1_incidence"
+            ],
+            "CDUB_basis_and_answers": [
+              "K1_incidence"
+            ],
+            "old_closure_answer_agreement": [
+              "K1_incidence"
+            ],
+            "CMP01_old_answer_factorization": [
+              "K1_incidence"
+            ],
+            "u_abc_received_row": [
+              "u_abc_received_row"
+            ],
+            "CMP01_changed_answer_factorization": [
+              "K1_incidence",
+              "u_abc_received_row"
+            ]
+          },
+          "available_dictionary": {
+            "K1_incidence": {
+              "root_id": "K1_incidence",
+              "kind": "author_stipulated_context"
+            },
+            "u_abc_received_row": {
+              "root_id": "u_abc_received_row",
+              "kind": "author_stipulated_context_delta"
+            }
+          },
+          "consumed": {
+            "K1_incidence": {
+              "status": "EXACT_FOR_DECLARED_ROOT_ID_AND_KIND_QUESTION",
+              "answer": [
+                {
+                  "root_id": "K1_incidence",
+                  "kind": "author_stipulated_context"
+                }
+              ]
+            },
+            "DG_basis_and_answers": {
+              "status": "EXACT_FOR_DECLARED_ROOT_ID_AND_KIND_QUESTION",
+              "answer": [
+                {
+                  "root_id": "K1_incidence",
+                  "kind": "author_stipulated_context"
+                }
+              ]
+            },
+            "CDUB_basis_and_answers": {
+              "status": "EXACT_FOR_DECLARED_ROOT_ID_AND_KIND_QUESTION",
+              "answer": [
+                {
+                  "root_id": "K1_incidence",
+                  "kind": "author_stipulated_context"
+                }
+              ]
+            },
+            "old_closure_answer_agreement": {
+              "status": "EXACT_FOR_DECLARED_ROOT_ID_AND_KIND_QUESTION",
+              "answer": [
+                {
+                  "root_id": "K1_incidence",
+                  "kind": "author_stipulated_context"
+                }
+              ]
+            },
+            "CMP01_old_answer_factorization": {
+              "status": "EXACT_FOR_DECLARED_ROOT_ID_AND_KIND_QUESTION",
+              "answer": [
+                {
+                  "root_id": "K1_incidence",
+                  "kind": "author_stipulated_context"
+                }
+              ]
+            },
+            "u_abc_received_row": {
+              "status": "EXACT_FOR_DECLARED_ROOT_ID_AND_KIND_QUESTION",
+              "answer": [
+                {
+                  "root_id": "u_abc_received_row",
+                  "kind": "author_stipulated_context_delta"
+                }
+              ]
+            },
+            "CMP01_changed_answer_factorization": {
+              "status": "EXACT_FOR_DECLARED_ROOT_ID_AND_KIND_QUESTION",
+              "answer": [
+                {
+                  "root_id": "K1_incidence",
+                  "kind": "author_stipulated_context"
+                },
+                {
+                  "root_id": "u_abc_received_row",
+                  "kind": "author_stipulated_context_delta"
+                }
+              ]
+            }
+          },
+          "all_declared_answers_preserved": true
+        },
+        "deliberately_unavailable_dictionary_control": {
+          "K1_incidence": {
+            "status": "UNKNOWN_INTERPRETATION_KIND",
+            "received_root_ids": [
+              "K1_incidence"
+            ],
+            "reason": "No kind is inferred from a suggestive root-ID spelling."
+          },
+          "DG_basis_and_answers": {
+            "status": "UNKNOWN_INTERPRETATION_KIND",
+            "received_root_ids": [
+              "K1_incidence"
+            ],
+            "reason": "No kind is inferred from a suggestive root-ID spelling."
+          },
+          "CDUB_basis_and_answers": {
+            "status": "UNKNOWN_INTERPRETATION_KIND",
+            "received_root_ids": [
+              "K1_incidence"
+            ],
+            "reason": "No kind is inferred from a suggestive root-ID spelling."
+          },
+          "old_closure_answer_agreement": {
+            "status": "UNKNOWN_INTERPRETATION_KIND",
+            "received_root_ids": [
+              "K1_incidence"
+            ],
+            "reason": "No kind is inferred from a suggestive root-ID spelling."
+          },
+          "CMP01_old_answer_factorization": {
+            "status": "UNKNOWN_INTERPRETATION_KIND",
+            "received_root_ids": [
+              "K1_incidence"
+            ],
+            "reason": "No kind is inferred from a suggestive root-ID spelling."
+          },
+          "u_abc_received_row": {
+            "status": "UNKNOWN_INTERPRETATION_KIND",
+            "received_root_ids": [
+              "u_abc_received_row"
+            ],
+            "reason": "No kind is inferred from a suggestive root-ID spelling."
+          },
+          "CMP01_changed_answer_factorization": {
+            "status": "UNKNOWN_INTERPRETATION_KIND",
+            "received_root_ids": [
+              "K1_incidence",
+              "u_abc_received_row"
+            ],
+            "reason": "No kind is inferred from a suggestive root-ID spelling."
+          }
+        },
+        "richer_source_observations_not_preserved": {
+          "node_identity_collisions": [
+            [
+              "K1_incidence",
+              "DG_basis_and_answers"
+            ],
+            [
+              "K1_incidence",
+              "CDUB_basis_and_answers"
+            ],
+            [
+              "K1_incidence",
+              "old_closure_answer_agreement"
+            ],
+            [
+              "K1_incidence",
+              "CMP01_old_answer_factorization"
+            ],
+            [
+              "DG_basis_and_answers",
+              "CDUB_basis_and_answers"
+            ],
+            [
+              "DG_basis_and_answers",
+              "old_closure_answer_agreement"
+            ],
+            [
+              "DG_basis_and_answers",
+              "CMP01_old_answer_factorization"
+            ],
+            [
+              "CDUB_basis_and_answers",
+              "old_closure_answer_agreement"
+            ],
+            [
+              "CDUB_basis_and_answers",
+              "CMP01_old_answer_factorization"
+            ],
+            [
+              "old_closure_answer_agreement",
+              "CMP01_old_answer_factorization"
+            ]
+          ],
+          "full_derivation_path": "NOT_PRESERVED_BY_ROOT_SET_ALONE"
+        },
+        "empirical_interpretation": {
+          "independent_empirical_roots": [],
+          "distinct_named_roots_are_independent_measurements": false,
+          "source_root_kinds_preserved": true
+        },
+        "checks": {
+          "native_root_values_match": true,
+          "actual_count_collision": true,
+          "executed_consumer_matches_reference": true,
+          "missing_dictionary_retains_unknown": true,
+          "no_full_graph_recovery_claim": true
+        },
+        "scope": "Authored finite packet/interpretation/fidelity/usability comparison on seven existing derivation-node requests. Missing-dictionary control is an authored withholding control, not an observed historical loss. No OP02 numerical closures, statistical calibration, human comprehension or native deployment is inferred.",
+        "inputs_sha256": "d0fd7403ec8f7d0fb2e1c6a2771e2359f6dda4ae804dd27dffb3d121ee8dde00",
+        "instrument_sha256": "e7652c3d81d80efcc83c7afb78f67007c76a84b6c4819f04b2a4e319d313b151"
+      },
+      "changed_consequence": "The supplied source-root product changes a consequential usability judgment at its modeled symbolic scope. Authenticity, creation reliability, external truth, full record integrity and human/future-community effectiveness remain separate unclaimed facets.",
+      "stronger_unresolved": [
+        "No full graph/path/node reconstruction from root sets.",
+        "No external root truth, statistical independence, observed field measurement, human efficacy or native implementation."
+      ],
+      "source_receipts": [
+        {
+          "path": "proposed-public-edition/parents/A2/experiments/composite_receiving/other_ports/results.json",
+          "sha256": "5c47fd1277f8e9026c75805d595573e64f42ac1c5fc83fd7407a6a507eb862e2",
+          "json_pointer": "/constructions/OP14",
+          "value": {
+            "name": "Actual premise lineage received at the external-interpretation boundary",
+            "analytical_dependency_graph": {
+              "K1_incidence": {
+                "kind": "author_stipulated_context",
+                "parents": []
+              },
+              "DG_basis_and_answers": {
+                "kind": "derived",
+                "parents": [
+                  "K1_incidence"
+                ]
+              },
+              "CDUB_basis_and_answers": {
+                "kind": "derived",
+                "parents": [
+                  "K1_incidence"
+                ]
+              },
+              "old_closure_answer_agreement": {
+                "kind": "derived",
+                "parents": [
+                  "DG_basis_and_answers",
+                  "CDUB_basis_and_answers"
+                ]
+              },
+              "CMP01_old_answer_factorization": {
+                "kind": "derived",
+                "parents": [
+                  "old_closure_answer_agreement"
+                ]
+              },
+              "u_abc_received_row": {
+                "kind": "author_stipulated_context_delta",
+                "parents": []
+              },
+              "CMP01_changed_answer_factorization": {
+                "kind": "derived",
+                "parents": [
+                  "K1_incidence",
+                  "u_abc_received_row"
+                ]
+              }
+            },
+            "leaf_dependencies": {
+              "K1_incidence": [
+                "K1_incidence"
+              ],
+              "DG_basis_and_answers": [
+                "K1_incidence"
+              ],
+              "CDUB_basis_and_answers": [
+                "K1_incidence"
+              ],
+              "old_closure_answer_agreement": [
+                "K1_incidence"
+              ],
+              "CMP01_old_answer_factorization": [
+                "K1_incidence"
+              ],
+              "u_abc_received_row": [
+                "u_abc_received_row"
+              ],
+              "CMP01_changed_answer_factorization": [
+                "K1_incidence",
+                "u_abc_received_row"
+              ]
+            },
+            "shared_context_premise": [
+              "K1_incidence"
+            ],
+            "independent_empirical_observation_leaves": [],
+            "receiving_slot": "CMP-01 input: External interpretation if applied",
+            "mathematical_factorization_change": "NONE: the finite theorem and computed fiber verdicts stand",
+            "consequence": "The actual basis/evaluator/factorization outputs reuse K1 and supply no independent empirical observation. They establish the stated finite answer relation; world adequacy remains a distinct premise. The v2 u_abc row adds a stipulated context delta, not a measured field observation.",
+            "limit": "This is a premise-identity ledger, not a statistical independence model or a new inference that all evidence is dependent."
+          }
+        }
+      ],
+      "result_pointer": "corrections/v3/root/qualitative-packet-results.json",
+      "current_integrated_receiving": {
+        "receiving_id": "V3-F0372",
+        "status": "material",
+        "path": "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json",
+        "role": "Final active science; original provisional block/contract IDs are author assembly history."
+      }
+    },
+    {
+      "id": "V3Q-D008",
+      "finding": "IMKE-S-V2-QF01-R",
+      "source": "A1:AR-02",
+      "target": "A2:CMP-05",
+      "old_status": "examined_unresolved",
+      "new_status": "examined_unresolved",
+      "before_cell": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-02-CMP-F",
+        "contract_ids": []
+      },
+      "source_native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/27",
+      "target_native_locator": "A2:data/registry.json#/properties/44",
+      "native_receiving_requirement": {
+        "id": "CMP-05",
+        "disciplines": [
+          "Formal Concept Analysis",
+          "Ontology Engineering",
+          "Model-Based Diagnosis"
+        ],
+        "original_statement": "Agreement between a learned implication, an ontology and its diagnostic model is independent confirmation.",
+        "evolved_statement": "When the layers reuse the same incidence, axiom or oracle, agreement is dependent evidence. A feedback cycle can expose contradictions, but strengthening the external claim requires a new warranted observation or premise whose dependence is recorded.",
+        "bearer": "Evidence and derivation dependencies across context, ontology and diagnostic predictions",
+        "problem": "Re-encoding one assumption can masquerade as repeated independent confirmation.",
+        "failure_mechanism": "Prediction or asserted axiom is fed back as if it were a newly observed incidence.",
+        "mechanism": "Trace premise use; label model predictions separately; ask for a discriminating observation or independently warranted constraint.",
+        "inputs": [
+          "Source/observation identities",
+          "Transform and inference dependencies",
+          "Proposed confirmation"
+        ],
+        "outputs": [
+          "Dependence graph",
+          "Unconfirmed premises",
+          "Candidate new observation"
+        ],
+        "applicability": "Claims of added evidential warrant across representations sharing premises; no statistical independence model is inferred from different tools or conversations.",
+        "trigger": "A model output is proposed as supporting evidence for a premise that generated it",
+        "nontrigger": "A derivation is offered only as a consequence, without extra evidential credit",
+        "cheap_alternative": "Small premise ledger",
+        "assumptions": [
+          "Observation and derived prediction distinguished",
+          "Dependency links are complete for the claimed evidence"
+        ],
+        "profile_ids": [
+          "PROF-CMP-05"
+        ],
+        "attribute_ids": [
+          "ATT-CMP-05"
+        ],
+        "predicate_ids": [
+          "PRED-CMP-05"
+        ],
+        "dependencies": [
+          "FCA-01",
+          "FCA-02",
+          "ONT-02",
+          "ONT-07",
+          "DIA-P05",
+          "DIA-P06"
+        ],
+        "consumer": "A2 composite receiver; later S after independent qualification",
+        "authority_boundary": "Scientific model-relative result. An external effect requires a separate adequacy and authority bridge; neither is a premise of the elementary theorem.",
+        "benefit": "Directs inquiry to what could change the conclusion instead of duplicating representations.",
+        "costs": [
+          "Maintaining premise identities",
+          "Independent evidence can be expensive or unavailable"
+        ],
+        "criticism": "This is a logical/evidential boundary reconstructed from the formal objects, not a measured human debiasing intervention.",
+        "contrary_evidence": [
+          "Reasserting A⇒B into an ontology adds no new example that defeats the EX-C06 counterexample"
+        ],
+        "source_ids": [
+          "SRC-CMP-03",
+          "SRC-CMP-04"
+        ],
+        "evidence_ceiling": "Analytical dependence argument supported by explicit model/observation semantics; no empirical effect estimate",
+        "research_state": "sufficiently_resolved",
+        "disposition": "rejected_universal_retained_boundary",
+        "open_questions": [
+          "OQ-CMP-05"
+        ],
+        "dependency_semantics": "Nonconjunctive scientific receiving/read links; not an AND-gate or proof-premise list. Exact mathematical premises are in the claim and profile; optional composition is specified in configurations.",
+        "typed_dependencies": [
+          {
+            "property_id": "FCA-01",
+            "type": "related_assessment",
+            "obligation": "Consult if the linked mechanism is selected or its semantics change; no universal obligation to instantiate it."
+          },
+          {
+            "property_id": "FCA-02",
+            "type": "related_assessment",
+            "obligation": "Consult if the linked mechanism is selected or its semantics change; no universal obligation to instantiate it."
+          },
+          {
+            "property_id": "ONT-02",
+            "type": "related_assessment",
+            "obligation": "Consult if the linked mechanism is selected or its semantics change; no universal obligation to instantiate it."
+          },
+          {
+            "property_id": "ONT-07",
+            "type": "related_assessment",
+            "obligation": "Consult if the linked mechanism is selected or its semantics change; no universal obligation to instantiate it."
+          },
+          {
+            "property_id": "DIA-P05",
+            "type": "related_assessment",
+            "obligation": "Consult if the linked mechanism is selected or its semantics change; no universal obligation to instantiate it."
+          },
+          {
+            "property_id": "DIA-P06",
+            "type": "related_assessment",
+            "obligation": "Consult if the linked mechanism is selected or its semantics change; no universal obligation to instantiate it."
+          }
+        ],
+        "composite_receiving_convergence": {
+          "subject_id": "IMKE-A2-AUTHOR-20261206-v3",
+          "evidence": "data/composite-receiving-audit.json",
+          "direction_ids": [
+            "CMP-01=>CMP-05",
+            "CMP-05=>CMP-01",
+            "CMP-05=>DIA-P02",
+            "DIA-P02=>CMP-05"
+          ],
+          "scope": "Actual operands and receiving operations in these records. Original disciplinary claims, profiles and source-access ceilings remain; relation status is not a whole-target verdict.",
+          "reverse_rule": "Each reciprocal direction has its own calculation and remaining premises."
+        }
+      },
+      "carrier": {
+        "existing_request_objects": [
+          "K1_incidence",
+          "DG_basis_and_answers",
+          "CDUB_basis_and_answers",
+          "old_closure_answer_agreement",
+          "CMP01_old_answer_factorization",
+          "u_abc_received_row",
+          "CMP01_changed_answer_factorization"
+        ],
+        "source_root_objects": {
+          "K1_incidence": {
+            "root_id": "K1_incidence",
+            "kind": "author_stipulated_context"
+          },
+          "u_abc_received_row": {
+            "root_id": "u_abc_received_row",
+            "kind": "author_stipulated_context_delta"
+          }
+        }
+      },
+      "interpretation_map": "Identity on the seven native OP14 node IDs, their literal parent edges and the two supplied root IDs/kinds. Count-only is a new S proposed packet; the root sets and kind values come from the actual native source. No occurrence-to-root or world-evidence map is assumed.",
+      "independent_premises": [
+        "The graph edges and node/root kinds have the supplied source semantics.",
+        "The finite symbolic receiver is explicitly given the root-kind dictionary for the positive branch.",
+        "The direct graph is retained as the adequate comparator.",
+        "The chosen root-identity/kind task is explicitly fixed; counts or full derivation paths are distinct questions.",
+        "Missing-dictionary control is an authored withholding, not a historical observation.",
+        "Distinct root IDs or author-stipulated kinds do not establish statistical independence or new empirical evidence."
+      ],
+      "sufficient_cheap_alternative": "Retain the tiny original OP14 DAG and read its two root identities/kinds directly, or use the two-entry root ledger. Count-only is adequate only for the different count question. Packet construction, dictionary custody, interpretation, comparison and later maintenance are costs; no storage, runtime or lifecycle advantage was measured.",
+      "resource_consequences": "Finite bookkeeping and codebook costs are visible; no net lifecycle saving or operational system is established.",
+      "evidence": [
+        "corrections/v3/root/qualitative-packet-inputs.json",
+        "corrections/v3/root/qualitative-packet-results.json"
+      ],
+      "genealogy": "One OP14 genealogy, multiple native partial receiving duties. No additional observation, independent confirmation or wider novelty is counted.",
+      "actual_source_product": {
+        "native_outputs": [
+          "Separate defeasible quality assessments and warranted use limits"
+        ],
+        "native_mechanism": "Preserve distinct assessment bases and contrary evidence; evaluate the proposition separately when the receiving use requires factual correctness.",
+        "complete_native_source": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/27"
+      },
+      "source_role": "Independently inherited A1 criterion/source construction, distinguished from the new receiving result derived from CMP05.",
+      "receiving_operation": "Compare the available A1 source-owned product with the actual CMP05 premise-root receiving role; distinguish it from the result of the forward OP14 packet test.",
+      "receiver_output": "NO_ADDITIONAL_INDEPENDENT_REVERSE_PRODUCT_ESTABLISHED_ON_THIS_CARRIER",
+      "changed_consequence": "The independently inherited quality-facet distinctions remain available. The actual AR02 usability assessment here is the receiving result of CMP05’s supplied graph/packet; its return is not a newly warranted source observation or independent premise genealogy. The broader authenticity/reliability/truth distinctions have no additional instantiated source-root operation in this construction. This does not require CMP05 to prove all quality facets.",
+      "stopping": "The independently inherited quality-facet distinctions remain available. The actual AR02 usability assessment here is the receiving result of CMP05’s supplied graph/packet; its return is not a newly warranted source observation or independent premise genealogy. The broader authenticity/reliability/truth distinctions have no additional instantiated source-root operation in this construction. This does not require CMP05 to prove all quality facets.",
+      "stronger_unresolved": [
+        "The independently inherited quality-facet distinctions remain available. The actual AR02 usability assessment here is the receiving result of CMP05’s supplied graph/packet; its return is not a newly warranted source observation or independent premise genealogy. The broader authenticity/reliability/truth distinctions have no additional instantiated source-root operation in this construction. This does not require CMP05 to prove all quality facets."
+      ],
+      "current_integrated_receiving": {
+        "receiving_id": "V3-F0017",
+        "status": "examined_unresolved",
+        "path": "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json",
+        "role": "Final active science; original provisional block/contract IDs are author assembly history."
+      }
+    }
+  ],
+  "counts": {
+    "new_material": 4,
+    "independently_retained_unresolved_reverses": 4
+  },
+  "scope": "A consequential qualitative source product is not rejected for failing to supply a numerical table. Each native facet receives an actual operation; no unchanged-return reverse is credited.",
+  "current_scientific_role": "Actual receiving evidence and author checkpoint history; final active decisions and independent opposites are reconciled in FINAL-DIRECTIONAL-RECEIVING and the complete explicit register.",
+  "exact_incoming_checkpoint": {
+    "path": "corrections/v3/root/preintegration_history/QUALITATIVE-PACKET-DISPOSITIONS.json",
+    "sha256": "72d95317ad9c9487a35b7517b5732b020d6f3f8480aa371cb674d0fdf7b2c8df",
+    "scope": "Exact incoming source-artifact bytes before active metadata reconciliation. Original lane/audit receipt hashes resolve here."
+  }
+}

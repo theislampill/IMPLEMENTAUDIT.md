@@ -1,0 +1,969 @@
+{
+  "schema": "IMKE-S-v3-native-cross-lane-opposites-1",
+  "role": "AUTHOR_RECEIVING_OF_SEPARATE_ROOT_SCIENTIFIC_ASSESSMENT_NOT_INDEPENDENT_QUALIFICATION",
+  "received_at_utc": "2026-12-07T07:02:30.672869+00:00",
+  "hash_scope": "The file hash records this read of the author draft. The final integrated manifest binds the final root file; the stable dossier ID and JSON pointer identify the receiving content.",
+  "records": [
+    {
+      "direction": "A2:CMP-03>A1:AR-07",
+      "root_dossier_id": "V3R-D006",
+      "final_integration_locator": "corrections/v3/root/ROOT-DIRECTIONAL-DISPOSITIONS.json#/directions/5",
+      "received_draft_file_sha256": "232b245238a04c1d0da2fb7473bfca1b7ed7be9a9ec42b4a2144264d052dc5d5",
+      "received_scientific_fields": {
+        "id": "V3R-D006",
+        "source": "A2:CMP-03",
+        "target": "A1:AR-07",
+        "new_status": "material",
+        "source_role": "Compare the actual rich and cheap configurations under the same information and q; EX-C04 supplies a finite sufficiency counterexample, not general benefit.",
+        "actual_source_product": {
+          "description": "EX-C04's full models, compact choice tuples, eight supplied task assessments, and exact same-information table solution (2,distinct,individual).",
+          "source_native_branch": "EX-C04's full models, compact choice tuples, eight supplied task assessments, and exact same-information table solution (2,distinct,individual).",
+          "construction_ids": [
+            "OP12"
+          ],
+          "classification": "ACTUAL_SCOPED_PARTIAL_OPERATION"
+        },
+        "interpretation_map": "Identity on the eight actual design choices; pi_full is the existing model, pi_table the exact choice tuple, and pi_omit drops monitor mode. q is the already supplied meets_task assessment.",
+        "actual_receiving_operation": "Take the actual source objects in H, the supplied pi transformation and the independently fixed native question q. Receive the source-specific domain, question, transformation or adverse witness, and assess whether the transformed object retains q. Return the exact preserved result or explicit lost pair.",
+        "receiver_output": [
+          {
+            "transformation": {
+              "1/shared/aggregate": {
+                "monitors": [
+                  "m0"
+                ],
+                "observes": [
+                  [
+                    "m0",
+                    "w0"
+                  ]
+                ],
+                "resources": [
+                  "r0"
+                ],
+                "workers": [
+                  "w0"
+                ],
+                "writes": [
+                  [
+                    "w0",
+                    "r0"
+                  ]
+                ]
+              },
+              "1/shared/individual": {
+                "monitors": [
+                  "m0"
+                ],
+                "observes": [
+                  [
+                    "m0",
+                    "w0"
+                  ]
+                ],
+                "resources": [
+                  "r0"
+                ],
+                "workers": [
+                  "w0"
+                ],
+                "writes": [
+                  [
+                    "w0",
+                    "r0"
+                  ]
+                ]
+              },
+              "1/distinct/aggregate": {
+                "monitors": [
+                  "m0"
+                ],
+                "observes": [
+                  [
+                    "m0",
+                    "w0"
+                  ]
+                ],
+                "resources": [
+                  "r0"
+                ],
+                "workers": [
+                  "w0"
+                ],
+                "writes": [
+                  [
+                    "w0",
+                    "r0"
+                  ]
+                ]
+              },
+              "1/distinct/individual": {
+                "monitors": [
+                  "m0"
+                ],
+                "observes": [
+                  [
+                    "m0",
+                    "w0"
+                  ]
+                ],
+                "resources": [
+                  "r0"
+                ],
+                "workers": [
+                  "w0"
+                ],
+                "writes": [
+                  [
+                    "w0",
+                    "r0"
+                  ]
+                ]
+              },
+              "2/shared/aggregate": {
+                "monitors": [
+                  "m0"
+                ],
+                "observes": [
+                  [
+                    "m0",
+                    "w0"
+                  ],
+                  [
+                    "m0",
+                    "w1"
+                  ]
+                ],
+                "resources": [
+                  "r0"
+                ],
+                "workers": [
+                  "w0",
+                  "w1"
+                ],
+                "writes": [
+                  [
+                    "w0",
+                    "r0"
+                  ],
+                  [
+                    "w1",
+                    "r0"
+                  ]
+                ]
+              },
+              "2/shared/individual": {
+                "monitors": [
+                  "m0",
+                  "m1"
+                ],
+                "observes": [
+                  [
+                    "m0",
+                    "w0"
+                  ],
+                  [
+                    "m1",
+                    "w1"
+                  ]
+                ],
+                "resources": [
+                  "r0"
+                ],
+                "workers": [
+                  "w0",
+                  "w1"
+                ],
+                "writes": [
+                  [
+                    "w0",
+                    "r0"
+                  ],
+                  [
+                    "w1",
+                    "r0"
+                  ]
+                ]
+              },
+              "2/distinct/aggregate": {
+                "monitors": [
+                  "m0"
+                ],
+                "observes": [
+                  [
+                    "m0",
+                    "w0"
+                  ],
+                  [
+                    "m0",
+                    "w1"
+                  ]
+                ],
+                "resources": [
+                  "r0",
+                  "r1"
+                ],
+                "workers": [
+                  "w0",
+                  "w1"
+                ],
+                "writes": [
+                  [
+                    "w0",
+                    "r0"
+                  ],
+                  [
+                    "w1",
+                    "r1"
+                  ]
+                ]
+              },
+              "2/distinct/individual": {
+                "monitors": [
+                  "m0",
+                  "m1"
+                ],
+                "observes": [
+                  [
+                    "m0",
+                    "w0"
+                  ],
+                  [
+                    "m1",
+                    "w1"
+                  ]
+                ],
+                "resources": [
+                  "r0",
+                  "r1"
+                ],
+                "workers": [
+                  "w0",
+                  "w1"
+                ],
+                "writes": [
+                  [
+                    "w0",
+                    "r0"
+                  ],
+                  [
+                    "w1",
+                    "r1"
+                  ]
+                ]
+              }
+            },
+            "independently_named_protected_property": {
+              "1/shared/aggregate": false,
+              "1/shared/individual": false,
+              "1/distinct/aggregate": false,
+              "1/distinct/individual": false,
+              "2/shared/aggregate": false,
+              "2/shared/individual": false,
+              "2/distinct/aggregate": false,
+              "2/distinct/individual": true
+            },
+            "property_faithful_on_declared_domain": true,
+            "lost_property_pairs": [],
+            "consequence": "The actual representation transformation is assessed for the supplied protected question. Failure does not establish loss for every objective; success does not establish byte identity or universal preservation."
+          },
+          {
+            "transformation": {
+              "1/shared/aggregate": [
+                1,
+                "shared",
+                "aggregate"
+              ],
+              "1/shared/individual": [
+                1,
+                "shared",
+                "individual"
+              ],
+              "1/distinct/aggregate": [
+                1,
+                "distinct",
+                "aggregate"
+              ],
+              "1/distinct/individual": [
+                1,
+                "distinct",
+                "individual"
+              ],
+              "2/shared/aggregate": [
+                2,
+                "shared",
+                "aggregate"
+              ],
+              "2/shared/individual": [
+                2,
+                "shared",
+                "individual"
+              ],
+              "2/distinct/aggregate": [
+                2,
+                "distinct",
+                "aggregate"
+              ],
+              "2/distinct/individual": [
+                2,
+                "distinct",
+                "individual"
+              ]
+            },
+            "independently_named_protected_property": {
+              "1/shared/aggregate": false,
+              "1/shared/individual": false,
+              "1/distinct/aggregate": false,
+              "1/distinct/individual": false,
+              "2/shared/aggregate": false,
+              "2/shared/individual": false,
+              "2/distinct/aggregate": false,
+              "2/distinct/individual": true
+            },
+            "property_faithful_on_declared_domain": true,
+            "lost_property_pairs": [],
+            "consequence": "The actual representation transformation is assessed for the supplied protected question. Failure does not establish loss for every objective; success does not establish byte identity or universal preservation."
+          },
+          {
+            "transformation": {
+              "1/shared/aggregate": [
+                1,
+                "shared"
+              ],
+              "1/shared/individual": [
+                1,
+                "shared"
+              ],
+              "1/distinct/aggregate": [
+                1,
+                "distinct"
+              ],
+              "1/distinct/individual": [
+                1,
+                "distinct"
+              ],
+              "2/shared/aggregate": [
+                2,
+                "shared"
+              ],
+              "2/shared/individual": [
+                2,
+                "shared"
+              ],
+              "2/distinct/aggregate": [
+                2,
+                "distinct"
+              ],
+              "2/distinct/individual": [
+                2,
+                "distinct"
+              ]
+            },
+            "independently_named_protected_property": {
+              "1/shared/aggregate": false,
+              "1/shared/individual": false,
+              "1/distinct/aggregate": false,
+              "1/distinct/individual": false,
+              "2/shared/aggregate": false,
+              "2/shared/individual": false,
+              "2/distinct/aggregate": false,
+              "2/distinct/individual": true
+            },
+            "property_faithful_on_declared_domain": false,
+            "lost_property_pairs": [
+              [
+                "2/distinct/aggregate",
+                "2/distinct/individual"
+              ]
+            ],
+            "consequence": "The actual representation transformation is assessed for the supplied protected question. Failure does not establish loss for every objective; success does not establish byte identity or universal preservation."
+          }
+        ],
+        "changed_consequence": "The old gap can call a concrete supplied pi merely an abstract carrier restriction. Here the source object identities, produced representations and protected questions already have explicit meaning. Native AR-07 allows a proposed or assessed transformation; it requires neither physical archival migration nor byte identity. Shared AR-09 evidence is retained as one genealogy. Native source operation: Compare the actual rich and cheap configurations under the same information and q; EX-C04 supplies a finite sufficiency counterexample, not general benefit. Native received consequence: Receive the actual cheaper adequate representation and its task outcome. Full-model and compact-table maps factor q; omitting monitor mode merges the distinct-resource/two-worker alternatives with different task answers.",
+        "independent_premises": [
+          "Same information and outcome definitions are held fixed.",
+          "Human cost, runtime, external effectiveness and other tasks remain independent.",
+          "All meanings and independent H/pi/q arguments are exactly the admitted native/S ones. No new binding is supplied by a coincident field name.",
+          "The source contributes its own stated output below; accompanying case tables can include independently supplied controls and are not all attributed as fresh source products."
+        ],
+        "sufficient_cheap_alternative": "Use the existing literal source question/answer table or native evaluator directly. Charge preparation, mapping, retained decoder, interpretation, checking, revalidation, access and correction; no net resource saving is measured.",
+        "stronger_unresolved": "Only the stated objective and finite objects are covered. No all-property preservation, external historical event, actual emulation environment, optimal encoding or measured benefit is inferred.",
+        "contract_id": "V3R-K006",
+        "block_id": "V3R-B006"
+      }
+    },
+    {
+      "direction": "A2:CMP-03>A1:CI-02",
+      "root_dossier_id": "V3R-D008",
+      "final_integration_locator": "corrections/v3/root/ROOT-DIRECTIONAL-DISPOSITIONS.json#/directions/7",
+      "received_draft_file_sha256": "232b245238a04c1d0da2fb7473bfca1b7ed7be9a9ec42b4a2144264d052dc5d5",
+      "received_scientific_fields": {
+        "id": "V3R-D008",
+        "source": "A2:CMP-03",
+        "target": "A1:CI-02",
+        "new_status": "material",
+        "source_role": "Compare the actual rich and cheap configurations under the same information and q; EX-C04 supplies a finite sufficiency counterexample, not general benefit.",
+        "actual_source_product": {
+          "description": "EX-C04's full models, compact choice tuples, eight supplied task assessments, and exact same-information table solution (2,distinct,individual).",
+          "source_native_branch": "EX-C04's full models, compact choice tuples, eight supplied task assessments, and exact same-information table solution (2,distinct,individual).",
+          "construction_ids": [
+            "OP12"
+          ],
+          "classification": "ACTUAL_SCOPED_PARTIAL_OPERATION"
+        },
+        "interpretation_map": "Identity on the eight actual design choices; pi_full is the existing model, pi_table the exact choice tuple, and pi_omit drops monitor mode. q is the already supplied meets_task assessment.",
+        "actual_receiving_operation": "Supply the finite interpreter with the actual pi(x) packet and available literal decoder only. Receive the source-specific native domain/question/criterion and compare returned answers with the independently fixed q. A witnessed collision rejects the compact proposal for that question; an available lookup produces the named answer on the declared image.",
+        "receiver_output": [
+          {
+            "status": "EXACT_ON_DECLARED_IMAGE",
+            "received_answers": {
+              "1/shared/aggregate": false,
+              "1/shared/individual": false,
+              "1/distinct/aggregate": false,
+              "1/distinct/individual": false,
+              "2/shared/aggregate": false,
+              "2/shared/individual": false,
+              "2/distinct/aggregate": false,
+              "2/distinct/individual": true
+            },
+            "decoder_rows": 5,
+            "decoder": [
+              {
+                "representation": {
+                  "monitors": [
+                    "m0"
+                  ],
+                  "observes": [
+                    [
+                      "m0",
+                      "w0"
+                    ]
+                  ],
+                  "resources": [
+                    "r0"
+                  ],
+                  "workers": [
+                    "w0"
+                  ],
+                  "writes": [
+                    [
+                      "w0",
+                      "r0"
+                    ]
+                  ]
+                },
+                "answer": false
+              },
+              {
+                "representation": {
+                  "monitors": [
+                    "m0"
+                  ],
+                  "observes": [
+                    [
+                      "m0",
+                      "w0"
+                    ],
+                    [
+                      "m0",
+                      "w1"
+                    ]
+                  ],
+                  "resources": [
+                    "r0"
+                  ],
+                  "workers": [
+                    "w0",
+                    "w1"
+                  ],
+                  "writes": [
+                    [
+                      "w0",
+                      "r0"
+                    ],
+                    [
+                      "w1",
+                      "r0"
+                    ]
+                  ]
+                },
+                "answer": false
+              },
+              {
+                "representation": {
+                  "monitors": [
+                    "m0",
+                    "m1"
+                  ],
+                  "observes": [
+                    [
+                      "m0",
+                      "w0"
+                    ],
+                    [
+                      "m1",
+                      "w1"
+                    ]
+                  ],
+                  "resources": [
+                    "r0"
+                  ],
+                  "workers": [
+                    "w0",
+                    "w1"
+                  ],
+                  "writes": [
+                    [
+                      "w0",
+                      "r0"
+                    ],
+                    [
+                      "w1",
+                      "r0"
+                    ]
+                  ]
+                },
+                "answer": false
+              },
+              {
+                "representation": {
+                  "monitors": [
+                    "m0"
+                  ],
+                  "observes": [
+                    [
+                      "m0",
+                      "w0"
+                    ],
+                    [
+                      "m0",
+                      "w1"
+                    ]
+                  ],
+                  "resources": [
+                    "r0",
+                    "r1"
+                  ],
+                  "workers": [
+                    "w0",
+                    "w1"
+                  ],
+                  "writes": [
+                    [
+                      "w0",
+                      "r0"
+                    ],
+                    [
+                      "w1",
+                      "r1"
+                    ]
+                  ]
+                },
+                "answer": false
+              },
+              {
+                "representation": {
+                  "monitors": [
+                    "m0",
+                    "m1"
+                  ],
+                  "observes": [
+                    [
+                      "m0",
+                      "w0"
+                    ],
+                    [
+                      "m1",
+                      "w1"
+                    ]
+                  ],
+                  "resources": [
+                    "r0",
+                    "r1"
+                  ],
+                  "workers": [
+                    "w0",
+                    "w1"
+                  ],
+                  "writes": [
+                    [
+                      "w0",
+                      "r0"
+                    ],
+                    [
+                      "w1",
+                      "r1"
+                    ]
+                  ]
+                },
+                "answer": true
+              }
+            ],
+            "source_reopening_needed_for_these_answers": false,
+            "receiver": "The finite interpreter defined in receive(), supplied only pi(x) and the literal decoder when one is provided.",
+            "scope": "Executed finite model of interpretive recovery or exact collision rejection; no human-community usability, target software deployment, or empirical cost result."
+          },
+          {
+            "status": "EXACT_ON_DECLARED_IMAGE",
+            "received_answers": {
+              "1/shared/aggregate": false,
+              "1/shared/individual": false,
+              "1/distinct/aggregate": false,
+              "1/distinct/individual": false,
+              "2/shared/aggregate": false,
+              "2/shared/individual": false,
+              "2/distinct/aggregate": false,
+              "2/distinct/individual": true
+            },
+            "decoder_rows": 8,
+            "decoder": [
+              {
+                "representation": [
+                  1,
+                  "shared",
+                  "aggregate"
+                ],
+                "answer": false
+              },
+              {
+                "representation": [
+                  1,
+                  "shared",
+                  "individual"
+                ],
+                "answer": false
+              },
+              {
+                "representation": [
+                  1,
+                  "distinct",
+                  "aggregate"
+                ],
+                "answer": false
+              },
+              {
+                "representation": [
+                  1,
+                  "distinct",
+                  "individual"
+                ],
+                "answer": false
+              },
+              {
+                "representation": [
+                  2,
+                  "shared",
+                  "aggregate"
+                ],
+                "answer": false
+              },
+              {
+                "representation": [
+                  2,
+                  "shared",
+                  "individual"
+                ],
+                "answer": false
+              },
+              {
+                "representation": [
+                  2,
+                  "distinct",
+                  "aggregate"
+                ],
+                "answer": false
+              },
+              {
+                "representation": [
+                  2,
+                  "distinct",
+                  "individual"
+                ],
+                "answer": true
+              }
+            ],
+            "source_reopening_needed_for_these_answers": false,
+            "receiver": "The finite interpreter defined in receive(), supplied only pi(x) and the literal decoder when one is provided.",
+            "scope": "Executed finite model of interpretive recovery or exact collision rejection; no human-community usability, target software deployment, or empirical cost result."
+          },
+          {
+            "status": "REPRESENTATION_INSUFFICIENT_FOR_THIS_QUESTION",
+            "actual_collision_witnesses": [
+              [
+                "2/distinct/aggregate",
+                "2/distinct/individual"
+              ]
+            ],
+            "answers_by_representation": {
+              "[1,\"shared\"]": [
+                false
+              ],
+              "[1,\"distinct\"]": [
+                false
+              ],
+              "[2,\"shared\"]": [
+                false
+              ],
+              "[2,\"distinct\"]": [
+                false,
+                true
+              ]
+            },
+            "exact_representation_only_decoder_exists": false,
+            "receiver": "The finite interpreter defined in receive(), supplied only pi(x) and the literal decoder when one is provided.",
+            "scope": "Executed finite model of interpretive recovery or exact collision rejection; no human-community usability, target software deployment, or empirical cost result."
+          }
+        ],
+        "changed_consequence": "Native CI-02 includes both a collision witness and an actually received answer at a stated observation scope. These finite packet operations now provide the consuming route rather than equating mathematical determinacy with practical recovery. They use the actual source meanings and v2 available table, not a newly invented semantic mapping. Native source operation: Compare the actual rich and cheap configurations under the same information and q; EX-C04 supplies a finite sufficiency counterexample, not general benefit. Native received consequence: Receive the actual cheaper adequate representation and its task outcome. Full-model and compact-table maps factor q; omitting monitor mode merges the distinct-resource/two-worker alternatives with different task answers.",
+        "independent_premises": [
+          "Same information and outcome definitions are held fixed.",
+          "Human cost, runtime, external effectiveness and other tasks remain independent.",
+          "All meanings and independent H/pi/q arguments are exactly the admitted native/S ones. No new binding is supplied by a coincident field name.",
+          "The source contributes its own stated output below; accompanying case tables can include independently supplied controls and are not all attributed as fresh source products."
+        ],
+        "sufficient_cheap_alternative": "Use the existing literal source question/answer table or native evaluator directly. Charge preparation, mapping, retained decoder, interpretation, checking, revalidation, access and correction; no net resource saving is measured.",
+        "stronger_unresolved": "This is a new bounded S consuming construction using inherited inputs, not a human trial or native software qualification. Source reopening/direct table lookup remains an adequate control. No economy or general handoff sufficiency is inferred.",
+        "contract_id": "V3R-K008",
+        "block_id": "V3R-B008"
+      }
+    },
+    {
+      "direction": "A2:MDE-06>A1:AR-07",
+      "root_dossier_id": "V3R-D136",
+      "final_integration_locator": "corrections/v3/root/ROOT-DIRECTIONAL-DISPOSITIONS.json#/directions/135",
+      "received_draft_file_sha256": "232b245238a04c1d0da2fb7473bfca1b7ed7be9a9ec42b4a2144264d052dc5d5",
+      "received_scientific_fields": {
+        "id": "V3R-D136",
+        "source": "A2:MDE-06",
+        "target": "A1:AR-07",
+        "new_status": "material",
+        "source_role": "Construct a same-information comparison record with the required output, measured/stipulated/unknown cost dimensions and the actual cheap comparator; do not fill unknown costs with benefits.",
+        "actual_source_product": {
+          "description": "The CASE-MDE-02 comparison record already says plain table enumeration under identical inputs returns the same four feasible allocations, with required outcomes/objective definitions supplied and actual lifecycle cost dimensions unknown.",
+          "source_native_branch": "The CASE-MDE-02 comparison record already says plain table enumeration under identical inputs returns the same four feasible allocations, with required outcomes/objective definitions supplied and actual lifecycle cost dimensions unknown.",
+          "construction_ids": [
+            "OP10"
+          ],
+          "classification": "ACTUAL_SCOPED_PARTIAL_OPERATION"
+        },
+        "interpretation_map": "Receive the actual required-output branch of the comparison: q_exact on the four named allocations, or q_score for the stated objective evaluation. Compare the score-only view with these actual outcomes; this is not a generic cost-warning adapter.",
+        "actual_receiving_operation": "Take the actual source objects in H, the supplied pi transformation and the independently fixed native question q. Receive the source-specific domain, question, transformation or adverse witness, and assess whether the transformed object retains q. Return the exact preserved result or explicit lost pair.",
+        "receiver_output": [
+          {
+            "transformation": {
+              "AAA": [
+                0,
+                3
+              ],
+              "AAB": [
+                1,
+                2
+              ],
+              "BBA": [
+                1,
+                2
+              ],
+              "BBB": [
+                0,
+                3
+              ]
+            },
+            "independently_named_protected_property": {
+              "AAA": {
+                "u": "A",
+                "v": "A",
+                "w": "A"
+              },
+              "AAB": {
+                "u": "A",
+                "v": "A",
+                "w": "B"
+              },
+              "BBA": {
+                "u": "B",
+                "v": "B",
+                "w": "A"
+              },
+              "BBB": {
+                "u": "B",
+                "v": "B",
+                "w": "B"
+              }
+            },
+            "property_faithful_on_declared_domain": false,
+            "lost_property_pairs": [
+              [
+                "AAA",
+                "BBB"
+              ],
+              [
+                "AAB",
+                "BBA"
+              ]
+            ],
+            "consequence": "The actual representation transformation is assessed for the supplied protected question. Failure does not establish loss for every objective; success does not establish byte identity or universal preservation."
+          },
+          {
+            "transformation": {
+              "AAA": 0,
+              "AAB": 1,
+              "BBA": 1,
+              "BBB": 0
+            },
+            "independently_named_protected_property": {
+              "AAA": [
+                0,
+                3
+              ],
+              "AAB": [
+                1,
+                2
+              ],
+              "BBA": [
+                1,
+                2
+              ],
+              "BBB": [
+                0,
+                3
+              ]
+            },
+            "property_faithful_on_declared_domain": true,
+            "lost_property_pairs": [],
+            "consequence": "The actual representation transformation is assessed for the supplied protected question. Failure does not establish loss for every objective; success does not establish byte identity or universal preservation."
+          }
+        ],
+        "changed_consequence": "The old gap can call a concrete supplied pi merely an abstract carrier restriction. Here the source object identities, produced representations and protected questions already have explicit meaning. Native AR-07 allows a proposed or assessed transformation; it requires neither physical archival migration nor byte identity. Shared AR-09 evidence is retained as one genealogy. Native source operation: Construct a same-information comparison record with the required output, measured/stipulated/unknown cost dimensions and the actual cheap comparator; do not fill unknown costs with benefits. Native received consequence: The same-information assessment supplies the required q and its comparator outcome scope. Fiber calculation shows that two objective vectors do not preserve the actual feasible-allocation output; a communication-count representation suffices only for the narrower score-vector question.",
+        "independent_premises": [
+          "The compared information and outcome definitions are held equal.",
+          "Setup, use, integration, revision and correction costs remain unknown; equal answers do not fill them.",
+          "All meanings and independent H/pi/q arguments are exactly the admitted native/S ones. No new binding is supplied by a coincident field name.",
+          "The source contributes its own stated output below; accompanying case tables can include independently supplied controls and are not all attributed as fresh source products."
+        ],
+        "sufficient_cheap_alternative": "Use the existing literal source question/answer table or native evaluator directly. Charge preparation, mapping, retained decoder, interpretation, checking, revalidation, access and correction; no net resource saving is measured.",
+        "stronger_unresolved": "Only the stated objective and finite objects are covered. No all-property preservation, external historical event, actual emulation environment, optimal encoding or measured benefit is inferred.",
+        "contract_id": "V3R-K136",
+        "block_id": "V3R-B136"
+      }
+    },
+    {
+      "direction": "A2:MDE-06>A1:CI-02",
+      "root_dossier_id": "V3R-D138",
+      "final_integration_locator": "corrections/v3/root/ROOT-DIRECTIONAL-DISPOSITIONS.json#/directions/137",
+      "received_draft_file_sha256": "232b245238a04c1d0da2fb7473bfca1b7ed7be9a9ec42b4a2144264d052dc5d5",
+      "received_scientific_fields": {
+        "id": "V3R-D138",
+        "source": "A2:MDE-06",
+        "target": "A1:CI-02",
+        "new_status": "material",
+        "source_role": "Construct a same-information comparison record with the required output, measured/stipulated/unknown cost dimensions and the actual cheap comparator; do not fill unknown costs with benefits.",
+        "actual_source_product": {
+          "description": "The CASE-MDE-02 comparison record already says plain table enumeration under identical inputs returns the same four feasible allocations, with required outcomes/objective definitions supplied and actual lifecycle cost dimensions unknown.",
+          "source_native_branch": "The CASE-MDE-02 comparison record already says plain table enumeration under identical inputs returns the same four feasible allocations, with required outcomes/objective definitions supplied and actual lifecycle cost dimensions unknown.",
+          "construction_ids": [
+            "OP10"
+          ],
+          "classification": "ACTUAL_SCOPED_PARTIAL_OPERATION"
+        },
+        "interpretation_map": "Receive the actual required-output branch of the comparison: q_exact on the four named allocations, or q_score for the stated objective evaluation. Compare the score-only view with these actual outcomes; this is not a generic cost-warning adapter.",
+        "actual_receiving_operation": "Supply the finite interpreter with the actual pi(x) packet and available literal decoder only. Receive the source-specific native domain/question/criterion and compare returned answers with the independently fixed q. A witnessed collision rejects the compact proposal for that question; an available lookup produces the named answer on the declared image.",
+        "receiver_output": [
+          {
+            "status": "REPRESENTATION_INSUFFICIENT_FOR_THIS_QUESTION",
+            "actual_collision_witnesses": [
+              [
+                "AAA",
+                "BBB"
+              ],
+              [
+                "AAB",
+                "BBA"
+              ]
+            ],
+            "answers_by_representation": {
+              "[0,3]": [
+                {
+                  "u": "A",
+                  "v": "A",
+                  "w": "A"
+                },
+                {
+                  "u": "B",
+                  "v": "B",
+                  "w": "B"
+                }
+              ],
+              "[1,2]": [
+                {
+                  "u": "A",
+                  "v": "A",
+                  "w": "B"
+                },
+                {
+                  "u": "B",
+                  "v": "B",
+                  "w": "A"
+                }
+              ]
+            },
+            "exact_representation_only_decoder_exists": false,
+            "receiver": "The finite interpreter defined in receive(), supplied only pi(x) and the literal decoder when one is provided.",
+            "scope": "Executed finite model of interpretive recovery or exact collision rejection; no human-community usability, target software deployment, or empirical cost result."
+          },
+          {
+            "status": "EXACT_ON_DECLARED_IMAGE",
+            "received_answers": {
+              "AAA": [
+                0,
+                3
+              ],
+              "AAB": [
+                1,
+                2
+              ],
+              "BBA": [
+                1,
+                2
+              ],
+              "BBB": [
+                0,
+                3
+              ]
+            },
+            "decoder_rows": 2,
+            "decoder": [
+              {
+                "representation": 0,
+                "answer": [
+                  0,
+                  3
+                ]
+              },
+              {
+                "representation": 1,
+                "answer": [
+                  1,
+                  2
+                ]
+              }
+            ],
+            "source_reopening_needed_for_these_answers": false,
+            "receiver": "The finite interpreter defined in receive(), supplied only pi(x) and the literal decoder when one is provided.",
+            "scope": "Executed finite model of interpretive recovery or exact collision rejection; no human-community usability, target software deployment, or empirical cost result."
+          }
+        ],
+        "changed_consequence": "Native CI-02 includes both a collision witness and an actually received answer at a stated observation scope. These finite packet operations now provide the consuming route rather than equating mathematical determinacy with practical recovery. They use the actual source meanings and v2 available table, not a newly invented semantic mapping. Native source operation: Construct a same-information comparison record with the required output, measured/stipulated/unknown cost dimensions and the actual cheap comparator; do not fill unknown costs with benefits. Native received consequence: The same-information assessment supplies the required q and its comparator outcome scope. Fiber calculation shows that two objective vectors do not preserve the actual feasible-allocation output; a communication-count representation suffices only for the narrower score-vector question.",
+        "independent_premises": [
+          "The compared information and outcome definitions are held equal.",
+          "Setup, use, integration, revision and correction costs remain unknown; equal answers do not fill them.",
+          "All meanings and independent H/pi/q arguments are exactly the admitted native/S ones. No new binding is supplied by a coincident field name.",
+          "The source contributes its own stated output below; accompanying case tables can include independently supplied controls and are not all attributed as fresh source products."
+        ],
+        "sufficient_cheap_alternative": "Use the existing literal source question/answer table or native evaluator directly. Charge preparation, mapping, retained decoder, interpretation, checking, revalidation, access and correction; no net resource saving is measured.",
+        "stronger_unresolved": "This is a new bounded S consuming construction using inherited inputs, not a human trial or native software qualification. Source reopening/direct table lookup remains an adequate control. No economy or general handoff sufficiency is inferred.",
+        "contract_id": "V3R-K138",
+        "block_id": "V3R-B138"
+      }
+    }
+  ]
+}

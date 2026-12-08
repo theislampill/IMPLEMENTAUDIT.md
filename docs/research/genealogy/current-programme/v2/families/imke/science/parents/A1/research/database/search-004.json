@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-06",
+  "tool": "system2_search_query",
+  "queries": [
+    {
+      "q": "\"SemBench: A Benchmark for Semantic Query Processing Engines\" pdf"
+    },
+    {
+      "q": "\"Abacus: A Cost-Based Optimizer for Semantic Operator Systems\" vldb 2026 pdf"
+    },
+    {
+      "q": "\"Sema: A High-Performance System for LLM-Based Semantic Query Processing\" pdf"
+    },
+    {
+      "q": "\"On the limitations of provenance for queries with difference\" pdf"
+    }
+  ],
+  "branch": "current frontier verification and nonmonotone provenance",
+  "purpose": "Recover exact peer-reviewed successors and genuine algebraic impossibility rather than universal provenance slogan"
+}

@@ -1,0 +1,112 @@
+{
+  "schema": "IMKE-S-v3-integrated-author-evidence-manifest",
+  "role": "AUTHOR_SCIENTIFIC_EVIDENCE_NOT_TERMINAL_QUALIFICATION",
+  "source_checkpoint_manifest": {
+    "schema": "IMKE-S-v3-context-view-author-lane-manifest-1",
+    "role": "Author scientific receiving, not terminal qualification",
+    "files": [
+      {
+        "path": "AUTHOR-VERIFICATION.json",
+        "bytes": 6091,
+        "sha256": "eb7298e1847fb66dab701be1517b1687215d149d67b227e259520ae374831dd9"
+      },
+      {
+        "path": "DIRECTIONAL-DISPOSITIONS.json",
+        "bytes": 530277,
+        "sha256": "ba7a86363ce0a1ac1bf9d16c457200f1258b33c8407fef7d257c375be8c634c6"
+      },
+      {
+        "path": "INPUTS.json",
+        "bytes": 86295,
+        "sha256": "313b523c00e4c1674eb72abb70d172ec0274b4ae6740262e1a636fc72109e796"
+      },
+      {
+        "path": "REPORT.md",
+        "bytes": 11133,
+        "sha256": "22e544eb647953d966e73dc305390939c86429d3c475000833eb49a28319f93f"
+      },
+      {
+        "path": "RESULTS.json",
+        "bytes": 50021,
+        "sha256": "b8dc46f9f0654ebf69159de8f1e545d2016a4e401f5b066039945dbcccb2d735"
+      },
+      {
+        "path": "build_dispositions.py",
+        "bytes": 7697,
+        "sha256": "8908b14f20daedf6dc578a8f9da311a6c75ca9213b7e6477f4ec5a1a370d0c94"
+      },
+      {
+        "path": "prepare_inputs.py",
+        "bytes": 4048,
+        "sha256": "ed7854d1e1c8a6fe837784b4c095ee506698665483a700a5bcfe6cd90ab42e9a"
+      },
+      {
+        "path": "receiving.py",
+        "bytes": 20125,
+        "sha256": "aed1664c0769393058543dea0cf66e9ccf5d32bb691cd6ec792f310d6f64c549"
+      }
+    ],
+    "payload_files": 8,
+    "directions": 22,
+    "new_material": 19,
+    "forward_material": 11,
+    "reverse_material": 8,
+    "reverse_unresolved": 3,
+    "source_and_pointer_checks": 30,
+    "finite_checks": 13,
+    "qualified_source_or_prior_lane_mutations": 0
+  },
+  "current_integration": "Reconciled directional status/opposite metadata; actual instruments, inputs and results preserve their source checkpoint bytes.",
+  "files": [
+    {
+      "path": "AUTHOR-VERIFICATION.json",
+      "bytes": 6091,
+      "sha256": "eb7298e1847fb66dab701be1517b1687215d149d67b227e259520ae374831dd9"
+    },
+    {
+      "path": "CURRENT-READING.md",
+      "bytes": 656,
+      "sha256": "4ee497d6cfefa2a4516e1ffca7b655432d2b4fe1a797463d8678b40b7b248f1b"
+    },
+    {
+      "path": "DIRECTIONAL-DISPOSITIONS.json",
+      "bytes": 537288,
+      "sha256": "bf7e878abab716bc54b3b27fd0647a53b1bcddd9bc0afb066cea28144baa54f6"
+    },
+    {
+      "path": "INPUTS.json",
+      "bytes": 86295,
+      "sha256": "313b523c00e4c1674eb72abb70d172ec0274b4ae6740262e1a636fc72109e796"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 11133,
+      "sha256": "22e544eb647953d966e73dc305390939c86429d3c475000833eb49a28319f93f"
+    },
+    {
+      "path": "RESULTS.json",
+      "bytes": 50021,
+      "sha256": "b8dc46f9f0654ebf69159de8f1e545d2016a4e401f5b066039945dbcccb2d735"
+    },
+    {
+      "path": "build_dispositions.py",
+      "bytes": 7697,
+      "sha256": "8908b14f20daedf6dc578a8f9da311a6c75ca9213b7e6477f4ec5a1a370d0c94"
+    },
+    {
+      "path": "preintegration_history/DIRECTIONAL-DISPOSITIONS.json",
+      "bytes": 530277,
+      "sha256": "ba7a86363ce0a1ac1bf9d16c457200f1258b33c8407fef7d257c375be8c634c6"
+    },
+    {
+      "path": "prepare_inputs.py",
+      "bytes": 4048,
+      "sha256": "ed7854d1e1c8a6fe837784b4c095ee506698665483a700a5bcfe6cd90ab42e9a"
+    },
+    {
+      "path": "receiving.py",
+      "bytes": 20125,
+      "sha256": "aed1664c0769393058543dea0cf66e9ccf5d32bb691cd6ec792f310d6f64c549"
+    }
+  ]
+}

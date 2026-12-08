@@ -1,0 +1,36 @@
+{
+  "status": "EXPLICIT_SCIENTIFIC_REGISTER_CONSISTENT",
+  "decisions_checked": 3864,
+  "pairs_reproduced": 1932,
+  "statuses": {
+    "material": 950,
+    "examined_unresolved": 2914
+  },
+  "historical_causal_blocks": 504,
+  "historical_causal_members": 3533,
+  "source_bindings_checked": 30,
+  "scientific_acceptance": false,
+  "limit": "Explicit scientific decisions and source bindings are consistent; their scientific adequacy remains independently assessable.",
+  "causal_error_discriminators": [
+    {
+      "name": "Missing complete-register decision does not become U",
+      "result": "REJECTED_WITHOUT_RECLASSIFICATION",
+      "reason": "Missing or extra explicit scientific decision; no fallback verdict is permitted"
+    },
+    {
+      "name": "Missing positive dossier does not become U",
+      "result": "REJECTED_WITHOUT_RECLASSIFICATION",
+      "reason": "Missing positive receiving dossier; no unresolved fallback permitted: A1:AR-01>A2:CMP-03"
+    },
+    {
+      "name": "Unresolved record needs an actual scientific boundary",
+      "result": "REJECTED_WITHOUT_RECLASSIFICATION",
+      "reason": "Missing explicit scientific stopping ground"
+    },
+    {
+      "name": "Changed native science cannot reuse stale decisions",
+      "result": "REJECTED_WITHOUT_RECLASSIFICATION",
+      "reason": "Native scientific body changed; explicit decisions require scientific reassessment"
+    }
+  ]
+}

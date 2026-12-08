@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-06",
+  "purpose": "Inspect determinacy primary text, process-oriented curation critique and actual abstract-level archival use evidence; provenance validation limits",
+  "request": {
+    "open": [
+      {
+        "ref_id": "https://dbucsd.github.io/paperpdfs/2010_3.pdf"
+      },
+      {
+        "ref_id": "https://ijdc.net/index.php/ijdc/article/download/721/621/2726"
+      },
+      {
+        "ref_id": "https://www.journals.uchicago.edu/doi/abs/10.1086/lq.72.4.40039793"
+      }
+    ],
+    "find": [
+      {
+        "ref_id": "[ephemeral retrieval handle omitted]",
+        "pattern": "not intended"
+      }
+    ],
+    "response_length": "long"
+  }
+}

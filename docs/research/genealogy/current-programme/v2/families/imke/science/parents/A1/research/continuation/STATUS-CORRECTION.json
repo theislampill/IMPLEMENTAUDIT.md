@@ -1,0 +1,9 @@
+{
+  "id": "IR-STATUS-V2-CORRECTION",
+  "origin": "Fresh bounded consistency checker",
+  "finding": "Current-looking final status text retained v1 source count27 while current register has31.",
+  "disposition": "Current v2 section added and predecessor text explicitly labeled historical. No source, scientific result or count reclassification.",
+  "before_sha256": "694a391325acb767034482e70b4f5fd86f2817cf6406d1b10973562708fa75c4",
+  "after_sha256": "327c63115e5f4450ca38ceff312ce83b22243a7e6a800cdc8417233b11f4a5f7",
+  "current_source_records": 31
+}

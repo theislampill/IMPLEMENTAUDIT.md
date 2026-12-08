@@ -1,0 +1,56 @@
+{
+  "study": "C-W06",
+  "state": "PREDECLARED_BEFORE_RESPONSES",
+  "declared_at": "2026-12-06T12:02:14.182957-05:00",
+  "question": "How do actual fresh receivers use three content-matched forms of a qualified prior result and changed-premise tasks?",
+  "reason": "Affected completion of an omitted explicit matched receiving-comparison duty identified in bounded v1 critique; no repeat of unaffected literature or previous studies",
+  "conditions": [
+    {
+      "condition": "R17",
+      "format": "ordinary prose handoff",
+      "path": "inputs/R17.txt",
+      "sha256": "69e7103356a2ee09fcab11603cd4c690cc6f256a16e6ac854f1fda0d07f72a11",
+      "utf8_bytes": 4802,
+      "characters": 4782,
+      "whitespace_words": 761,
+      "all_17_content_atoms_once": true
+    },
+    {
+      "condition": "R29",
+      "format": "compact content-matched table",
+      "path": "inputs/R29.md",
+      "sha256": "7601be30f2fd67feac0868963065e0853de44b5dc7f9a38501095b9033e92aff",
+      "utf8_bytes": 4921,
+      "characters": 4901,
+      "whitespace_words": 830,
+      "all_17_content_atoms_once": true
+    },
+    {
+      "condition": "R43",
+      "format": "richer structured record with index",
+      "path": "inputs/R43.json",
+      "sha256": "6eaee9cbe31d747f4aafc3f85626d7a04674f4fc3ae2bc26c6a39fc4f5d72f98",
+      "utf8_bytes": 5908,
+      "characters": 5888,
+      "whitespace_words": 862,
+      "all_17_content_atoms_once": true
+    }
+  ],
+  "design": "One fresh-context response per condition, identical 17 factual/question atoms, common dispatch instructions and tool availability. Condition labels are neutral. Not a representative sample or a powered experiment. No retries or answer feedback. Assignment is fixed, not randomized. General platform/project context is shared; no task response/history is intentionally shared.",
+  "knowledge_atoms_sha256": "a3df4b7adf0b3cb69cb5da1db1bc0821cb8c7941a74d080a286cd3a00c0c7915",
+  "oracle_sha256": "e96ef7b3162fa7fb8c99844800dc5458dcf86100be0798d886bfe9ad4a31bddf",
+  "evaluation": "Author scores each A–H item against the predeclared oracle: all required calculations, decision/conditional boundary and explicit epistemic limit must be correct; partial or unclear responses are recorded, not silently credited. No format superiority/equivalence inference from one occurrence.",
+  "observable_burden": [
+    "Input UTF-8 bytes, characters and whitespace-word count from exact files",
+    "Output size and actual reported tool-operation trace; distinguish tool-reported from independently counted data",
+    "Wall occurrence timing only as descriptive operational metadata, not a fair latency comparison because scheduling and concurrency are uncontrolled"
+  ],
+  "unmeasured_burden": [
+    "Actual inference token use, hidden reasoning effort and cost",
+    "Author preparation time, human reading time, durable-learning effect, future maintenance and owner attention",
+    "Full lifecycle comparative burden; task G charges are stipulated only"
+  ],
+  "format_interpretation": "Compact/rich labels refer to layout/structure. Factual content is exactly matched; the table is not claimed to compress the information, and rich structure adds an index but no new knowledge.",
+  "tool_policy": "Read only the designated task input; optional standard-library calculation; write only own response/receipt. No web, other study files, other agents or external services. Read isolation is instructed, not an OS-enforced access boundary.",
+  "status_limits": "Observed action may establish success/failure on these cases. Identical scores do not establish population equivalence. A material difference is descriptive and needs replicated matched inquiry before attributing a stable format effect."
+}

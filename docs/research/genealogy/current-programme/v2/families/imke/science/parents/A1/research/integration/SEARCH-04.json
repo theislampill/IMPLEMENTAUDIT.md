@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-06",
+  "purpose": "Recover failed original curation article and trace primary bridge prior art incl retrieval of archives and dynamic citation",
+  "request": {
+    "system2_search_query": [
+      {
+        "q": "\"The DCC Curation Lifecycle Model\" Higgins PDF 2008 ijdc"
+      },
+      {
+        "q": "\"data citation\" \"query\" \"2016\" \"Rauber\" Bulletin IEEE 39 4"
+      },
+      {
+        "q": "\"data citation\" \"2025\" dynamic data RDA version timestamp reproducibility"
+      },
+      {
+        "q": "\"archival\" \"information retrieval\" contextual relevance user study Duff Johnson 2002"
+      }
+    ],
+    "response_length": "long"
+  }
+}

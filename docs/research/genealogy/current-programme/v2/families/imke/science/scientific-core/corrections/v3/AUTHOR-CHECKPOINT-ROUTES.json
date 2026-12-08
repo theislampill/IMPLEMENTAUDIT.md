@@ -1,0 +1,68 @@
+{
+  "schema": "IMKE-S-v3-exact-author-checkpoint-routes",
+  "routes": [
+    {
+      "author_origin": "native_receiving/DIRECTIONAL-DISPOSITIONS.json",
+      "consumed_sha256": "0c8dd35cf1774cb98d06df634aa1990cc5cbaf857e236caf5539f73f69c824f4",
+      "exact_delivered_copy": "corrections/v3/native/preintegration_history/DIRECTIONAL-DISPOSITIONS.json",
+      "current_integrated_dossier": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json",
+      "scope": "The exact original checkpoint supplies the audit receipt. The current dossier adds explicit global/local reconciliation; it does not pretend that its changed bytes have the old hash."
+    },
+    {
+      "author_origin": "currentness/directional-deltas.json",
+      "consumed_sha256": "50db8381b47b23cd2ef8c82c545b4962b5670df57c5578200baf3fadb18de5ff",
+      "exact_delivered_copy": "corrections/v3/currentness/preintegration_history/directional-deltas.json",
+      "current_integrated_dossier": "corrections/v3/currentness/directional-deltas.json",
+      "scope": "The exact original checkpoint supplies the audit receipt. The current dossier adds explicit global/local reconciliation; it does not pretend that its changed bytes have the old hash."
+    },
+    {
+      "author_origin": "currentness_extension/DIRECTIONAL-DISPOSITIONS.json",
+      "consumed_sha256": "0e09cb2f4b2206dd088c03adf6af499d24bfd7226579f2084254b67726a67d57",
+      "exact_delivered_copy": "corrections/v3/currentness_extension/preintegration_history/DIRECTIONAL-DISPOSITIONS.json",
+      "current_integrated_dossier": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json",
+      "scope": "The exact original checkpoint supplies the audit receipt. The current dossier adds explicit global/local reconciliation; it does not pretend that its changed bytes have the old hash."
+    },
+    {
+      "author_origin": "root/ROOT-DIRECTIONAL-DISPOSITIONS.json",
+      "consumed_sha256": "b5bf3bd2f2927fb603f443e63beeca6b11a39a0b93a340dab3bc1002e4696d01",
+      "exact_delivered_copy": "corrections/v3/root/preintegration_history/ROOT-DIRECTIONAL-DISPOSITIONS.json",
+      "current_integrated_dossier": "corrections/v3/root/ROOT-DIRECTIONAL-DISPOSITIONS.json",
+      "scope": "The exact original checkpoint supplies the audit receipt. The current dossier adds explicit global/local reconciliation; it does not pretend that its changed bytes have the old hash."
+    },
+    {
+      "author_origin": "root/SEMANTIC-USABILITY-DISPOSITIONS.json",
+      "consumed_sha256": "7fc45938886c5ac9b2d614053f8ba8784330cf7f237b2056d57d6a76feaff1ac",
+      "exact_delivered_copy": "corrections/v3/root/preintegration_history/SEMANTIC-USABILITY-DISPOSITIONS.json",
+      "current_integrated_dossier": "corrections/v3/root/SEMANTIC-USABILITY-DISPOSITIONS.json",
+      "scope": "The exact original checkpoint supplies the audit receipt. The current dossier adds explicit global/local reconciliation; it does not pretend that its changed bytes have the old hash."
+    },
+    {
+      "author_origin": "residual_audit/DIRECTIONAL-DISPOSITIONS.json",
+      "consumed_sha256": "cea8da9b4832ebf4e43ba6d51ff8f3276f655005facf20a4aa66847d6d1d490c",
+      "exact_delivered_copy": "corrections/v3/residual_audit/preintegration_history/DIRECTIONAL-DISPOSITIONS.json",
+      "current_integrated_dossier": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json",
+      "scope": "The exact original checkpoint supplies the audit receipt. The current dossier adds explicit global/local reconciliation; it does not pretend that its changed bytes have the old hash."
+    },
+    {
+      "author_origin": "context_view/DIRECTIONAL-DISPOSITIONS.json",
+      "consumed_sha256": "ba7a86363ce0a1ac1bf9d16c457200f1258b33c8407fef7d257c375be8c634c6",
+      "exact_delivered_copy": "corrections/v3/context_view/preintegration_history/DIRECTIONAL-DISPOSITIONS.json",
+      "current_integrated_dossier": "corrections/v3/context_view/DIRECTIONAL-DISPOSITIONS.json",
+      "scope": "The exact original checkpoint supplies the audit receipt. The current dossier adds explicit global/local reconciliation; it does not pretend that its changed bytes have the old hash."
+    },
+    {
+      "author_origin": "root/QUALITATIVE-PACKET-DISPOSITIONS.json",
+      "consumed_sha256": "72d95317ad9c9487a35b7517b5732b020d6f3f8480aa371cb674d0fdf7b2c8df",
+      "exact_delivered_copy": "corrections/v3/root/preintegration_history/QUALITATIVE-PACKET-DISPOSITIONS.json",
+      "current_integrated_dossier": "corrections/v3/root/QUALITATIVE-PACKET-DISPOSITIONS.json",
+      "scope": "The exact original checkpoint supplies the audit receipt. The current dossier adds explicit global/local reconciliation; it does not pretend that its changed bytes have the old hash."
+    }
+  ],
+  "private_predecessor_receipts": {
+    "subject": "IMKE-S-AUTHOR-20261207-v2",
+    "restored_package": "prior/IMKE-S-AUTHOR-20261207-v2",
+    "rule": "Source receipts beginning scientific-core/ or proposed-public-edition/ and bound to v2 identify that exact predecessor package, not a mutated same-named v3 file."
+  },
+  "public_native_counterparts": "receiving/PUBLIC-SOURCE-DIGEST-ROUTES-v3.json and PUBLIC-SOURCE-SEMANTIC-BINDINGS-v3.json",
+  "evidence_semantics": "Current material direction, construction-specific non-credit, preserved historical assertion and additional independent observation are different claims."
+}

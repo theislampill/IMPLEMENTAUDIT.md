@@ -1,0 +1,131 @@
+{
+  "schema": "QF02-author-lane-manifest-v2",
+  "canonical_location": "scientific-core/corrections/qf02",
+  "files": [
+    {
+      "path": "QF02-BEFORE-CONTRACTS.json",
+      "bytes": 163140,
+      "sha256": "06b00b402258419bd921f27bb38056b7c2b157ff7421d401842e8536cd3a5028"
+    },
+    {
+      "path": "QF02-CHECK-RESULTS.json",
+      "bytes": 26817,
+      "sha256": "962413ddde7c5786010eaea8718f50d679eb2b07a9be465f1052ac7a460596b7"
+    },
+    {
+      "path": "QF02-CONSTRUCTION.json",
+      "bytes": 2478,
+      "sha256": "2a4e94ed200dd1c996389d8fd59ba6d9fb2ab3cf72036222a7269a5e1160aa80"
+    },
+    {
+      "path": "QF02-DIRECTIONAL-DELTAS.json",
+      "bytes": 133168,
+      "sha256": "4800aa30b3a2e2de89352d4cebe9ac36a5cb4817c1fb16a5cb2255dc3ec0c8a5"
+    },
+    {
+      "path": "QF02-GENERATOR-PATCH.diff",
+      "bytes": 5802,
+      "sha256": "edaafb4fdccc738121c2470e84378565344b42b4142fb7836df1745f9fcfa66f"
+    },
+    {
+      "path": "QF02-MEMBER-DISPOSITIONS.json",
+      "bytes": 155751,
+      "sha256": "bbfa086339dc42a9687a93ec353e56216251106dd913f96433e2238ab0341df7"
+    },
+    {
+      "path": "QF02-OPERANDS.json",
+      "bytes": 55474,
+      "sha256": "e897b7318179c11ec09a677338ae0d53b6fb7d4aa89216aca2c11a4ca32885e5"
+    },
+    {
+      "path": "QF02-OVERLAY-CHECK.json",
+      "bytes": 580,
+      "sha256": "8518cf336d4d055af3ae643c4e33de002eacd671bafe8ab4cbb57f2f659de6e6"
+    },
+    {
+      "path": "QF02-PROPAGATION.json",
+      "bytes": 12136,
+      "sha256": "ebe424b5eee8eae3f9dfbd977ab014ea59bafacf7c5851a95bbdb261e295a07c"
+    },
+    {
+      "path": "QF02-REPLACEMENT-BLOCKS.json",
+      "bytes": 7550,
+      "sha256": "6748d85a1eaf8c3943859599cb9a82bf4c888c405c2afeeeddad5df596fa06bc"
+    },
+    {
+      "path": "QF02-REPLACEMENT-CONTRACTS.json",
+      "bytes": 157472,
+      "sha256": "accb60bddfa2d9775d39548783fd8e7aa61f937686b270a7c494feb5abc1eb09"
+    },
+    {
+      "path": "QF02-REPLACEMENT-PAIRS.json",
+      "bytes": 1295,
+      "sha256": "baf0459a9134d86adf57972f57757d47835040fcf53e62e79348e23944c89116"
+    },
+    {
+      "path": "QF02-REPLAY-RECONCILIATION.json",
+      "bytes": 2864,
+      "sha256": "49900ae42728f80c2f673bce79a5185f7497423f1a055b9d4d699fbb3ed8afef"
+    },
+    {
+      "path": "QF02-SOURCE-READ-SCOPES.json",
+      "bytes": 8179,
+      "sha256": "88604f4fe8bf1a61172a4094d50e65ebfa903726f9b4b5f7c663755ea274426c"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 22425,
+      "sha256": "0cfffb9163cb2de8bd0827c836e357fde3255294b785436d9c2495a7fbf11e6f"
+    },
+    {
+      "path": "apply_overlay.py",
+      "bytes": 4617,
+      "sha256": "ee27a3d9db93b302a7fd2ffe0ec86602e2e1efa499783bab0ac45cfdb9030772"
+    },
+    {
+      "path": "build_pair_accounting.py",
+      "bytes": 82330,
+      "sha256": "d4c52055522fff877cc6d5cccf56cafe44384c12460ff6963e68f91399f760f6"
+    },
+    {
+      "path": "check_overlay.py",
+      "bytes": 3263,
+      "sha256": "adac33a29d93226509d468d2424ec5350e74d466e571284a8c37b9cb996295a2"
+    },
+    {
+      "path": "check_qf02.py",
+      "bytes": 11055,
+      "sha256": "13ef8d6c0c63dc8c99b4fa0149756cb15eea711e10397e17e5b9d41842d1f897"
+    },
+    {
+      "path": "db15_receiving.py",
+      "bytes": 16373,
+      "sha256": "8284eb7f7cec70eb50c35f63ff7dcd75ec2c5937f6b4febd0a2ccfcaeeabe860"
+    },
+    {
+      "path": "patch_and_replay.py",
+      "bytes": 5746,
+      "sha256": "70603fa7ec8bb7079f4f83f342c1f940326360ce00efcaadfbfa6eca2da23198"
+    },
+    {
+      "path": "preparation-critique.md",
+      "bytes": 4684,
+      "sha256": "52747e2d721b6cd112cd37a18e6bf23df8759d44cf2cf42ae1c9436ea81996dc"
+    },
+    {
+      "path": "prepare_qf02.py",
+      "bytes": 37060,
+      "sha256": "c0c0a4b6271735b63fec6036b9fdc0e609c72de20a979a4182e70124ea70e4fb"
+    },
+    {
+      "path": "receiving_cases.py",
+      "bytes": 55831,
+      "sha256": "b390907a496a4ef3e4026f6b3ba1c36e66fd597c0598b36bc0a43651c4ca17b9"
+    }
+  ],
+  "excludes": [
+    "QF02-LANE-MANIFEST.json",
+    "QF02-DELIVERY-RECEIPT.json"
+  ],
+  "status": "AUTHOR_CORRECTION_READY_FOR_ROOT_INTEGRATION; no independent terminal acceptance"
+}

@@ -1,0 +1,17 @@
+{
+  "rank_then_filter_no_refill": [],
+  "filter_then_rank": [],
+  "rank_filter_refill": [
+    "r1",
+    "r2"
+  ],
+  "refill_metadata_checks": 5,
+  "prefilter_metadata_checks": 5,
+  "constructive_candidate_methods": [],
+  "adverse_evidence": [],
+  "cheap_direct": [
+    "r1"
+  ],
+  "unknown_retained": [],
+  "relation": "order-sensitive at k; refill restores the fixed-ranking answer"
+}

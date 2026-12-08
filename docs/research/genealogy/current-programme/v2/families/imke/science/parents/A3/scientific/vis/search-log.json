@@ -1,0 +1,266 @@
+[
+  {
+    "id": "VIS-Q01",
+    "date": "2026-12-06",
+    "engine": "system2",
+    "queries": [
+      "Cleveland McGill 1984 graphical perception theory experimentation application statistical graphics pdf",
+      "Larkin Simon 1987 Why a diagram is sometimes worth ten thousand words pdf",
+      "Munzner 2009 nested model visualization design validation pdf",
+      "Brehmer Munzner 2013 multi level typology abstract visualization tasks pdf"
+    ],
+    "selection": "Recover foundational primary texts and authors publication pages",
+    "consequence": "Original sources qualify perception to quantitative extraction; diagrams to informational equivalence and available inference operators."
+  },
+  {
+    "id": "VIS-Q02",
+    "date": "2026-12-06",
+    "engine": "system1",
+    "queries": [
+      "site.cs.umd.edu Shneiderman 1996 eyes have it task data type taxonomy information visualizations pdf",
+      "site.vis.stanford.edu Heer Shneiderman interactive dynamics visual analysis 2012",
+      "site.mucollective.northwestern.edu rational agent benchmark data visualization 2023 pdf",
+      "site.vis.stanford.edu Hullman hypothetical outcome plots uncertainty visualization 2015"
+    ],
+    "selection": "Primary coverage verification and citation tracing from nested/task models to interaction and decision/uncertainty",
+    "consequence": "Interaction mantra explicitly only starting point; Heer author-site DOI differs from author-hosted PDF; record discrepancy for resolution."
+  },
+  {
+    "id": "VIS-R01",
+    "date": "2026-12-06",
+    "route": "Open author pages, follow paper links 1 and 13 (corrected author copy)",
+    "inputs": [
+      "https://www.cs.ubc.ca/labs/imager/tr/2009/NestedModel/",
+      "https://www.cs.ubc.ca/labs/imager/tr/2013/MultiLevelTaskTypology/"
+    ],
+    "consequence": "Nested model is diagnostic levels, not mandatory chronological process; use corrected task-typology copy, not unqualified original version."
+  },
+  {
+    "id": "VIS-Q03",
+    "date": "2026-12-06",
+    "engine": "system1",
+    "queries": [
+      "site.arxiv.org CharXiv chart understanding realistic challenging benchmark 2024 2025",
+      "site.arxiv.org chart understanding misleading visualization vision language models 2025 2026",
+      "site.mucollective.northwestern.edu \"Why Authors Don’t Visualize Uncertainty\"",
+      "site.vis.csail.mit.edu accessible visualization blind screen readers semantic 2022 2024"
+    ],
+    "consequence": "Recover model-specific primary frontier and human uncertainty/accessibility traditions; identified VIS-S16,S20–S25.",
+    "audit_limit": "Query text reconstructed from the executed tool history; public source records retain passage descriptions and URLs; private retrieval identifiers are omitted. No claim of exhaustive database search."
+  },
+  {
+    "id": "VIS-Q04",
+    "date": "2026-12-06",
+    "engine": "system2",
+    "queries": [
+      "Bertin Semiology of Graphics 1983 visual variables ordered quantitative selective pdf",
+      "Mackinlay 1986 automating design graphical presentations relational information pdf",
+      "Pirolli Card 2005 sensemaking process leverage points analyst technology pdf",
+      "North 2006 toward measuring visualization insight pdf Lam 2012 empirical studies information visualization seven scenarios"
+    ],
+    "consequence": "Historical and rival routes beyond seed models: semiology, graphical inference, sensemaking and insight.",
+    "audit_limit": "Query text reconstructed from the executed tool history; public source records retain passage descriptions and URLs; private retrieval identifiers are omitted. No claim of exhaustive database search."
+  },
+  {
+    "id": "VIS-Q05",
+    "date": "2026-12-06",
+    "engine": "system1",
+    "queries": [
+      "\"Toward Measuring Visualization Insight\" \"pdf\" North",
+      "\"Empirical Studies in Information Visualization\" \"pdf\" Isenberg",
+      "\"A Framework of Interaction Costs\" \"heidilam\"",
+      "\"Semiology of Graphics\" \"Bertin-SG10-1983.pdf\""
+    ],
+    "consequence": "Fill primary access gaps; recovered interaction cost and evaluation texts; first Bertin course route did not supply usable primary text.",
+    "audit_limit": "Query text reconstructed from the executed tool history; public source records retain passage descriptions and URLs; private retrieval identifiers are omitted. No claim of exhaustive database search."
+  },
+  {
+    "id": "VIS-Q06",
+    "date": "2026-12-06",
+    "engine": "system2",
+    "queries": [
+      "Pandey Rall Ruddle? deceptive visualizations 2015 how deceptive are deceptive visualizations pdf",
+      "Hullman Diakopoulos visualization rhetoric framing effects narrative visualization 2011 pdf",
+      "Heer Bostock crowdsourcing graphical perception 2010 pdf",
+      "Anscombe 1973 Graphs in Statistical Analysis pdf"
+    ],
+    "consequence": "Recover adverse rhetoric/deception, partial perception replication and statistical diagnostic alternative.",
+    "audit_limit": "Query text reconstructed from the executed tool history; public source records retain passage descriptions and URLs; private retrieval identifiers are omitted. No claim of exhaustive database search."
+  },
+  {
+    "id": "VIS-Q07",
+    "date": "2026-12-06",
+    "engine": "system1",
+    "queries": [
+      "Jacques Bertin Semiology of Graphics introduction PDF original visual variables",
+      "\"Interactive Dynamics for Visual Analysis\" \"2133806.2133821\"",
+      "\"The Rational Agent Benchmark\" DOI 2024 TVCG",
+      "site.arxiv.org \"Chart Deception in Vision-Language Models\" \"2607\""
+    ],
+    "consequence": "Recovered selected Bertin primary excerpt; verified rational-agent publication identity; retained Heer DOI discrepancy and VisDeception date inconsistency.",
+    "audit_limit": "Query text reconstructed from the executed tool history; public source records retain passage descriptions and URLs; private retrieval identifiers are omitted. No claim of exhaustive database search."
+  },
+  {
+    "id": "VIS-Q08",
+    "date": "2026-12-06",
+    "engine": "system1",
+    "queries": [
+      "\"Accessible Visualization via Natural Language Descriptions\" \"vis.csail.mit.edu\"",
+      "\"Why Authors Don’t Visualize Uncertainty\" \"2019\" pdf Hullman",
+      "\"CharXiv\" \"arxiv.org/html\""
+    ],
+    "consequence": "Recovered accessible author full text and uncertainty author PDF; CharXiv remains primary abstract only after failed full-text routes.",
+    "audit_limit": "Query text reconstructed from the executed tool history; public source records retain passage descriptions and URLs; private retrieval identifiers are omitted. No claim of exhaustive database search."
+  },
+  {
+    "id": "VIS-Q09",
+    "date": "2026-12-06",
+    "engine": "system1",
+    "queries": [
+      "site.arxiv.org 2026 chart visualization vision language models misleading visualization uncertainty benchmark",
+      "site.vis.csail.mit.edu 2025 2026 accessible visualization screen reader evaluation"
+    ],
+    "consequence": "Recency check with respective recency parameters 180 and 730 days. New material mechanisms: Benthic, ChartHal, formal-principle checking and chart-to-agent-action benchmark; reopening VIS-B08/B09 rather than asserting saturation.",
+    "audit_limit": "Query text reconstructed from the executed tool history; public source records retain passage descriptions and URLs; private retrieval identifiers are omitted. No claim of exhaustive database search."
+  },
+  {
+    "id": "VIS-Q10",
+    "date": "2026-12-06",
+    "engine": "system1",
+    "queries": [
+      "\"When Charts Deceive Web Agents\" \"2610.12823\""
+    ],
+    "consequence": "Primary-domain filter arxiv.org and recency180; tool also returned ACL publisher route, recovering full text after direct arXiv failed. ACL metadata/PDF author-count discrepancy retained.",
+    "audit_limit": "Query text reconstructed from the executed tool history; public source records retain passage descriptions and URLs; private retrieval identifiers are omitted. No claim of exhaustive database search."
+  },
+  {
+    "id": "VIS-Q11",
+    "date": "2026-12-06",
+    "engine": "system2",
+    "queries": [
+      "\"Reading a graph is like reading a paragraph\" pdf Boger Franconeri"
+    ],
+    "consequence": "Actual backward citation-following from Benthic reference4 recovered primary author PDF, refining perceptual/task and rhetoric branches.",
+    "audit_limit": "Query text reconstructed from the executed tool history; public source records retain passage descriptions and URLs; private retrieval identifiers are omitted. No claim of exhaustive database search."
+  },
+  {
+    "id": "VIS-R02",
+    "date": "2026-12-06",
+    "route": "Nested/task bibliographies to Shneiderman, perception and sensemaking",
+    "sources": [
+      "VIS-S06",
+      "VIS-S03",
+      "VIS-S07"
+    ],
+    "consequence": "Inherited general task labels were narrowed by original operations and human assumptions."
+  },
+  {
+    "id": "VIS-R03",
+    "date": "2026-12-06",
+    "route": "Rational-agent author PDF then arXiv v5 HTML and IEEE VIS metadata",
+    "sources": [
+      "VIS-S19"
+    ],
+    "consequence": "Older draft arithmetic/placeholders not used; final DOI and version used; value-of-information criticism retained."
+  },
+  {
+    "id": "VIS-R04",
+    "date": "2026-12-06",
+    "route": "Bertin course PDF attempt then independently located selected primary excerpt",
+    "sources": [
+      "VIS-S01"
+    ],
+    "consequence": "Recovered excerpt only, not entire book or French original."
+  },
+  {
+    "id": "VIS-R05",
+    "date": "2026-12-06",
+    "route": "Heer author page and printed CACM PDF; both DOI endpoints attempted",
+    "sources": [
+      "VIS-S11"
+    ],
+    "consequence": "Printed DOI retained; related author-page DOI difference unresolved rather than conflated."
+  },
+  {
+    "id": "VIS-R06",
+    "date": "2026-12-06",
+    "route": "MIT screen-reader primary text references and publication links",
+    "sources": [
+      "VIS-S20",
+      "VIS-S21"
+    ],
+    "consequence": "Semantic preference study and cooperative exploration study separated; no equivalence conclusion from nonsignificance."
+  },
+  {
+    "id": "VIS-R07",
+    "date": "2026-12-06",
+    "route": "2025 deceptive VLM primary methods to human deformation antecedents and 2026 same-team study",
+    "sources": [
+      "VIS-S18",
+      "VIS-S23",
+      "VIS-S24"
+    ],
+    "consequence": "Any-answer-change measure criticized; paired error-sensitive successor not independent replication."
+  },
+  {
+    "id": "VIS-R08",
+    "date": "2026-12-06",
+    "route": "CharXiv abstract/project, then htmlv1 and PDF attempts; 2026 caption abstract then html/PDF attempts",
+    "sources": [
+      "VIS-S22",
+      "VIS-S25"
+    ],
+    "consequence": "Primary abstract-only access limits preserved. Neither supports detailed effect-size or protocol claims."
+  },
+  {
+    "id": "VIS-R09",
+    "date": "2026-12-06",
+    "route": "Selected sections/finds: HOP methods, Brehmer discussion, Heer provenance, Lam costs/limits, Mackinlay5–7, Anscombe3",
+    "sources": [
+      "VIS-S15",
+      "VIS-S09",
+      "VIS-S11",
+      "VIS-S12",
+      "VIS-S05",
+      "VIS-S02"
+    ],
+    "consequence": "HOP find for correlation found no match; own joint-probability example not attributed to published HOP experiment. Constructive schedule composition already in Mackinlay."
+  },
+  {
+    "id": "VIS-R10",
+    "date": "2026-12-06",
+    "route": "2026 recency results to primary Benthic paper7 and ChartHal PDF24",
+    "sources": [
+      "VIS-S26",
+      "VIS-S27"
+    ],
+    "consequence": "Read methods and limits, not only abstracts. Benthic preserves structure yet local navigation omits spatial orientation; ChartHal judgment depends on answerability criteria and model judge."
+  },
+  {
+    "id": "VIS-R11",
+    "date": "2026-12-06",
+    "route": "arXiv2602.20084 abstract→HTML link10",
+    "sources": [
+      "VIS-S28"
+    ],
+    "consequence": "Full specification accompanies image condition; targeted repair names violation. This changes fair-comparator assessment."
+  },
+  {
+    "id": "VIS-R12",
+    "date": "2026-12-06",
+    "route": "arXiv2610.12823 abs/html failure→search result ACL publisher→PDF",
+    "sources": [
+      "VIS-S29"
+    ],
+    "consequence": "Primary action-grounded study inspected; record synthetic shell, source reuse, constrained choices, protocol limit and metadata/PDF discrepancy."
+  },
+  {
+    "id": "VIS-R13",
+    "date": "2026-12-06",
+    "route": "Benthic bibliography[4]→Boger author PDF search; base URL failed, indexed #page anchors opened",
+    "sources": [
+      "VIS-S30"
+    ],
+    "consequence": "Primary methods/results/generality read. Spatial grouping gives a constructive mechanism and adverse salience condition; no direct text superiority comparison."
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "author_check_only": true,
+  "counts": {
+    "material": 405,
+    "examined_unresolved": 3459
+  },
+  "pairs": 1932,
+  "blocks": 630,
+  "contracts": 131,
+  "prior_material_cells_unchanged": 331,
+  "prior_ROOT_cells_unchanged": 31,
+  "source_rule": "Explicit producer inventory and consequential receiving deltas plus corrected member-level residual grounds; no absence-from-positive-membership classifier.",
+  "current_global_comparison": "NOT_REQUESTED; deterministic current A1/A2 result checked against exact74-cell overlay and preserved331 old M cells",
+  "seed_sha256": "cb2b2d32150a91f12800dd15cd11014bc5333f902c72e5bb0d28f69e78b5e07c",
+  "instrument_sha256": "b9b5be6a760a05849af905e73759906e5e3b21f5033ab649f80cb0e09761a540"
+}

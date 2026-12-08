@@ -1,0 +1,209 @@
+{
+  "id": "A1-W02-IR-COAUTHOR-CHECK",
+  "date": "2026-12-06",
+  "role": "A1 author/coauthor consistency and algebra check; not either required independent scientific function",
+  "status": "PASS_AT_STATED_SCOPE",
+  "checks": [
+    {
+      "check": "properties.json unaffected entries preserved",
+      "passed": true,
+      "detail": {
+        "affected_ids": [
+          "IR-09",
+          "IR-10"
+        ]
+      }
+    },
+    {
+      "check": "properties.json stable existing IDs",
+      "passed": true,
+      "detail": 10
+    },
+    {
+      "check": "predicates.json unaffected entries preserved",
+      "passed": true,
+      "detail": {
+        "affected_ids": [
+          "PRED-IR-NEXT",
+          "PRED-IR-STOP"
+        ]
+      }
+    },
+    {
+      "check": "predicates.json stable existing IDs",
+      "passed": true,
+      "detail": 10
+    },
+    {
+      "check": "attributes.json unaffected entries preserved",
+      "passed": true,
+      "detail": {
+        "affected_ids": [
+          "ATTR-IR-COST",
+          "ATTR-IR-OUTCOME",
+          "ATTR-IR-STOP"
+        ]
+      }
+    },
+    {
+      "check": "attributes.json stable existing IDs",
+      "passed": true,
+      "detail": 12
+    },
+    {
+      "check": "profiles.json unaffected entries preserved",
+      "passed": true,
+      "detail": {
+        "affected_ids": [
+          "PROFILE-IR-STOP"
+        ]
+      }
+    },
+    {
+      "check": "profiles.json stable existing IDs",
+      "passed": true,
+      "detail": 7
+    },
+    {
+      "check": "coverage.json unaffected entries preserved",
+      "passed": true,
+      "detail": {
+        "affected_ids": [
+          "BR-IR-03",
+          "BR-IR-08"
+        ]
+      }
+    },
+    {
+      "check": "coverage.json stable existing IDs",
+      "passed": true,
+      "detail": 9
+    },
+    {
+      "check": "candidate-history.json unaffected entries preserved",
+      "passed": true,
+      "detail": {
+        "affected_ids": [
+          "CAND-IR-16"
+        ]
+      }
+    },
+    {
+      "check": "candidate-history.json stable existing IDs",
+      "passed": true,
+      "detail": 18
+    },
+    {
+      "check": "Original27 source records retained",
+      "passed": true,
+      "detail": {
+        "new_source_ids": [
+          "SRC-IR-28",
+          "SRC-IR-29",
+          "SRC-IR-30",
+          "SRC-IR-31"
+        ]
+      }
+    },
+    {
+      "check": "Canonical IR references resolve",
+      "passed": true,
+      "detail": "All10 properties checked"
+    },
+    {
+      "check": "Discovery records not scientific premises",
+      "passed": true,
+      "detail": "No Fuhr or2015 theorem imported"
+    },
+    {
+      "check": "probe_ir.py byte-preserved",
+      "passed": true,
+      "detail": "92c83159846b6c707b004695aec0f261c3f47e4fe8970b2329a7bc568a601aee"
+    },
+    {
+      "check": "probe-inputs.json byte-preserved",
+      "passed": true,
+      "detail": "417c4a98e6a8aafcbcc76361e26925dcef4d4f9ab938397c8e2a37fb0161e74f"
+    },
+    {
+      "check": "probe-results.json byte-preserved",
+      "passed": true,
+      "detail": "c8c491c43640c61624ec512dc9ea64f3e913e25c59bbc2c52e98e1f4135c2356"
+    },
+    {
+      "check": "PROBE-ACCOUNT.md byte-preserved",
+      "passed": true,
+      "detail": "07865d49db6b13d94d639c00607b9b858a843e95451d2dd3a47973c63933d5ac"
+    },
+    {
+      "check": "Revision after-hashes match",
+      "passed": true,
+      "detail": 11
+    },
+    {
+      "check": "Report revision hash matches",
+      "passed": true,
+      "detail": "Exact old/new narrative is in IR-REPORT-REVISION.patch"
+    },
+    {
+      "check": "Baseline gain derivation",
+      "passed": true,
+      "detail": {
+        "perfect_gain": "3",
+        "adaptive_gain": "53/25"
+      }
+    },
+    {
+      "check": "Direct-only gain derivation",
+      "passed": true,
+      "detail": "7/5"
+    },
+    {
+      "check": "Interval crossing is affine threshold",
+      "passed": true,
+      "detail": "cD/r threshold separates D-first/T-first; admitted interval crosses it"
+    },
+    {
+      "check": "Informative-null posterior",
+      "passed": true,
+      "detail": "State-dependent resolution is handled by posterior-aware comparison"
+    },
+    {
+      "check": "Informative-null T is not worthwhile",
+      "passed": true,
+      "detail": {
+        "posterior_information_gain": "12/13",
+        "target_cost": "6/5"
+      }
+    },
+    {
+      "check": "Receiving transitions match report",
+      "passed": true,
+      "detail": "Six authored serialized records; no cold-response or external-source claim"
+    },
+    {
+      "check": "Qualitative coverage branch retained independently of numerical example",
+      "passed": true,
+      "detail": "W01 coauthor challenge received: IR09 general task/scope/residual/reentry premises are explicit; D/T probabilities and horizon apply only to optional quantitative example. Revision after-hashes rechecked after correction."
+    },
+    {
+      "check": "Prospective preparation overhead matches model convention",
+      "passed": true,
+      "detail": "Narrative closed form explicitly sets h=0; a shared prospective preparation h is subtracted once from either non-STOP initial policy and is sunk for continuation. Exact report revision hash refreshed."
+    }
+  ],
+  "not_checked": [
+    "No real-task parameter calibration or measured benefit",
+    "No source experiment reproduced",
+    "No independent D receiving or fresh final adversarial qualification",
+    "Root aggregate/global propagation is outside this check"
+  ],
+  "counts": {
+    "IR_properties": 10,
+    "IR_sources": 31,
+    "IR_candidates": 18,
+    "IR_genealogies": 12,
+    "IR_configurations": 4
+  },
+  "post_check_refinement": "General-versus-quantitative premise distinction made explicit after optimizer coauthor receiving; no numerical assumptions imposed on its qualitative evidence-to-plan coverage map."
+}

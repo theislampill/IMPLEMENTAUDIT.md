@@ -1,0 +1,99 @@
+{
+  "schema": "IMKE-S-public-input-lock-v4",
+  "source_roots": {
+    "A1": "parents/A1",
+    "A2": "parents/A2",
+    "A3": "parents/A3"
+  },
+  "selected_admitted_subjects": [
+    {
+      "lineage": "A1",
+      "name": "Information Science and Management",
+      "manifest_subject": "A1-L1-AUTHOR-20261206-v2",
+      "owner_frozen_subject": "A1-FREEZE-20261206-v2-c50b2fc75d8d",
+      "core_manifest_sha256": "c50b2fc75d8d42ddd68be0a76205396bdcad7bb1b370a89afe52a140fec08555",
+      "public_subject": "A1-L1-AUTHOR-20261206-v2",
+      "public_manifest_sha256": "1be552ed7d748c412b736329bbf91ab61b3d3524276d045dfa4b5d8178d399b1",
+      "qualified_for_S": true
+    },
+    {
+      "lineage": "A2",
+      "name": "Conceptual and Model-Based Engineering",
+      "manifest_subject": "IMKE-A2-AUTHOR-20261206-v4",
+      "owner_frozen_subject": "IMKE-A2-AUTHOR-20261206-v4",
+      "core_manifest_sha256": "ef9befa6b741804b173705e4f82720e9eee201d0f8f491a5183d25ba4e5b1e02",
+      "public_subject": "IMKE-A2-PUBLIC-CANDIDATE-20261206-v4",
+      "public_manifest_sha256": "b4d1501369a9ea952306a70974a34314d7bd971aef82707b3d3e88052e81dad8",
+      "qualified_for_S": true
+    },
+    {
+      "lineage": "A3",
+      "name": "Knowledge-Centered Design and Evaluation",
+      "manifest_subject": "A3-L3-author-v3",
+      "owner_frozen_subject": "A3-L3-author-v3",
+      "core_manifest_sha256": "ed7baeca52fbe6b63431bf7add2a7a24249360234257bc89fa1fd5bf9d430b42",
+      "public_subject": "A3-L3-author-v3",
+      "public_manifest_sha256": "7cf631eecbf27d0bb48d74b391470b6598352b3bda1e0deb5ca1885508574d63",
+      "qualified_for_S": true
+    }
+  ],
+  "private_S_subject": "IMKE-S-AUTHOR-20261207-v4",
+  "private_S_manifest_sha256": "9ea37d1e6cc745dbfbc3919ba9cfe905117e0cbe81ca79bc651ac2cc8047606c",
+  "constituent_admission": "Definitively admitted by D and owner; no new constituent hold or approval is required.",
+  "private_admission_record_sha256": "b31f0260dca6d1b049a5a40b13d93042708f2d8889c809347b0fe210f1bb4342",
+  "private_launch_sha256": "6a26d82fc6cda9b976ed1ea33c227dcc1f14ede6d07894d4e1c08fd85788e697",
+  "public_science_status": "AUTHOR_CORRECTED; SAME_TWO_EXISTING_FUNCTIONS_TERMINALS_PENDING_ON_THIS_CORE; PROPOSED_UNPUBLISHED",
+  "source_access_limit": "Parents are the exact supplied public trees. All 128 full native scientific records and 248 history rows match their private counterparts; full private archives and raw review evidence are not represented as public. Private/public native file hashes can differ because surrounding metadata differs. All additional public evidence ceilings remain explicit.",
+  "historical_status_rule": "Pending/frozen-author labels in unchanged A public files are historical; definitive admission supersedes them. S remains separately unqualified pending both S terminal functions.",
+  "editorial_followup": "A2 ED01/ED02 remain nonblocking later authorized publication duties. The originals are unchanged.",
+  "independence": "S authors and author-support contributors are not either continuing independent S terminal function. Actual existing qualification and exposure histories remain preserved in the private dependency chain.",
+  "focused_continuation": {
+    "subject": "IMKE-S-AUTHOR-20261207-v2",
+    "baseline_subject": "IMKE-S-AUTHOR-20261206-v1",
+    "baseline_core_manifest_sha256": "6dc6b881996e27becc773914bc1460761970dedce6bf84a03484ff3f1fa8def4",
+    "baseline_archive_sha256": "73f144b7d632674a2c2cd111d3bb506b0c78e37f0dc5cf8312a3fce3cc8eae4b",
+    "qualification_packet_sha256": "14f0e43f22002be4755085c5d522355fbc120559a0bccdd740ff0b379e982f9d",
+    "prior_terminal_outcome": "BOTH_REVISE_BEFORE_SCIENTIFIC_ADMISSION",
+    "current_terminal_state": "PENDING_SAME_TWO_EXISTING_FUNCTIONS_ON_CORRECTED_V2",
+    "constituent_admission": "UNCHANGED_QUALIFIED; NO_REOPENING",
+    "input_mismatches": []
+  },
+  "new_public_source_routes": "receiving/PUBLIC-SOURCE-DIGEST-ROUTES.json",
+  "new_public_projection": "receiving/PUBLIC-PROJECTION-DISPOSITIONS.json",
+  "current_public_source_boundaries": "receiving/PUBLIC-SOURCE-BOUNDARIES-v4.md",
+  "current_public_source_routes": "receiving/PUBLIC-SOURCE-DIGEST-ROUTES-v4.json",
+  "current_native_semantic_binding": "receiving/PUBLIC-SOURCE-SEMANTIC-BINDINGS-v4.json",
+  "current_public_script_support": "receiving/PUBLIC-SCRIPT-SUPPORT-v4.json",
+  "final_continuation": {
+    "predecessor_subject": "IMKE-S-AUTHOR-20261207-v3",
+    "predecessor_core_manifest_sha256": "1d8f5c7d87efd85a3a3f5127c949309746ccef334e755d4a42e25ea1a7df5627",
+    "predecessor_archive": "dependencies/IMKE-S-Author-Package-20261207-v3.zip",
+    "predecessor_archive_sha256": "6908e6bae4ddf98beef5a4866736c2956f7663f764ef3033bc8ac5bb3470c3ab",
+    "qualification_packet": "dependencies/IMKE-S-v3-Qualification-Evidence.zip",
+    "qualification_packet_sha256": "33b2f5720aadb6a1f994a65387b0d392b8e19bcec4222f8258c8715044996f3e",
+    "current_subject": "IMKE-S-AUTHOR-20261207-v4",
+    "finding": "IMKE-S-V3-QF01-R",
+    "accepted_science": "All nine preceding repairs,545 v3 gains,five developments,fourteen local noncredits,74 v2 gains,nine supplements,QF02/QF03 and all qualified constituents preserved.",
+    "receiving_status": "AUTHOR_CORRECTED_V4; SAME_TWO_EXISTING_FUNCTIONS_PENDING_ON_THIS_EXACT_CORE",
+    "restoration": "methods/receive_inputs.py restores the exact v3 predecessor and its v2→v1→launch chain plus the full v3 qualification packet; no scientific suite executes"
+  },
+  "historical_v3_final_continuation": {
+    "predecessor_subject": "IMKE-S-AUTHOR-20261207-v2",
+    "predecessor_core_manifest_sha256": "459e2bf54c2e84b6097cd37d0f8b59ff604b4b72905d29f85bf89d0eb3d4e4cf",
+    "predecessor_archive": "dependencies/IMKE-S-Author-Package-20261207-v2.zip",
+    "predecessor_archive_sha256": "bce11714d6fb59993dd3b9a864b6a5ac9acad66595f5a7562f5a47e7c9c00d49",
+    "qualification_packet": "dependencies/IMKE-S-v2-Qualification-Evidence.zip",
+    "qualification_packet_sha256": "507d996dddbc73a9e22112c2b36e87fb1ac0dbde78fb4a81622b4925481f4d3b",
+    "current_subject": "IMKE-S-AUTHOR-20261207-v3",
+    "accepted_science": "QF02/QF03 resolved;74 QF01 gains andnine supplements preserved; A1v2/A2v4/A3v3 and six original terminals unchanged",
+    "receiving_status": "FINAL_AUTHOR_CORRECTED_SCIENCE; SAME_TWO_EXISTING_FUNCTIONS_PENDING_ON_THIS_EXACT_CORE",
+    "restoration": "methods/receive_inputs.py restores exact v2→v1→launch subjects and both raw historical S review packets; no A or S scientific suite executes"
+  },
+  "received_v3_qualification": {
+    "terminal_judgments_received": 2,
+    "predecessor_private_core_manifest_sha256": "1d8f5c7d87efd85a3a3f5127c949309746ccef334e755d4a42e25ea1a7df5627",
+    "predecessor_public_core_manifest_sha256": "36352f58387beb08ae299619308e617558ba2123bed49d02f65e65a520718162",
+    "finding": "IMKE-S-V3-QF01-R",
+    "status": "RECEIVED_PREDECESSOR_TERMINALS; NARROW_V4_CORRECTION_PREPARED; NOT_V4_ACCEPTANCE"
+  }
+}

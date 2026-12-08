@@ -1,0 +1,423 @@
+{
+  "schema_version": "1.0",
+  "population_basis": "Substantive candidates and tested sufficiency probes; no numerical quota.",
+  "exclusions": [],
+  "aliases": [],
+  "candidates": [
+    {
+      "candidate_id": "KM-C01",
+      "canonical_representative": "KM-P01",
+      "original_statement": "Historical contributions require both retention and a recovery route.",
+      "disposition": "QUALIFIED",
+      "reason": "Source-derived reconstruction; retention does not itself establish current usability.",
+      "source_ids": [
+        "KM-S01",
+        "KM-S18"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C02",
+      "canonical_representative": "KM-P01",
+      "original_statement": "Preserving accurate records is sufficient to preserve useful organizational competence.",
+      "disposition": "REJECTED_ORIGINAL_RETAINED",
+      "reason": "Investigator sufficiency probe, not a claim attributed to Walsh–Ungson. A record can survive while interpretation or enactment fails.",
+      "source_ids": [
+        "KM-S01",
+        "KM-S04",
+        "KM-S18"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C03",
+      "canonical_representative": "KM-P02",
+      "original_statement": "An exhaustive explicit account can losslessly transmit any tacit skill.",
+      "disposition": "CONTESTED_GENERALIZATION_NOT_ADMITTED",
+      "reason": "Investigator universalization probe. Polanyi/Tsoukas reject the underlying conception; Nonaka's account itself requires experience. Strong ontology dispute remains.",
+      "source_ids": [
+        "KM-S02",
+        "KM-S03",
+        "KM-S04",
+        "KM-S07"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C04",
+      "canonical_representative": "KM-P02",
+      "original_statement": "If skill is not fully articulable, words and representations cannot improve it.",
+      "disposition": "REJECTED_ORIGINAL_RETAINED",
+      "reason": "Investigator contrary extreme. Tsoukas and Cook–Brown allow instructive talk and productive interaction without lossless conversion.",
+      "source_ids": [
+        "KM-S04",
+        "KM-S05"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C05",
+      "canonical_representative": "KM-P03",
+      "original_statement": "Every creation episode must instantiate a universal four-stage conversion cycle.",
+      "disposition": "REJECTED_SUFFICIENCY_INFERENCE_RETAINED",
+      "reason": "No discriminating evidence received establishes universal necessity; source critique and response remain contested. Not a declaration that every SECI operation is useless.",
+      "source_ids": [
+        "KM-S02",
+        "KM-S06",
+        "KM-S07"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C06",
+      "canonical_representative": "KM-P03",
+      "original_statement": "Experience, dialogue, concepts and action can jointly construct new candidates or distinctions.",
+      "disposition": "QUALIFIED",
+      "reason": "Preserved as constructive mechanism while separating transfer, articulation and newly generated content.",
+      "source_ids": [
+        "KM-S02",
+        "KM-S04",
+        "KM-S05",
+        "KM-S06"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C07",
+      "canonical_representative": "KM-P04",
+      "original_statement": "One maximally detailed repository format is adequate for every reuser.",
+      "disposition": "REJECTED_ORIGINAL_RETAINED",
+      "reason": "Investigator universalization probe; task and knowledge distance change receiving requirements and cost.",
+      "source_ids": [
+        "KM-S14",
+        "KM-S09"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C08",
+      "canonical_representative": "KM-P04",
+      "original_statement": "Reuser/task differences can justify repurposing or a different content/contact route.",
+      "disposition": "QUALIFIED",
+      "reason": "Received Markus abstract/introduction supports the difference, while detailed intervention effects remain unestablished.",
+      "source_ids": [
+        "KM-S14",
+        "KM-S09"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C09",
+      "canonical_representative": "KM-P05",
+      "original_statement": "Knowing where complementary expertise resides can extend what a group can do.",
+      "disposition": "QUALIFIED",
+      "reason": "Requires reliable routing, availability and communication/compatibility.",
+      "source_ids": [
+        "KM-S10",
+        "KM-S11",
+        "KM-S23"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C10",
+      "canonical_representative": "KM-P05",
+      "original_statement": "Replacing implicit coordination with an assigned explicit division always improves group memory.",
+      "disposition": "REJECTED_ORIGINAL_RETAINED",
+      "reason": "Dating-pair experiment provides a narrow adverse interaction; not generalized to every explicit map.",
+      "source_ids": [
+        "KM-S11"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C11",
+      "canonical_representative": "KM-P06",
+      "original_statement": "Transfer difficulty is mainly a lack of incentives or recipient motivation.",
+      "disposition": "REVISED_AND_SCOPED",
+      "reason": "Szulanski's sample challenges a motivation-only account; not evidence that incentives never matter.",
+      "source_ids": [
+        "KM-S13"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C12",
+      "canonical_representative": "KM-P06",
+      "original_statement": "Receiving capability, causal understanding and source–recipient relations condition local application.",
+      "disposition": "QUALIFIED",
+      "reason": "Preserved with local criteria, missing capability states and correlational/organizational ceilings.",
+      "source_ids": [
+        "KM-S12",
+        "KM-S13"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C13",
+      "canonical_representative": "KM-P07",
+      "original_statement": "Canonical documentation exhaustively represents competent work.",
+      "disposition": "REJECTED_ORIGINAL_RETAINED",
+      "reason": "Investigator sufficiency probe contradicted by the received ethnographic examples; routine instructions can still suffice in other conditions.",
+      "source_ids": [
+        "KM-S08"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C14",
+      "canonical_representative": "KM-P07",
+      "original_statement": "A coherent community narrative is itself adequate evidence for diagnosis.",
+      "disposition": "REJECTED_ORIGINAL_RETAINED",
+      "reason": "Investigator probe. Productive cases interleave stories, observations and tests; coherence alone cannot warrant truth.",
+      "source_ids": [
+        "KM-S08",
+        "KM-S05"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C15",
+      "canonical_representative": "KM-P07",
+      "original_statement": "Collective interpretation can produce useful diagnostic possibilities and revised practice.",
+      "disposition": "QUALIFIED",
+      "reason": "Retained as inquiry mechanism, not blanket preference for informal work or empirical agent efficacy.",
+      "source_ids": [
+        "KM-S08",
+        "KM-S05"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C16",
+      "canonical_representative": "KM-P08",
+      "original_statement": "More exploration or diversity always improves learning.",
+      "disposition": "REJECTED_ORIGINAL_RETAINED",
+      "reason": "Search and communication impose costs; March's benefits depend on horizon and model regime.",
+      "source_ids": [
+        "KM-S15",
+        "KM-S12"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C17",
+      "canonical_representative": "KM-P08",
+      "original_statement": "Premature convergence can eliminate alternatives needed under later change.",
+      "disposition": "QUALIFIED_ANALYTICAL",
+      "reason": "Mechanism supported by stylized models, not an optimal allocation or personnel policy.",
+      "source_ids": [
+        "KM-S15"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C18",
+      "canonical_representative": "KM-P09",
+      "original_statement": "Recombining familiar components necessarily produces a better or globally novel solution.",
+      "disposition": "REJECTED_ORIGINAL_RETAINED",
+      "reason": "Investigator sufficiency probe. Mapping, interactions, feasibility and novelty scope are independent checks.",
+      "source_ids": [
+        "KM-S17"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C19",
+      "canonical_representative": "KM-P09",
+      "original_statement": "Brokering can retrieve cross-domain mechanisms and construct new configurations.",
+      "disposition": "QUALIFIED",
+      "reason": "Local ethnographic support; A3 proposes explicit target mapping and mismatch evaluation.",
+      "source_ids": [
+        "KM-S17",
+        "KM-S05"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C20",
+      "canonical_representative": "KM-P10",
+      "original_statement": "All forgetting is harmful loss.",
+      "disposition": "REJECTED_ORIGINAL_RETAINED",
+      "reason": "de Holan–Phillips's cases include harmful retained routines and useful relinquishment.",
+      "source_ids": [
+        "KM-S18"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C21",
+      "canonical_representative": "KM-P10",
+      "original_statement": "Deliberate removal of old knowledge always improves adaptation.",
+      "disposition": "REJECTED_ORIGINAL_RETAINED",
+      "reason": "Intent/age do not establish value; needed knowledge can be lost, and weak evaluators can delete better agent memories.",
+      "source_ids": [
+        "KM-S18",
+        "KM-S21"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C22",
+      "canonical_representative": "KM-P10",
+      "original_statement": "Active guidance can be revised while historical knowledge and needed capacity remain recoverable.",
+      "disposition": "QUALIFIED_A3_RECONSTRUCTION",
+      "reason": "Operational distinction is our design reconstruction, informed by forgetting categories and interference evidence.",
+      "source_ids": [
+        "KM-S18",
+        "KM-S19",
+        "KM-S21"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C23",
+      "canonical_representative": "KM-P11",
+      "original_statement": "Adding more agent experiences monotonically improves execution.",
+      "disposition": "REJECTED_ORIGINAL_RETAINED",
+      "reason": "Xiong/Hu give adverse regimes. Kim gives positive growth under successful-trajectory selection, not a universal monotonicity result.",
+      "source_ids": [
+        "KM-S21",
+        "KM-S22",
+        "KM-S23"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C24",
+      "canonical_representative": "KM-P11",
+      "original_statement": "Past success or evaluator approval guarantees a useful future demonstration.",
+      "disposition": "REJECTED_ORIGINAL_RETAINED",
+      "reason": "Task mismatch and evaluator error remain; strong positive and adverse results are kept in one population.",
+      "source_ids": [
+        "KM-S21",
+        "KM-S22"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C25",
+      "canonical_representative": "KM-P11",
+      "original_statement": "Task-relative representation and selection can improve experience reuse if evaluation is reliable and burden justified.",
+      "disposition": "QUALIFIED_BENCHMARK_SCOPE",
+      "reason": "A conditional policy family, not a fixed winner; contemporary regimes differ materially.",
+      "source_ids": [
+        "KM-S21",
+        "KM-S22",
+        "KM-S23"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C26",
+      "canonical_representative": "KM-P12",
+      "original_statement": "Average workplace AI productivity gain proves durable learning for every worker or an autonomous agent.",
+      "disposition": "REJECTED_INFERENCE_RETAINED",
+      "reason": "Wrong bearer/outcome extrapolation; effect heterogeneity and noisy unsupported-performance evidence matter.",
+      "source_ids": [
+        "KM-S20"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C27",
+      "canonical_representative": "KM-P12",
+      "original_statement": "Assistance effects and durable learning require distinct receiving evidence.",
+      "disposition": "QUALIFIED",
+      "reason": "Positive workplace evidence preserved at its actual system, workers and identification scope.",
+      "source_ids": [
+        "KM-S20",
+        "KM-S25"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C28",
+      "canonical_representative": "KM-P13",
+      "original_statement": "A shared diagram or vocabulary is sufficient to resolve all knowledge boundaries.",
+      "disposition": "REJECTED_ORIGINAL_RETAINED",
+      "reason": "Carlile's case shows consequences and interests can remain unrepresented; a prior useful object can obstruct another setting.",
+      "source_ids": [
+        "KM-S24"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C29",
+      "canonical_representative": "KM-P13",
+      "original_statement": "A manipulable shared object can support joint transformation of consequential dependencies.",
+      "disposition": "QUALIFIED",
+      "reason": "Requires actual local ends and independent joint-feasibility criteria; no visual-form universal.",
+      "source_ids": [
+        "KM-S24"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C30",
+      "canonical_representative": "KM-P14",
+      "original_statement": "Improving action under current assumptions is always enough to remedy a mismatch.",
+      "disposition": "REJECTED_ORIGINAL_RETAINED",
+      "reason": "Investigator sufficiency probe; a false governing premise can reproduce the error.",
+      "source_ids": [
+        "KM-S16",
+        "KM-S15"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C31",
+      "canonical_representative": "KM-P14",
+      "original_statement": "Questioning governing goals is always superior to routine correction.",
+      "disposition": "REJECTED_ORIGINAL_RETAINED",
+      "reason": "Deeper inquiry has cost and may be unnecessary; normative changes require separate legitimate choice.",
+      "source_ids": [
+        "KM-S16"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C32",
+      "canonical_representative": "KM-P14",
+      "original_statement": "Inquiry can distinguish local correction from warranted governing-assumption revision.",
+      "disposition": "QUALIFIED",
+      "reason": "Preserved as diagnostic/constructive opportunity, not universal intervention efficacy.",
+      "source_ids": [
+        "KM-S16"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    }
+  ]
+}

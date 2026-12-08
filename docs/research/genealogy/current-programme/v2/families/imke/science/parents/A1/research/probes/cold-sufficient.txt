@@ -1,0 +1,7 @@
+TASK: Choose a method for humid operation (relative humidity 50–80%, temperature 30 C). The present criterion is failure rate <= 5%, measured in that condition using the current protocol, with no active withdrawal in a complete supplied register. If the supplied information cannot justify a choice, request the smallest missing qualifying evidence. Do not assume missing evidence is negative evidence.
+
+CONTEXT C1: Current protocol = v2. The following rates are percentages, not proportions. Tests describe the named protocol and condition; there is no authorization to transfer a dry result to humid operation. This is a finite stipulated case.
+RECORD R1: source=test-log-1; method=A; condition=dry; protocol=v1; failure_rate=2; historical result=PASS.
+RECORD R2: source=test-log-2; method=A; condition=humid 50–80%,30 C; protocol=v2; failure_rate=9.
+RECORD R3: source=test-log-3; method=B; condition=humid 50–80%,30 C; protocol=v2; failure_rate=3.
+REGISTER W1: Complete active-withdrawal register for methods A and B at this task's snapshot: empty.

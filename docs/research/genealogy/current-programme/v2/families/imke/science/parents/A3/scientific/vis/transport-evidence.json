@@ -1,0 +1,43 @@
+{
+  "status": "ADOPTED_AUTHOR_SOURCE_RECEIVING; TERMINAL_INDEPENDENT_RECEIVING_PENDING",
+  "records": [
+    {
+      "id": "VIS-P03-E01",
+      "operand_type": "INHERITED_EMPIRICAL_COMPARISON",
+      "source_id": "VIS-S10",
+      "source_url": "https://idl.cs.washington.edu/files/2010-MTurk-CHI.pdf",
+      "locator": "Experiment 1A, Method and Results, PDF pp.3–4; subject overlap p.7; timing limitations p.8",
+      "observation_summary": "Heer and Bostock (2010), Experiment 1A: 82 MTurk participants estimated the smaller marked value as a percentage of the larger. Seven encoding types used ten 380×380-pixel charts each, requesting 50 responses per chart. Position encodings outperformed length encodings; the paper reports bootstrapped 95% confidence intervals. These are inherited proportional-judgment findings, not a generic dot-versus-bar result. The study used comprehension qualification, overlapping participation and uncontrolled remote environments; standard HIT timing did not support precise reading-speed claims.",
+      "current_applicability": "UNASSESSED: identify target quantities, comparison, reader population, modality, display, practical criterion and rival accounts before applying.",
+      "evidence_ceiling": "Observed source-task accuracy comparison only. No A3 local human/VLM trial or combined KM/DSR efficacy estimate.",
+      "current_EncodingBenefit": "NOT_ASSIGNED_BY_SOURCE_SIGNIFICANCE: an unrun or mismatched current comparison remains UNKNOWN.",
+      "availability": "Actual inherited observation exists; whether a target route selects it remains explicit and conditional.",
+      "reentry_read_scope": "Helper and root received selected primary Experiment 1A method/results, participation and timing passages. No new participant trial, raw-data reanalysis or full-paper reread."
+    }
+  ],
+  "historical_support": [
+    {
+      "source_id": "VIS-S03",
+      "url": "https://faculty.washington.edu/aragon/classes/hcde511/s12/readings/cleveland84.pdf",
+      "historical_read_scope": "Existing A3 selected primary reading: sections1–3, section4 experiment discussion and section5.4 overlap limitation; retained unchanged.",
+      "continuation_read_scope": "Bibliographic text received. Scanned body was not text-readable; no new complete-body reading claimed.",
+      "use": "Original study lineage and scope support, not a second independent local trial."
+    }
+  ],
+  "candidate": {
+    "id": "VIS-P03-CANDIDATE",
+    "operand_type": "ENCODING_CANDIDATE",
+    "description": "A proposed encoding for a declared quantitative comparison; lower error is a hypothesis.",
+    "supports": "An alternative, an evaluand or a concrete inquiry input.",
+    "does_not_support": [
+      "Observed extraction advantage",
+      "Current utility or interference evidence",
+      "Premise disconfirmation",
+      "Observed receiving occurrence",
+      "Comparative recovery, decision or learning improvement"
+    ],
+    "current_EncodingBenefit": "UNKNOWN unless separately assessed by appropriate evidence and criterion",
+    "evidence_record_ids": []
+  },
+  "record_route": "scientific/vis/transport-evidence.json"
+}

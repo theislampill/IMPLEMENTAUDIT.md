@@ -1,0 +1,58 @@
+{
+  "schema": "IMKE-S-v4-public-source-digest-routes-1",
+  "role": "Current source/edition correspondence; inherited route inventory remains historical",
+  "parent_files": 489,
+  "parent_file_counts": {
+    "A1": 229,
+    "A2": 112,
+    "A3": 148
+  },
+  "native_scientific_records": 128,
+  "inherited_detailed_routes": {
+    "path": "receiving/PUBLIC-SOURCE-DIGEST-ROUTES-v3.json",
+    "sha256": "d1e9878f53c4315a640262f1a545cc80ba6eb4c3236e2c8ff1a487bb00ef8e77",
+    "scope": "Preserves the full prior source-route inventory, including actual private/public enclosing-file differences. Its88-artifact scan and historical execution claims describe v3, not new v4 work."
+  },
+  "parent_and_native_source_policy": "All 489 public-parent files and complete 128 canonical native scientific records remain unchanged. Original private digests and actual public-byte digests retain their distinct source scopes.",
+  "predecessor_identities": {
+    "private_scientific_core_manifest_sha256": "1d8f5c7d87efd85a3a3f5127c949309746ccef334e755d4a42e25ea1a7df5627",
+    "public_scientific_core_manifest_sha256": "36352f58387beb08ae299619308e617558ba2123bed49d02f65e65a520718162",
+    "public_payload_manifest_sha256": "0ff347df723d675c2b21e43d7dcc8d316bd207bba705299914bae7d6d557fe5a"
+  },
+  "v4_received_operand": {
+    "path": "corrections/v3/currentness/receiving-results.json",
+    "json_pointer": "/directions/A2:GTS-03",
+    "sha256": "a319910470c1560b9aa86f371abfb6fc3566f1b97edb6cdc5f105c019215e329",
+    "edition_scope": "The same literal result bytes occur in both editions and retain their original v3 identity.",
+    "source_role": "GTS03 supplies the typed fork endpoint population. The S construction separately supplies the possible-current-state interpretation, same entity and host predicates.",
+    "consequence": "Existing HostX certain-false and HostY unknown receiving; no selected physical branch, probability model or extra experiment."
+  },
+  "v4_current_routes": {
+    "correction": "corrections/v4/",
+    "authoritative_active_register": "corrections/v3/CAUSAL-RECEIVING-REGISTER.json",
+    "current_supported_check": "methods/check_v4_receiving.py",
+    "edition_identity": "The adjacent current SCIENCE-MANIFEST and PUBLIC-CORRESPONDENCE bind actual final current bytes; historical source hashes are not substituted for current wrapper identity."
+  },
+  "private_dependencies_absent_from_public": [
+    {
+      "file": "IMKE-S-Author-Package-20261207-v3.zip",
+      "sha256": "6908e6bae4ddf98beef5a4866736c2956f7663f764ef3033bc8ac5bb3470c3ab",
+      "scope": "Complete v3 predecessor, all nested v2/v1/launch subjects and raw historical review packets."
+    },
+    {
+      "file": "IMKE-S-v3-Qualification-Evidence.zip",
+      "sha256": "33b2f5720aadb6a1f994a65387b0d392b8e19bcec4222f8258c8715044996f3e",
+      "members": 258,
+      "scope": "Actual v3 terminal judgments, directional evidence and original exposure histories; not a public raw-review delivery."
+    }
+  ],
+  "disclosure_scope": {
+    "inherited_withholds": 6,
+    "established_transformations": 6,
+    "new_v4_substantive_files": "Exact copy across editions outside those six established transformations and six inherited withholds.",
+    "new_raw_source_access_scan": "Performed and recorded by project_public.py against the exact v3 public baseline during final projection; this prepared route file does not assert that an unrun final scan succeeded.",
+    "no_additional_redaction_inferred": true
+  },
+  "native_semantic_binding": "receiving/PUBLIC-SOURCE-SEMANTIC-BINDINGS-v4.json",
+  "scientific_experiments_executed_by_this_guidance": 0
+}

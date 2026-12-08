@@ -1,0 +1,32 @@
+{
+  "subject_id": "IMKE-A2-AUTHOR-20261206-v2",
+  "predecessor_core_manifest_sha256": "f46387511b0b546c3c221545f05dad98b0956cd6c6d13f2485814664b2ae799c",
+  "changed_canonical_properties": [
+    "FCA-01",
+    "FCA-02",
+    "FCA-03",
+    "FCA-05",
+    "FCA-06",
+    "ONT-05",
+    "MDE-03",
+    "GTS-03",
+    "GTS-06",
+    "DIA-P03",
+    "DIA-P07",
+    "DIA-P11",
+    "DIA-P13",
+    "CMP-06"
+  ],
+  "canonical_ids_preserved": true,
+  "original_case_records_preserved": true,
+  "source_history_rule": "New receiving extends exact inspected scope; original source record available in immutable predecessor. No historical access limit is retroactively erased.",
+  "historical_scope": "Historical v2 author continuation and its then-current counts/review state. Its private freeze, core/full manifests, validation and review originals are not local public members. Historical reference objects preserve their original subject/member/field identities; no current public status file replaces them. Current public finding dispositions are in data/convergence-dispositions.json; current delivery status is in data/three-delivery-handback.json and REVIEW-STATUS.md.",
+  "current_public_navigation": {
+    "edition_status": "EDITION-STATUS.json",
+    "public_inventory": "PUBLIC-MANIFEST.json",
+    "three_deliveries": "data/three-delivery-handback.json",
+    "review_status": "REVIEW-STATUS.md",
+    "finding_dispositions": "data/convergence-dispositions.json",
+    "historical_access": "ACCESS-LIMITS.md#prior-subject-and-review-evidence"
+  }
+}

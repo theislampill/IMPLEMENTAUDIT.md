@@ -1,0 +1,82 @@
+[
+  {
+    "id": "C-A01",
+    "bearer": "episode",
+    "type": "context descriptor",
+    "domain": "task, receiver, environment, tools, version",
+    "unit": "categorical",
+    "observation": "Inspect the actual receiving episode; no equivalence from a shared task name",
+    "unknown_behavior": "Missing is UNKNOWN, never zero or a failed test",
+    "currentness": "Version and context bound"
+  },
+  {
+    "id": "C-A02",
+    "bearer": "claim",
+    "type": "applicability relation",
+    "domain": "satisfied, violated, unknown, inapplicable",
+    "unit": "four-state relation",
+    "observation": "Compare stated source assumptions to receiver conditions; preserve partial satisfaction",
+    "unknown_behavior": "Missing is UNKNOWN, never zero or a failed test",
+    "currentness": "Version and context bound"
+  },
+  {
+    "id": "C-A03",
+    "bearer": "representation",
+    "type": "information partition",
+    "domain": "states made indistinguishable by a view",
+    "unit": "finite set or qualitative distinction",
+    "observation": "Enumerate fibers in the finite study; interpret task-relevant omissions in situated work",
+    "unknown_behavior": "Missing is UNKNOWN, never zero or a failed test",
+    "currentness": "Version and context bound"
+  },
+  {
+    "id": "C-A04",
+    "bearer": "decision",
+    "type": "consequence function",
+    "domain": "named outcomes, constraints and losses",
+    "unit": "declared units or outcome vector",
+    "observation": "Specify decision criterion before claiming improvement; mark contested values",
+    "unknown_behavior": "Missing is UNKNOWN, never zero or a failed test",
+    "currentness": "Version and context bound"
+  },
+  {
+    "id": "C-A05",
+    "bearer": "receiver",
+    "type": "available operation set",
+    "domain": "inspection, query, adaptation, execution, interpretation",
+    "unit": "categorical set",
+    "observation": "Record actual modality, tools, expertise and authority; do not infer capability from a role label",
+    "unknown_behavior": "Missing is UNKNOWN, never zero or a failed test",
+    "currentness": "Version and context bound"
+  },
+  {
+    "id": "C-A06",
+    "bearer": "configuration",
+    "type": "joint feasibility",
+    "domain": "one concrete configuration satisfies required interfaces",
+    "unit": "witness or unknown",
+    "observation": "Construct a common witness or show incompatibility; pairwise overlap alone is insufficient",
+    "unknown_behavior": "Missing is UNKNOWN, never zero or a failed test",
+    "currentness": "Version and context bound"
+  },
+  {
+    "id": "C-A07",
+    "bearer": "reuse horizon",
+    "type": "total burden",
+    "domain": "creation, receiving, use, error, inquiry, maintenance, owner effort",
+    "unit": "declared resource vector",
+    "observation": "Measure or state assumptions; do not equate artifact length with owner effort",
+    "unknown_behavior": "Missing is UNKNOWN, never zero or a failed test",
+    "currentness": "Version and context bound"
+  },
+  {
+    "id": "C-A08",
+    "bearer": "evidence",
+    "type": "support and dependence",
+    "domain": "analytical, empirical, interpretive, unperformed; shared source/evaluator",
+    "unit": "typed provenance",
+    "observation": "Inspect design, actual exposure and scope; role separation is not independent empirical replication",
+    "unknown_behavior": "Missing is UNKNOWN, never zero or a failed test",
+    "currentness": "Version and context bound"
+  }
+]

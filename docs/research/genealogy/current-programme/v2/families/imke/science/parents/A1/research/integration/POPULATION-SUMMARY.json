@@ -1,0 +1,22 @@
+{
+  "canonical_claims": 42,
+  "constituent_claims": 38,
+  "mixed_membership_claims": 4,
+  "candidate_history": 76,
+  "source_records": 97,
+  "attributes": 56,
+  "predicates": 42,
+  "profiles": 23,
+  "eligible_unordered_pairs": 630,
+  "directed_pairs": 1260,
+  "semantic_blocks": 387,
+  "status_counts": {
+    "MATERIAL_RELATION": 1227,
+    "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE": 33,
+    "UNRESOLVED_AFTER_EXAMINATION": 0,
+    "NOT_YET_EXAMINED": 0
+  },
+  "scope": "Unique distinct claim identities; eligibility iff some source membership differs from some target membership. Both directions assessed. No self-pair or duplicate per membership. Not a count of independent studies/tests.",
+  "independent_review": "PENDING",
+  "author_relation_state": "All eligible directions examined; conditional judgments retain scope/independent-premise limits."
+}

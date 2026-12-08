@@ -1,0 +1,181 @@
+{
+  "status": "AUTHOR_PREPARED_TARGET_NEUTRAL_INTAKE",
+  "candidates": [
+    {
+      "id": "OI-01",
+      "candidate_capability": "Recover applicable supportive and adverse evidence within a limited reading budget",
+      "property_ids": [
+        "CI-01",
+        "IR-04",
+        "IR-08",
+        "IR-10",
+        "DB-07",
+        "AR-08"
+      ],
+      "current_source_questions": "Does an actual consumer truncate candidates before checking the context that matters, and can it refill? Which missed condition changes the actual decision?",
+      "superior_or_cheaper_alternatives": "Direct known-item read; fixed-rank scan/refill; prefilter only where cost/context access justify it.",
+      "comparative_discriminator": "Same task/corpus/information: compare missed material evidence, supported actions/abstention and total metadata/reading cost.",
+      "applicability": "Only when the named receiving problem or proportionate improvement opportunity exists.",
+      "costs": "Include source acquisition, design, capture, retained data, checking, model/tool use, human review, maintenance and later receiving; unknown costs are not zero.",
+      "limits": "If context is absent, improve the source/condition inquiry before adding ranking machinery. Corrected zero budget yields empty selected evidence; zero refill checks do not mean zero total work. No substantive choice follows solely from empty-set equality.",
+      "nonadoption_and_reconsideration": "Keep current method if adequate evidence is found cheaply; reconsider after a documented miss or changed task/corpus.",
+      "preliminary_disposition": "RESEARCH_CANDIDATE_FOR_B_RECEIVING; no native adoption or NO_CHANGE judgment",
+      "native_consumer_state": "NOT_INSPECTED_IN_A1; B must identify actual current consumer/shared owner and existing behavior.",
+      "research_only_option": "Retain the scientific account and example without permanent native machinery if adequate or economically preferable.",
+      "delivery_columns": {
+        "scientific_publication": "Full claim/evidence retained in proposed unpublished scientific edition.",
+        "documentation": "Explain scientific scope and proposed possibility without claiming installed capability.",
+        "operative_incorporation": "Actual consumer comparison, warranted requirements and later authorized qualification remain outstanding."
+      },
+      "authority": "Private intake only; no order, issue, production edit, deployment or accepting act."
+    },
+    {
+      "id": "OI-02",
+      "candidate_capability": "Give successors sufficient, economical context for the questions they must answer",
+      "property_ids": [
+        "CI-02",
+        "AR-06",
+        "AR-09",
+        "DB-08",
+        "IR-07"
+      ],
+      "current_source_questions": "Which exact next action and alternative histories must a successor distinguish? Does an existing source plus locator already suffice, and is it actually accessible?",
+      "superior_or_cheaper_alternatives": "Existing adequate record; compact context with needed units/conditions; fuller source when future questions justify it.",
+      "comparative_discriminator": "Declare task/rubric before comparing underdescribed, sufficient and over-retained packages; distinguish information gain from procedure gain.",
+      "applicability": "Only when the named receiving problem or proportionate improvement opportunity exists.",
+      "costs": "Include source acquisition, design, capture, retained data, checking, model/tool use, human review, maintenance and later receiving; unknown costs are not zero.",
+      "limits": "No universal memory format or metadata checklist; account for unknown future questions and tacit capability.",
+      "nonadoption_and_reconsideration": "Retain sufficient existing handoff if correctly received at acceptable cost; reopen on a new question, dependency loss or observed misinterpretation.",
+      "preliminary_disposition": "RESEARCH_CANDIDATE_FOR_B_RECEIVING; no native adoption or NO_CHANGE judgment",
+      "native_consumer_state": "NOT_INSPECTED_IN_A1; B must identify actual current consumer/shared owner and existing behavior.",
+      "research_only_option": "Retain the scientific account and example without permanent native machinery if adequate or economically preferable.",
+      "delivery_columns": {
+        "scientific_publication": "Full claim/evidence retained in proposed unpublished scientific edition.",
+        "documentation": "Explain scientific scope and proposed possibility without claiming installed capability.",
+        "operative_incorporation": "Actual consumer comparison, warranted requirements and later authorized qualification remain outstanding."
+      },
+      "authority": "Private intake only; no order, issue, production edit, deployment or accepting act."
+    },
+    {
+      "id": "OI-03",
+      "candidate_capability": "Make a justified bounded choice among a known-source read, targeted inquiry and stopping",
+      "property_ids": [
+        "IR-01",
+        "IR-03",
+        "IR-04",
+        "IR-09",
+        "IR-10",
+        "CI-01",
+        "CI-04"
+      ],
+      "current_source_questions": "What are the actual unresolved condition, terminal consequences, available inquiries, currentness/interpretation premises and supported outcome/cost estimates? Is a short direct read cheaper than estimating a larger policy? Are null outcomes informative?",
+      "superior_or_cheaper_alternatives": "The competent posterior-aware two-step table matches full finite policy evaluation in the authored model. A known-source read, targeted inquiry, stopping or a short qualitative dominance argument can be sufficient. No general planner is required by this science.",
+      "comparative_discriminator": "Use identical task information, action/outcome model, estimate-acquisition costs and horizon. Compare chosen branches and total modeled/observed cost at their respective evidence levels. Preserve the direct-read, stop, targeted-first, informative-null and unresolved-interval cases; do not call stipulated values measured efficacy.",
+      "applicability": "Only when the named receiving problem or proportionate improvement opportunity exists.",
+      "costs": "Obtain/justify priors, consequences and resolution estimates; include formulation, access, interpretation, evaluation and decision overhead. If these are unavailable, report the unresolved choice; unknown costs are not zero. In the analytical baseline a known preparation/activation charge h>=2.12 eliminates strict inquiry advantage. Forecasts are already supplied for this comparison; it does not model paying to discover an unknown model and then stopping. Real estimation cost remains unmeasured.",
+      "limits": "Finite two-action normative model only. Corrected action-choice research is complete at that scope; actual workload estimates, external truth, autonomous query discovery, human behavior and native efficacy are unmeasured. A locator is not a received condition. Cheap table equality rejects planner necessity here.",
+      "nonadoption_and_reconsideration": "Retain research-only or direct/table practice when sufficient; do not create permanent machinery without a real consumer problem and net benefit. Reopen on new material actions, state-dependent outcomes/errors, changed utility/task/version, model uncertainty crossing a decision boundary or demonstrated recurring misses.",
+      "preliminary_disposition": "RESEARCH_CANDIDATE_FOR_B_RECEIVING; no native adoption or NO_CHANGE judgment",
+      "native_consumer_state": "NOT_INSPECTED_IN_A1; B must identify actual current consumer/shared owner and existing behavior.",
+      "research_only_option": "Retain the scientific account and example without permanent native machinery if adequate or economically preferable.",
+      "delivery_columns": {
+        "scientific_publication": "Full claim/evidence retained in proposed unpublished scientific edition.",
+        "documentation": "Explain scientific scope and proposed possibility without claiming installed capability.",
+        "operative_incorporation": "Actual consumer comparison, warranted requirements and later authorized qualification remain outstanding."
+      },
+      "authority": "Private intake only; no order, issue, production edit, deployment or accepting act.",
+      "scientific_evidence": [
+        "research/continuation/INQUIRY-DECISION-MECHANISM.md",
+        "research/continuation/inquiry/RESULTS.json",
+        "research/continuation/inquiry/receiving-results.json"
+      ]
+    },
+    {
+      "id": "OI-04",
+      "candidate_capability": "Reconsider changed evidence without blindly redoing unrelated work",
+      "property_ids": [
+        "CI-03",
+        "DB-09",
+        "DB-10",
+        "DB-12",
+        "AR-06",
+        "AR-12"
+      ],
+      "current_source_questions": "Which query, support and applicability dimensions actually matter? Which edits are observed, including inserts, absences, schema/units and changed questions?",
+      "superior_or_cheaper_alternatives": "Full recomputation/current-source read; local explicit dependency note; maintained view only with repeat use and complete enough change semantics.",
+      "comparative_discriminator": "Use an independent full-query/control result, include new blockers/candidates and unknown edit types; compare values and support separately and include upkeep.",
+      "applicability": "Only when the named receiving problem or proportionate improvement opportunity exists.",
+      "costs": "Include source acquisition, design, capture, retained data, checking, model/tool use, human review, maintenance and later receiving; unknown costs are not zero.",
+      "limits": "Nine-case value agreement is not production dependency completeness, sequence coverage or total-cost benefit.",
+      "nonadoption_and_reconsideration": "Keep direct recomputation when small/rare; reopen when measured repeated work dominates and a trustworthy update interface exists.",
+      "preliminary_disposition": "RESEARCH_CANDIDATE_FOR_B_RECEIVING; no native adoption or NO_CHANGE judgment",
+      "native_consumer_state": "NOT_INSPECTED_IN_A1; B must identify actual current consumer/shared owner and existing behavior.",
+      "research_only_option": "Retain the scientific account and example without permanent native machinery if adequate or economically preferable.",
+      "delivery_columns": {
+        "scientific_publication": "Full claim/evidence retained in proposed unpublished scientific edition.",
+        "documentation": "Explain scientific scope and proposed possibility without claiming installed capability.",
+        "operative_incorporation": "Actual consumer comparison, warranted requirements and later authorized qualification remain outstanding."
+      },
+      "authority": "Private intake only; no order, issue, production edit, deployment or accepting act."
+    },
+    {
+      "id": "OI-05",
+      "candidate_capability": "Improve later discovery through attributed contextual corrections",
+      "property_ids": [
+        "CI-04",
+        "AR-04",
+        "AR-11",
+        "DB-15",
+        "IR-05"
+      ],
+      "current_source_questions": "Which actual description or term caused a miss? Can the correction be tied to evidence and distinguished from original content? Will future retrieval duplicate one source as several witnesses?",
+      "superior_or_cheaper_alternatives": "A short attributed correction or alternate title; preserve contested interpretations; reuse existing description owner if sufficient.",
+      "comparative_discriminator": "Compare later finding/interpretation on a declared task, track source roots and false statements, count judging/versioning/maintenance burden.",
+      "applicability": "Only when the named receiving problem or proportionate improvement opportunity exists.",
+      "costs": "Include source acquisition, design, capture, retained data, checking, model/tool use, human review, maintenance and later receiving; unknown costs are not zero.",
+      "limits": "Fluent output, origin tracing, preference ratings and factual reliability are different; no real feedback deployment tested.",
+      "nonadoption_and_reconsideration": "Retain an adequate current description or reject unsupported change; reconsider upon new attributable context or repeated failed discovery.",
+      "preliminary_disposition": "RESEARCH_CANDIDATE_FOR_B_RECEIVING; no native adoption or NO_CHANGE judgment",
+      "native_consumer_state": "NOT_INSPECTED_IN_A1; B must identify actual current consumer/shared owner and existing behavior.",
+      "research_only_option": "Retain the scientific account and example without permanent native machinery if adequate or economically preferable.",
+      "delivery_columns": {
+        "scientific_publication": "Full claim/evidence retained in proposed unpublished scientific edition.",
+        "documentation": "Explain scientific scope and proposed possibility without claiming installed capability.",
+        "operative_incorporation": "Actual consumer comparison, warranted requirements and later authorized qualification remain outstanding."
+      },
+      "authority": "Private intake only; no order, issue, production edit, deployment or accepting act."
+    },
+    {
+      "id": "OI-06",
+      "candidate_capability": "Judge information changes at the receiving task, with honest comparison and source dependence",
+      "property_ids": [
+        "IR-05",
+        "IR-06",
+        "IR-07",
+        "DB-13",
+        "DB-14",
+        "DB-16",
+        "AR-02"
+      ],
+      "current_source_questions": "Which present checks measure only intermediate proxies? Are comparison arms using equal relevant information/tools, and do they share judges or source errors?",
+      "superior_or_cheaper_alternatives": "One well-defined task check and primary-source inspection; exact computation where possible; no new evaluation platform by default.",
+      "comparative_discriminator": "Separate ranking, availability, application, answer/support correctness and total cost; include a cheap sufficient baseline and held-out adverse case where warranted.",
+      "applicability": "Only when the named receiving problem or proportionate improvement opportunity exists.",
+      "costs": "Include source acquisition, design, capture, retained data, checking, model/tool use, human review, maintenance and later receiving; unknown costs are not zero.",
+      "limits": "Local metric or reference-relative accuracy is not final correctness; monotone aggregation need not transmit strict local gain. Incoming DB-16 partial constraints have concrete semantic/epistemic maps; they do not supply a general frontier theorem or measured optimizer benefit.",
+      "nonadoption_and_reconsideration": "No new permanent evaluator when existing meaningful checks suffice; reopen for a concrete proxy mismatch or untested consequential interaction.",
+      "preliminary_disposition": "RESEARCH_CANDIDATE_FOR_B_RECEIVING; no native adoption or NO_CHANGE judgment",
+      "native_consumer_state": "NOT_INSPECTED_IN_A1; B must identify actual current consumer/shared owner and existing behavior.",
+      "research_only_option": "Retain the scientific account and example without permanent native machinery if adequate or economically preferable.",
+      "delivery_columns": {
+        "scientific_publication": "Full claim/evidence retained in proposed unpublished scientific edition.",
+        "documentation": "Explain scientific scope and proposed possibility without claiming installed capability.",
+        "operative_incorporation": "Actual consumer comparison, warranted requirements and later authorized qualification remain outstanding."
+      },
+      "authority": "Private intake only; no order, issue, production edit, deployment or accepting act."
+    }
+  ],
+  "receiving_actor": "B1/principal adviser; B3 reconciles shared owners and separately visible S obligations.",
+  "no_change_rule": "A later evidenced operative NO_CHANGE applies only to that obligation; it does not discharge scientific publication or documentation.",
+  "resource_constraints": "Sole-developer proportionality; preserve existing architecture and runtime resource/package limits. Research artifacts are not automatically runtime payload."
+}

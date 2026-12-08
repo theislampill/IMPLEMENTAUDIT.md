@@ -1,0 +1,105 @@
+{
+  "schema": "IMKE-S-v2-current-branch-manifest",
+  "subject": "IMKE-S-AUTHOR-20261207-v2",
+  "branch": "models_knowledge",
+  "role": "INTEGRATED_S_AUTHOR_CORRECTION_NOT_INDEPENDENT_REVIEW",
+  "original_v1_manifest_sha256": "d9313e455cfc554352c411c84dd676f94a59d16dd8c0d4c7098acffd156fe179",
+  "original_v1_manifest_route": "prior/IMKE-S-AUTHOR-20261206-v1/scientific-core/studies/models_knowledge/HANDOFF-MANIFEST.json",
+  "files": [
+    {
+      "path": "A3-inherited-adversarial-discriminators.json",
+      "bytes": 18700,
+      "sha256": "ad1d631af1b2a6a40882442f2e8f3ba75d514c83602b97d4929ffb1d70384af3"
+    },
+    {
+      "path": "ACTION-COVER.md",
+      "bytes": 18907,
+      "sha256": "f86efd49286a14a4577c43c6bd3ed1867ac06f68aa1e14aba2875542b019348c"
+    },
+    {
+      "path": "INITIAL-BRANCH-MAP.md",
+      "bytes": 1400,
+      "sha256": "6bffe18e62268d2dde60fb60ab7181b5f3af86337003bcff0faee919ca8f3376"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 32918,
+      "sha256": "ed3dc1498990b07d8e645b0fb20512f03c915a377b98ef8ea3d9791189117ce7"
+    },
+    {
+      "path": "a2-semantic-bindings.json",
+      "bytes": 284807,
+      "sha256": "3d9806aed0a48b78da8f6b64f23e4d04e3dd28fdd66167355029bd33829e90d2"
+    },
+    {
+      "path": "action-cover-inputs.json",
+      "bytes": 1472,
+      "sha256": "e5397a785fc9acf21b488ac1ae934ae8cce9c99de6a38c4bc17cc67173a35eac"
+    },
+    {
+      "path": "action-cover-results.json",
+      "bytes": 101776,
+      "sha256": "2f3372dcc97208e65ff32b99e26faa430eb0c971431dca03e689748d0b4695ce"
+    },
+    {
+      "path": "action_cover.py",
+      "bytes": 6774,
+      "sha256": "aca7efeff7b25d7311d19aafddd5694ff40fce45152c771e5262a511b97df4cd"
+    },
+    {
+      "path": "blocks.json",
+      "bytes": 4320041,
+      "sha256": "6ab25af3512291774f3365a823a6b5c4c59e84f2474cd752495bb25f3241070c"
+    },
+    {
+      "path": "build_accounting.py",
+      "bytes": 75857,
+      "sha256": "00bdfaceae6d3832e39549a5a63f0006698af464ffe94b446eef9606159026b3"
+    },
+    {
+      "path": "census-method-corrections.json",
+      "bytes": 732882,
+      "sha256": "414796dedd7f60d75807d9b42cc5b186b52e20e44a38d9fe527a8ac1a2c4c3a8"
+    },
+    {
+      "path": "contracts.json",
+      "bytes": 74410,
+      "sha256": "da3113e7ba8f5def44d120f202e594e7da2cc527ffca0902d4487c844b23d0ff"
+    },
+    {
+      "path": "inquiry.json",
+      "bytes": 8609,
+      "sha256": "c25d5c0960be44cb4faea5079669507fa98ab338e851edfa5b4df0d6e03a5488"
+    },
+    {
+      "path": "material_members.json",
+      "bytes": 8832,
+      "sha256": "fc87dad01c78ef8ee03d73ec91c9f4c5093ee25ec89a00dc5b0214fb8a18d0f4"
+    },
+    {
+      "path": "pair-accounting.json",
+      "bytes": 706722,
+      "sha256": "9bd0469ea26326481437228ee340868f9ea94cf343efab3dfa18869cb0a9a2cc"
+    },
+    {
+      "path": "quantitative-candidate-inputs.json",
+      "bytes": 1789,
+      "sha256": "c0de61f094f1eaa90dd99fcd78032a20325faea40a8ee91a1c379be24d00f14c"
+    },
+    {
+      "path": "read-scope.json",
+      "bytes": 10805,
+      "sha256": "069fdb373953f669a0319fce5cb4293f393c7b0f2df7955f0edfa021dc592fad"
+    },
+    {
+      "path": "row-summary.json",
+      "bytes": 10141,
+      "sha256": "00ac602365ae85751e78afcc774fda466a8ac0e65d4f616b1b75cfa991eb08ef"
+    },
+    {
+      "path": "write_receipts.py",
+      "bytes": 11932,
+      "sha256": "7a47e616d83eeccfda3adaef83992952203278d72dd5446eb5efdb5e1f4e492c"
+    }
+  ]
+}

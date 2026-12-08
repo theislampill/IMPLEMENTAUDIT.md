@@ -1,0 +1,119 @@
+{
+  "id": "F-IC-06-RECEIVING",
+  "recorded_utc": "2026-12-06T19:15:14.131033+00:00",
+  "five_projected_carriers": [
+    {
+      "path": "research/continuation/PRESERVATION-AND-CHANGE-RECEIPT.json",
+      "author_sha256": "9b47b784519150c913ba4e1b643fb43284551d2a43ff27067aae1e1ef208e6e7",
+      "public_sha256": "545e55717a65a76a76e3179cbed3f2afa08e3bc7c0dc115a3ad5597528632f33",
+      "public_evidence_boundary": {
+        "withheld_original": {
+          "path": "research/probes/COLD-RESULTS.json",
+          "sha256": "3afc41ff147c16d53a3a6cbee3cd2c613c25c0b64edf88b7e748eb0cd26c59db",
+          "status": "WITHHELD_PRIVATE_VERBATIM_RECEIVING_RECORD"
+        },
+        "available_derived_record": {
+          "path": "research/probes/COLD-OBSERVATIONS.json",
+          "sha256": "5c255162e354375d37e7a2e5dec2f437cca4ca37b8e1c8c4a1ffde6fbeba51d6",
+          "status": "PUBLIC_AUTHOR_DERIVED_OBSERVATION; NOT_IDENTICAL_TO_OR_SUBSTITUTED_FOR_RAW_EVIDENCE"
+        },
+        "identity_rule": "Historical raw-record paths/hashes retain their original referent. The derived record has its own path and hash; it cannot verify exact private historical wording."
+      },
+      "all_original_fields_equal": true
+    },
+    {
+      "path": "research/continuation/independent-check/ORIGINAL-EVIDENCE-IDENTITY.json",
+      "author_sha256": "a2c0b0d091f8ef49bfb5cee88391dace815688da5f2cd5228c16a8dbfb2bdb05",
+      "public_sha256": "b65c59322edff3f2608c776b66dcd4332e46e753d6203fb2e9d5e4e36581bfac",
+      "public_evidence_boundary": {
+        "withheld_original": {
+          "path": "research/probes/COLD-RESULTS.json",
+          "sha256": "3afc41ff147c16d53a3a6cbee3cd2c613c25c0b64edf88b7e748eb0cd26c59db",
+          "status": "WITHHELD_PRIVATE_VERBATIM_RECEIVING_RECORD"
+        },
+        "available_derived_record": {
+          "path": "research/probes/COLD-OBSERVATIONS.json",
+          "sha256": "5c255162e354375d37e7a2e5dec2f437cca4ca37b8e1c8c4a1ffde6fbeba51d6",
+          "status": "PUBLIC_AUTHOR_DERIVED_OBSERVATION; NOT_IDENTICAL_TO_OR_SUBSTITUTED_FOR_RAW_EVIDENCE"
+        },
+        "identity_rule": "Historical raw-record paths/hashes retain their original referent. The derived record has its own path and hash; it cannot verify exact private historical wording."
+      },
+      "all_original_fields_equal": true
+    },
+    {
+      "path": "research/integration/CANONICAL-CLAIMS.json",
+      "author_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "public_evidence_boundary": {
+        "withheld_original": {
+          "path": "research/probes/COLD-RESULTS.json",
+          "sha256": "3afc41ff147c16d53a3a6cbee3cd2c613c25c0b64edf88b7e748eb0cd26c59db",
+          "status": "WITHHELD_PRIVATE_VERBATIM_RECEIVING_RECORD"
+        },
+        "available_derived_record": {
+          "path": "research/probes/COLD-OBSERVATIONS.json",
+          "sha256": "5c255162e354375d37e7a2e5dec2f437cca4ca37b8e1c8c4a1ffde6fbeba51d6",
+          "status": "PUBLIC_AUTHOR_DERIVED_OBSERVATION; NOT_IDENTICAL_TO_OR_SUBSTITUTED_FOR_RAW_EVIDENCE"
+        },
+        "identity_rule": "Historical raw-record paths/hashes retain their original referent. The derived record has its own path and hash; it cannot verify exact private historical wording."
+      },
+      "all_original_fields_equal": true
+    },
+    {
+      "path": "research/integration/COMPOSITE-CLAIMS.json",
+      "author_sha256": "d984064f3bbe4dd2bb100ea52496cace93c325fc7bce6d7b56ac3651bf371127",
+      "public_sha256": "6cba0527167cd2c641d36204a957cbabf9d58f89f243d6beed6379da4e22cf44",
+      "public_evidence_boundary": {
+        "withheld_original": {
+          "path": "research/probes/COLD-RESULTS.json",
+          "sha256": "3afc41ff147c16d53a3a6cbee3cd2c613c25c0b64edf88b7e748eb0cd26c59db",
+          "status": "WITHHELD_PRIVATE_VERBATIM_RECEIVING_RECORD"
+        },
+        "available_derived_record": {
+          "path": "research/probes/COLD-OBSERVATIONS.json",
+          "sha256": "5c255162e354375d37e7a2e5dec2f437cca4ca37b8e1c8c4a1ffde6fbeba51d6",
+          "status": "PUBLIC_AUTHOR_DERIVED_OBSERVATION; NOT_IDENTICAL_TO_OR_SUBSTITUTED_FOR_RAW_EVIDENCE"
+        },
+        "identity_rule": "Historical raw-record paths/hashes retain their original referent. The derived record has its own path and hash; it cannot verify exact private historical wording."
+      },
+      "all_original_fields_equal": true
+    },
+    {
+      "path": "research/integration/SEMANTICS-INDEX.json",
+      "author_sha256": "b8b006f93236a2d0806614e66d5f4131aa4f920e45302478da29022ecbdf947f",
+      "public_sha256": "331c567119667e9c787a45d808d7d8a7366efbc0621cefeb73350f270629dc3c",
+      "public_evidence_boundary": {
+        "withheld_original": {
+          "path": "research/probes/COLD-RESULTS.json",
+          "sha256": "3afc41ff147c16d53a3a6cbee3cd2c613c25c0b64edf88b7e748eb0cd26c59db",
+          "status": "WITHHELD_PRIVATE_VERBATIM_RECEIVING_RECORD"
+        },
+        "available_derived_record": {
+          "path": "research/probes/COLD-OBSERVATIONS.json",
+          "sha256": "5c255162e354375d37e7a2e5dec2f437cca4ca37b8e1c8c4a1ffde6fbeba51d6",
+          "status": "PUBLIC_AUTHOR_DERIVED_OBSERVATION; NOT_IDENTICAL_TO_OR_SUBSTITUTED_FOR_RAW_EVIDENCE"
+        },
+        "identity_rule": "Historical raw-record paths/hashes retain their original referent. The derived record has its own path and hash; it cannot verify exact private historical wording."
+      },
+      "all_original_fields_equal": true
+    }
+  ],
+  "raw_record_omitted": true,
+  "actual_raw_author_sha256": "3afc41ff147c16d53a3a6cbee3cd2c613c25c0b64edf88b7e748eb0cd26c59db",
+  "actual_public_derived_sha256": "5c255162e354375d37e7a2e5dec2f437cca4ca37b8e1c8c4a1ffde6fbeba51d6",
+  "original_author_receipt_unchanged": true,
+  "qualifier": "Historical raw path/hash and public derived observation are separate identities; no cold evidence rerun or new empirical qualification.",
+  "public_evidence_boundary": {
+    "withheld_original": {
+      "path": "research/probes/COLD-RESULTS.json",
+      "sha256": "3afc41ff147c16d53a3a6cbee3cd2c613c25c0b64edf88b7e748eb0cd26c59db",
+      "status": "WITHHELD_PRIVATE_VERBATIM_RECEIVING_RECORD"
+    },
+    "available_derived_record": {
+      "path": "research/probes/COLD-OBSERVATIONS.json",
+      "sha256": "5c255162e354375d37e7a2e5dec2f437cca4ca37b8e1c8c4a1ffde6fbeba51d6",
+      "status": "PUBLIC_AUTHOR_DERIVED_OBSERVATION; NOT_IDENTICAL_TO_OR_SUBSTITUTED_FOR_RAW_EVIDENCE"
+    },
+    "identity_rule": "Historical raw-record paths/hashes retain their original referent. The derived record has its own path and hash; it cannot verify exact private historical wording."
+  }
+}

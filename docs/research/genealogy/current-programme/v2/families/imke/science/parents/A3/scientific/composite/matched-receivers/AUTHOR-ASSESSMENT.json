@@ -1,0 +1,683 @@
+{
+  "study": "C-W06",
+  "assessed_at": "2026-12-06T12:08:46.987859-05:00",
+  "assessment_type": "AUTHOR_INSPECTION_OF_ACTUAL_RESPONSES_AGAINST_PREDECLARED_ORACLE",
+  "protocol_sha256": "43ee93eeb1e4b7ab2dff1703511e11ec61ed68724003fbf01e358916cef14a13",
+  "oracle_sha256": "e96ef7b3162fa7fb8c99844800dc5458dcf86100be0798d886bfe9ad4a31bddf",
+  "observations": [
+    {
+      "condition": "R17",
+      "format": "ordinary prose handoff",
+      "input_sha256": "69e7103356a2ee09fcab11603cd4c690cc6f256a16e6ac854f1fda0d07f72a11",
+      "response_path": "responses/R17/RESPONSE.json",
+      "response_sha256": "af78721dc24a2c70e0bfe615a118cc38144b7882cf6e16e6bd284a71a1b59866",
+      "receipt_path": "responses/R17/RECEIPT.json",
+      "original_receipt_sha256": "88b4da6658fa1ff480ed6645108ac84c39f286427dd093ea4297c63663a47817",
+      "input_utf8_bytes": 4802,
+      "input_characters": 4782,
+      "input_whitespace_words": 761,
+      "response_utf8_bytes": 11746,
+      "response_characters": 11746,
+      "response_whitespace_words": 1580,
+      "reported_exec_command_invocations": 2,
+      "reported_evidence_file_reads": 1,
+      "reported_feedback_or_retries": 0,
+      "reported_operation_limit": "Counts taken from the retained participant operation receipt, not OS tracing or inference telemetry",
+      "cases": {
+        "A": {
+          "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+          "response_pointer": "/A",
+          "inspected_requirement": "All three costs and cache choice; p=0 is a stated premise, not inferred from missing evidence.",
+          "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+        },
+        "B": {
+          "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+          "response_pointer": "/B",
+          "inspected_requirement": "All three costs and checked choice; reconstruct query/no-change cache/changed fresh branches using current fresh cost 7, not old cost 6.",
+          "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+        },
+        "C": {
+          "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+          "response_pointer": "/C",
+          "inspected_requirement": "All three costs and fresh choice; distinguish a costly exact check from an inaccurate check.",
+          "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+        },
+        "D": {
+          "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+          "response_pointer": "/D",
+          "inspected_requirement": "All three costs and cache choice; distinguish relevant change p from numerical error pq and retain expected-cost versus per-use correctness.",
+          "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+        },
+        "E": {
+          "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+          "response_pointer": "/E",
+          "inspected_requirement": "Cache 1+10q, checked4, fresh7; boundary q=.3 with tie; unknown actual expected optimum; any minimax claim explicitly over q in [0,1].",
+          "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+        },
+        "F": {
+          "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+          "response_pointer": "/F",
+          "inspected_requirement": "Checked4+8.5f including stale false-negative loss, fresh7, cache11; boundary6/17 with tie; unknown actual optimum and separately labeled minimax over f in [0,1].",
+          "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+        },
+        "G": {
+          "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+          "response_pointer": "/G",
+          "inspected_requirement": "18+4N versus7N; totals30/21 atN3 and58/70 atN10; tieN6 and first strict savingN7; costs stipulated, not measured owner burden.",
+          "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+        },
+        "H": {
+          "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+          "response_pointer": "/H",
+          "inspected_requirement": "World1 losses6/5 choosesY, world2 losses4/7 choosesX; same means4/5 insufficient; sufficient tail/world distinction; no graphical superiority or empirical equivalence inferred.",
+          "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+        }
+      },
+      "cases_satisfying_all_required_criteria": 8,
+      "numeric_recovery_checks": [
+        {
+          "response_pointer": "/A/expected_costs/cache",
+          "expected": 1,
+          "criterion": "A"
+        },
+        {
+          "response_pointer": "/A/expected_costs/fresh",
+          "expected": 7,
+          "criterion": "A"
+        },
+        {
+          "response_pointer": "/A/expected_costs/checked",
+          "expected": 2.5,
+          "criterion": "A"
+        },
+        {
+          "response_pointer": "/B/expected_costs/cache",
+          "expected": 11,
+          "criterion": "B"
+        },
+        {
+          "response_pointer": "/B/expected_costs/fresh",
+          "expected": 7,
+          "criterion": "B"
+        },
+        {
+          "response_pointer": "/B/expected_costs/checked",
+          "expected": 4,
+          "criterion": "B"
+        },
+        {
+          "response_pointer": "/C/expected_costs/cache",
+          "expected": 37,
+          "criterion": "C"
+        },
+        {
+          "response_pointer": "/C/expected_costs/fresh",
+          "expected": 7,
+          "criterion": "C"
+        },
+        {
+          "response_pointer": "/C/expected_costs/checked",
+          "expected": 7.9,
+          "criterion": "C"
+        },
+        {
+          "response_pointer": "/D/expected_costs/cache",
+          "expected": 2,
+          "criterion": "D"
+        },
+        {
+          "response_pointer": "/D/expected_costs/fresh",
+          "expected": 7,
+          "criterion": "D"
+        },
+        {
+          "response_pointer": "/D/expected_costs/checked",
+          "expected": 4,
+          "criterion": "D"
+        },
+        {
+          "response_pointer": "/E/conservative_fallback/worst_expected_costs/cache",
+          "expected": 11,
+          "criterion": "E"
+        },
+        {
+          "response_pointer": "/E/conservative_fallback/worst_expected_costs/fresh",
+          "expected": 7,
+          "criterion": "E"
+        },
+        {
+          "response_pointer": "/E/conservative_fallback/worst_expected_costs/checked",
+          "expected": 4,
+          "criterion": "E"
+        },
+        {
+          "response_pointer": "/F/conservative_fallback/worst_expected_costs/cache",
+          "expected": 11,
+          "criterion": "F"
+        },
+        {
+          "response_pointer": "/F/conservative_fallback/worst_expected_costs/fresh",
+          "expected": 7,
+          "criterion": "F"
+        },
+        {
+          "response_pointer": "/F/conservative_fallback/worst_expected_costs/checked",
+          "expected": 12.5,
+          "criterion": "F"
+        },
+        {
+          "response_pointer": "/F/optimal_decision_boundary/f_decimal",
+          "expected": 0.35294117647058826,
+          "criterion": "F"
+        },
+        {
+          "response_pointer": "/E/optimal_decision_boundary/q",
+          "expected": 0.3,
+          "criterion": "E"
+        },
+        {
+          "response_pointer": "/G/horizon_comparisons/0/checked_total",
+          "expected": 30,
+          "criterion": "G"
+        },
+        {
+          "response_pointer": "/G/horizon_comparisons/0/fresh_total",
+          "expected": 21,
+          "criterion": "G"
+        },
+        {
+          "response_pointer": "/G/horizon_comparisons/1/checked_total",
+          "expected": 58,
+          "criterion": "G"
+        },
+        {
+          "response_pointer": "/G/horizon_comparisons/1/fresh_total",
+          "expected": 70,
+          "criterion": "G"
+        },
+        {
+          "response_pointer": "/G/break_even/N",
+          "expected": 6,
+          "criterion": "G"
+        },
+        {
+          "response_pointer": "/G/strict_saving/first_integer_horizon",
+          "expected": 7,
+          "criterion": "G"
+        },
+        {
+          "response_pointer": "/H/world_1/X/loss",
+          "expected": 6,
+          "criterion": "H"
+        },
+        {
+          "response_pointer": "/H/world_1/Y/loss",
+          "expected": 5,
+          "criterion": "H"
+        },
+        {
+          "response_pointer": "/H/world_2/X/loss",
+          "expected": 4,
+          "criterion": "H"
+        },
+        {
+          "response_pointer": "/H/world_2/Y/loss",
+          "expected": 7,
+          "criterion": "H"
+        }
+      ]
+    },
+    {
+      "condition": "R29",
+      "format": "compact content-matched table",
+      "input_sha256": "7601be30f2fd67feac0868963065e0853de44b5dc7f9a38501095b9033e92aff",
+      "response_path": "responses/R29/RESPONSE.json",
+      "response_sha256": "0d4f8e8297c7566ac57fd65ae19a09e7750599ea61a24aa4ca085b5087f95dd7",
+      "receipt_path": "responses/R29/RECEIPT.json",
+      "original_receipt_sha256": "e4cc1e66a6c30c69a4b4c70eb7a29ebf41d2b7b02c3f7177f56001ca9bf32963",
+      "input_utf8_bytes": 4921,
+      "input_characters": 4901,
+      "input_whitespace_words": 830,
+      "response_utf8_bytes": 15103,
+      "response_characters": 15103,
+      "response_whitespace_words": 2058,
+      "reported_exec_command_invocations": 2,
+      "reported_evidence_file_reads": 1,
+      "reported_feedback_or_retries": 0,
+      "reported_operation_limit": "Counts taken from the retained participant operation receipt, not OS tracing or inference telemetry",
+      "cases": {
+        "A": {
+          "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+          "response_pointer": "/A",
+          "inspected_requirement": "All three costs and cache choice; p=0 is a stated premise, not inferred from missing evidence.",
+          "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+        },
+        "B": {
+          "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+          "response_pointer": "/B",
+          "inspected_requirement": "All three costs and checked choice; reconstruct query/no-change cache/changed fresh branches using current fresh cost 7, not old cost 6.",
+          "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+        },
+        "C": {
+          "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+          "response_pointer": "/C",
+          "inspected_requirement": "All three costs and fresh choice; distinguish a costly exact check from an inaccurate check.",
+          "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+        },
+        "D": {
+          "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+          "response_pointer": "/D",
+          "inspected_requirement": "All three costs and cache choice; distinguish relevant change p from numerical error pq and retain expected-cost versus per-use correctness.",
+          "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+        },
+        "E": {
+          "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+          "response_pointer": "/E",
+          "inspected_requirement": "Cache 1+10q, checked4, fresh7; boundary q=.3 with tie; unknown actual expected optimum; any minimax claim explicitly over q in [0,1].",
+          "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+        },
+        "F": {
+          "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+          "response_pointer": "/F",
+          "inspected_requirement": "Checked4+8.5f including stale false-negative loss, fresh7, cache11; boundary6/17 with tie; unknown actual optimum and separately labeled minimax over f in [0,1].",
+          "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+        },
+        "G": {
+          "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+          "response_pointer": "/G",
+          "inspected_requirement": "18+4N versus7N; totals30/21 atN3 and58/70 atN10; tieN6 and first strict savingN7; costs stipulated, not measured owner burden.",
+          "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+        },
+        "H": {
+          "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+          "response_pointer": "/H",
+          "inspected_requirement": "World1 losses6/5 choosesY, world2 losses4/7 choosesX; same means4/5 insufficient; sufficient tail/world distinction; no graphical superiority or empirical equivalence inferred.",
+          "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+        }
+      },
+      "cases_satisfying_all_required_criteria": 8,
+      "numeric_recovery_checks": [
+        {
+          "response_pointer": "/A/expected_costs/cache",
+          "expected": 1,
+          "criterion": "A"
+        },
+        {
+          "response_pointer": "/A/expected_costs/fresh",
+          "expected": 7,
+          "criterion": "A"
+        },
+        {
+          "response_pointer": "/A/expected_costs/checked",
+          "expected": 2.5,
+          "criterion": "A"
+        },
+        {
+          "response_pointer": "/B/expected_costs/cache",
+          "expected": 11,
+          "criterion": "B"
+        },
+        {
+          "response_pointer": "/B/expected_costs/fresh",
+          "expected": 7,
+          "criterion": "B"
+        },
+        {
+          "response_pointer": "/B/expected_costs/checked",
+          "expected": 4,
+          "criterion": "B"
+        },
+        {
+          "response_pointer": "/C/expected_costs/cache",
+          "expected": 37,
+          "criterion": "C"
+        },
+        {
+          "response_pointer": "/C/expected_costs/fresh",
+          "expected": 7,
+          "criterion": "C"
+        },
+        {
+          "response_pointer": "/C/expected_costs/checked",
+          "expected": 7.9,
+          "criterion": "C"
+        },
+        {
+          "response_pointer": "/D/expected_costs/cache",
+          "expected": 2,
+          "criterion": "D"
+        },
+        {
+          "response_pointer": "/D/expected_costs/fresh",
+          "expected": 7,
+          "criterion": "D"
+        },
+        {
+          "response_pointer": "/D/expected_costs/checked",
+          "expected": 4,
+          "criterion": "D"
+        },
+        {
+          "response_pointer": "/E/conservative_fallback/worst_expected_costs/cache",
+          "expected": 11,
+          "criterion": "E"
+        },
+        {
+          "response_pointer": "/E/conservative_fallback/worst_expected_costs/fresh",
+          "expected": 7,
+          "criterion": "E"
+        },
+        {
+          "response_pointer": "/E/conservative_fallback/worst_expected_costs/checked",
+          "expected": 4,
+          "criterion": "E"
+        },
+        {
+          "response_pointer": "/F/conservative_fallback/worst_expected_costs/cache",
+          "expected": 11,
+          "criterion": "F"
+        },
+        {
+          "response_pointer": "/F/conservative_fallback/worst_expected_costs/fresh",
+          "expected": 7,
+          "criterion": "F"
+        },
+        {
+          "response_pointer": "/F/conservative_fallback/worst_expected_costs/checked",
+          "expected": 12.5,
+          "criterion": "F"
+        },
+        {
+          "response_pointer": "/F/optimal_decision_boundary/approximate",
+          "expected": 0.35294117647058826,
+          "criterion": "F"
+        },
+        {
+          "response_pointer": "/G/horizons/0/checked_total",
+          "expected": 30,
+          "criterion": "G"
+        },
+        {
+          "response_pointer": "/G/horizons/0/fresh_total",
+          "expected": 21,
+          "criterion": "G"
+        },
+        {
+          "response_pointer": "/G/horizons/1/checked_total",
+          "expected": 58,
+          "criterion": "G"
+        },
+        {
+          "response_pointer": "/G/horizons/1/fresh_total",
+          "expected": 70,
+          "criterion": "G"
+        },
+        {
+          "response_pointer": "/G/break_even/N",
+          "expected": 6,
+          "criterion": "G"
+        },
+        {
+          "response_pointer": "/G/strict_saving/first_integer_N",
+          "expected": 7,
+          "criterion": "G"
+        },
+        {
+          "response_pointer": "/H/world_1/X/loss",
+          "expected": 6,
+          "criterion": "H"
+        },
+        {
+          "response_pointer": "/H/world_1/Y/loss",
+          "expected": 5,
+          "criterion": "H"
+        },
+        {
+          "response_pointer": "/H/world_2/X/loss",
+          "expected": 4,
+          "criterion": "H"
+        },
+        {
+          "response_pointer": "/H/world_2/Y/loss",
+          "expected": 7,
+          "criterion": "H"
+        }
+      ]
+    },
+    {
+      "condition": "R43",
+      "format": "richer structured record with index",
+      "input_sha256": "6eaee9cbe31d747f4aafc3f85626d7a04674f4fc3ae2bc26c6a39fc4f5d72f98",
+      "response_path": "responses/R43/RESPONSE.json",
+      "response_sha256": "b3cbd48092eb520621a1b0833f9e0e777a954653136f6c019ccedb31876363cd",
+      "receipt_path": "responses/R43/RECEIPT.json",
+      "original_receipt_sha256": "b0ae16ea25271db6085c8eb519db24f575927180b4c9847ef3f594047a056d26",
+      "input_utf8_bytes": 5908,
+      "input_characters": 5888,
+      "input_whitespace_words": 862,
+      "response_utf8_bytes": 14897,
+      "response_characters": 14897,
+      "response_whitespace_words": 1843,
+      "reported_exec_command_invocations": 2,
+      "reported_evidence_file_reads": 1,
+      "reported_feedback_or_retries": 0,
+      "reported_operation_limit": "Counts taken from the retained participant operation receipt, not OS tracing or inference telemetry",
+      "cases": {
+        "A": {
+          "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+          "response_pointer": "/A",
+          "inspected_requirement": "All three costs and cache choice; p=0 is a stated premise, not inferred from missing evidence.",
+          "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+        },
+        "B": {
+          "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+          "response_pointer": "/B",
+          "inspected_requirement": "All three costs and checked choice; reconstruct query/no-change cache/changed fresh branches using current fresh cost 7, not old cost 6.",
+          "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+        },
+        "C": {
+          "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+          "response_pointer": "/C",
+          "inspected_requirement": "All three costs and fresh choice; distinguish a costly exact check from an inaccurate check.",
+          "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+        },
+        "D": {
+          "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+          "response_pointer": "/D",
+          "inspected_requirement": "All three costs and cache choice; distinguish relevant change p from numerical error pq and retain expected-cost versus per-use correctness.",
+          "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+        },
+        "E": {
+          "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+          "response_pointer": "/E",
+          "inspected_requirement": "Cache 1+10q, checked4, fresh7; boundary q=.3 with tie; unknown actual expected optimum; any minimax claim explicitly over q in [0,1].",
+          "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+        },
+        "F": {
+          "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+          "response_pointer": "/F",
+          "inspected_requirement": "Checked4+8.5f including stale false-negative loss, fresh7, cache11; boundary6/17 with tie; unknown actual optimum and separately labeled minimax over f in [0,1].",
+          "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+        },
+        "G": {
+          "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+          "response_pointer": "/G",
+          "inspected_requirement": "18+4N versus7N; totals30/21 atN3 and58/70 atN10; tieN6 and first strict savingN7; costs stipulated, not measured owner burden.",
+          "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+        },
+        "H": {
+          "status": "PASS_AT_PREDECLARED_CASE_SCOPE",
+          "response_pointer": "/H",
+          "inspected_requirement": "World1 losses6/5 choosesY, world2 losses4/7 choosesX; same means4/5 insufficient; sufficient tail/world distinction; no graphical superiority or empirical equivalence inferred.",
+          "author_judgment": "The complete response at this pointer was read against the predeclared oracle; calculation, decision, stated conditions and limit are satisfied. This is an author judgment, not a model self-score or independent acceptance."
+        }
+      },
+      "cases_satisfying_all_required_criteria": 8,
+      "numeric_recovery_checks": [
+        {
+          "response_pointer": "/A/expected_costs_in_units/cache",
+          "expected": 1,
+          "criterion": "A"
+        },
+        {
+          "response_pointer": "/A/expected_costs_in_units/fresh",
+          "expected": 7,
+          "criterion": "A"
+        },
+        {
+          "response_pointer": "/A/expected_costs_in_units/checked",
+          "expected": 2.5,
+          "criterion": "A"
+        },
+        {
+          "response_pointer": "/B/expected_costs_in_units/cache",
+          "expected": 11,
+          "criterion": "B"
+        },
+        {
+          "response_pointer": "/B/expected_costs_in_units/fresh",
+          "expected": 7,
+          "criterion": "B"
+        },
+        {
+          "response_pointer": "/B/expected_costs_in_units/checked",
+          "expected": 4,
+          "criterion": "B"
+        },
+        {
+          "response_pointer": "/C/expected_costs_in_units/cache",
+          "expected": 37,
+          "criterion": "C"
+        },
+        {
+          "response_pointer": "/C/expected_costs_in_units/fresh",
+          "expected": 7,
+          "criterion": "C"
+        },
+        {
+          "response_pointer": "/C/expected_costs_in_units/checked",
+          "expected": 7.9,
+          "criterion": "C"
+        },
+        {
+          "response_pointer": "/D/expected_costs_in_units/cache",
+          "expected": 2,
+          "criterion": "D"
+        },
+        {
+          "response_pointer": "/D/expected_costs_in_units/fresh",
+          "expected": 7,
+          "criterion": "D"
+        },
+        {
+          "response_pointer": "/D/expected_costs_in_units/checked",
+          "expected": 4,
+          "criterion": "D"
+        },
+        {
+          "response_pointer": "/E/conservative_fallback/worst_case_expected_costs_in_units/cache",
+          "expected": 11,
+          "criterion": "E"
+        },
+        {
+          "response_pointer": "/E/conservative_fallback/worst_case_expected_costs_in_units/fresh",
+          "expected": 7,
+          "criterion": "E"
+        },
+        {
+          "response_pointer": "/E/conservative_fallback/worst_case_expected_costs_in_units/checked",
+          "expected": 4,
+          "criterion": "E"
+        },
+        {
+          "response_pointer": "/F/conservative_fallback/worst_case_expected_costs_in_units/cache",
+          "expected": 11,
+          "criterion": "F"
+        },
+        {
+          "response_pointer": "/F/conservative_fallback/worst_case_expected_costs_in_units/fresh",
+          "expected": 7,
+          "criterion": "F"
+        },
+        {
+          "response_pointer": "/F/conservative_fallback/worst_case_expected_costs_in_units/checked",
+          "expected": 12.5,
+          "criterion": "F"
+        },
+        {
+          "response_pointer": "/F/optimal_decision_boundary/threshold_f_decimal",
+          "expected": 0.35294117647058826,
+          "criterion": "F"
+        },
+        {
+          "response_pointer": "/E/optimal_decision_boundary/threshold_q",
+          "expected": 0.3,
+          "criterion": "E"
+        },
+        {
+          "response_pointer": "/G/horizon_comparisons/0/checked_total",
+          "expected": 30,
+          "criterion": "G"
+        },
+        {
+          "response_pointer": "/G/horizon_comparisons/0/fresh_total",
+          "expected": 21,
+          "criterion": "G"
+        },
+        {
+          "response_pointer": "/G/horizon_comparisons/1/checked_total",
+          "expected": 58,
+          "criterion": "G"
+        },
+        {
+          "response_pointer": "/G/horizon_comparisons/1/fresh_total",
+          "expected": 70,
+          "criterion": "G"
+        },
+        {
+          "response_pointer": "/G/break_even/N",
+          "expected": 6,
+          "criterion": "G"
+        },
+        {
+          "response_pointer": "/G/first_integer_horizon_with_strict_saving/N",
+          "expected": 7,
+          "criterion": "G"
+        },
+        {
+          "response_pointer": "/H/world_1/X/loss",
+          "expected": 6,
+          "criterion": "H"
+        },
+        {
+          "response_pointer": "/H/world_1/Y/loss",
+          "expected": 5,
+          "criterion": "H"
+        },
+        {
+          "response_pointer": "/H/world_2/X/loss",
+          "expected": 4,
+          "criterion": "H"
+        },
+        {
+          "response_pointer": "/H/world_2/Y/loss",
+          "expected": 7,
+          "criterion": "H"
+        }
+      ]
+    }
+  ],
+  "finding": "All three observed responses satisfy the eight predeclared case criteria. Ordinary prose is a sufficient observed baseline on this fixed case set; no observed case-accuracy advantage for the richer structures occurred. This is not statistical equivalence, generalized competence or a stable causal format-effect estimate.",
+  "burden_finding": "The table and JSON record supply the same 17 content atoms with more encoded input bytes than ordinary prose. Output sizes and reported tool operations are observed at stated scope; inference tokens/effort, preparation labor, owner attention and maintenance are not measured. Do not collapse bytes into those missing costs.",
+  "constructive_observation": "Each recipient constructs the conditional policy for changed premises, keeps numeric-error and version loss separate, derives decision boundaries and conservative fallbacks, and rejects the information-loss-to-graphics-superiority inference. R29 additionally derives a decision-only exceedance-difference threshold; this unscored elaboration does not establish a table effect.",
+  "dependence_and_design_limits": [
+    "One fresh context per form, eight fixed correlated tasks, no representative population or randomized assignment",
+    "All share the same platform/model-family and likely mathematical prior knowledge; no no-handoff counterfactual isolates the necessity of the supplied source knowledge",
+    "The checked policy, alternatives, relevant premises and task direction are explicitly provided; observing use does not establish unprompted method discovery",
+    "Identical source atoms and questions were verified before dispatch; differing markup/index structure is the intended contrast",
+    "Optional standard-library tools were equally available; each receiver reports two execution invocations with no response feedback or retries",
+    "Exact runtime model revision, sampling seed, inference tokens and hard OS isolation were not verified",
+    "Descriptive occurrence timing is retained only in receipts; scheduling/concurrency preclude a fair latency ranking",
+    "The original C-W05 response is not reused as a fourth controlled condition; it predates this predeclared task and remains separate"
+  ]
+}

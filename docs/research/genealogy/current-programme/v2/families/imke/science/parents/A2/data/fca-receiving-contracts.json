@@ -1,0 +1,126 @@
+{
+  "schema": "IMKE.FCA.receiving.contracts.v1",
+  "evidence": [
+    "experiments/fca_basis/fixture.json",
+    "experiments/fca_basis/run_fca.py",
+    "experiments/fca_basis/results.json"
+  ],
+  "contracts": [
+    {
+      "id": "PORT-FCA-V2-BASIS",
+      "producer": "Incidence-closure extraction or accepted exploration theory over fixed M",
+      "produced_type": "BasisCertificate{vocabulary_version, universe_scope, context_version, background, rules, closure_equivalence_scope, evaluator_contract}",
+      "receiver": "Implication/closure evaluator",
+      "interpretation": "A rule X→Y holds iff every admitted object possessing X possesses Y.",
+      "operation": "For query X→Y, compute the certified evaluator's closure of X and test Y⊆closure(X).",
+      "implemented_outputs": {
+        "DG_rule_count": 3,
+        "CDUB_rule_count": 4,
+        "verified_seed_count": 16,
+        "distinct_closed_sets": 7
+      },
+      "material_consequence": "A direct basis permits one simultaneous consequence step; this fixture's separately verified compact order permits one sequential sweep. Both replace repeated incidence scans for the declared closure workload.",
+      "independent_open_premises": [
+        "External attribute meaning and population adequacy",
+        "Actual runtime/human cost",
+        "Correctness of any different evaluator or unverified order"
+      ],
+      "reverse_judgment": "A computed closure answer can refute an asserted basis certificate by disagreement with authoritative incidence, but a single query answer does not reconstruct a complete basis. No symmetric equivalence inferred."
+    },
+    {
+      "id": "PORT-MDE-FCA-V2-UPDATE",
+      "producer": "Versioned context projection/update preserving object IDs, attribute dictionary and explicit incidence status",
+      "produced_type": "ContextDelta{from_version,to_version,object_id,operation,old_row,new_row,attribute_semantics_version,provenance}",
+      "receiver": "FCA closure cache and exploration state",
+      "interpretation": "A projected row is the declared object's actual valuation; unknown cells are not false and counterexamples need observed positive antecedents plus a known negative consequent.",
+      "operation": "For an actual row addition r with unchanged meanings, update closure by C_new(X)=C_old(X)∩r when X⊆r, otherwise retain C_old(X). Invalidate accepted implications violated by r; revalidate/re-extract the affected theory and bind all results to the new version.",
+      "actual_delta": {
+        "from_version": "K1",
+        "to_version": "K2",
+        "object_id": "u_abc",
+        "operation": "add_actual_object",
+        "new_row": {
+          "a": true,
+          "b": true,
+          "c": true,
+          "d": false
+        }
+      },
+      "actual_result": "Exactly ac, bc and abc lose d from closure; abc→d invalidated; a→b and b→a survive and are complete for the explicitly eight-row K2.",
+      "independent_open_premises": [
+        "The new row is authoritative/admissible",
+        "No hidden simultaneous semantic/population edit",
+        "Surviving empirical universals beyond the declared finite universe require their own warrant"
+      ],
+      "reverse_judgment": "A real counterexample or unresolved cell can request a typed context edit or measurement, and supplies its object/attribute coordinates; it cannot validate a model transformation, establish lens laws, or authorize invented incidence."
+    },
+    {
+      "id": "PORT-FCA-GTS-V2-GUARD",
+      "producer": "The graph-state incidence context, derived from declared host predicates and the versioned score predicate",
+      "produced_type": "IntentGuard{graph_version,attribute_dictionary,intent,predicate_conjunction,finite_extent,role:precondition|terminal_goal|state_invariant}",
+      "receiver": "Typed moveMethod match precondition or finite admitted-state selector",
+      "interpretation": {
+        "Host_a_X": "host(a)=X",
+        "Host_a_Y": "host(a)=Y",
+        "Host_b_X": "host(b)=X",
+        "Host_b_Y": "host(b)=Y",
+        "ScoreZero": "named graph violation score=0"
+      },
+      "operation": "Compile intent A into conjunction over its dictionary predicates; evaluate on a candidate state or the named components of a rule match.",
+      "actual_precondition": {
+        "intent": [
+          "Host_a_X"
+        ],
+        "predicate_conjunction": "host(a)=X",
+        "admitted_states": [
+          "XX",
+          "XY"
+        ],
+        "rule": "move a from X to Y"
+      },
+      "actual_goal": {
+        "intent": [
+          "Host_a_Y",
+          "Host_b_Y"
+        ],
+        "predicate_conjunction": "host(a)=Y AND host(b)=Y",
+        "admitted_states": [
+          "YY"
+        ],
+        "G1_implies_ScoreZero": true,
+        "G2_implies_ScoreZero": false
+      },
+      "material_consequence": "Constrains the actual finite rule domain and distinguishes terminal goals from every-step invariants. Promoting ScoreZero to a hard state invariant eliminates the valid XX→YX→YY soft-detour repair.",
+      "independent_open_premises": [
+        "The declared dictionary and graph states cover the desired task",
+        "Graph invariants, termination and confluence require separate proofs",
+        "No arbitrary host predicate is expressible as a particular nested graph-condition syntax without a separate compiler"
+      ],
+      "reverse_judgment": "A graph evaluator or admissible graph transformation can supply actual incidence rows or counterexamples when this projection is declared. Graph confluence/termination alone does not validate an FCA implication or supply an expert's universal answer."
+    },
+    {
+      "id": "PORT-FCA-GTS-V2-COMPLETIONS",
+      "producer": "Three-valued graph-predicate context with ScoreZero(YY)=unknown",
+      "partial_input_scope": "A separate incomplete receiving input containing hosts and three known negative score cells; no received graph/background fact yet settles YY's score. Full graph/evaluator evidence collapses the family to its compatible completion.",
+      "produced_type": "CompletionGuardFamily{nonempty_completions,attribute_dictionary,goal,possible_extent,necessary_extent}",
+      "receiver": "Finite graph-state feasibility/goal-domain classifier",
+      "operation": "Enumerate the two admitted valuations of ScoreZero(YY); compile each goal guard and retain possibility separately from necessity.",
+      "actual_result": {
+        "completion_count": 2,
+        "possible_goal_states": [
+          "YY"
+        ],
+        "necessary_goal_states": [],
+        "Host_a_Y_and_Host_b_Y_implies_ScoreZero_possible": true,
+        "Host_a_Y_and_Host_b_Y_implies_ScoreZero_necessary": false
+      },
+      "material_consequence": "A possible endpoint cannot be asserted as a certain repair goal. In G2, the actual ScoreZero extent is empty and its FCA top closure is vacuous, not a feasibility witness.",
+      "independent_open_premises": [
+        "The completion family is nonempty and includes all admitted uncertainty",
+        "No completion probabilities are supplied",
+        "This does not construct critical pairs or certify a rewrite theorem"
+      ],
+      "reverse_judgment": "A validated graph score observation resolves this incidence cell and prunes completions; a theorem about rewriting does not by itself choose a completion."
+    }
+  ]
+}

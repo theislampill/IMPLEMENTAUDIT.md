@@ -1,0 +1,343 @@
+{
+  "status": "PASS",
+  "review_instrument_sha256": "1bcab6404e4fb568d1b37125643d289779a34590c2c1cda321138f099b1e8037",
+  "fixture_sha256": "5099581e63727f9811fcff0ec87a46f30cea5354696cee4e1280dcd1d6dfee65",
+  "adaptation": "Only ROOT and FIXTURE globals rebound in memory to the received exact author fixture; original review source and author files were not modified.",
+  "compared_fields": [
+    "id",
+    "input_sha256",
+    "assumptions",
+    "original_costs",
+    "all_costs_one_control",
+    "conclusion",
+    "limit"
+  ],
+  "matches_received_reviewer_result": true,
+  "results": {
+    "id": "D-A2-EX01",
+    "input": "A2-Conceptual-Models-Author-v1/experiments/composite/probe_inputs.json",
+    "input_sha256": "5099581e63727f9811fcff0ec87a46f30cea5354696cee4e1280dcd1d6dfee65",
+    "assumptions": {
+      "prior": "uniform over the four declared hypotheses",
+      "oracle": "deterministic, total and correct",
+      "cost_units": "stipulated units, not measured time, money or tokens",
+      "objective": "identify the hypothesis exactly",
+      "observation_costs_include": "fixture query cost only; preparation and maintenance unmeasured"
+    },
+    "original_costs": {
+      "information_gain": {
+        "mean_stipulated_cost": 10.0,
+        "worst_stipulated_cost": 10.0,
+        "all_identified": true,
+        "runs": [
+          {
+            "actual": "A_failed",
+            "retained": [
+              "A_failed"
+            ],
+            "cost": 10.0,
+            "path": [
+              "balanced_expensive",
+              "is_A"
+            ]
+          },
+          {
+            "actual": "B_failed",
+            "retained": [
+              "B_failed"
+            ],
+            "cost": 10.0,
+            "path": [
+              "balanced_expensive",
+              "is_B"
+            ]
+          },
+          {
+            "actual": "both_failed",
+            "retained": [
+              "both_failed"
+            ],
+            "cost": 10.0,
+            "path": [
+              "balanced_expensive",
+              "is_B"
+            ]
+          },
+          {
+            "actual": "healthy",
+            "retained": [
+              "healthy"
+            ],
+            "cost": 10.0,
+            "path": [
+              "balanced_expensive",
+              "is_A"
+            ]
+          }
+        ]
+      },
+      "information_gain_per_cost": {
+        "mean_stipulated_cost": 2.25,
+        "worst_stipulated_cost": 3.0,
+        "all_identified": true,
+        "runs": [
+          {
+            "actual": "A_failed",
+            "retained": [
+              "A_failed"
+            ],
+            "cost": 1.0,
+            "path": [
+              "is_A"
+            ]
+          },
+          {
+            "actual": "B_failed",
+            "retained": [
+              "B_failed"
+            ],
+            "cost": 2.0,
+            "path": [
+              "is_A",
+              "is_B"
+            ]
+          },
+          {
+            "actual": "both_failed",
+            "retained": [
+              "both_failed"
+            ],
+            "cost": 3.0,
+            "path": [
+              "is_A",
+              "is_B",
+              "is_both"
+            ]
+          },
+          {
+            "actual": "healthy",
+            "retained": [
+              "healthy"
+            ],
+            "cost": 3.0,
+            "path": [
+              "is_A",
+              "is_B",
+              "is_both"
+            ]
+          }
+        ]
+      },
+      "exact_expected_cost": {
+        "mean_stipulated_cost": 2.25,
+        "worst_stipulated_cost": 3.0,
+        "all_identified": true,
+        "runs": [
+          {
+            "actual": "A_failed",
+            "retained": [
+              "A_failed"
+            ],
+            "cost": 1.0,
+            "path": [
+              "is_A"
+            ]
+          },
+          {
+            "actual": "B_failed",
+            "retained": [
+              "B_failed"
+            ],
+            "cost": 2.0,
+            "path": [
+              "is_A",
+              "is_B"
+            ]
+          },
+          {
+            "actual": "both_failed",
+            "retained": [
+              "both_failed"
+            ],
+            "cost": 3.0,
+            "path": [
+              "is_A",
+              "is_B",
+              "is_both"
+            ]
+          },
+          {
+            "actual": "healthy",
+            "retained": [
+              "healthy"
+            ],
+            "cost": 3.0,
+            "path": [
+              "is_A",
+              "is_B",
+              "is_both"
+            ]
+          }
+        ]
+      }
+    },
+    "all_costs_one_control": {
+      "information_gain": {
+        "mean_stipulated_cost": 2.0,
+        "worst_stipulated_cost": 2.0,
+        "all_identified": true,
+        "runs": [
+          {
+            "actual": "A_failed",
+            "retained": [
+              "A_failed"
+            ],
+            "cost": 2.0,
+            "path": [
+              "balanced_expensive",
+              "is_A"
+            ]
+          },
+          {
+            "actual": "B_failed",
+            "retained": [
+              "B_failed"
+            ],
+            "cost": 2.0,
+            "path": [
+              "balanced_expensive",
+              "is_B"
+            ]
+          },
+          {
+            "actual": "both_failed",
+            "retained": [
+              "both_failed"
+            ],
+            "cost": 2.0,
+            "path": [
+              "balanced_expensive",
+              "is_B"
+            ]
+          },
+          {
+            "actual": "healthy",
+            "retained": [
+              "healthy"
+            ],
+            "cost": 2.0,
+            "path": [
+              "balanced_expensive",
+              "is_A"
+            ]
+          }
+        ]
+      },
+      "information_gain_per_cost": {
+        "mean_stipulated_cost": 2.0,
+        "worst_stipulated_cost": 2.0,
+        "all_identified": true,
+        "runs": [
+          {
+            "actual": "A_failed",
+            "retained": [
+              "A_failed"
+            ],
+            "cost": 2.0,
+            "path": [
+              "balanced_expensive",
+              "is_A"
+            ]
+          },
+          {
+            "actual": "B_failed",
+            "retained": [
+              "B_failed"
+            ],
+            "cost": 2.0,
+            "path": [
+              "balanced_expensive",
+              "is_B"
+            ]
+          },
+          {
+            "actual": "both_failed",
+            "retained": [
+              "both_failed"
+            ],
+            "cost": 2.0,
+            "path": [
+              "balanced_expensive",
+              "is_B"
+            ]
+          },
+          {
+            "actual": "healthy",
+            "retained": [
+              "healthy"
+            ],
+            "cost": 2.0,
+            "path": [
+              "balanced_expensive",
+              "is_A"
+            ]
+          }
+        ]
+      },
+      "exact_expected_cost": {
+        "mean_stipulated_cost": 2.0,
+        "worst_stipulated_cost": 2.0,
+        "all_identified": true,
+        "runs": [
+          {
+            "actual": "A_failed",
+            "retained": [
+              "A_failed"
+            ],
+            "cost": 2.0,
+            "path": [
+              "balanced_expensive",
+              "is_A"
+            ]
+          },
+          {
+            "actual": "B_failed",
+            "retained": [
+              "B_failed"
+            ],
+            "cost": 2.0,
+            "path": [
+              "balanced_expensive",
+              "is_B"
+            ]
+          },
+          {
+            "actual": "both_failed",
+            "retained": [
+              "both_failed"
+            ],
+            "cost": 2.0,
+            "path": [
+              "balanced_expensive",
+              "is_B"
+            ]
+          },
+          {
+            "actual": "healthy",
+            "retained": [
+              "healthy"
+            ],
+            "cost": 2.0,
+            "path": [
+              "balanced_expensive",
+              "is_A"
+            ]
+          }
+        ]
+      }
+    },
+    "conclusion": "The simple myopic information-gain/cost control ties exact expected-cost search on both supplied cost regimes. The author counterexample against cost-blind information gain remains valid.",
+    "limit": "No claim of general optimality for the greedy ratio, no field efficacy, no measured runtime, and no refutation of the author's expressly narrow comparison."
+  },
+  "evidence_class": "Author receiving/reproduction of reviewer finite comparator; not a new independent empirical study."
+}

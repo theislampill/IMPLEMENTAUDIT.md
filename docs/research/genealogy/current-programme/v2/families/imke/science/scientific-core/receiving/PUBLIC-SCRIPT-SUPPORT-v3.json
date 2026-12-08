@@ -1,0 +1,191 @@
+{
+  "schema": "IMKE-S-v3-public-script-support-2",
+  "role": "Author public preparation; no independent scientific acceptance",
+  "current_public_entry": {
+    "path": "methods/replay_final_receiving.py",
+    "dependencies": [
+      "corrections/v3 new finite receiving inputs/results",
+      "methods/receiving_registry.py",
+      "current global and information/model branch accounting",
+      "the current edition's full canonical native bodies"
+    ],
+    "operation": "Replay the eight affected new finite instruments in disposable copies and compare actual output bytes, then check the full explicit receiving register and its discriminators.",
+    "does_not_run": [
+      "A1/A2/A3 programmes",
+      "accepted QF02/QF03 investigations",
+      "unchanged S experiments",
+      "field trials",
+      "native implementation"
+    ],
+    "writes": "Temporary copies and an explicitly requested external receipt",
+    "status": "Prepared portable entry; final assembled edition replay must record its actual outcome separately."
+  },
+  "register": {
+    "path": "methods/receiving_registry.py",
+    "canonical_binding": "The explicit canonical_science digest of sorted id/native_locator/full_native_record values is equal across private/public editions.",
+    "source_digest_route": "receiving/PUBLIC-SOURCE-SEMANTIC-BINDINGS-v3.json",
+    "ordinary_scientific_input_bindings": "Exact current byte hashes apply only to identical delivered input/result files; no private INPUT-LOCK or transformed QF02 receipt is silently treated as current public bytes.",
+    "scientific_limit": "A consumer of explicit scientific decisions and evidence; neither successful lookup nor successful validation supplies independent scientific acceptance."
+  },
+  "historical_or_authoring_support": [
+    {
+      "paths": [
+        "methods/replay_affected.py",
+        "corrections/qf01 author generators",
+        "corrections/qf02 instruments",
+        "corrections/qf03 instruments"
+      ],
+      "scope": "Accepted v2 scientific evidence and historical/support instruments remain. This v3 public projection does not rerun closed investigations or claim every historical build path is a supported standalone public route."
+    },
+    {
+      "paths": [
+        "corrections/v3 author build_inputs, disposition builders and preparation verifiers"
+      ],
+      "scope": "These may record original author-workspace paths, private baseline receipts or source reconstruction. Their literal scientific inputs, outputs and evidence remain delivered; use the eight bounded receiving consumers for public replay."
+    }
+  ],
+  "private_custody_only": [
+    {
+      "path": "methods/receive_inputs.py",
+      "requires": "Exact complete v2 author ZIP and actual raw v2 qualification ZIP; recursively restores v1 and the original launch/native sources.",
+      "public_boundary": "Private dependencies are absent from the public edition. The utility discloses their absence rather than treating public source summaries as complete private originals."
+    },
+    {
+      "path": "verification/preservation/check_preservation.py",
+      "requires": "Exact private v2 baseline and current private dependency chain, with an optional current public counterpart.",
+      "public_boundary": "The complete private-preservation scope is not executable from public parents alone. Exact public parent and public manifest custody remain independently checkable.",
+      "path_base": "PRIVATE_AUTHOR_PACKAGE_ROOT",
+      "v4_metadata_correction": "S-V3-PUBLIC-ED01; private custody support only, no scientific scope expansion."
+    }
+  ],
+  "projection_utility": {
+    "path": "project_public.py (author preparation support)",
+    "writes": "A staged corresponding proposed-public-edition under the named private package; never modifies the private core, baseline or native parents.",
+    "requires": "An already complete private SCIENCE-MANIFEST and the exact v2 baseline/public parents.",
+    "publication": false,
+    "experiments_executed": 0
+  },
+  "finite_instrument_count": 8,
+  "finite_instruments": [
+    "corrections/v3/native/receiving.py",
+    "corrections/v3/currentness/currentness_receiving.py",
+    "corrections/v3/currentness_extension/receiving.py",
+    "corrections/v3/residual_audit/receiving.py",
+    "corrections/v3/context_view/receiving.py",
+    "corrections/v3/root/finite_ports.py",
+    "corrections/v3/root/additional_receiving.py",
+    "corrections/v3/root/qualitative_packet.py"
+  ],
+  "instrument_commands": [
+    {
+      "name": "native_receiving",
+      "instrument": "corrections/v3/native/receiving.py",
+      "input_flag": "--inputs",
+      "input": "corrections/v3/native/INPUTS.json",
+      "output_flag": "--output",
+      "output": "corrections/v3/native/RESULTS.json",
+      "execution_location": "Disposable full copy of corrections/v3; explicit paths are inside that copy."
+    },
+    {
+      "name": "currentness",
+      "instrument": "corrections/v3/currentness/currentness_receiving.py",
+      "input_flag": "--input",
+      "input": "corrections/v3/currentness/receiving-inputs.json",
+      "output_flag": "--output",
+      "output": "corrections/v3/currentness/receiving-results.json",
+      "execution_location": "Disposable full copy of corrections/v3; explicit paths are inside that copy."
+    },
+    {
+      "name": "currentness_extension",
+      "instrument": "corrections/v3/currentness_extension/receiving.py",
+      "input_flag": "--input",
+      "input": "corrections/v3/currentness_extension/INPUTS.json",
+      "output_flag": "--output",
+      "output": "corrections/v3/currentness_extension/RESULTS.json",
+      "execution_location": "Disposable full copy of corrections/v3; explicit paths are inside that copy."
+    },
+    {
+      "name": "residual_audit",
+      "instrument": "corrections/v3/residual_audit/receiving.py",
+      "input_flag": "--inputs",
+      "input": "corrections/v3/residual_audit/INPUTS.json",
+      "output_flag": "--output",
+      "output": "corrections/v3/residual_audit/RESULTS.json",
+      "execution_location": "Disposable full copy of corrections/v3; explicit paths are inside that copy."
+    },
+    {
+      "name": "context_view",
+      "instrument": "corrections/v3/context_view/receiving.py",
+      "input_flag": "--input",
+      "input": "corrections/v3/context_view/INPUTS.json",
+      "output_flag": "--output",
+      "output": "corrections/v3/context_view/RESULTS.json",
+      "execution_location": "Disposable full copy of corrections/v3; explicit paths are inside that copy."
+    },
+    {
+      "name": "finite_native_ports",
+      "instrument": "corrections/v3/root/finite_ports.py",
+      "input_flag": "--inputs",
+      "input": "corrections/v3/root/finite-port-inputs.json",
+      "output_flag": "--out",
+      "output": "corrections/v3/root/finite-port-results.json",
+      "execution_location": "Disposable full copy of corrections/v3; explicit paths are inside that copy."
+    },
+    {
+      "name": "additional_partial_ports",
+      "instrument": "corrections/v3/root/additional_receiving.py",
+      "input_flag": "--inputs",
+      "input": "corrections/v3/root/additional-inputs.json",
+      "output_flag": "--out",
+      "output": "corrections/v3/root/additional-results.json",
+      "execution_location": "Disposable full copy of corrections/v3; explicit paths are inside that copy."
+    },
+    {
+      "name": "qualitative_root_packet",
+      "instrument": "corrections/v3/root/qualitative_packet.py",
+      "input_flag": "--input",
+      "input": "corrections/v3/root/qualitative-packet-inputs.json",
+      "output_flag": "--output",
+      "output": "corrections/v3/root/qualitative-packet-results.json",
+      "execution_location": "Disposable full copy of corrections/v3; explicit paths are inside that copy."
+    }
+  ],
+  "CLI_source_inspection": {
+    "scope": "Static source inspection only; no receiving instrument, native programme or accepted scientific suite was run.",
+    "replay_entry_inspected": "work-v3/root/replay_final_receiving.py",
+    "replay_entry_sha256": "36e1ac67a1022b31698eceff1ea148442604de255897de4c6a983069125d4f06",
+    "selected_instrument_receipts": [
+      {
+        "path": "work-v3/currentness/currentness_receiving.py",
+        "sha256": "3713de7a6807c31851fdcd9448d38adf06eb1a5280861c882be27ab9f25b08f5",
+        "accepted_input_flag": "--input",
+        "accepted_output_flag": "--output",
+        "compatible_with_actual_wrapper": true
+      },
+      {
+        "path": "work-v3/currentness_extension/receiving.py",
+        "sha256": "2318e13897665b76f8ba85ca20383326441747fd4bd66754253d8df251d365e7",
+        "accepted_input_flag": "--input",
+        "accepted_output_flag": "--output",
+        "compatible_with_actual_wrapper": true
+      },
+      {
+        "path": "work-v3/context_view/receiving.py",
+        "sha256": "aed1664c0769393058543dea0cf66e9ccf5d32bb691cd6ec792f310d6f64c549",
+        "accepted_input_flag": "--input",
+        "accepted_output_flag": "--output",
+        "compatible_with_actual_wrapper": true
+      }
+    ],
+    "three_selected_CLI_mismatches": [],
+    "copy_portability": "The three selected consumers read the explicit copied input path and write the explicit copied output path. Their recorded input/instrument digests use content bytes rather than absolute pathname identity.",
+    "residual_audit_invocation_note": "The residual audit currently uses Path(__file__).resolve().parent/INPUTS.json and RESULTS.json and ignores command-line arguments. The wrapper copies that entire directory and passes exactly those same paths, so its present invocation addresses the intended copied files. This is not a claim that arbitrary --inputs/--output overrides are parsed.",
+    "final_integrated_execution_status": "NOT_RUN_BY_THIS_METADATA_INSPECTION; final private/public exact-output receiving remains a separate recorded check."
+  },
+  "guidance_alignment_note": {
+    "current_inventory": "Eight finite instruments plus the separate explicit receiving-register check.",
+    "README": "The lane README and generated public README use count-neutral replay wording; their six-count statements concern the unchanged withholding/projection routes and need no instrument-count edit.",
+    "remaining_narrative_count": "RESOLVED: PUBLIC-SOURCE-BOUNDARIES-v3.md now states eight finite instruments. The earlier six-count note was preparation history; six withholding and six projection routes remain distinct and unchanged.",
+    "historical_control_scope": "PROJECTION-CONTROL-VERIFICATION.json binds the previous support metadata used in the disposable projection control. It remains a truthful historical control, not a test of final eight-instrument execution."
+  }
+}

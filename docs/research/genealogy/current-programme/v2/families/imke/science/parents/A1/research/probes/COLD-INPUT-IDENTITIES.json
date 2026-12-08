@@ -1,0 +1,21 @@
+{
+  "protocol": "COLD-RECEIVER-PROTOCOL.md",
+  "fixed_before_receiving": true,
+  "inputs": [
+    {
+      "file": "cold-under.txt",
+      "bytes": 460,
+      "sha256": "94d5f16691b6e5baff413ba969f83e36f59988cce36c19b87ba2ebbcf142d909"
+    },
+    {
+      "file": "cold-sufficient.txt",
+      "bytes": 1058,
+      "sha256": "7ed4b9e5d06d49a00af36cdcb0716b145c71f436ed61f83f814421913b7d78bb"
+    },
+    {
+      "file": "cold-retained.txt",
+      "bytes": 20190,
+      "sha256": "4cc466ef018dc2164e3367a8ac52835f82fb9a9788831287f239ede37ee1263c"
+    }
+  ]
+}

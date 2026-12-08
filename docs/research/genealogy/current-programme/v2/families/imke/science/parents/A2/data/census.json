@@ -1,0 +1,25 @@
+{
+  "schema": "A2-census-1",
+  "counts": {
+    "sources": 78,
+    "candidates": 84,
+    "properties": 46,
+    "attributes": 58,
+    "predicates": 51,
+    "profiles": 47,
+    "branches": 45,
+    "cases": 45,
+    "open_questions": 35,
+    "historical_relations": 34,
+    "within_discipline_relations": 104,
+    "canonical_population": 46,
+    "eligible_pairs": 885,
+    "directions": 1770,
+    "blocks": 169
+  },
+  "status_counts": {
+    "MATERIAL_RELATION": 967,
+    "UNRESOLVED_AFTER_EXAMINATION": 633,
+    "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE": 170
+  }
+}

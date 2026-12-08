@@ -1,0 +1,401 @@
+{
+  "schema": "IMKE-S-v4-one-direction-before-after",
+  "subject": "IMKE-S-AUTHOR-20261207-v4",
+  "finding": "IMKE-S-V3-QF01-R",
+  "predecessor_core_manifest_sha256": "1d8f5c7d87efd85a3a3f5127c949309746ccef334e755d4a42e25ea1a7df5627",
+  "changed_direction": "A2:GTS-03>A1:DB-05",
+  "before_counts": {
+    "pairs": 5452,
+    "directions": 10904,
+    "statuses": {
+      "material": 4541,
+      "examined_unresolved": 6202,
+      "bounded_no_material": 161
+    }
+  },
+  "after_counts": {
+    "pairs": 5452,
+    "directions": 10904,
+    "statuses": {
+      "material": 4542,
+      "examined_unresolved": 6201,
+      "bounded_no_material": 161
+    }
+  },
+  "A1_A2_before": {
+    "material": 950,
+    "examined_unresolved": 2914
+  },
+  "A1_A2_after": {
+    "material": 951,
+    "examined_unresolved": 2913
+  },
+  "v3_545_gains_preserved": true,
+  "v4_material_increment": 1,
+  "before_cell": {
+    "status": "examined_unresolved",
+    "block_id": "S12-U-DB-05-GTS-R",
+    "contract_ids": []
+  },
+  "after_cell": {
+    "status": "material",
+    "block_id": "V4-M0001",
+    "contract_ids": [
+      "V4-K0001"
+    ]
+  },
+  "superseded_register_decision": {
+    "source": "A2:GTS-03",
+    "target": "A1:DB-05",
+    "direction": "A2:GTS-03>A1:DB-05",
+    "source_native_locator": "A2:data/registry.json#/properties/22",
+    "target_native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/4",
+    "source_product_ref": "corrections/v3/SOURCE-PRODUCT-INDEX.json#/sources/69",
+    "available_source_product": {
+      "native_outputs": [
+        "Conditional local certificate or unresolved/adverse status"
+      ],
+      "actual_product_index": "corrections/v3/SOURCE-PRODUCT-INDEX.json#/sources/69",
+      "inspected_acknowledgment": {
+        "native_outputs": [
+          "Conditional local certificate or unresolved/adverse status"
+        ],
+        "native_mechanism": "Retain strong joins, relevance and theorem prerequisites",
+        "actual_inventory_bindings": [
+          {
+            "inventory_id": "QF01_PRODUCER_GTS_03",
+            "source_operation": "Receive the competing irreducible endpoints of the existing nonjoinable fork.",
+            "actual_product": {
+              "source": "GX",
+              "endpoints": [
+                "GY",
+                "GZ"
+              ],
+              "supplied_nonjoinability_scope": "The declared two ground rules; both endpoints irreducible with differently typed host endpoints."
+            },
+            "native_map": "GY and GZ retain their supplied typed node identities. HasHost is the existing existential host predicate; q reads the existing host endpoint.",
+            "premises": [
+              "Use the exact received carrier, persistent identities, predicate meanings and graph version.",
+              "CMP-01 requires a nonempty carrier and total pi/q on it; independently supplied target arguments remain independently supplied.",
+              "Modeled graph witnesses do not settle an unknown empirical observation or external task adequacy."
+            ]
+          }
+        ]
+      }
+    },
+    "native_receiving_requirement": {
+      "evolved_statement": "Failure to find a tuple supports negation only under an adequate local completeness assumption. Under incomplete information, truth, falsity, possible truth and insufficient evidence are distinct.",
+      "inputs": [
+        "partial instance",
+        "query",
+        "allowed worlds/mappings",
+        "completeness claim"
+      ],
+      "outputs": [
+        "certain/possible answers",
+        "world-proposition epistemic status",
+        "separate validity status of an asserted negative-entailment warrant"
+      ],
+      "mechanism": "Attach explicit coverage/completeness assertions to query predicates and time/scope; use certain-answer reasoning where appropriate; return UNKNOWN when supplied evidence cannot decide.",
+      "native_scope": {
+        "trigger": "negative conclusions, missing values, incomplete sources or mappings",
+        "nontrigger": "no negative-entailment, incomplete-value or source-completeness claim is relied on for this use; a well-supported positive assertion need not prove unrelated corpus completeness"
+      }
+    },
+    "status": "examined_unresolved",
+    "before_cell": {
+      "status": "examined_unresolved",
+      "block_id": "S12-U-DB-05-GTS-R",
+      "contract_ids": []
+    },
+    "active_cell": {
+      "status": "examined_unresolved",
+      "block_id": "S12-U-DB-05-GTS-R",
+      "contract_ids": []
+    },
+    "audit_membership": {
+      "class_id": "A1:DB-05",
+      "path": "corrections/v3/residual_audit/GAP-CLASS-AUDIT.json",
+      "json_pointer": "/classes/20/remaining_members/6"
+    },
+    "opposite_rule": "The reversed direction has its own separate explicit decision in this register; no materiality follows from this direction alone.",
+    "scientific_decision_basis": "EXPLICIT_SCIENTIFIC_BOUNDARY",
+    "scientific_stopping_ground": {
+      "available_product_acknowledged": {
+        "native_outputs": [
+          "Conditional local certificate or unresolved/adverse status"
+        ],
+        "native_mechanism": "Retain strong joins, relevance and theorem prerequisites",
+        "actual_inventory_bindings": [
+          {
+            "inventory_id": "QF01_PRODUCER_GTS_03",
+            "source_operation": "Receive the competing irreducible endpoints of the existing nonjoinable fork.",
+            "actual_product": {
+              "source": "GX",
+              "endpoints": [
+                "GY",
+                "GZ"
+              ],
+              "supplied_nonjoinability_scope": "The declared two ground rules; both endpoints irreducible with differently typed host endpoints."
+            },
+            "native_map": "GY and GZ retain their supplied typed node identities. HasHost is the existing existential host predicate; q reads the existing host endpoint.",
+            "premises": [
+              "Use the exact received carrier, persistent identities, predicate meanings and graph version.",
+              "CMP-01 requires a nonempty carrier and total pi/q on it; independently supplied target arguments remain independently supplied.",
+              "Modeled graph witnesses do not settle an unknown empirical observation or external task adequacy."
+            ]
+          }
+        ]
+      },
+      "actual_native_role_boundary": "Design choices, graph states/rewrites, model/view versions, exact closure tables and qualitative lineage are present. For these remaining roles no same-partial-instance completion/epistemic-alternative interpretation and negative/certain query is supplied: different designs or temporally indexed states are not silently made co-possible completions of one unknown record. The actual fault alternatives, metadata ambiguity, partial incidence, f/o interpretations, empty-module countermodels and occurrence ambiguity are explicit positive exceptions. No external-world completeness is demanded for those formal partial contributions.",
+      "class_scientific_premise": "Design choices, graph states/rewrites, model/view versions, exact closure tables and qualitative lineage are present. For these remaining roles no same-partial-instance completion/epistemic-alternative interpretation and negative/certain query is supplied: different designs or temporally indexed states are not silently made co-possible completions of one unknown record. The actual fault alternatives, metadata ambiguity, partial incidence, f/o interpretations, empty-module countermodels and occurrence ambiguity are explicit positive exceptions. No external-world completeness is demanded for those formal partial contributions.",
+      "specific_separate_assessment": null,
+      "scope": "This is the inspected existing source-product/native-duty boundary. It is not proof that no future interpreted partial operation can be supplied, and absence from a positive dictionary supplies none of its premises."
+    },
+    "evidence": "corrections/v3/residual_audit/GAP-CLASS-AUDIT.json#/classes/20/remaining_members/6",
+    "independent_reverse_scope": null,
+    "reentry": "Change the actual source product or supply the named independent interpretation/criterion/operation and evaluate its consequence. Missing registry membership must be resolved as an incomplete assessment, never as source absence.",
+    "opposite_record": "corrections/v3/CAUSAL-RECEIVING-REGISTER.json#/directions/947"
+  },
+  "superseded_class_member": {
+    "source": "A2:GTS-03",
+    "target": "A1:DB-05",
+    "direction": "A2:GTS-03>A1:DB-05",
+    "pair_id": "A1:DB-05|A2:GTS-03",
+    "orientation": "reverse",
+    "v2_status": "examined_unresolved",
+    "v2_contract_ids": [],
+    "v2_block_id": "S12-U-DB-05-GTS-R",
+    "source_role_ref": "SOURCE-ROLE-INDEX.json#/sources/A2:GTS-03",
+    "native_target_ref": "INPUTS.json#/native_records/A1:DB-05",
+    "disposition": "examined_unresolved",
+    "acknowledged_available_product": {
+      "native_outputs": [
+        "Conditional local certificate or unresolved/adverse status"
+      ],
+      "native_mechanism": "Retain strong joins, relevance and theorem prerequisites",
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_GTS_03",
+          "source_operation": "Receive the competing irreducible endpoints of the existing nonjoinable fork.",
+          "actual_product": {
+            "source": "GX",
+            "endpoints": [
+              "GY",
+              "GZ"
+            ],
+            "supplied_nonjoinability_scope": "The declared two ground rules; both endpoints irreducible with differently typed host endpoints."
+          },
+          "native_map": "GY and GZ retain their supplied typed node identities. HasHost is the existing existential host predicate; q reads the existing host endpoint.",
+          "premises": [
+            "Use the exact received carrier, persistent identities, predicate meanings and graph version.",
+            "CMP-01 requires a nonempty carrier and total pi/q on it; independently supplied target arguments remain independently supplied.",
+            "Modeled graph witnesses do not settle an unknown empirical observation or external task adequacy."
+          ]
+        }
+      ]
+    },
+    "native_receiving_requirement": {
+      "inputs": [
+        "partial instance",
+        "query",
+        "allowed worlds/mappings",
+        "completeness claim"
+      ],
+      "outputs": [
+        "certain/possible answers",
+        "world-proposition epistemic status",
+        "separate validity status of an asserted negative-entailment warrant"
+      ],
+      "constructive_mechanism": "Attach explicit coverage/completeness assertions to query predicates and time/scope; use certain-answer reasoning where appropriate; return UNKNOWN when supplied evidence cannot decide.",
+      "evolved_statement": "Failure to find a tuple supports negation only under an adequate local completeness assumption. Under incomplete information, truth, falsity, possible truth and insufficient evidence are distinct."
+    },
+    "actual_role_boundary": "Design choices, graph states/rewrites, model/view versions, exact closure tables and qualitative lineage are present. For these remaining roles no same-partial-instance completion/epistemic-alternative interpretation and negative/certain query is supplied: different designs or temporally indexed states are not silently made co-possible completions of one unknown record. The actual fault alternatives, metadata ambiguity, partial incidence, f/o interpretations, empty-module countermodels and occurrence ambiguity are explicit positive exceptions. No external-world completeness is demanded for those formal partial contributions.",
+    "source_role_scope": "This exact source role and its literal hash-bound operands; no claim that the source lacks all potentially useful products.",
+    "independent_reverse_scope": null,
+    "decision_basis_kind": "ACTUAL_SOURCE_ROLE_VERSUS_NATIVE_OPERATION_REVIEW",
+    "reopen_condition": "A newly supplied distinct criterion, mapped instance, candidate or performed operation changes this specific source-role boundary. A new member or changed input hash is an error pending review, never an automatic U.",
+    "review_id": "V3A-U0503",
+    "class_id": "A1:DB-05",
+    "source_native_fingerprint": "82bee5e589a5ca2e0f349dc237254b63d2c9b759750a776841eae7b7215b4ca7",
+    "source_role_fingerprint": "098120660777928cb52a6d4ee4b0cb89dc3236428281d69801971d43f6afbc37",
+    "target_native_fingerprint": "ea43c56f5b676654fe24228a49ca0f6d8386dc449c17df86ae6bd13e4c331074",
+    "explicit_review_receipt": {
+      "path": "REVIEWED-NEGATIVE-MEMBERS.json",
+      "sha256": "7c141a24321d0dab8bc0e4b7f7e3a819b9d96ed45575a5690cc64acd89086072",
+      "review_id": "V3A-U0503"
+    }
+  },
+  "superseded_negative_member": {
+    "source": "A2:GTS-03",
+    "target": "A1:DB-05",
+    "direction": "A2:GTS-03>A1:DB-05",
+    "pair_id": "A1:DB-05|A2:GTS-03",
+    "orientation": "reverse",
+    "v2_status": "examined_unresolved",
+    "v2_contract_ids": [],
+    "v2_block_id": "S12-U-DB-05-GTS-R",
+    "source_role_ref": "SOURCE-ROLE-INDEX.json#/sources/A2:GTS-03",
+    "native_target_ref": "INPUTS.json#/native_records/A1:DB-05",
+    "disposition": "examined_unresolved",
+    "acknowledged_available_product": {
+      "native_outputs": [
+        "Conditional local certificate or unresolved/adverse status"
+      ],
+      "native_mechanism": "Retain strong joins, relevance and theorem prerequisites",
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_GTS_03",
+          "source_operation": "Receive the competing irreducible endpoints of the existing nonjoinable fork.",
+          "actual_product": {
+            "source": "GX",
+            "endpoints": [
+              "GY",
+              "GZ"
+            ],
+            "supplied_nonjoinability_scope": "The declared two ground rules; both endpoints irreducible with differently typed host endpoints."
+          },
+          "native_map": "GY and GZ retain their supplied typed node identities. HasHost is the existing existential host predicate; q reads the existing host endpoint.",
+          "premises": [
+            "Use the exact received carrier, persistent identities, predicate meanings and graph version.",
+            "CMP-01 requires a nonempty carrier and total pi/q on it; independently supplied target arguments remain independently supplied.",
+            "Modeled graph witnesses do not settle an unknown empirical observation or external task adequacy."
+          ]
+        }
+      ]
+    },
+    "native_receiving_requirement": {
+      "inputs": [
+        "partial instance",
+        "query",
+        "allowed worlds/mappings",
+        "completeness claim"
+      ],
+      "outputs": [
+        "certain/possible answers",
+        "world-proposition epistemic status",
+        "separate validity status of an asserted negative-entailment warrant"
+      ],
+      "constructive_mechanism": "Attach explicit coverage/completeness assertions to query predicates and time/scope; use certain-answer reasoning where appropriate; return UNKNOWN when supplied evidence cannot decide.",
+      "evolved_statement": "Failure to find a tuple supports negation only under an adequate local completeness assumption. Under incomplete information, truth, falsity, possible truth and insufficient evidence are distinct."
+    },
+    "actual_role_boundary": "Design choices, graph states/rewrites, model/view versions, exact closure tables and qualitative lineage are present. For these remaining roles no same-partial-instance completion/epistemic-alternative interpretation and negative/certain query is supplied: different designs or temporally indexed states are not silently made co-possible completions of one unknown record. The actual fault alternatives, metadata ambiguity, partial incidence, f/o interpretations, empty-module countermodels and occurrence ambiguity are explicit positive exceptions. No external-world completeness is demanded for those formal partial contributions.",
+    "source_role_scope": "This exact source role and its literal hash-bound operands; no claim that the source lacks all potentially useful products.",
+    "independent_reverse_scope": null,
+    "decision_basis_kind": "ACTUAL_SOURCE_ROLE_VERSUS_NATIVE_OPERATION_REVIEW",
+    "reopen_condition": "A newly supplied distinct criterion, mapped instance, candidate or performed operation changes this specific source-role boundary. A new member or changed input hash is an error pending review, never an automatic U.",
+    "review_id": "V3A-U0503",
+    "class_id": "A1:DB-05",
+    "source_native_fingerprint": "82bee5e589a5ca2e0f349dc237254b63d2c9b759750a776841eae7b7215b4ca7",
+    "source_role_fingerprint": "098120660777928cb52a6d4ee4b0cb89dc3236428281d69801971d43f6afbc37",
+    "target_native_fingerprint": "ea43c56f5b676654fe24228a49ca0f6d8386dc449c17df86ae6bd13e4c331074"
+  },
+  "independent_reverse": {
+    "direction": "A1:DB-05>A2:GTS-03",
+    "status": "examined_unresolved",
+    "record_semantic_sha256": "605ae9a098e7a8941ea96d35f660e4813582d05b624fd146e5ef398b01ee1129",
+    "current_ref": "corrections/v3/CAUSAL-RECEIVING-REGISTER.json#/directions/947",
+    "unchanged": true
+  },
+  "preserved_seventeen_neighboring_boundaries": [
+    {
+      "direction": "A2:CMP-03>A1:DB-05",
+      "review_id": "V3A-U0497",
+      "scientific_record_sha256": "25f16ed81caa49274a34f0670b7835bf65e881a58f6ec88d94150ffbdf61e416"
+    },
+    {
+      "direction": "A2:CMP-04>A1:DB-05",
+      "review_id": "V3A-U0498",
+      "scientific_record_sha256": "d66045436db20311ca88b8fd35e8632fbd38baf64a1663c6af7059ba8097d876"
+    },
+    {
+      "direction": "A2:CMP-05>A1:DB-05",
+      "review_id": "V3A-U0499",
+      "scientific_record_sha256": "35976dc335ddf419e04c52d46737ef3abce415f40f734e07954b511b43aa5b66"
+    },
+    {
+      "direction": "A2:FCA-06>A1:DB-05",
+      "review_id": "V3A-U0500",
+      "scientific_record_sha256": "6064c2910bfbce4192897be5b7876edafc8252532917daa039220a5fe65f2659"
+    },
+    {
+      "direction": "A2:GTS-01>A1:DB-05",
+      "review_id": "V3A-U0501",
+      "scientific_record_sha256": "e1f7f69f76022721a61212ad03aa1dbc74d2ad07c9a199a68754865b3f36f898"
+    },
+    {
+      "direction": "A2:GTS-02>A1:DB-05",
+      "review_id": "V3A-U0502",
+      "scientific_record_sha256": "370c1a0a5757236195013fd6c050faf2f328c28daca922db3c55c11c61866412"
+    },
+    {
+      "direction": "A2:GTS-04>A1:DB-05",
+      "review_id": "V3A-U0504",
+      "scientific_record_sha256": "abfce9510afbd4e835c4f1b1cce71e114fb029569a3e2d7a26842b5287276513"
+    },
+    {
+      "direction": "A2:GTS-05>A1:DB-05",
+      "review_id": "V3A-U0505",
+      "scientific_record_sha256": "9b570f9fe8ab2f1c1496092af5b02a60dd02e01e148632e641b37c81703b7645"
+    },
+    {
+      "direction": "A2:GTS-06>A1:DB-05",
+      "review_id": "V3A-U0506",
+      "scientific_record_sha256": "d2148b855c2670d448847a56ee1b2ce278a0af2dd104c57d6b1f84cdb76fa945"
+    },
+    {
+      "direction": "A2:GTS-07>A1:DB-05",
+      "review_id": "V3A-U0507",
+      "scientific_record_sha256": "03f36a7faddc6164805ce7499bb3a9b8fad85efb96bbae957253a51c77318131"
+    },
+    {
+      "direction": "A2:MDE-03>A1:DB-05",
+      "review_id": "V3A-U0508",
+      "scientific_record_sha256": "900a83179978f2d765631f3c8608076ba7d0b1252c5379bc3cf789debb2d1064"
+    },
+    {
+      "direction": "A2:MDE-04>A1:DB-05",
+      "review_id": "V3A-U0509",
+      "scientific_record_sha256": "0bd190c6822c04a73acc13ef49f467733bfbfd3534b902529fa829920fef16b6"
+    },
+    {
+      "direction": "A2:MDE-05>A1:DB-05",
+      "review_id": "V3A-U0510",
+      "scientific_record_sha256": "62081b61c7d1619949870b86e372ccaf953ee335c8695b046182ea1179ac6a8b"
+    },
+    {
+      "direction": "A2:MDE-06>A1:DB-05",
+      "review_id": "V3A-U0511",
+      "scientific_record_sha256": "b4b0ceb61e2eba58db373a77b63db83d95320d45a2c877dff0960240fb9b4595"
+    },
+    {
+      "direction": "A2:MDE-07>A1:DB-05",
+      "review_id": "V3A-U0512",
+      "scientific_record_sha256": "fe6003c296e2c743850d65747c094e28be6b695c8b11e2ab61aa5ec2f4f33493"
+    },
+    {
+      "direction": "A2:ONT-06>A1:DB-05",
+      "review_id": "V3A-U0513",
+      "scientific_record_sha256": "2913422ba1144bbd3406ef9fbc2fd605f507512e4e6e606377d26112259b981a"
+    },
+    {
+      "direction": "A2:ONT-07>A1:DB-05",
+      "review_id": "V3A-U0514",
+      "scientific_record_sha256": "1df7967687b89f90bd32c118215935fc0441019729470f2148366ffc3b789e2a"
+    }
+  ],
+  "source_result": {
+    "path": "corrections/v3/currentness/receiving-results.json",
+    "sha256": "a319910470c1560b9aa86f371abfb6fc3566f1b97edb6cdc5f105c019215e329",
+    "json_pointer": "/directions/A2:GTS-03"
+  },
+  "extension_result": {
+    "path": "corrections/v3/currentness_extension/RESULTS.json",
+    "sha256": "f755576f35d24a1a73a99e17e557d518e5595cb2d17d89fcb264a18b631db40e"
+  },
+  "source_result_and_extension_bytes_unchanged": true,
+  "scope": "One existing partial receiving is admitted. A single explicit false premise is corrected; the accepted classifier is not redesigned. Historical false statements below are evidence of the correction, not current stopping grounds.",
+  "new_experiments": 0,
+  "broader_population_reassessment": false,
+  "scientific_acceptance": false
+}

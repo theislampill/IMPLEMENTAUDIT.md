@@ -1,0 +1,89 @@
+{
+  "scope": "Private scientific B1/B2/B3/D intake; no native owner, mandatory software or engineering acceptance assigned",
+  "opportunities": [
+    {
+      "id": "IK-O01",
+      "receivers": [
+        "B1",
+        "B3"
+      ],
+      "science": [
+        "S-IK-X01",
+        "A1:DB-04",
+        "A1:IR-05",
+        "A1:AR-03",
+        "A3:KM-P11"
+      ],
+      "opportunity": "Interpret selected experience with its true evaluation unit, selection process and dependence; recover missing counterevidence when it can change the named lesson.",
+      "independent_premises": [
+        "Actual corpus boundary and recoverable records",
+        "Correct unit or weighting interpretation",
+        "Warranted outcomes and criterion",
+        "Consumer and costs"
+      ],
+      "cheap_alternative": "One complete relation table and direct counting",
+      "discriminator": "Compare complete, selected, duplicated and correctly weighted/identified evidence under one unchanged question",
+      "unresolved": "Native utility, corpus ascertainment cost and deployed comparison."
+    },
+    {
+      "id": "IK-O02",
+      "receivers": [
+        "B1",
+        "B3"
+      ],
+      "science": [
+        "S-IK-X02",
+        "A1:CI-02",
+        "A1:CI-03",
+        "A3:KM-P04",
+        "A3:C-P02"
+      ],
+      "opportunity": "Use the changed receiving question to identify which particular distinction must be reopened; keep the original history and old answer.",
+      "independent_premises": [
+        "Explicit new question and carrier",
+        "Actual source path and interpretation",
+        "Available decoder or receiving operation"
+      ],
+      "cheap_alternative": "Retain the needed field initially or read the full source",
+      "discriminator": "Projection collision, correct refinement, irrelevant refinement and nontrigger fiber",
+      "unresolved": "Actual receiving success and all-in advantage."
+    },
+    {
+      "id": "IK-O03",
+      "receivers": [
+        "B1",
+        "B2",
+        "B3"
+      ],
+      "science": [
+        "A1:DB-07",
+        "A1:DB-15",
+        "A1:CI-04",
+        "A3:DSR-P03",
+        "A3:C-P01"
+      ],
+      "opportunity": "Preserve source/event/evaluator identity, context and evidence type at a material cross-lineage handoff.",
+      "independent_premises": [
+        "An actual map among the specific carriers",
+        "Independent current-applicability or truth evidence",
+        "Legal/acceptable action predicates if invoked"
+      ],
+      "cheap_alternative": "Short source-linked conditional note with a direct check",
+      "discriminator": "Unsupported-extension and same-root controls",
+      "unresolved": "No automatic identity between episodes, model worlds, repair graphs or fault hypotheses."
+    }
+  ],
+  "deliveries": {
+    "SCI": "Root prepares the complete public S scientific edition and meaning correspondence; raw/private/source-derived evidence distinctions persist.",
+    "DOC": "Explain inherited foundations and new scoped constructions with source genealogy; keep proposed scientific opportunities separate from delivered native behavior.",
+    "OPERATIVE": "Carry the concrete input/output operations, independent premises, costs, adequate controls and reopen triggers into later formulation."
+  },
+  "program_boundaries": "Three RLGWOs and four accepting scopes. S separately carried by L3. Later B1–B3 formulation, C1–C3 implementation/qualification and final D responsibilities remain. Two A2 editorial residues are later authorized publication matters.",
+  "focused_v2_receiving": {
+    "finding": "QF02",
+    "current_science": "corrections/qf02/REPORT.md",
+    "current_counts": "2,672 material /681 unresolved /7 bounded no-material",
+    "original_validation_scope": "Any preceding validation/output fields refer to their original v1 payload and are reusable only for unchanged evidence. Final v2 checks are outside the scientific core in verification/.",
+    "terminal_acceptance": false
+  }
+}

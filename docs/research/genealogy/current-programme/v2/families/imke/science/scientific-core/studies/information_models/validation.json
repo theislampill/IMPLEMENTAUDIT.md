@@ -1,0 +1,23 @@
+{
+  "result": "PASS",
+  "errors": [],
+  "checks": [
+    "Exact 42×46 pair identity and 3,864 separate directions",
+    "Every cell resolves to one explicit block membership with matching status",
+    "Every material contract carries the member and per-source/per-target receiving semantics",
+    "Every unresolved member carries an individual actual-port challenge and reentry gap",
+    "All read receipts have current source file hashes"
+  ],
+  "status_counts": {
+    "examined_unresolved": 3564,
+    "material": 300
+  },
+  "scientific_limit": "Structural/accounting validation checks reference integrity, not correctness of every scientific judgment or independent acceptance.",
+  "focused_v2_receiving": {
+    "finding": "QF01",
+    "current_science": "corrections/qf01/REPORT.md",
+    "current_counts": "405 material /3,459 unresolved",
+    "original_validation_scope": "Any preceding validation/output fields refer to their original v1 payload and are reusable only for unchanged evidence. Final v2 checks are outside the scientific core in verification/.",
+    "terminal_acceptance": false
+  }
+}

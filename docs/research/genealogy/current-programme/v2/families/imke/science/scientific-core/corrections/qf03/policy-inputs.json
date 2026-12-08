@@ -1,0 +1,113 @@
+{
+  "schema": "QF03-explicit-new-S-receiving-inputs-v2",
+  "source_receipt": "baseline-receipt.json",
+  "inherited_model_parameters": {
+    "fast_time": "1",
+    "careful_time": "8",
+    "routing_per_task": "0.2",
+    "routing_setup": "65",
+    "fast_routine_error": "0.01",
+    "fast_ambiguous_error": "0.40",
+    "careful_routine_error": "0.001",
+    "careful_ambiguous_error": "0.02"
+  },
+  "parameter_source": "A3 cases.json DSR-W01/W05 premises and analytical_probe.py run(); decimals are stipulated exact model inputs, not measured probabilities. W10 uniform-fast cost 10 is n*1 under the same inherited model.",
+  "supplied_workloads": [
+    {
+      "version": "W100",
+      "n": 100,
+      "routine": 90,
+      "ambiguous": 10,
+      "source": "W01_routing"
+    },
+    {
+      "version": "W10",
+      "n": 10,
+      "routine": 9,
+      "ambiguous": 1,
+      "source": "W05_cost_nontrigger"
+    }
+  ],
+  "attribute_dictionary": {
+    "time_ok": {
+      "meaning": "supplied total processing plus routing setup cost <= 300 in arbitrary comparable time/resource units",
+      "maximum": "300"
+    },
+    "expected_miss_rate_ok": {
+      "meaning": "stipulated expected misses / workload n <= .02",
+      "maximum": "0.02",
+      "normalization": "2/100 = .2/10 = .02; this is expectation, not each-run error or safety assurance"
+    }
+  },
+  "new_S_receiving_tasks": [
+    "Versioned crisp incidence derived from the three inherited policy outcomes",
+    "Unaccepted implication challenged by an already supplied policy counterexample",
+    "Scale/view sufficiency for modeled feasibility",
+    "Finite policy-choice model and equal-information direct-table comparator",
+    "One fixed parameterized policy across the two supplied modeled workloads, preserving identical policy meaning",
+    "Optional perfect workload observation with independently supplied/unknown prior p and full cost c",
+    "Explicit modeled context transition W100 to W10 with affected closure/current-choice results"
+  ],
+  "identity_map": "uniform_fast, uniform_careful, typed_routing are literal inherited policy configurations; W100/W10 are source workload specifications. No identification with XX/XY/GX/GY/GZ, fault sets, ontology axioms or graph matches.",
+  "frozen_A3_observations": {
+    "W01_routing": {
+      "conclusion": "Typed composition is feasible in this model; both uniform policies and enumerated type-blind expected mixtures are infeasible.",
+      "feasible_type_blind_mixtures": [],
+      "max_ambiguous_false_negative_rate_for_error_constraint": 0.23684210526315788,
+      "policies": [
+        {
+          "expected_misses": 4.9,
+          "feasible": false,
+          "meets_misses_le_2": false,
+          "meets_time_le_300": true,
+          "name": "uniform_fast",
+          "total_time_units": 100.0
+        },
+        {
+          "expected_misses": 0.29000000000000004,
+          "feasible": false,
+          "meets_misses_le_2": true,
+          "meets_time_le_300": false,
+          "name": "uniform_careful",
+          "total_time_units": 800.0
+        },
+        {
+          "expected_misses": 1.1,
+          "feasible": true,
+          "meets_misses_le_2": true,
+          "meets_time_le_300": true,
+          "name": "typed_routing",
+          "total_time_units": 255.0
+        }
+      ],
+      "premises": {
+        "ambiguous": 10,
+        "classification": "perfect type recognition in primary witness; labels available to all policies, but uniform/type-blind policies do not use them",
+        "constraints": {
+          "maximum_expected_misses": 2,
+          "maximum_total_time": 300
+        },
+        "error_rates": "stipulated expected errors, not measured probabilities",
+        "per_item_routing_cost": 0.2,
+        "routine": 90,
+        "setup_cost": 65.0,
+        "task_count": 100,
+        "time_units": "arbitrary comparable processing-resource units"
+      },
+      "type_blind_mixture_count": 101
+    },
+    "W05_cost_nontrigger": {
+      "break_even_task_count": 10.655737704918034,
+      "careful_cost": 80.0,
+      "careful_expected_misses": 0.029,
+      "conclusion": "For this small workload and the same 2-percent expected-error ceiling, careful processing is cheaper and more accurate than routing; both are feasible, while uniform fast exceeds the error limit.",
+      "fast_expected_misses": 0.49,
+      "maximum_expected_misses": 0.2,
+      "maximum_total_time": 300,
+      "routed_cost": 84.0,
+      "routed_expected_misses": 0.11,
+      "task_count": 10
+    }
+  },
+  "evidence_ceiling": "No new source observation, oracle acquisition, classifier test, native execution, global policy search or field measurement. New S receiving operations only."
+}

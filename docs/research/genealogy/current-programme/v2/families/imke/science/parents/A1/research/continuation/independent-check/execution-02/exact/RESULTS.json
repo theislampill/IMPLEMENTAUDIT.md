@@ -1,0 +1,932 @@
+{
+  "investigation_id": "A1-W02-FINITE-INQUIRY",
+  "evidence_kind": "EXECUTED_EXACT_ANALYTICAL_CONSTRUCTION_NOT_EMPIRICAL",
+  "inputs_sha256": "a6b4a9c24949852ccfa7063528c962dc4f6679d6a485ae3249c5c79c2be9dc76",
+  "script_sha256": "b72247d25dc5bdf19e0751123a89bc539966a7554b73dc8695ce7f94171b7385",
+  "arithmetic": "fractions.Fraction; all displayed quantities exact",
+  "cases": [
+    {
+      "id": "INQ-BASE",
+      "change": "Baseline finite model",
+      "parameters": {
+        "prior_bad": "1/4",
+        "read_cost": "2/5",
+        "target_cost": "6/5",
+        "resolve_good": "3/5",
+        "resolve_bad": "3/5",
+        "setup_cost": "0"
+      },
+      "baseline_stop_value": "6",
+      "baseline_terminal_actions": [
+        "B"
+      ],
+      "perfect_information_gain": "3",
+      "backward_induction": {
+        "best_value": "203/25",
+        "best_choices": [
+          "D"
+        ],
+        "options": {
+          "STOP": {
+            "value": "6",
+            "terminal_actions": [
+              "B"
+            ]
+          },
+          "D": {
+            "value": "203/25",
+            "branches": [
+              {
+                "observation": "good",
+                "probability": "9/20",
+                "posterior_bad": "0",
+                "next_choices": [
+                  "STOP"
+                ],
+                "next_value": "10",
+                "stop_actions": [
+                  "A"
+                ]
+              },
+              {
+                "observation": "bad",
+                "probability": "3/20",
+                "posterior_bad": "1",
+                "next_choices": [
+                  "STOP"
+                ],
+                "next_value": "6",
+                "stop_actions": [
+                  "B"
+                ]
+              },
+              {
+                "observation": "null",
+                "probability": "2/5",
+                "posterior_bad": "1/4",
+                "next_choices": [
+                  "T"
+                ],
+                "next_value": "39/5",
+                "stop_actions": [
+                  "B"
+                ]
+              }
+            ]
+          },
+          "T": {
+            "value": "39/5",
+            "branches": [
+              {
+                "observation": "good",
+                "probability": "3/4",
+                "posterior_bad": "0",
+                "next_choices": [
+                  "STOP"
+                ],
+                "next_value": "10",
+                "stop_actions": [
+                  "A"
+                ]
+              },
+              {
+                "observation": "bad",
+                "probability": "1/4",
+                "posterior_bad": "1",
+                "next_choices": [
+                  "STOP"
+                ],
+                "next_value": "6",
+                "stop_actions": [
+                  "B"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "competent_cheap_table": {
+        "values": {
+          "STOP": "6",
+          "D": "203/25",
+          "T": "39/5"
+        },
+        "best_value": "203/25",
+        "best_choices": [
+          "D"
+        ],
+        "read_branches": [
+          {
+            "observation": "good",
+            "next_choices": [
+              "STOP"
+            ]
+          },
+          {
+            "observation": "bad",
+            "next_choices": [
+              "STOP"
+            ]
+          },
+          {
+            "observation": "null",
+            "next_choices": [
+              "T"
+            ]
+          }
+        ]
+      },
+      "table_matches_finite_policy_result": true,
+      "one_step_control": {
+        "values": {
+          "STOP": "6",
+          "D": "37/5",
+          "T": "39/5"
+        },
+        "best_choices": [
+          "T"
+        ]
+      },
+      "incremental_best_net_value": "53/25",
+      "state_independent_closed_form": {
+        "status": "APPLICABLE",
+        "incremental_values": {
+          "STOP": "0",
+          "T": "9/5",
+          "D": "53/25"
+        }
+      }
+    },
+    {
+      "id": "INQ-DIRECT",
+      "change": "Targeted inquiry costs 4",
+      "parameters": {
+        "prior_bad": "1/4",
+        "read_cost": "2/5",
+        "target_cost": "4",
+        "resolve_good": "3/5",
+        "resolve_bad": "3/5",
+        "setup_cost": "0"
+      },
+      "baseline_stop_value": "6",
+      "baseline_terminal_actions": [
+        "B"
+      ],
+      "perfect_information_gain": "3",
+      "backward_induction": {
+        "best_value": "37/5",
+        "best_choices": [
+          "D"
+        ],
+        "options": {
+          "STOP": {
+            "value": "6",
+            "terminal_actions": [
+              "B"
+            ]
+          },
+          "D": {
+            "value": "37/5",
+            "branches": [
+              {
+                "observation": "good",
+                "probability": "9/20",
+                "posterior_bad": "0",
+                "next_choices": [
+                  "STOP"
+                ],
+                "next_value": "10",
+                "stop_actions": [
+                  "A"
+                ]
+              },
+              {
+                "observation": "bad",
+                "probability": "3/20",
+                "posterior_bad": "1",
+                "next_choices": [
+                  "STOP"
+                ],
+                "next_value": "6",
+                "stop_actions": [
+                  "B"
+                ]
+              },
+              {
+                "observation": "null",
+                "probability": "2/5",
+                "posterior_bad": "1/4",
+                "next_choices": [
+                  "STOP"
+                ],
+                "next_value": "6",
+                "stop_actions": [
+                  "B"
+                ]
+              }
+            ]
+          },
+          "T": {
+            "value": "5",
+            "branches": [
+              {
+                "observation": "good",
+                "probability": "3/4",
+                "posterior_bad": "0",
+                "next_choices": [
+                  "STOP"
+                ],
+                "next_value": "10",
+                "stop_actions": [
+                  "A"
+                ]
+              },
+              {
+                "observation": "bad",
+                "probability": "1/4",
+                "posterior_bad": "1",
+                "next_choices": [
+                  "STOP"
+                ],
+                "next_value": "6",
+                "stop_actions": [
+                  "B"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "competent_cheap_table": {
+        "values": {
+          "STOP": "6",
+          "D": "37/5",
+          "T": "5"
+        },
+        "best_value": "37/5",
+        "best_choices": [
+          "D"
+        ],
+        "read_branches": [
+          {
+            "observation": "good",
+            "next_choices": [
+              "STOP"
+            ]
+          },
+          {
+            "observation": "bad",
+            "next_choices": [
+              "STOP"
+            ]
+          },
+          {
+            "observation": "null",
+            "next_choices": [
+              "STOP"
+            ]
+          }
+        ]
+      },
+      "table_matches_finite_policy_result": true,
+      "one_step_control": {
+        "values": {
+          "STOP": "6",
+          "D": "37/5",
+          "T": "5"
+        },
+        "best_choices": [
+          "D"
+        ]
+      },
+      "incremental_best_net_value": "7/5",
+      "state_independent_closed_form": {
+        "status": "APPLICABLE",
+        "incremental_values": {
+          "STOP": "0",
+          "T": "-1",
+          "D": "7/5"
+        }
+      }
+    },
+    {
+      "id": "INQ-STOP",
+      "change": "Prior unsuitable probability is 49/50",
+      "parameters": {
+        "prior_bad": "49/50",
+        "read_cost": "2/5",
+        "target_cost": "6/5",
+        "resolve_good": "3/5",
+        "resolve_bad": "3/5",
+        "setup_cost": "0"
+      },
+      "baseline_stop_value": "6",
+      "baseline_terminal_actions": [
+        "B"
+      ],
+      "perfect_information_gain": "2/25",
+      "backward_induction": {
+        "best_value": "6",
+        "best_choices": [
+          "STOP"
+        ],
+        "options": {
+          "STOP": {
+            "value": "6",
+            "terminal_actions": [
+              "B"
+            ]
+          },
+          "D": {
+            "value": "706/125",
+            "branches": [
+              {
+                "observation": "good",
+                "probability": "3/250",
+                "posterior_bad": "0",
+                "next_choices": [
+                  "STOP"
+                ],
+                "next_value": "10",
+                "stop_actions": [
+                  "A"
+                ]
+              },
+              {
+                "observation": "bad",
+                "probability": "147/250",
+                "posterior_bad": "1",
+                "next_choices": [
+                  "STOP"
+                ],
+                "next_value": "6",
+                "stop_actions": [
+                  "B"
+                ]
+              },
+              {
+                "observation": "null",
+                "probability": "2/5",
+                "posterior_bad": "49/50",
+                "next_choices": [
+                  "STOP"
+                ],
+                "next_value": "6",
+                "stop_actions": [
+                  "B"
+                ]
+              }
+            ]
+          },
+          "T": {
+            "value": "122/25",
+            "branches": [
+              {
+                "observation": "good",
+                "probability": "1/50",
+                "posterior_bad": "0",
+                "next_choices": [
+                  "STOP"
+                ],
+                "next_value": "10",
+                "stop_actions": [
+                  "A"
+                ]
+              },
+              {
+                "observation": "bad",
+                "probability": "49/50",
+                "posterior_bad": "1",
+                "next_choices": [
+                  "STOP"
+                ],
+                "next_value": "6",
+                "stop_actions": [
+                  "B"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "competent_cheap_table": {
+        "values": {
+          "STOP": "6",
+          "D": "706/125",
+          "T": "122/25"
+        },
+        "best_value": "6",
+        "best_choices": [
+          "STOP"
+        ],
+        "read_branches": [
+          {
+            "observation": "good",
+            "next_choices": [
+              "STOP"
+            ]
+          },
+          {
+            "observation": "bad",
+            "next_choices": [
+              "STOP"
+            ]
+          },
+          {
+            "observation": "null",
+            "next_choices": [
+              "STOP"
+            ]
+          }
+        ]
+      },
+      "table_matches_finite_policy_result": true,
+      "one_step_control": {
+        "values": {
+          "STOP": "6",
+          "D": "706/125",
+          "T": "122/25"
+        },
+        "best_choices": [
+          "STOP"
+        ]
+      },
+      "incremental_best_net_value": "0",
+      "state_independent_closed_form": {
+        "status": "APPLICABLE",
+        "incremental_values": {
+          "STOP": "0",
+          "T": "-28/25",
+          "D": "-44/125"
+        }
+      }
+    },
+    {
+      "id": "INQ-TARGETED",
+      "change": "Read resolves in either state with probability 1/5",
+      "parameters": {
+        "prior_bad": "1/4",
+        "read_cost": "2/5",
+        "target_cost": "6/5",
+        "resolve_good": "1/5",
+        "resolve_bad": "1/5",
+        "setup_cost": "0"
+      },
+      "baseline_stop_value": "6",
+      "baseline_terminal_actions": [
+        "B"
+      ],
+      "perfect_information_gain": "3",
+      "backward_induction": {
+        "best_value": "39/5",
+        "best_choices": [
+          "T"
+        ],
+        "options": {
+          "STOP": {
+            "value": "6",
+            "terminal_actions": [
+              "B"
+            ]
+          },
+          "D": {
+            "value": "191/25",
+            "branches": [
+              {
+                "observation": "good",
+                "probability": "3/20",
+                "posterior_bad": "0",
+                "next_choices": [
+                  "STOP"
+                ],
+                "next_value": "10",
+                "stop_actions": [
+                  "A"
+                ]
+              },
+              {
+                "observation": "bad",
+                "probability": "1/20",
+                "posterior_bad": "1",
+                "next_choices": [
+                  "STOP"
+                ],
+                "next_value": "6",
+                "stop_actions": [
+                  "B"
+                ]
+              },
+              {
+                "observation": "null",
+                "probability": "4/5",
+                "posterior_bad": "1/4",
+                "next_choices": [
+                  "T"
+                ],
+                "next_value": "39/5",
+                "stop_actions": [
+                  "B"
+                ]
+              }
+            ]
+          },
+          "T": {
+            "value": "39/5",
+            "branches": [
+              {
+                "observation": "good",
+                "probability": "3/4",
+                "posterior_bad": "0",
+                "next_choices": [
+                  "STOP"
+                ],
+                "next_value": "10",
+                "stop_actions": [
+                  "A"
+                ]
+              },
+              {
+                "observation": "bad",
+                "probability": "1/4",
+                "posterior_bad": "1",
+                "next_choices": [
+                  "STOP"
+                ],
+                "next_value": "6",
+                "stop_actions": [
+                  "B"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "competent_cheap_table": {
+        "values": {
+          "STOP": "6",
+          "D": "191/25",
+          "T": "39/5"
+        },
+        "best_value": "39/5",
+        "best_choices": [
+          "T"
+        ],
+        "read_branches": [
+          {
+            "observation": "good",
+            "next_choices": [
+              "STOP"
+            ]
+          },
+          {
+            "observation": "bad",
+            "next_choices": [
+              "STOP"
+            ]
+          },
+          {
+            "observation": "null",
+            "next_choices": [
+              "T"
+            ]
+          }
+        ]
+      },
+      "table_matches_finite_policy_result": true,
+      "one_step_control": {
+        "values": {
+          "STOP": "6",
+          "D": "31/5",
+          "T": "39/5"
+        },
+        "best_choices": [
+          "T"
+        ]
+      },
+      "incremental_best_net_value": "9/5",
+      "state_independent_closed_form": {
+        "status": "APPLICABLE",
+        "incremental_values": {
+          "STOP": "0",
+          "T": "9/5",
+          "D": "41/25"
+        }
+      }
+    },
+    {
+      "id": "INQ-OVERHEAD",
+      "change": "Known preparation/activation charge 5/2 is paid only when choosing an information policy; comparison forecasts are already supplied",
+      "parameters": {
+        "prior_bad": "1/4",
+        "read_cost": "2/5",
+        "target_cost": "6/5",
+        "resolve_good": "3/5",
+        "resolve_bad": "3/5",
+        "setup_cost": "5/2"
+      },
+      "baseline_stop_value": "6",
+      "baseline_terminal_actions": [
+        "B"
+      ],
+      "perfect_information_gain": "3",
+      "backward_induction": {
+        "best_value": "6",
+        "best_choices": [
+          "STOP"
+        ],
+        "options": {
+          "STOP": {
+            "value": "6",
+            "terminal_actions": [
+              "B"
+            ]
+          },
+          "D": {
+            "value": "281/50",
+            "branches": [
+              {
+                "observation": "good",
+                "probability": "9/20",
+                "posterior_bad": "0",
+                "next_choices": [
+                  "STOP"
+                ],
+                "next_value": "10",
+                "stop_actions": [
+                  "A"
+                ]
+              },
+              {
+                "observation": "bad",
+                "probability": "3/20",
+                "posterior_bad": "1",
+                "next_choices": [
+                  "STOP"
+                ],
+                "next_value": "6",
+                "stop_actions": [
+                  "B"
+                ]
+              },
+              {
+                "observation": "null",
+                "probability": "2/5",
+                "posterior_bad": "1/4",
+                "next_choices": [
+                  "T"
+                ],
+                "next_value": "39/5",
+                "stop_actions": [
+                  "B"
+                ]
+              }
+            ]
+          },
+          "T": {
+            "value": "53/10",
+            "branches": [
+              {
+                "observation": "good",
+                "probability": "3/4",
+                "posterior_bad": "0",
+                "next_choices": [
+                  "STOP"
+                ],
+                "next_value": "10",
+                "stop_actions": [
+                  "A"
+                ]
+              },
+              {
+                "observation": "bad",
+                "probability": "1/4",
+                "posterior_bad": "1",
+                "next_choices": [
+                  "STOP"
+                ],
+                "next_value": "6",
+                "stop_actions": [
+                  "B"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "competent_cheap_table": {
+        "values": {
+          "STOP": "6",
+          "D": "281/50",
+          "T": "53/10"
+        },
+        "best_value": "6",
+        "best_choices": [
+          "STOP"
+        ],
+        "read_branches": [
+          {
+            "observation": "good",
+            "next_choices": [
+              "STOP"
+            ]
+          },
+          {
+            "observation": "bad",
+            "next_choices": [
+              "STOP"
+            ]
+          },
+          {
+            "observation": "null",
+            "next_choices": [
+              "T"
+            ]
+          }
+        ]
+      },
+      "table_matches_finite_policy_result": true,
+      "one_step_control": {
+        "values": {
+          "STOP": "6",
+          "D": "49/10",
+          "T": "53/10"
+        },
+        "best_choices": [
+          "STOP"
+        ]
+      },
+      "incremental_best_net_value": "0",
+      "state_independent_closed_form": {
+        "status": "APPLICABLE",
+        "incremental_values": {
+          "STOP": "0",
+          "T": "-7/10",
+          "D": "-19/50"
+        }
+      }
+    },
+    {
+      "id": "INQ-DEPENDENT",
+      "change": "Read resolves good with probability 9/10 and bad with probability 0; null now carries information",
+      "parameters": {
+        "prior_bad": "1/4",
+        "read_cost": "2/5",
+        "target_cost": "6/5",
+        "resolve_good": "9/10",
+        "resolve_bad": "0",
+        "setup_cost": "0"
+      },
+      "baseline_stop_value": "6",
+      "baseline_terminal_actions": [
+        "B"
+      ],
+      "perfect_information_gain": "3",
+      "backward_induction": {
+        "best_value": "83/10",
+        "best_choices": [
+          "D"
+        ],
+        "options": {
+          "STOP": {
+            "value": "6",
+            "terminal_actions": [
+              "B"
+            ]
+          },
+          "D": {
+            "value": "83/10",
+            "branches": [
+              {
+                "observation": "good",
+                "probability": "27/40",
+                "posterior_bad": "0",
+                "next_choices": [
+                  "STOP"
+                ],
+                "next_value": "10",
+                "stop_actions": [
+                  "A"
+                ]
+              },
+              {
+                "observation": "null",
+                "probability": "13/40",
+                "posterior_bad": "10/13",
+                "next_choices": [
+                  "STOP"
+                ],
+                "next_value": "6",
+                "stop_actions": [
+                  "B"
+                ]
+              }
+            ]
+          },
+          "T": {
+            "value": "39/5",
+            "branches": [
+              {
+                "observation": "good",
+                "probability": "3/4",
+                "posterior_bad": "0",
+                "next_choices": [
+                  "STOP"
+                ],
+                "next_value": "10",
+                "stop_actions": [
+                  "A"
+                ]
+              },
+              {
+                "observation": "bad",
+                "probability": "1/4",
+                "posterior_bad": "1",
+                "next_choices": [
+                  "STOP"
+                ],
+                "next_value": "6",
+                "stop_actions": [
+                  "B"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "competent_cheap_table": {
+        "values": {
+          "STOP": "6",
+          "D": "83/10",
+          "T": "39/5"
+        },
+        "best_value": "83/10",
+        "best_choices": [
+          "D"
+        ],
+        "read_branches": [
+          {
+            "observation": "good",
+            "next_choices": [
+              "STOP"
+            ]
+          },
+          {
+            "observation": "null",
+            "next_choices": [
+              "STOP"
+            ]
+          }
+        ]
+      },
+      "table_matches_finite_policy_result": true,
+      "one_step_control": {
+        "values": {
+          "STOP": "6",
+          "D": "83/10",
+          "T": "39/5"
+        },
+        "best_choices": [
+          "D"
+        ]
+      },
+      "incremental_best_net_value": "23/10",
+      "state_independent_closed_form": {
+        "status": "INAPPLICABLE",
+        "reason": "Null is informative; use posterior-aware table instead of unconditional r*G."
+      }
+    }
+  ],
+  "uncertainty": {
+    "id": "INQ-UNCERTAIN",
+    "status": "UNKNOWN_UNIQUE_BEST_FIRST_ACTION",
+    "admissible_optimal_first_actions": [
+      "D",
+      "T"
+    ],
+    "threshold_r": "1/3",
+    "proof": "G>cT, so V(D-first)-V(T-first)=r*cT-cD, affine in r. It changes sign once at cD/cT. Endpoints certify opposite signs for this affine expression, not for arbitrary models.",
+    "difference_at_low": "-4/25",
+    "difference_at_high": "14/25",
+    "tie_at_threshold": [
+      "D",
+      "T"
+    ],
+    "uncertainty_kind": "Admissible input range, not sampled or statistical uncertainty.",
+    "next_information": "Only obtain a better r estimate if its own cost and expected decision consequence are justified; those metainquiry quantities are not supplied."
+  },
+  "missing_input": {
+    "id": "INQ-MISSING",
+    "missing": [
+      "prior_bad"
+    ],
+    "interpretation": "No probability is inferred from a retrieval score, source pointer or absence of evidence.",
+    "status": "UNKNOWN_MODEL_INCOMPLETE",
+    "actual_operation": "Removed the named base field from a copy of the received model and passed it to the same presence checker used at program startup.",
+    "missing_fields": [
+      "base.prior_bad"
+    ],
+    "choice": null,
+    "scope": "Required-field completeness only, not an estimator or generic schema validator."
+  },
+  "scope": "Finite declared actions/outcomes only. The cheap table matches the strongest modeled policy. No claim of global search optimality, human descriptive validity, autonomous query discovery, measured total cost or native benefit."
+}

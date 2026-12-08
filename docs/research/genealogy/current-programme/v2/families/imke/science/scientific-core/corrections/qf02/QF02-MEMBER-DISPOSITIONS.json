@@ -1,0 +1,2051 @@
+{
+  "finding": "QF02",
+  "status": "AUTHOR_CORRECTED_PENDING_EXISTING_INDEPENDENT_FUNCTIONS",
+  "causal_population": [
+    "A3:DSR-P03",
+    "A3:DSR-P05",
+    "A3:DSR-P06",
+    "A3:DSR-P09",
+    "A3:VIS-P03",
+    "A3:VIS-P06",
+    "A3:VIS-P07",
+    "A3:VIS-P10",
+    "A3:VIS-P12",
+    "A3:KM-P07",
+    "A3:KM-P10",
+    "A3:KM-P11",
+    "A3:KM-P12",
+    "A3:KM-P14",
+    "A3:C-P01",
+    "A3:C-P03"
+  ],
+  "material_after": 13,
+  "unresolved_after": 3,
+  "members": [
+    {
+      "id": "QF02-DSR-P03",
+      "source": "A3:DSR-P03",
+      "target": "A1:DB-15",
+      "old_status": "material",
+      "new_status": "material",
+      "pair_id": "A1:DB-15|A3:DSR-P03",
+      "orientation": "reverse",
+      "old_block_id": "IK-A3-DB-15-material",
+      "new_block_id": "IK-A3-DB-15-material",
+      "product_action": "WITHDRAW_OLD_PRODUCT_AND_REPLACE_WITH_BOUND_SOURCE_BRANCH",
+      "operation_kind": "shared_fit_roots",
+      "carrier": "The two stipulated W03 observations (S,T,Y)=(0,0,10),(1,1,6), and the software/training model fits to those same rows.",
+      "actual_source_operand": "W03 supplies Y=10−4S and Y=10−4T, both fitted to the identical before/after observations; the software-only discriminator predicts 6 versus 10 and is explicitly unobserved.",
+      "interpretation_mapping": "Bind each fitted-model statement to the W03 observation array. Group the four model/row fit cells by the two observation rows before treating fits as corroboration; retain the unobserved off-diagonal row as a proposed discriminator.",
+      "receiving_operation": "Bind each fitted-model statement to the W03 observation array. Group the four model/row fit cells by the two observation rows before treating fits as corroboration; retain the unobserved off-diagonal row as a proposed discriminator.",
+      "changed_consequence": "Two compatible explanations of one before/after contrast provide no second independent intervention observation; neither causal effect becomes identified by counting model fits.",
+      "independent_premises": "The W03 carrier and formula interpretations are supplied and exact. A scientifically justified off-diagonal intervention, observation error model, and any probabilities remain independent.",
+      "cheap_alternative": "Read the two observation rows and the two formulas directly; no provenance platform or new experiment is required for this restriction.",
+      "reentry": "A genuinely additional observation, a changed row-to-event map, or an explicitly justified error model would reopen the evidence-combination claim.",
+      "provenance": [
+        "A3:scientific/dsr/cases.json#DSR-W03",
+        "A3:scientific/dsr/analytical-observations.json#/W03_underdetermination"
+      ],
+      "original_product_disposition": "The old intervention-distinction phrase was insufficient. This repaired branch uses the actual shared observations behind the two fitted claims; it does not equate confounding with a calibrated dependence coefficient.",
+      "native_property_locator": "A3:scientific/dsr/properties.json#/properties/2",
+      "native_record_sha256": "af3c37d62c1b3f28e12a53c421cc1ecee8ca3a3a635b1cb0e7ef69de9fb9533c",
+      "old_contract_id": "IK:A3:DSR-P03>A1:DB-15",
+      "old_product": {
+        "evidence_combination_question": "Did the software alone cause the observed 10 to 6 change?",
+        "identity_or_dependence_requirement": "software and training interventions separately",
+        "unsupported_combination": "Joint software and training change identifies the software effect",
+        "qualified_evidence_statement": "Two causal models fit the observed diagonal and differ off it",
+        "calibrated_joint_probability": "NOT_NEWLY_ESTIMATED"
+      },
+      "evidence_ceiling": "Literal admitted native case or explicitly stated S finite construction; no new empirical calibration, participant trial, general efficacy, scientific priority or independent terminal acceptance.",
+      "resource_consequences": "Uses existing records and bounded arithmetic only. Source recovery, checking, mapping, coordination, preparation, later review and maintenance still cost resources; no measured owner saving or runtime budget increase.",
+      "appropriate_other_receivers_preserved": [
+        {
+          "target": "A1:DB-13",
+          "contract_id": "IK:A3:DSR-P03>A1:DB-13",
+          "source_operand": "software and training change together; two causal models fit observed 10→6 but disagree off-diagonal",
+          "actual_received_output": {
+            "plan_question": "Did the software alone cause the observed 10 to 6 change?",
+            "candidate_or_direct_alternative": "Retain the rival accounts and seek a discriminating observation",
+            "quality_constraint": "software and training interventions separately",
+            "supported_cost_or_quality_scope": "Two causal models fit the observed diagonal and differ off it",
+            "unmeasured_costs": "UNKNOWN"
+          }
+        },
+        {
+          "target": "A1:DB-14",
+          "contract_id": "IK:A3:DSR-P03>A1:DB-14",
+          "source_operand": "software and training change together; two causal models fit observed 10→6 but disagree off-diagonal",
+          "actual_received_output": {
+            "reference_or_task_question": "Did the software alone cause the observed 10 to 6 change?",
+            "unsupported_quality_extension": "Joint software and training change identifies the software effect",
+            "qualified_result": "Two causal models fit the observed diagonal and differ off it",
+            "validation_discriminator": "Observe a justified off-diagonal comparison"
+          }
+        },
+        {
+          "target": "A1:IR-06",
+          "contract_id": "IK:A3:DSR-P03>A1:IR-06",
+          "source_operand": "software and training change together; two causal models fit observed 10→6 but disagree off-diagonal",
+          "actual_received_output": {
+            "downstream_endpoint": "Did the software alone cause the observed 10 to 6 change?",
+            "comparison_or_control": "Retain the rival accounts and seek a discriminating observation",
+            "source_scoped_result": "Two causal models fit the observed diagonal and differ off it",
+            "unjustified_outcome_extension": "Joint software and training change identifies the software effect",
+            "new_effect": "UNMEASURED"
+          }
+        },
+        {
+          "target": "A1:IR-10",
+          "contract_id": "IK:A3:DSR-P03>A1:IR-10",
+          "source_operand": "software and training change together; two causal models fit observed 10→6 but disagree off-diagonal",
+          "actual_received_output": {
+            "information_action_candidate": "Observe a justified off-diagonal comparison",
+            "terminal_question": "Did the software alone cause the observed 10 to 6 change?",
+            "required_distinction": "software and training interventions separately",
+            "already_received_result": "Two causal models fit the observed diagonal and differ off it",
+            "numerical_action_ranking": "UNRESOLVED_WITHOUT_COMMON_FORECASTS_AND_COSTS"
+          }
+        },
+        {
+          "target": "A1:AR-08",
+          "contract_id": "IK:A3:DSR-P03>A1:AR-08",
+          "source_operand": "software and training change together; two causal models fit observed 10→6 but disagree off-diagonal",
+          "actual_received_output": {
+            "source_valid_account": "Two causal models fit the observed diagonal and differ off it",
+            "source_route": "A3:scientific/dsr/DSR-Research-Report.md#6-executed-constructive-and-adverse-witnesses",
+            "current_applicability_condition": "software and training interventions separately",
+            "unwarranted_current_extension": "Joint software and training change identifies the software effect"
+          }
+        },
+        {
+          "target": "A1:CI-03",
+          "contract_id": "IK:A3:DSR-P03>A1:CI-03",
+          "source_operand": "software and training change together; two causal models fit observed 10→6 but disagree off-diagonal",
+          "actual_received_output": {
+            "semantic_dependency": "software and training interventions separately",
+            "retained_scoped_result": "Two causal models fit the observed diagonal and differ off it",
+            "extension_requiring_reassessment": "Joint software and training change identifies the software effect",
+            "reentry_question": "Observe a justified off-diagonal comparison"
+          }
+        }
+      ],
+      "opposite": {
+        "source": "A1:DB-15",
+        "target": "A3:DSR-P03",
+        "old_status": "material",
+        "new_status": "material",
+        "contract_id": "IK:A1:DB-15>A3:DSR-P03",
+        "independent_reason": "The supplied same-event .8 versus invalid .96 counterexample is an actual rival/claim-support discriminator; it changes which confidence conclusion the DSR claim map can support. It is not the return of DSR W03.",
+        "actual_source_operand": "two displayed derivations depend on the same event of probability .8; independence would falsely yield .96",
+        "receiving_operation": "Classify the source result at its actual bearer: finite model, methodological constraint, inherited observation or observed receiving. Remove the inference to method efficacy/general transfer that the same evidence cannot support.",
+        "actual_received_output": {
+          "unsupported_claim": "Two .8 derivations from one event combine to .96",
+          "supported_scope": "The same underlying event still has probability .8",
+          "preserved_rival_or_missing_premise": "common event root",
+          "needed_discriminator": "Compare same-parent and independently generated evidence models"
+        },
+        "independent_premises": "Independent causal rivals, target inclusion and efficacy observations remain open.",
+        "cheap_alternative": "A short source-linked note, labelled table or direct read can perform the same receiving step. No implementation, measured savings, human efficacy or universal workflow need is established. Construction, source recovery, context, interpretation, validation, failed alternatives, review, maintenance and owner effort remain separate unmeasured costs unless the finite case explicitly counts a narrow operation."
+      }
+    },
+    {
+      "id": "QF02-DSR-P05",
+      "source": "A3:DSR-P05",
+      "target": "A1:DB-15",
+      "old_status": "material",
+      "new_status": "examined_unresolved",
+      "pair_id": "A1:DB-15|A3:DSR-P05",
+      "orientation": "reverse",
+      "old_block_id": "IK-A3-DB-15-material",
+      "new_block_id": "IK-A3-DB-15-examined_unresolved",
+      "product_action": "WITHDRAW_UNSUPPORTED_SEPARATE_CREDIT",
+      "operation_kind": "unresolved",
+      "carrier": "The received purpose/setting/timing evaluation episode and its instrument distinction.",
+      "actual_source_operand": "Post-construction evaluation can be formative; a formal feasibility question and a field-effect question require different evidence.",
+      "interpretation_mapping": "Check whether the actual purpose/timing output determines an event identity, common-root relation, or conditional/joint restriction. It does not: the same output holds in both same-event and independent-event completions.",
+      "receiving_operation": "Check whether the actual purpose/timing output determines an event identity, common-root relation, or conditional/joint restriction. It does not: the same output holds in both same-event and independent-event completions.",
+      "changed_consequence": "Withdraw this DB-15 material credit. Preserve the evaluation question and instrument as real contributions at DB-14 and IR-06 and in S-IK-X01; DB-15→DSR-P05 remains separately material.",
+      "independent_premises": "Any future positive needs an actual selected source event/evaluator/root or dependence restriction bound to the combination. It need not estimate a probability or prove the entire receiver.",
+      "cheap_alternative": "Use the evaluation-purpose note directly for choosing an evaluation; use the existing DB-15 event table for the independence question.",
+      "reentry": "A source-selected actual event/root or conditional-law operand changes the named combination; a new purpose label or generic author/evaluator caveat does not.",
+      "provenance": [
+        "A3:scientific/dsr/properties.json#/properties/4",
+        "A3:scientific/dsr/cases.json#DSR-W08"
+      ],
+      "original_product_disposition": "W01 mean-versus-any-error analysis may support a distinct S construction. It does not retroactively make this purpose/timing adapter correct.",
+      "native_property_locator": "A3:scientific/dsr/properties.json#/properties/4",
+      "native_record_sha256": "af3c37d62c1b3f28e12a53c421cc1ecee8ca3a3a635b1cb0e7ef69de9fb9533c",
+      "old_contract_id": "IK:A3:DSR-P05>A1:DB-15",
+      "old_product": {
+        "evidence_combination_question": "What claim can this evaluation episode answer?",
+        "identity_or_dependence_requirement": "claim, setting and inference purpose",
+        "unsupported_combination": "Evaluation after construction is necessarily only summative",
+        "qualified_evidence_statement": "Timing does not alone fix purpose or inference",
+        "calibrated_joint_probability": "NOT_NEWLY_ESTIMATED"
+      },
+      "evidence_ceiling": "Literal admitted native case or explicitly stated S finite construction; no new empirical calibration, participant trial, general efficacy, scientific priority or independent terminal acceptance.",
+      "resource_consequences": "Uses existing records and bounded arithmetic only. Source recovery, checking, mapping, coordination, preparation, later review and maintenance still cost resources; no measured owner saving or runtime budget increase.",
+      "appropriate_other_receivers_preserved": [
+        {
+          "target": "A1:DB-13",
+          "contract_id": "IK:A3:DSR-P05>A1:DB-13",
+          "source_operand": "post-construction evaluation can be formative; formal feasibility and field-effect questions require different evidence",
+          "actual_received_output": {
+            "plan_question": "What claim can this evaluation episode answer?",
+            "candidate_or_direct_alternative": "Match the evaluation question, instrument and actual setting",
+            "quality_constraint": "claim, setting and inference purpose",
+            "supported_cost_or_quality_scope": "Timing does not alone fix purpose or inference",
+            "unmeasured_costs": "UNKNOWN"
+          }
+        },
+        {
+          "target": "A1:DB-14",
+          "contract_id": "IK:A3:DSR-P05>A1:DB-14",
+          "source_operand": "post-construction evaluation can be formative; formal feasibility and field-effect questions require different evidence",
+          "actual_received_output": {
+            "reference_or_task_question": "What claim can this evaluation episode answer?",
+            "unsupported_quality_extension": "Evaluation after construction is necessarily only summative",
+            "qualified_result": "Timing does not alone fix purpose or inference",
+            "validation_discriminator": "Check whether the chosen instrument distinguishes the actual rival claim"
+          }
+        },
+        {
+          "target": "A1:IR-06",
+          "contract_id": "IK:A3:DSR-P05>A1:IR-06",
+          "source_operand": "post-construction evaluation can be formative; formal feasibility and field-effect questions require different evidence",
+          "actual_received_output": {
+            "downstream_endpoint": "What claim can this evaluation episode answer?",
+            "comparison_or_control": "Match the evaluation question, instrument and actual setting",
+            "source_scoped_result": "Timing does not alone fix purpose or inference",
+            "unjustified_outcome_extension": "Evaluation after construction is necessarily only summative",
+            "new_effect": "UNMEASURED"
+          }
+        },
+        {
+          "target": "A1:IR-10",
+          "contract_id": "IK:A3:DSR-P05>A1:IR-10",
+          "source_operand": "post-construction evaluation can be formative; formal feasibility and field-effect questions require different evidence",
+          "actual_received_output": {
+            "information_action_candidate": "Check whether the chosen instrument distinguishes the actual rival claim",
+            "terminal_question": "What claim can this evaluation episode answer?",
+            "required_distinction": "claim, setting and inference purpose",
+            "already_received_result": "Timing does not alone fix purpose or inference",
+            "numerical_action_ranking": "UNRESOLVED_WITHOUT_COMMON_FORECASTS_AND_COSTS"
+          }
+        },
+        {
+          "target": "A1:AR-08",
+          "contract_id": "IK:A3:DSR-P05>A1:AR-08",
+          "source_operand": "post-construction evaluation can be formative; formal feasibility and field-effect questions require different evidence",
+          "actual_received_output": {
+            "source_valid_account": "Timing does not alone fix purpose or inference",
+            "source_route": "A3:scientific/dsr/DSR-Research-Report.md#5-evaluation-what-the-episode-can-actually-tell-us",
+            "current_applicability_condition": "claim, setting and inference purpose",
+            "unwarranted_current_extension": "Evaluation after construction is necessarily only summative"
+          }
+        },
+        {
+          "target": "A1:CI-03",
+          "contract_id": "IK:A3:DSR-P05>A1:CI-03",
+          "source_operand": "post-construction evaluation can be formative; formal feasibility and field-effect questions require different evidence",
+          "actual_received_output": {
+            "semantic_dependency": "claim, setting and inference purpose",
+            "retained_scoped_result": "Timing does not alone fix purpose or inference",
+            "extension_requiring_reassessment": "Evaluation after construction is necessarily only summative",
+            "reentry_question": "Check whether the chosen instrument distinguishes the actual rival claim"
+          }
+        }
+      ],
+      "opposite": {
+        "source": "A1:DB-15",
+        "target": "A3:DSR-P05",
+        "old_status": "material",
+        "new_status": "material",
+        "contract_id": "IK:A1:DB-15>A3:DSR-P05",
+        "independent_reason": "A1 supplies the concrete same-root versus independent-root evaluation question and numerical discriminator .8 versus .96. DSR-P05 receives an evaluand/comparison/inference limit; participant recruitment and field inference remain independent.",
+        "actual_source_operand": "two displayed derivations depend on the same event of probability .8; independence would falsely yield .96",
+        "receiving_operation": "Select the source-specific discriminator: check the actual equality/association/coverage/interpretation contrast in the source case before asking for a field effect; keep the study claim at that level.",
+        "actual_received_output": {
+          "evaluation_question": "How much independent support do two copies add?",
+          "instrument_or_discriminator": "Compare same-parent and independently generated evidence models",
+          "comparison": {
+            "unqualified_extension": "Two .8 derivations from one event combine to .96",
+            "scoped_result": "The same underlying event still has probability .8"
+          },
+          "inference_boundary": "Source-case analysis or a proposed local test; no new field effect"
+        },
+        "independent_premises": "Participant availability, new-system inclusion, inferential adequacy for a stronger claim and study cost remain independent.",
+        "cheap_alternative": "A short source-linked note, labelled table or direct read can perform the same receiving step. No implementation, measured savings, human efficacy or universal workflow need is established. Construction, source recovery, context, interpretation, validation, failed alternatives, review, maintenance and owner effort remain separate unmeasured costs unless the finite case explicitly counts a narrow operation."
+      }
+    },
+    {
+      "id": "QF02-DSR-P06",
+      "source": "A3:DSR-P06",
+      "target": "A1:DB-15",
+      "old_status": "material",
+      "new_status": "material",
+      "pair_id": "A1:DB-15|A3:DSR-P06",
+      "orientation": "reverse",
+      "old_block_id": "IK-A3-DB-15-material",
+      "new_block_id": "IK-A3-DB-15-material",
+      "product_action": "WITHDRAW_OLD_PRODUCT_AND_REPLACE_WITH_BOUND_SOURCE_BRANCH",
+      "operation_kind": "joint_intervention_root",
+      "carrier": "W03 before/after ensemble: software and training both change on the same after-row with outcome 6.",
+      "actual_source_operand": "The native situated-intervention countermodel records the paired interventions and one resulting before/after contrast, rather than two isolated interventions.",
+      "interpretation_mapping": "Bind software-change and training-change descriptors to the same after-observation row before combining them as confirmations. Keep two intervention components and one joint contrast as distinct units.",
+      "receiving_operation": "Bind software-change and training-change descriptors to the same after-observation row before combining them as confirmations. Keep two intervention components and one joint contrast as distinct units.",
+      "changed_consequence": "Reject counting the software and training labels as two independent successful intervention trials. The isolated software effect remains underdetermined; no organizational intervention is newly observed.",
+      "independent_premises": "The literal W03 row association is fixed. A sampling model or a justified separate intervention is additional; merely distinct intervention labels do not supply it.",
+      "cheap_alternative": "Retain the original two-row joint-intervention table.",
+      "reentry": "A separately obtained intervention/outcome record or changed association may change the common-root restriction.",
+      "provenance": [
+        "A3:scientific/dsr/cases.json#DSR-W03",
+        "A3:scientific/dsr/properties.json#/properties/5"
+      ],
+      "original_product_disposition": "An explicit row binding replaces the old artifact/practice distinction; no causal identification or statistical-independence theorem is inferred.",
+      "native_property_locator": "A3:scientific/dsr/properties.json#/properties/5",
+      "native_record_sha256": "af3c37d62c1b3f28e12a53c421cc1ecee8ca3a3a635b1cb0e7ef69de9fb9533c",
+      "old_contract_id": "IK:A3:DSR-P06>A1:DB-15",
+      "old_product": {
+        "evidence_combination_question": "What explains a jointly changed artifact and practice?",
+        "identity_or_dependence_requirement": "artifact version, practice and participant role",
+        "unsupported_combination": "Joint change isolates a method-specific causal effect",
+        "qualified_evidence_statement": "Participant roles and uncontrolled influences remain material",
+        "calibrated_joint_probability": "NOT_NEWLY_ESTIMATED"
+      },
+      "evidence_ceiling": "Literal admitted native case or explicitly stated S finite construction; no new empirical calibration, participant trial, general efficacy, scientific priority or independent terminal acceptance.",
+      "resource_consequences": "Uses existing records and bounded arithmetic only. Source recovery, checking, mapping, coordination, preparation, later review and maintenance still cost resources; no measured owner saving or runtime budget increase.",
+      "appropriate_other_receivers_preserved": [
+        {
+          "target": "A1:DB-13",
+          "contract_id": "IK:A3:DSR-P06>A1:DB-13",
+          "source_operand": "joint artifact/practice change requires participant roles, interventions and an explicit trace; isolated method effect is not implied",
+          "actual_received_output": {
+            "plan_question": "What explains a jointly changed artifact and practice?",
+            "candidate_or_direct_alternative": "Retain the situated intervention trace and rival explanations",
+            "quality_constraint": "artifact version, practice and participant role",
+            "supported_cost_or_quality_scope": "Participant roles and uncontrolled influences remain material",
+            "unmeasured_costs": "UNKNOWN"
+          }
+        },
+        {
+          "target": "A1:IR-06",
+          "contract_id": "IK:A3:DSR-P06>A1:IR-06",
+          "source_operand": "joint artifact/practice change requires participant roles, interventions and an explicit trace; isolated method effect is not implied",
+          "actual_received_output": {
+            "downstream_endpoint": "What explains a jointly changed artifact and practice?",
+            "comparison_or_control": "Retain the situated intervention trace and rival explanations",
+            "source_scoped_result": "Participant roles and uncontrolled influences remain material",
+            "unjustified_outcome_extension": "Joint change isolates a method-specific causal effect",
+            "new_effect": "UNMEASURED"
+          }
+        },
+        {
+          "target": "A1:IR-10",
+          "contract_id": "IK:A3:DSR-P06>A1:IR-10",
+          "source_operand": "joint artifact/practice change requires participant roles, interventions and an explicit trace; isolated method effect is not implied",
+          "actual_received_output": {
+            "information_action_candidate": "Inspect the sequence of joint interventions and outcomes",
+            "terminal_question": "What explains a jointly changed artifact and practice?",
+            "required_distinction": "artifact version, practice and participant role",
+            "already_received_result": "Participant roles and uncontrolled influences remain material",
+            "numerical_action_ranking": "UNRESOLVED_WITHOUT_COMMON_FORECASTS_AND_COSTS"
+          }
+        },
+        {
+          "target": "A1:AR-08",
+          "contract_id": "IK:A3:DSR-P06>A1:AR-08",
+          "source_operand": "joint artifact/practice change requires participant roles, interventions and an explicit trace; isolated method effect is not implied",
+          "actual_received_output": {
+            "source_valid_account": "Participant roles and uncontrolled influences remain material",
+            "source_route": "A3:scientific/dsr/DSR-Research-Report.md#3-historical-development-without-a-single-forced-lineage",
+            "current_applicability_condition": "artifact version, practice and participant role",
+            "unwarranted_current_extension": "Joint change isolates a method-specific causal effect"
+          }
+        },
+        {
+          "target": "A1:CI-03",
+          "contract_id": "IK:A3:DSR-P06>A1:CI-03",
+          "source_operand": "joint artifact/practice change requires participant roles, interventions and an explicit trace; isolated method effect is not implied",
+          "actual_received_output": {
+            "semantic_dependency": "artifact version, practice and participant role",
+            "retained_scoped_result": "Participant roles and uncontrolled influences remain material",
+            "extension_requiring_reassessment": "Joint change isolates a method-specific causal effect",
+            "reentry_question": "Inspect the sequence of joint interventions and outcomes"
+          }
+        }
+      ],
+      "opposite": {
+        "source": "A1:DB-15",
+        "target": "A3:DSR-P06",
+        "old_status": "examined_unresolved",
+        "new_status": "examined_unresolved",
+        "contract_id": "IK:A1:DB-15>A3:DSR-P06",
+        "independent_reason": "The .8/.96 counterexample supplies no actual participant/practice/intervention sequence for a situated ensemble. A future trace might receive it, but the currently declared direct operation remains unresolved.",
+        "actual_source_operand": "two displayed derivations depend on the same event of probability .8; independence would falsely yield .96",
+        "receiving_operation": "Use the attributed description/query revision as one versioned artifact/participant-feedback event in a proposed situated episode; distinguish that partial event from a demonstrated joint practice change.",
+        "actual_received_output": null,
+        "independent_premises": "Actual participant roles, practice, intervention sequence, outcomes and uncontrolled influences remain open.",
+        "cheap_alternative": "A short source-linked note, labelled table or direct read can perform the same receiving step. No implementation, measured savings, human efficacy or universal workflow need is established. Construction, source recovery, context, interpretation, validation, failed alternatives, review, maintenance and owner effort remain separate unmeasured costs unless the finite case explicitly counts a narrow operation."
+      }
+    },
+    {
+      "id": "QF02-DSR-P09",
+      "source": "A3:DSR-P09",
+      "target": "A1:DB-15",
+      "old_status": "material",
+      "new_status": "material",
+      "pair_id": "A1:DB-15|A3:DSR-P09",
+      "orientation": "reverse",
+      "old_block_id": "IK-A3-DB-15-material",
+      "new_block_id": "IK-A3-DB-15-material",
+      "product_action": "WITHDRAW_OLD_PRODUCT_AND_REPLACE_WITH_BOUND_SOURCE_BRANCH",
+      "operation_kind": "trace_root",
+      "carrier": "The W03 case report, its explicit artifact pointer, and the W03 analytical-observation record.",
+      "actual_source_operand": "cases.json labels DSR-W03 and points to analytical-observations.json#/W03_underdetermination; both carry the same stipulated before/after values and unobserved discriminator.",
+      "interpretation_mapping": "Follow the native claim-to-evidence pointer and treat the prose case and JSON calculation as two representations of one constructed W03 witness, not two independently collected data sources.",
+      "receiving_operation": "Follow the native claim-to-evidence pointer and treat the prose case and JSON calculation as two representations of one constructed W03 witness, not two independently collected data sources.",
+      "changed_consequence": "A separately retrievable, reconstructible report does not supply a second corroborating observation. The off-diagonal prediction remains unobserved across both representations.",
+      "independent_premises": "The native artifact pointer is accurate and the two records agree. It does not establish the accuracy of a hypothetical worldly intervention or eliminate all evaluator error.",
+      "cheap_alternative": "One short link to the original two-row witness suffices; no exhaustive rationale capture is required.",
+      "reentry": "A genuinely different source occurrence, corrected pointer, or discrepancy between the linked records requires re-receiving.",
+      "provenance": [
+        "A3:scientific/dsr/cases.json#DSR-W03/artifact",
+        "A3:scientific/dsr/analytical-observations.json#/W03_underdetermination",
+        "A3:scientific/dsr/properties.json#/properties/8"
+      ],
+      "original_product_disposition": "This uses an actual native link, not the generic origin/timing phrase. It shares W03 with DSR-P03 and DSR-P06 and adds no independent empirical support.",
+      "native_property_locator": "A3:scientific/dsr/properties.json#/properties/8",
+      "native_record_sha256": "af3c37d62c1b3f28e12a53c421cc1ecee8ca3a3a635b1cb0e7ef69de9fb9533c",
+      "old_contract_id": "IK:A3:DSR-P09>A1:DB-15",
+      "old_product": {
+        "evidence_combination_question": "Can the receiver reconstruct the basis of this research choice?",
+        "identity_or_dependence_requirement": "origin and timing of the rationale",
+        "unsupported_combination": "A retrospective narrative is a contemporaneous trace",
+        "qualified_evidence_statement": "Choice records, retrospective explanation and access gaps have different roles",
+        "calibrated_joint_probability": "NOT_NEWLY_ESTIMATED"
+      },
+      "evidence_ceiling": "Literal admitted native case or explicitly stated S finite construction; no new empirical calibration, participant trial, general efficacy, scientific priority or independent terminal acceptance.",
+      "resource_consequences": "Uses existing records and bounded arithmetic only. Source recovery, checking, mapping, coordination, preparation, later review and maintenance still cost resources; no measured owner saving or runtime budget increase.",
+      "appropriate_other_receivers_preserved": [
+        {
+          "target": "A1:DB-13",
+          "contract_id": "IK:A3:DSR-P09>A1:DB-13",
+          "source_operand": "contemporaneous decisions, retrospective reconstruction, access limits and failures have different provenance",
+          "actual_received_output": {
+            "plan_question": "Can the receiver reconstruct the basis of this research choice?",
+            "candidate_or_direct_alternative": "Keep evidence-linked rationale with the trace status",
+            "quality_constraint": "origin and timing of the rationale",
+            "supported_cost_or_quality_scope": "Choice records, retrospective explanation and access gaps have different roles",
+            "unmeasured_costs": "UNKNOWN"
+          }
+        },
+        {
+          "target": "A1:DB-14",
+          "contract_id": "IK:A3:DSR-P09>A1:DB-14",
+          "source_operand": "contemporaneous decisions, retrospective reconstruction, access limits and failures have different provenance",
+          "actual_received_output": {
+            "reference_or_task_question": "Can the receiver reconstruct the basis of this research choice?",
+            "unsupported_quality_extension": "A retrospective narrative is a contemporaneous trace",
+            "qualified_result": "Choice records, retrospective explanation and access gaps have different roles",
+            "validation_discriminator": "Trace the consequential choice to its actual evidence and unknowns"
+          }
+        },
+        {
+          "target": "A1:IR-06",
+          "contract_id": "IK:A3:DSR-P09>A1:IR-06",
+          "source_operand": "contemporaneous decisions, retrospective reconstruction, access limits and failures have different provenance",
+          "actual_received_output": {
+            "downstream_endpoint": "Can the receiver reconstruct the basis of this research choice?",
+            "comparison_or_control": "Keep evidence-linked rationale with the trace status",
+            "source_scoped_result": "Choice records, retrospective explanation and access gaps have different roles",
+            "unjustified_outcome_extension": "A retrospective narrative is a contemporaneous trace",
+            "new_effect": "UNMEASURED"
+          }
+        },
+        {
+          "target": "A1:IR-10",
+          "contract_id": "IK:A3:DSR-P09>A1:IR-10",
+          "source_operand": "contemporaneous decisions, retrospective reconstruction, access limits and failures have different provenance",
+          "actual_received_output": {
+            "information_action_candidate": "Trace the consequential choice to its actual evidence and unknowns",
+            "terminal_question": "Can the receiver reconstruct the basis of this research choice?",
+            "required_distinction": "origin and timing of the rationale",
+            "already_received_result": "Choice records, retrospective explanation and access gaps have different roles",
+            "numerical_action_ranking": "UNRESOLVED_WITHOUT_COMMON_FORECASTS_AND_COSTS"
+          }
+        },
+        {
+          "target": "A1:AR-08",
+          "contract_id": "IK:A3:DSR-P09>A1:AR-08",
+          "source_operand": "contemporaneous decisions, retrospective reconstruction, access limits and failures have different provenance",
+          "actual_received_output": {
+            "source_valid_account": "Choice records, retrospective explanation and access gaps have different roles",
+            "source_route": "A3:scientific/dsr/properties.json#/properties/8",
+            "current_applicability_condition": "origin and timing of the rationale",
+            "unwarranted_current_extension": "A retrospective narrative is a contemporaneous trace"
+          }
+        },
+        {
+          "target": "A1:CI-03",
+          "contract_id": "IK:A3:DSR-P09>A1:CI-03",
+          "source_operand": "contemporaneous decisions, retrospective reconstruction, access limits and failures have different provenance",
+          "actual_received_output": {
+            "semantic_dependency": "origin and timing of the rationale",
+            "retained_scoped_result": "Choice records, retrospective explanation and access gaps have different roles",
+            "extension_requiring_reassessment": "A retrospective narrative is a contemporaneous trace",
+            "reentry_question": "Trace the consequential choice to its actual evidence and unknowns"
+          }
+        }
+      ],
+      "opposite": {
+        "source": "A1:DB-15",
+        "target": "A3:DSR-P09",
+        "old_status": "material",
+        "new_status": "material",
+        "contract_id": "IK:A1:DB-15>A3:DSR-P09",
+        "independent_reason": "A1 supplies the actual common-root assumption, calculation and rejected alternative for a reconstructible rationale. The rationale can now identify why .96 fails and what source change would reopen it; no general transparency efficacy is inferred.",
+        "actual_source_operand": "two displayed derivations depend on the same event of probability .8; independence would falsely yield .96",
+        "receiving_operation": "Retain the source case, its interpretation and the actual limit of its derivation as a reconstructible rationale: a receiver can reopen the same operative premise instead of a free-standing conclusion.",
+        "actual_received_output": {
+          "question": "How much independent support do two copies add?",
+          "source_claim": "The same underlying event still has probability .8",
+          "source_locator": "A1:research/database/Database-Systems-Research.md#61-different-explanations-need-different-artifacts",
+          "failed_extension": "Two .8 derivations from one event combine to .96",
+          "conditional_rationale": "common event root",
+          "reopen_question": "Compare same-parent and independently generated evidence models"
+        },
+        "independent_premises": "Actual reader reconstruction, source access and general transparency benefit remain independent.",
+        "cheap_alternative": "A short source-linked note, labelled table or direct read can perform the same receiving step. No implementation, measured savings, human efficacy or universal workflow need is established. Construction, source recovery, context, interpretation, validation, failed alternatives, review, maintenance and owner effort remain separate unmeasured costs unless the finite case explicitly counts a narrow operation."
+      }
+    },
+    {
+      "id": "QF02-VIS-P03",
+      "source": "A3:VIS-P03",
+      "target": "A1:DB-15",
+      "old_status": "material",
+      "new_status": "material",
+      "pair_id": "A1:DB-15|A3:VIS-P03",
+      "orientation": "reverse",
+      "old_block_id": "IK-A3-DB-15-material",
+      "new_block_id": "IK-A3-DB-15-material",
+      "product_action": "WITHDRAW_OLD_PRODUCT_AND_REPLACE_WITH_BOUND_SOURCE_BRANCH",
+      "operation_kind": "inherited_experiment_root",
+      "carrier": "VIS-P03-E01, the inherited Heer–Bostock Experiment 1A observation, and its recorded participation scope.",
+      "actual_source_operand": "E01 identifies VIS-S10, Experiment 1A, 82 MTurk participants, seven encoding types with ten charts each, requested 50 responses per chart, and overlapping participation.",
+      "interpretation_mapping": "Bind this inherited comparison and its restatement to the same Experiment 1A root. Preserve participant versus chart-response units and the explicit participation-overlap warning before any independent-corroboration claim.",
+      "receiving_operation": "Bind this inherited comparison and its restatement to the same Experiment 1A root. Preserve participant versus chart-response units and the explicit participation-overlap warning before any independent-corroboration claim.",
+      "changed_consequence": "The A3 inherited record and S restatement are not replications. Requested responses per chart do not become that many independent people; the record supplies no participant-level covariance or new comparison.",
+      "independent_premises": "The admitted E01 source receipt is accurately scoped. Actual participant/response mapping and any joint error calibration would require raw study evidence not newly received here.",
+      "cheap_alternative": "One source-linked experiment note with participant and response units is sufficient.",
+      "reentry": "A new empirical comparison or actual participant-overlap data can refine the restriction; a candidate encoding alone cannot.",
+      "provenance": [
+        "A3:scientific/vis/transport-evidence.json#/records/0"
+      ],
+      "original_product_disposition": "No fresh primary-paper review or raw-data reanalysis is claimed. This is received source identity/overlap, not a new human effect.",
+      "native_property_locator": "A3:scientific/vis/properties.json#/2",
+      "native_record_sha256": "4d07081117ec3d7012f5b81cfac0f0e8d72588c2ab99525bf2e74dbc8ba41611",
+      "old_contract_id": "IK:A3:VIS-P03>A1:DB-15",
+      "old_product": {
+        "evidence_combination_question": "What does the received perception result establish?",
+        "identity_or_dependence_requirement": "task, sampled reader and display",
+        "unsupported_combination": "A candidate encoding is a measured human advantage in any task",
+        "qualified_evidence_statement": "Heer–Bostock Experiment 1A concerns its specified proportional-judgment task",
+        "calibrated_joint_probability": "NOT_NEWLY_ESTIMATED"
+      },
+      "evidence_ceiling": "Literal admitted native case or explicitly stated S finite construction; no new empirical calibration, participant trial, general efficacy, scientific priority or independent terminal acceptance.",
+      "resource_consequences": "Uses existing records and bounded arithmetic only. Source recovery, checking, mapping, coordination, preparation, later review and maintenance still cost resources; no measured owner saving or runtime budget increase.",
+      "appropriate_other_receivers_preserved": [
+        {
+          "target": "A1:DB-13",
+          "contract_id": "IK:A3:VIS-P03>A1:DB-13",
+          "source_operand": "candidate encoding is distinct from Heer–Bostock Experiment1A proportional-judgment observation",
+          "actual_received_output": {
+            "plan_question": "What does the received perception result establish?",
+            "candidate_or_direct_alternative": "Retain the original task/population scope or test the new encoding",
+            "quality_constraint": "task, sampled reader and display",
+            "supported_cost_or_quality_scope": "Heer–Bostock Experiment 1A concerns its specified proportional-judgment task",
+            "unmeasured_costs": "UNKNOWN"
+          }
+        },
+        {
+          "target": "A1:DB-14",
+          "contract_id": "IK:A3:VIS-P03>A1:DB-14",
+          "source_operand": "candidate encoding is distinct from Heer–Bostock Experiment1A proportional-judgment observation",
+          "actual_received_output": {
+            "reference_or_task_question": "What does the received perception result establish?",
+            "unsupported_quality_extension": "A candidate encoding is a measured human advantage in any task",
+            "qualified_result": "Heer–Bostock Experiment 1A concerns its specified proportional-judgment task",
+            "validation_discriminator": "Match the requested operation to the received experimental operation"
+          }
+        },
+        {
+          "target": "A1:IR-06",
+          "contract_id": "IK:A3:VIS-P03>A1:IR-06",
+          "source_operand": "candidate encoding is distinct from Heer–Bostock Experiment1A proportional-judgment observation",
+          "actual_received_output": {
+            "downstream_endpoint": "What does the received perception result establish?",
+            "comparison_or_control": "Retain the original task/population scope or test the new encoding",
+            "source_scoped_result": "Heer–Bostock Experiment 1A concerns its specified proportional-judgment task",
+            "unjustified_outcome_extension": "A candidate encoding is a measured human advantage in any task",
+            "new_effect": "UNMEASURED"
+          }
+        },
+        {
+          "target": "A1:IR-10",
+          "contract_id": "IK:A3:VIS-P03>A1:IR-10",
+          "source_operand": "candidate encoding is distinct from Heer–Bostock Experiment1A proportional-judgment observation",
+          "actual_received_output": {
+            "information_action_candidate": "Match the requested operation to the received experimental operation",
+            "terminal_question": "What does the received perception result establish?",
+            "required_distinction": "task, sampled reader and display",
+            "already_received_result": "Heer–Bostock Experiment 1A concerns its specified proportional-judgment task",
+            "numerical_action_ranking": "UNRESOLVED_WITHOUT_COMMON_FORECASTS_AND_COSTS"
+          }
+        },
+        {
+          "target": "A1:AR-08",
+          "contract_id": "IK:A3:VIS-P03>A1:AR-08",
+          "source_operand": "candidate encoding is distinct from Heer–Bostock Experiment1A proportional-judgment observation",
+          "actual_received_output": {
+            "source_valid_account": "Heer–Bostock Experiment 1A concerns its specified proportional-judgment task",
+            "source_route": "A3:scientific/vis/transport-evidence.json",
+            "current_applicability_condition": "task, sampled reader and display",
+            "unwarranted_current_extension": "A candidate encoding is a measured human advantage in any task"
+          }
+        },
+        {
+          "target": "A1:CI-03",
+          "contract_id": "IK:A3:VIS-P03>A1:CI-03",
+          "source_operand": "candidate encoding is distinct from Heer–Bostock Experiment1A proportional-judgment observation",
+          "actual_received_output": {
+            "semantic_dependency": "task, sampled reader and display",
+            "retained_scoped_result": "Heer–Bostock Experiment 1A concerns its specified proportional-judgment task",
+            "extension_requiring_reassessment": "A candidate encoding is a measured human advantage in any task",
+            "reentry_question": "Match the requested operation to the received experimental operation"
+          }
+        }
+      ],
+      "opposite": {
+        "source": "A1:DB-15",
+        "target": "A3:VIS-P03",
+        "old_status": "material",
+        "new_status": "material",
+        "contract_id": "IK:A1:DB-15>A3:VIS-P03",
+        "independent_reason": "A1 supplies the numerical quantity and required common-root caption for an encoding candidate: .8 rather than .96. That is a concrete display task without an observed perceptual advantage.",
+        "actual_source_operand": "two displayed derivations depend on the same event of probability .8; independence would falsely yield .96",
+        "receiving_operation": "Take the actual quantities/scale and comparison in the source case as an encoding task operand. This creates a candidate/evaluand; select no human-perception result unless its actual source task and population match.",
+        "actual_received_output": {
+          "encoding_task": "How much independent support do two copies add?",
+          "required_quantity_or_comparison_context": "common event root",
+          "source_comparison": "The same underlying event still has probability .8",
+          "candidate_caption": "The same underlying event still has probability .8",
+          "human_error_difference": "NOT_MEASURED"
+        },
+        "independent_premises": "No candidate proves lower error, current efficacy, speed, learning or a source-result transport.",
+        "cheap_alternative": "A short source-linked note, labelled table or direct read can perform the same receiving step. No implementation, measured savings, human efficacy or universal workflow need is established. Construction, source recovery, context, interpretation, validation, failed alternatives, review, maintenance and owner effort remain separate unmeasured costs unless the finite case explicitly counts a narrow operation."
+      }
+    },
+    {
+      "id": "QF02-VIS-P06",
+      "source": "A3:VIS-P06",
+      "target": "A1:DB-15",
+      "old_status": "material",
+      "new_status": "material",
+      "pair_id": "A1:DB-15|A3:VIS-P06",
+      "orientation": "reverse",
+      "old_block_id": "IK-A3-DB-15-material",
+      "new_block_id": "IK-A3-DB-15-material",
+      "product_action": "RETAIN_POSITIVE_CONTROL_WITH_ACTUAL_OPERANDS",
+      "operation_kind": "joint_worlds",
+      "carrier": "VIS-X02 aligned pairs (1,0),(3,2) and opposed pairs (1,2),(3,0), equally weighted within each model.",
+      "actual_source_operand": "The exact pairings preserve both marginals while P(A>B) is 1 in aligned and 1/2 in opposed.",
+      "interpretation_mapping": "Receive each joint pair list and evaluate the event A>B under its declared uniform finite measure; compare the result with the 3/4 decision threshold.",
+      "receiving_operation": "Receive each joint pair list and evaluate the event A>B under its declared uniform finite measure; compare the result with the 3/4 decision threshold.",
+      "changed_consequence": "The aligned model selects A; the opposed model does not. Marginals alone do not select one result. This is an existing exact positive control.",
+      "independent_premises": "Within-model worlds have their supplied equal weights and the comparison/threshold are the stated task. No empirical calibration or actual reader advantage follows.",
+      "cheap_alternative": "The two-row joint table or explicit probabilities suffice.",
+      "reentry": "A changed pairing, weights, task event or threshold requires recomputation.",
+      "provenance": [
+        "A3:scientific/vis/analytical-results.json#VIS-X02"
+      ],
+      "original_product_disposition": "Positive control retained, now with the actual arrays received rather than merely the words dependence structure.",
+      "native_property_locator": "A3:scientific/vis/properties.json#/5",
+      "native_record_sha256": "4d07081117ec3d7012f5b81cfac0f0e8d72588c2ab99525bf2e74dbc8ba41611",
+      "old_contract_id": "IK:A3:VIS-P06>A1:DB-15",
+      "old_product": {
+        "evidence_combination_question": "Can marginals alone establish the probability A exceeds B?",
+        "identity_or_dependence_requirement": "dependence structure",
+        "unsupported_combination": "Equal marginals imply the same comparison probability",
+        "qualified_evidence_statement": "The two pairings give probabilities 1 and 1/2",
+        "calibrated_joint_probability": "NOT_NEWLY_ESTIMATED"
+      },
+      "evidence_ceiling": "Literal admitted native case or explicitly stated S finite construction; no new empirical calibration, participant trial, general efficacy, scientific priority or independent terminal acceptance.",
+      "resource_consequences": "Uses existing records and bounded arithmetic only. Source recovery, checking, mapping, coordination, preparation, later review and maintenance still cost resources; no measured owner saving or runtime budget increase.",
+      "appropriate_other_receivers_preserved": [
+        {
+          "target": "A1:DB-13",
+          "contract_id": "IK:A3:VIS-P06>A1:DB-13",
+          "source_operand": "joint pairs (1,0),(3,2) and (1,2),(3,0) share marginals but yield P(A>B)=1 versus1/2",
+          "actual_received_output": {
+            "plan_question": "Can marginals alone establish the probability A exceeds B?",
+            "candidate_or_direct_alternative": "Preserve the relevant joint pairing",
+            "quality_constraint": "dependence structure",
+            "supported_cost_or_quality_scope": "The two pairings give probabilities 1 and 1/2",
+            "unmeasured_costs": "UNKNOWN"
+          }
+        },
+        {
+          "target": "A1:DB-14",
+          "contract_id": "IK:A3:VIS-P06>A1:DB-14",
+          "source_operand": "joint pairs (1,0),(3,2) and (1,2),(3,0) share marginals but yield P(A>B)=1 versus1/2",
+          "actual_received_output": {
+            "reference_or_task_question": "Can marginals alone establish the probability A exceeds B?",
+            "unsupported_quality_extension": "Equal marginals imply the same comparison probability",
+            "qualified_result": "The two pairings give probabilities 1 and 1/2",
+            "validation_discriminator": "Compute the event on the two actual joint pair lists"
+          }
+        },
+        {
+          "target": "A1:IR-06",
+          "contract_id": "IK:A3:VIS-P06>A1:IR-06",
+          "source_operand": "joint pairs (1,0),(3,2) and (1,2),(3,0) share marginals but yield P(A>B)=1 versus1/2",
+          "actual_received_output": {
+            "downstream_endpoint": "Can marginals alone establish the probability A exceeds B?",
+            "comparison_or_control": "Preserve the relevant joint pairing",
+            "source_scoped_result": "The two pairings give probabilities 1 and 1/2",
+            "unjustified_outcome_extension": "Equal marginals imply the same comparison probability",
+            "new_effect": "UNMEASURED"
+          }
+        },
+        {
+          "target": "A1:IR-10",
+          "contract_id": "IK:A3:VIS-P06>A1:IR-10",
+          "source_operand": "joint pairs (1,0),(3,2) and (1,2),(3,0) share marginals but yield P(A>B)=1 versus1/2",
+          "actual_received_output": {
+            "information_action_candidate": "Compute the event on the two actual joint pair lists",
+            "terminal_question": "Can marginals alone establish the probability A exceeds B?",
+            "required_distinction": "dependence structure",
+            "already_received_result": "The two pairings give probabilities 1 and 1/2",
+            "numerical_action_ranking": "UNRESOLVED_WITHOUT_COMMON_FORECASTS_AND_COSTS"
+          }
+        },
+        {
+          "target": "A1:AR-08",
+          "contract_id": "IK:A3:VIS-P06>A1:AR-08",
+          "source_operand": "joint pairs (1,0),(3,2) and (1,2),(3,0) share marginals but yield P(A>B)=1 versus1/2",
+          "actual_received_output": {
+            "source_valid_account": "The two pairings give probabilities 1 and 1/2",
+            "source_route": "A3:scientific/vis/report.md#executed-finite-discriminators",
+            "current_applicability_condition": "dependence structure",
+            "unwarranted_current_extension": "Equal marginals imply the same comparison probability"
+          }
+        },
+        {
+          "target": "A1:CI-03",
+          "contract_id": "IK:A3:VIS-P06>A1:CI-03",
+          "source_operand": "joint pairs (1,0),(3,2) and (1,2),(3,0) share marginals but yield P(A>B)=1 versus1/2",
+          "actual_received_output": {
+            "semantic_dependency": "dependence structure",
+            "retained_scoped_result": "The two pairings give probabilities 1 and 1/2",
+            "extension_requiring_reassessment": "Equal marginals imply the same comparison probability",
+            "reentry_question": "Compute the event on the two actual joint pair lists"
+          }
+        }
+      ],
+      "opposite": {
+        "source": "A1:DB-15",
+        "target": "A3:VIS-P06",
+        "old_status": "material",
+        "new_status": "material",
+        "contract_id": "IK:A1:DB-15>A3:VIS-P06",
+        "independent_reason": "A1 supplies a different finite dependence case, duplicate derivations of one event. The uncertainty receiver excludes .96 and retains .8 for this model; this is not inferred by reversing VIS-X02.",
+        "actual_source_operand": "two displayed derivations depend on the same event of probability .8; independence would falsely yield .96",
+        "receiving_operation": "Carry the source possible-world set, uncertainty bound or shared-event dependence into the displayed range/unknown or probability interpretation; do not plot unknown as zero or derived copies as independent.",
+        "actual_received_output": {
+          "uncertainty_question": "How much independent support do two copies add?",
+          "inadmissible_probability_or_certainty_claim": "Two .8 derivations from one event combine to .96",
+          "scoped_probability_range_or_unknown": "The same underlying event still has probability .8",
+          "required_dependence_or_worlds": "common event root"
+        },
+        "independent_premises": "Calibration, loss/threshold and actual receiver understanding remain independent.",
+        "cheap_alternative": "A short source-linked note, labelled table or direct read can perform the same receiving step. No implementation, measured savings, human efficacy or universal workflow need is established. Construction, source recovery, context, interpretation, validation, failed alternatives, review, maintenance and owner effort remain separate unmeasured costs unless the finite case explicitly counts a narrow operation."
+      }
+    },
+    {
+      "id": "QF02-VIS-P07",
+      "source": "A3:VIS-P07",
+      "target": "A1:DB-15",
+      "old_status": "material",
+      "new_status": "material",
+      "pair_id": "A1:DB-15|A3:VIS-P07",
+      "orientation": "reverse",
+      "old_block_id": "IK-A3-DB-15-material",
+      "new_block_id": "IK-A3-DB-15-material",
+      "product_action": "WITHDRAW_OLD_PRODUCT_AND_REPLACE_WITH_BOUND_SOURCE_BRANCH",
+      "operation_kind": "truth_event_partition",
+      "carrier": "VIS-X03 exhaustive paired binary-response rows with truth=1, faithful response, distorted response, introduced error and corrected error.",
+      "actual_source_operand": "The actual truth table separates a changed wrong→right answer from a changed right→wrong answer; both trigger any-change.",
+      "interpretation_mapping": "Import the event predicates H=introduced error, C=corrected error and D=response change. Verify rowwise D=H∨C and H∧C=false, and E_new=E_old+H−C. This constrains any probability model subsequently placed on these same paired rows.",
+      "receiving_operation": "Import the event predicates H=introduced error, C=corrected error and D=response change. Verify rowwise D=H∨C and H∧C=false, and E_new=E_old+H−C. This constrains any probability model subsequently placed on these same paired rows.",
+      "changed_consequence": "An any-change probability cannot be substituted for new-error or harm probability. The receiver retains P(D)=P(H)+P(C) and P(E_new)=P(E_old)+P(H)−P(C) without assigning missing probabilities.",
+      "independent_premises": "The binary truth and the paired cases have the supplied meanings; no empirical frequency measure is assigned to the four logically possible rows.",
+      "cheap_alternative": "Use the four-row truth table and a truth-sensitive paired score; no larger visualization is required.",
+      "reentry": "Different truth labels, multiclass/error semantics or empirical sampling require a new event mapping.",
+      "provenance": [
+        "A3:scientific/vis/analytical-results.json#VIS-X03",
+        "A3:scientific/vis/properties.json#/6"
+      ],
+      "original_product_disposition": "The old extraction/decision endpoint phrase is withdrawn as dependence evidence. This is an explicit alternate native analytical instrument branch.",
+      "native_property_locator": "A3:scientific/vis/properties.json#/6",
+      "native_record_sha256": "4d07081117ec3d7012f5b81cfac0f0e8d72588c2ab99525bf2e74dbc8ba41611",
+      "old_contract_id": "IK:A3:VIS-P07>A1:DB-15",
+      "old_product": {
+        "evidence_combination_question": "What outcome does the visualization comparison demonstrate?",
+        "identity_or_dependence_requirement": "claimed outcome and comparison conditions",
+        "unsupported_combination": "Perceptual extraction establishes correct decisions and sustained use",
+        "qualified_evidence_statement": "Extraction, decision and later use are separate endpoints",
+        "calibrated_joint_probability": "NOT_NEWLY_ESTIMATED"
+      },
+      "evidence_ceiling": "Literal admitted native case or explicitly stated S finite construction; no new empirical calibration, participant trial, general efficacy, scientific priority or independent terminal acceptance.",
+      "resource_consequences": "Uses existing records and bounded arithmetic only. Source recovery, checking, mapping, coordination, preparation, later review and maintenance still cost resources; no measured owner saving or runtime budget increase.",
+      "appropriate_other_receivers_preserved": [
+        {
+          "target": "A1:DB-13",
+          "contract_id": "IK:A3:VIS-P07>A1:DB-13",
+          "source_operand": "perceptual extraction, insight, correct decision and sustained use are different outcomes",
+          "actual_received_output": {
+            "plan_question": "What outcome does the visualization comparison demonstrate?",
+            "candidate_or_direct_alternative": "Evaluate the endpoint claimed under matched information",
+            "quality_constraint": "claimed outcome and comparison conditions",
+            "supported_cost_or_quality_scope": "Extraction, decision and later use are separate endpoints",
+            "unmeasured_costs": "UNKNOWN"
+          }
+        },
+        {
+          "target": "A1:DB-14",
+          "contract_id": "IK:A3:VIS-P07>A1:DB-14",
+          "source_operand": "perceptual extraction, insight, correct decision and sustained use are different outcomes",
+          "actual_received_output": {
+            "reference_or_task_question": "What outcome does the visualization comparison demonstrate?",
+            "unsupported_quality_extension": "Perceptual extraction establishes correct decisions and sustained use",
+            "qualified_result": "Extraction, decision and later use are separate endpoints",
+            "validation_discriminator": "Compare evidence bearer with the claimed consequential outcome"
+          }
+        },
+        {
+          "target": "A1:IR-06",
+          "contract_id": "IK:A3:VIS-P07>A1:IR-06",
+          "source_operand": "perceptual extraction, insight, correct decision and sustained use are different outcomes",
+          "actual_received_output": {
+            "downstream_endpoint": "What outcome does the visualization comparison demonstrate?",
+            "comparison_or_control": "Evaluate the endpoint claimed under matched information",
+            "source_scoped_result": "Extraction, decision and later use are separate endpoints",
+            "unjustified_outcome_extension": "Perceptual extraction establishes correct decisions and sustained use",
+            "new_effect": "UNMEASURED"
+          }
+        },
+        {
+          "target": "A1:IR-10",
+          "contract_id": "IK:A3:VIS-P07>A1:IR-10",
+          "source_operand": "perceptual extraction, insight, correct decision and sustained use are different outcomes",
+          "actual_received_output": {
+            "information_action_candidate": "Compare evidence bearer with the claimed consequential outcome",
+            "terminal_question": "What outcome does the visualization comparison demonstrate?",
+            "required_distinction": "claimed outcome and comparison conditions",
+            "already_received_result": "Extraction, decision and later use are separate endpoints",
+            "numerical_action_ranking": "UNRESOLVED_WITHOUT_COMMON_FORECASTS_AND_COSTS"
+          }
+        },
+        {
+          "target": "A1:AR-08",
+          "contract_id": "IK:A3:VIS-P07>A1:AR-08",
+          "source_operand": "perceptual extraction, insight, correct decision and sustained use are different outcomes",
+          "actual_received_output": {
+            "source_valid_account": "Extraction, decision and later use are separate endpoints",
+            "source_route": "A3:scientific/vis/properties.json#/6",
+            "current_applicability_condition": "claimed outcome and comparison conditions",
+            "unwarranted_current_extension": "Perceptual extraction establishes correct decisions and sustained use"
+          }
+        },
+        {
+          "target": "A1:CI-03",
+          "contract_id": "IK:A3:VIS-P07>A1:CI-03",
+          "source_operand": "perceptual extraction, insight, correct decision and sustained use are different outcomes",
+          "actual_received_output": {
+            "semantic_dependency": "claimed outcome and comparison conditions",
+            "retained_scoped_result": "Extraction, decision and later use are separate endpoints",
+            "extension_requiring_reassessment": "Perceptual extraction establishes correct decisions and sustained use",
+            "reentry_question": "Compare evidence bearer with the claimed consequential outcome"
+          }
+        }
+      ],
+      "opposite": {
+        "source": "A1:DB-15",
+        "target": "A3:VIS-P07",
+        "old_status": "material",
+        "new_status": "material",
+        "contract_id": "IK:A1:DB-15>A3:VIS-P07",
+        "independent_reason": "A1 supplies a concrete correct answer and erroneous comparison for an evaluation endpoint concerning evidence confidence. The criterion cannot credit .96 for shared E; no reader-performance result is claimed.",
+        "actual_source_operand": "two displayed derivations depend on the same event of probability .8; independence would falsely yield .96",
+        "receiving_operation": "Set the source output as the intermediate quantity and its stated receiving consequence as the endpoint; compare the adequate direct/table control under the same information.",
+        "actual_received_output": {
+          "endpoint": "How much independent support do two copies add?",
+          "candidate_or_control": "Preserve shared event identity in the dependence model",
+          "qualified_evidence": "The same underlying event still has probability .8",
+          "unsupported_endpoint_extension": "Two .8 derivations from one event combine to .96"
+        },
+        "independent_premises": "Actual performance observations, outcome validity and complete cost remain independent.",
+        "cheap_alternative": "A short source-linked note, labelled table or direct read can perform the same receiving step. No implementation, measured savings, human efficacy or universal workflow need is established. Construction, source recovery, context, interpretation, validation, failed alternatives, review, maintenance and owner effort remain separate unmeasured costs unless the finite case explicitly counts a narrow operation."
+      }
+    },
+    {
+      "id": "QF02-VIS-P10",
+      "source": "A3:VIS-P10",
+      "target": "A1:DB-15",
+      "old_status": "material",
+      "new_status": "material",
+      "pair_id": "A1:DB-15|A3:VIS-P10",
+      "orientation": "reverse",
+      "old_block_id": "IK-A3-DB-15-material",
+      "new_block_id": "IK-A3-DB-15-material",
+      "product_action": "WITHDRAW_OLD_PRODUCT_AND_REPLACE_WITH_BOUND_SOURCE_BRANCH",
+      "operation_kind": "truth_event_transfer",
+      "carrier": "The same native VIS-X03 paired cases; the transported metric is any-answer-change and the intended claim is introduced error.",
+      "actual_source_operand": "VIS-P10 explicitly includes the adverse case where a changed answer becomes more correct; VIS-X03 provides that actual paired row (faithful=0, distorted=1, truth=1).",
+      "interpretation_mapping": "Map source any-change and target introduced-error events on the actual paired table. The wrong→right row belongs to change but not introduced error, so reject the proposed identity before transporting a probability or confidence summary.",
+      "receiving_operation": "Map source any-change and target introduced-error events on the actual paired table. The wrong→right row belongs to change but not introduced error, so reject the proposed identity before transporting a probability or confidence summary.",
+      "changed_consequence": "A transported change metric cannot stand for deception harm; retain the event-partition constraint and require a truth-sensitive target score. No new human/model modality effect or transfer success is asserted.",
+      "independent_premises": "The target claim truly concerns introduced error with this paired truth definition. Actual receiver/modalities, outcome frequencies and causal effect remain independently unobserved.",
+      "cheap_alternative": "Add truth-sensitive paired scoring using the existing table; exact text data can suffice.",
+      "reentry": "A different metric, reference truth, receiver, task or error event must be rebound.",
+      "provenance": [
+        "A3:scientific/vis/analytical-results.json#VIS-X03",
+        "A3:scientific/vis/properties.json#/9"
+      ],
+      "original_product_disposition": "The mode-name distinction itself is not event dependence. This explicit metric-transfer branch shares one witness with VIS-P07 and is not a second experiment.",
+      "native_property_locator": "A3:scientific/vis/properties.json#/9",
+      "native_record_sha256": "4d07081117ec3d7012f5b81cfac0f0e8d72588c2ab99525bf2e74dbc8ba41611",
+      "old_contract_id": "IK:A3:VIS-P10>A1:DB-15",
+      "old_product": {
+        "evidence_combination_question": "Does one input mode justify claims about another receiver task?",
+        "identity_or_dependence_requirement": "input mode and receiver operation",
+        "unsupported_combination": "Chart-spec checking proves browser or human chart competence",
+        "qualified_evidence_statement": "Model spec QA, static chart QA, browser action and human use require distinct tests",
+        "calibrated_joint_probability": "NOT_NEWLY_ESTIMATED"
+      },
+      "evidence_ceiling": "Literal admitted native case or explicitly stated S finite construction; no new empirical calibration, participant trial, general efficacy, scientific priority or independent terminal acceptance.",
+      "resource_consequences": "Uses existing records and bounded arithmetic only. Source recovery, checking, mapping, coordination, preparation, later review and maintenance still cost resources; no measured owner saving or runtime budget increase.",
+      "appropriate_other_receivers_preserved": [
+        {
+          "target": "A1:DB-13",
+          "contract_id": "IK:A3:VIS-P10>A1:DB-13",
+          "source_operand": "model spec checking, static chart QA, browser action and human use require distinct receiving tests",
+          "actual_received_output": {
+            "plan_question": "Does one input mode justify claims about another receiver task?",
+            "candidate_or_direct_alternative": "Match actual input and reference task to the receiver",
+            "quality_constraint": "input mode and receiver operation",
+            "supported_cost_or_quality_scope": "Model spec QA, static chart QA, browser action and human use require distinct tests",
+            "unmeasured_costs": "UNKNOWN"
+          }
+        },
+        {
+          "target": "A1:DB-14",
+          "contract_id": "IK:A3:VIS-P10>A1:DB-14",
+          "source_operand": "model spec checking, static chart QA, browser action and human use require distinct receiving tests",
+          "actual_received_output": {
+            "reference_or_task_question": "Does one input mode justify claims about another receiver task?",
+            "unsupported_quality_extension": "Chart-spec checking proves browser or human chart competence",
+            "qualified_result": "Model spec QA, static chart QA, browser action and human use require distinct tests",
+            "validation_discriminator": "Compare the original and receiving input/task contracts"
+          }
+        },
+        {
+          "target": "A1:IR-06",
+          "contract_id": "IK:A3:VIS-P10>A1:IR-06",
+          "source_operand": "model spec checking, static chart QA, browser action and human use require distinct receiving tests",
+          "actual_received_output": {
+            "downstream_endpoint": "Does one input mode justify claims about another receiver task?",
+            "comparison_or_control": "Match actual input and reference task to the receiver",
+            "source_scoped_result": "Model spec QA, static chart QA, browser action and human use require distinct tests",
+            "unjustified_outcome_extension": "Chart-spec checking proves browser or human chart competence",
+            "new_effect": "UNMEASURED"
+          }
+        },
+        {
+          "target": "A1:IR-10",
+          "contract_id": "IK:A3:VIS-P10>A1:IR-10",
+          "source_operand": "model spec checking, static chart QA, browser action and human use require distinct receiving tests",
+          "actual_received_output": {
+            "information_action_candidate": "Compare the original and receiving input/task contracts",
+            "terminal_question": "Does one input mode justify claims about another receiver task?",
+            "required_distinction": "input mode and receiver operation",
+            "already_received_result": "Model spec QA, static chart QA, browser action and human use require distinct tests",
+            "numerical_action_ranking": "UNRESOLVED_WITHOUT_COMMON_FORECASTS_AND_COSTS"
+          }
+        },
+        {
+          "target": "A1:AR-08",
+          "contract_id": "IK:A3:VIS-P10>A1:AR-08",
+          "source_operand": "model spec checking, static chart QA, browser action and human use require distinct receiving tests",
+          "actual_received_output": {
+            "source_valid_account": "Model spec QA, static chart QA, browser action and human use require distinct tests",
+            "source_route": "A3:scientific/vis/properties.json#/9",
+            "current_applicability_condition": "input mode and receiver operation",
+            "unwarranted_current_extension": "Chart-spec checking proves browser or human chart competence"
+          }
+        },
+        {
+          "target": "A1:CI-03",
+          "contract_id": "IK:A3:VIS-P10>A1:CI-03",
+          "source_operand": "model spec checking, static chart QA, browser action and human use require distinct receiving tests",
+          "actual_received_output": {
+            "semantic_dependency": "input mode and receiver operation",
+            "retained_scoped_result": "Model spec QA, static chart QA, browser action and human use require distinct tests",
+            "extension_requiring_reassessment": "Chart-spec checking proves browser or human chart competence",
+            "reentry_question": "Compare the original and receiving input/task contracts"
+          }
+        }
+      ],
+      "opposite": {
+        "source": "A1:DB-15",
+        "target": "A3:VIS-P10",
+        "old_status": "material",
+        "new_status": "material",
+        "contract_id": "IK:A1:DB-15>A3:VIS-P10",
+        "independent_reason": "The A1 event model supplies a condition for transfer of the displayed probability: a receiver preserving common root must preserve .8. A different model/independent event does not inherit that answer. Actual modality performance remains open.",
+        "actual_source_operand": "two displayed derivations depend on the same event of probability .8; independence would falsely yield .96",
+        "receiving_operation": "Use the source result/evidence kind to separate mathematical decoding, model response and human outcome; identify the extra recipient/modal correspondence needed before claiming transported efficacy.",
+        "actual_received_output": {
+          "source_result": "The same underlying event still has probability .8",
+          "original_operation": "Compare same-parent and independently generated evidence models",
+          "transport_conditions": "common event root",
+          "blocked_transport_claim": "Two .8 derivations from one event combine to .96",
+          "new_receiver_result": "UNMEASURED"
+        },
+        "independent_premises": "Matched receiving experiment and actual intended-reader outcome remain independent.",
+        "cheap_alternative": "A short source-linked note, labelled table or direct read can perform the same receiving step. No implementation, measured savings, human efficacy or universal workflow need is established. Construction, source recovery, context, interpretation, validation, failed alternatives, review, maintenance and owner effort remain separate unmeasured costs unless the finite case explicitly counts a narrow operation."
+      }
+    },
+    {
+      "id": "QF02-VIS-P12",
+      "source": "A3:VIS-P12",
+      "target": "A1:DB-15",
+      "old_status": "material",
+      "new_status": "material",
+      "pair_id": "A1:DB-15|A3:VIS-P12",
+      "orientation": "reverse",
+      "old_block_id": "IK-A3-DB-15-material",
+      "new_block_id": "IK-A3-DB-15-material",
+      "product_action": "WITHDRAW_OLD_PRODUCT_AND_REPLACE_WITH_BOUND_SOURCE_BRANCH",
+      "operation_kind": "selected_view_roots",
+      "carrier": "VIS-X05 rows a(success,.4), b(success,.5), c(failure,2.0), with the literal filter runtime<1.",
+      "actual_source_operand": "The reconstructed selected view contains a,b; the original table contains a,b,c. Selected failure rate is 0, whole-table failure rate is 1/3.",
+      "interpretation_mapping": "Map selected rows back to their original IDs and condition the summary on the filter. Combine selected view and full table by occurrence identity: a,b do not become new observations.",
+      "receiving_operation": "Map selected rows back to their original IDs and condition the summary on the filter. Combine selected view and full table by occurrence identity: a,b do not become new observations.",
+      "changed_consequence": "Five description occurrences across view and source represent three source rows. Zero selected failures cannot independently corroborate zero population failures; the full-table descriptive rate remains 1/3.",
+      "independent_premises": "The source IDs, complete three-row domain and filter are correct. Distinct IDs alone do not establish independent sampling or calibrated deployment probabilities.",
+      "cheap_alternative": "A three-row source table plus the filter and counts is sufficient.",
+      "reentry": "Changed source rows, filter, identity map, target population or sample mechanism reopens the inference.",
+      "provenance": [
+        "A3:scientific/vis/analytical-results.json#VIS-X05"
+      ],
+      "original_product_disposition": "This actual selected-to-source mapping replaces the old generic selected-view distinction.",
+      "native_property_locator": "A3:scientific/vis/properties.json#/11",
+      "native_record_sha256": "4d07081117ec3d7012f5b81cfac0f0e8d72588c2ab99525bf2e74dbc8ba41611",
+      "old_contract_id": "IK:A3:VIS-P12>A1:DB-15",
+      "old_product": {
+        "evidence_combination_question": "Can the exact evidence view be reconstructed?",
+        "identity_or_dependence_requirement": "selected view state and claim scope",
+        "unsupported_combination": "A selected screenshot alone fixes the underlying data and filter",
+        "qualified_evidence_statement": "Data identity, filter and annotation are jointly required",
+        "calibrated_joint_probability": "NOT_NEWLY_ESTIMATED"
+      },
+      "evidence_ceiling": "Literal admitted native case or explicitly stated S finite construction; no new empirical calibration, participant trial, general efficacy, scientific priority or independent terminal acceptance.",
+      "resource_consequences": "Uses existing records and bounded arithmetic only. Source recovery, checking, mapping, coordination, preparation, later review and maintenance still cost resources; no measured owner saving or runtime budget increase.",
+      "appropriate_other_receivers_preserved": [
+        {
+          "target": "A1:DB-13",
+          "contract_id": "IK:A3:VIS-P12>A1:DB-13",
+          "source_operand": "data identity, filter and annotation recover a selected view without certifying unrestricted source truth",
+          "actual_received_output": {
+            "plan_question": "Can the exact evidence view be reconstructed?",
+            "candidate_or_direct_alternative": "Retain the versioned data/view/filter tuple",
+            "quality_constraint": "selected view state and claim scope",
+            "supported_cost_or_quality_scope": "Data identity, filter and annotation are jointly required",
+            "unmeasured_costs": "UNKNOWN"
+          }
+        },
+        {
+          "target": "A1:DB-14",
+          "contract_id": "IK:A3:VIS-P12>A1:DB-14",
+          "source_operand": "data identity, filter and annotation recover a selected view without certifying unrestricted source truth",
+          "actual_received_output": {
+            "reference_or_task_question": "Can the exact evidence view be reconstructed?",
+            "unsupported_quality_extension": "A selected screenshot alone fixes the underlying data and filter",
+            "qualified_result": "Data identity, filter and annotation are jointly required",
+            "validation_discriminator": "Reconstruct the same selection from the preserved tuple"
+          }
+        },
+        {
+          "target": "A1:IR-06",
+          "contract_id": "IK:A3:VIS-P12>A1:IR-06",
+          "source_operand": "data identity, filter and annotation recover a selected view without certifying unrestricted source truth",
+          "actual_received_output": {
+            "downstream_endpoint": "Can the exact evidence view be reconstructed?",
+            "comparison_or_control": "Retain the versioned data/view/filter tuple",
+            "source_scoped_result": "Data identity, filter and annotation are jointly required",
+            "unjustified_outcome_extension": "A selected screenshot alone fixes the underlying data and filter",
+            "new_effect": "UNMEASURED"
+          }
+        },
+        {
+          "target": "A1:IR-10",
+          "contract_id": "IK:A3:VIS-P12>A1:IR-10",
+          "source_operand": "data identity, filter and annotation recover a selected view without certifying unrestricted source truth",
+          "actual_received_output": {
+            "information_action_candidate": "Reconstruct the same selection from the preserved tuple",
+            "terminal_question": "Can the exact evidence view be reconstructed?",
+            "required_distinction": "selected view state and claim scope",
+            "already_received_result": "Data identity, filter and annotation are jointly required",
+            "numerical_action_ranking": "UNRESOLVED_WITHOUT_COMMON_FORECASTS_AND_COSTS"
+          }
+        },
+        {
+          "target": "A1:AR-08",
+          "contract_id": "IK:A3:VIS-P12>A1:AR-08",
+          "source_operand": "data identity, filter and annotation recover a selected view without certifying unrestricted source truth",
+          "actual_received_output": {
+            "source_valid_account": "Data identity, filter and annotation are jointly required",
+            "source_route": "A3:scientific/vis/properties.json#/11",
+            "current_applicability_condition": "selected view state and claim scope",
+            "unwarranted_current_extension": "A selected screenshot alone fixes the underlying data and filter"
+          }
+        },
+        {
+          "target": "A1:CI-03",
+          "contract_id": "IK:A3:VIS-P12>A1:CI-03",
+          "source_operand": "data identity, filter and annotation recover a selected view without certifying unrestricted source truth",
+          "actual_received_output": {
+            "semantic_dependency": "selected view state and claim scope",
+            "retained_scoped_result": "Data identity, filter and annotation are jointly required",
+            "extension_requiring_reassessment": "A selected screenshot alone fixes the underlying data and filter",
+            "reentry_question": "Reconstruct the same selection from the preserved tuple"
+          }
+        }
+      ],
+      "opposite": {
+        "source": "A1:DB-15",
+        "target": "A3:VIS-P12",
+        "old_status": "examined_unresolved",
+        "new_status": "examined_unresolved",
+        "contract_id": "IK:A1:DB-15>A3:VIS-P12",
+        "independent_reason": "The A1 source has an event-dependence result but no actual rendered/filter/view-state reconstruction at this declared interface. The current direct direction remains unresolved; this does not negate the opposite VIS-X05 source-view contribution.",
+        "actual_source_operand": "two displayed derivations depend on the same event of probability .8; independence would falsely yield .96",
+        "receiving_operation": "Bind the source rows/versions, relevant query or filter and the interpreted claim into a reconstructible evidence-view state; preserve a route to omitted source context.",
+        "actual_received_output": null,
+        "independent_premises": "Source truth, current applicability and observed reconstruction remain independent.",
+        "cheap_alternative": "A short source-linked note, labelled table or direct read can perform the same receiving step. No implementation, measured savings, human efficacy or universal workflow need is established. Construction, source recovery, context, interpretation, validation, failed alternatives, review, maintenance and owner effort remain separate unmeasured costs unless the finite case explicitly counts a narrow operation."
+      }
+    },
+    {
+      "id": "QF02-KM-P07",
+      "source": "A3:KM-P07",
+      "target": "A1:DB-15",
+      "old_status": "material",
+      "new_status": "material",
+      "pair_id": "A1:DB-15|A3:KM-P07",
+      "orientation": "reverse",
+      "old_block_id": "IK-A3-DB-15-material",
+      "new_block_id": "IK-A3-DB-15-material",
+      "product_action": "RETAIN_POSITIVE_CONTROL_WITH_ACTUAL_OPERANDS",
+      "operation_kind": "common_source_rival",
+      "carrier": "The native qualitative contrast between agreeing practice accounts copied from common sources and accounts with distinct diagnostic observations.",
+      "actual_source_operand": "The source explicitly supplies common sources as an alternative explanation of agreement and a shared diagnostic test as an inquiry option; it supplies no numeric confidence or established independent sample.",
+      "interpretation_mapping": "Keep a common-source completion in the receiving explanation set when only agreement is supplied. An independence-based corroboration claim is unsupported until additional origin/test evidence excludes that completion.",
+      "receiving_operation": "Keep a common-source completion in the receiving explanation set when only agreement is supplied. An independence-based corroboration claim is unsupported until additional origin/test evidence excludes that completion.",
+      "changed_consequence": "Repeated agreement alone is not credited as independent confirmation. Known shared roots can be grouped; merely different tellers are not proof of conditionally independent errors.",
+      "independent_premises": "Actual origin relationships and test opportunities require source-sensitive inquiry. Different roots, if later known, still do not by themselves entail independent errors.",
+      "cheap_alternative": "A qualitative common-source warning and one targeted independent diagnostic question suffice; no calibration is needed.",
+      "reentry": "New observations or a justified origin/error model may alter corroboration.",
+      "provenance": [
+        "A3:scientific/km/properties.json#/properties/6"
+      ],
+      "original_product_disposition": "Positive qualitative control retained. Account symbols would be logical roles, not invented empirical witnesses.",
+      "native_property_locator": "A3:scientific/km/properties.json#/properties/6",
+      "native_record_sha256": "e71f3a7afe50c417a452c4e5aeec01e6f37738cef5b73eb2a2725985dee5de52",
+      "old_contract_id": "IK:A3:KM-P07>A1:DB-15",
+      "old_product": {
+        "evidence_combination_question": "Do agreeing practice accounts establish independent confirmation?",
+        "identity_or_dependence_requirement": "source roots and shared testing opportunity",
+        "unsupported_combination": "Repeated agreement is independent evidence",
+        "qualified_evidence_statement": "Common sources can explain agreement; divergent accounts may motivate a test",
+        "calibrated_joint_probability": "NOT_NEWLY_ESTIMATED"
+      },
+      "evidence_ceiling": "Literal admitted native case or explicitly stated S finite construction; no new empirical calibration, participant trial, general efficacy, scientific priority or independent terminal acceptance.",
+      "resource_consequences": "Uses existing records and bounded arithmetic only. Source recovery, checking, mapping, coordination, preparation, later review and maintenance still cost resources; no measured owner saving or runtime budget increase.",
+      "appropriate_other_receivers_preserved": [
+        {
+          "target": "A1:DB-13",
+          "contract_id": "IK:A3:KM-P07>A1:DB-13",
+          "source_operand": "divergent practice accounts can motivate a diagnostic test; repeated agreement need not be independent evidence",
+          "actual_received_output": {
+            "plan_question": "Do agreeing practice accounts establish independent confirmation?",
+            "candidate_or_direct_alternative": "Retain source dependence and the diagnostic rival",
+            "quality_constraint": "source roots and shared testing opportunity",
+            "supported_cost_or_quality_scope": "Common sources can explain agreement; divergent accounts may motivate a test",
+            "unmeasured_costs": "UNKNOWN"
+          }
+        },
+        {
+          "target": "A1:DB-14",
+          "contract_id": "IK:A3:KM-P07>A1:DB-14",
+          "source_operand": "divergent practice accounts can motivate a diagnostic test; repeated agreement need not be independent evidence",
+          "actual_received_output": {
+            "reference_or_task_question": "Do agreeing practice accounts establish independent confirmation?",
+            "unsupported_quality_extension": "Repeated agreement is independent evidence",
+            "qualified_result": "Common sources can explain agreement; divergent accounts may motivate a test",
+            "validation_discriminator": "Test the rival against observations not merely copied accounts"
+          }
+        },
+        {
+          "target": "A1:IR-06",
+          "contract_id": "IK:A3:KM-P07>A1:IR-06",
+          "source_operand": "divergent practice accounts can motivate a diagnostic test; repeated agreement need not be independent evidence",
+          "actual_received_output": {
+            "downstream_endpoint": "Do agreeing practice accounts establish independent confirmation?",
+            "comparison_or_control": "Retain source dependence and the diagnostic rival",
+            "source_scoped_result": "Common sources can explain agreement; divergent accounts may motivate a test",
+            "unjustified_outcome_extension": "Repeated agreement is independent evidence",
+            "new_effect": "UNMEASURED"
+          }
+        },
+        {
+          "target": "A1:IR-10",
+          "contract_id": "IK:A3:KM-P07>A1:IR-10",
+          "source_operand": "divergent practice accounts can motivate a diagnostic test; repeated agreement need not be independent evidence",
+          "actual_received_output": {
+            "information_action_candidate": "Test the rival against observations not merely copied accounts",
+            "terminal_question": "Do agreeing practice accounts establish independent confirmation?",
+            "required_distinction": "source roots and shared testing opportunity",
+            "already_received_result": "Common sources can explain agreement; divergent accounts may motivate a test",
+            "numerical_action_ranking": "UNRESOLVED_WITHOUT_COMMON_FORECASTS_AND_COSTS"
+          }
+        },
+        {
+          "target": "A1:AR-08",
+          "contract_id": "IK:A3:KM-P07>A1:AR-08",
+          "source_operand": "divergent practice accounts can motivate a diagnostic test; repeated agreement need not be independent evidence",
+          "actual_received_output": {
+            "source_valid_account": "Common sources can explain agreement; divergent accounts may motivate a test",
+            "source_route": "A3:scientific/km/properties.json#/properties/6",
+            "current_applicability_condition": "source roots and shared testing opportunity",
+            "unwarranted_current_extension": "Repeated agreement is independent evidence"
+          }
+        },
+        {
+          "target": "A1:CI-03",
+          "contract_id": "IK:A3:KM-P07>A1:CI-03",
+          "source_operand": "divergent practice accounts can motivate a diagnostic test; repeated agreement need not be independent evidence",
+          "actual_received_output": {
+            "semantic_dependency": "source roots and shared testing opportunity",
+            "retained_scoped_result": "Common sources can explain agreement; divergent accounts may motivate a test",
+            "extension_requiring_reassessment": "Repeated agreement is independent evidence",
+            "reentry_question": "Test the rival against observations not merely copied accounts"
+          }
+        }
+      ],
+      "opposite": {
+        "source": "A1:DB-15",
+        "target": "A3:KM-P07",
+        "old_status": "material",
+        "new_status": "material",
+        "contract_id": "IK:A1:DB-15>A3:KM-P07",
+        "independent_reason": "The A1 counterexample supplies an actual rival to treating agreement as independent support and an explicit diagnostic common-root question. It does not establish a practice community or its observed success.",
+        "actual_source_operand": "two displayed derivations depend on the same event of probability .8; independence would falsely yield .96",
+        "receiving_operation": "Receive the source anomaly and contrasting account as a specific diagnostic question for a shared inquiry; keep copied descriptions separate from independent observations.",
+        "actual_received_output": {
+          "rival_account": "Two .8 derivations from one event combine to .96",
+          "scoped_source_account": "The same underlying event still has probability .8",
+          "diagnostic_question": "Compare same-parent and independently generated evidence models",
+          "joint_practice_observation": "NONE"
+        },
+        "independent_premises": "An actual practice community, shared test opportunity and resulting joint explanation remain independent.",
+        "cheap_alternative": "A short source-linked note, labelled table or direct read can perform the same receiving step. No implementation, measured savings, human efficacy or universal workflow need is established. Construction, source recovery, context, interpretation, validation, failed alternatives, review, maintenance and owner effort remain separate unmeasured costs unless the finite case explicitly counts a narrow operation."
+      }
+    },
+    {
+      "id": "QF02-KM-P10",
+      "source": "A3:KM-P10",
+      "target": "A1:DB-15",
+      "old_status": "material",
+      "new_status": "examined_unresolved",
+      "pair_id": "A1:DB-15|A3:KM-P10",
+      "orientation": "reverse",
+      "old_block_id": "IK-A3-DB-15-material",
+      "new_block_id": "IK-A3-DB-15-examined_unresolved",
+      "product_action": "WITHDRAW_UNSUPPORTED_SEPARATE_CREDIT",
+      "operation_kind": "unresolved",
+      "carrier": "The current guidance/history distinction and the received weak-evaluator caution.",
+      "actual_source_operand": "Retiring active guidance does not require erasing its history; a weak evaluator can delete useful experience.",
+      "interpretation_mapping": "Inspect whether the current product supplies a specific retained/deleted record, evaluator occurrence, shared evidence relation or conditional error law. Its current distinction supplies none of those bound operands.",
+      "receiving_operation": "Inspect whether the current product supplies a specific retained/deleted record, evaluator occurrence, shared evidence relation or conditional error law. Its current distinction supplies none of those bound operands.",
+      "changed_consequence": "Withdraw separate DB-15 material credit at this direct interface, while retaining the real renewal/historical-preservation contribution and the adverse evaluator finding at its source scope.",
+      "independent_premises": "A future positive may be only a qualitative dependence restriction, but it must be bound to an actual selection/evaluation product; a citation or the word evaluator alone is insufficient.",
+      "cheap_alternative": "A conditional/dormant guidance note with retained history suffices for renewal; use an actual event/root note for DB-15.",
+      "reentry": "Receive an actual selected/deleted assessment trace or explicitly bound same-evaluator relation; do not infer all evaluator errors are correlated from low quality alone.",
+      "provenance": [
+        "A3:scientific/km/properties.json#/properties/9",
+        "A3:scientific/km/sources.json#KM-S21"
+      ],
+      "original_product_disposition": "The native weak-evaluator adverse evidence is not rejected. Unknown correlation and missing record-level binding remain different from low evaluator quality.",
+      "native_property_locator": "A3:scientific/km/properties.json#/properties/9",
+      "native_record_sha256": "e71f3a7afe50c417a452c4e5aeec01e6f37738cef5b73eb2a2725985dee5de52",
+      "old_contract_id": "IK:A3:KM-P10>A1:DB-15",
+      "old_product": {
+        "evidence_combination_question": "What should be withdrawn when old guidance interferes?",
+        "identity_or_dependence_requirement": "active recommendation, historical meaning and evaluator quality",
+        "unsupported_combination": "Retiring active guidance requires deleting its history",
+        "qualified_evidence_statement": "Current guidance and historical retention are separate decisions",
+        "calibrated_joint_probability": "NOT_NEWLY_ESTIMATED"
+      },
+      "evidence_ceiling": "Literal admitted native case or explicitly stated S finite construction; no new empirical calibration, participant trial, general efficacy, scientific priority or independent terminal acceptance.",
+      "resource_consequences": "Uses existing records and bounded arithmetic only. Source recovery, checking, mapping, coordination, preparation, later review and maintenance still cost resources; no measured owner saving or runtime budget increase.",
+      "appropriate_other_receivers_preserved": [
+        {
+          "target": "A1:DB-13",
+          "contract_id": "IK:A3:KM-P10>A1:DB-13",
+          "source_operand": "withdrawing active guidance differs from deleting its historical account; noisy evaluators can discard useful experience",
+          "actual_received_output": {
+            "plan_question": "What should be withdrawn when old guidance interferes?",
+            "candidate_or_direct_alternative": "Narrow or retire active use while preserving the source-valid account",
+            "quality_constraint": "active recommendation, historical meaning and evaluator quality",
+            "supported_cost_or_quality_scope": "Current guidance and historical retention are separate decisions",
+            "unmeasured_costs": "UNKNOWN"
+          }
+        },
+        {
+          "target": "A1:DB-14",
+          "contract_id": "IK:A3:KM-P10>A1:DB-14",
+          "source_operand": "withdrawing active guidance differs from deleting its historical account; noisy evaluators can discard useful experience",
+          "actual_received_output": {
+            "reference_or_task_question": "What should be withdrawn when old guidance interferes?",
+            "unsupported_quality_extension": "Retiring active guidance requires deleting its history",
+            "qualified_result": "Current guidance and historical retention are separate decisions",
+            "validation_discriminator": "Check current interference without rewriting the historical observation"
+          }
+        },
+        {
+          "target": "A1:IR-06",
+          "contract_id": "IK:A3:KM-P10>A1:IR-06",
+          "source_operand": "withdrawing active guidance differs from deleting its historical account; noisy evaluators can discard useful experience",
+          "actual_received_output": {
+            "downstream_endpoint": "What should be withdrawn when old guidance interferes?",
+            "comparison_or_control": "Narrow or retire active use while preserving the source-valid account",
+            "source_scoped_result": "Current guidance and historical retention are separate decisions",
+            "unjustified_outcome_extension": "Retiring active guidance requires deleting its history",
+            "new_effect": "UNMEASURED"
+          }
+        },
+        {
+          "target": "A1:IR-10",
+          "contract_id": "IK:A3:KM-P10>A1:IR-10",
+          "source_operand": "withdrawing active guidance differs from deleting its historical account; noisy evaluators can discard useful experience",
+          "actual_received_output": {
+            "information_action_candidate": "Check current interference without rewriting the historical observation",
+            "terminal_question": "What should be withdrawn when old guidance interferes?",
+            "required_distinction": "active recommendation, historical meaning and evaluator quality",
+            "already_received_result": "Current guidance and historical retention are separate decisions",
+            "numerical_action_ranking": "UNRESOLVED_WITHOUT_COMMON_FORECASTS_AND_COSTS"
+          }
+        },
+        {
+          "target": "A1:AR-08",
+          "contract_id": "IK:A3:KM-P10>A1:AR-08",
+          "source_operand": "withdrawing active guidance differs from deleting its historical account; noisy evaluators can discard useful experience",
+          "actual_received_output": {
+            "source_valid_account": "Current guidance and historical retention are separate decisions",
+            "source_route": "A3:scientific/km/properties.json#/properties/9",
+            "current_applicability_condition": "active recommendation, historical meaning and evaluator quality",
+            "unwarranted_current_extension": "Retiring active guidance requires deleting its history"
+          }
+        },
+        {
+          "target": "A1:CI-03",
+          "contract_id": "IK:A3:KM-P10>A1:CI-03",
+          "source_operand": "withdrawing active guidance differs from deleting its historical account; noisy evaluators can discard useful experience",
+          "actual_received_output": {
+            "semantic_dependency": "active recommendation, historical meaning and evaluator quality",
+            "retained_scoped_result": "Current guidance and historical retention are separate decisions",
+            "extension_requiring_reassessment": "Retiring active guidance requires deleting its history",
+            "reentry_question": "Check current interference without rewriting the historical observation"
+          }
+        }
+      ],
+      "opposite": {
+        "source": "A1:DB-15",
+        "target": "A3:KM-P10",
+        "old_status": "material",
+        "new_status": "material",
+        "contract_id": "IK:A1:DB-15>A3:KM-P10",
+        "independent_reason": "The actual invalid .96 extension can be withdrawn from current guidance while the source-valid .8 result and reason remain. This is a specific renewal candidate; it does not establish utility or authorize deletion.",
+        "actual_source_operand": "two displayed derivations depend on the same event of probability .8; independence would falsely yield .96",
+        "receiving_operation": "Compare the retained strong recommendation with the source counterexample or changed-scope condition; narrow its current use while retaining its source-valid history. Candidate alternatives motivate inquiry only.",
+        "actual_received_output": {
+          "current_guidance": "The same underlying event still has probability .8",
+          "unqualified_extension_to_withdraw": "Two .8 derivations from one event combine to .96",
+          "preserved_source_account": "A1:research/database/Database-Systems-Research.md#61-different-explanations-need-different-artifacts",
+          "renewal_trigger": "Compare same-parent and independently generated evidence models"
+        },
+        "independent_premises": "Current observed utility/interference, rare-use effects, authorized change and complete renewal cost remain independent.",
+        "cheap_alternative": "A short source-linked note, labelled table or direct read can perform the same receiving step. No implementation, measured savings, human efficacy or universal workflow need is established. Construction, source recovery, context, interpretation, validation, failed alternatives, review, maintenance and owner effort remain separate unmeasured costs unless the finite case explicitly counts a narrow operation."
+      }
+    },
+    {
+      "id": "QF02-KM-P11",
+      "source": "A3:KM-P11",
+      "target": "A1:DB-15",
+      "old_status": "material",
+      "new_status": "material",
+      "pair_id": "A1:DB-15|A3:KM-P11",
+      "orientation": "reverse",
+      "old_block_id": "IK-A3-DB-15-material",
+      "new_block_id": "IK-A3-DB-15-material",
+      "product_action": "WITHDRAW_OLD_PRODUCT_AND_REPLACE_WITH_BOUND_SOURCE_BRANCH",
+      "operation_kind": "selection_condition",
+      "carrier": "A3 success-selection/evaluator constraint instantiated on the already supplied S-IK-X01 twelve stipulated A/B episode rows.",
+      "actual_source_operand": "The native technical-memory property distinguishes success-only, mixed-outcome and raw-trace selection; S-IK-X01 already supplies A-success selection e01–e09 from e01–e12.",
+      "interpretation_mapping": "Set the existing selection event S={A=1}, retain episode identity, and compare P(A∩S) with P(A)P(S) under the explicit uniform finite descriptive measure. Reuse of the selected success is not an independent corroboration of that same success.",
+      "receiving_operation": "Set the existing selection event S={A=1}, retain episode identity, and compare P(A∩S) with P(A)P(S) under the explicit uniform finite descriptive measure. Reuse of the selected success is not an independent corroboration of that same success.",
+      "changed_consequence": "P(A)=P(S)=3/4; P(A∩S)=3/4 differs from 9/16; P(A|S)=1 while the full-domain rate is 3/4. A success-selected report is conditional evidence, not a new independent test.",
+      "independent_premises": "The finite rows, complete domain and stipulated uniform descriptive measure are given; real evaluator error, task shift, deployment calibration and independent held-out outcomes are separate.",
+      "cheap_alternative": "Directly read the twelve-row table and the filter; a new memory system or experiment is unnecessary.",
+      "reentry": "Changed selection, held-out observations, altered task domain or a supplied conditional-independence model reopens the relevant restriction.",
+      "provenance": [
+        "A3:scientific/km/properties.json#/properties/10",
+        "S:studies/information_knowledge/finite-results.json#S-IK-X01"
+      ],
+      "original_product_disposition": "New S receiving calculation on preserved S operands, not a new A3 empirical result. The A3 property supplies the selection distinction; S supplies this explicit interpretation and finite carrier.",
+      "native_property_locator": "A3:scientific/km/properties.json#/properties/10",
+      "native_record_sha256": "e71f3a7afe50c417a452c4e5aeec01e6f37738cef5b73eb2a2725985dee5de52",
+      "old_contract_id": "IK:A3:KM-P11>A1:DB-15",
+      "old_product": {
+        "evidence_combination_question": "Does the selected technical memory improve the receiving agent task?",
+        "identity_or_dependence_requirement": "experience selection and evaluator/task configuration",
+        "unsupported_combination": "Success-only retained experience proves transferable utility",
+        "qualified_evidence_statement": "Selection, evaluator dependence and task shift bound the result",
+        "calibrated_joint_probability": "NOT_NEWLY_ESTIMATED"
+      },
+      "evidence_ceiling": "Literal admitted native case or explicitly stated S finite construction; no new empirical calibration, participant trial, general efficacy, scientific priority or independent terminal acceptance.",
+      "resource_consequences": "Uses existing records and bounded arithmetic only. Source recovery, checking, mapping, coordination, preparation, later review and maintenance still cost resources; no measured owner saving or runtime budget increase.",
+      "appropriate_other_receivers_preserved": [
+        {
+          "target": "A1:DB-13",
+          "contract_id": "IK:A3:KM-P11>A1:DB-13",
+          "source_operand": "technical memory selection depends on task distribution, representation, retriever and evaluator; successful-only corpus and task-shift limits remain",
+          "actual_received_output": {
+            "plan_question": "Does the selected technical memory improve the receiving agent task?",
+            "candidate_or_direct_alternative": "Preserve failure evidence and test the actual receiving distribution",
+            "quality_constraint": "experience selection and evaluator/task configuration",
+            "supported_cost_or_quality_scope": "Selection, evaluator dependence and task shift bound the result",
+            "unmeasured_costs": "UNKNOWN"
+          }
+        },
+        {
+          "target": "A1:DB-14",
+          "contract_id": "IK:A3:KM-P11>A1:DB-14",
+          "source_operand": "technical memory selection depends on task distribution, representation, retriever and evaluator; successful-only corpus and task-shift limits remain",
+          "actual_received_output": {
+            "reference_or_task_question": "Does the selected technical memory improve the receiving agent task?",
+            "unsupported_quality_extension": "Success-only retained experience proves transferable utility",
+            "qualified_result": "Selection, evaluator dependence and task shift bound the result",
+            "validation_discriminator": "Compare selected guidance with full or direct alternatives on the named task"
+          }
+        },
+        {
+          "target": "A1:IR-06",
+          "contract_id": "IK:A3:KM-P11>A1:IR-06",
+          "source_operand": "technical memory selection depends on task distribution, representation, retriever and evaluator; successful-only corpus and task-shift limits remain",
+          "actual_received_output": {
+            "downstream_endpoint": "Does the selected technical memory improve the receiving agent task?",
+            "comparison_or_control": "Preserve failure evidence and test the actual receiving distribution",
+            "source_scoped_result": "Selection, evaluator dependence and task shift bound the result",
+            "unjustified_outcome_extension": "Success-only retained experience proves transferable utility",
+            "new_effect": "UNMEASURED"
+          }
+        },
+        {
+          "target": "A1:IR-10",
+          "contract_id": "IK:A3:KM-P11>A1:IR-10",
+          "source_operand": "technical memory selection depends on task distribution, representation, retriever and evaluator; successful-only corpus and task-shift limits remain",
+          "actual_received_output": {
+            "information_action_candidate": "Compare selected guidance with full or direct alternatives on the named task",
+            "terminal_question": "Does the selected technical memory improve the receiving agent task?",
+            "required_distinction": "experience selection and evaluator/task configuration",
+            "already_received_result": "Selection, evaluator dependence and task shift bound the result",
+            "numerical_action_ranking": "UNRESOLVED_WITHOUT_COMMON_FORECASTS_AND_COSTS"
+          }
+        },
+        {
+          "target": "A1:AR-08",
+          "contract_id": "IK:A3:KM-P11>A1:AR-08",
+          "source_operand": "technical memory selection depends on task distribution, representation, retriever and evaluator; successful-only corpus and task-shift limits remain",
+          "actual_received_output": {
+            "source_valid_account": "Selection, evaluator dependence and task shift bound the result",
+            "source_route": "A3:scientific/km/properties.json#/properties/10",
+            "current_applicability_condition": "experience selection and evaluator/task configuration",
+            "unwarranted_current_extension": "Success-only retained experience proves transferable utility"
+          }
+        },
+        {
+          "target": "A1:CI-03",
+          "contract_id": "IK:A3:KM-P11>A1:CI-03",
+          "source_operand": "technical memory selection depends on task distribution, representation, retriever and evaluator; successful-only corpus and task-shift limits remain",
+          "actual_received_output": {
+            "semantic_dependency": "experience selection and evaluator/task configuration",
+            "retained_scoped_result": "Selection, evaluator dependence and task shift bound the result",
+            "extension_requiring_reassessment": "Success-only retained experience proves transferable utility",
+            "reentry_question": "Compare selected guidance with full or direct alternatives on the named task"
+          }
+        }
+      ],
+      "opposite": {
+        "source": "A1:DB-15",
+        "target": "A3:KM-P11",
+        "old_status": "material",
+        "new_status": "material",
+        "contract_id": "IK:A1:DB-15>A3:KM-P11",
+        "independent_reason": "A1 supplies a concrete conditional experience record, common-root context and .8/.96 discriminator. A selector can retain it as a candidate memory item; no observed technical-memory gain is asserted.",
+        "actual_source_operand": "two displayed derivations depend on the same event of probability .8; independence would falsely yield .96",
+        "receiving_operation": "Use the source query/record/support/applicability object as an explicit input to a proposed technical experience selector, preserving source conditions and evaluator dependence.",
+        "actual_received_output": {
+          "technical_experience_candidate": {
+            "query": "How much independent support do two copies add?",
+            "conditional_guidance": "The same underlying event still has probability .8",
+            "context": "common event root",
+            "source": "A1:research/database/Database-Systems-Research.md#61-different-explanations-need-different-artifacts"
+          },
+          "evaluation_question": "Compare same-parent and independently generated evidence models",
+          "agent_utility": "UNMEASURED"
+        },
+        "independent_premises": "Actual agent/traces, model version, held-out outcomes, interference and full cost remain independent.",
+        "cheap_alternative": "A short source-linked note, labelled table or direct read can perform the same receiving step. No implementation, measured savings, human efficacy or universal workflow need is established. Construction, source recovery, context, interpretation, validation, failed alternatives, review, maintenance and owner effort remain separate unmeasured costs unless the finite case explicitly counts a narrow operation."
+      }
+    },
+    {
+      "id": "QF02-KM-P12",
+      "source": "A3:KM-P12",
+      "target": "A1:DB-15",
+      "old_status": "material",
+      "new_status": "material",
+      "pair_id": "A1:DB-15|A3:KM-P12",
+      "orientation": "reverse",
+      "old_block_id": "IK-A3-DB-15-material",
+      "new_block_id": "IK-A3-DB-15-material",
+      "product_action": "WITHDRAW_OLD_PRODUCT_AND_REPLACE_WITH_BOUND_SOURCE_BRANCH",
+      "operation_kind": "workplace_units",
+      "carrier": "KM-S20/QJE workplace study as admitted: 5,172 customer-support workers, repeated chats and selected/noisy outage evidence.",
+      "actual_source_operand": "The source identifies one workplace study and distinguishes worker, chat, assistance-availability and outage outcome units.",
+      "interpretation_mapping": "Bind the received A3 workplace finding and its S restatement to KM-S20. Keep chat records nested within the named worker/study units when evaluating an independent corroboration claim; no raw worker/chat identifiers are invented.",
+      "receiving_operation": "Bind the received A3 workplace finding and its S restatement to KM-S20. Keep chat records nested within the named worker/study units when evaluating an independent corroboration claim; no raw worker/chat identifiers are invented.",
+      "changed_consequence": "Multiple summaries are still one inherited study; repeated chats do not automatically become new workers or independent studies. Assistance and unsupported learning remain distinct endpoints.",
+      "independent_premises": "The admitted study-level receipt is accurate. Actual overlap counts, cluster/error dependence and unavailable worker-level outcomes remain unknown.",
+      "cheap_alternative": "One study-root note with worker/chat distinctions and the outage qualification suffices.",
+      "reentry": "An independently obtained study, actual cluster IDs, changed study version or new unsupported-use evidence can change the combination.",
+      "provenance": [
+        "A3:scientific/km/sources.json#KM-S20",
+        "A3:scientific/km/properties.json#/properties/11"
+      ],
+      "original_product_disposition": "This re-receives the already meaningful worker/chat/study distinction; it does not repeat the workplace investigation or estimate an effect.",
+      "native_property_locator": "A3:scientific/km/properties.json#/properties/11",
+      "native_record_sha256": "e71f3a7afe50c417a452c4e5aeec01e6f37738cef5b73eb2a2725985dee5de52",
+      "old_contract_id": "IK:A3:KM-P12>A1:DB-15",
+      "old_product": {
+        "evidence_combination_question": "Does observed assistance establish durable unsupported learning?",
+        "identity_or_dependence_requirement": "worker/chat sampling, availability and outcome definition",
+        "unsupported_combination": "Improved supported productivity proves capability after assistance disappears",
+        "qualified_evidence_statement": "Outage observations are noisy and task selection can differ",
+        "calibrated_joint_probability": "NOT_NEWLY_ESTIMATED"
+      },
+      "evidence_ceiling": "Literal admitted native case or explicitly stated S finite construction; no new empirical calibration, participant trial, general efficacy, scientific priority or independent terminal acceptance.",
+      "resource_consequences": "Uses existing records and bounded arithmetic only. Source recovery, checking, mapping, coordination, preparation, later review and maintenance still cost resources; no measured owner saving or runtime budget increase.",
+      "appropriate_other_receivers_preserved": [
+        {
+          "target": "A1:DB-13",
+          "contract_id": "IK:A3:KM-P12>A1:DB-13",
+          "source_operand": "assisted workplace outcome does not establish unsupported durable capability; selected worker groups and outages need their own evidence",
+          "actual_received_output": {
+            "plan_question": "Does observed assistance establish durable unsupported learning?",
+            "candidate_or_direct_alternative": "Keep assistance and unsupported learning as separate claims",
+            "quality_constraint": "worker/chat sampling, availability and outcome definition",
+            "supported_cost_or_quality_scope": "Outage observations are noisy and task selection can differ",
+            "unmeasured_costs": "UNKNOWN"
+          }
+        },
+        {
+          "target": "A1:DB-14",
+          "contract_id": "IK:A3:KM-P12>A1:DB-14",
+          "source_operand": "assisted workplace outcome does not establish unsupported durable capability; selected worker groups and outages need their own evidence",
+          "actual_received_output": {
+            "reference_or_task_question": "Does observed assistance establish durable unsupported learning?",
+            "unsupported_quality_extension": "Improved supported productivity proves capability after assistance disappears",
+            "qualified_result": "Outage observations are noisy and task selection can differ",
+            "validation_discriminator": "Evaluate an appropriate unsupported comparison with its selection limits"
+          }
+        },
+        {
+          "target": "A1:IR-06",
+          "contract_id": "IK:A3:KM-P12>A1:IR-06",
+          "source_operand": "assisted workplace outcome does not establish unsupported durable capability; selected worker groups and outages need their own evidence",
+          "actual_received_output": {
+            "downstream_endpoint": "Does observed assistance establish durable unsupported learning?",
+            "comparison_or_control": "Keep assistance and unsupported learning as separate claims",
+            "source_scoped_result": "Outage observations are noisy and task selection can differ",
+            "unjustified_outcome_extension": "Improved supported productivity proves capability after assistance disappears",
+            "new_effect": "UNMEASURED"
+          }
+        },
+        {
+          "target": "A1:IR-10",
+          "contract_id": "IK:A3:KM-P12>A1:IR-10",
+          "source_operand": "assisted workplace outcome does not establish unsupported durable capability; selected worker groups and outages need their own evidence",
+          "actual_received_output": {
+            "information_action_candidate": "Evaluate an appropriate unsupported comparison with its selection limits",
+            "terminal_question": "Does observed assistance establish durable unsupported learning?",
+            "required_distinction": "worker/chat sampling, availability and outcome definition",
+            "already_received_result": "Outage observations are noisy and task selection can differ",
+            "numerical_action_ranking": "UNRESOLVED_WITHOUT_COMMON_FORECASTS_AND_COSTS"
+          }
+        },
+        {
+          "target": "A1:AR-08",
+          "contract_id": "IK:A3:KM-P12>A1:AR-08",
+          "source_operand": "assisted workplace outcome does not establish unsupported durable capability; selected worker groups and outages need their own evidence",
+          "actual_received_output": {
+            "source_valid_account": "Outage observations are noisy and task selection can differ",
+            "source_route": "A3:scientific/km/properties.json#/properties/11",
+            "current_applicability_condition": "worker/chat sampling, availability and outcome definition",
+            "unwarranted_current_extension": "Improved supported productivity proves capability after assistance disappears"
+          }
+        },
+        {
+          "target": "A1:CI-03",
+          "contract_id": "IK:A3:KM-P12>A1:CI-03",
+          "source_operand": "assisted workplace outcome does not establish unsupported durable capability; selected worker groups and outages need their own evidence",
+          "actual_received_output": {
+            "semantic_dependency": "worker/chat sampling, availability and outcome definition",
+            "retained_scoped_result": "Outage observations are noisy and task selection can differ",
+            "extension_requiring_reassessment": "Improved supported productivity proves capability after assistance disappears",
+            "reentry_question": "Evaluate an appropriate unsupported comparison with its selection limits"
+          }
+        }
+      ],
+      "opposite": {
+        "source": "A1:DB-15",
+        "target": "A3:KM-P12",
+        "old_status": "material",
+        "new_status": "material",
+        "contract_id": "IK:A1:DB-15>A3:KM-P12",
+        "independent_reason": "The existing forward contract explicitly binds DB-15 to KM-S20 study summaries and repeated worker chats. The root principle prevents summary/worker pseudoreplication while the .8 number remains a separate illustrative A1 model, not a workplace estimate.",
+        "actual_source_operand": "two displayed derivations depend on the same event of probability .8; independence would falsely yield .96",
+        "receiving_operation": "Use the source denominator, evidence-type or task-outcome distinction to delimit what an assistance comparison could establish, keeping assisted outcome and unsupported capability separate.",
+        "actual_received_output": {
+          "workplace_appraisal_question": "How much independent support do two copies add?",
+          "methodological_constraint": "The same underlying event still has probability .8",
+          "required_data_distinction": "common event root",
+          "observed_workplace_reanalysis": "NONE",
+          "actual_target_case": "A3 KM-S20/QJE workplace-study scope as received in scientific/km/report.md: 5172 customer-support workers; assisted productivity and noisy, potentially selected outage evidence. No raw workplace data reanalysis.",
+          "target_case_mapping": "Multiple summaries of the same workplace study and repeated chats from one source must retain their actual dependence. They are not new independent studies or workers."
+        },
+        "independent_premises": "Actual workplace traces, worker agency, support withdrawal and durable learning evidence remain independent.",
+        "cheap_alternative": "A short source-linked note, labelled table or direct read can perform the same receiving step. No implementation, measured savings, human efficacy or universal workflow need is established. Construction, source recovery, context, interpretation, validation, failed alternatives, review, maintenance and owner effort remain separate unmeasured costs unless the finite case explicitly counts a narrow operation."
+      }
+    },
+    {
+      "id": "QF02-KM-P14",
+      "source": "A3:KM-P14",
+      "target": "A1:DB-15",
+      "old_status": "material",
+      "new_status": "examined_unresolved",
+      "pair_id": "A1:DB-15|A3:KM-P14",
+      "orientation": "reverse",
+      "old_block_id": "IK-A3-DB-15-material",
+      "new_block_id": "IK-A3-DB-15-examined_unresolved",
+      "product_action": "WITHDRAW_UNSUPPORTED_SEPARATE_CREDIT",
+      "operation_kind": "unresolved",
+      "carrier": "The empirical-premise challenge versus authorized normative-goal change distinction.",
+      "actual_source_operand": "A factual discrepancy may motivate an alternative account but does not itself authorize replacing an objective.",
+      "interpretation_mapping": "Check whether that distinction restricts the current DB-15 event/root model. Same-event and independent-event completions preserve the source distinction, so no such restriction is supplied.",
+      "receiving_operation": "Check whether that distinction restricts the current DB-15 event/root model. Same-event and independent-event completions preserve the source distinction, so no such restriction is supplied.",
+      "changed_consequence": "Withdraw material credit in the DB-15 direction. Preserve the premise-revision, authority and historical-account science at its supported receiving destinations; retain the independent DB-15→KM-P14 counterexample contribution.",
+      "independent_premises": "Authority and validity are separate from stochastic independence. A future dependence claim needs a concrete source-supported event/root/error relation.",
+      "cheap_alternative": "Use the source note directly to distinguish empirical revisions and normative choices.",
+      "reentry": "An actual premise test with a bound evidence-root or conditional-event product may contribute; objective authority alone will not.",
+      "provenance": [
+        "A3:scientific/km/properties.json#/properties/13"
+      ],
+      "original_product_disposition": "No authority is acquired or normative objective changed by this scientific correction.",
+      "native_property_locator": "A3:scientific/km/properties.json#/properties/13",
+      "native_record_sha256": "e71f3a7afe50c417a452c4e5aeec01e6f37738cef5b73eb2a2725985dee5de52",
+      "old_contract_id": "IK:A3:KM-P14>A1:DB-15",
+      "old_product": {
+        "evidence_combination_question": "Does the mismatch concern execution or the governing premise?",
+        "identity_or_dependence_requirement": "factual discrepancy, governing premise and decision authority",
+        "unsupported_combination": "Any observed failure authorizes a new objective",
+        "qualified_evidence_statement": "A premise challenge does not itself authorize normative change",
+        "calibrated_joint_probability": "NOT_NEWLY_ESTIMATED"
+      },
+      "evidence_ceiling": "Literal admitted native case or explicitly stated S finite construction; no new empirical calibration, participant trial, general efficacy, scientific priority or independent terminal acceptance.",
+      "resource_consequences": "Uses existing records and bounded arithmetic only. Source recovery, checking, mapping, coordination, preparation, later review and maintenance still cost resources; no measured owner saving or runtime budget increase.",
+      "appropriate_other_receivers_preserved": [
+        {
+          "target": "A1:DB-13",
+          "contract_id": "IK:A3:KM-P14>A1:DB-13",
+          "source_operand": "an outcome mismatch may concern a governing premise rather than execution; factual discrepancy does not authorize objective change",
+          "actual_received_output": {
+            "plan_question": "Does the mismatch concern execution or the governing premise?",
+            "candidate_or_direct_alternative": "Test the changed premise while retaining the factual history",
+            "quality_constraint": "factual discrepancy, governing premise and decision authority",
+            "supported_cost_or_quality_scope": "A premise challenge does not itself authorize normative change",
+            "unmeasured_costs": "UNKNOWN"
+          }
+        },
+        {
+          "target": "A1:DB-14",
+          "contract_id": "IK:A3:KM-P14>A1:DB-14",
+          "source_operand": "an outcome mismatch may concern a governing premise rather than execution; factual discrepancy does not authorize objective change",
+          "actual_received_output": {
+            "reference_or_task_question": "Does the mismatch concern execution or the governing premise?",
+            "unsupported_quality_extension": "Any observed failure authorizes a new objective",
+            "qualified_result": "A premise challenge does not itself authorize normative change",
+            "validation_discriminator": "Compare execution failure with the alternate-premise prediction"
+          }
+        },
+        {
+          "target": "A1:IR-06",
+          "contract_id": "IK:A3:KM-P14>A1:IR-06",
+          "source_operand": "an outcome mismatch may concern a governing premise rather than execution; factual discrepancy does not authorize objective change",
+          "actual_received_output": {
+            "downstream_endpoint": "Does the mismatch concern execution or the governing premise?",
+            "comparison_or_control": "Test the changed premise while retaining the factual history",
+            "source_scoped_result": "A premise challenge does not itself authorize normative change",
+            "unjustified_outcome_extension": "Any observed failure authorizes a new objective",
+            "new_effect": "UNMEASURED"
+          }
+        },
+        {
+          "target": "A1:IR-10",
+          "contract_id": "IK:A3:KM-P14>A1:IR-10",
+          "source_operand": "an outcome mismatch may concern a governing premise rather than execution; factual discrepancy does not authorize objective change",
+          "actual_received_output": {
+            "information_action_candidate": "Compare execution failure with the alternate-premise prediction",
+            "terminal_question": "Does the mismatch concern execution or the governing premise?",
+            "required_distinction": "factual discrepancy, governing premise and decision authority",
+            "already_received_result": "A premise challenge does not itself authorize normative change",
+            "numerical_action_ranking": "UNRESOLVED_WITHOUT_COMMON_FORECASTS_AND_COSTS"
+          }
+        },
+        {
+          "target": "A1:AR-08",
+          "contract_id": "IK:A3:KM-P14>A1:AR-08",
+          "source_operand": "an outcome mismatch may concern a governing premise rather than execution; factual discrepancy does not authorize objective change",
+          "actual_received_output": {
+            "source_valid_account": "A premise challenge does not itself authorize normative change",
+            "source_route": "A3:scientific/km/properties.json#/properties/13",
+            "current_applicability_condition": "factual discrepancy, governing premise and decision authority",
+            "unwarranted_current_extension": "Any observed failure authorizes a new objective"
+          }
+        },
+        {
+          "target": "A1:CI-03",
+          "contract_id": "IK:A3:KM-P14>A1:CI-03",
+          "source_operand": "an outcome mismatch may concern a governing premise rather than execution; factual discrepancy does not authorize objective change",
+          "actual_received_output": {
+            "semantic_dependency": "factual discrepancy, governing premise and decision authority",
+            "retained_scoped_result": "A premise challenge does not itself authorize normative change",
+            "extension_requiring_reassessment": "Any observed failure authorizes a new objective",
+            "reentry_question": "Compare execution failure with the alternate-premise prediction"
+          }
+        }
+      ],
+      "opposite": {
+        "source": "A1:DB-15",
+        "target": "A3:KM-P14",
+        "old_status": "material",
+        "new_status": "material",
+        "contract_id": "IK:A1:DB-15>A3:KM-P14",
+        "independent_reason": "The .8/.96 calculation is a real counterexample to the empirical independence premise and a changed-premise test. It supplies no authority to change goals; this direction is independent of the failed normative-distinction→DB-15 transfer.",
+        "actual_source_operand": "two displayed derivations depend on the same event of probability .8; independence would falsely yield .96",
+        "receiving_operation": "Use the source adverse result to distinguish failure of execution from a premise or criterion mismatch; formulate the changed-premise discriminator while preserving the original factual history.",
+        "actual_received_output": {
+          "premise_to_challenge": "Two .8 derivations from one event combine to .96",
+          "source_constraint": "The same underlying event still has probability .8",
+          "changed_premise_test": "Compare same-parent and independently generated evidence models",
+          "preserved_question": "How much independent support do two copies add?",
+          "new_objective_authority": "NOT_SUPPLIED"
+        },
+        "independent_premises": "An actual action-governing account, external observation and authorized normative revision remain independent.",
+        "cheap_alternative": "A short source-linked note, labelled table or direct read can perform the same receiving step. No implementation, measured savings, human efficacy or universal workflow need is established. Construction, source recovery, context, interpretation, validation, failed alternatives, review, maintenance and owner effort remain separate unmeasured costs unless the finite case explicitly counts a narrow operation."
+      }
+    },
+    {
+      "id": "QF02-C-P01",
+      "source": "A3:C-P01",
+      "target": "A1:DB-15",
+      "old_status": "material",
+      "new_status": "material",
+      "pair_id": "A1:DB-15|A3:C-P01",
+      "orientation": "reverse",
+      "old_block_id": "IK-A3-DB-15-material",
+      "new_block_id": "IK-A3-DB-15-material",
+      "product_action": "RETAIN_POSITIVE_CONTROL_WITH_ACTUAL_OPERANDS",
+      "operation_kind": "conditional_error",
+      "carrier": "C-W02 finite reuse model with event C=relevant change and E=numerically incorrect cached answer.",
+      "actual_source_operand": "The source explicitly distinguishes p=P(C) from q=P(E|C), and assumes no incorrect cached answer on the unchanged relevant version in the numerical-error sensitivity.",
+      "interpretation_mapping": "Use the conditional product P(E∩C)=P(C)P(E|C), not an independence assumption or substitution q=1. Under the stated unchanged-correct premise, P(E)=pq and numerical-error cache loss is 1+50pq.",
+      "receiving_operation": "Use the conditional product P(E∩C)=P(C)P(E|C), not an independence assumption or substitution q=1. Under the stated unchanged-correct premise, P(E)=pq and numerical-error cache loss is 1+50pq.",
+      "changed_consequence": "At supplied p=1/5,q=1/5, error probability is 1/25 and cache cost 3 versus checked 4 and fresh 6; q=1 instead gives cache cost 11. The different loss event can change the policy.",
+      "independent_premises": "The unchanged-correct assumption, supplied p/q, loss 50, exact check and stable snapshot are independent premises. If unchanged answers can be wrong, add P(E|¬C)(1−p). No conditional independence is presumed.",
+      "cheap_alternative": "Directly use the source three-policy cost table or fresh calculation.",
+      "reentry": "Changed loss event, check errors, q, p, unchanged error probability or cost horizon requires reconsideration.",
+      "provenance": [
+        "A3:scientific/composite/properties.json#/0",
+        "A3:scientific/composite/study-inputs.json",
+        "A3:scientific/composite/study-results.json#/reuse"
+      ],
+      "original_product_disposition": "Positive conditional-error control retained; lifecycle cost coefficients are not themselves event dependence.",
+      "native_property_locator": "A3:scientific/composite/properties.json#/0",
+      "native_record_sha256": "97919eef66ae464c2f52cd7c37ef8e2c47bf1b4df540d403bca577613ece8573",
+      "old_contract_id": "IK:A3:C-P01>A1:DB-15",
+      "old_product": {
+        "evidence_combination_question": "Which reuse policy has the lower expected cost at the supplied p?",
+        "identity_or_dependence_requirement": "change probability versus conditional numerical-error risk",
+        "unsupported_combination": "Cached reuse always beats checked or fresh construction",
+        "qualified_evidence_statement": "Costs 1+50p, 3+5p and 6 cross at 2/45 and 3/5",
+        "calibrated_joint_probability": "NOT_NEWLY_ESTIMATED"
+      },
+      "evidence_ceiling": "Literal admitted native case or explicitly stated S finite construction; no new empirical calibration, participant trial, general efficacy, scientific priority or independent terminal acceptance.",
+      "resource_consequences": "Uses existing records and bounded arithmetic only. Source recovery, checking, mapping, coordination, preparation, later review and maintenance still cost resources; no measured owner saving or runtime budget increase.",
+      "appropriate_other_receivers_preserved": [
+        {
+          "target": "A1:DB-13",
+          "contract_id": "IK:A3:C-P01>A1:DB-13",
+          "source_operand": "unconditional cache1+50p, checked3+5p, fresh6; change probability differs from conditional numerical-error probability",
+          "actual_received_output": {
+            "plan_question": "Which reuse policy has the lower expected cost at the supplied p?",
+            "candidate_or_direct_alternative": "Use the scoped conditional policy or the equivalent direct table",
+            "quality_constraint": "change probability versus conditional numerical-error risk",
+            "supported_cost_or_quality_scope": "Costs 1+50p, 3+5p and 6 cross at 2/45 and 3/5",
+            "unmeasured_costs": "UNKNOWN"
+          }
+        },
+        {
+          "target": "A1:DB-14",
+          "contract_id": "IK:A3:C-P01>A1:DB-14",
+          "source_operand": "unconditional cache1+50p, checked3+5p, fresh6; change probability differs from conditional numerical-error probability",
+          "actual_received_output": {
+            "reference_or_task_question": "Which reuse policy has the lower expected cost at the supplied p?",
+            "unsupported_quality_extension": "Cached reuse always beats checked or fresh construction",
+            "qualified_result": "Costs 1+50p, 3+5p and 6 cross at 2/45 and 3/5",
+            "validation_discriminator": "Compare the three costs with distinct p and error assumptions"
+          }
+        },
+        {
+          "target": "A1:IR-06",
+          "contract_id": "IK:A3:C-P01>A1:IR-06",
+          "source_operand": "unconditional cache1+50p, checked3+5p, fresh6; change probability differs from conditional numerical-error probability",
+          "actual_received_output": {
+            "downstream_endpoint": "Which reuse policy has the lower expected cost at the supplied p?",
+            "comparison_or_control": "Use the scoped conditional policy or the equivalent direct table",
+            "source_scoped_result": "Costs 1+50p, 3+5p and 6 cross at 2/45 and 3/5",
+            "unjustified_outcome_extension": "Cached reuse always beats checked or fresh construction",
+            "new_effect": "UNMEASURED"
+          }
+        },
+        {
+          "target": "A1:IR-10",
+          "contract_id": "IK:A3:C-P01>A1:IR-10",
+          "source_operand": "unconditional cache1+50p, checked3+5p, fresh6; change probability differs from conditional numerical-error probability",
+          "actual_received_output": {
+            "information_action_candidate": "Compare the three costs with distinct p and error assumptions",
+            "terminal_question": "Which reuse policy has the lower expected cost at the supplied p?",
+            "required_distinction": "change probability versus conditional numerical-error risk",
+            "already_received_result": "Costs 1+50p, 3+5p and 6 cross at 2/45 and 3/5",
+            "numerical_action_ranking": "UNRESOLVED_WITHOUT_COMMON_FORECASTS_AND_COSTS"
+          }
+        },
+        {
+          "target": "A1:AR-08",
+          "contract_id": "IK:A3:C-P01>A1:AR-08",
+          "source_operand": "unconditional cache1+50p, checked3+5p, fresh6; change probability differs from conditional numerical-error probability",
+          "actual_received_output": {
+            "source_valid_account": "Costs 1+50p, 3+5p and 6 cross at 2/45 and 3/5",
+            "source_route": "A3:scientific/composite/report.md#5-constructed-discriminator-adaptation-and-useful-recombination",
+            "current_applicability_condition": "change probability versus conditional numerical-error risk",
+            "unwarranted_current_extension": "Cached reuse always beats checked or fresh construction"
+          }
+        },
+        {
+          "target": "A1:CI-03",
+          "contract_id": "IK:A3:C-P01>A1:CI-03",
+          "source_operand": "unconditional cache1+50p, checked3+5p, fresh6; change probability differs from conditional numerical-error probability",
+          "actual_received_output": {
+            "semantic_dependency": "change probability versus conditional numerical-error risk",
+            "retained_scoped_result": "Costs 1+50p, 3+5p and 6 cross at 2/45 and 3/5",
+            "extension_requiring_reassessment": "Cached reuse always beats checked or fresh construction",
+            "reentry_question": "Compare the three costs with distinct p and error assumptions"
+          }
+        }
+      ],
+      "opposite": {
+        "source": "A1:DB-15",
+        "target": "A3:C-P01",
+        "old_status": "material",
+        "new_status": "material",
+        "contract_id": "IK:A1:DB-15>A3:C-P01",
+        "independent_reason": "A1 supplies a conditional source result and a receiver requirement to preserve or reassess common-event identity. That selects a concrete reuse condition; it does not prove a cost advantage or reuse reliability.",
+        "actual_source_operand": "two displayed derivations depend on the same event of probability .8; independence would falsely yield .96",
+        "receiving_operation": "Receive the source operation and its applicability condition into a conditional reuse construction; compare selective reconstruction with full direct reading under the same task, preserving historical validity.",
+        "actual_received_output": {
+          "conditional_reuse_candidate": "Preserve shared event identity in the dependence model",
+          "receiving_question": "How much independent support do two copies add?",
+          "required_condition": "common event root",
+          "retained_source_result": "The same underlying event still has probability .8",
+          "rejected_extension": "Two .8 derivations from one event combine to .96"
+        },
+        "independent_premises": "Current-operation reliability, common task/loss and whole-horizon costs remain independent.",
+        "cheap_alternative": "A short source-linked note, labelled table or direct read can perform the same receiving step. No implementation, measured savings, human efficacy or universal workflow need is established. Construction, source recovery, context, interpretation, validation, failed alternatives, review, maintenance and owner effort remain separate unmeasured costs unless the finite case explicitly counts a narrow operation."
+      }
+    },
+    {
+      "id": "QF02-C-P03",
+      "source": "A3:C-P03",
+      "target": "A1:DB-15",
+      "old_status": "material",
+      "new_status": "material",
+      "pair_id": "A1:DB-15|A3:C-P03",
+      "orientation": "reverse",
+      "old_block_id": "IK-A3-DB-15-material",
+      "new_block_id": "IK-A3-DB-15-material",
+      "product_action": "WITHDRAW_OLD_PRODUCT_AND_REPLACE_WITH_BOUND_SOURCE_BRANCH",
+      "operation_kind": "matched_context_roots",
+      "carrier": "The actual retained C-W06 responses R17, R29 and R43, each scored on fixed criteria A–H by the author.",
+      "actual_source_operand": "C-P03 explicitly cites the bounded C-W06 receiving evidence: three fresh contexts, eight fixed correlated tasks, one occurrence per format, shared model family and common content/oracle.",
+      "interpretation_mapping": "Group each A–H score vector by its actual response occurrence; bind the shared oracle/content and model-family qualification before any independent-trial or format-effect inference.",
+      "receiving_operation": "Group each A–H score vector by its actual response occurrence; bind the shared oracle/content and model-family qualification before any independent-trial or format-effect inference.",
+      "changed_consequence": "There are three response occurrences and 24 criterion judgments, not 24 independent receiver trials. Each form passed 8/8 at the predeclared scope; shared model family and one occurrence per form leave population dependence and general format superiority/equivalence unestablished.",
+      "independent_premises": "The preserved author assessment and occurrence receipts are accurately received. Fresh contexts are distinct occurrences, but do not establish independent errors. No new participant run or raw scoring requalification is performed.",
+      "cheap_alternative": "A three-row table of response IDs, criteria and limitations suffices; ordinary prose remains the observed sufficient cheaper encoded-input comparator.",
+      "reentry": "Actual replication with a defensible design/error model, new receiver type or changed criterion can alter inference; more descriptions of these same responses cannot.",
+      "provenance": [
+        "A3:scientific/composite/properties.json#/2/bounded_receiving_evidence",
+        "A3:scientific/composite/matched-receivers/AUTHOR-ASSESSMENT.json",
+        "A3:scientific/composite/matched-receivers/PROTOCOL.json"
+      ],
+      "original_product_disposition": "Explicit replacement by a distinct native branch. The old break-even/lifecycle output is false as DB-15 evidence and remains preserved in QF02-BEFORE-CONTRACTS.json; its valid cost science is retained at DB-13 and IR-10.",
+      "native_property_locator": "A3:scientific/composite/properties.json#/2",
+      "native_record_sha256": "97919eef66ae464c2f52cd7c37ef8e2c47bf1b4df540d403bca577613ece8573",
+      "old_contract_id": "IK:A3:C-P03>A1:DB-15",
+      "old_product": {
+        "evidence_combination_question": "Does renewal improve the whole lifecycle?",
+        "identity_or_dependence_requirement": "reuse horizon and all lifecycle costs",
+        "unsupported_combination": "Lower use cost proves an economical renewal policy",
+        "qualified_evidence_statement": "Creation, inquiry, use and maintenance costs can reverse the comparison",
+        "calibrated_joint_probability": "NOT_NEWLY_ESTIMATED"
+      },
+      "evidence_ceiling": "Literal admitted native case or explicitly stated S finite construction; no new empirical calibration, participant trial, general efficacy, scientific priority or independent terminal acceptance.",
+      "resource_consequences": "Uses existing records and bounded arithmetic only. Source recovery, checking, mapping, coordination, preparation, later review and maintenance still cost resources; no measured owner saving or runtime budget increase.",
+      "appropriate_other_receivers_preserved": [
+        {
+          "target": "A1:DB-13",
+          "contract_id": "IK:A3:C-P03>A1:DB-13",
+          "source_operand": "creation40+maintenance10 versus saving2 per use has break-even25; old history need not guide current action",
+          "actual_received_output": {
+            "plan_question": "Does renewal improve the whole lifecycle?",
+            "candidate_or_direct_alternative": "Compare conditional renewal with a sufficient simple alternative",
+            "quality_constraint": "reuse horizon and all lifecycle costs",
+            "supported_cost_or_quality_scope": "Creation, inquiry, use and maintenance costs can reverse the comparison",
+            "unmeasured_costs": "UNKNOWN"
+          }
+        },
+        {
+          "target": "A1:DB-14",
+          "contract_id": "IK:A3:C-P03>A1:DB-14",
+          "source_operand": "creation40+maintenance10 versus saving2 per use has break-even25; old history need not guide current action",
+          "actual_received_output": {
+            "reference_or_task_question": "Does renewal improve the whole lifecycle?",
+            "unsupported_quality_extension": "Lower use cost proves an economical renewal policy",
+            "qualified_result": "Creation, inquiry, use and maintenance costs can reverse the comparison",
+            "validation_discriminator": "Account for construction, checking, failures and maintenance on the same horizon"
+          }
+        },
+        {
+          "target": "A1:IR-06",
+          "contract_id": "IK:A3:C-P03>A1:IR-06",
+          "source_operand": "creation40+maintenance10 versus saving2 per use has break-even25; old history need not guide current action",
+          "actual_received_output": {
+            "downstream_endpoint": "Does renewal improve the whole lifecycle?",
+            "comparison_or_control": "Compare conditional renewal with a sufficient simple alternative",
+            "source_scoped_result": "Creation, inquiry, use and maintenance costs can reverse the comparison",
+            "unjustified_outcome_extension": "Lower use cost proves an economical renewal policy",
+            "new_effect": "UNMEASURED"
+          }
+        },
+        {
+          "target": "A1:IR-10",
+          "contract_id": "IK:A3:C-P03>A1:IR-10",
+          "source_operand": "creation40+maintenance10 versus saving2 per use has break-even25; old history need not guide current action",
+          "actual_received_output": {
+            "information_action_candidate": "Account for construction, checking, failures and maintenance on the same horizon",
+            "terminal_question": "Does renewal improve the whole lifecycle?",
+            "required_distinction": "reuse horizon and all lifecycle costs",
+            "already_received_result": "Creation, inquiry, use and maintenance costs can reverse the comparison",
+            "numerical_action_ranking": "UNRESOLVED_WITHOUT_COMMON_FORECASTS_AND_COSTS"
+          }
+        },
+        {
+          "target": "A1:AR-08",
+          "contract_id": "IK:A3:C-P03>A1:AR-08",
+          "source_operand": "creation40+maintenance10 versus saving2 per use has break-even25; old history need not guide current action",
+          "actual_received_output": {
+            "source_valid_account": "Creation, inquiry, use and maintenance costs can reverse the comparison",
+            "source_route": "A3:scientific/composite/report.md#6-joint-compatibility-and-economical-retention",
+            "current_applicability_condition": "reuse horizon and all lifecycle costs",
+            "unwarranted_current_extension": "Lower use cost proves an economical renewal policy"
+          }
+        },
+        {
+          "target": "A1:CI-03",
+          "contract_id": "IK:A3:C-P03>A1:CI-03",
+          "source_operand": "creation40+maintenance10 versus saving2 per use has break-even25; old history need not guide current action",
+          "actual_received_output": {
+            "semantic_dependency": "reuse horizon and all lifecycle costs",
+            "retained_scoped_result": "Creation, inquiry, use and maintenance costs can reverse the comparison",
+            "extension_requiring_reassessment": "Lower use cost proves an economical renewal policy",
+            "reentry_question": "Account for construction, checking, failures and maintenance on the same horizon"
+          }
+        }
+      ],
+      "opposite": {
+        "source": "A1:DB-15",
+        "target": "A3:C-P03",
+        "old_status": "material",
+        "new_status": "material",
+        "contract_id": "IK:A1:DB-15>A3:C-P03",
+        "independent_reason": "The invalid .96 rule can be excluded from active guidance while the historical calculation and common-root premise are retained. That is a specific renewal input; its real lifecycle value remains unmeasured.",
+        "actual_source_operand": "two displayed derivations depend on the same event of probability .8; independence would falsely yield .96",
+        "receiving_operation": "Use the source dependency, selection or historical/current distinction to identify exactly what a renewal decision must retain, reopen or stop using; compare direct recomputation and scoped correction.",
+        "actual_received_output": {
+          "current_scoped_guidance": "The same underlying event still has probability .8",
+          "unqualified_extension_excluded": "Two .8 derivations from one event combine to .96",
+          "source_history_retained": "A1:research/database/Database-Systems-Research.md#61-different-explanations-need-different-artifacts",
+          "reentry_question": "Compare same-parent and independently generated evidence models",
+          "sufficient_alternative": "Preserve shared event identity in the dependence model"
+        },
+        "independent_premises": "Future demand, actual outcomes, reliable evaluation and all construction/maintenance/owner costs remain independent.",
+        "cheap_alternative": "A short source-linked note, labelled table or direct read can perform the same receiving step. No implementation, measured savings, human efficacy or universal workflow need is established. Construction, source recovery, context, interpretation, validation, failed alternatives, review, maintenance and owner effort remain separate unmeasured costs unless the finite case explicitly counts a narrow operation."
+      }
+    }
+  ]
+}

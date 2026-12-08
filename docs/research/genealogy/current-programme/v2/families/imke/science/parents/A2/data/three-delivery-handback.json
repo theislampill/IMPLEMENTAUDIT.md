@@ -1,0 +1,75 @@
+{
+  "schema": "A2-three-delivery-handback-4",
+  "subject_id": "IMKE-A2-AUTHOR-20261206-v4",
+  "identity": "EDITION-STATUS.json",
+  "authority": "Owner bounded scientific convergence; no publication or native implementation.",
+  "columns": {
+    "scientific_publication": {
+      "prepared": "Complete v4 scientific derivative, corrected historical identity and navigation, exact correspondence and full scoped evidence.",
+      "state": "PREPARED_UNPUBLISHED",
+      "independent_public_receiving": "AFFECTED_V4_FIDELITY_SOURCE_SAFETY_RECEIVING_PENDING; accepted prior scope retained.",
+      "actual_destination_delivery": "NOT_PERFORMED",
+      "publication_authorized": false
+    },
+    "documentation": {
+      "prepared": "All ten target-neutral dispositions retained, with affected FCA/action explanations and current qualification state propagated.",
+      "state": "INTAKE_PREPARED",
+      "current_maintained_surface_assessment": "NOT_PERFORMED",
+      "actual_documentation_changes": "NOT_PERFORMED",
+      "evidenced_no_update_judgment": "NOT_MADE"
+    },
+    "operative_incorporation": {
+      "prepared": "All nine opportunities retained, with actual graph common-action inputs, reverse consequences, cheap table control and limits received.",
+      "state": "INTAKE_PREPARED",
+      "current_native_consumer_assessment": "NOT_PERFORMED",
+      "implementation_authorized": false,
+      "implementation_performed": false,
+      "adoption_or_NO_CHANGE_judgment": "NOT_MADE"
+    }
+  },
+  "scientific_qualification": {
+    "author_complete_at_declared_scope": true,
+    "predecessor_subject_id": "IMKE-A2-AUTHOR-20261206-v3",
+    "predecessor_core_manifest_sha256": "ae47dc821450da36516f8d1ca5d249e3666cfaccdfa1c1000906c62ff46d2e9a",
+    "predecessor_first_function": {
+      "status": "COMPLETED_WITH_A2_V3_QF01",
+      "judgment": "inputs/IMKE-A2-v3-First-Scientific-Judgment.md",
+      "sha256": "c6d91bf2c597f9e3e9ca19ad32ceb50fde63ffeda32cfebd9e120d19a026c527",
+      "reference_scope": "HISTORICAL_PRIVATE",
+      "availability": "WITHHELD_FROM_THIS_PUBLIC_EDITION",
+      "local_member": false,
+      "public_access_note": "ACCESS-LIMITS.md#prior-subject-and-review-evidence"
+    },
+    "predecessor_distinct_adversarial_function": {
+      "status": "COMPLETED_WITH_ADV_A2_V3_01",
+      "judgment": "inputs/IMKE-A2-v3-Adversarial-Judgment.md",
+      "sha256": "78233f6b1e37b5803ba577e6b8b6237f51270b6e656b6dd2f64593741ced1755",
+      "reference_scope": "HISTORICAL_PRIVATE",
+      "availability": "WITHHELD_FROM_THIS_PUBLIC_EDITION",
+      "local_member": false,
+      "public_access_note": "ACCESS-LIMITS.md#prior-subject-and-review-evidence"
+    },
+    "current_required_functions": {
+      "fidelity_completeness_semantic_directional_reverse": "AFFECTED_V4_TERMINAL_RECEIVING_PENDING",
+      "distinct_adversarial_scientific_composition": "AFFECTED_V4_TERMINAL_RECEIVING_PENDING"
+    },
+    "current_core_terminal_positive_judgments": 0,
+    "reuse_unaffected_judgments": true,
+    "fresh_replacement_review_required": false,
+    "same_final_core_required": true,
+    "qualified_for_S": false,
+    "publication_or_native_execution_are_S_prerequisites": false,
+    "A1_A3": "Previously qualified at their reviewed scopes; not reopened.",
+    "author_contexts": [
+      "/root",
+      "/root/convergence_other_ports",
+      "/root/convergence_graph",
+      "/root/convergence_diagnosis"
+    ],
+    "author_check_boundary": "Every current calculation, coauthor challenge, consistency and preservation check is author work, never either independent terminal judgment.",
+    "independence_boundary": "Shared source values and repeated finite arithmetic are not independent empirical confirmation."
+  },
+  "no_interchangeability": "A preparation or effect in one column does not discharge another. Publication/native execution is not an extra S scientific prerequisite.",
+  "completed_within_author_scope": "Bounded complete science, corresponding public candidate, documentation and operative preparation, preservation and same-core review-ready evidence.",
+  "later_receiving": "Both existing independent functions receive affected v4 science. A1/A3 stay qualified at their prior scopes. S remains held only by the actual A2 scientific qualification prerequisite."
+}

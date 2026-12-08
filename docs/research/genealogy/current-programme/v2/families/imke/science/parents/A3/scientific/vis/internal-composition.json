@@ -1,0 +1,425 @@
+{
+  "status": "AUTHOR_SYNTHESIS_NOT_INDEPENDENT_QUALIFICATION",
+  "relations": [
+    {
+      "id": "VIS-RL01",
+      "source": "VIS-P02",
+      "target": "VIS-P01",
+      "relation_type": "PREREQUISITE_FOR_TASK_RELATIVE_EXPRESSIVENESS",
+      "guard": "A substantive domain question is claimed",
+      "source_output": "Task-relevant distinctions and typed relations",
+      "target_receiving": "Mapping must preserve those distinctions",
+      "reverse_assessment": "Semantic fidelity cannot establish the task was worth asking.",
+      "witness": "VIS-X04",
+      "independent_evidence_needed": "Domain/task validity is not deduced from rendering.",
+      "status": "ANALYTICAL_RELATION_SUPPORTED_WITH_DECLARED_SCOPE"
+    },
+    {
+      "id": "VIS-RL02",
+      "source": "VIS-P01",
+      "target": "VIS-P03",
+      "relation_type": "CONSTRAINS_OPTIMIZATION",
+      "guard": "Encoding compared for quantitative extraction",
+      "source_output": "Semantically admissible encoding alternatives",
+      "target_receiving": "Optimize among admissible mappings",
+      "reverse_assessment": "Low perceptual error cannot cure wrong units or relation meaning.",
+      "witness": "VIS-X01",
+      "independent_evidence_needed": "Actual reader extraction still needs evidence.",
+      "status": "ANALYTICAL_RELATION_SUPPORTED_WITH_DECLARED_SCOPE"
+    },
+    {
+      "id": "VIS-RL03",
+      "source": "VIS-P04",
+      "target": "VIS-P11",
+      "relation_type": "ENABLES_DIAGNOSTIC_COMPARISON",
+      "guard": "Alternative view makes a task-relevant relation operational",
+      "source_output": "Rearranged searchable relations",
+      "target_receiving": "Inspect discrepancy against model/summary",
+      "reverse_assessment": "A discrepancy can motivate another representation, but no single representation guarantees detection.",
+      "witness": "VIS-X04; VIS-S02",
+      "independent_evidence_needed": "Observed pattern is a hypothesis until domain validation.",
+      "status": "ANALYTICAL_RELATION_SUPPORTED_WITH_DECLARED_SCOPE"
+    },
+    {
+      "id": "VIS-RL04",
+      "source": "VIS-P05",
+      "target": "VIS-P04",
+      "relation_type": "CONDITIONAL_ENABLEMENT",
+      "guard": "Question requires selectable views or relations unavailable in a fixed view",
+      "source_output": "User-selected search/filter/grouping operation",
+      "target_receiving": "Apply inferential operation to selected state",
+      "reverse_assessment": "External cognition can operate entirely without interaction.",
+      "witness": "VIS-S26",
+      "independent_evidence_needed": "Extra control may impose more cost than it saves.",
+      "status": "ANALYTICAL_RELATION_SUPPORTED_WITH_DECLARED_SCOPE"
+    },
+    {
+      "id": "VIS-RL05",
+      "source": "VIS-P02",
+      "target": "VIS-P06",
+      "relation_type": "DETERMINES_RELEVANT_UNCERTAINTY",
+      "guard": "Decision depends on distribution/tail/joint relation",
+      "source_output": "Question and decision-sensitive distinction",
+      "target_receiving": "Preserve distribution needed for that question",
+      "reverse_assessment": "A rich uncertainty plot cannot determine the legitimate decision objective.",
+      "witness": "VIS-X02",
+      "independent_evidence_needed": "Uncertainty estimation is an independent source obligation.",
+      "status": "ANALYTICAL_RELATION_SUPPORTED_WITH_DECLARED_SCOPE"
+    },
+    {
+      "id": "VIS-RL06",
+      "source": "VIS-P06",
+      "target": "VIS-P07",
+      "relation_type": "NECESSARY_INPUT_WITHOUT_SUFFICIENCY",
+      "guard": "Payoff depends on uncertainty",
+      "source_output": "Task-relevant distribution or explicit indeterminacy",
+      "target_receiving": "Compare decisions under stated information/actions/payoffs",
+      "reverse_assessment": "A good observed action may result from luck without understood uncertainty.",
+      "witness": "VIS-X02",
+      "independent_evidence_needed": "Calibration and realized utility require appropriately repeated observations.",
+      "status": "ANALYTICAL_RELATION_SUPPORTED_WITH_DECLARED_SCOPE"
+    },
+    {
+      "id": "VIS-RL07",
+      "source": "VIS-P03",
+      "target": "VIS-P07",
+      "relation_type": "CONDITIONAL_COMPONENT_EVIDENCE",
+      "guard": "An actual source-identified extraction comparison is separately received and within justified reader/task/display applicability; extraction enters the stated consequential task. A candidate alone does not activate this empirical-component route.",
+      "source_output": "Source-task extraction observation VIS-P03-E01 with original context and uncertainty, not the candidate encoding.",
+      "target_receiving": "Receive as bounded component evidence when applicable; retain the separate action/payoff/uncertainty assessment.",
+      "reverse_assessment": "Improved payoff does not prove a perceptual causal mechanism.",
+      "witness": "VIS-P03-E01 / VIS-S10 Experiment1A for observed extraction; VIS-S19 for the analytical distinction between extraction and decision quality.",
+      "independent_evidence_needed": "Current receiving occurrence, target applicability and comparative consequential outcome remain unobserved unless separately supplied.",
+      "status": "ANALYTICAL_RELATION_SUPPORTED_WITH_DECLARED_SCOPE",
+      "operand_binding": {
+        "operand_id": "VIS-P03-E01",
+        "candidate_suffices": false
+      },
+      "current_receiving_occurrence": "NOT_OBSERVED_BY_THIS_RELATION",
+      "current_consequential_benefit": "UNKNOWN",
+      "correction_record": "scientific/continuation/record-changes.json"
+    },
+    {
+      "id": "VIS-RL08",
+      "source": "VIS-P08",
+      "target": "VIS-P03",
+      "relation_type": "DEFEATS_UNQUALIFIED_SUFFICIENCY",
+      "guard": "Accurate salient values guide irrelevant comparison",
+      "source_output": "Rhetorical/selection threat",
+      "target_receiving": "Recheck message and question beyond extraction",
+      "reverse_assessment": "A misleading outcome does not invalidate all graphical-perception results.",
+      "witness": "VIS-X01; VIS-S30",
+      "independent_evidence_needed": "Human/model influence must be empirically assessed.",
+      "status": "ANALYTICAL_RELATION_SUPPORTED_WITH_DECLARED_SCOPE"
+    },
+    {
+      "id": "VIS-RL09",
+      "source": "VIS-P09",
+      "target": "VIS-P04",
+      "relation_type": "RECONSTRUCTS_OPERATIONS_FOR_READER",
+      "guard": "The required content relation and intended nonvisual operation are specified. VIS-P09-E01 provides a source-scoped grouping/comparison pattern; a new reader/tool instance is a candidate until tested.",
+      "source_output": "Specified grouping/navigation/description operation; inherited VIS-P09-E01 occurrence is separate from target capability.",
+      "target_receiving": "Preserve the named labels and relation as an inferential operand. Do not infer global spatial equivalence from local structural navigation; VIS-P09-E03 preserves that contrary limit.",
+      "reverse_assessment": "A structure useful to sighted readers may lose spatial or cultural context nonvisually.",
+      "witness": "VIS-S26",
+      "independent_evidence_needed": "Actual reader/tool support, autonomy, training and global orientation; comparative benefit remains unmeasured for the target.",
+      "status": "ANALYTICAL_RELATION_SUPPORTED_WITH_DECLARED_SCOPE",
+      "claim_assessments": {
+        "partial_interface": "CONDITIONAL_MATERIAL",
+        "current_AccessibleTask": "UNKNOWN_WITHOUT_CURRENT_READER_EVIDENCE",
+        "current_receiving_occurrence": "NOT_OBSERVED_BY_THIS_RELATION",
+        "current_comparative_benefit": "NOT_ESTABLISHED",
+        "local_human_trial": "NONE"
+      },
+      "evidence_records": [
+        "VIS-P09-E01",
+        "VIS-P09-E03"
+      ],
+      "correction_record": "scientific/continuation/record-changes.json"
+    },
+    {
+      "id": "VIS-RL10",
+      "source": "VIS-P09",
+      "target": "VIS-P05",
+      "relation_type": "COST_AND_CAPABILITY_CONDITION",
+      "guard": "Exploration requires specific alternatives and traversal for the stated reader/modality. Candidate controls are specified; actual learnability and independent operation need their own reader evidence.",
+      "source_output": "Specified navigation/grouping controls and known source limitations; learnability is not presumed for a new reader.",
+      "target_receiving": "Offer the alternative/traversal operation as an accessible-design candidate; a current occurrence requires identified observation rather than a hidden sighted prerequisite.",
+      "reverse_assessment": "A rich interactive control set does not imply accessible use.",
+      "witness": "VIS-S21; VIS-S26",
+      "independent_evidence_needed": "Compare intended-reader operation with familiar table and compact description, including training, autonomy and total burden.",
+      "status": "ANALYTICAL_RELATION_SUPPORTED_WITH_DECLARED_SCOPE",
+      "claim_assessments": {
+        "partial_interface": "CONDITIONAL_MATERIAL",
+        "current_AccessibleTask": "UNKNOWN_WITHOUT_CURRENT_READER_EVIDENCE",
+        "current_receiving_occurrence": "NOT_OBSERVED_BY_THIS_RELATION",
+        "current_comparative_benefit": "NOT_ESTABLISHED",
+        "local_human_trial": "NONE"
+      },
+      "correction_record": "scientific/continuation/record-changes.json"
+    },
+    {
+      "id": "VIS-RL11",
+      "source": "VIS-P10",
+      "target": "VIS-P07",
+      "relation_type": "TYPES_THE_EVALUATOR",
+      "guard": "Claim names a human/model/agent receiving population",
+      "source_output": "Versioned reader/task/instrument scope",
+      "target_receiving": "Evaluate the correct outcome in that population",
+      "reverse_assessment": "Generic accuracy or payoff cannot tell which receiving system was tested.",
+      "witness": "VIS-X03; VIS-S27; VIS-S29",
+      "independent_evidence_needed": "Population/model version and action opportunities remain bound.",
+      "status": "ANALYTICAL_RELATION_SUPPORTED_WITH_DECLARED_SCOPE"
+    },
+    {
+      "id": "VIS-RL12",
+      "source": "VIS-P12",
+      "target": "VIS-P07",
+      "relation_type": "SUPPORTS_RECONSTRUCTION_NOT_VALIDATION",
+      "guard": "Evaluation depends on a selected interaction state",
+      "source_output": "Source identity, transforms, filters and material state",
+      "target_receiving": "Reconstruct the tested evidence condition",
+      "reverse_assessment": "A positive evaluation need not entail that every exploratory action was logged.",
+      "witness": "VIS-X05",
+      "independent_evidence_needed": "No truth, causal attribution or general transfer follows from replay.",
+      "status": "ANALYTICAL_RELATION_SUPPORTED_WITH_DECLARED_SCOPE"
+    },
+    {
+      "id": "VIS-RL13",
+      "source": "VIS-P11",
+      "target": "VIS-P02",
+      "relation_type": "FEEDBACK_REFRAMING",
+      "guard": "New representation reveals omitted variable/relation",
+      "source_output": "Counterexample or suspected mismatch",
+      "target_receiving": "Revise task/abstraction while preserving original objective/history",
+      "reverse_assessment": "Reframing alone does not explain the observed discrepancy.",
+      "witness": "VIS-S02; VIS-X02",
+      "independent_evidence_needed": "Avoid redefining success to conceal failed original task.",
+      "status": "ANALYTICAL_RELATION_SUPPORTED_WITH_DECLARED_SCOPE"
+    },
+    {
+      "id": "VIS-RL14",
+      "source": "VIS-P08",
+      "target": "VIS-P12",
+      "relation_type": "CHALLENGE_REQUIRES_STATE",
+      "guard": "A selective but accurate view supports a broad claim",
+      "source_output": "Identified selection/caption/scale threat",
+      "target_receiving": "Recover material transformations and scope",
+      "reverse_assessment": "State reconstruction may reveal no deception or may preserve misleading design faithfully.",
+      "witness": "VIS-X05",
+      "independent_evidence_needed": "No claim about intent from visual form alone.",
+      "status": "ANALYTICAL_RELATION_SUPPORTED_WITH_DECLARED_SCOPE"
+    },
+    {
+      "id": "VIS-RL15",
+      "source": "VIS-P10",
+      "target": "VIS-P09",
+      "relation_type": "NON_EQUIVALENCE_BOUNDARY",
+      "guard": "Human accessibility is inferred from machine readability",
+      "source_output": "Explicit population distinction",
+      "target_receiving": "Require reader evidence beyond model parsing",
+      "reverse_assessment": "Human accessibility does not establish reliable VLM image use.",
+      "witness": "VIS-S21; VIS-S27",
+      "independent_evidence_needed": "These populations need different receiving tests.",
+      "status": "ANALYTICAL_RELATION_SUPPORTED_WITH_DECLARED_SCOPE"
+    },
+    {
+      "id": "VIS-RL16",
+      "source": "VIS-P07",
+      "target": "VIS-P05",
+      "relation_type": "COST_BENEFIT_FEEDBACK",
+      "guard": "Additional controls claimed to improve decisions",
+      "source_output": "Observed outcome and total-cost comparison",
+      "target_receiving": "Keep, simplify or retire unnecessary operations",
+      "reverse_assessment": "Interaction count by itself is neither benefit nor harm.",
+      "witness": "VIS-X06",
+      "independent_evidence_needed": "Economic choice requires actual burden and benefit, not arbitrary weighted checklist.",
+      "status": "ANALYTICAL_RELATION_SUPPORTED_WITH_DECLARED_SCOPE"
+    }
+  ],
+  "configurations": [
+    {
+      "id": "VIS-CF01",
+      "title": "Constructive relational diagnosis",
+      "members": [
+        "VIS-P01",
+        "VIS-P02",
+        "VIS-P04",
+        "VIS-P11"
+      ],
+      "trigger": "Question depends on relations omitted or separated by an existing summary.",
+      "source_inputs": [
+        "typed dependency relation",
+        "identity keys",
+        "time/quantity relation",
+        "domain constraint"
+      ],
+      "composition": "Join the relations under common identities; encode or list them so a permitted inference compares the right entries.",
+      "produced_capability": "Candidate inconsistency or model-inadequacy witness that was not explicit in isolated inputs.",
+      "non_reducibility": "No single isolated relation establishes the violation; both dependency and schedule are necessary in VIS-X04. Representation format itself is substitutable.",
+      "alternative": "Keyed table join plus direct predicate; exact source excerpt for tiny cases.",
+      "adverse": "An unlabeled graph changes requires-before to causes-success, or chronological order is meaningful only under an unstated constraint.",
+      "nontrigger": "One scalar, one explicit fact, or no additional task-relevant relation.",
+      "subtraction": "Remove typed semantics: false-positive contradiction; remove time: schedule violation undecidable; replace graphic with table: logical result survives.",
+      "evidence": [
+        "VIS-S05",
+        "VIS-S04",
+        "VIS-S02",
+        "VIS-X04"
+      ],
+      "novelty": "KNOWN_COMPOSITION; no scientific novelty claimed",
+      "missing": "Human/agent noticeability and total-cost advantage."
+    },
+    {
+      "id": "VIS-CF02",
+      "title": "Exploratory uncertainty with a consequential test",
+      "members": [
+        "VIS-P02",
+        "VIS-P05",
+        "VIS-P06",
+        "VIS-P07",
+        "VIS-P12"
+      ],
+      "trigger": "Several justified alternatives or uncertain outcomes affect a consequential decision.",
+      "source_inputs": [
+        "data/model uncertainty",
+        "action alternatives",
+        "payoff or other outcome criterion",
+        "material view state"
+      ],
+      "composition": "Expose task-relevant uncertainty; allow useful changes of perspective; preserve the selected state; evaluate the actual consequential outcome.",
+      "produced_capability": "Conditional comparison of alternatives and reconstruction of the evidence used.",
+      "non_reducibility": "Marginal uncertainty alone omits joint decision information in VIS-X02; provenance alone does not supply it; actual outcome evidence is additional.",
+      "alternative": "Joint table, fixed small multiples, analytic expected utility or short explanation may be sufficient without interaction.",
+      "adverse": "Interactive filtering selects away failures; animation is too slow; polished distributions imply certainty about an invalid model.",
+      "nontrigger": "Decision invariant over relevant uncertainty, or no action depends on the display.",
+      "subtraction": "Remove joint information: decision can change unnoticed; remove interaction when views are fixed: capability may survive; remove full history but retain material state: reconstruction may survive.",
+      "evidence": [
+        "VIS-S15",
+        "VIS-S19",
+        "VIS-S11",
+        "VIS-X02",
+        "VIS-X05"
+      ],
+      "novelty": "KNOWN_COMPONENT_COMPOSITION; bounded analytical synthesis",
+      "missing": "Measured calibration, decision utility and total maintenance/learning cost in the target use."
+    },
+    {
+      "id": "VIS-CF03",
+      "title": "Accessible independent exploration",
+      "members": [
+        "VIS-P01",
+        "VIS-P04",
+        "VIS-P05",
+        "VIS-P09",
+        "VIS-P12"
+      ],
+      "trigger": "A reader must inspect relationships or alternatives without direct visual access.",
+      "source_inputs": [
+        "shared semantic data",
+        "required operations",
+        "reader interaction capabilities",
+        "view/context identity"
+      ],
+      "composition": "Provide descriptions and navigation that preserve meaningful relationships and permit receiver-directed regrouping, detail and return.",
+      "produced_capability": "Reader can formulate and inspect questions beyond a fixed author caption.",
+      "non_reducibility": "Text content without operations may not support exploration; navigation without semantics may traverse meaningless elements.",
+      "alternative": "A familiar accessible table with filters can preserve the same question set more cheaply.",
+      "adverse": "Hierarchy/adjacency traversal preserves local structure but omits spatial orientation; guidance needed in study may not transfer to independent use.",
+      "nontrigger": "Single short explanatory conclusion is the complete task.",
+      "subtraction": "Remove all navigation: exploration lost; replace hypergraph with suitable table: some tasks survive; remove orientation metadata: spatial inference may fail.",
+      "evidence": [
+        "VIS-S20",
+        "VIS-S21",
+        "VIS-S26"
+      ],
+      "novelty": "PUBLISHED_CONSTRUCTIVE_PRIOR_ART; no new universal accessibility mechanism",
+      "missing": "Independent onboarding, target spatial tasks and sustained maintenance cost."
+    },
+    {
+      "id": "VIS-CF04",
+      "title": "Versioned machine receiving of chart evidence",
+      "members": [
+        "VIS-P01",
+        "VIS-P07",
+        "VIS-P08",
+        "VIS-P10"
+      ],
+      "trigger": "A model is asked to interpret, check or act on a chart.",
+      "source_inputs": [
+        "exact model/input modes",
+        "task ground truth",
+        "matching data and action space",
+        "faithful and adverse conditions"
+      ],
+      "composition": "Separate specification checking, image QA, absent-information handling and downstream action tests; use truth-sensitive paired outcomes.",
+      "produced_capability": "A qualified account of failure type and receiving scope, rather than generic chart accuracy.",
+      "non_reducibility": "Image/specification/action instruments observe different operations; one cannot substitute as evidence for another.",
+      "alternative": "Use machine-readable data with direct deterministic calculations if that is the actual task and permitted input.",
+      "adverse": "Image+full-specification success described as image understanding; changed answer counted as harm despite correction; trace instability called psychological uncertainty.",
+      "nontrigger": "No visual input is used and no visualization-related machine claim is made.",
+      "subtraction": "Remove faithful baseline: chart-induced error confounds baseline task failure; remove truth: any-change cannot determine harm; remove browser actions: action claim untested.",
+      "evidence": [
+        "VIS-S23",
+        "VIS-S24",
+        "VIS-S27",
+        "VIS-S28",
+        "VIS-S29",
+        "VIS-X03"
+      ],
+      "novelty": "KNOWN_EVALUATION_EXTENSIONS; analytical qualification",
+      "missing": "Fresh target-version replication and live-workflow external validity."
+    }
+  ],
+  "composition_boundary": "Within Information Visualization only. Relations preserve guards and direction; no universal sequence and no associative cross-lineage synthesis asserted.",
+  "global_unknowns": [
+    "Actual target reader performance",
+    "Human confidence calibration",
+    "Current model version performance",
+    "Total lifetime economics"
+  ],
+  "novelty_assessment": [
+    {
+      "id": "VIS-N01",
+      "candidate": "Dependency/time representation exposes a scheduling contradiction",
+      "sources": [
+        "VIS-S05"
+      ],
+      "finding": "SUBSUMED_BY_PRIMARY_PRIOR_ART",
+      "alternative": "Table join preserves the capability; no necessity of novel graphic.",
+      "disposition": "Retain as constructive inherited capability, not novelty."
+    },
+    {
+      "id": "VIS-N02",
+      "candidate": "Preserved structure plus accessible traversal supports independent analysis",
+      "sources": [
+        "VIS-S21",
+        "VIS-S26"
+      ],
+      "finding": "SUBSUMED_IN_MATERIAL_PART_BY_PUBLISHED_SYSTEMS",
+      "alternative": "Accessible table for appropriate tasks; orientation remains unresolved.",
+      "disposition": "Retain conditional scope and adverse spatial case."
+    },
+    {
+      "id": "VIS-N03",
+      "candidate": "Paired chart evidence should be judged by consequential model actions",
+      "sources": [
+        "VIS-S29"
+      ],
+      "finding": "CURRENT_PRIMARY_PRIOR_ART",
+      "alternative": "Static QA is insufficient only when an action claim is made.",
+      "disposition": "Do not claim original extension; retain version and runner limits."
+    },
+    {
+      "id": "VIS-N04",
+      "candidate": "Equal marginal uncertainty can hide different ordering decisions",
+      "sources": [
+        "VIS-S15",
+        "VIS-S19"
+      ],
+      "finding": "ORIGINAL_FINITE_EXAMPLE_OF_ESTABLISHED_PROBABILITY_FACT",
+      "alternative": "Joint table resolves it without advanced visualization.",
+      "disposition": "Analytical witness only; no novel scientific property admitted."
+    }
+  ]
+}

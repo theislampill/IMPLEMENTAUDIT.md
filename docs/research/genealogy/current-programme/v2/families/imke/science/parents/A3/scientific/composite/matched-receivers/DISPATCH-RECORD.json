@@ -1,0 +1,27 @@
+{
+  "scope": "Exact root dispatch texts reconstructed from the three issued collaboration calls; this file was recorded after dispatch and is not a predeclared evidence input",
+  "conditions": [
+    {
+      "condition": "R17",
+      "fork_turns": "none",
+      "model_override": null,
+      "reasoning_override": null,
+      "exact_dispatch_text": "You are a fresh receiver in a bounded research observation. Read ONLY scientific/composite/matched-receivers/inputs/R17.txt as task evidence. Do not inspect other workspace files, prior work, other agents or the internet. General platform/project instructions still apply. Solve the supplied tasks A–H from that input. All conditions have the same permitted standard-library calculation tools; you may calculate with Python if useful. No retries or feedback will be provided. Give each task's requested calculation, decision, condition and limit; distinguish missing information from negative results. Do not infer hidden facts or score expectations. Write your complete substantive answer as JSON under scientific/composite/matched-receivers/responses/R17/RESPONSE.json, with keys A through H and enough explanation to inspect your reasoning. Also write RECEIPT.json there recording the exact input SHA256, start/end time if obtainable, actual files read, tools/operations used and any unavailable runtime/model information. Write no other files. The read restriction is an instructed evidence boundary, not a claim of OS isolation. Do not read the oracle or study protocol, and do not communicate with other agents. Your final message should identify the two created paths and actual exposure. You are a research participant, not a reviewer or acceptor."
+    },
+    {
+      "condition": "R29",
+      "fork_turns": "none",
+      "model_override": null,
+      "reasoning_override": null,
+      "exact_dispatch_text": "You are a fresh receiver in a bounded research observation. Read ONLY scientific/composite/matched-receivers/inputs/R29.md as task evidence. Do not inspect other workspace files, prior work, other agents or the internet. General platform/project instructions still apply. Solve the supplied tasks A–H from that input. All conditions have the same permitted standard-library calculation tools; you may calculate with Python if useful. No retries or feedback will be provided. Give each task's requested calculation, decision, condition and limit; distinguish missing information from negative results. Do not infer hidden facts or score expectations. Write your complete substantive answer as JSON under scientific/composite/matched-receivers/responses/R29/RESPONSE.json, with keys A through H and enough explanation to inspect your reasoning. Also write RECEIPT.json there recording the exact input SHA256, start/end time if obtainable, actual files read, tools/operations used and any unavailable runtime/model information. Write no other files. The read restriction is an instructed evidence boundary, not a claim of OS isolation. Do not read the oracle or study protocol, and do not communicate with other agents. Your final message should identify the two created paths and actual exposure. You are a research participant, not a reviewer or acceptor."
+    },
+    {
+      "condition": "R43",
+      "fork_turns": "none",
+      "model_override": null,
+      "reasoning_override": null,
+      "exact_dispatch_text": "You are a fresh receiver in a bounded research observation. Read ONLY scientific/composite/matched-receivers/inputs/R43.json as task evidence. Do not inspect other workspace files, prior work, other agents or the internet. General platform/project instructions still apply. Solve the supplied tasks A–H from that input. All conditions have the same permitted standard-library calculation tools; you may calculate with Python if useful. No retries or feedback will be provided. Give each task's requested calculation, decision, condition and limit; distinguish missing information from negative results. Do not infer hidden facts or score expectations. Write your complete substantive answer as JSON under scientific/composite/matched-receivers/responses/R43/RESPONSE.json, with keys A through H and enough explanation to inspect your reasoning. Also write RECEIPT.json there recording the exact input SHA256, start/end time if obtainable, actual files read, tools/operations used and any unavailable runtime/model information. Write no other files. The read restriction is an instructed evidence boundary, not a claim of OS isolation. Do not read the oracle or study protocol, and do not communicate with other agents. Your final message should identify the two created paths and actual exposure. You are a research participant, not a reviewer or acceptor."
+    }
+  ],
+  "shared_context_limit": "Fresh forks intentionally carry no parent conversation; general platform/project instructions remain. Runtime version/seed and OS isolation were not independently verified."
+}

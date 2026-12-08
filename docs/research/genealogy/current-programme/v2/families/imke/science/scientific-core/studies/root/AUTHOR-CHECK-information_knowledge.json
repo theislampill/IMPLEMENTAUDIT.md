@@ -1,0 +1,99 @@
+{
+  "schema": "S-author-bounded-root-delivery-check-v1",
+  "date": "2026-12-06",
+  "checker_role": "S author-support contributor; ineligible as terminal independent S reviewer",
+  "scope": "Bounded planned-delivery and receiving-fidelity check against the full commission and four current root narrative/handoff documents. Concrete linked generator, candidate and intake fields inspected only to establish the causal reach of the one finding.",
+  "full_documents_read": [
+    {
+      "path": "work/root/S-SCIENTIFIC-SYNTHESIS.md",
+      "bytes": 40760,
+      "sha256_at_check_close": "2006b2709645f33ece6c6e5758bee28aee08c9c9842965aef4b8bc9c7b73e5e2",
+      "read_scope": "Full text. A truncated first report display was completed by the subsequent overlapping read."
+    },
+    {
+      "path": "work/root/SCI-DOC-OPERATIVE.md",
+      "bytes": 2478,
+      "sha256_at_check_close": "f353444e10db5afc63b2143ac138010ec0e926f84a5698a2627366dd49a4c811",
+      "read_scope": "Full text."
+    },
+    {
+      "path": "work/root/FUTURE-SYNTHESIS.md",
+      "bytes": 5785,
+      "sha256_at_check_close": "a32b87a9410751aab86b742b2ab6157982ff78c5479a04adabec852a11c9dcc9",
+      "read_scope": "Full text."
+    },
+    {
+      "path": "work/root/REVIEW-HANDOFF.md",
+      "bytes": 6251,
+      "sha256_at_check_close": "87fe5ab8f2118f193fdf3f5862e4ac3a1da282152785e253a2ca6c76ec61cb55",
+      "read_scope": "Full text."
+    },
+    {
+      "path": "received/programme/S-Scientific-Synthesis-Commission.md",
+      "bytes": 45993,
+      "sha256_at_check_close": "872f036c869078eb1c108b3c316e6d4f89938b67fd3e031d36ce9a128add22e2",
+      "read_scope": "Full text."
+    }
+  ],
+  "additional_bounded_reads": [
+    "work/root/make_delivery.py: actual neutral intake/documentation generation plan",
+    "work/root/assemble.py: distinct public-parent derivation and immutable input references",
+    "work/root/pre-freeze-validation.json and pre-freeze-replay.json: reported scopes and outcomes; no fresh execution",
+    "S-N10 current candidate and matching generated occurrences",
+    "Original X02 scope in this branch results"
+  ],
+  "actionable_findings": [
+    {
+      "id": "IK-RDC-01",
+      "kind": "SOURCE_RECEIVING_SCOPE_MISMATCH",
+      "severity": "Bounded scientific wording/propagation correction before author freeze",
+      "status_at_check_close": "ROOT_REPORT_AND_GENERATOR_CORRECTED; DERIVED_S-N10_AND_INTAKE_STILL_AWAIT_REGENERATION_AT_OBSERVED_CHECK",
+      "root_loci": [
+        "work/root/S-SCIENTIFIC-SYNTHESIS.md §8.3",
+        "work/root/make_integration.py S-N10 entry",
+        "scientific-core/data/S-CANDIDATES.json record S-N10: bearer_and_criterion, derivation_or_operation, novelty.useful_scoped_composition",
+        "scientific-core/data/NEUTRAL-INTAKE.json record INTAKE-S-N10: opportunity"
+      ],
+      "observed_claim": "X02 is described as an old historical-answer view failing present applicability, with reopening restoring the new answer.",
+      "source_loci": [
+        "work/information_knowledge/finite-results.json#/cases/1/scope",
+        "work/information_knowledge/REPORT.md §4, Limits and contrary cases"
+      ],
+      "actual_source_ceiling": "The question is whether the stipulated finite record supports historical success and no exception. It does not establish that the record claims hold in the world or independently warrant present applicability. Field meaning and decoder are supplied.",
+      "commission_basis": [
+        "§4: modeled view/context update versus new-world observation; current applicability versus current outcome remain separate",
+        "§8: external application requires the appropriate correspondence/evidence"
+      ],
+      "minimum_correction": "Describe the result as determining the record-supported answer to a newly stipulated applicability question, or simply the new record-support question. Add the separate requirement for worldly/current-applicability evidence where that stronger claim is intended. Update the shared S-N10 generator sentence and its downstream candidate/intake/public copies rather than only the report example.",
+      "reexecution_needed": false,
+      "constituent_requalification_needed": false,
+      "branch_change_needed": false,
+      "observed_root_correction": "Root revised the report to record-supported current-use question and expressly separated world truth/current external use. The S-N10 generator now carries the same limit.",
+      "remaining_action": "Regenerate the candidate/intake/public outputs and freeze the coherent successor. Existing S-CANDIDATES and NEUTRAL-INTAKE still contained the earlier sentence at this bounded follow-up check; no new source study is needed."
+    }
+  ],
+  "other_actionable_commission_omissions_found": [],
+  "author_completeness_distinction": "The planned packet identifies scientific synthesis, full original/derived populations, both directional accounting, configurations, novelty dispositions, inquiry/source evidence, neutral B intake, future-research routes, validator/corrupted controls, public correspondence and SCI/DOC/OPERATIVE duties. This bounded check does not independently qualify their science or verify the final delivered extraction. Resolve the finding and preserve final assembly/extraction/validator verification at the documented scope.",
+  "independent_qualification_distinction": "The two missing terminal S judgments are correctly named in REVIEW-HANDOFF.md as separate D-coordinated obligations on the same final corrected core. The initial adversarial map and ordered terminal receiving are correctly required; root and all S author-support contexts are excluded as terminal acceptors. Their pending status is not a renewed constituent admission hold and is not replaced by this check.",
+  "known_boundaries_preserved": [
+    "Three RLGWOs/four accepting scopes; S carried separately in L3",
+    "No public publication/native mutation/canonical target qualification/merge/engineering acceptance/closure claim",
+    "A2 editorial residues remain nonblocking and deferred",
+    "Private raw and public transformed/author-derived evidence distinguished",
+    "Resource cap/reserves retained without treating scientific archive size as native runtime capacity"
+  ],
+  "frozen_branch_integrity": {
+    "manifest_sha256": "201b2a3adfad93d919a59108a9f2897a31dc80df0d3b613720fd21ab81f292fc",
+    "listed_files_checked": 22,
+    "changed_listed_files": [],
+    "this_check_file_is_outside_the_prior_branch_freeze": true
+  },
+  "not_performed": [
+    "Independent S scientific review",
+    "New study, constituent rerun or native test",
+    "Full reinspection of all directional semantics",
+    "Final package extraction or final-public validator execution",
+    "Edits to root or frozen branch files"
+  ],
+  "snapshot_caution": "Root edited the report and generator after the finding was sent. The full documents were read during the check; close-time hashes are custody metadata, not a claim that a moving root subject received an independent fixed-core review. The changed paragraph/generator and affected derived fields were subsequently inspected explicitly."
+}

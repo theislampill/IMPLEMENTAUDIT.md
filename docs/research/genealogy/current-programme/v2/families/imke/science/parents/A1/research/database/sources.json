@@ -1,0 +1,799 @@
+{
+  "cutoff": "2026-12-06",
+  "access_principle": "Selected sections mean exactly the listed sections; available full PDF is not equivalent to full reading.",
+  "sources": [
+    {
+      "id": "SRC-DB-01",
+      "authors": [
+        "E. F. Codd"
+      ],
+      "title": "A Relational Model of Data for Large Shared Data Banks",
+      "date_version": "1970-06; CACM 13(6), 377–387",
+      "url": "https://course.ccs.neu.edu/cs3200sp18s3/ssl/readings/codd.pdf",
+      "doi": "10.1145/362384.362685",
+      "inspected_sections": [
+        "§1.1–1.3: independence, relational representation",
+        "connection-trap discussion near pp.385–386"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "foundational model and formal analysis",
+      "claims_supported": [
+        "DB-01",
+        "DB-04",
+        "DB-07"
+      ],
+      "claims_limited": "Set relations and model-level arguments; not a proof of today's SQL implementations or of real-world factual correctness.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration."
+    },
+    {
+      "id": "SRC-DB-02",
+      "authors": [
+        "Charles W. Bachman"
+      ],
+      "title": "The Programmer as Navigator",
+      "date_version": "1973-11; CACM 16(11), 653–658; Turing lecture 1973-08-28",
+      "url": "https://people.csail.mit.edu/tdanford/6830papers/bachman-programmer-as-navigator.pdf",
+      "doi": null,
+      "inspected_sections": [
+        "opening and historical/model discussion, first 119 extracted lines"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "primary historical and design argument",
+      "claims_supported": [
+        "DB-01"
+      ],
+      "claims_limited": "Navigation is a rival design emphasis, not an empirical demonstration that relational access is inferior.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration."
+    },
+    {
+      "id": "SRC-DB-03",
+      "authors": [
+        "Peter Pin-Shan Chen"
+      ],
+      "title": "The Entity-Relationship Model—Toward a Unified View of Data",
+      "date_version": "1976-03; TODS 1(1), 9–36; inspected author excerpt has first five pages",
+      "url": "https://csc.lsu.edu/~chen/pdf/erd-5-pages.pdf",
+      "doi": "10.1145/320434.320440",
+      "inspected_sections": [
+        "abstract, §1, beginning of §2; author-hosted five-page excerpt"
+      ],
+      "access_status": "PARTIAL_PRIMARY_EXCERPT",
+      "access_date": "2026-12-06",
+      "evidence_kind": "original conceptual-model proposal",
+      "claims_supported": [
+        "DB-01",
+        "DB-02"
+      ],
+      "claims_limited": "Full 28-page paper not received. MIT record is a 1977 reprint and its download failed; later conversions/proofs not claimed inspected.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration."
+    },
+    {
+      "id": "SRC-DB-04",
+      "authors": [
+        "Ronald Fagin"
+      ],
+      "title": "Multivalued Dependencies and a New Normal Form for Relational Databases",
+      "date_version": "1977-09; TODS 2(3), 262–278",
+      "url": "https://www.comp.nus.edu.sg/~lingtw/papers/fagin.pdf",
+      "doi": "10.1145/320557.320571",
+      "inspected_sections": [
+        "§§1–2 dependency definitions",
+        "Theorem1 and lossless-join equivalence"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "formal theorem and proof",
+      "claims_supported": [
+        "DB-03"
+      ],
+      "claims_limited": "Dependencies constrain admissible instances. One observed instance does not establish the law; losslessness is not workload optimality.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration."
+    },
+    {
+      "id": "SRC-DB-05",
+      "authors": [
+        "Tomasz Imieliński",
+        "Witold Lipski Jr."
+      ],
+      "title": "Incomplete Information in Relational Databases",
+      "date_version": "1984-10; JACM 31(4), 761–791",
+      "url": "https://www.inf.unibz.it/~nutt/Teaching/FDBs1718/FDBsPapers/imielinskiLipski-JACM-84.pdf",
+      "doi": "10.1145/1634.1886",
+      "inspected_sections": [
+        "introduction and model setup; representation-systems routing"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "formal representation-systems research",
+      "claims_supported": [
+        "DB-04",
+        "DB-05",
+        "DB-15"
+      ],
+      "claims_limited": "Unknown-but-applicable values and correlations in specified operator languages; not a universal interpretation of SQL NULL or every missing record.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration."
+    },
+    {
+      "id": "SRC-DB-06",
+      "authors": [
+        "Raymond Reiter"
+      ],
+      "title": "On Closed World Data Bases",
+      "date_version": "1977-10; UBC TR-77-16; later 1978 chapter not received",
+      "url": "https://www.cs.ubc.ca/tr/1977/tr-77-16",
+      "doi": null,
+      "inspected_sections": [
+        "official report abstract"
+      ],
+      "access_status": "ABSTRACT_ONLY",
+      "access_date": "2026-12-06",
+      "evidence_kind": "primary formal-paper abstract",
+      "claims_supported": [
+        "DB-05"
+      ],
+      "claims_limited": "Report PDF failed twice. The abstract supports the proposed negative-inference rule and Horn/non-Horn contrast, not an inspected proof.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration."
+    },
+    {
+      "id": "SRC-DB-07",
+      "authors": [
+        "Hal Berenson",
+        "Phil Bernstein",
+        "Jim Gray",
+        "Jim Melton",
+        "Elizabeth O'Neil",
+        "Patrick O'Neil"
+      ],
+      "title": "A Critique of ANSI SQL Isolation Levels",
+      "date_version": "1995-06; SIGMOD1995, 1–10; MSR-TR-95-51",
+      "url": "https://web.stanford.edu/class/cs345d-01/rl/SQL-isolation-critique.pdf",
+      "doi": null,
+      "inspected_sections": [
+        "§§1–2 isolation definitions",
+        "A5B/write-skew and snapshot discussion"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "formal/analytical critique with schedules",
+      "claims_supported": [
+        "DB-06"
+      ],
+      "claims_limited": "Terminology criticism is specific to the examined definitions; no claim that every contemporary product's named level has the same behavior.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration."
+    },
+    {
+      "id": "SRC-DB-08",
+      "authors": [
+        "Jim Gray"
+      ],
+      "title": "The Transaction Concept: Virtues and Limitations",
+      "date_version": "1981; VLDB, 144–154",
+      "url": "https://web.stanford.edu/class/archive/cs/cs240/cs240.1236/old/sp2014/readings/Gray81.pdf",
+      "doi": null,
+      "inspected_sections": [
+        "abstract, introduction, beginning of general state-transition model"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "primary conceptual and systems analysis",
+      "claims_supported": [
+        "DB-06"
+      ],
+      "claims_limited": "Transactions are constrained state transformations. Long-lived/nested transaction issues are identified, not resolved for IMKE.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration."
+    },
+    {
+      "id": "SRC-DB-09",
+      "authors": [
+        "C. Mohan",
+        "Don Haderle",
+        "Bruce Lindsay",
+        "Hamid Pirahesh",
+        "Peter Schwarz"
+      ],
+      "title": "ARIES: A Transaction Recovery Method Supporting Fine-Granularity Locking and Partial Rollbacks Using Write-Ahead Logging",
+      "date_version": "1992-03; TODS 17(1), 94–162",
+      "url": "https://www.cs.cmu.edu/~15849g/readings/mohan92.pdf",
+      "doi": null,
+      "inspected_sections": [
+        "abstract and opening systems scope"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "original systems/recovery-method paper",
+      "claims_supported": [
+        "DB-06"
+      ],
+      "claims_limited": "Only opening received; repeating-history/undo and logged-page mechanisms can be identified, but detailed correctness proof and crash experiments were not inspected or reproduced.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration."
+    },
+    {
+      "id": "SRC-DB-10",
+      "authors": [
+        "Richard Snodgrass",
+        "Ilsoo Ahn"
+      ],
+      "title": "Temporal Databases",
+      "date_version": "1986-09; IEEE Computer 19(9), 35–42",
+      "url": "https://www2.cs.arizona.edu/~rts/pubs/Computer.pdf",
+      "doi": null,
+      "inspected_sections": [
+        "opening and taxonomy pp.35–37: snapshot, rollback, historical and temporal models"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "primary conceptual taxonomy and query examples",
+      "claims_supported": [
+        "DB-07"
+      ],
+      "claims_limited": "Historical terminology is used as defined in this paper. Transaction-time storage does not establish valid-time truth.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration."
+    },
+    {
+      "id": "SRC-DB-11",
+      "authors": [
+        "Carlo A. Curino",
+        "Hyun J. Moon",
+        "Carlo Zaniolo"
+      ],
+      "title": "Graceful Database Schema Evolution: the PRISM Workbench",
+      "date_version": "2008; PVLDB",
+      "url": "https://web.cs.ucla.edu/~zaniolo/papers/prism-vldb2008-cameraready.pdf",
+      "doi": null,
+      "inspected_sections": [
+        "abstract and introduction",
+        "§4.2.2 non-invertible merge and provenance-tag workaround"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "original schema-evolution systems paper",
+      "claims_supported": [
+        "DB-08"
+      ],
+      "claims_limited": "Controlled schema modification operators and explicitly constructed inverses; not arbitrary semantic preservation or a universal migration benefit.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration."
+    },
+    {
+      "id": "SRC-DB-12",
+      "authors": [
+        "Peter Buneman",
+        "Sanjeev Khanna",
+        "Wang-Chiew Tan"
+      ],
+      "title": "Why and Where: A Characterization of Data Provenance",
+      "date_version": "2001; ICDT LNCS1973, 316–330",
+      "url": "https://www.pure.ed.ac.uk/ws/files/16509989/Why_and_Where_A_Characterization_of_Data_Provenance.pdf",
+      "doi": "10.1007/3-540-44503-X_20",
+      "inspected_sections": [
+        "opening pp.1–3; why/where examples, rewrite issue and view-maintenance distinction"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "original formal provenance characterization",
+      "claims_supported": [
+        "DB-09",
+        "DB-12"
+      ],
+      "claims_limited": "Witness provenance is not automatically the full future maintenance dependency set; no complete proof reading claimed.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration."
+    },
+    {
+      "id": "SRC-DB-13",
+      "authors": [
+        "Todd J. Green",
+        "Grigoris Karvounarakis",
+        "Val Tannen"
+      ],
+      "title": "Provenance Semirings",
+      "date_version": "2007; PODS, 31–40",
+      "url": "https://web.cs.ucdavis.edu/~green/papers/pods07.pdf",
+      "doi": "10.1145/1265530.1265535",
+      "inspected_sections": [
+        "opening annotation framework",
+        "Theorem4.3 valuation/evaluation commutation"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "formal semiring construction and theorem",
+      "claims_supported": [
+        "DB-04",
+        "DB-09",
+        "DB-10",
+        "DB-15"
+      ],
+      "claims_limited": "Positive relational algebra over stated commutative semirings; extensions to negation, aggregates or probabilistic independence cannot be presumed.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration."
+    },
+    {
+      "id": "SRC-DB-14",
+      "authors": [
+        "Yael Amsterdamer",
+        "Daniel Deutch",
+        "Val Tannen"
+      ],
+      "title": "On the Limitations of Provenance for Queries With Difference",
+      "date_version": "2011; TaPP",
+      "url": "https://www.usenix.org/legacy/event/tapp11/tech/final_files/Amsterdamer.pdf",
+      "doi": null,
+      "inspected_sections": [
+        "§§1–3, identities A9–A13, Proposition3.2, Corollary3.3, Proposition3.4 and counterexamples"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "formal axiomatic incompatibility analysis",
+      "claims_supported": [
+        "DB-10"
+      ],
+      "claims_limited": "Some desired axioms conflict for particular useful annotation domains. This does not prove all provenance with negation impossible.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration."
+    },
+    {
+      "id": "SRC-DB-15",
+      "authors": [
+        "Yael Amsterdamer",
+        "Daniel Deutch",
+        "Val Tannen"
+      ],
+      "title": "Provenance for Aggregate Queries",
+      "date_version": "2011-01-05 arXiv1101.1110v1; conference version PODS2011",
+      "url": "https://arxiv.org/html/1101.1110v1",
+      "doi": "10.48550/arXiv.1101.1110",
+      "inspected_sections": [
+        "abstract/introduction",
+        "aggregate-value construction and commutative-monoid/semimodule assumptions, lines99–112"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "formal aggregate-annotation construction",
+      "claims_supported": [
+        "DB-10"
+      ],
+      "claims_limited": "Inspected version is the January preprint. Commutative associative aggregates are an explicit restriction; natural-language summary composition is not thereby covered.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration."
+    },
+    {
+      "id": "SRC-DB-16",
+      "authors": [
+        "Maurizio Lenzerini"
+      ],
+      "title": "Data Integration: A Theoretical Perspective",
+      "date_version": "2002; PODS, 233–246",
+      "url": "https://www.cin.ufpe.br/~if696/referencias/integracao/DI%20A%20Theoretical%20Perspective-Lenzerini-survey-pods2002.pdf",
+      "doi": "10.1145/543613.543644",
+      "inspected_sections": [
+        "§§1–2 global/source/mapping framework",
+        "LAV/GAV sound, complete and exact view semantics"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "authoritative theoretical synthesis by a field contributor",
+      "claims_supported": [
+        "DB-05",
+        "DB-11"
+      ],
+      "claims_limited": "Formal soundness/completeness is relative to the mapping and modeled database, not an independently verified source authority or worldly accuracy.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration."
+    },
+    {
+      "id": "SRC-DB-17",
+      "authors": [
+        "Ronald Fagin",
+        "Phokion G. Kolaitis",
+        "Renée J. Miller",
+        "Lucian Popa"
+      ],
+      "title": "Data exchange: semantics and query answering",
+      "date_version": "2005; TCS336(1), 89–124; preliminary ICDT2003",
+      "url": "https://s3.us.cloud-object-storage.appdomain.cloud/res-files/500-tcs05.pdf",
+      "doi": "10.1016/j.tcs.2004.10.033",
+      "inspected_sections": [
+        "abstract/introduction",
+        "Proposition4.2 and proof; Corollary4.3; Proposition4.4 inequality boundary"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "formal semantics, algorithms and complexity",
+      "claims_supported": [
+        "DB-05",
+        "DB-11"
+      ],
+      "claims_limited": "Universal solutions yield certain constant answers for UCQ; arbitrary query extensions do not inherit this. Dependency assumptions govern polynomial construction.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration."
+    },
+    {
+      "id": "SRC-DB-18",
+      "authors": [
+        "Marcelo Arenas",
+        "Leopoldo Bertossi",
+        "Jan Chomicki"
+      ],
+      "title": "Consistent Query Answers in Inconsistent Databases",
+      "date_version": "1999; PODS, 68–79",
+      "url": "https://marceloarenas.cl/publications/pods99.pdf",
+      "doi": "10.1145/303976.303983",
+      "inspected_sections": [
+        "abstract/introduction and §2 repair definitions"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "formal query-answering semantics",
+      "claims_supported": [
+        "DB-02",
+        "DB-11"
+      ],
+      "claims_limited": "Consistency is relative to supplied constraints and the selected minimal-repair policy, not a discovery of which contradictory statement is true.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration."
+    },
+    {
+      "id": "SRC-DB-19",
+      "authors": [
+        "Yanif Ahmad",
+        "Oliver Kennedy",
+        "Christoph Koch",
+        "Milos Nikolic"
+      ],
+      "title": "DBToaster: Higher-order Delta Processing for Dynamic, Frequently Fresh Views",
+      "date_version": "2012; PVLDB5(10), starting968",
+      "url": "https://www.vldb.org/pvldb/vol5/p968_yanifahmad_vldb2012.pdf",
+      "doi": null,
+      "inspected_sections": [
+        "§1 examples and recursive delta mechanism",
+        "materialization cost/search discussion"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "original algebraic and systems method with experiments",
+      "claims_supported": [
+        "DB-12",
+        "DB-13"
+      ],
+      "claims_limited": "Workload and SQL-fragment dependent, auxiliary state and update costs matter; published experiments not reproduced.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration."
+    },
+    {
+      "id": "SRC-DB-20",
+      "authors": [
+        "P. Griffiths Selinger",
+        "M. M. Astrahan",
+        "D. D. Chamberlin",
+        "R. A. Lorie",
+        "T. G. Price"
+      ],
+      "title": "Access Path Selection in a Relational Database Management System",
+      "date_version": "1979; SIGMOD, 23–34; inspected digital recreation dated2002",
+      "url": "https://web.eecs.umich.edu/~michjc/eecs584/Papers/selinger_1979.pdf",
+      "doi": "10.1145/582095.582099",
+      "inspected_sections": [
+        "opening and access-path selection architecture"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "original optimizer systems paper",
+      "claims_supported": [
+        "DB-01",
+        "DB-13"
+      ],
+      "claims_limited": "Optimization minimizes a cost estimate over considered valid plans; semantic equivalence and accurate estimates remain prerequisites.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration."
+    },
+    {
+      "id": "SRC-DB-21",
+      "authors": [
+        "Viktor Leis",
+        "Andrey Gubichev",
+        "Atanas Mirchev",
+        "Peter Boncz",
+        "Alfons Kemper",
+        "Thomas Neumann"
+      ],
+      "title": "How Good Are Query Optimizers, Really?",
+      "date_version": "2015-11; PVLDB9(3), 204–215",
+      "url": "https://ir.cwi.nl/pub/24379/24379D.pdf",
+      "doi": null,
+      "inspected_sections": [
+        "abstract and §1 methodology/workload scope; publication record"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "original experimental optimizer analysis",
+      "claims_supported": [
+        "DB-13"
+      ],
+      "claims_limited": "JOB/IMDB, tested estimators and main-memory setting. No full result-table audit or independent replication; cannot rank 2026 products.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration."
+    },
+    {
+      "id": "SRC-DB-22",
+      "authors": [
+        "Malcolm Atkinson",
+        "François Bancilhon",
+        "David DeWitt",
+        "Klaus Dittrich",
+        "David Maier",
+        "Stanley Zdonik"
+      ],
+      "title": "The Object-Oriented Database System Manifesto",
+      "date_version": "1989 DOOD; inspected HTML transcription stamped1995",
+      "url": "https://www.cs.cmu.edu/afs/cs/user/clamen/OODBMS/Manifesto/htManifesto/Manifesto.html",
+      "doi": null,
+      "inspected_sections": [
+        "abstract/table of contents",
+        "Object identity section in node4.html"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "primary design manifesto",
+      "claims_supported": [
+        "DB-01"
+      ],
+      "claims_limited": "A positioned design definition, not a neutral superiority result. Its distinction between value equality and identity is the received mechanism.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration."
+    },
+    {
+      "id": "SRC-DB-23",
+      "authors": [
+        "Serge Abiteboul"
+      ],
+      "title": "Querying Semi-Structured Data",
+      "date_version": "1997; ICDT; NASA record acquired2013",
+      "url": "https://ntrs.nasa.gov/citations/20050061322",
+      "doi": null,
+      "inspected_sections": [
+        "official repository abstract/introduction excerpt"
+      ],
+      "access_status": "ABSTRACT_AND_INTRODUCTION_EXCERPT",
+      "access_date": "2026-12-06",
+      "evidence_kind": "primary theoretical survey abstract",
+      "claims_supported": [
+        "DB-01"
+      ],
+      "claims_limited": "LMU PDF text was garbled; screenshot calls returned only placeholders. Detailed models and query semantics not claimed read. Readable NASA excerpt supports irregular/implicit structure and integration motivation only.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration."
+    },
+    {
+      "id": "SRC-DB-24",
+      "authors": [
+        "Nadime Francis",
+        "Alastair Green",
+        "Paolo Guagliardo",
+        "Leonid Libkin",
+        "Tobias Lindaaker",
+        "Victor Marsault",
+        "Stefan Plantikow",
+        "Mats Rydberg",
+        "Petra Selmer",
+        "Andrés Taylor"
+      ],
+      "title": "Cypher: An Evolving Query Language for Property Graphs",
+      "date_version": "2018-06; SIGMOD",
+      "url": "https://homepages.inf.ed.ac.uk/libkin/papers/sigmod18.pdf",
+      "doi": "10.1145/3183713.3190657",
+      "inspected_sections": [
+        "abstract/introduction",
+        "formal property-graph definition in §4"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "original language semantics and systems paper",
+      "claims_supported": [
+        "DB-01",
+        "DB-04"
+      ],
+      "claims_limited": "Cypher9 core read-query semantics is the scope; not a claim about current Cypher/GQL standards or native implementations.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration."
+    },
+    {
+      "id": "SRC-DB-25",
+      "authors": [
+        "Nilesh Dalvi",
+        "Dan Suciu"
+      ],
+      "title": "Efficient Query Evaluation on Probabilistic Databases",
+      "date_version": "2004-04-04 author technical-report version; later VLDB2004",
+      "url": "https://homes.cs.washington.edu/~suciu/tech-report-vldb2004.pdf",
+      "doi": null,
+      "inspected_sections": [
+        "§§1–2 introduction, example and set-semantics scope"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "formal probabilistic-query research",
+      "claims_supported": [
+        "DB-15"
+      ],
+      "claims_limited": "Base tuple independence does not make derived tuples independent. Detailed dichotomy proof not received; all-operator safe evaluation not claimed.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration."
+    },
+    {
+      "id": "SRC-DB-26",
+      "authors": [
+        "Tim Kraska",
+        "Alex Beutel",
+        "Ed H. Chi",
+        "Jeffrey Dean",
+        "Neoklis Polyzotis"
+      ],
+      "title": "The Case for Learned Index Structures",
+      "date_version": "2018-04-30 arXiv1712.01208v3; SIGMOD2018",
+      "url": "https://arxiv.org/html/1712.01208v3",
+      "doi": "10.48550/arXiv.1712.01208",
+      "inspected_sections": [
+        "§§1–2 access-model framing",
+        "§3.4 search correction",
+        "§5.1 overflow Bloom filter mechanism"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "original exploratory systems method",
+      "claims_supported": [
+        "DB-01",
+        "DB-13"
+      ],
+      "claims_limited": "Learned position/existence prediction can be combined with exact correction. This differs from using an LLM as the semantic answer authority; workload gains not transferred.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration."
+    },
+    {
+      "id": "SRC-DB-27",
+      "authors": [
+        "Liana Patel",
+        "Siddharth Jha",
+        "Melissa Pan",
+        "Harshit Gupta",
+        "Parth Asawa",
+        "Carlos Guestrin",
+        "Matei Zaharia"
+      ],
+      "title": "Semantic Operators and Their Optimization: Enabling LLM-Based Data Processing with Accuracy Guarantees in LOTUS",
+      "date_version": "2025; PVLDB18(11), 4171–4184",
+      "url": "https://www.vldb.org/pvldb/vol18/p4171-patel.pdf",
+      "doi": "10.14778/3749646.3749685",
+      "inspected_sections": [
+        "abstract/introduction",
+        "§§2.2–2.4 reference algorithms, statistical guarantees, ordering and aggregation assumptions"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "original operator framework, formal definitions and benchmark experiments",
+      "claims_supported": [
+        "DB-10",
+        "DB-14"
+      ],
+      "claims_limited": "Accuracy guarantees are reference-algorithm relative. Actual LLMs are not proved associative aggregators; no native benefit or reference truth demonstrated.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration."
+    },
+    {
+      "id": "SRC-DB-28",
+      "authors": [
+        "Matthew Russo",
+        "Chunwei Liu",
+        "Sivaprasad Sudhir",
+        "Gerardo Vitagliano",
+        "Michael Cafarella",
+        "Tim Kraska",
+        "Samuel Madden"
+      ],
+      "title": "Abacus: A Cost-Based Optimizer for Semantic Operator Systems",
+      "date_version": "2026; PVLDB19(5), 1060–1073",
+      "url": "https://www.vldb.org/pvldb/vol19/p1060-russo.pdf",
+      "doi": "10.14778/3796195.3796215",
+      "inspected_sections": [
+        "§§1–2 system/operator sampling",
+        "§2.3 Eq.(1) independence and metric composition",
+        "§3.2 Theorem3.1 and proof",
+        "selected evaluation and limitations passages"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "original optimizer algorithms and experiments; author-team analytical challenge to one theorem",
+      "claims_supported": [
+        "DB-13",
+        "DB-14",
+        "DB-16"
+      ],
+      "claims_limited": "Predicted metric optimum is not observed truth/benefit. Theorem3.1 strictness is challenged in DB-CASE-10 under ordinary Pareto and branching; algorithm performance is not thereby disproved.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration."
+    },
+    {
+      "id": "SRC-DB-29",
+      "authors": [
+        "Jiale Lao",
+        "Andreas Zimmerer",
+        "Olga Ovcharenko",
+        "Tianji Cong",
+        "Matthew Russo",
+        "Gerardo Vitagliano",
+        "Michael Cochez",
+        "Fatma Özcan",
+        "Gautam Gupta",
+        "Thibaud Hottelier",
+        "H. V. Jagadish",
+        "Kris Kissel",
+        "Sebastian Schelter",
+        "Andreas Kipf",
+        "Immanuel Trummer"
+      ],
+      "title": "SemBench: A Benchmark for Semantic Query Processing Engines",
+      "date_version": "2026-03-16 arXiv2511.01716v2; initially2025-11-03",
+      "url": "https://arxiv.org/html/2511.01716v2",
+      "doi": "10.48550/arXiv.2511.01716",
+      "inspected_sections": [
+        "abstract/version metadata",
+        "§4 scenarios",
+        "§§5.1–5.2 evaluation protocol and selected variability limitations"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "original benchmark and experimental analysis",
+      "claims_supported": [
+        "DB-13",
+        "DB-14"
+      ],
+      "claims_limited": "System/model/workload snapshot, not exhaustive ranking. Some controls unavailable across engines; workload/author overlap with Abacus limits independent corroboration.",
+      "source_dependence": "Shares authors Russo/Vitagliano and some MMQA workload ancestry with Abacus; multiple systems evaluated, but not entirely independent author/data evidence."
+    },
+    {
+      "id": "SRC-DB-30",
+      "authors": [
+        "Kangkang Qi",
+        "Dongyang Xie",
+        "Wenbo Li",
+        "Hao Zhang",
+        "Yuanyuan Zhu",
+        "Jeffrey Xu Yu",
+        "Kangfei Zhao"
+      ],
+      "title": "Sema: A High-performance System for LLM-based Semantic Query Processing",
+      "date_version": "2026-03-12 arXiv2603.11622v1",
+      "url": "https://arxiv.org/abs/2603.11622",
+      "doi": "10.48550/arXiv.2603.11622",
+      "inspected_sections": [
+        "primary abstract and version metadata"
+      ],
+      "access_status": "ABSTRACT_ONLY",
+      "access_date": "2026-12-06",
+      "evidence_kind": "original systems-paper abstract",
+      "claims_supported": [
+        "DB-14"
+      ],
+      "claims_limited": "Only abstract received: establishes a contemporary SQL-engine/AQE route. Comparative speed/quality claims not adopted or audited.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration."
+    },
+    {
+      "id": "SRC-DB-31",
+      "authors": [
+        "Oktie Hassanzadeh (discovery lead)",
+        "Dharmashankar Subramanian (discovery lead)"
+      ],
+      "title": "Same Query, Different Answer: Run-to-Run Variance in Semantic Query Processing",
+      "date_version": "2026-10 discovery lead; arXiv2610.13823 not primary-verified",
+      "url": "https://arxiv.org/abs/2610.13823",
+      "doi": null,
+      "inspected_sections": [],
+      "access_status": "PRIMARY_ACCESS_FAILED",
+      "access_date": "2026-12-06",
+      "evidence_kind": "unreceived contemporary research lead",
+      "claims_supported": [],
+      "claims_limited": "Primary abstract and PDF routes failed; secondary mirrors not used for conclusions, metadata not fully verified. Repeated-run issue is separately supported by received SemBench methods.",
+      "source_dependence": "Discovered via benchmark catalog/secondary search; no independence or content claim."
+    },
+    {
+      "id": "SRC-DB-32",
+      "authors": [
+        "E. F. Codd"
+      ],
+      "title": "Further Normalization of the Data Base Relational Model",
+      "date_version": "1971 report/1972 volume route not independently resolved in this inquiry",
+      "url": "https://thaumatorium.com/articles/the-papers-of-ef-the-coddfather-codd/1971b-further-normalization-of-the-data-base-relational-model/",
+      "doi": null,
+      "inspected_sections": [],
+      "access_status": "DISCOVERED_NOT_READ",
+      "access_date": "2026-12-06",
+      "evidence_kind": "historical primary-text mirror lead",
+      "claims_supported": [],
+      "claims_limited": "Search lead only; not opened. Specific 2NF/3NF historical priority or theorem claims are not based on it.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration."
+    }
+  ]
+}

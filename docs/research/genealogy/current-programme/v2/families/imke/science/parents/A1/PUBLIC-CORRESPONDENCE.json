@@ -1,0 +1,2842 @@
+{
+  "id": "A1-PUBLIC-PROJECTION-02",
+  "date": "2026-12-06",
+  "status": "PROPOSED_PUBLIC_EDITION; FIDELITY_AND_SOURCE_SAFETY_RECEIVING_PENDING",
+  "source_subject": "scientific-core/SCIENCE-MANIFEST.json",
+  "public_subject": "proposed-public-edition/SCIENCE-MANIFEST.json",
+  "claim": "Full substantive original science and permitted evidence; not a summary-only replacement. No new scientific result is created by projection.",
+  "included": [
+    {
+      "author_path": "A1-Information-Science-Research-Report.md",
+      "public_path": "A1-Information-Science-Research-Report.md",
+      "author_sha256": "a48f2ac1c132d762f8198f46ae1dbc02977d09fa15083000739c46c862bb27a8",
+      "public_sha256": "a979fa5b703d0754df8de8b7cbb8f16ac10ae224e1e14c45af70e9e497f6b4ae",
+      "transformation": [
+        "AUTHORING_UTILITY_NAVIGATION_CLARIFICATION"
+      ]
+    },
+    {
+      "author_path": "README.md",
+      "public_path": "README.md",
+      "author_sha256": "8f43d02ac80c2a3653794a91a7700819a4dae9441245391e78c194b3d703c020",
+      "public_sha256": "f4ec8aa851d381fe75c2ecaa49321662453efc2318c04fd77c9c2a4a7056cec1",
+      "transformation": [
+        "EDITION_STATUS_AND_PUBLIC_BOUNDARY_WORDING"
+      ]
+    },
+    {
+      "author_path": "SUBJECT-STATE.json",
+      "public_path": "SUBJECT-STATE.json",
+      "author_sha256": "cda5c6896bdcdedd759b313a47714b68f655a7d94bb65113e0fcf2a5185f7294",
+      "public_sha256": "f71586980286e96ed8f31f8e6220982f3a0222e3ca54835f1e55a20282096954",
+      "transformation": [
+        "EDITION_STATUS_AND_PUBLIC_BOUNDARY_WORDING"
+      ]
+    },
+    {
+      "author_path": "research/archives/ARCHIVAL-SCIENCE-REPORT.md",
+      "public_path": "research/archives/ARCHIVAL-SCIENCE-REPORT.md",
+      "author_sha256": "d675ae7bed4cf2d5e635af9f419b62900a81b15d6642c11c6261704e1e4804a3",
+      "public_sha256": "d675ae7bed4cf2d5e635af9f419b62900a81b15d6642c11c6261704e1e4804a3",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/archives/CANDIDATE-HISTORY.json",
+      "public_path": "research/archives/CANDIDATE-HISTORY.json",
+      "author_sha256": "f152b7876f810b6faa2437cb89c79108a770606f478ce2c163b8d7f16363c7ab",
+      "public_sha256": "f152b7876f810b6faa2437cb89c79108a770606f478ce2c163b8d7f16363c7ab",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/archives/CASES-AND-OBSERVATIONS.json",
+      "public_path": "research/archives/CASES-AND-OBSERVATIONS.json",
+      "author_sha256": "1f07211246bd0b7cae07a8376db05fb1972ab1f298f90e185f32b554d35ad182",
+      "public_sha256": "1f07211246bd0b7cae07a8376db05fb1972ab1f298f90e185f32b554d35ad182",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/archives/CROSS-VALIDATION.json",
+      "public_path": "research/archives/CROSS-VALIDATION.json",
+      "author_sha256": "420142a09fc679a24df78d1cb332843201b7daf04ac1d5d4208bdf4e6921e470",
+      "public_sha256": "420142a09fc679a24df78d1cb332843201b7daf04ac1d5d4208bdf4e6921e470",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/archives/DIA-03-DISPOSITION.json",
+      "public_path": "research/archives/DIA-03-DISPOSITION.json",
+      "author_sha256": "719aa474165e4bf18c8c2187558104092dbeb2bcde35d57a7e2e085a39c2a8c5",
+      "public_sha256": "719aa474165e4bf18c8c2187558104092dbeb2bcde35d57a7e2e085a39c2a8c5",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/archives/GENEALOGY-COVERAGE-LIMITS.json",
+      "public_path": "research/archives/GENEALOGY-COVERAGE-LIMITS.json",
+      "author_sha256": "ab58fbe308ed6a3b536b19f6bc04a57794f20e11165f58265f85663550058cfc",
+      "public_sha256": "ab58fbe308ed6a3b536b19f6bc04a57794f20e11165f58265f85663550058cfc",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/archives/HANDOFF.json",
+      "public_path": "research/archives/HANDOFF.json",
+      "author_sha256": "3666f01900299d60188551c34af8545cd40c2f0bb3f2dd697e3d48ca55d926b5",
+      "public_sha256": "3666f01900299d60188551c34af8545cd40c2f0bb3f2dd697e3d48ca55d926b5",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/archives/PROPERTY-REGISTER.json",
+      "public_path": "research/archives/PROPERTY-REGISTER.json",
+      "author_sha256": "bc6c3150403d515df99e86c1dd72da48c42509df3fadfaf674cdd8ed88bc80b4",
+      "public_sha256": "bc6c3150403d515df99e86c1dd72da48c42509df3fadfaf674cdd8ed88bc80b4",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/archives/PROVISIONAL-BRANCH-MAP.md",
+      "public_path": "research/archives/PROVISIONAL-BRANCH-MAP.md",
+      "author_sha256": "7522e55fece65e55c84c925ce418743d950b461c0a38b07fb472c54f5b769b83",
+      "public_sha256": "8a60b3470206c26610002f6f1e6a935508fe1ce8bf8c2b95b203023b9fb05476",
+      "transformation": [
+        "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+      ]
+    },
+    {
+      "author_path": "research/archives/RECEIVING-IR-APPLY-CLARIFICATION.json",
+      "public_path": "research/archives/RECEIVING-IR-APPLY-CLARIFICATION.json",
+      "author_sha256": "b228f90abef1ff469bfba9cbfa2ae5c740f0561acf7a813d2ab62a210107d711",
+      "public_sha256": "b228f90abef1ff469bfba9cbfa2ae5c740f0561acf7a813d2ab62a210107d711",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/archives/RECEIVING-STATUS-CLARIFICATION.json",
+      "public_path": "research/archives/RECEIVING-STATUS-CLARIFICATION.json",
+      "author_sha256": "40b223e177851e0da90aa7196435784725caa4843c05cd4bb027701ceea1767c",
+      "public_sha256": "40b223e177851e0da90aa7196435784725caa4843c05cd4bb027701ceea1767c",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/archives/RELATIONS-CONFIGURATIONS-NOVELTY.json",
+      "public_path": "research/archives/RELATIONS-CONFIGURATIONS-NOVELTY.json",
+      "author_sha256": "9a77cdc95fdc6a169ca477f396c7b3d068ebb721a3a25da99b2009e705a24a3a",
+      "public_sha256": "9a77cdc95fdc6a169ca477f396c7b3d068ebb721a3a25da99b2009e705a24a3a",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/archives/SEARCH-LOG.json",
+      "public_path": "research/archives/SEARCH-LOG.json",
+      "author_sha256": "f7ee4c65da349cf0ead33a0e15f52b1d6d1112b6ec1bbce6220ca05b0b24a637",
+      "public_sha256": "f7ee4c65da349cf0ead33a0e15f52b1d6d1112b6ec1bbce6220ca05b0b24a637",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/archives/SOURCE-REGISTER.json",
+      "public_path": "research/archives/SOURCE-REGISTER.json",
+      "author_sha256": "85a11de2e6e9ce633be17fdbed07ed092fb64b8e25713ee7b9a088c7feb83a49",
+      "public_sha256": "b8dfd9e27b4b4b51acf901f67df93eaf8a8108af657742765d24275ba5fd1b7c",
+      "transformation": [
+        "EPHEMERAL_RETRIEVAL_HANDLE_REMOVAL"
+      ]
+    },
+    {
+      "author_path": "research/archives/STATUS-INTERFACE-CORRECTION.json",
+      "public_path": "research/archives/STATUS-INTERFACE-CORRECTION.json",
+      "author_sha256": "cd4b786822c84da604caf6f83bb791ec6e45c0ed7dda2c36a6d6385addb4eaa7",
+      "public_sha256": "cd4b786822c84da604caf6f83bb791ec6e45c0ed7dda2c36a6d6385addb4eaa7",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/archives/TYPED-SEMANTICS.json",
+      "public_path": "research/archives/TYPED-SEMANTICS.json",
+      "author_sha256": "1117479355bcd2eb8c3863ce7dda7a29694720ab7a82947bf3ba934924d78996",
+      "public_sha256": "1117479355bcd2eb8c3863ce7dda7a29694720ab7a82947bf3ba934924d78996",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/archives/VALIDATION.json",
+      "public_path": "research/archives/VALIDATION.json",
+      "author_sha256": "5686e74bd23e502a09ded6cff4949d50c14c683c782969c68793966082311ad0",
+      "public_sha256": "5686e74bd23e502a09ded6cff4949d50c14c683c782969c68793966082311ad0",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/archives/validate_archival.py",
+      "public_path": "research/archives/validate_archival.py",
+      "author_sha256": "f38a8b50d9628673846efbf4851054502cbe162aab55a64b2288d2a8424c50a5",
+      "public_sha256": "f38a8b50d9628673846efbf4851054502cbe162aab55a64b2288d2a8424c50a5",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/archives/validate_archival_ir.py",
+      "public_path": "research/archives/validate_archival_ir.py",
+      "author_sha256": "d25f69c97ee4a26efed1bebb2eb8a0fc1653e96b5b359113b47b549ef27debf3",
+      "public_sha256": "d25f69c97ee4a26efed1bebb2eb8a0fc1653e96b5b359113b47b549ef27debf3",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/ARIR-INQUIRY-RECEIVING.json",
+      "public_path": "research/continuation/ARIR-INQUIRY-RECEIVING.json",
+      "author_sha256": "99cffb268c0a5cec97607e6f9ebbc61d1b42c53d75942f889107a2592584a9b8",
+      "public_sha256": "99cffb268c0a5cec97607e6f9ebbc61d1b42c53d75942f889107a2592584a9b8",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/CI-FORMAL-RECEIVING.md",
+      "public_path": "research/continuation/CI-FORMAL-RECEIVING.md",
+      "author_sha256": "12c5449b2c2a014553780a28f95c26b55337ce5155990d353e8f6f244c80535c",
+      "public_sha256": "12c5449b2c2a014553780a28f95c26b55337ce5155990d353e8f6f244c80535c",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/CI-RELATION-CORRECTIONS.json",
+      "public_path": "research/continuation/CI-RELATION-CORRECTIONS.json",
+      "author_sha256": "a779b55441a1f6d1c9f079cfd455409b7e79438bacc731beaee976cbb7b7ca48",
+      "public_sha256": "a779b55441a1f6d1c9f079cfd455409b7e79438bacc731beaee976cbb7b7ca48",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/FINDING-DISPOSITIONS.json",
+      "public_path": "research/continuation/FINDING-DISPOSITIONS.json",
+      "author_sha256": "dbce493e0d282f67572039b5631788bdc015838645236a8a24b91e412087abef",
+      "public_sha256": "dbce493e0d282f67572039b5631788bdc015838645236a8a24b91e412087abef",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/FINDING-DISPOSITIONS.md",
+      "public_path": "research/continuation/FINDING-DISPOSITIONS.md",
+      "author_sha256": "5103d2b53a4e1337506e8ea5dead88238c458353db09abb5c591a7771a33d5a9",
+      "public_sha256": "5103d2b53a4e1337506e8ea5dead88238c458353db09abb5c591a7771a33d5a9",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/INQUIRY-DECISION-MECHANISM.md",
+      "public_path": "research/continuation/INQUIRY-DECISION-MECHANISM.md",
+      "author_sha256": "c1f844a5cc0af7ec615b2d4911f4c7254c12d1870fbe1348cff30176688f46a0",
+      "public_sha256": "c1f844a5cc0af7ec615b2d4911f4c7254c12d1870fbe1348cff30176688f46a0",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/INQUIRY-SEARCH-AND-ACCESS.json",
+      "public_path": "research/continuation/INQUIRY-SEARCH-AND-ACCESS.json",
+      "author_sha256": "8df26eff770da19d7b984384907cc76cfb8ba3ab3c61bd3082ef7823c6b7e4e4",
+      "public_sha256": "e12ce01031ab95e654664d6beb9da93412fc986daefb225d6706fb3b8a38485f",
+      "transformation": [
+        "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+      ]
+    },
+    {
+      "author_path": "research/continuation/INQUIRY-SOURCE-ANALYSIS.md",
+      "public_path": "research/continuation/INQUIRY-SOURCE-ANALYSIS.md",
+      "author_sha256": "7cb5b2bd49eb2d3b08a39d8532a100d0686a3b8ed1eb669022a8c9393ee84add",
+      "public_sha256": "7cb5b2bd49eb2d3b08a39d8532a100d0686a3b8ed1eb669022a8c9393ee84add",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/IR-CONTINUATION-CHECK-before-fresh-corrections.json",
+      "public_path": "research/continuation/IR-CONTINUATION-CHECK-before-fresh-corrections.json",
+      "author_sha256": "2dd66f265dfdb63c1305afbf74df8a4ac8c628e45d5286758ee03290eae44b0c",
+      "public_sha256": "2dd66f265dfdb63c1305afbf74df8a4ac8c628e45d5286758ee03290eae44b0c",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/IR-CONTINUATION-CHECK.json",
+      "public_path": "research/continuation/IR-CONTINUATION-CHECK.json",
+      "author_sha256": "aae9dd70ea5a3a7a879ca573226af1415d79b58143ee9cfdc3e2c91159592dc5",
+      "public_sha256": "aae9dd70ea5a3a7a879ca573226af1415d79b58143ee9cfdc3e2c91159592dc5",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/IR-FRESH-CORRECTION-RECORD.json",
+      "public_path": "research/continuation/IR-FRESH-CORRECTION-RECORD.json",
+      "author_sha256": "9df3c7399d966e2afd5aa7092e1dca5a0d87423d42a4ccaa20ccd43255f8b613",
+      "public_sha256": "9df3c7399d966e2afd5aa7092e1dca5a0d87423d42a4ccaa20ccd43255f8b613",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/IR-FRESH-CORRECTIONS.patch",
+      "public_path": "research/continuation/IR-FRESH-CORRECTIONS.patch",
+      "author_sha256": "2df4dae440a34c6551af7d9bba6b0040c7740ecf36f5b3639d0cd374e12d8a16",
+      "public_sha256": "2df4dae440a34c6551af7d9bba6b0040c7740ecf36f5b3639d0cd374e12d8a16",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/IR-REPORT-REVISION.patch",
+      "public_path": "research/continuation/IR-REPORT-REVISION.patch",
+      "author_sha256": "4efdf6f3dbd208f7da056ecda41d98a286915798b6ee7633d5cca603069ab1ce",
+      "public_sha256": "4efdf6f3dbd208f7da056ecda41d98a286915798b6ee7633d5cca603069ab1ce",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/IR-REVISION-RECORD.json",
+      "public_path": "research/continuation/IR-REVISION-RECORD.json",
+      "author_sha256": "be378943dafcd5dc5f64bed63d06d364f4b9cf4021edb3e32451a6938b47a4e2",
+      "public_sha256": "2c4d9ca8f05e41884354a43b3d4cb1734f5ce280c2544b72867c3b4e61d15ed0",
+      "transformation": [
+        "EPHEMERAL_RETRIEVAL_HANDLE_REMOVAL"
+      ]
+    },
+    {
+      "author_path": "research/continuation/OPTIMIZER-RECEIVING.json",
+      "public_path": "research/continuation/OPTIMIZER-RECEIVING.json",
+      "author_sha256": "54fbd0f9de1b4cc72930c19c5dcdd407b4cd422e2919f018d0e1640b0413e0fc",
+      "public_sha256": "54fbd0f9de1b4cc72930c19c5dcdd407b4cd422e2919f018d0e1640b0413e0fc",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/OPTIMIZER-RECEIVING.md",
+      "public_path": "research/continuation/OPTIMIZER-RECEIVING.md",
+      "author_sha256": "59e30acf50c4220182597fc630865d12c8fd027dea8ab82336a5eded3260a5a4",
+      "public_sha256": "59e30acf50c4220182597fc630865d12c8fd027dea8ab82336a5eded3260a5a4",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/PRESERVATION-AND-CHANGE-RECEIPT.json",
+      "public_path": "research/continuation/PRESERVATION-AND-CHANGE-RECEIPT.json",
+      "author_sha256": "a1bc1a3bbb0f3a19e5121683fc31d95892b5e477868ccbd7c1010bcd896b765d",
+      "public_sha256": "16914af1916c28779505d84fa8970fa1073420d56eef0e28e12c7257e2f4d974",
+      "transformation": [
+        "WITHHELD_EVIDENCE_IDENTITY_PRESERVATION_AND_SEPARATE_PUBLIC_ROUTE"
+      ]
+    },
+    {
+      "author_path": "research/continuation/ROOT-PROPAGATION-RECEIPT.json",
+      "public_path": "research/continuation/ROOT-PROPAGATION-RECEIPT.json",
+      "author_sha256": "2301d4d61f277913634a16d257cb86dc933febc57cff6eb1e7967629d8fa38d0",
+      "public_sha256": "2301d4d61f277913634a16d257cb86dc933febc57cff6eb1e7967629d8fa38d0",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/STATUS-CORRECTION.json",
+      "public_path": "research/continuation/STATUS-CORRECTION.json",
+      "author_sha256": "6f946f746f7e2ece8527d60dab16f30342215a34da083f0d8e4adcbdfbcf63f0",
+      "public_sha256": "6f946f746f7e2ece8527d60dab16f30342215a34da083f0d8e4adcbdfbcf63f0",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/W01-RELATION-DISPOSITION.json",
+      "public_path": "research/continuation/W01-RELATION-DISPOSITION.json",
+      "author_sha256": "ff4999f4e9b7f7236fd9bdee03b54496ffd94e0505a8f15c3268c2f61dbd5bb8",
+      "public_sha256": "ff4999f4e9b7f7236fd9bdee03b54496ffd94e0505a8f15c3268c2f61dbd5bb8",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/ZERO-BUDGET-CORRECTION.json",
+      "public_path": "research/continuation/ZERO-BUDGET-CORRECTION.json",
+      "author_sha256": "afed6efd6bd5c19de3af533930e903efcdebe3cfee0c801c4fef740001db6b43",
+      "public_sha256": "afed6efd6bd5c19de3af533930e903efcdebe3cfee0c801c4fef740001db6b43",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/ZERO-BUDGET-CORRECTION.md",
+      "public_path": "research/continuation/ZERO-BUDGET-CORRECTION.md",
+      "author_sha256": "389eb8f8e189c632e5639d4621d6a1564e66034a07c9f621fa64e77318070e52",
+      "public_sha256": "389eb8f8e189c632e5639d4621d6a1564e66034a07c9f621fa64e77318070e52",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/independent-check/CHALLENGE-MAP.md",
+      "public_path": "research/continuation/independent-check/CHALLENGE-MAP.md",
+      "author_sha256": "334e6013566e52ebd4ce7cdee96c4e3c00afe1055dcbc95667fe145d8f114829",
+      "public_sha256": "334e6013566e52ebd4ce7cdee96c4e3c00afe1055dcbc95667fe145d8f114829",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/independent-check/EXPOSURE-DISCLOSURE.md",
+      "public_path": "research/continuation/independent-check/EXPOSURE-DISCLOSURE.md",
+      "author_sha256": "baa57adba4d7fc23eabba12519b32e4b0b05dff8f5b26d969639ebbe9b7e7d23",
+      "public_sha256": "baa57adba4d7fc23eabba12519b32e4b0b05dff8f5b26d969639ebbe9b7e7d23",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/independent-check/FINAL-ARTIFACT-CHECKS.json",
+      "public_path": "research/continuation/independent-check/FINAL-ARTIFACT-CHECKS.json",
+      "author_sha256": "001ebf1578df21701e9563f445c6363d3f7cd292920609dc02e10a4ecc638994",
+      "public_sha256": "e48420da6378b499ed918a148528765850f8fedeb264510e00e3f5555b936640",
+      "transformation": [
+        "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+      ]
+    },
+    {
+      "author_path": "research/continuation/independent-check/FINAL-RECEIPT.json",
+      "public_path": "research/continuation/independent-check/FINAL-RECEIPT.json",
+      "author_sha256": "e922f966575d700252bf05fe6072ed6b815270f04e7d9855883941e1b6bfa63f",
+      "public_sha256": "7d562881a2fe3e90af66e0fcedf87f617ec2fa350c7d1ef199b19896b7e5ac6d",
+      "transformation": [
+        "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+      ]
+    },
+    {
+      "author_path": "research/continuation/independent-check/FINAL-REPORT.md",
+      "public_path": "research/continuation/independent-check/FINAL-REPORT.md",
+      "author_sha256": "9bbfeefe03a4bc6ea43c028c30ca4ea00c2a9f568d6da15075f8b066742fd8d4",
+      "public_sha256": "fa5858d482aed715a66ea41ce1485dce2def8fb827b2ff7d00c7702ee8c3f76d",
+      "transformation": [
+        "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+      ]
+    },
+    {
+      "author_path": "research/continuation/independent-check/IR-STATUS-COUNT-CHECK.json",
+      "public_path": "research/continuation/independent-check/IR-STATUS-COUNT-CHECK.json",
+      "author_sha256": "a314ef20c4e9b386fa53679ec2f7a153429a41eecb76d6fd8b619054cfa74895",
+      "public_sha256": "a314ef20c4e9b386fa53679ec2f7a153429a41eecb76d6fd8b619054cfa74895",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/independent-check/ORIGINAL-EVIDENCE-IDENTITY.json",
+      "public_path": "research/continuation/independent-check/ORIGINAL-EVIDENCE-IDENTITY.json",
+      "author_sha256": "a2c0b0d091f8ef49bfb5cee88391dace815688da5f2cd5228c16a8dbfb2bdb05",
+      "public_sha256": "b65c59322edff3f2608c776b66dcd4332e46e753d6203fb2e9d5e4e36581bfac",
+      "transformation": [
+        "WITHHELD_EVIDENCE_IDENTITY_PRESERVATION_AND_SEPARATE_PUBLIC_ROUTE"
+      ]
+    },
+    {
+      "author_path": "research/continuation/independent-check/PRELIMINARY-FINDINGS.md",
+      "public_path": "research/continuation/independent-check/PRELIMINARY-FINDINGS.md",
+      "author_sha256": "527af6694c45647dda68495dd3d5058c341b6f7c3156166d003d033f29e06a05",
+      "public_sha256": "527af6694c45647dda68495dd3d5058c341b6f7c3156166d003d033f29e06a05",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/independent-check/PRIMARY-SOURCE-CHECK.json",
+      "public_path": "research/continuation/independent-check/PRIMARY-SOURCE-CHECK.json",
+      "author_sha256": "8062a8d1253adb70022649284b022433aee8686f06a838dbc8ea740ff8f1aa83",
+      "public_sha256": "cebcda16b58eef484a16bfadfeddeae715b6085478834c360383b63121f82c89",
+      "transformation": [
+        "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+      ]
+    },
+    {
+      "author_path": "research/continuation/independent-check/PUBLIC-PROJECTION-CHALLENGE.json",
+      "public_path": "research/continuation/independent-check/PUBLIC-PROJECTION-CHALLENGE.json",
+      "author_sha256": "cbe8d3d141b2a519bcc83973bdfc9cea58c8ced6ea3d49302df9c19f5e791c07",
+      "public_sha256": "cbe8d3d141b2a519bcc83973bdfc9cea58c8ced6ea3d49302df9c19f5e791c07",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/independent-check/PUBLIC-PROJECTION-CORRECTION.json",
+      "public_path": "research/continuation/independent-check/PUBLIC-PROJECTION-CORRECTION.json",
+      "author_sha256": "8be318214e20b7c9ac2d0fdf0af0a8ba36990b1e58cb993fb525b80a504082c3",
+      "public_sha256": "6e7bc9d4e41bea666930d63055e3591f9d94dbfda896d9a28a2f2667d107f7b3",
+      "transformation": [
+        "WITHHELD_EVIDENCE_IDENTITY_PRESERVATION_AND_SEPARATE_PUBLIC_ROUTE"
+      ]
+    },
+    {
+      "author_path": "research/continuation/independent-check/execution-01/RESULTS.json",
+      "public_path": "research/continuation/independent-check/execution-01/RESULTS.json",
+      "author_sha256": "f4a765934dfdf5fb6ccccc7f9208c5935e5c6d21cb71dd4816bf61c77310e9f2",
+      "public_sha256": "622fe452d68cec6d9c27faa1a2f468cac1e85890e6fdd4ff32cc8a17cf9b36bf",
+      "transformation": [
+        "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+      ]
+    },
+    {
+      "author_path": "research/continuation/independent-check/execution-01/inquiry-exact/RESULTS.json",
+      "public_path": "research/continuation/independent-check/execution-01/inquiry-exact/RESULTS.json",
+      "author_sha256": "0a986db8f3d305e5ebf4fa0b37fd0e648c60d0119a5c1b9f78ff194c514d5d1b",
+      "public_sha256": "0a986db8f3d305e5ebf4fa0b37fd0e648c60d0119a5c1b9f78ff194c514d5d1b",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/independent-check/execution-01/inquiry-exact/inputs.json",
+      "public_path": "research/continuation/independent-check/execution-01/inquiry-exact/inputs.json",
+      "author_sha256": "68881ba245705ee54784b64bcf98674c3a43c5cd8d52db02b193fa19cd57d483",
+      "public_sha256": "68881ba245705ee54784b64bcf98674c3a43c5cd8d52db02b193fa19cd57d483",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/independent-check/execution-01/inquiry-exact/receiving-inputs.json",
+      "public_path": "research/continuation/independent-check/execution-01/inquiry-exact/receiving-inputs.json",
+      "author_sha256": "f19995a0dfaed08fbedbe59e50eb6f1b4615930c34a346e0389b4fb8b83d9101",
+      "public_sha256": "f19995a0dfaed08fbedbe59e50eb6f1b4615930c34a346e0389b4fb8b83d9101",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/independent-check/execution-01/inquiry-exact/receiving-results.json",
+      "public_path": "research/continuation/independent-check/execution-01/inquiry-exact/receiving-results.json",
+      "author_sha256": "37191834a6da7b3d3255ec1dbb693255b027398036b34efb6318b4f575e37016",
+      "public_sha256": "37191834a6da7b3d3255ec1dbb693255b027398036b34efb6318b4f575e37016",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/independent-check/execution-01/inquiry-exact/run_inquiry.py",
+      "public_path": "research/continuation/independent-check/execution-01/inquiry-exact/run_inquiry.py",
+      "author_sha256": "9c6d4e87a1bcfba5135dca806cf884b6963c6379145165e7d9cc32fbf85bbe43",
+      "public_sha256": "9c6d4e87a1bcfba5135dca806cf884b6963c6379145165e7d9cc32fbf85bbe43",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/independent-check/execution-01/inquiry-missing-prior/inputs.json",
+      "public_path": "research/continuation/independent-check/execution-01/inquiry-missing-prior/inputs.json",
+      "author_sha256": "6ce5adb0e1ec3ee2822fe96267bbbe4062162d73dba41bfcbae04e7a48154e76",
+      "public_sha256": "6ce5adb0e1ec3ee2822fe96267bbbe4062162d73dba41bfcbae04e7a48154e76",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/independent-check/execution-01/inquiry-missing-prior/receiving-inputs.json",
+      "public_path": "research/continuation/independent-check/execution-01/inquiry-missing-prior/receiving-inputs.json",
+      "author_sha256": "f19995a0dfaed08fbedbe59e50eb6f1b4615930c34a346e0389b4fb8b83d9101",
+      "public_sha256": "f19995a0dfaed08fbedbe59e50eb6f1b4615930c34a346e0389b4fb8b83d9101",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/independent-check/execution-01/inquiry-missing-prior/run_inquiry.py",
+      "public_path": "research/continuation/independent-check/execution-01/inquiry-missing-prior/run_inquiry.py",
+      "author_sha256": "9c6d4e87a1bcfba5135dca806cf884b6963c6379145165e7d9cc32fbf85bbe43",
+      "public_sha256": "9c6d4e87a1bcfba5135dca806cf884b6963c6379145165e7d9cc32fbf85bbe43",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/independent-check/execution-01/selection-prefix/original_k2/current/inputs.json",
+      "public_path": "research/continuation/independent-check/execution-01/selection-prefix/original_k2/current/inputs.json",
+      "author_sha256": "c6542726554e6572b26ea25ee66183ba956351a5a1deb6ec8ab3dd64877d1bc6",
+      "public_sha256": "c6542726554e6572b26ea25ee66183ba956351a5a1deb6ec8ab3dd64877d1bc6",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/independent-check/execution-01/selection-prefix/original_k2/current/selection.json",
+      "public_path": "research/continuation/independent-check/execution-01/selection-prefix/original_k2/current/selection.json",
+      "author_sha256": "5b42fc4875f3a4e783e7b67a1c16b34704c5de230cc609c84193a18cd987b2e1",
+      "public_sha256": "5b42fc4875f3a4e783e7b67a1c16b34704c5de230cc609c84193a18cd987b2e1",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/independent-check/execution-01/selection-prefix/original_k2/current/selection_prefix.py",
+      "public_path": "research/continuation/independent-check/execution-01/selection-prefix/original_k2/current/selection_prefix.py",
+      "author_sha256": "71f3b19dd250db84d2e0b01de69a44d396a2f96647ac19e89263f7ae6e657a35",
+      "public_sha256": "71f3b19dd250db84d2e0b01de69a44d396a2f96647ac19e89263f7ae6e657a35",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/independent-check/execution-01/selection-prefix/original_k2/v1/inputs.json",
+      "public_path": "research/continuation/independent-check/execution-01/selection-prefix/original_k2/v1/inputs.json",
+      "author_sha256": "c6542726554e6572b26ea25ee66183ba956351a5a1deb6ec8ab3dd64877d1bc6",
+      "public_sha256": "c6542726554e6572b26ea25ee66183ba956351a5a1deb6ec8ab3dd64877d1bc6",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/independent-check/execution-01/selection-prefix/original_k2/v1/selection.json",
+      "public_path": "research/continuation/independent-check/execution-01/selection-prefix/original_k2/v1/selection.json",
+      "author_sha256": "5b42fc4875f3a4e783e7b67a1c16b34704c5de230cc609c84193a18cd987b2e1",
+      "public_sha256": "5b42fc4875f3a4e783e7b67a1c16b34704c5de230cc609c84193a18cd987b2e1",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/independent-check/execution-01/selection-prefix/original_k2/v1/selection_prefix.py",
+      "public_path": "research/continuation/independent-check/execution-01/selection-prefix/original_k2/v1/selection_prefix.py",
+      "author_sha256": "1662a21df802977e4f39aabefce60c2f539cbdfb814ca8808ca79a0706b2b089",
+      "public_sha256": "1662a21df802977e4f39aabefce60c2f539cbdfb814ca8808ca79a0706b2b089",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/independent-check/execution-01/selection-prefix/zero_budget_first_applicable/current/inputs.json",
+      "public_path": "research/continuation/independent-check/execution-01/selection-prefix/zero_budget_first_applicable/current/inputs.json",
+      "author_sha256": "e8a5383de8d828ce0b76281d08905bea7b2b2217c001e64c183a8ba22b092da8",
+      "public_sha256": "e8a5383de8d828ce0b76281d08905bea7b2b2217c001e64c183a8ba22b092da8",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/independent-check/execution-01/selection-prefix/zero_budget_first_applicable/current/selection.json",
+      "public_path": "research/continuation/independent-check/execution-01/selection-prefix/zero_budget_first_applicable/current/selection.json",
+      "author_sha256": "97f900842e1d923b218119c71222873e4ec19f1ae5133340e8b4c5214c39bf15",
+      "public_sha256": "97f900842e1d923b218119c71222873e4ec19f1ae5133340e8b4c5214c39bf15",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/independent-check/execution-01/selection-prefix/zero_budget_first_applicable/current/selection_prefix.py",
+      "public_path": "research/continuation/independent-check/execution-01/selection-prefix/zero_budget_first_applicable/current/selection_prefix.py",
+      "author_sha256": "71f3b19dd250db84d2e0b01de69a44d396a2f96647ac19e89263f7ae6e657a35",
+      "public_sha256": "71f3b19dd250db84d2e0b01de69a44d396a2f96647ac19e89263f7ae6e657a35",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/independent-check/execution-01/selection-prefix/zero_budget_first_applicable/v1/inputs.json",
+      "public_path": "research/continuation/independent-check/execution-01/selection-prefix/zero_budget_first_applicable/v1/inputs.json",
+      "author_sha256": "e8a5383de8d828ce0b76281d08905bea7b2b2217c001e64c183a8ba22b092da8",
+      "public_sha256": "e8a5383de8d828ce0b76281d08905bea7b2b2217c001e64c183a8ba22b092da8",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/independent-check/execution-01/selection-prefix/zero_budget_first_applicable/v1/selection.json",
+      "public_path": "research/continuation/independent-check/execution-01/selection-prefix/zero_budget_first_applicable/v1/selection.json",
+      "author_sha256": "0a900223fe259f74aa530c7f63316796e684d2d3c4b71120a4014f951a321cfa",
+      "public_sha256": "0a900223fe259f74aa530c7f63316796e684d2d3c4b71120a4014f951a321cfa",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/independent-check/execution-01/selection-prefix/zero_budget_first_applicable/v1/selection_prefix.py",
+      "public_path": "research/continuation/independent-check/execution-01/selection-prefix/zero_budget_first_applicable/v1/selection_prefix.py",
+      "author_sha256": "1662a21df802977e4f39aabefce60c2f539cbdfb814ca8808ca79a0706b2b089",
+      "public_sha256": "1662a21df802977e4f39aabefce60c2f539cbdfb814ca8808ca79a0706b2b089",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/independent-check/execution-02/RESULTS.json",
+      "public_path": "research/continuation/independent-check/execution-02/RESULTS.json",
+      "author_sha256": "e8270e8759ab31b88f9db193eb812c72badf682cd7bb4fe6773581ca90c8d89f",
+      "public_sha256": "e8270e8759ab31b88f9db193eb812c72badf682cd7bb4fe6773581ca90c8d89f",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/independent-check/execution-02/exact/RESULTS.json",
+      "public_path": "research/continuation/independent-check/execution-02/exact/RESULTS.json",
+      "author_sha256": "118c4d713ee5c0af7b84e60d4f13ee8f24e8ae2b5ba9819467fde21b7cba30f5",
+      "public_sha256": "118c4d713ee5c0af7b84e60d4f13ee8f24e8ae2b5ba9819467fde21b7cba30f5",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/independent-check/execution-02/exact/inputs.json",
+      "public_path": "research/continuation/independent-check/execution-02/exact/inputs.json",
+      "author_sha256": "a6b4a9c24949852ccfa7063528c962dc4f6679d6a485ae3249c5c79c2be9dc76",
+      "public_sha256": "a6b4a9c24949852ccfa7063528c962dc4f6679d6a485ae3249c5c79c2be9dc76",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/independent-check/execution-02/exact/receiving-inputs.json",
+      "public_path": "research/continuation/independent-check/execution-02/exact/receiving-inputs.json",
+      "author_sha256": "f19995a0dfaed08fbedbe59e50eb6f1b4615930c34a346e0389b4fb8b83d9101",
+      "public_sha256": "f19995a0dfaed08fbedbe59e50eb6f1b4615930c34a346e0389b4fb8b83d9101",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/independent-check/execution-02/exact/receiving-results.json",
+      "public_path": "research/continuation/independent-check/execution-02/exact/receiving-results.json",
+      "author_sha256": "97058ccb3bddab7ce04d58c6b720048e19fd044d71e6d892a426f32d622e18d6",
+      "public_sha256": "97058ccb3bddab7ce04d58c6b720048e19fd044d71e6d892a426f32d622e18d6",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/independent-check/execution-02/exact/run_inquiry.py",
+      "public_path": "research/continuation/independent-check/execution-02/exact/run_inquiry.py",
+      "author_sha256": "b72247d25dc5bdf19e0751123a89bc539966a7554b73dc8695ce7f94171b7385",
+      "public_sha256": "b72247d25dc5bdf19e0751123a89bc539966a7554b73dc8695ce7f94171b7385",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/independent-check/execution-02/missing-prior/RESULTS.json",
+      "public_path": "research/continuation/independent-check/execution-02/missing-prior/RESULTS.json",
+      "author_sha256": "0ec5fc4ff0cc1235db385da272180668d55dd68ecf5439a1dbdefd9590cc7873",
+      "public_sha256": "0ec5fc4ff0cc1235db385da272180668d55dd68ecf5439a1dbdefd9590cc7873",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/independent-check/execution-02/missing-prior/inputs.json",
+      "public_path": "research/continuation/independent-check/execution-02/missing-prior/inputs.json",
+      "author_sha256": "b997b22327a84e1e0e1f3fd2e3d3f570cff758e2a947f0a4620bf57326a3b18a",
+      "public_sha256": "b997b22327a84e1e0e1f3fd2e3d3f570cff758e2a947f0a4620bf57326a3b18a",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/independent-check/execution-02/missing-prior/receiving-inputs.json",
+      "public_path": "research/continuation/independent-check/execution-02/missing-prior/receiving-inputs.json",
+      "author_sha256": "f19995a0dfaed08fbedbe59e50eb6f1b4615930c34a346e0389b4fb8b83d9101",
+      "public_sha256": "f19995a0dfaed08fbedbe59e50eb6f1b4615930c34a346e0389b4fb8b83d9101",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/independent-check/execution-02/missing-prior/run_inquiry.py",
+      "public_path": "research/continuation/independent-check/execution-02/missing-prior/run_inquiry.py",
+      "author_sha256": "b72247d25dc5bdf19e0751123a89bc539966a7554b73dc8695ce7f94171b7385",
+      "public_sha256": "b72247d25dc5bdf19e0751123a89bc539966a7554b73dc8695ce7f94171b7385",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/inquiry/RESULTS.json",
+      "public_path": "research/continuation/inquiry/RESULTS.json",
+      "author_sha256": "118c4d713ee5c0af7b84e60d4f13ee8f24e8ae2b5ba9819467fde21b7cba30f5",
+      "public_sha256": "118c4d713ee5c0af7b84e60d4f13ee8f24e8ae2b5ba9819467fde21b7cba30f5",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/inquiry/inputs.json",
+      "public_path": "research/continuation/inquiry/inputs.json",
+      "author_sha256": "a6b4a9c24949852ccfa7063528c962dc4f6679d6a485ae3249c5c79c2be9dc76",
+      "public_sha256": "a6b4a9c24949852ccfa7063528c962dc4f6679d6a485ae3249c5c79c2be9dc76",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/inquiry/receiving-inputs.json",
+      "public_path": "research/continuation/inquiry/receiving-inputs.json",
+      "author_sha256": "f19995a0dfaed08fbedbe59e50eb6f1b4615930c34a346e0389b4fb8b83d9101",
+      "public_sha256": "f19995a0dfaed08fbedbe59e50eb6f1b4615930c34a346e0389b4fb8b83d9101",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/inquiry/receiving-results.json",
+      "public_path": "research/continuation/inquiry/receiving-results.json",
+      "author_sha256": "97058ccb3bddab7ce04d58c6b720048e19fd044d71e6d892a426f32d622e18d6",
+      "public_sha256": "97058ccb3bddab7ce04d58c6b720048e19fd044d71e6d892a426f32d622e18d6",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/inquiry/run_inquiry.py",
+      "public_path": "research/continuation/inquiry/run_inquiry.py",
+      "author_sha256": "b72247d25dc5bdf19e0751123a89bc539966a7554b73dc8695ce7f94171b7385",
+      "public_sha256": "b72247d25dc5bdf19e0751123a89bc539966a7554b73dc8695ce7f94171b7385",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/w01-evidence/ANALYTICAL-CHECKS.json",
+      "public_path": "research/continuation/w01-evidence/ANALYTICAL-CHECKS.json",
+      "author_sha256": "87322880c2c4aad5e75d50a6a98533544187f63da7f41f11e1d20cfc814b5aa2",
+      "public_sha256": "87322880c2c4aad5e75d50a6a98533544187f63da7f41f11e1d20cfc814b5aa2",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/w01-evidence/DB-CROSS-BLOCKS-before-W01.json",
+      "public_path": "research/continuation/w01-evidence/DB-CROSS-BLOCKS-before-W01.json",
+      "author_sha256": "c1da5fe7afce56bb1a7f31378321da33886aea4ed4385d1aeed45d628676c78f",
+      "public_sha256": "c1da5fe7afce56bb1a7f31378321da33886aea4ed4385d1aeed45d628676c78f",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/w01-evidence/RECEIVED-CLAIM-SNAPSHOTS.json",
+      "public_path": "research/continuation/w01-evidence/RECEIVED-CLAIM-SNAPSHOTS.json",
+      "author_sha256": "fc0a4b71ef10a19f2c01d11ecc05778da9ce23b09ff04ebee06077fd90a42dde",
+      "public_sha256": "fc0a4b71ef10a19f2c01d11ecc05778da9ce23b09ff04ebee06077fd90a42dde",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/w01-evidence/REGENERATION-CHECK.json",
+      "public_path": "research/continuation/w01-evidence/REGENERATION-CHECK.json",
+      "author_sha256": "e94713d715f9f4662cbbd47c459f5c2597ebe7f8e50256862533ff21a2362f49",
+      "public_sha256": "e94713d715f9f4662cbbd47c459f5c2597ebe7f8e50256862533ff21a2362f49",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/w01-evidence/TRACEABILITY-CORRECTION.json",
+      "public_path": "research/continuation/w01-evidence/TRACEABILITY-CORRECTION.json",
+      "author_sha256": "f5bb43bb8c83c456223def73f1f67b6673b1f6992fc5f1f7ec05eb3c70a2b1cd",
+      "public_sha256": "f5bb43bb8c83c456223def73f1f67b6673b1f6992fc5f1f7ec05eb3c70a2b1cd",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/w01-evidence/W01-HANDOFF-MANIFEST.json",
+      "public_path": "research/continuation/w01-evidence/W01-HANDOFF-MANIFEST.json",
+      "author_sha256": "99fb8b3d84d9ad8f3d528a5cf89a409c9185757050a6d8af7e10a5cddcaef2b3",
+      "public_sha256": "99fb8b3d84d9ad8f3d528a5cf89a409c9185757050a6d8af7e10a5cddcaef2b3",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/zero-budget/author-v1/RESULTS.json",
+      "public_path": "research/continuation/zero-budget/author-v1/RESULTS.json",
+      "author_sha256": "d7a1cbf50e9c2882564d3f68bf89e8223cb6740e9b64f666725595a2e9307423",
+      "public_sha256": "d7a1cbf50e9c2882564d3f68bf89e8223cb6740e9b64f666725595a2e9307423",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/zero-budget/author-v1/inputs.json",
+      "public_path": "research/continuation/zero-budget/author-v1/inputs.json",
+      "author_sha256": "c6542726554e6572b26ea25ee66183ba956351a5a1deb6ec8ab3dd64877d1bc6",
+      "public_sha256": "c6542726554e6572b26ea25ee66183ba956351a5a1deb6ec8ab3dd64877d1bc6",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/zero-budget/author-v1/run_discriminators.py",
+      "public_path": "research/continuation/zero-budget/author-v1/run_discriminators.py",
+      "author_sha256": "49c8274c3f6f71d263942f9e72a89debd72a09bff93bbc358ae3048aa3d2b264",
+      "public_sha256": "49c8274c3f6f71d263942f9e72a89debd72a09bff93bbc358ae3048aa3d2b264",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/zero-budget/cases/original_k2/after/RESULTS.json",
+      "public_path": "research/continuation/zero-budget/cases/original_k2/after/RESULTS.json",
+      "author_sha256": "d7a1cbf50e9c2882564d3f68bf89e8223cb6740e9b64f666725595a2e9307423",
+      "public_sha256": "d7a1cbf50e9c2882564d3f68bf89e8223cb6740e9b64f666725595a2e9307423",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/zero-budget/cases/original_k2/after/inputs.json",
+      "public_path": "research/continuation/zero-budget/cases/original_k2/after/inputs.json",
+      "author_sha256": "c6542726554e6572b26ea25ee66183ba956351a5a1deb6ec8ab3dd64877d1bc6",
+      "public_sha256": "c6542726554e6572b26ea25ee66183ba956351a5a1deb6ec8ab3dd64877d1bc6",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/zero-budget/cases/original_k2/after/run_discriminators.py",
+      "public_path": "research/continuation/zero-budget/cases/original_k2/after/run_discriminators.py",
+      "author_sha256": "ae34622cd32e1d452789aac317e3ef9f9d10a539c83a0764338e0919bdab32f6",
+      "public_sha256": "ae34622cd32e1d452789aac317e3ef9f9d10a539c83a0764338e0919bdab32f6",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/zero-budget/cases/original_k2/before/RESULTS.json",
+      "public_path": "research/continuation/zero-budget/cases/original_k2/before/RESULTS.json",
+      "author_sha256": "d7a1cbf50e9c2882564d3f68bf89e8223cb6740e9b64f666725595a2e9307423",
+      "public_sha256": "d7a1cbf50e9c2882564d3f68bf89e8223cb6740e9b64f666725595a2e9307423",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/zero-budget/cases/original_k2/before/inputs.json",
+      "public_path": "research/continuation/zero-budget/cases/original_k2/before/inputs.json",
+      "author_sha256": "c6542726554e6572b26ea25ee66183ba956351a5a1deb6ec8ab3dd64877d1bc6",
+      "public_sha256": "c6542726554e6572b26ea25ee66183ba956351a5a1deb6ec8ab3dd64877d1bc6",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/zero-budget/cases/original_k2/before/run_discriminators.py",
+      "public_path": "research/continuation/zero-budget/cases/original_k2/before/run_discriminators.py",
+      "author_sha256": "49c8274c3f6f71d263942f9e72a89debd72a09bff93bbc358ae3048aa3d2b264",
+      "public_sha256": "49c8274c3f6f71d263942f9e72a89debd72a09bff93bbc358ae3048aa3d2b264",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/zero-budget/cases/zero_budget_first_applicable/after/RESULTS.json",
+      "public_path": "research/continuation/zero-budget/cases/zero_budget_first_applicable/after/RESULTS.json",
+      "author_sha256": "cf7fbb08786c93ddd8fcbb01157cedddc9fabc5795a014269d813bcfb9264b74",
+      "public_sha256": "cf7fbb08786c93ddd8fcbb01157cedddc9fabc5795a014269d813bcfb9264b74",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/zero-budget/cases/zero_budget_first_applicable/after/inputs.json",
+      "public_path": "research/continuation/zero-budget/cases/zero_budget_first_applicable/after/inputs.json",
+      "author_sha256": "e8a5383de8d828ce0b76281d08905bea7b2b2217c001e64c183a8ba22b092da8",
+      "public_sha256": "e8a5383de8d828ce0b76281d08905bea7b2b2217c001e64c183a8ba22b092da8",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/zero-budget/cases/zero_budget_first_applicable/after/run_discriminators.py",
+      "public_path": "research/continuation/zero-budget/cases/zero_budget_first_applicable/after/run_discriminators.py",
+      "author_sha256": "ae34622cd32e1d452789aac317e3ef9f9d10a539c83a0764338e0919bdab32f6",
+      "public_sha256": "ae34622cd32e1d452789aac317e3ef9f9d10a539c83a0764338e0919bdab32f6",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/zero-budget/cases/zero_budget_first_applicable/before/RESULTS.json",
+      "public_path": "research/continuation/zero-budget/cases/zero_budget_first_applicable/before/RESULTS.json",
+      "author_sha256": "c79a5da3e159410b8b4ff2ac0a34c9ba6c48c18b23e3494eb7492827eb372707",
+      "public_sha256": "c79a5da3e159410b8b4ff2ac0a34c9ba6c48c18b23e3494eb7492827eb372707",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/zero-budget/cases/zero_budget_first_applicable/before/inputs.json",
+      "public_path": "research/continuation/zero-budget/cases/zero_budget_first_applicable/before/inputs.json",
+      "author_sha256": "e8a5383de8d828ce0b76281d08905bea7b2b2217c001e64c183a8ba22b092da8",
+      "public_sha256": "e8a5383de8d828ce0b76281d08905bea7b2b2217c001e64c183a8ba22b092da8",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/zero-budget/cases/zero_budget_first_applicable/before/run_discriminators.py",
+      "public_path": "research/continuation/zero-budget/cases/zero_budget_first_applicable/before/run_discriminators.py",
+      "author_sha256": "49c8274c3f6f71d263942f9e72a89debd72a09bff93bbc358ae3048aa3d2b264",
+      "public_sha256": "49c8274c3f6f71d263942f9e72a89debd72a09bff93bbc358ae3048aa3d2b264",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/zero-budget/execution-records.json",
+      "public_path": "research/continuation/zero-budget/execution-records.json",
+      "author_sha256": "e7a9254a7eee6afd4a5c3cebb7c71f50a1d0aa4cd9c5190e663bdd941e2cb77b",
+      "public_sha256": "e7a9254a7eee6afd4a5c3cebb7c71f50a1d0aa4cd9c5190e663bdd941e2cb77b",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/zero-budget/instrument-change.diff",
+      "public_path": "research/continuation/zero-budget/instrument-change.diff",
+      "author_sha256": "a26fb3f814090b2fb282dd5a02b1dc2c0804849159ab90dfc86cef141b32908e",
+      "public_sha256": "a26fb3f814090b2fb282dd5a02b1dc2c0804849159ab90dfc86cef141b32908e",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/zero-budget/review-received/frozen_fixture/inputs.json",
+      "public_path": "research/continuation/zero-budget/review-received/frozen_fixture/inputs.json",
+      "author_sha256": "0bc95699129a24ecabf8336ee3dabbc7f8784d7d3d37952bed75d7be45a174f8",
+      "public_sha256": "0bc95699129a24ecabf8336ee3dabbc7f8784d7d3d37952bed75d7be45a174f8",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/zero-budget/review-received/frozen_fixture/observed.json",
+      "public_path": "research/continuation/zero-budget/review-received/frozen_fixture/observed.json",
+      "author_sha256": "b0dbbf358a745444800edc4e7d31a94388ccc7f5d0b730f8c89bacdbdd4df6bf",
+      "public_sha256": "b0dbbf358a745444800edc4e7d31a94388ccc7f5d0b730f8c89bacdbdd4df6bf",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/zero-budget/review-received/frozen_fixture/run_discriminators.py",
+      "public_path": "research/continuation/zero-budget/review-received/frozen_fixture/run_discriminators.py",
+      "author_sha256": "49c8274c3f6f71d263942f9e72a89debd72a09bff93bbc358ae3048aa3d2b264",
+      "public_sha256": "49c8274c3f6f71d263942f9e72a89debd72a09bff93bbc358ae3048aa3d2b264",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/zero-budget/review-received/selection-summary.json",
+      "public_path": "research/continuation/zero-budget/review-received/selection-summary.json",
+      "author_sha256": "5fb2c94515c6e87103008bf859899a12c63dd4faf5f1896d293406655baa1fe1",
+      "public_sha256": "5fb2c94515c6e87103008bf859899a12c63dd4faf5f1896d293406655baa1fe1",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/zero-budget/review-received/zero_budget_first_applicable/inputs.json",
+      "public_path": "research/continuation/zero-budget/review-received/zero_budget_first_applicable/inputs.json",
+      "author_sha256": "e8a5383de8d828ce0b76281d08905bea7b2b2217c001e64c183a8ba22b092da8",
+      "public_sha256": "e8a5383de8d828ce0b76281d08905bea7b2b2217c001e64c183a8ba22b092da8",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/zero-budget/review-received/zero_budget_first_applicable/observed.json",
+      "public_path": "research/continuation/zero-budget/review-received/zero_budget_first_applicable/observed.json",
+      "author_sha256": "c79a5da3e159410b8b4ff2ac0a34c9ba6c48c18b23e3494eb7492827eb372707",
+      "public_sha256": "c79a5da3e159410b8b4ff2ac0a34c9ba6c48c18b23e3494eb7492827eb372707",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/continuation/zero-budget/review-received/zero_budget_first_applicable/run_discriminators.py",
+      "public_path": "research/continuation/zero-budget/review-received/zero_budget_first_applicable/run_discriminators.py",
+      "author_sha256": "49c8274c3f6f71d263942f9e72a89debd72a09bff93bbc358ae3048aa3d2b264",
+      "public_sha256": "49c8274c3f6f71d263942f9e72a89debd72a09bff93bbc358ae3048aa3d2b264",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/database/00-Provisional-Questions.md",
+      "public_path": "research/database/00-Provisional-Questions.md",
+      "author_sha256": "f39ae86508d559ec978cd40dfa65f73f53f968efd203464a0af7574149973179",
+      "public_sha256": "f39ae86508d559ec978cd40dfa65f73f53f968efd203464a0af7574149973179",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/database/AR-02-INPUT-CLOSURE-RECEIPT.json",
+      "public_path": "research/database/AR-02-INPUT-CLOSURE-RECEIPT.json",
+      "author_sha256": "5b09b3ee89a972aaadc9dfd0688ecfd8d56b8410615967a95113e567e9690d8b",
+      "public_sha256": "5b09b3ee89a972aaadc9dfd0688ecfd8d56b8410615967a95113e567e9690d8b",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/database/DIA-02-DISPOSITION.json",
+      "public_path": "research/database/DIA-02-DISPOSITION.json",
+      "author_sha256": "ebc9cc914c97dcd50b401cb90799c944d7748d7154483c349e313cd53e6c60c6",
+      "public_sha256": "ebc9cc914c97dcd50b401cb90799c944d7748d7154483c349e313cd53e6c60c6",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/database/Database-Systems-Research.md",
+      "public_path": "research/database/Database-Systems-Research.md",
+      "author_sha256": "91cd3104ba8bfc6efd469b833495c00c4209cc93d5d7c3afd013932506a4e509",
+      "public_sha256": "cbe85f25ec1b3d7f1905e64fac4b80bc7c520cfcb718ec6cc42c9ad38af78b2c",
+      "transformation": [
+        "AUTHORING_UTILITY_NAVIGATION_CLARIFICATION"
+      ]
+    },
+    {
+      "author_path": "research/database/author-corrections.json",
+      "public_path": "research/database/author-corrections.json",
+      "author_sha256": "b6e78b8ae496b418c0928bbff825f5b268553fbc753face15ccb333a5786d36a",
+      "public_sha256": "b6e78b8ae496b418c0928bbff825f5b268553fbc753face15ccb333a5786d36a",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/database/candidate-history.json",
+      "public_path": "research/database/candidate-history.json",
+      "author_sha256": "8d3190da9f9233db4ecf7d64b8cd75ad257cc429ef1efc051f785a182d175aa8",
+      "public_sha256": "8d3190da9f9233db4ecf7d64b8cd75ad257cc429ef1efc051f785a182d175aa8",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/database/coverage.json",
+      "public_path": "research/database/coverage.json",
+      "author_sha256": "ecb1f6358d859709cf30c77e99576cdc51a0d8c299a1ae0c3adb805188ae331b",
+      "public_sha256": "ecb1f6358d859709cf30c77e99576cdc51a0d8c299a1ae0c3adb805188ae331b",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/database/genealogy.json",
+      "public_path": "research/database/genealogy.json",
+      "author_sha256": "eaa1a56c5a280238ae26fddec779c1368935aa4394ea46395e67aaf8592c1f56",
+      "public_sha256": "eaa1a56c5a280238ae26fddec779c1368935aa4394ea46395e67aaf8592c1f56",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/database/probe-results.json",
+      "public_path": "research/database/probe-results.json",
+      "author_sha256": "77a2dbe484be57126c696a00117827d13f2280247d6f8c0c83080448da681f68",
+      "public_sha256": "77a2dbe484be57126c696a00117827d13f2280247d6f8c0c83080448da681f68",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/database/probes.py",
+      "public_path": "research/database/probes.py",
+      "author_sha256": "f84ea8a9a279ba9b495c894b48a6ecf8bbef404429edf14336d5ac69e4287499",
+      "public_sha256": "f84ea8a9a279ba9b495c894b48a6ecf8bbef404429edf14336d5ac69e4287499",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/database/properties.json",
+      "public_path": "research/database/properties.json",
+      "author_sha256": "988f8f5972f2f9a1d1e6f8ad634876e9ec895a96e923a2bdc5425a35652afe67",
+      "public_sha256": "988f8f5972f2f9a1d1e6f8ad634876e9ec895a96e923a2bdc5425a35652afe67",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/database/record-integrity.json",
+      "public_path": "research/database/record-integrity.json",
+      "author_sha256": "08ef3e3af0282df65ddf93665004b51686662e76560ce1e780084bf7804482f6",
+      "public_sha256": "08ef3e3af0282df65ddf93665004b51686662e76560ce1e780084bf7804482f6",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/database/search-001.json",
+      "public_path": "research/database/search-001.json",
+      "author_sha256": "c3b8a27ec32778f7ef40047c09851e30e74cf6dec0b0f8b4eec2126452ecd12d",
+      "public_sha256": "c3b8a27ec32778f7ef40047c09851e30e74cf6dec0b0f8b4eec2126452ecd12d",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/database/search-002.json",
+      "public_path": "research/database/search-002.json",
+      "author_sha256": "588b2581b129224f4be80f77079fd5e5d16029cb13c810d42ffa98de4c49ae49",
+      "public_sha256": "588b2581b129224f4be80f77079fd5e5d16029cb13c810d42ffa98de4c49ae49",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/database/search-003.json",
+      "public_path": "research/database/search-003.json",
+      "author_sha256": "61bc1c547f0f9533aa43ee96f580d428a13bb4719bd586fccf1c0be7f38e057c",
+      "public_sha256": "61bc1c547f0f9533aa43ee96f580d428a13bb4719bd586fccf1c0be7f38e057c",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/database/search-004.json",
+      "public_path": "research/database/search-004.json",
+      "author_sha256": "4602ee57f22f29b4cd9c060b3a6961adac81af833ee63d66621271a7f447b065",
+      "public_sha256": "4602ee57f22f29b4cd9c060b3a6961adac81af833ee63d66621271a7f447b065",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/database/search-005.json",
+      "public_path": "research/database/search-005.json",
+      "author_sha256": "29005263d717dfdd02130b2c0cda4caff3db4e14643c8c3df92bfe2dbbffd8d0",
+      "public_sha256": "29005263d717dfdd02130b2c0cda4caff3db4e14643c8c3df92bfe2dbbffd8d0",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/database/search-006.json",
+      "public_path": "research/database/search-006.json",
+      "author_sha256": "291622903f5be89ec93ea24fa7f23fa450f7e25327ded4cb3b8cd40262098167",
+      "public_sha256": "291622903f5be89ec93ea24fa7f23fa450f7e25327ded4cb3b8cd40262098167",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/database/search-007.json",
+      "public_path": "research/database/search-007.json",
+      "author_sha256": "2acff6d1a79ecf3dbe1fd35491a2454c0e87da3d8ccb4230479fcf3e0fd321a7",
+      "public_sha256": "2acff6d1a79ecf3dbe1fd35491a2454c0e87da3d8ccb4230479fcf3e0fd321a7",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/database/search-008.json",
+      "public_path": "research/database/search-008.json",
+      "author_sha256": "6a4e49fd7253e30a04783e16b9fbb85ce0a0b0b139e976e6dc577e98f2ef7189",
+      "public_sha256": "6a4e49fd7253e30a04783e16b9fbb85ce0a0b0b139e976e6dc577e98f2ef7189",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/database/search-009.json",
+      "public_path": "research/database/search-009.json",
+      "author_sha256": "02986d3e4b4f5b77b744d469879e0b9969fc0068e48cd0e71c80a0526e4acf95",
+      "public_sha256": "02986d3e4b4f5b77b744d469879e0b9969fc0068e48cd0e71c80a0526e4acf95",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/database/search-010.json",
+      "public_path": "research/database/search-010.json",
+      "author_sha256": "5deac57f8dfd2c78198145cdd6e8ee419f8003eb45820b75a9f599b4bd0dec1e",
+      "public_sha256": "5deac57f8dfd2c78198145cdd6e8ee419f8003eb45820b75a9f599b4bd0dec1e",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/database/search-log.json",
+      "public_path": "research/database/search-log.json",
+      "author_sha256": "604bb907a4b343accd7aa76d2b757627c547b2f1a7dc7b440151312890ff99a1",
+      "public_sha256": "ae9f500260102df78ae2d24da4e5a458c5ae306837b3ec0fcd1cae50bc1dd6cd",
+      "transformation": [
+        "EPHEMERAL_RETRIEVAL_HANDLE_REMOVAL"
+      ]
+    },
+    {
+      "author_path": "research/database/semantics.json",
+      "public_path": "research/database/semantics.json",
+      "author_sha256": "12813a8b29029ed099a00eaebba8f1974fa3754c9d2c0e962c2320ba0d92e7ef",
+      "public_sha256": "12813a8b29029ed099a00eaebba8f1974fa3754c9d2c0e962c2320ba0d92e7ef",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/database/sources.json",
+      "public_path": "research/database/sources.json",
+      "author_sha256": "c0b8598c0dc26539b9202de43d20d8e582bb70d06093134d868206115bdd2378",
+      "public_sha256": "c20c8ca2cc0f991a0886a37e9decdb53a3bdb72656cb40cab2e9a68e1876974c",
+      "transformation": [
+        "EPHEMERAL_RETRIEVAL_HANDLE_REMOVAL"
+      ]
+    },
+    {
+      "author_path": "research/database/validate_records.py",
+      "public_path": "research/database/validate_records.py",
+      "author_sha256": "07fe3eb224a93fa0e7b420630c0f0c626f815d5dc78910a59f57fce780f62f25",
+      "public_sha256": "07fe3eb224a93fa0e7b420630c0f0c626f815d5dc78910a59f57fce780f62f25",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/database/within-field-synthesis.json",
+      "public_path": "research/database/within-field-synthesis.json",
+      "author_sha256": "3e91277ec9ef773734a6067b4557e49959aa996136bba7d586d59adecae8a4ca",
+      "public_sha256": "3e91277ec9ef773734a6067b4557e49959aa996136bba7d586d59adecae8a4ca",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/integration/AR-IR-CROSS-BLOCKS.json",
+      "public_path": "research/integration/AR-IR-CROSS-BLOCKS.json",
+      "author_sha256": "7367788059dd41c6668e3d3fc3306beed4a0cc9abd9109a014a165efba824b03",
+      "public_sha256": "7367788059dd41c6668e3d3fc3306beed4a0cc9abd9109a014a165efba824b03",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/integration/AUTHOR-DISPOSITIONS.json",
+      "public_path": "research/integration/AUTHOR-DISPOSITIONS.json",
+      "author_sha256": "f4859cc57aa8d43dadc6df2db59cc9b0acc985ee0e3dc4dee612a676cad6cb59",
+      "public_sha256": "f4859cc57aa8d43dadc6df2db59cc9b0acc985ee0e3dc4dee612a676cad6cb59",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/integration/CANDIDATE-INDEX.json",
+      "public_path": "research/integration/CANDIDATE-INDEX.json",
+      "author_sha256": "66c354ef41d5f700856072481b6e82cf84cce0d1d829bb6913d28c352e3b4bda",
+      "public_sha256": "66c354ef41d5f700856072481b6e82cf84cce0d1d829bb6913d28c352e3b4bda",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/integration/CANONICAL-CLAIMS.json",
+      "public_path": "research/integration/CANONICAL-CLAIMS.json",
+      "author_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "transformation": [
+        "WITHHELD_EVIDENCE_IDENTITY_PRESERVATION_AND_SEPARATE_PUBLIC_ROUTE"
+      ]
+    },
+    {
+      "author_path": "research/integration/CI-CROSS-BLOCKS.json",
+      "public_path": "research/integration/CI-CROSS-BLOCKS.json",
+      "author_sha256": "cd8a8500fe65caabdda5b5c8c48b24db2b7916ace749935131a060fe304662f7",
+      "public_sha256": "cd8a8500fe65caabdda5b5c8c48b24db2b7916ace749935131a060fe304662f7",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/integration/COMMISSION-COVERAGE.md",
+      "public_path": "research/integration/COMMISSION-COVERAGE.md",
+      "author_sha256": "980f0c94fca43cb067b6112bb0780c59243f2dde4dad189849894a49f0efb3ea",
+      "public_sha256": "980f0c94fca43cb067b6112bb0780c59243f2dde4dad189849894a49f0efb3ea",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/integration/COMPOSITE-CLAIMS.json",
+      "public_path": "research/integration/COMPOSITE-CLAIMS.json",
+      "author_sha256": "d984064f3bbe4dd2bb100ea52496cace93c325fc7bce6d7b56ac3651bf371127",
+      "public_sha256": "6cba0527167cd2c641d36204a957cbabf9d58f89f243d6beed6379da4e22cf44",
+      "transformation": [
+        "WITHHELD_EVIDENCE_IDENTITY_PRESERVATION_AND_SEPARATE_PUBLIC_ROUTE"
+      ]
+    },
+    {
+      "author_path": "research/integration/CONFIGURATIONS.json",
+      "public_path": "research/integration/CONFIGURATIONS.json",
+      "author_sha256": "762a713a21523066d2709eb4e8890f771065330ddfa8b456afe3e7fe3491ebb6",
+      "public_sha256": "762a713a21523066d2709eb4e8890f771065330ddfa8b456afe3e7fe3491ebb6",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/integration/COVERAGE-AND-INQUIRY.json",
+      "public_path": "research/integration/COVERAGE-AND-INQUIRY.json",
+      "author_sha256": "0783b1eea096ad5f958d6c1dc3231e4fb1b9425b41be54e1e6286d2d109ad57a",
+      "public_sha256": "0783b1eea096ad5f958d6c1dc3231e4fb1b9425b41be54e1e6286d2d109ad57a",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/integration/DB-CROSS-BLOCKS.json",
+      "public_path": "research/integration/DB-CROSS-BLOCKS.json",
+      "author_sha256": "00a858918e7bfe9b22096ab86688a46c1ee6a69a5d82bb257874d94bbe68989d",
+      "public_sha256": "00a858918e7bfe9b22096ab86688a46c1ee6a69a5d82bb257874d94bbe68989d",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/integration/DOCUMENTATION-DISPOSITIONS.json",
+      "public_path": "research/integration/DOCUMENTATION-DISPOSITIONS.json",
+      "author_sha256": "7e96da54319d818dc9338df35a3577b40111bdac08fd58558078926f8c488d7e",
+      "public_sha256": "7e96da54319d818dc9338df35a3577b40111bdac08fd58558078926f8c488d7e",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/integration/INTERNAL-SYNTHESIS.md",
+      "public_path": "research/integration/INTERNAL-SYNTHESIS.md",
+      "author_sha256": "c65fec0fbc719247cd89e871126cc2a8a801041678f4be0dd3ca0921dec9aa2a",
+      "public_sha256": "c65fec0fbc719247cd89e871126cc2a8a801041678f4be0dd3ca0921dec9aa2a",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/integration/NOVELTY-AND-FAILED-HYPOTHESES.json",
+      "public_path": "research/integration/NOVELTY-AND-FAILED-HYPOTHESES.json",
+      "author_sha256": "f3feeb7ce8cd713f370ec13f7b5f2a4fbfe1dcb081eae79a9628a2c949fdcd76",
+      "public_sha256": "f3feeb7ce8cd713f370ec13f7b5f2a4fbfe1dcb081eae79a9628a2c949fdcd76",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/integration/OPERATIVE-INTAKE.json",
+      "public_path": "research/integration/OPERATIVE-INTAKE.json",
+      "author_sha256": "c22dbceb08656b26f073218d879169650b269e984c3d951bbe467e19931c9346",
+      "public_sha256": "c22dbceb08656b26f073218d879169650b269e984c3d951bbe467e19931c9346",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/integration/PAIR-BLOCKS.json",
+      "public_path": "research/integration/PAIR-BLOCKS.json",
+      "author_sha256": "c6aef60f672094a69f5a48c16e8b1fcc3e00f3e2cd7d416c0ef10f6e53c42afb",
+      "public_sha256": "c6aef60f672094a69f5a48c16e8b1fcc3e00f3e2cd7d416c0ef10f6e53c42afb",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/integration/PAIR-COVERAGE.md",
+      "public_path": "research/integration/PAIR-COVERAGE.md",
+      "author_sha256": "10df0efe846b6d0d2c495dccbd5e3cd5f256be492d4b1d79a21af9f74b0f982f",
+      "public_sha256": "10df0efe846b6d0d2c495dccbd5e3cd5f256be492d4b1d79a21af9f74b0f982f",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/integration/PAIR-INDEX.csv",
+      "public_path": "research/integration/PAIR-INDEX.csv",
+      "author_sha256": "0794b36b1512969ce96e2a557ffb37cb5225d8ad7d4f47a914062bcfc5759c23",
+      "public_sha256": "0794b36b1512969ce96e2a557ffb37cb5225d8ad7d4f47a914062bcfc5759c23",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/integration/PAIR-LEDGER.json",
+      "public_path": "research/integration/PAIR-LEDGER.json",
+      "author_sha256": "8bb5cd6d638dd297b9b1221d32fb3f76a227c906b539f1eb384cc76fca26f938",
+      "public_sha256": "8bb5cd6d638dd297b9b1221d32fb3f76a227c906b539f1eb384cc76fca26f938",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/integration/POPULATION-SUMMARY.json",
+      "public_path": "research/integration/POPULATION-SUMMARY.json",
+      "author_sha256": "bce2af74552f5f01a2379dd97b30df0255b2a4966f351f35f5bba6955f85054b",
+      "public_sha256": "bce2af74552f5f01a2379dd97b30df0255b2a4966f351f35f5bba6955f85054b",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/integration/PRIMARY-SOURCE-ACCESS.md",
+      "public_path": "research/integration/PRIMARY-SOURCE-ACCESS.md",
+      "author_sha256": "8f2a8e1dc92f6d70d342877c8e0b18c04549da805e4b38678a37971de98497ef",
+      "public_sha256": "8f2a8e1dc92f6d70d342877c8e0b18c04549da805e4b38678a37971de98497ef",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/integration/PROVISIONAL-BRANCH-MAP.json",
+      "public_path": "research/integration/PROVISIONAL-BRANCH-MAP.json",
+      "author_sha256": "87da71eadf7626e871dce1117d62965f95df5e9e399fa2225cbc9563ecf7e26d",
+      "public_sha256": "87da71eadf7626e871dce1117d62965f95df5e9e399fa2225cbc9563ecf7e26d",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/integration/S-HANDOFF.json",
+      "public_path": "research/integration/S-HANDOFF.json",
+      "author_sha256": "853bd3c4d7c70d970e415a8576dc2bce46efc6265827ae390616ee4b4c6a66b9",
+      "public_sha256": "853bd3c4d7c70d970e415a8576dc2bce46efc6265827ae390616ee4b4c6a66b9",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/integration/SEARCH-01.json",
+      "public_path": "research/integration/SEARCH-01.json",
+      "author_sha256": "57c5da536701083abf3d5eec9881d28794833132137aefb81cf2ca293616ff62",
+      "public_sha256": "57c5da536701083abf3d5eec9881d28794833132137aefb81cf2ca293616ff62",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/integration/SEARCH-02.json",
+      "public_path": "research/integration/SEARCH-02.json",
+      "author_sha256": "caffbb7bc333e46f50934be3cf514bde9421814db4ae1a5726124ebc480dae43",
+      "public_sha256": "caffbb7bc333e46f50934be3cf514bde9421814db4ae1a5726124ebc480dae43",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/integration/SEARCH-03.json",
+      "public_path": "research/integration/SEARCH-03.json",
+      "author_sha256": "b3fe47d96cf82c2f78a5eaa6fc6950ba9d98884e7ff48324465784b0455670f3",
+      "public_sha256": "1801eda7770bf910415e3e824c5d318b6e9c5767c047361460b975803e2198f3",
+      "transformation": [
+        "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+      ]
+    },
+    {
+      "author_path": "research/integration/SEARCH-04.json",
+      "public_path": "research/integration/SEARCH-04.json",
+      "author_sha256": "79c02c0768dde0c406a5f07deeac0f57eda086b376e8c4a2911d3571819a7428",
+      "public_sha256": "79c02c0768dde0c406a5f07deeac0f57eda086b376e8c4a2911d3571819a7428",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/integration/SEARCH-05.json",
+      "public_path": "research/integration/SEARCH-05.json",
+      "author_sha256": "d9fd05c17419beedff1aa87f8e07f6ed3f7f3564a73148b4f9e6966ca235b9d8",
+      "public_sha256": "d9fd05c17419beedff1aa87f8e07f6ed3f7f3564a73148b4f9e6966ca235b9d8",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/integration/SEARCH-06.json",
+      "public_path": "research/integration/SEARCH-06.json",
+      "author_sha256": "7f156ddebab005222a5b906e576ac78ded61fed135684ae9fbc76b0b61b9f0c3",
+      "public_sha256": "467cd11c3c9372b38858dc7a18a4e5bb53096b735ff37905b18d0c2ae42cef83",
+      "transformation": [
+        "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+      ]
+    },
+    {
+      "author_path": "research/integration/SEARCH-07.json",
+      "public_path": "research/integration/SEARCH-07.json",
+      "author_sha256": "899659720e1b15e81770e0945b89749566b693fe22ef69cba222075f20babce3",
+      "public_sha256": "899659720e1b15e81770e0945b89749566b693fe22ef69cba222075f20babce3",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/integration/SEARCH-08.json",
+      "public_path": "research/integration/SEARCH-08.json",
+      "author_sha256": "d9cc947a2a41b915ef3460b7a8d9609cadbf682a55a995d2a1aca80f9fab3955",
+      "public_sha256": "d9cc947a2a41b915ef3460b7a8d9609cadbf682a55a995d2a1aca80f9fab3955",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/integration/SEARCH-09.json",
+      "public_path": "research/integration/SEARCH-09.json",
+      "author_sha256": "c10a273383385dd8b3731c8fd743bd66363e26d935225543a7cf2f884ee5ab2f",
+      "public_sha256": "5a6ae8ccedf469d7ae5ff7b17282faab37fa51c3e1e0fb192b6a5bc643be378c",
+      "transformation": [
+        "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+      ]
+    },
+    {
+      "author_path": "research/integration/SEARCH-10.json",
+      "public_path": "research/integration/SEARCH-10.json",
+      "author_sha256": "6f0c83b4bd779d80d4ad914ca8406890c9e89dfa768803b305d157e7dbc0b0ff",
+      "public_sha256": "6c7707b4cdf93163b49889f2b0117c5420416ee1c95ee04d2a2438479d03bbd5",
+      "transformation": [
+        "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+      ]
+    },
+    {
+      "author_path": "research/integration/SEARCH-11.json",
+      "public_path": "research/integration/SEARCH-11.json",
+      "author_sha256": "4953edffefa663508b2f7de64da2d46548b7f737edbf0f8cef4ce28a8a7e4de8",
+      "public_sha256": "d211cd8f5fbe88021336fbd86023c6909578b03dea828f9ab85f65317fa10249",
+      "transformation": [
+        "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+      ]
+    },
+    {
+      "author_path": "research/integration/SEARCH-12.json",
+      "public_path": "research/integration/SEARCH-12.json",
+      "author_sha256": "b2b41daaaf1b4f8b8b085fc87eeb4e8603dd5e2ad2dc8c62324b8200ffb47823",
+      "public_sha256": "b2b41daaaf1b4f8b8b085fc87eeb4e8603dd5e2ad2dc8c62324b8200ffb47823",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/integration/SEMANTICS-INDEX.json",
+      "public_path": "research/integration/SEMANTICS-INDEX.json",
+      "author_sha256": "b8b006f93236a2d0806614e66d5f4131aa4f920e45302478da29022ecbdf947f",
+      "public_sha256": "331c567119667e9c787a45d808d7d8a7366efbc0621cefeb73350f270629dc3c",
+      "transformation": [
+        "WITHHELD_EVIDENCE_IDENTITY_PRESERVATION_AND_SEPARATE_PUBLIC_ROUTE"
+      ]
+    },
+    {
+      "author_path": "research/integration/SHARED-SEMANTICS.md",
+      "public_path": "research/integration/SHARED-SEMANTICS.md",
+      "author_sha256": "5c08b23c84d00866a530659ad4209056a3eed39eefe817a77d24ff5ba3b4172d",
+      "public_sha256": "5c08b23c84d00866a530659ad4209056a3eed39eefe817a77d24ff5ba3b4172d",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/integration/SOURCE-INDEX.json",
+      "public_path": "research/integration/SOURCE-INDEX.json",
+      "author_sha256": "287d46b48f196acda0f3a40b42bcffddaef8ce84eed227d451c0e7636a85ddfb",
+      "public_sha256": "3fab77a8ce28bfc59ab38c1a3d2f83fdc9af5b7be5bc9a6caabf97adb8f86b13",
+      "transformation": [
+        "EPHEMERAL_RETRIEVAL_HANDLE_REMOVAL"
+      ]
+    },
+    {
+      "author_path": "research/integration/SOURCES.json",
+      "public_path": "research/integration/SOURCES.json",
+      "author_sha256": "683d87fb7a15849eee1d1b36169bfcee5e095d699f81b0243751462c3d6de58a",
+      "public_sha256": "17066f606357162f306d77af7b48b5331c8c5db84621bb692c1327a27851debd",
+      "transformation": [
+        "EPHEMERAL_RETRIEVAL_HANDLE_REMOVAL"
+      ]
+    },
+    {
+      "author_path": "research/integration/lookup_pair.py",
+      "public_path": "research/integration/lookup_pair.py",
+      "author_sha256": "e3a3b574049416a01e2308e8e8ee2f8fcefe2de56d4237f7c8191058e2c8f527",
+      "public_sha256": "e3a3b574049416a01e2308e8e8ee2f8fcefe2de56d4237f7c8191058e2c8f527",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/probes/COLD-INPUT-IDENTITIES.json",
+      "public_path": "research/probes/COLD-INPUT-IDENTITIES.json",
+      "author_sha256": "44947496606b3da0f99968cdec7586ccfb8cc09514bc6cf4f4d53611f5aebc79",
+      "public_sha256": "44947496606b3da0f99968cdec7586ccfb8cc09514bc6cf4f4d53611f5aebc79",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/probes/COLD-OBSERVATIONS.json",
+      "public_path": "research/probes/COLD-OBSERVATIONS.json",
+      "author_sha256": "5c255162e354375d37e7a2e5dec2f437cca4ca37b8e1c8c4a1ffde6fbeba51d6",
+      "public_sha256": "5c255162e354375d37e7a2e5dec2f437cca4ca37b8e1c8c4a1ffde6fbeba51d6",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/probes/COLD-RECEIVER-PROTOCOL.md",
+      "public_path": "research/probes/COLD-RECEIVER-PROTOCOL.md",
+      "author_sha256": "c7828f916b423819a8c285780e8ae64ac394adc63c044581131c7c702171a0f5",
+      "public_sha256": "c7828f916b423819a8c285780e8ae64ac394adc63c044581131c7c702171a0f5",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/probes/METHOD-AND-FINDINGS.md",
+      "public_path": "research/probes/METHOD-AND-FINDINGS.md",
+      "author_sha256": "cdae3b1ebeb732e7797070222adc822a9739b6bd389eecbee2cfc5d145ca84df",
+      "public_sha256": "cdae3b1ebeb732e7797070222adc822a9739b6bd389eecbee2cfc5d145ca84df",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/probes/ORACLE-SCOPE-CLARIFICATION.json",
+      "public_path": "research/probes/ORACLE-SCOPE-CLARIFICATION.json",
+      "author_sha256": "2081494a6b2a6de91106b17fcb875f89d7e1fc56a509d5008c42af2e396563f0",
+      "public_sha256": "2081494a6b2a6de91106b17fcb875f89d7e1fc56a509d5008c42af2e396563f0",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/probes/RESULTS.json",
+      "public_path": "research/probes/RESULTS.json",
+      "author_sha256": "d7a1cbf50e9c2882564d3f68bf89e8223cb6740e9b64f666725595a2e9307423",
+      "public_sha256": "d7a1cbf50e9c2882564d3f68bf89e8223cb6740e9b64f666725595a2e9307423",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/probes/cold-retained.txt",
+      "public_path": "research/probes/cold-retained.txt",
+      "author_sha256": "4cc466ef018dc2164e3367a8ac52835f82fb9a9788831287f239ede37ee1263c",
+      "public_sha256": "4cc466ef018dc2164e3367a8ac52835f82fb9a9788831287f239ede37ee1263c",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/probes/cold-sufficient.txt",
+      "public_path": "research/probes/cold-sufficient.txt",
+      "author_sha256": "7ed4b9e5d06d49a00af36cdcb0716b145c71f436ed61f83f814421913b7d78bb",
+      "public_sha256": "7ed4b9e5d06d49a00af36cdcb0716b145c71f436ed61f83f814421913b7d78bb",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/probes/cold-under.txt",
+      "public_path": "research/probes/cold-under.txt",
+      "author_sha256": "94d5f16691b6e5baff413ba969f83e36f59988cce36c19b87ba2ebbcf142d909",
+      "public_sha256": "94d5f16691b6e5baff413ba969f83e36f59988cce36c19b87ba2ebbcf142d909",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/probes/inputs.json",
+      "public_path": "research/probes/inputs.json",
+      "author_sha256": "c6542726554e6572b26ea25ee66183ba956351a5a1deb6ec8ab3dd64877d1bc6",
+      "public_sha256": "c6542726554e6572b26ea25ee66183ba956351a5a1deb6ec8ab3dd64877d1bc6",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/probes/run_discriminators.py",
+      "public_path": "research/probes/run_discriminators.py",
+      "author_sha256": "ae34622cd32e1d452789aac317e3ef9f9d10a539c83a0764338e0919bdab32f6",
+      "public_sha256": "ae34622cd32e1d452789aac317e3ef9f9d10a539c83a0764338e0919bdab32f6",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/retrieval/IR-REPORT.md",
+      "public_path": "research/retrieval/IR-REPORT.md",
+      "author_sha256": "97329b189a7567b83d3d0011e3ebb8a34b774ca00ab0fd354b5cae4894e55738",
+      "public_sha256": "97329b189a7567b83d3d0011e3ebb8a34b774ca00ab0fd354b5cae4894e55738",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/retrieval/IR-STATUS.md",
+      "public_path": "research/retrieval/IR-STATUS.md",
+      "author_sha256": "327c63115e5f4450ca38ceff312ce83b22243a7e6a800cdc8417233b11f4a5f7",
+      "public_sha256": "327c63115e5f4450ca38ceff312ce83b22243a7e6a800cdc8417233b11f4a5f7",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/retrieval/PROBE-ACCOUNT.md",
+      "public_path": "research/retrieval/PROBE-ACCOUNT.md",
+      "author_sha256": "07865d49db6b13d94d639c00607b9b858a843e95451d2dd3a47973c63933d5ac",
+      "public_sha256": "07865d49db6b13d94d639c00607b9b858a843e95451d2dd3a47973c63933d5ac",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/retrieval/PROVISIONAL-BRANCH-MAP.md",
+      "public_path": "research/retrieval/PROVISIONAL-BRANCH-MAP.md",
+      "author_sha256": "013e68c293774257a130655e16a82d25bba9a8e22d6cc1b12b5a6d617a3f757e",
+      "public_sha256": "6861fd04cb5bffe9687df439fb729fdd2260ff9dfa64e4432cd7f8ed81c92e3e",
+      "transformation": [
+        "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+      ]
+    },
+    {
+      "author_path": "research/retrieval/attributes.json",
+      "public_path": "research/retrieval/attributes.json",
+      "author_sha256": "1cf7a516459b5e727889cc94a87a620697dfec6e0e1b2b3765693ae521bf483a",
+      "public_sha256": "1cf7a516459b5e727889cc94a87a620697dfec6e0e1b2b3765693ae521bf483a",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/retrieval/candidate-history.json",
+      "public_path": "research/retrieval/candidate-history.json",
+      "author_sha256": "44e29f95534c5af77acd24a44dfb4e65aff050124ff01f2a5fcd16b9e7b307fa",
+      "public_sha256": "44e29f95534c5af77acd24a44dfb4e65aff050124ff01f2a5fcd16b9e7b307fa",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/retrieval/canonical-map.json",
+      "public_path": "research/retrieval/canonical-map.json",
+      "author_sha256": "909172c12938a675131efad5777c080267479cb1c627c3474287369926723fe4",
+      "public_sha256": "909172c12938a675131efad5777c080267479cb1c627c3474287369926723fe4",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/retrieval/coverage.json",
+      "public_path": "research/retrieval/coverage.json",
+      "author_sha256": "10821a5b2f6762c261f7e2ce6a40435b1712b33033e2ade2a7ae1b5c6df982df",
+      "public_sha256": "10821a5b2f6762c261f7e2ce6a40435b1712b33033e2ade2a7ae1b5c6df982df",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/retrieval/internal-composition.json",
+      "public_path": "research/retrieval/internal-composition.json",
+      "author_sha256": "a68495bca7fb2090228edac8b045202abe50961bd83407cb948b36899ecb58b0",
+      "public_sha256": "a68495bca7fb2090228edac8b045202abe50961bd83407cb948b36899ecb58b0",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/retrieval/predicates.json",
+      "public_path": "research/retrieval/predicates.json",
+      "author_sha256": "9550816fce35e47a139b809100b26ccf76e75e46a9dc268c165d9e28c015f9a7",
+      "public_sha256": "9550816fce35e47a139b809100b26ccf76e75e46a9dc268c165d9e28c015f9a7",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/retrieval/probe-inputs.json",
+      "public_path": "research/retrieval/probe-inputs.json",
+      "author_sha256": "417c4a98e6a8aafcbcc76361e26925dcef4d4f9ab938397c8e2a37fb0161e74f",
+      "public_sha256": "417c4a98e6a8aafcbcc76361e26925dcef4d4f9ab938397c8e2a37fb0161e74f",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/retrieval/probe-results.json",
+      "public_path": "research/retrieval/probe-results.json",
+      "author_sha256": "c8c491c43640c61624ec512dc9ea64f3e913e25c59bbc2c52e98e1f4135c2356",
+      "public_sha256": "c8c491c43640c61624ec512dc9ea64f3e913e25c59bbc2c52e98e1f4135c2356",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/retrieval/probe_ir.py",
+      "public_path": "research/retrieval/probe_ir.py",
+      "author_sha256": "92c83159846b6c707b004695aec0f261c3f47e4fe8970b2329a7bc568a601aee",
+      "public_sha256": "92c83159846b6c707b004695aec0f261c3f47e4fe8970b2329a7bc568a601aee",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/retrieval/profiles.json",
+      "public_path": "research/retrieval/profiles.json",
+      "author_sha256": "170bd3e0cd1631cc10d506cc86caec13ac0f4c7affee3debaf6b5ff67091729f",
+      "public_sha256": "170bd3e0cd1631cc10d506cc86caec13ac0f4c7affee3debaf6b5ff67091729f",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/retrieval/properties.json",
+      "public_path": "research/retrieval/properties.json",
+      "author_sha256": "420879f4c4056fc7f0bec4574207eea569e736ac26bbfee690b55595432a22bf",
+      "public_sha256": "420879f4c4056fc7f0bec4574207eea569e736ac26bbfee690b55595432a22bf",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/retrieval/search-log.json",
+      "public_path": "research/retrieval/search-log.json",
+      "author_sha256": "fecdcf2b4075f8f46ea8e4048ca469b5bf942bc553a6257b959dd900186ef37b",
+      "public_sha256": "fecdcf2b4075f8f46ea8e4048ca469b5bf942bc553a6257b959dd900186ef37b",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/retrieval/source-claim-map.json",
+      "public_path": "research/retrieval/source-claim-map.json",
+      "author_sha256": "a175900692dc2a267ab9efe79f29c78a4597b60323d525e5862ca5fd5332742d",
+      "public_sha256": "a175900692dc2a267ab9efe79f29c78a4597b60323d525e5862ca5fd5332742d",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/retrieval/sources.json",
+      "public_path": "research/retrieval/sources.json",
+      "author_sha256": "70256826ffc9fd1f6d605c28e3ca5da5b2ab29d26654f958f5b834ea558c9d40",
+      "public_sha256": "1cae99dee22b375f696b1194f80d3a033bb6b8e88650875ce77168039f740eb1",
+      "transformation": [
+        "EPHEMERAL_RETRIEVAL_HANDLE_REMOVAL"
+      ]
+    },
+    {
+      "author_path": "research/retrieval/validate_ir.py",
+      "public_path": "research/retrieval/validate_ir.py",
+      "author_sha256": "5b7b0cc268edc29289b797009174958d3f44d66ce1495d2aed5d43c270129310",
+      "public_sha256": "5b7b0cc268edc29289b797009174958d3f44d66ce1495d2aed5d43c270129310",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/retrieval/validation-results.json",
+      "public_path": "research/retrieval/validation-results.json",
+      "author_sha256": "1ebc4083d2f076c170e0f9fd3a4622b4b87ed0107bb19c6d869b66554bfd8736",
+      "public_sha256": "1ebc4083d2f076c170e0f9fd3a4622b4b87ed0107bb19c6d869b66554bfd8736",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/reviews/IR-COAUTHOR-INTEGRATION-CHECK.md",
+      "public_path": "research/reviews/IR-COAUTHOR-INTEGRATION-CHECK.md",
+      "author_sha256": "543b70c50f0060e39c7198a9d5653e2f1ae37b4ecfc2511f58dc117312ddd53e",
+      "public_sha256": "543b70c50f0060e39c7198a9d5653e2f1ae37b4ecfc2511f58dc117312ddd53e",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/reviews/IR-STATUS-CLARIFICATION.json",
+      "public_path": "research/reviews/IR-STATUS-CLARIFICATION.json",
+      "author_sha256": "ec973f24e24e5538970d75e04b9e4de02dcd2285c30c70422802eaf93d6147ec",
+      "public_sha256": "ec973f24e24e5538970d75e04b9e4de02dcd2285c30c70422802eaf93d6147ec",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/reviews/NONAUTHOR-RELATION-DIAGNOSTIC-01.md",
+      "public_path": "research/reviews/NONAUTHOR-RELATION-DIAGNOSTIC-01.md",
+      "author_sha256": "70183905a05dff7a18d94721e98d6d435e06cf1fb4b3294c7e5d36ae30c3dea1",
+      "public_sha256": "70183905a05dff7a18d94721e98d6d435e06cf1fb4b3294c7e5d36ae30c3dea1",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "research/reviews/NONAUTHOR-RELATION-DIAGNOSTIC-02.md",
+      "public_path": "research/reviews/NONAUTHOR-RELATION-DIAGNOSTIC-02.md",
+      "author_sha256": "92faa3900130493ca0d53755baa10833b5ac8289cd73ede6e702f867dce6b92a",
+      "public_sha256": "21eeb7f6bc4d909849a825a7ca7a14365e7a2525e4eb25ba74377f573eec10fd",
+      "transformation": [
+        "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+      ]
+    },
+    {
+      "author_path": "research/reviews/NONAUTHOR-RELATION-DIAGNOSTIC-03.md",
+      "public_path": "research/reviews/NONAUTHOR-RELATION-DIAGNOSTIC-03.md",
+      "author_sha256": "08b2f0ff5f317500162ea4778661d2f4641c7c68240e183cab7dfc6ebe46c960",
+      "public_sha256": "74eb9da4c689a23f6d1939af9a6a26b9e73a820cc0eb03c56551fba717aa3f4c",
+      "transformation": [
+        "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+      ]
+    },
+    {
+      "author_path": "research/validate_packet.py",
+      "public_path": "research/validate_packet.py",
+      "author_sha256": "2d10da60ccb6ca2e7d23b6ddd493b3d29ca07eaa2d21d6a68831969f36f7b163",
+      "public_sha256": "2d10da60ccb6ca2e7d23b6ddd493b3d29ca07eaa2d21d6a68831969f36f7b163",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "validate_packet.py",
+      "public_path": "validate_packet.py",
+      "author_sha256": "2d10da60ccb6ca2e7d23b6ddd493b3d29ca07eaa2d21d6a68831969f36f7b163",
+      "public_sha256": "2d10da60ccb6ca2e7d23b6ddd493b3d29ca07eaa2d21d6a68831969f36f7b163",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    },
+    {
+      "author_path": "PUBLIC-SOURCE-LIMITS.md",
+      "public_path": "PUBLIC-SOURCE-LIMITS.md",
+      "author_sha256": "45f2f5374024e9e02448f72c5224391f864adb14ed338a226cb6f11b3ad845af",
+      "public_sha256": "45f2f5374024e9e02448f72c5224391f864adb14ed338a226cb6f11b3ad845af",
+      "transformation": [
+        "IDENTICAL_BYTES"
+      ]
+    }
+  ],
+  "omitted": [
+    {
+      "author_path": "research/TEAM-CONTRACT.md",
+      "author_sha256": "27f932fbbd0ad1493b1578a48947ffbdc50d2d0d76ef2ea8466cb918c24171d7",
+      "reason": "Private author coordination instructions; public authorship/dependence account supplied.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/D-RECEIVING-RECEIPT.json",
+      "author_sha256": "14d3dec2deb78a99730f63f686ae636648d286ad9a7628cea99b9472c6a9ffe1",
+      "reason": "Private attachment receiving identities and owner-process locators; scientific dispositions and input authority preserved privately.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/build_optimizer_receiving.py",
+      "author_sha256": "41dcb6561a26200d771971b6482f5cbd66beea4869827d2ef989b154719655d6",
+      "reason": "Authoring utility, not an experimental instrument; final registers and scientific replay code supplied.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/READ-LOG.jsonl",
+      "author_sha256": "eb70ac1c5096a01147d5cc9497783f033d73e45b63e160a804971372b99d995e",
+      "reason": "Private bounded-check orchestration/read log using private input snapshots; exact private receipt retained and public report discloses actual scope and findings.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/recheck_inquiry_correction.py",
+      "author_sha256": "18b437087926e27cf012adab6041b0f4ce56c6b44916de84a881aa98f79591e8",
+      "reason": "Private bounded-check orchestration/read log using private input snapshots; exact private receipt retained and public report discloses actual scope and findings.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/run_bounded_check.py",
+      "author_sha256": "927a8278261836e4be5e556fdbbb0127285b6dfc7a5f0ac37248038f6fdc883e",
+      "reason": "Private bounded-check orchestration/read log using private input snapshots; exact private receipt retained and public report discloses actual scope and findings.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-01/MANIFEST.json",
+      "author_sha256": "d79ac1ac7e5ef78def8b7062e2617c2a7f4386a20c760b1a34b8801a5dd6a3f3",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-01/current/research/continuation/INQUIRY-DECISION-MECHANISM.md",
+      "author_sha256": "f5010125908a3fba485d6b61dc5f5341a8e9801dcab22a194757aeaaca3cc146",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-01/current/research/continuation/INQUIRY-SEARCH-AND-ACCESS.json",
+      "author_sha256": "1dda17a73a68353e8b11b52856794fe8494b55d33f98e365900b4195fdc227b7",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-01/current/research/continuation/INQUIRY-SOURCE-ANALYSIS.md",
+      "author_sha256": "bf4c0737638ebdf225db351a58394107a033b99d5cfc38ea3fe18d68b0559266",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-01/current/research/continuation/ZERO-BUDGET-CORRECTION.json",
+      "author_sha256": "afed6efd6bd5c19de3af533930e903efcdebe3cfee0c801c4fef740001db6b43",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-01/current/research/continuation/ZERO-BUDGET-CORRECTION.md",
+      "author_sha256": "389eb8f8e189c632e5639d4621d6a1564e66034a07c9f621fa64e77318070e52",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-01/current/research/continuation/inquiry/RESULTS.json",
+      "author_sha256": "0a986db8f3d305e5ebf4fa0b37fd0e648c60d0119a5c1b9f78ff194c514d5d1b",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-01/current/research/continuation/inquiry/inputs.json",
+      "author_sha256": "68881ba245705ee54784b64bcf98674c3a43c5cd8d52db02b193fa19cd57d483",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-01/current/research/continuation/inquiry/receiving-inputs.json",
+      "author_sha256": "f19995a0dfaed08fbedbe59e50eb6f1b4615930c34a346e0389b4fb8b83d9101",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-01/current/research/continuation/inquiry/receiving-results.json",
+      "author_sha256": "37191834a6da7b3d3255ec1dbb693255b027398036b34efb6318b4f575e37016",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-01/current/research/continuation/inquiry/run_inquiry.py",
+      "author_sha256": "9c6d4e87a1bcfba5135dca806cf884b6963c6379145165e7d9cc32fbf85bbe43",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-01/current/research/continuation/zero-budget/cases/zero_budget_first_applicable/after/RESULTS.json",
+      "author_sha256": "cf7fbb08786c93ddd8fcbb01157cedddc9fabc5795a014269d813bcfb9264b74",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-01/current/research/continuation/zero-budget/cases/zero_budget_first_applicable/after/inputs.json",
+      "author_sha256": "e8a5383de8d828ce0b76281d08905bea7b2b2217c001e64c183a8ba22b092da8",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-01/current/research/continuation/zero-budget/cases/zero_budget_first_applicable/before/RESULTS.json",
+      "author_sha256": "c79a5da3e159410b8b4ff2ac0a34c9ba6c48c18b23e3494eb7492827eb372707",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-01/current/research/continuation/zero-budget/cases/zero_budget_first_applicable/before/inputs.json",
+      "author_sha256": "e8a5383de8d828ce0b76281d08905bea7b2b2217c001e64c183a8ba22b092da8",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-01/current/research/continuation/zero-budget/execution-records.json",
+      "author_sha256": "e7a9254a7eee6afd4a5c3cebb7c71f50a1d0aa4cd9c5190e663bdd941e2cb77b",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-01/current/research/continuation/zero-budget/instrument-change.diff",
+      "author_sha256": "a26fb3f814090b2fb282dd5a02b1dc2c0804849159ab90dfc86cef141b32908e",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-01/current/research/probes/RESULTS.json",
+      "author_sha256": "d7a1cbf50e9c2882564d3f68bf89e8223cb6740e9b64f666725595a2e9307423",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-01/current/research/probes/inputs.json",
+      "author_sha256": "c6542726554e6572b26ea25ee66183ba956351a5a1deb6ec8ab3dd64877d1bc6",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-01/current/research/probes/run_discriminators.py",
+      "author_sha256": "ae34622cd32e1d452789aac317e3ef9f9d10a539c83a0764338e0919bdab32f6",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-01/v1/research/probes/RESULTS.json",
+      "author_sha256": "d7a1cbf50e9c2882564d3f68bf89e8223cb6740e9b64f666725595a2e9307423",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-01/v1/research/probes/inputs.json",
+      "author_sha256": "c6542726554e6572b26ea25ee66183ba956351a5a1deb6ec8ab3dd64877d1bc6",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-01/v1/research/probes/run_discriminators.py",
+      "author_sha256": "49c8274c3f6f71d263942f9e72a89debd72a09bff93bbc358ae3048aa3d2b264",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-02/MANIFEST.json",
+      "author_sha256": "b5c57a13c9978a5e27c1511def9bde49f6945f6213f3077624a8bd3ee3b8dd41",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-02/STRUCTURAL-CHECKS.json",
+      "author_sha256": "8c77000168f3535bc2e2633d0f5679ac96800a1dd2f3b07c905e73f5f34e544b",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-02/research/continuation/OPTIMIZER-RECEIVING.json",
+      "author_sha256": "fd14ae4112971acf132c8eed2d925003eb128f7405cefaaba25af2a4c282baa3",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-02/research/continuation/OPTIMIZER-RECEIVING.md",
+      "author_sha256": "4861037f3bd2b01f0e309ef5e70fb148f68ef359c2d98ff0593931d60845ba61",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-02/research/continuation/W01-RELATION-DISPOSITION.json",
+      "author_sha256": "6a68d7686938eb50a18a7681794b02a448c41c11971a55f0fb6d70e2a4715f36",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-02/research/continuation/w01-evidence/ANALYTICAL-CHECKS.json",
+      "author_sha256": "87322880c2c4aad5e75d50a6a98533544187f63da7f41f11e1d20cfc814b5aa2",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-02/research/continuation/w01-evidence/DB-CROSS-BLOCKS-before-W01.json",
+      "author_sha256": "c1da5fe7afce56bb1a7f31378321da33886aea4ed4385d1aeed45d628676c78f",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-02/research/integration/CI-CROSS-BLOCKS.json",
+      "author_sha256": "51ba20ee2ae739a7e5d80305eb7ac20f2e7b43b7bf3a62f6c997384b214e75f7",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-02/research/integration/COMPOSITE-CLAIMS.json",
+      "author_sha256": "d984064f3bbe4dd2bb100ea52496cace93c325fc7bce6d7b56ac3651bf371127",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-02/research/integration/DB-CROSS-BLOCKS.json",
+      "author_sha256": "c35448cb9e8c0b90e020d019053760c02b5374412572b9014e4732ab0216b5c2",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-02/research/integration/INTERNAL-SYNTHESIS.md",
+      "author_sha256": "79f60e32c95c61aca51c812f8f3755d8a358099a35d0829e42d1a0fba2542f8e",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-02/research/probes/METHOD-AND-FINDINGS.md",
+      "author_sha256": "cdae3b1ebeb732e7797070222adc822a9739b6bd389eecbee2cfc5d145ca84df",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-03/MANIFEST.json",
+      "author_sha256": "b2ccfe8c26a78b207a6fb2e3da2a9b9cb0ab25a152ea1eb230bc974ca80fbd8c",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-03/research/continuation/CI-FORMAL-RECEIVING.md",
+      "author_sha256": "005a80478ad42b92bdaa0b38de6cc722cdbe557059d2598db9e4cf8fdabe5a8b",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-03/research/continuation/CI-RELATION-CORRECTIONS.json",
+      "author_sha256": "1942d273ca8d5513b23848f8ed705d16b6399c4224a28f2660728713bb192e61",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-03/research/continuation/INQUIRY-DECISION-MECHANISM.md",
+      "author_sha256": "c1f844a5cc0af7ec615b2d4911f4c7254c12d1870fbe1348cff30176688f46a0",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-03/research/continuation/INQUIRY-SOURCE-ANALYSIS.md",
+      "author_sha256": "7cb5b2bd49eb2d3b08a39d8532a100d0686a3b8ed1eb669022a8c9393ee84add",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-03/research/continuation/inquiry/RESULTS.json",
+      "author_sha256": "118c4d713ee5c0af7b84e60d4f13ee8f24e8ae2b5ba9819467fde21b7cba30f5",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-03/research/continuation/inquiry/inputs.json",
+      "author_sha256": "a6b4a9c24949852ccfa7063528c962dc4f6679d6a485ae3249c5c79c2be9dc76",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-03/research/continuation/inquiry/receiving-inputs.json",
+      "author_sha256": "f19995a0dfaed08fbedbe59e50eb6f1b4615930c34a346e0389b4fb8b83d9101",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-03/research/continuation/inquiry/receiving-results.json",
+      "author_sha256": "97058ccb3bddab7ce04d58c6b720048e19fd044d71e6d892a426f32d622e18d6",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-03/research/continuation/inquiry/run_inquiry.py",
+      "author_sha256": "b72247d25dc5bdf19e0751123a89bc539966a7554b73dc8695ce7f94171b7385",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-03/research/integration/CI-CROSS-BLOCKS.json",
+      "author_sha256": "51ba20ee2ae739a7e5d80305eb7ac20f2e7b43b7bf3a62f6c997384b214e75f7",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-03/research/integration/COMPOSITE-CLAIMS.json",
+      "author_sha256": "d984064f3bbe4dd2bb100ea52496cace93c325fc7bce6d7b56ac3651bf371127",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-03/research/integration/CONFIGURATIONS.json",
+      "author_sha256": "762a713a21523066d2709eb4e8890f771065330ddfa8b456afe3e7fe3491ebb6",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-03/research/integration/DOCUMENTATION-DISPOSITIONS.json",
+      "author_sha256": "7e96da54319d818dc9338df35a3577b40111bdac08fd58558078926f8c488d7e",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-03/research/integration/INTERNAL-SYNTHESIS.md",
+      "author_sha256": "79f60e32c95c61aca51c812f8f3755d8a358099a35d0829e42d1a0fba2542f8e",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-03/research/integration/OPERATIVE-INTAKE.json",
+      "author_sha256": "c22dbceb08656b26f073218d879169650b269e984c3d951bbe467e19931c9346",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-03/research/integration/S-HANDOFF.json",
+      "author_sha256": "853bd3c4d7c70d970e415a8576dc2bce46efc6265827ae390616ee4b4c6a66b9",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-03/research/probes/METHOD-AND-FINDINGS.md",
+      "author_sha256": "cdae3b1ebeb732e7797070222adc822a9739b6bd389eecbee2cfc5d145ca84df",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-04/MANIFEST.json",
+      "author_sha256": "ad965045a2a8547b00f0d65365f5467d417585f80d10d041a0ec06bd7995624b",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-04/TRACEABILITY-CHECK.json",
+      "author_sha256": "9536b238bd141ddf21f4a01437fb66b98aa1f8b000cabbeca47f0b61ab7b344e",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-04/research/continuation/OPTIMIZER-RECEIVING.json",
+      "author_sha256": "54fbd0f9de1b4cc72930c19c5dcdd407b4cd422e2919f018d0e1640b0413e0fc",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-04/research/continuation/OPTIMIZER-RECEIVING.md",
+      "author_sha256": "59e30acf50c4220182597fc630865d12c8fd027dea8ab82336a5eded3260a5a4",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-04/research/continuation/w01-evidence/TRACEABILITY-CORRECTION.json",
+      "author_sha256": "f5bb43bb8c83c456223def73f1f67b6673b1f6992fc5f1f7ec05eb3c70a2b1cd",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-04/research/integration/DB-CROSS-BLOCKS.json",
+      "author_sha256": "00a858918e7bfe9b22096ab86688a46c1ee6a69a5d82bb257874d94bbe68989d",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-04/research/retrieval/IR-REPORT.md",
+      "author_sha256": "97329b189a7567b83d3d0011e3ebb8a34b774ca00ab0fd354b5cae4894e55738",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-04/research/retrieval/IR-STATUS.md",
+      "author_sha256": "694a391325acb767034482e70b4f5fd86f2817cf6406d1b10973562708fa75c4",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-04/research/retrieval/attributes.json",
+      "author_sha256": "1cf7a516459b5e727889cc94a87a620697dfec6e0e1b2b3765693ae521bf483a",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-04/research/retrieval/coverage.json",
+      "author_sha256": "10821a5b2f6762c261f7e2ce6a40435b1712b33033e2ade2a7ae1b5c6df982df",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-04/research/retrieval/internal-composition.json",
+      "author_sha256": "a68495bca7fb2090228edac8b045202abe50961bd83407cb948b36899ecb58b0",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-04/research/retrieval/predicates.json",
+      "author_sha256": "9550816fce35e47a139b809100b26ccf76e75e46a9dc268c165d9e28c015f9a7",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-04/research/retrieval/profiles.json",
+      "author_sha256": "170bd3e0cd1631cc10d506cc86caec13ac0f4c7affee3debaf6b5ff67091729f",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-04/research/retrieval/properties.json",
+      "author_sha256": "420879f4c4056fc7f0bec4574207eea569e736ac26bbfee690b55595432a22bf",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-04/research/retrieval/source-claim-map.json",
+      "author_sha256": "a175900692dc2a267ab9efe79f29c78a4597b60323d525e5862ca5fd5332742d",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-05/MANIFEST.json",
+      "author_sha256": "6d4f550481cf51b88b519b3b13ac23ff2f6b362ba02729b61313eeebd080e44a",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-05/PUBLIC-CORRESPONDENCE.json",
+      "author_sha256": "b61f6dcd37401ba347a225e4b1ced65647d1229b5d1721bef635af07ea28ee5d",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-05/THREE-DELIVERY-HANDBACK.json",
+      "author_sha256": "16975e97d04eef06ac7ce54901f7bd4acae98e952100e24df387147571ee971f",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-05/proposed-public-edition/PUBLIC-SOURCE-LIMITS.md",
+      "author_sha256": "c37344da65814ce3030d0afd7f2f2a005582213e0053051144dddf7afcd25728",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-05/proposed-public-edition/README.md",
+      "author_sha256": "cef5a7b78c460a0a740a895e867ddca6a55154765d5976fb6988f206951e4315",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-05/proposed-public-edition/SUBJECT-STATE.json",
+      "author_sha256": "f71586980286e96ed8f31f8e6220982f3a0222e3ca54835f1e55a20282096954",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-05/scientific-core/SUBJECT-STATE.json",
+      "author_sha256": "cda5c6896bdcdedd759b313a47714b68f655a7d94bb65113e0fcf2a5185f7294",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-05/scientific-core/research/continuation/ARIR-INQUIRY-RECEIVING.json",
+      "author_sha256": "99cffb268c0a5cec97607e6f9ebbc61d1b42c53d75942f889107a2592584a9b8",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-05/scientific-core/research/continuation/CI-FORMAL-RECEIVING.md",
+      "author_sha256": "12c5449b2c2a014553780a28f95c26b55337ce5155990d353e8f6f244c80535c",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-05/scientific-core/research/continuation/CI-RELATION-CORRECTIONS.json",
+      "author_sha256": "a779b55441a1f6d1c9f079cfd455409b7e79438bacc731beaee976cbb7b7ca48",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-05/scientific-core/research/continuation/FINDING-DISPOSITIONS.json",
+      "author_sha256": "f1ef343359942e9a9bfcd5f4b1f5724693c0015b17e85dedc167f3178cd4b051",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-05/scientific-core/research/continuation/FINDING-DISPOSITIONS.md",
+      "author_sha256": "b9fc456652fbaa627a522ab1e7fa138bb9af83505dd45cb031a33ffa126e02a8",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-05/scientific-core/research/continuation/STATUS-CORRECTION.json",
+      "author_sha256": "101fb19a6b216720af4c4083f7e3b0c81ff5e5c51c9e331cfde8c8315f2aef29",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-05/scientific-core/research/continuation/W01-RELATION-DISPOSITION.json",
+      "author_sha256": "ff4999f4e9b7f7236fd9bdee03b54496ffd94e0505a8f15c3268c2f61dbd5bb8",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-05/scientific-core/research/integration/CI-CROSS-BLOCKS.json",
+      "author_sha256": "cd8a8500fe65caabdda5b5c8c48b24db2b7916ace749935131a060fe304662f7",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-05/scientific-core/research/integration/INTERNAL-SYNTHESIS.md",
+      "author_sha256": "c65fec0fbc719247cd89e871126cc2a8a801041678f4be0dd3ca0921dec9aa2a",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/continuation/independent-check/snapshot-05/scientific-core/research/retrieval/IR-STATUS.md",
+      "author_sha256": "327c63115e5f4450ca38ceff312ce83b22243a7e6a800cdc8417233b11f4a5f7",
+      "reason": "Exact private bounded-review input snapshot; complete scientific reports, current instruments, execution results and review conclusions retained.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/database/build_cross_blocks.py",
+      "author_sha256": "505097d7e12c7ca7569576f800303c53b16bb8bfa028ef7b72438a8aad37186a",
+      "reason": "Authoring utility, not an experimental instrument; final registers and scientific replay code supplied.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/database/build_records.py",
+      "author_sha256": "57af2a9723be855293fc04783c6a7718bd39d3a09007f0598f878c72e7572bd9",
+      "reason": "Authoring utility, not an experimental instrument; final registers and scientific replay code supplied.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/evidence/AMENDMENT-RECEIPT-01.json",
+      "author_sha256": "e2e761830d92bb027c5f4376e0df0fb88675ef83c6c610227edfd98f67c7f3a5",
+      "reason": "Private commission/receiving/checkpoint process record; public science and status retained separately.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/evidence/CURRENT-STATE-CP01.json",
+      "author_sha256": "4260c11de944bc264268186f536054385db66be1a6ffddbf99283fef4382599b",
+      "reason": "Private commission/receiving/checkpoint process record; public science and status retained separately.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/evidence/CURRENT-STATE-CP02.json",
+      "author_sha256": "6689ef2e7acd072ab3af4b77905a2855ebefda4fceebd501b08bcb8eb21800f5",
+      "reason": "Private commission/receiving/checkpoint process record; public science and status retained separately.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/evidence/INITIAL-RECEIVING.json",
+      "author_sha256": "d6ed5b8fc55137d1ce998bcdf6f138069f455cde0fc104adaed06890520492ee",
+      "reason": "Private commission/receiving/checkpoint process record; public science and status retained separately.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/integration/build_bridge_records.py",
+      "author_sha256": "f9ac336a7287bec6de5811b54c66f8bd4982d0795a008754e101bbff7ed56749",
+      "reason": "Authoring utility, not an experimental instrument; final registers and scientific replay code supplied.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/integration/build_ci_blocks.py",
+      "author_sha256": "4601af3963aefbf4f0e0669b6c0c48a1e31b7ff6308b6be641c31d0c2fdb07bc",
+      "reason": "Authoring utility, not an experimental instrument; final registers and scientific replay code supplied.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/integration/build_composite_claims.py",
+      "author_sha256": "f78a521af714da6b89400dc92c381cd55ce1c51178641079240ef0e3ef1bf53b",
+      "reason": "Authoring utility, not an experimental instrument; final registers and scientific replay code supplied.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/integration/build_handoffs.py",
+      "author_sha256": "814f35d9fc8635b1161e36d609af7d622d4f65aada7d57e2e09bd6050f9b366c",
+      "reason": "Authoring utility, not an experimental instrument; final registers and scientific replay code supplied.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/integration/build_indexes.py",
+      "author_sha256": "0563221b1a0aac6caad7ce060c1de7e355b6f3eb8570a37090a872be7bf684e0",
+      "reason": "Authoring utility, not an experimental instrument; final registers and scientific replay code supplied.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/probes/COLD-RESULTS.json",
+      "author_sha256": "3afc41ff147c16d53a3a6cbee3cd2c613c25c0b64edf88b7e748eb0cd26c59db",
+      "reason": "Verbatim private-context messages or their literal recording utility; derived scientific observations supplied.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/probes/record_cold_results.py",
+      "author_sha256": "a01883f18fe67552641e3ab06867bc38de404f751523bd3b1c0366ee976fddd3",
+      "reason": "Verbatim private-context messages or their literal recording utility; derived scientific observations supplied.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/retrieval/build_ir_register.py",
+      "author_sha256": "ec4a70f541adc1794e39cbd94bef8d2cf62b5d37ae49d40b05f642386b7b9186",
+      "reason": "Authoring utility, not an experimental instrument; final registers and scientific replay code supplied.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/reviews/diagnostic-input-01/INPUT-MANIFEST.json",
+      "author_sha256": "00f86adbab668432ca4603fb5233e5fd83864039c5fa8e52f4b7bd64bad5df0d",
+      "reason": "Exact private diagnostic input snapshots retained in author subject; public correction account/review report identifies the diagnostic limits.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/reviews/diagnostic-input-01/research/archives/PROPERTY-REGISTER.json",
+      "author_sha256": "c1f3261ce81e656fc4c792dad71dee4ad244192bda3689647c88b678a4e576ad",
+      "reason": "Exact private diagnostic input snapshots retained in author subject; public correction account/review report identifies the diagnostic limits.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/reviews/diagnostic-input-01/research/database/properties.json",
+      "author_sha256": "1bf7ad8837c02d3c8f83f33b0446fd2155bdb37c34b6a0ad75b685be0a119e3f",
+      "reason": "Exact private diagnostic input snapshots retained in author subject; public correction account/review report identifies the diagnostic limits.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/reviews/diagnostic-input-01/research/integration/CI-CROSS-BLOCKS.json",
+      "author_sha256": "8bd7a32179cb0c946a6ee0c172135fc0102a1af299093fbde71cec1bc78edaa5",
+      "reason": "Exact private diagnostic input snapshots retained in author subject; public correction account/review report identifies the diagnostic limits.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/reviews/diagnostic-input-01/research/integration/COMPOSITE-CLAIMS.json",
+      "author_sha256": "4128c3869a5a8fd719c299e73e3a38d37e73e3b0c77406591365b58a0f48b321",
+      "reason": "Exact private diagnostic input snapshots retained in author subject; public correction account/review report identifies the diagnostic limits.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/reviews/diagnostic-input-01/research/integration/SHARED-SEMANTICS.md",
+      "author_sha256": "0917a2755dd36edf27c66bac3deeb95c5928407f32f5aeb449c4028954a32f5f",
+      "reason": "Exact private diagnostic input snapshots retained in author subject; public correction account/review report identifies the diagnostic limits.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/reviews/diagnostic-input-01/research/retrieval/properties.json",
+      "author_sha256": "1ae6fadf4ed62f4cfab5045e72821ea9a31d3f6baa54c09c18808f2b27071efc",
+      "reason": "Exact private diagnostic input snapshots retained in author subject; public correction account/review report identifies the diagnostic limits.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/reviews/diagnostic-input-02/INPUT-MANIFEST.json",
+      "author_sha256": "4090bf767598f4c3a75b8cf8dff15c1b133e0c8fc593715f19816fec7c539589",
+      "reason": "Exact private diagnostic input snapshots retained in author subject; public correction account/review report identifies the diagnostic limits.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/reviews/diagnostic-input-02/IR-SUPPLEMENT-MANIFEST.json",
+      "author_sha256": "1709d9686f9ac095ec410c6647589911a4677655bb224ed11904db0e7d34f669",
+      "reason": "Exact private diagnostic input snapshots retained in author subject; public correction account/review report identifies the diagnostic limits.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/reviews/diagnostic-input-02/research/archives/PROPERTY-REGISTER.json",
+      "author_sha256": "45e43baa23070fc449809e00330040d981aa2ef79f1005c95de565b09e50fe82",
+      "reason": "Exact private diagnostic input snapshots retained in author subject; public correction account/review report identifies the diagnostic limits.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/reviews/diagnostic-input-02/research/archives/STATUS-INTERFACE-CORRECTION.json",
+      "author_sha256": "4087b277f128ac972a8e8170d6ea4a01c5946de56633001ae1cb0a2840b12a74",
+      "reason": "Exact private diagnostic input snapshots retained in author subject; public correction account/review report identifies the diagnostic limits.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/reviews/diagnostic-input-02/research/database/author-corrections.json",
+      "author_sha256": "8591d46a19123d9b74adf7beee8032a355d31f240f5d87f5d5fc8844578889ae",
+      "reason": "Exact private diagnostic input snapshots retained in author subject; public correction account/review report identifies the diagnostic limits.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/reviews/diagnostic-input-02/research/database/properties.json",
+      "author_sha256": "988f8f5972f2f9a1d1e6f8ad634876e9ec895a96e923a2bdc5425a35652afe67",
+      "reason": "Exact private diagnostic input snapshots retained in author subject; public correction account/review report identifies the diagnostic limits.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/reviews/diagnostic-input-02/research/database/semantics.json",
+      "author_sha256": "12813a8b29029ed099a00eaebba8f1974fa3754c9d2c0e962c2320ba0d92e7ef",
+      "reason": "Exact private diagnostic input snapshots retained in author subject; public correction account/review report identifies the diagnostic limits.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/reviews/diagnostic-input-02/research/integration/CI-CROSS-BLOCKS.json",
+      "author_sha256": "2981776fedcac212e9987d1fe3d8c45db71336c67084c1e8091dcebb4b167055",
+      "reason": "Exact private diagnostic input snapshots retained in author subject; public correction account/review report identifies the diagnostic limits.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/reviews/diagnostic-input-02/research/integration/COMPOSITE-CLAIMS.json",
+      "author_sha256": "4128c3869a5a8fd719c299e73e3a38d37e73e3b0c77406591365b58a0f48b321",
+      "reason": "Exact private diagnostic input snapshots retained in author subject; public correction account/review report identifies the diagnostic limits.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/reviews/diagnostic-input-02/research/integration/DB-CROSS-BLOCKS.json",
+      "author_sha256": "474e69bb2caa5dad1fdd74d7aa5af1a353914e3bfe138d23ec1ec8130f84c41e",
+      "reason": "Exact private diagnostic input snapshots retained in author subject; public correction account/review report identifies the diagnostic limits.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/reviews/diagnostic-input-02/research/integration/SHARED-SEMANTICS.md",
+      "author_sha256": "0917a2755dd36edf27c66bac3deeb95c5928407f32f5aeb449c4028954a32f5f",
+      "reason": "Exact private diagnostic input snapshots retained in author subject; public correction account/review report identifies the diagnostic limits.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/reviews/diagnostic-input-02/research/retrieval/properties.json",
+      "author_sha256": "1ae6fadf4ed62f4cfab5045e72821ea9a31d3f6baa54c09c18808f2b27071efc",
+      "reason": "Exact private diagnostic input snapshots retained in author subject; public correction account/review report identifies the diagnostic limits.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/reviews/diagnostic-input-02/supplement/research/retrieval/properties.json",
+      "author_sha256": "91e88e9f763424c38439fa089a8a2c2c7e4ce9d575a4376383706ee7291da0f6",
+      "reason": "Exact private diagnostic input snapshots retained in author subject; public correction account/review report identifies the diagnostic limits.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/reviews/diagnostic-input-03/INPUT-MANIFEST.json",
+      "author_sha256": "04e6338263d4994a6bda0d89704987fd2b028f44b2d051ffe8f7bf6877570278",
+      "reason": "Exact private diagnostic input snapshots retained in author subject; public correction account/review report identifies the diagnostic limits.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/reviews/diagnostic-input-03/research/archives/PROPERTY-REGISTER.json",
+      "author_sha256": "45e43baa23070fc449809e00330040d981aa2ef79f1005c95de565b09e50fe82",
+      "reason": "Exact private diagnostic input snapshots retained in author subject; public correction account/review report identifies the diagnostic limits.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/reviews/diagnostic-input-03/research/archives/TYPED-SEMANTICS.json",
+      "author_sha256": "1117479355bcd2eb8c3863ce7dda7a29694720ab7a82947bf3ba934924d78996",
+      "reason": "Exact private diagnostic input snapshots retained in author subject; public correction account/review report identifies the diagnostic limits.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/reviews/diagnostic-input-03/research/integration/AR-IR-CROSS-BLOCKS.json",
+      "author_sha256": "19ddcab203f71d5b7f0d8f137a2314feda34a64e960c5bf76cdd420cccbc6cc7",
+      "reason": "Exact private diagnostic input snapshots retained in author subject; public correction account/review report identifies the diagnostic limits.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/reviews/diagnostic-input-03/research/retrieval/predicates.json",
+      "author_sha256": "a246f1fcbded24d6dd026da93a200e9de6aecf111ee51a8618b2f41fd27167f6",
+      "reason": "Exact private diagnostic input snapshots retained in author subject; public correction account/review report identifies the diagnostic limits.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    },
+    {
+      "author_path": "research/reviews/diagnostic-input-03/research/retrieval/properties.json",
+      "author_sha256": "91e88e9f763424c38439fa089a8a2c2c7e4ce9d575a4376383706ee7291da0f6",
+      "reason": "Exact private diagnostic input snapshots retained in author subject; public correction account/review report identifies the diagnostic limits.",
+      "scientific_effect": "No original claim, source identity, adverse result or scope limit omitted; cold verbatim verification and private process reconstruction limits are described explicitly."
+    }
+  ],
+  "nonincluded_source_cache": "Third-party originals were never copied into either edition; public source/version/access routes remain.",
+  "cold_observation_limit": "Derived observation account is not the private verbatim evidence; public exact-wording verification remains limited.",
+  "public_destination": "NOT_ALLOCATED_OR_DELIVERED",
+  "author_scientific_manifest_sha256": "c50b2fc75d8d42ddd68be0a76205396bdcad7bb1b370a89afe52a140fec08555",
+  "path_scope": "Author and edition-directory locators are relative to the outer author package. Within the public edition its own manifest is SCIENCE-MANIFEST.json.",
+  "public_generated_administrative_files": [
+    "PUBLIC-CORRESPONDENCE.json",
+    "SCIENCE-MANIFEST.json",
+    "VALIDATION-RESULTS.json"
+  ]
+}

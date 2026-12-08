@@ -1,0 +1,254 @@
+{
+  "role": "CONTINUING_NONAUTHOR_PREPARATION_NOT_TERMINAL",
+  "checked_at_utc": "2026-12-07T10:05:32.869872+00:00",
+  "snapshot_sha256": "9f9fd6179dfbfc94f3f87f6893c596260d2e45cb1b73fdcaee0778ef753f9bb6",
+  "checks": {
+    "22_selected_scientific_bytes_match_snapshot": true,
+    "unchanged_v3_result_and_extension": true,
+    "nonempty_original_family_no_branch_and_history_retained": true,
+    "quantifiers_exact_to_prefixed_challenge_and_existing_values": true,
+    "same_entity_predicates_and_existing_UNKNOWN_use": true,
+    "negative_warrant_and_proposition_remain_distinct": true,
+    "source_owned_fork_is_actual_prior_native_product": true,
+    "two_native_role_bindings_exact": true,
+    "all_exact_source_receipts_and_result_pointers_resolve": true,
+    "873_prior_dossiers_and_14_noncredits_exact_plus_one_new_dossier": true,
+    "forward_material_and_reverse_independently_U_exact": true,
+    "superseded_false_decision_retained_as_exact_history": true,
+    "3863_other_register_scientific_decisions_unchanged": true,
+    "one_global_cell_changed": true,
+    "4058_prior_contracts_exact_and_new_contract_bound": true,
+    "only_V3A_U0503_removed_other2913_negative_rows_exact": true,
+    "17_remaining_DB05_boundaries_scientifically_exact": true,
+    "positive_class_exception_and_current_membership_agree": true,
+    "other_six_GTS_block_members_remain_U": true,
+    "changed_negative_receipts_and_DB05_member_locators_resolve": true,
+    "accepted_explicit_registry_and_active_generators_byte_unchanged": true,
+    "both_intake_endpoints_exact_single_receiving_link": true,
+    "128_original_operative_fields_preserved": true,
+    "16_current_V4_readiness_with_V3_history_preserved": true,
+    "16_scientific_propagations_and_one_guide_path_exact": true,
+    "native_canonical_population_byte_unchanged": true,
+    "protected_candidate_configuration_inquiry_bridge_DOC_fields_preserved": true
+  },
+  "all_checks_pass": true,
+  "details": {
+    "new_receiving": "V4-F0001",
+    "quantifier_encoding": {
+      "HostX": {
+        "possible_true": false,
+        "certain_true": false,
+        "possible_false": true,
+        "certain_false": true,
+        "status": "FALSE"
+      },
+      "HostY": {
+        "possible_true": true,
+        "certain_true": false,
+        "possible_false": true,
+        "certain_false": false,
+        "status": "UNKNOWN"
+      }
+    },
+    "changed_global_cells": [
+      [
+        1747,
+        "reverse"
+      ]
+    ],
+    "counts": {
+      "pairs": 5452,
+      "directions": 10904,
+      "statuses": {
+        "material": 4542,
+        "examined_unresolved": 6201,
+        "bounded_no_material": 161
+      }
+    },
+    "neighbors": [
+      "A2:CMP-03>A1:DB-05",
+      "A2:CMP-04>A1:DB-05",
+      "A2:CMP-05>A1:DB-05",
+      "A2:FCA-06>A1:DB-05",
+      "A2:GTS-01>A1:DB-05",
+      "A2:GTS-02>A1:DB-05",
+      "A2:GTS-04>A1:DB-05",
+      "A2:GTS-05>A1:DB-05",
+      "A2:GTS-06>A1:DB-05",
+      "A2:GTS-07>A1:DB-05",
+      "A2:MDE-03>A1:DB-05",
+      "A2:MDE-04>A1:DB-05",
+      "A2:MDE-05>A1:DB-05",
+      "A2:MDE-06>A1:DB-05",
+      "A2:MDE-07>A1:DB-05",
+      "A2:ONT-06>A1:DB-05",
+      "A2:ONT-07>A1:DB-05"
+    ],
+    "reverse_semantic_sha256": "605ae9a098e7a8941ea96d35f660e4813582d05b624fd146e5ef398b01ee1129",
+    "source_result_sha256": "a319910470c1560b9aa86f371abfb6fc3566f1b97edb6cdc5f105c019215e329",
+    "active_generator_hashes": [
+      {
+        "path": "methods/receiving_registry.py",
+        "sha256": "53713e24e698a9ecee940a3ec3ddf0bd6148c304dd157ee021e5a590bdabbc04"
+      },
+      {
+        "path": "corrections/qf01/current_build_accounting.py",
+        "sha256": "8cec886d9d8a20287b15ce2092605ae47c7a39ce6c81d6af06ab9be3ed29e89c"
+      },
+      {
+        "path": "corrections/qf01/build_overlay.py",
+        "sha256": "8cec886d9d8a20287b15ce2092605ae47c7a39ce6c81d6af06ab9be3ed29e89c"
+      },
+      {
+        "path": "studies/information_models/build_accounting.py",
+        "sha256": "8cec886d9d8a20287b15ce2092605ae47c7a39ce6c81d6af06ab9be3ed29e89c"
+      }
+    ]
+  },
+  "reads": [
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v4/scientific-core/corrections/v4/RECEIVING-EVIDENCE.json",
+      "sha256": "de8047d7fa832f749801ddfc4bf845d23476fc35c40b793eeba021b64ceccbad"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v4/scientific-core/corrections/v3/currentness/receiving-results.json",
+      "sha256": "a319910470c1560b9aa86f371abfb6fc3566f1b97edb6cdc5f105c019215e329"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v4/scientific-core/corrections/v3/currentness_extension/RESULTS.json",
+      "sha256": "f755576f35d24a1a73a99e17e557d518e5595cb2d17d89fcb264a18b631db40e"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v4/scientific-core/corrections/v3/CAUSAL-RECEIVING-REGISTER.json",
+      "sha256": "0951e7b57474bf4e66ce0797c84a5c8946e0426e795bbb6afbb484a820d66dd6"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/corrections/v3/CAUSAL-RECEIVING-REGISTER.json",
+      "sha256": "1578ba3ea6b5c5aea9fd28c60be3f8f96fdbac0a4bbc20dfaeb9cc867a00e2e4"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v4/scientific-core/corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json",
+      "sha256": "79f134c7dcfa5f26ad192a683d868d06d7232ce5a005b912bac8e2382867cd8b"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json",
+      "sha256": "c5dd678baa57c907e5b5b92d6d994a3875d9866fd80dd22599c3ac16bc26b782"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v4/scientific-core/corrections/v4/BEFORE-AFTER.json",
+      "sha256": "cecd355340c363b949270fa1163b300ffcdf01ae49953b4cb11ae710cfb38172"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v4/root/DRAFT-SNAPSHOT.json",
+      "sha256": "9f9fd6179dfbfc94f3f87f6893c596260d2e45cb1b73fdcaee0778ef753f9bb6"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v4/scientific-core/corrections/v3/SOURCE-PRODUCT-INDEX.json",
+      "sha256": "ae873e4bf32d441b535bc1c05709f6f98df22beced8ed702f6bb804d33a7e7c1"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v4/scientific-core/data/CANONICAL-POPULATION.json",
+      "sha256": "5eb9998fdcc4690376e51f7c892a1ab3a79ded6c3abf93f8abf67b7e1896a3e4"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v4/scientific-core/corrections/v3/residual_audit/SOURCE-ROLE-INDEX.json",
+      "sha256": "fe670e043d3a261d0e85f2331f81ad7f3038d8187b57d5818cd536534bb995e1"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v4/scientific-core/data/PAIR-ACCOUNTING.json",
+      "sha256": "51b2975e017600fffa51d9a586f1f5dd5830e7588fa5a8596517b67d818c66e6"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/data/PAIR-ACCOUNTING.json",
+      "sha256": "4e049f789457633a4fd675803ca0ac3c6c1b44f86d48360a7c5f822519cc906d"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v4/scientific-core/data/DIRECTIONAL-CONTRACTS.json",
+      "sha256": "0488d4f0bbe48ea2de6b13a4a980946142ddd2d35c12c2879273dc9870b122fc"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/data/DIRECTIONAL-CONTRACTS.json",
+      "sha256": "3db7b342fbf49d54d4e71a4de9973d8a281209f6b168d14933f5ffbd9c28acd0"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v4/scientific-core/corrections/v3/residual_audit/REVIEWED-NEGATIVE-MEMBERS.json",
+      "sha256": "bfa77bce9c3539351374850427b80212a794494b203b06521bb5771758620a15"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/corrections/v3/residual_audit/REVIEWED-NEGATIVE-MEMBERS.json",
+      "sha256": "7c141a24321d0dab8bc0e4b7f7e3a819b9d96ed45575a5690cc64acd89086072"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v4/scientific-core/corrections/v3/residual_audit/GAP-CLASS-AUDIT.json",
+      "sha256": "f14a68cd2d7c88c0b159aaa75f1d53cca584fa0e022295870a2faf6256006a9e"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/corrections/v3/residual_audit/GAP-CLASS-AUDIT.json",
+      "sha256": "c80817af1e27106bbb68b22bf594eea6e9c1de2f99263785d1b05bed8f0f96b0"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v4/scientific-core/data/RELATION-BLOCKS.json",
+      "sha256": "dad4d14caf88c4e9cc17d2034ac8c13e100a83e81f7ddb285bdb148682a65953"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v4/scientific-core/data/NEUTRAL-INTAKE.json",
+      "sha256": "bdcd6d53b185f499a7d9136a578d64aa917ee7718945cc84f31161b8b14e578b"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/data/NEUTRAL-INTAKE.json",
+      "sha256": "5668a00bb9a709b89e57472ae9c118211116690dd4775665031bca41c7e616c0"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v4/scientific-core/corrections/v4/PROPAGATION-RECEIPT.json",
+      "sha256": "22c5bb2bd77f453c724dd863cd56ef20cfd91c70b392648bf4390c015e80c0e7"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v4/scientific-core/data/S-CANDIDATES.json",
+      "sha256": "8f55a447afa549f2b505a357df21c444f83e33a06462c6df272871f9170afc6e"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v4/scientific-core/data/SEMANTIC-BRIDGE.json",
+      "sha256": "1de702ad0fe00e8abbd9070418ae41ae48d38cfdaec0ac3dab2b90d900cf93c9"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v4/scientific-core/data/CONFIGURATIONS.json",
+      "sha256": "6910fdd0efbb772f95a72a85a7312808a6eb36dc962dc8e06e43df6b6ee72bd6"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v4/scientific-core/data/INQUIRY-COVERAGE.json",
+      "sha256": "c810afc1d6204249257505e1a04a4f022bdcf6aaceea227f11594a2281b32deb"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v4/scientific-core/data/DOCUMENTATION-DISPOSITIONS.json",
+      "sha256": "8c741df97b4b3a0927efde48e6825baf2f353e025d4cd4f489f51c7bb253a17e"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v4/scientific-core/receiving/PUBLIC-SCRIPT-SUPPORT-v3.json",
+      "sha256": "a4cac2edb609df00a5d05fa8716ea106233e35fbf811005251921658a0943e3a"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/data/S-CANDIDATES.json",
+      "sha256": "0c79642af4fe2f4b730d6541e7a7e336ee37b2c06dc9b0dad04fd615e8efd293"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/data/CONFIGURATIONS.json",
+      "sha256": "817f1845cc7fd1c297f20b4175847a51b6afa9ba04a6e83135ea57276b2ad7f3"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/data/SEMANTIC-BRIDGE.json",
+      "sha256": "0d290bc46d11daff757a04629fb415368cb1afc98e7b0366deb3f720e577a912"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/data/INQUIRY-COVERAGE.json",
+      "sha256": "864b52d3960d13aef453612561aeb84b47d7f1cca18930d0b5d84e94194f2cbf"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/data/DOCUMENTATION-DISPOSITIONS.json",
+      "sha256": "8689c55d974c1f74b9736b436f387a871b16e789ba0cda8eed8687b5a49ecf3e"
+    }
+  ],
+  "scope": "Static comparison of the one existing receiving encoding, literal source/result records, affected routes and protected predecessor fields. No scientific instrument or author checker executed.",
+  "checker_note": "An initial local comparison attempt assumed every propagation entry had an after_semantic_sha256 and stopped on the explicitly typed guide-path entry, which instead records literal before/after strings. The completed check respects that actual schema. This was a checker assumption, not an author defect.",
+  "native_experiments": 0,
+  "author_checker_executed": false
+}

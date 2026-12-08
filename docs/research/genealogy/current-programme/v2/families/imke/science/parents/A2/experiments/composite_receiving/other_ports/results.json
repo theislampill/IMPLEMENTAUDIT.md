@@ -1,0 +1,2967 @@
+{
+  "schema": "IMKE.A2.v3.other-receiving-results.v1",
+  "role": "Author receiving calculation, not independent qualification",
+  "scope": "Fourteen focused receiving constructions over exact predecessor outputs; none of the nine predecessor suites is rerun.",
+  "inputs_sha256": "6d1eb2d770b5c1734266ca2bbfc60be9bb87951b47d3c35edc03578b1f3a16ad",
+  "code_sha256": "25bab86c6a8853ab318a0740a6faac42e8cfb749aecf9eb59c974e68bd984cf2",
+  "constructions": {
+    "OP01": {
+      "name": "Closed snapshot extent received as a question-bearing view",
+      "original": {
+        "domain": [
+          "local_snapshot",
+          "remote_snapshot",
+          "local_stream",
+          "remote_stream"
+        ],
+        "pi": {
+          "local_snapshot": true,
+          "remote_snapshot": true,
+          "local_stream": false,
+          "remote_stream": false
+        },
+        "q": {
+          "local_snapshot": true,
+          "remote_snapshot": true,
+          "local_stream": false,
+          "remote_stream": false
+        },
+        "fibers": [
+          [
+            "local_snapshot",
+            "remote_snapshot"
+          ],
+          [
+            "local_stream",
+            "remote_stream"
+          ]
+        ],
+        "factorable": true,
+        "lost_pairs": [],
+        "lost_pair_count": 0,
+        "decoder_on_image": [
+          {
+            "representation": true,
+            "answer": true
+          },
+          {
+            "representation": false,
+            "answer": false
+          }
+        ]
+      },
+      "changed_context": {
+        "domain": [
+          "local_snapshot",
+          "remote_snapshot",
+          "local_stream",
+          "remote_stream",
+          "remote_corrupt_snapshot"
+        ],
+        "pi": {
+          "local_snapshot": true,
+          "remote_snapshot": true,
+          "local_stream": false,
+          "remote_stream": false,
+          "remote_corrupt_snapshot": true
+        },
+        "q": {
+          "local_snapshot": true,
+          "remote_snapshot": true,
+          "local_stream": false,
+          "remote_stream": false,
+          "remote_corrupt_snapshot": false
+        },
+        "fibers": [
+          [
+            "local_snapshot",
+            "remote_snapshot",
+            "remote_corrupt_snapshot"
+          ],
+          [
+            "local_stream",
+            "remote_stream"
+          ]
+        ],
+        "factorable": false,
+        "lost_pairs": [
+          [
+            "local_snapshot",
+            "remote_corrupt_snapshot"
+          ],
+          [
+            "remote_snapshot",
+            "remote_corrupt_snapshot"
+          ]
+        ],
+        "lost_pair_count": 2
+      },
+      "consequence": "Snapshot membership answers reversibility on the original four rows, but not after the supplied corrupt snapshot; two concrete pairs are lost.",
+      "limit": "Both incidences and verification meanings remain stipulated; no storage-system generalization."
+    },
+    "OP02": {
+      "name": "Changed-context closure received through a sufficient cache refinement",
+      "same_version_control": {
+        "domain": [
+          "empty",
+          "a",
+          "b",
+          "c",
+          "d",
+          "ab",
+          "ac",
+          "bc",
+          "ad",
+          "bd",
+          "cd",
+          "abc",
+          "abd",
+          "acd",
+          "bcd",
+          "abcd"
+        ],
+        "pi": {
+          "empty": [],
+          "a": [
+            "a",
+            "b"
+          ],
+          "b": [
+            "a",
+            "b"
+          ],
+          "c": [
+            "c"
+          ],
+          "d": [
+            "d"
+          ],
+          "ab": [
+            "a",
+            "b"
+          ],
+          "ac": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "bc": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "ad": [
+            "a",
+            "b",
+            "d"
+          ],
+          "bd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "cd": [
+            "c",
+            "d"
+          ],
+          "abc": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "abd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "acd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "bcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "abcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        "q": {
+          "empty": [],
+          "a": [
+            "a",
+            "b"
+          ],
+          "b": [
+            "a",
+            "b"
+          ],
+          "c": [
+            "c"
+          ],
+          "d": [
+            "d"
+          ],
+          "ab": [
+            "a",
+            "b"
+          ],
+          "ac": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "bc": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "ad": [
+            "a",
+            "b",
+            "d"
+          ],
+          "bd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "cd": [
+            "c",
+            "d"
+          ],
+          "abc": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "abd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "acd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "bcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "abcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        "fibers": [
+          [
+            "empty"
+          ],
+          [
+            "a",
+            "b",
+            "ab"
+          ],
+          [
+            "c"
+          ],
+          [
+            "d"
+          ],
+          [
+            "ac",
+            "bc",
+            "abc",
+            "acd",
+            "bcd",
+            "abcd"
+          ],
+          [
+            "ad",
+            "bd",
+            "abd"
+          ],
+          [
+            "cd"
+          ]
+        ],
+        "factorable": true,
+        "lost_pairs": [],
+        "lost_pair_count": 0,
+        "decoder_on_image": [
+          {
+            "representation": [],
+            "answer": []
+          },
+          {
+            "representation": [
+              "a",
+              "b"
+            ],
+            "answer": [
+              "a",
+              "b"
+            ]
+          },
+          {
+            "representation": [
+              "c"
+            ],
+            "answer": [
+              "c"
+            ]
+          },
+          {
+            "representation": [
+              "d"
+            ],
+            "answer": [
+              "d"
+            ]
+          },
+          {
+            "representation": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "answer": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          },
+          {
+            "representation": [
+              "a",
+              "b",
+              "d"
+            ],
+            "answer": [
+              "a",
+              "b",
+              "d"
+            ]
+          },
+          {
+            "representation": [
+              "c",
+              "d"
+            ],
+            "answer": [
+              "c",
+              "d"
+            ]
+          }
+        ]
+      },
+      "old_closure_for_new_question": {
+        "domain": [
+          "empty",
+          "a",
+          "b",
+          "c",
+          "d",
+          "ab",
+          "ac",
+          "bc",
+          "ad",
+          "bd",
+          "cd",
+          "abc",
+          "abd",
+          "acd",
+          "bcd",
+          "abcd"
+        ],
+        "pi": {
+          "empty": [],
+          "a": [
+            "a",
+            "b"
+          ],
+          "b": [
+            "a",
+            "b"
+          ],
+          "c": [
+            "c"
+          ],
+          "d": [
+            "d"
+          ],
+          "ab": [
+            "a",
+            "b"
+          ],
+          "ac": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "bc": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "ad": [
+            "a",
+            "b",
+            "d"
+          ],
+          "bd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "cd": [
+            "c",
+            "d"
+          ],
+          "abc": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "abd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "acd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "bcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "abcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        "q": {
+          "empty": [],
+          "a": [
+            "a",
+            "b"
+          ],
+          "b": [
+            "a",
+            "b"
+          ],
+          "c": [
+            "c"
+          ],
+          "d": [
+            "d"
+          ],
+          "ab": [
+            "a",
+            "b"
+          ],
+          "ac": [
+            "a",
+            "b",
+            "c"
+          ],
+          "bc": [
+            "a",
+            "b",
+            "c"
+          ],
+          "ad": [
+            "a",
+            "b",
+            "d"
+          ],
+          "bd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "cd": [
+            "c",
+            "d"
+          ],
+          "abc": [
+            "a",
+            "b",
+            "c"
+          ],
+          "abd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "acd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "bcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "abcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        "fibers": [
+          [
+            "empty"
+          ],
+          [
+            "a",
+            "b",
+            "ab"
+          ],
+          [
+            "c"
+          ],
+          [
+            "d"
+          ],
+          [
+            "ac",
+            "bc",
+            "abc",
+            "acd",
+            "bcd",
+            "abcd"
+          ],
+          [
+            "ad",
+            "bd",
+            "abd"
+          ],
+          [
+            "cd"
+          ]
+        ],
+        "factorable": false,
+        "lost_pairs": [
+          [
+            "ac",
+            "acd"
+          ],
+          [
+            "ac",
+            "bcd"
+          ],
+          [
+            "ac",
+            "abcd"
+          ],
+          [
+            "bc",
+            "acd"
+          ],
+          [
+            "bc",
+            "bcd"
+          ],
+          [
+            "bc",
+            "abcd"
+          ],
+          [
+            "abc",
+            "acd"
+          ],
+          [
+            "abc",
+            "bcd"
+          ],
+          [
+            "abc",
+            "abcd"
+          ]
+        ],
+        "lost_pair_count": 9
+      },
+      "refined_representation": {
+        "domain": [
+          "empty",
+          "a",
+          "b",
+          "c",
+          "d",
+          "ab",
+          "ac",
+          "bc",
+          "ad",
+          "bd",
+          "cd",
+          "abc",
+          "abd",
+          "acd",
+          "bcd",
+          "abcd"
+        ],
+        "pi": {
+          "empty": [
+            [],
+            true
+          ],
+          "a": [
+            [
+              "a",
+              "b"
+            ],
+            true
+          ],
+          "b": [
+            [
+              "a",
+              "b"
+            ],
+            true
+          ],
+          "c": [
+            [
+              "c"
+            ],
+            true
+          ],
+          "d": [
+            [
+              "d"
+            ],
+            false
+          ],
+          "ab": [
+            [
+              "a",
+              "b"
+            ],
+            true
+          ],
+          "ac": [
+            [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            true
+          ],
+          "bc": [
+            [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            true
+          ],
+          "ad": [
+            [
+              "a",
+              "b",
+              "d"
+            ],
+            false
+          ],
+          "bd": [
+            [
+              "a",
+              "b",
+              "d"
+            ],
+            false
+          ],
+          "cd": [
+            [
+              "c",
+              "d"
+            ],
+            false
+          ],
+          "abc": [
+            [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            true
+          ],
+          "abd": [
+            [
+              "a",
+              "b",
+              "d"
+            ],
+            false
+          ],
+          "acd": [
+            [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            false
+          ],
+          "bcd": [
+            [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            false
+          ],
+          "abcd": [
+            [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            false
+          ]
+        },
+        "q": {
+          "empty": [],
+          "a": [
+            "a",
+            "b"
+          ],
+          "b": [
+            "a",
+            "b"
+          ],
+          "c": [
+            "c"
+          ],
+          "d": [
+            "d"
+          ],
+          "ab": [
+            "a",
+            "b"
+          ],
+          "ac": [
+            "a",
+            "b",
+            "c"
+          ],
+          "bc": [
+            "a",
+            "b",
+            "c"
+          ],
+          "ad": [
+            "a",
+            "b",
+            "d"
+          ],
+          "bd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "cd": [
+            "c",
+            "d"
+          ],
+          "abc": [
+            "a",
+            "b",
+            "c"
+          ],
+          "abd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "acd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "bcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "abcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        "fibers": [
+          [
+            "empty"
+          ],
+          [
+            "a",
+            "b",
+            "ab"
+          ],
+          [
+            "c"
+          ],
+          [
+            "d"
+          ],
+          [
+            "ac",
+            "bc",
+            "abc"
+          ],
+          [
+            "ad",
+            "bd",
+            "abd"
+          ],
+          [
+            "cd"
+          ],
+          [
+            "acd",
+            "bcd",
+            "abcd"
+          ]
+        ],
+        "factorable": true,
+        "lost_pairs": [],
+        "lost_pair_count": 0,
+        "decoder_on_image": [
+          {
+            "representation": [
+              [],
+              true
+            ],
+            "answer": []
+          },
+          {
+            "representation": [
+              [
+                "a",
+                "b"
+              ],
+              true
+            ],
+            "answer": [
+              "a",
+              "b"
+            ]
+          },
+          {
+            "representation": [
+              [
+                "c"
+              ],
+              true
+            ],
+            "answer": [
+              "c"
+            ]
+          },
+          {
+            "representation": [
+              [
+                "d"
+              ],
+              false
+            ],
+            "answer": [
+              "d"
+            ]
+          },
+          {
+            "representation": [
+              [
+                "a",
+                "b",
+                "c",
+                "d"
+              ],
+              true
+            ],
+            "answer": [
+              "a",
+              "b",
+              "c"
+            ]
+          },
+          {
+            "representation": [
+              [
+                "a",
+                "b",
+                "d"
+              ],
+              false
+            ],
+            "answer": [
+              "a",
+              "b",
+              "d"
+            ]
+          },
+          {
+            "representation": [
+              [
+                "c",
+                "d"
+              ],
+              false
+            ],
+            "answer": [
+              "c",
+              "d"
+            ]
+          },
+          {
+            "representation": [
+              [
+                "a",
+                "b",
+                "c",
+                "d"
+              ],
+              false
+            ],
+            "answer": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          }
+        ]
+      },
+      "row_membership_bit": {
+        "empty": true,
+        "a": true,
+        "b": true,
+        "c": true,
+        "d": false,
+        "ab": true,
+        "ac": true,
+        "bc": true,
+        "ad": false,
+        "bd": false,
+        "cd": false,
+        "abc": true,
+        "abd": false,
+        "acd": false,
+        "bcd": false,
+        "abcd": false
+      },
+      "decoder_formula": "d(B,t) = B intersect r if t else B; r={a,b,c}",
+      "decoder_results_equal_received_K2_answers": true,
+      "worked_pair": {
+        "seeds": [
+          "ac",
+          "abcd"
+        ],
+        "old_closures": [
+          [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        ],
+        "new_closures": [
+          [
+            "a",
+            "b",
+            "c"
+          ],
+          [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        ],
+        "membership_bits": [
+          true,
+          false
+        ]
+      },
+      "consequence": "C_K1 alone is insufficient for the K2 question. (C_K1(X), X subset r) suffices by the received row-addition formula; retaining the old seed is another sufficient option.",
+      "limit": "No basis extraction/evaluator comparison was rerun. Sufficiency does not prove a minimal encoder, general deletion strategy, optimal storage, or measured cache benefit."
+    },
+    "OP03": {
+      "name": "Completion envelope received as answer ambiguity",
+      "receiving": {
+        "domain": [
+          "unknown_A_false",
+          "unknown_A_true"
+        ],
+        "pi": {
+          "unknown_A_false": [
+            {
+              "id": "known",
+              "A": true,
+              "B": true
+            },
+            {
+              "id": "unknown_A",
+              "A": null,
+              "B": false
+            }
+          ],
+          "unknown_A_true": [
+            {
+              "id": "known",
+              "A": true,
+              "B": true
+            },
+            {
+              "id": "unknown_A",
+              "A": null,
+              "B": false
+            }
+          ]
+        },
+        "q": {
+          "unknown_A_false": true,
+          "unknown_A_true": false
+        },
+        "fibers": [
+          [
+            "unknown_A_false",
+            "unknown_A_true"
+          ]
+        ],
+        "factorable": false,
+        "lost_pairs": [
+          [
+            "unknown_A_false",
+            "unknown_A_true"
+          ]
+        ],
+        "lost_pair_count": 1
+      },
+      "necessary": false,
+      "possible": true,
+      "consequence": "The supplied partial view admits both answers; its unknown cannot be silently interpreted as false. No probability is introduced."
+    },
+    "OP04": {
+      "name": "Actual fault/invalid-observation distinction received through a coarse incident scale",
+      "meanings": {
+        "f": {
+          "component_fault": true,
+          "observation_invalid": false
+        },
+        "o": {
+          "component_fault": false,
+          "observation_invalid": true
+        }
+      },
+      "fault_question": {
+        "domain": [
+          "f",
+          "o"
+        ],
+        "pi": {
+          "f": true,
+          "o": true
+        },
+        "q": {
+          "f": true,
+          "o": false
+        },
+        "fibers": [
+          [
+            "f",
+            "o"
+          ]
+        ],
+        "factorable": false,
+        "lost_pairs": [
+          [
+            "f",
+            "o"
+          ]
+        ],
+        "lost_pair_count": 1
+      },
+      "required_inquiry_question": {
+        "domain": [
+          "f",
+          "o"
+        ],
+        "pi": {
+          "f": true,
+          "o": true
+        },
+        "q": {
+          "f": "component investigation",
+          "o": "remeasurement"
+        },
+        "fibers": [
+          [
+            "f",
+            "o"
+          ]
+        ],
+        "factorable": false,
+        "lost_pairs": [
+          [
+            "f",
+            "o"
+          ]
+        ],
+        "lost_pair_count": 1
+      },
+      "refined_question": {
+        "domain": [
+          "f",
+          "o"
+        ],
+        "pi": {
+          "f": [
+            true,
+            false
+          ],
+          "o": [
+            true,
+            true
+          ]
+        },
+        "q": {
+          "f": "component investigation",
+          "o": "remeasurement"
+        },
+        "fibers": [
+          [
+            "f"
+          ],
+          [
+            "o"
+          ]
+        ],
+        "factorable": true,
+        "lost_pairs": [],
+        "lost_pair_count": 0,
+        "decoder_on_image": [
+          {
+            "representation": [
+              true,
+              false
+            ],
+            "answer": "component investigation"
+          },
+          {
+            "representation": [
+              true,
+              true
+            ],
+            "answer": "remeasurement"
+          }
+        ]
+      },
+      "wrong_equivalence_truth": {
+        "f": false,
+        "o": false
+      },
+      "consequence": "The existing constant incident scale collapses f/o, while the supplied observation-validity feature separates the required inquiries. A wrong equivalence excludes both intended cases rather than constituting a total faithful mapping.",
+      "limit": "Required inquiry labels are not a complete Safe-action menu. These are authored meanings, not an observed learned alignment."
+    },
+    "OP05": {
+      "name": "Finite relational attribute received independently of RCA convergence",
+      "witnessedStep": [
+        [
+          "GX",
+          "GY"
+        ],
+        [
+          "GX",
+          "GZ"
+        ]
+      ],
+      "exists_witnessedStep_HostY": {
+        "GX": true,
+        "GY": false,
+        "GZ": false
+      },
+      "endpoint_question": {
+        "domain": [
+          "GX",
+          "GY",
+          "GZ"
+        ],
+        "pi": {
+          "GX": true,
+          "GY": false,
+          "GZ": false
+        },
+        "q": {
+          "GX": "HostX",
+          "GY": "HostY",
+          "GZ": "HostZ"
+        },
+        "fibers": [
+          [
+            "GX"
+          ],
+          [
+            "GY",
+            "GZ"
+          ]
+        ],
+        "factorable": false,
+        "lost_pairs": [
+          [
+            "GY",
+            "GZ"
+          ]
+        ],
+        "lost_pair_count": 1
+      },
+      "add_already_supplied_HostY": {
+        "domain": [
+          "GX",
+          "GY",
+          "GZ"
+        ],
+        "pi": {
+          "GX": [
+            true,
+            false
+          ],
+          "GY": [
+            false,
+            true
+          ],
+          "GZ": [
+            false,
+            false
+          ]
+        },
+        "q": {
+          "GX": "HostX",
+          "GY": "HostY",
+          "GZ": "HostZ"
+        },
+        "fibers": [
+          [
+            "GX"
+          ],
+          [
+            "GY"
+          ],
+          [
+            "GZ"
+          ]
+        ],
+        "factorable": true,
+        "lost_pairs": [],
+        "lost_pair_count": 0,
+        "decoder_on_image": [
+          {
+            "representation": [
+              true,
+              false
+            ],
+            "answer": "HostX"
+          },
+          {
+            "representation": [
+              false,
+              true
+            ],
+            "answer": "HostY"
+          },
+          {
+            "representation": [
+              false,
+              false
+            ],
+            "answer": "HostZ"
+          }
+        ]
+      },
+      "consequence": "The finite relation attribute merges GY/GZ for their current host question; retaining the existing HostY predicate restores the distinction on these three states.",
+      "limit": "witnessedStep is exactly the two supplied edges. It is not all rewrite reachability, a learned relation, an RCA iteration, or a convergence proof."
+    },
+    "OP06": {
+      "name": "Ontology countermodels received as query distinctions",
+      "receiving": {
+        "domain": [
+          "I_fault_false",
+          "I_fault_true"
+        ],
+        "pi": {
+          "I_fault_false": [
+            true,
+            true
+          ],
+          "I_fault_true": [
+            true,
+            true
+          ]
+        },
+        "q": {
+          "I_fault_false": false,
+          "I_fault_true": true
+        },
+        "fibers": [
+          [
+            "I_fault_false",
+            "I_fault_true"
+          ]
+        ],
+        "factorable": false,
+        "lost_pairs": [
+          [
+            "I_fault_false",
+            "I_fault_true"
+          ]
+        ],
+        "lost_pair_count": 1
+      },
+      "Fault_s_entailed_on_received_models": false,
+      "not_Fault_s_entailed_on_received_models": false,
+      "consequence": "The asserted Sensor/Device view cannot answer Fault_s; one received countermodel defeats each polarity's entailment. Missing assertion is not a false answer.",
+      "limit": "Finite countermodel witnesses for the stated formulas, not a completeness theorem or reasoner implementation."
+    },
+    "OP07": {
+      "name": "Module signature received against its actual query class",
+      "source_case": "CASE-ONT-03",
+      "receiving": {
+        "domain": [
+          "T={A(a)}",
+          "M=empty"
+        ],
+        "pi": {
+          "T={A(a)}": [
+            "A"
+          ],
+          "M=empty": [
+            "A"
+          ]
+        },
+        "q": {
+          "T={A(a)}": true,
+          "M=empty": false
+        },
+        "fibers": [
+          [
+            "T={A(a)}",
+            "M=empty"
+          ]
+        ],
+        "factorable": false,
+        "lost_pairs": [
+          [
+            "T={A(a)}",
+            "M=empty"
+          ]
+        ],
+        "lost_pair_count": 1
+      },
+      "q": "entails exists x A(x)",
+      "consequence": "The selected signature alone fails to determine this query answer; the conditional module's actual protected query class must accompany the preservation claim.",
+      "limit": "The query is outside the cited extractor's guarantee. No refutation of that theorem, module extraction, or ontology-version transaction is inferred."
+    },
+    "OP08": {
+      "name": "Existing lawful view received against two different questions",
+      "first_field": {
+        "domain": [
+          "0,0",
+          "0,1",
+          "0,2",
+          "1,0",
+          "1,1",
+          "1,2",
+          "2,0",
+          "2,1",
+          "2,2"
+        ],
+        "pi": {
+          "0,0": 0,
+          "0,1": 0,
+          "0,2": 0,
+          "1,0": 1,
+          "1,1": 1,
+          "1,2": 1,
+          "2,0": 2,
+          "2,1": 2,
+          "2,2": 2
+        },
+        "q": {
+          "0,0": 0,
+          "0,1": 0,
+          "0,2": 0,
+          "1,0": 1,
+          "1,1": 1,
+          "1,2": 1,
+          "2,0": 2,
+          "2,1": 2,
+          "2,2": 2
+        },
+        "fibers": [
+          [
+            "0,0",
+            "0,1",
+            "0,2"
+          ],
+          [
+            "1,0",
+            "1,1",
+            "1,2"
+          ],
+          [
+            "2,0",
+            "2,1",
+            "2,2"
+          ]
+        ],
+        "factorable": true,
+        "lost_pairs": [],
+        "lost_pair_count": 0,
+        "decoder_on_image": [
+          {
+            "representation": 0,
+            "answer": 0
+          },
+          {
+            "representation": 1,
+            "answer": 1
+          },
+          {
+            "representation": 2,
+            "answer": 2
+          }
+        ]
+      },
+      "complement_field": {
+        "domain": [
+          "0,0",
+          "0,1",
+          "0,2",
+          "1,0",
+          "1,1",
+          "1,2",
+          "2,0",
+          "2,1",
+          "2,2"
+        ],
+        "pi": {
+          "0,0": 0,
+          "0,1": 0,
+          "0,2": 0,
+          "1,0": 1,
+          "1,1": 1,
+          "1,2": 1,
+          "2,0": 2,
+          "2,1": 2,
+          "2,2": 2
+        },
+        "q": {
+          "0,0": 0,
+          "0,1": 1,
+          "0,2": 2,
+          "1,0": 0,
+          "1,1": 1,
+          "1,2": 2,
+          "2,0": 0,
+          "2,1": 1,
+          "2,2": 2
+        },
+        "fibers": [
+          [
+            "0,0",
+            "0,1",
+            "0,2"
+          ],
+          [
+            "1,0",
+            "1,1",
+            "1,2"
+          ],
+          [
+            "2,0",
+            "2,1",
+            "2,2"
+          ]
+        ],
+        "factorable": false,
+        "lost_pairs": [
+          [
+            "0,0",
+            "0,1"
+          ],
+          [
+            "0,0",
+            "0,2"
+          ],
+          [
+            "0,1",
+            "0,2"
+          ],
+          [
+            "1,0",
+            "1,1"
+          ],
+          [
+            "1,0",
+            "1,2"
+          ],
+          [
+            "1,1",
+            "1,2"
+          ],
+          [
+            "2,0",
+            "2,1"
+          ],
+          [
+            "2,0",
+            "2,2"
+          ],
+          [
+            "2,1",
+            "2,2"
+          ]
+        ],
+        "lost_pair_count": 9
+      },
+      "native_bad_put_witness": {
+        "input": [
+          1,
+          2
+        ],
+        "bad_put": [
+          1,
+          0
+        ]
+      },
+      "consequence": "The first-field view suffices for the first-field task but loses the complement; the existing bad_put witness (1,2)->(1,0) is exactly a lost pair for the second-field question.",
+      "limit": "No old lens-law suite is rerun. Factorization neither proves put laws nor establishes meters/seconds meaning."
+    },
+    "OP09": {
+      "name": "Migration output received with its actual answer decoder",
+      "receiving": {
+        "domain": [
+          "p1",
+          "p2"
+        ],
+        "pi": {
+          "p1": {
+            "id": "p1",
+            "display_name": "Ada"
+          },
+          "p2": {
+            "id": "p2",
+            "display_name": "Lin"
+          }
+        },
+        "q": {
+          "p1": "ADA",
+          "p2": "LIN"
+        },
+        "fibers": [
+          [
+            "p1"
+          ],
+          [
+            "p2"
+          ]
+        ],
+        "factorable": true,
+        "lost_pairs": [],
+        "lost_pair_count": 0,
+        "decoder_on_image": [
+          {
+            "representation": {
+              "id": "p1",
+              "display_name": "Ada"
+            },
+            "answer": "ADA"
+          },
+          {
+            "representation": {
+              "id": "p2",
+              "display_name": "Lin"
+            },
+            "answer": "LIN"
+          }
+        ]
+      },
+      "new_decoder_values": {
+        "p1": "ADA",
+        "p2": "LIN"
+      },
+      "old_renderer_on_new_objects": {
+        "p1": "UNDEFINED: missing name",
+        "p2": "UNDEFINED: missing name"
+      },
+      "affected_dependencies": [
+        "models",
+        "renderer",
+        "snapshot"
+      ],
+      "conditional_unaffected_dependencies": [
+        "billing"
+      ],
+      "consequence": "The migrated representation admits the exact uppercase-name decoder, yielding ADA/LIN. The old renderer is undefined on both new rows; existence of a decoder does not make the old consumer valid.",
+      "limit": "Undefined old expressions are not passed to the total-map theorem. This is actual field/renderer semantics, not merely distinct ID preservation. Dependency completeness remains stipulated."
+    },
+    "OP10": {
+      "name": "Candidate and comparator outputs received with explicit required outcomes",
+      "actual_candidates": [
+        {
+          "u": "A",
+          "v": "A",
+          "w": "A"
+        },
+        {
+          "u": "A",
+          "v": "A",
+          "w": "B"
+        },
+        {
+          "u": "B",
+          "v": "B",
+          "w": "A"
+        },
+        {
+          "u": "B",
+          "v": "B",
+          "w": "B"
+        }
+      ],
+      "stipulated_scores": {
+        "AAA": [
+          0,
+          3
+        ],
+        "AAB": [
+          1,
+          2
+        ],
+        "BBA": [
+          1,
+          2
+        ],
+        "BBB": [
+          0,
+          3
+        ]
+      },
+      "score_for_exact_placement": {
+        "domain": [
+          "AAA",
+          "AAB",
+          "BBA",
+          "BBB"
+        ],
+        "pi": {
+          "AAA": [
+            0,
+            3
+          ],
+          "AAB": [
+            1,
+            2
+          ],
+          "BBA": [
+            1,
+            2
+          ],
+          "BBB": [
+            0,
+            3
+          ]
+        },
+        "q": {
+          "AAA": {
+            "u": "A",
+            "v": "A",
+            "w": "A"
+          },
+          "AAB": {
+            "u": "A",
+            "v": "A",
+            "w": "B"
+          },
+          "BBA": {
+            "u": "B",
+            "v": "B",
+            "w": "A"
+          },
+          "BBB": {
+            "u": "B",
+            "v": "B",
+            "w": "B"
+          }
+        },
+        "fibers": [
+          [
+            "AAA",
+            "BBB"
+          ],
+          [
+            "AAB",
+            "BBA"
+          ]
+        ],
+        "factorable": false,
+        "lost_pairs": [
+          [
+            "AAA",
+            "BBB"
+          ],
+          [
+            "AAB",
+            "BBA"
+          ]
+        ],
+        "lost_pair_count": 2
+      },
+      "communication_for_score_vector": {
+        "domain": [
+          "AAA",
+          "AAB",
+          "BBA",
+          "BBB"
+        ],
+        "pi": {
+          "AAA": 0,
+          "AAB": 1,
+          "BBA": 1,
+          "BBB": 0
+        },
+        "q": {
+          "AAA": [
+            0,
+            3
+          ],
+          "AAB": [
+            1,
+            2
+          ],
+          "BBA": [
+            1,
+            2
+          ],
+          "BBB": [
+            0,
+            3
+          ]
+        },
+        "fibers": [
+          [
+            "AAA",
+            "BBB"
+          ],
+          [
+            "AAB",
+            "BBA"
+          ]
+        ],
+        "factorable": true,
+        "lost_pairs": [],
+        "lost_pair_count": 0,
+        "decoder_on_image": [
+          {
+            "representation": 0,
+            "answer": [
+              0,
+              3
+            ]
+          },
+          {
+            "representation": 1,
+            "answer": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      "score_table": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cheap_comparator_received_result": "Plain relation/table enumeration with identical inputs yields exactly the same feasible set.",
+      "costs": {
+        "setup": "UNKNOWN",
+        "use": "UNKNOWN",
+        "revision": "UNKNOWN",
+        "correction": "UNKNOWN"
+      },
+      "consequence": "The same-information table comparison may preserve the actual feasible placements, but reporting only two objective vectors loses which named placement was produced. Communication count suffices for the two-coordinate score question on these four outputs.",
+      "limit": "This checks the supplied outcome distinction, not a new generator or lifecycle-cost experiment. Equal feasible outputs and adequate score answers do not imply net benefit."
+    },
+    "OP11": {
+      "name": "Action question received separately from exact menu recovery",
+      "full_menu_question": {
+        "domain": [
+          "A_failed",
+          "B_failed"
+        ],
+        "pi": {
+          "A_failed": "fault",
+          "B_failed": "fault"
+        },
+        "q": {
+          "A_failed": [
+            "pause",
+            "repair_A"
+          ],
+          "B_failed": [
+            "pause",
+            "repair_B"
+          ]
+        },
+        "fibers": [
+          [
+            "A_failed",
+            "B_failed"
+          ]
+        ],
+        "factorable": false,
+        "lost_pairs": [
+          [
+            "A_failed",
+            "B_failed"
+          ]
+        ],
+        "lost_pair_count": 1
+      },
+      "pause_acceptable_question": {
+        "domain": [
+          "A_failed",
+          "B_failed"
+        ],
+        "pi": {
+          "A_failed": "fault",
+          "B_failed": "fault"
+        },
+        "q": {
+          "A_failed": true,
+          "B_failed": true
+        },
+        "fibers": [
+          [
+            "A_failed",
+            "B_failed"
+          ]
+        ],
+        "factorable": true,
+        "lost_pairs": [],
+        "lost_pair_count": 0,
+        "decoder_on_image": [
+          {
+            "representation": "fault",
+            "answer": true
+          }
+        ]
+      },
+      "common_actions": [
+        "pause"
+      ],
+      "common_actions_excluding_pause": [],
+      "weak_population": [
+        "A_failed",
+        "B_failed",
+        "both_failed"
+      ],
+      "weak_population_status": "INCOMPLETE_UNKNOWN: Safe(both_failed) is not supplied",
+      "missing_menu_keys": [
+        "both_failed"
+      ],
+      "consequence": "A representation can suffice for the common-pause question while failing exact menu/localization recovery. Complete strong-case menus yield pause; the weak branch remains unknown."
+    },
+    "OP12": {
+      "name": "Compact configuration and deliberate omission received against actual task outcomes",
+      "full_model": {
+        "domain": [
+          "1/shared/aggregate",
+          "1/shared/individual",
+          "1/distinct/aggregate",
+          "1/distinct/individual",
+          "2/shared/aggregate",
+          "2/shared/individual",
+          "2/distinct/aggregate",
+          "2/distinct/individual"
+        ],
+        "pi": {
+          "1/shared/aggregate": {
+            "monitors": [
+              "m0"
+            ],
+            "observes": [
+              [
+                "m0",
+                "w0"
+              ]
+            ],
+            "resources": [
+              "r0"
+            ],
+            "workers": [
+              "w0"
+            ],
+            "writes": [
+              [
+                "w0",
+                "r0"
+              ]
+            ]
+          },
+          "1/shared/individual": {
+            "monitors": [
+              "m0"
+            ],
+            "observes": [
+              [
+                "m0",
+                "w0"
+              ]
+            ],
+            "resources": [
+              "r0"
+            ],
+            "workers": [
+              "w0"
+            ],
+            "writes": [
+              [
+                "w0",
+                "r0"
+              ]
+            ]
+          },
+          "1/distinct/aggregate": {
+            "monitors": [
+              "m0"
+            ],
+            "observes": [
+              [
+                "m0",
+                "w0"
+              ]
+            ],
+            "resources": [
+              "r0"
+            ],
+            "workers": [
+              "w0"
+            ],
+            "writes": [
+              [
+                "w0",
+                "r0"
+              ]
+            ]
+          },
+          "1/distinct/individual": {
+            "monitors": [
+              "m0"
+            ],
+            "observes": [
+              [
+                "m0",
+                "w0"
+              ]
+            ],
+            "resources": [
+              "r0"
+            ],
+            "workers": [
+              "w0"
+            ],
+            "writes": [
+              [
+                "w0",
+                "r0"
+              ]
+            ]
+          },
+          "2/shared/aggregate": {
+            "monitors": [
+              "m0"
+            ],
+            "observes": [
+              [
+                "m0",
+                "w0"
+              ],
+              [
+                "m0",
+                "w1"
+              ]
+            ],
+            "resources": [
+              "r0"
+            ],
+            "workers": [
+              "w0",
+              "w1"
+            ],
+            "writes": [
+              [
+                "w0",
+                "r0"
+              ],
+              [
+                "w1",
+                "r0"
+              ]
+            ]
+          },
+          "2/shared/individual": {
+            "monitors": [
+              "m0",
+              "m1"
+            ],
+            "observes": [
+              [
+                "m0",
+                "w0"
+              ],
+              [
+                "m1",
+                "w1"
+              ]
+            ],
+            "resources": [
+              "r0"
+            ],
+            "workers": [
+              "w0",
+              "w1"
+            ],
+            "writes": [
+              [
+                "w0",
+                "r0"
+              ],
+              [
+                "w1",
+                "r0"
+              ]
+            ]
+          },
+          "2/distinct/aggregate": {
+            "monitors": [
+              "m0"
+            ],
+            "observes": [
+              [
+                "m0",
+                "w0"
+              ],
+              [
+                "m0",
+                "w1"
+              ]
+            ],
+            "resources": [
+              "r0",
+              "r1"
+            ],
+            "workers": [
+              "w0",
+              "w1"
+            ],
+            "writes": [
+              [
+                "w0",
+                "r0"
+              ],
+              [
+                "w1",
+                "r1"
+              ]
+            ]
+          },
+          "2/distinct/individual": {
+            "monitors": [
+              "m0",
+              "m1"
+            ],
+            "observes": [
+              [
+                "m0",
+                "w0"
+              ],
+              [
+                "m1",
+                "w1"
+              ]
+            ],
+            "resources": [
+              "r0",
+              "r1"
+            ],
+            "workers": [
+              "w0",
+              "w1"
+            ],
+            "writes": [
+              [
+                "w0",
+                "r0"
+              ],
+              [
+                "w1",
+                "r1"
+              ]
+            ]
+          }
+        },
+        "q": {
+          "1/shared/aggregate": false,
+          "1/shared/individual": false,
+          "1/distinct/aggregate": false,
+          "1/distinct/individual": false,
+          "2/shared/aggregate": false,
+          "2/shared/individual": false,
+          "2/distinct/aggregate": false,
+          "2/distinct/individual": true
+        },
+        "fibers": [
+          [
+            "1/shared/aggregate",
+            "1/shared/individual",
+            "1/distinct/aggregate",
+            "1/distinct/individual"
+          ],
+          [
+            "2/shared/aggregate"
+          ],
+          [
+            "2/shared/individual"
+          ],
+          [
+            "2/distinct/aggregate"
+          ],
+          [
+            "2/distinct/individual"
+          ]
+        ],
+        "factorable": true,
+        "lost_pairs": [],
+        "lost_pair_count": 0,
+        "decoder_on_image": [
+          {
+            "representation": {
+              "monitors": [
+                "m0"
+              ],
+              "observes": [
+                [
+                  "m0",
+                  "w0"
+                ]
+              ],
+              "resources": [
+                "r0"
+              ],
+              "workers": [
+                "w0"
+              ],
+              "writes": [
+                [
+                  "w0",
+                  "r0"
+                ]
+              ]
+            },
+            "answer": false
+          },
+          {
+            "representation": {
+              "monitors": [
+                "m0"
+              ],
+              "observes": [
+                [
+                  "m0",
+                  "w0"
+                ],
+                [
+                  "m0",
+                  "w1"
+                ]
+              ],
+              "resources": [
+                "r0"
+              ],
+              "workers": [
+                "w0",
+                "w1"
+              ],
+              "writes": [
+                [
+                  "w0",
+                  "r0"
+                ],
+                [
+                  "w1",
+                  "r0"
+                ]
+              ]
+            },
+            "answer": false
+          },
+          {
+            "representation": {
+              "monitors": [
+                "m0",
+                "m1"
+              ],
+              "observes": [
+                [
+                  "m0",
+                  "w0"
+                ],
+                [
+                  "m1",
+                  "w1"
+                ]
+              ],
+              "resources": [
+                "r0"
+              ],
+              "workers": [
+                "w0",
+                "w1"
+              ],
+              "writes": [
+                [
+                  "w0",
+                  "r0"
+                ],
+                [
+                  "w1",
+                  "r0"
+                ]
+              ]
+            },
+            "answer": false
+          },
+          {
+            "representation": {
+              "monitors": [
+                "m0"
+              ],
+              "observes": [
+                [
+                  "m0",
+                  "w0"
+                ],
+                [
+                  "m0",
+                  "w1"
+                ]
+              ],
+              "resources": [
+                "r0",
+                "r1"
+              ],
+              "workers": [
+                "w0",
+                "w1"
+              ],
+              "writes": [
+                [
+                  "w0",
+                  "r0"
+                ],
+                [
+                  "w1",
+                  "r1"
+                ]
+              ]
+            },
+            "answer": false
+          },
+          {
+            "representation": {
+              "monitors": [
+                "m0",
+                "m1"
+              ],
+              "observes": [
+                [
+                  "m0",
+                  "w0"
+                ],
+                [
+                  "m1",
+                  "w1"
+                ]
+              ],
+              "resources": [
+                "r0",
+                "r1"
+              ],
+              "workers": [
+                "w0",
+                "w1"
+              ],
+              "writes": [
+                [
+                  "w0",
+                  "r0"
+                ],
+                [
+                  "w1",
+                  "r1"
+                ]
+              ]
+            },
+            "answer": true
+          }
+        ]
+      },
+      "compact_table": {
+        "domain": [
+          "1/shared/aggregate",
+          "1/shared/individual",
+          "1/distinct/aggregate",
+          "1/distinct/individual",
+          "2/shared/aggregate",
+          "2/shared/individual",
+          "2/distinct/aggregate",
+          "2/distinct/individual"
+        ],
+        "pi": {
+          "1/shared/aggregate": [
+            1,
+            "shared",
+            "aggregate"
+          ],
+          "1/shared/individual": [
+            1,
+            "shared",
+            "individual"
+          ],
+          "1/distinct/aggregate": [
+            1,
+            "distinct",
+            "aggregate"
+          ],
+          "1/distinct/individual": [
+            1,
+            "distinct",
+            "individual"
+          ],
+          "2/shared/aggregate": [
+            2,
+            "shared",
+            "aggregate"
+          ],
+          "2/shared/individual": [
+            2,
+            "shared",
+            "individual"
+          ],
+          "2/distinct/aggregate": [
+            2,
+            "distinct",
+            "aggregate"
+          ],
+          "2/distinct/individual": [
+            2,
+            "distinct",
+            "individual"
+          ]
+        },
+        "q": {
+          "1/shared/aggregate": false,
+          "1/shared/individual": false,
+          "1/distinct/aggregate": false,
+          "1/distinct/individual": false,
+          "2/shared/aggregate": false,
+          "2/shared/individual": false,
+          "2/distinct/aggregate": false,
+          "2/distinct/individual": true
+        },
+        "fibers": [
+          [
+            "1/shared/aggregate"
+          ],
+          [
+            "1/shared/individual"
+          ],
+          [
+            "1/distinct/aggregate"
+          ],
+          [
+            "1/distinct/individual"
+          ],
+          [
+            "2/shared/aggregate"
+          ],
+          [
+            "2/shared/individual"
+          ],
+          [
+            "2/distinct/aggregate"
+          ],
+          [
+            "2/distinct/individual"
+          ]
+        ],
+        "factorable": true,
+        "lost_pairs": [],
+        "lost_pair_count": 0,
+        "decoder_on_image": [
+          {
+            "representation": [
+              1,
+              "shared",
+              "aggregate"
+            ],
+            "answer": false
+          },
+          {
+            "representation": [
+              1,
+              "shared",
+              "individual"
+            ],
+            "answer": false
+          },
+          {
+            "representation": [
+              1,
+              "distinct",
+              "aggregate"
+            ],
+            "answer": false
+          },
+          {
+            "representation": [
+              1,
+              "distinct",
+              "individual"
+            ],
+            "answer": false
+          },
+          {
+            "representation": [
+              2,
+              "shared",
+              "aggregate"
+            ],
+            "answer": false
+          },
+          {
+            "representation": [
+              2,
+              "shared",
+              "individual"
+            ],
+            "answer": false
+          },
+          {
+            "representation": [
+              2,
+              "distinct",
+              "aggregate"
+            ],
+            "answer": false
+          },
+          {
+            "representation": [
+              2,
+              "distinct",
+              "individual"
+            ],
+            "answer": true
+          }
+        ]
+      },
+      "monitor_omitted": {
+        "domain": [
+          "1/shared/aggregate",
+          "1/shared/individual",
+          "1/distinct/aggregate",
+          "1/distinct/individual",
+          "2/shared/aggregate",
+          "2/shared/individual",
+          "2/distinct/aggregate",
+          "2/distinct/individual"
+        ],
+        "pi": {
+          "1/shared/aggregate": [
+            1,
+            "shared"
+          ],
+          "1/shared/individual": [
+            1,
+            "shared"
+          ],
+          "1/distinct/aggregate": [
+            1,
+            "distinct"
+          ],
+          "1/distinct/individual": [
+            1,
+            "distinct"
+          ],
+          "2/shared/aggregate": [
+            2,
+            "shared"
+          ],
+          "2/shared/individual": [
+            2,
+            "shared"
+          ],
+          "2/distinct/aggregate": [
+            2,
+            "distinct"
+          ],
+          "2/distinct/individual": [
+            2,
+            "distinct"
+          ]
+        },
+        "q": {
+          "1/shared/aggregate": false,
+          "1/shared/individual": false,
+          "1/distinct/aggregate": false,
+          "1/distinct/individual": false,
+          "2/shared/aggregate": false,
+          "2/shared/individual": false,
+          "2/distinct/aggregate": false,
+          "2/distinct/individual": true
+        },
+        "fibers": [
+          [
+            "1/shared/aggregate",
+            "1/shared/individual"
+          ],
+          [
+            "1/distinct/aggregate",
+            "1/distinct/individual"
+          ],
+          [
+            "2/shared/aggregate",
+            "2/shared/individual"
+          ],
+          [
+            "2/distinct/aggregate",
+            "2/distinct/individual"
+          ]
+        ],
+        "factorable": false,
+        "lost_pairs": [
+          [
+            "2/distinct/aggregate",
+            "2/distinct/individual"
+          ]
+        ],
+        "lost_pair_count": 1
+      },
+      "same_information_control": true,
+      "existing_table_solutions": [
+        [
+          2,
+          "distinct",
+          "individual"
+        ]
+      ],
+      "consequence": "The full model and exact compact choice tuple preserve the supplied task answer; deleting monitor mode loses the distinction between the two distinct-resource/two-worker rows.",
+      "limit": "Existing answer table reused; no model generation or experimental advantage claim."
+    },
+    "OP13": {
+      "name": "Shared constraint question received without confusing pairwise and joint feasibility",
+      "individual_y_eq_z": {
+        "domain": [
+          "000",
+          "001",
+          "010",
+          "011",
+          "100",
+          "101",
+          "110",
+          "111"
+        ],
+        "pi": {
+          "000": [
+            0,
+            0
+          ],
+          "001": [
+            0,
+            0
+          ],
+          "010": [
+            0,
+            1
+          ],
+          "011": [
+            0,
+            1
+          ],
+          "100": [
+            1,
+            0
+          ],
+          "101": [
+            1,
+            0
+          ],
+          "110": [
+            1,
+            1
+          ],
+          "111": [
+            1,
+            1
+          ]
+        },
+        "q": {
+          "000": true,
+          "001": false,
+          "010": false,
+          "011": true,
+          "100": true,
+          "101": false,
+          "110": false,
+          "111": true
+        },
+        "fibers": [
+          [
+            "000",
+            "001"
+          ],
+          [
+            "010",
+            "011"
+          ],
+          [
+            "100",
+            "101"
+          ],
+          [
+            "110",
+            "111"
+          ]
+        ],
+        "factorable": false,
+        "lost_pairs": [
+          [
+            "000",
+            "001"
+          ],
+          [
+            "010",
+            "011"
+          ],
+          [
+            "100",
+            "101"
+          ],
+          [
+            "110",
+            "111"
+          ]
+        ],
+        "lost_pair_count": 4
+      },
+      "joint_satisfaction": {
+        "domain": [
+          "000",
+          "001",
+          "010",
+          "011",
+          "100",
+          "101",
+          "110",
+          "111"
+        ],
+        "pi": {
+          "000": [
+            0,
+            0
+          ],
+          "001": [
+            0,
+            0
+          ],
+          "010": [
+            0,
+            1
+          ],
+          "011": [
+            0,
+            1
+          ],
+          "100": [
+            1,
+            0
+          ],
+          "101": [
+            1,
+            0
+          ],
+          "110": [
+            1,
+            1
+          ],
+          "111": [
+            1,
+            1
+          ]
+        },
+        "q": {
+          "000": false,
+          "001": false,
+          "010": false,
+          "011": false,
+          "100": false,
+          "101": false,
+          "110": false,
+          "111": false
+        },
+        "fibers": [
+          [
+            "000",
+            "001"
+          ],
+          [
+            "010",
+            "011"
+          ],
+          [
+            "100",
+            "101"
+          ],
+          [
+            "110",
+            "111"
+          ]
+        ],
+        "factorable": true,
+        "lost_pairs": [],
+        "lost_pair_count": 0,
+        "decoder_on_image": [
+          {
+            "representation": [
+              0,
+              0
+            ],
+            "answer": false
+          },
+          {
+            "representation": [
+              0,
+              1
+            ],
+            "answer": false
+          },
+          {
+            "representation": [
+              1,
+              0
+            ],
+            "answer": false
+          },
+          {
+            "representation": [
+              1,
+              1
+            ],
+            "answer": false
+          }
+        ]
+      },
+      "received_pair_witnesses": {
+        "x_eq_y+x_ne_z": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        "x_eq_y+y_eq_z": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "y_eq_z+x_ne_z": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ]
+      },
+      "received_joint_witnesses": [],
+      "consequence": "The (x,y) projection loses the y=z question, but can answer the joint constraint question because the conjunction is false throughout this exact carrier. Sufficiency of that answer does not establish a feasible joint assignment."
+    },
+    "OP14": {
+      "name": "Actual premise lineage received at the external-interpretation boundary",
+      "analytical_dependency_graph": {
+        "K1_incidence": {
+          "kind": "author_stipulated_context",
+          "parents": []
+        },
+        "DG_basis_and_answers": {
+          "kind": "derived",
+          "parents": [
+            "K1_incidence"
+          ]
+        },
+        "CDUB_basis_and_answers": {
+          "kind": "derived",
+          "parents": [
+            "K1_incidence"
+          ]
+        },
+        "old_closure_answer_agreement": {
+          "kind": "derived",
+          "parents": [
+            "DG_basis_and_answers",
+            "CDUB_basis_and_answers"
+          ]
+        },
+        "CMP01_old_answer_factorization": {
+          "kind": "derived",
+          "parents": [
+            "old_closure_answer_agreement"
+          ]
+        },
+        "u_abc_received_row": {
+          "kind": "author_stipulated_context_delta",
+          "parents": []
+        },
+        "CMP01_changed_answer_factorization": {
+          "kind": "derived",
+          "parents": [
+            "K1_incidence",
+            "u_abc_received_row"
+          ]
+        }
+      },
+      "leaf_dependencies": {
+        "K1_incidence": [
+          "K1_incidence"
+        ],
+        "DG_basis_and_answers": [
+          "K1_incidence"
+        ],
+        "CDUB_basis_and_answers": [
+          "K1_incidence"
+        ],
+        "old_closure_answer_agreement": [
+          "K1_incidence"
+        ],
+        "CMP01_old_answer_factorization": [
+          "K1_incidence"
+        ],
+        "u_abc_received_row": [
+          "u_abc_received_row"
+        ],
+        "CMP01_changed_answer_factorization": [
+          "K1_incidence",
+          "u_abc_received_row"
+        ]
+      },
+      "shared_context_premise": [
+        "K1_incidence"
+      ],
+      "independent_empirical_observation_leaves": [],
+      "receiving_slot": "CMP-01 input: External interpretation if applied",
+      "mathematical_factorization_change": "NONE: the finite theorem and computed fiber verdicts stand",
+      "consequence": "The actual basis/evaluator/factorization outputs reuse K1 and supply no independent empirical observation. They establish the stated finite answer relation; world adequacy remains a distinct premise. The v2 u_abc row adds a stipulated context delta, not a measured field observation.",
+      "limit": "This is a premise-identity ledger, not a statistical independence model or a new inference that all evidence is dependent."
+    }
+  },
+  "checks": {
+    "OP01_context_change_loses_two_pairs": true,
+    "OP02_changed_cache_fails_and_refinement_succeeds": true,
+    "OP03_unknown_not_false": true,
+    "OP04_explanation_retained_only_after_refinement": true,
+    "OP05_finite_relation_not_full_RCA": true,
+    "OP06_two_countermodels_received": true,
+    "OP07_query_class_boundary_preserved": true,
+    "OP08_lens_question_dependence": true,
+    "OP09_decoder_values_and_stale_consumer": true,
+    "OP10_candidate_identity_not_score_equivalence": true,
+    "OP11_complete_and_incomplete_branches_separate": true,
+    "OP12_monitor_omission_consequential": true,
+    "OP13_query_sufficiency_not_feasibility": true,
+    "OP14_lineage_not_added_observation": true
+  },
+  "all_checks_pass": true
+}

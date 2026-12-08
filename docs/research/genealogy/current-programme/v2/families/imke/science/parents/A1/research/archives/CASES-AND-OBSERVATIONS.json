@@ -1,0 +1,299 @@
+{
+  "schema_version": "1.0",
+  "cases": [
+    {
+      "id": "CASE-AR-01",
+      "kind": "ANALYTICAL_CONSTRUCTED",
+      "title": "Identical wording, different record role",
+      "property_ids": [
+        "AR-01",
+        "AR-02"
+      ],
+      "profile_ids": [
+        "PROFILE-AR-01"
+      ],
+      "premises": [
+        "Two files contain identical wording.",
+        "One was attached to a draft proposal; the other was formally issued as a decision.",
+        "The activity evidence is stipulated and inspectable in this constructed example."
+      ],
+      "derivation": "Byte equality preserves wording but does not determine the creating/receiving act or issued role. Record identity/evidential use cannot be inferred from content alone.",
+      "outcome": "Counterexample to universal content-equality identity. With activity context, receiver can distinguish the roles.",
+      "cheap_variant": "If only literal wording is asked, either content copy can answer that narrower question.",
+      "adverse_variant": "Unverified role metadata merely substitutes a new unsupported assertion.",
+      "evaluator": "A1 author logical analysis",
+      "empirical_observation": "NOT_EVALUATED; no real institution's files or behavior tested"
+    },
+    {
+      "id": "CASE-AR-02",
+      "kind": "ANALYTICAL_CONSTRUCTED",
+      "title": "Authentic erroneous laboratory log",
+      "property_ids": [
+        "AR-02",
+        "AR-08"
+      ],
+      "profile_ids": [
+        "PROFILE-AR-01",
+        "PROFILE-AR-02"
+      ],
+      "premises": [
+        "A genuine dated log records a reading of120 units.",
+        "Independent calibration evidence later shows the reading was wrong.",
+        "The log's identity and preservation are not in dispute."
+      ],
+      "derivation": "Authenticity can be supported while the measurement proposition fails independent verification. For 'what did the operator believe/record?', the erroneous log is relevant primary evidence.",
+      "outcome": "Rejects authenticity→truth and unreliable→useless universal implications without denying distinct creation reliability.",
+      "cheap_variant": "Historical inquiry need not replace the mistaken text with a corrected value.",
+      "adverse_variant": "Current reuse of120 as a correct measurement would require separate factual support.",
+      "evaluator": "A1 author logical analysis",
+      "empirical_observation": "NOT_EVALUATED; values and events constructed"
+    },
+    {
+      "id": "CASE-AR-03",
+      "kind": "ANALYTICAL_CONSTRUCTED",
+      "title": "Retain an old approval without extending its scope",
+      "property_ids": [
+        "AR-03",
+        "AR-08"
+      ],
+      "profile_ids": [
+        "PROFILE-AR-01",
+        "PROFILE-AR-02",
+        "PROFILE-AR-05"
+      ],
+      "premises": [
+        "RecordR was an authentic approval under conditionC1.",
+        "A later attributed record replaces it for conditionC2.",
+        "A current task concernsC2; a historical question concerns the earlier decision."
+      ],
+      "derivation": "The later status does not makeR a forgery or erase its earlier significance. Historical retention can be justified even though R alone no longer warrants the current use.",
+      "outcome": "Store/link historical and current contexts rather than replace history with a single approved flag.",
+      "cheap_variant": "For the historical question only, a concise relation to the original approval may suffice.",
+      "adverse_variant": "A superseded flag without date, scope or replacing source can falsely imply that all historical uses are invalid.",
+      "evaluator": "A1 author logical analysis",
+      "empirical_observation": "NOT_EVALUATED; no actual authorization evaluated"
+    },
+    {
+      "id": "CASE-AR-04",
+      "kind": "ANALYTICAL_CONSTRUCTED",
+      "title": "Perfect fixity, missing units",
+      "property_ids": [
+        "AR-02",
+        "AR-05",
+        "AR-06"
+      ],
+      "profile_ids": [
+        "PROFILE-AR-02",
+        "PROFILE-AR-03"
+      ],
+      "premises": [
+        "The preserved data bytes are the characters120.",
+        "One admissible source context means milliseconds; another means microseconds.",
+        "The codebook/unit declaration was omitted; both source states yield identical preserved bytes."
+      ],
+      "derivation": "The values represent0.12seconds and0.00012seconds respectively. A hash comparison cannot decide which interpretation applied. Recovering the codebook resolves the ambiguity if its relation/version is established.",
+      "outcome": "Meaning depends on representation context; early capture matters where the missing unit cannot later be recovered.",
+      "cheap_variant": "A receiver with demonstrably shared correct units may need no additional explanatory packet for this task.",
+      "adverse_variant": "A guessed codebook or wrong version produces fluent but wrong interpretation.",
+      "evaluator": "A1 author elementary unit reasoning",
+      "empirical_observation": "NOT_EVALUATED; no comprehension trial"
+    },
+    {
+      "id": "CASE-AR-05",
+      "kind": "ANALYTICAL_CONSTRUCTED",
+      "title": "Transformation preserves symbols but loses associations",
+      "property_ids": [
+        "AR-07",
+        "AR-12"
+      ],
+      "profile_ids": [
+        "PROFILE-AR-03"
+      ],
+      "premises": [
+        "A source table relatesA→2 andB→9.",
+        "An extraction retains symbolsA,B,2,9 but omits row/column association.",
+        "The preservation question either asks which symbols occur, or which limit belongs toA."
+      ],
+      "derivation": "For symbol membership the extraction is sufficient. For associations, A→9/B→2 is also compatible with the flattened output; the same extraction cannot settle the latter question.",
+      "outcome": "Fidelity is objective-relative; changed representation need not fail every objective, and legibility does not satisfy every objective.",
+      "cheap_variant": "Text-only access copy suffices for the declared symbol-search task.",
+      "adverse_variant": "Declaring associations 'insignificant' after seeing the loss merely weakens the objective to force a pass.",
+      "evaluator": "A1 author logical analysis",
+      "empirical_observation": "NOT_EVALUATED; no migration tool executed"
+    },
+    {
+      "id": "CASE-AR-06",
+      "kind": "ANALYTICAL_CONSTRUCTED",
+      "title": "One summary, distinct humidity applicability",
+      "property_ids": [
+        "AR-03",
+        "AR-08",
+        "AR-09"
+      ],
+      "profile_ids": [
+        "PROFILE-AR-02"
+      ],
+      "premises": [
+        "x records MethodA passed only a dry-condition test; humid performance is untested.",
+        "y records MethodA passed dry and humid tests under the stated protocol.",
+        "ProjectionP maps both to'MethodA passed'.",
+        "Q asks whether this record supplies positive test evidence for humid-condition reuse; Q(x)=unsupported,Q(y)=supported under stated scope."
+      ],
+      "derivation": "P(x)=P(y) butQ(x)≠Q(y). Any answer based solely onP must be identical forx,y and cannot reproduce both required outcomes. Keeping test conditions or an accessible unambiguous source route repairs this specific loss.",
+      "outcome": "Finite counterexample to universal summary replacement; absence of evidence inx is not evidence that the method fails in humidity.",
+      "cheap_variant": "Q2 asks'which method was tested?'; both answerA, so the same projection is adequate forQ2 on this domain.",
+      "adverse_variant": "Embedding every source detail is not shown optimal; receiver can obtain new information by reopening, which changes available inputs rather than magically decoding the summary.",
+      "evaluator": "A1 author logical analysis; root owns any separate executed/composed or cold-receiver probe",
+      "empirical_observation": "NOT_EVALUATED in this constituent; no human/LLM response measured"
+    },
+    {
+      "id": "CASE-AR-07",
+      "kind": "ANALYTICAL_CONSTRUCTED",
+      "title": "Redescription adds an accountable access route",
+      "property_ids": [
+        "AR-01",
+        "AR-04",
+        "AR-11"
+      ],
+      "profile_ids": [
+        "PROFILE-AR-04"
+      ],
+      "premises": [
+        "An original catalog has historical nameH.",
+        "An attributed source supports contemporary nameC for the same referent in a specified context.",
+        "Both the original wording and the evidence for the new relation remain available."
+      ],
+      "derivation": "A search onC can now reach the record through a new declared relation; preservingH and its date retains evidence of historical naming. This is a logical access-path addition, not a measured user-retrieval gain.",
+      "outcome": "Constructive layered description can add a useful route without overwriting historical evidence.",
+      "cheap_variant": "A short alternate-name note can implement the conceptual mechanism; a full ontology is unnecessary.",
+      "adverse_variant": "IfH andC refer to different entities or the same label changes meaning, unverified equivalence contaminates retrieval.",
+      "evaluator": "A1 author graph/path reasoning",
+      "empirical_observation": "NOT_EVALUATED; no user study or catalog altered"
+    },
+    {
+      "id": "CASE-AR-08",
+      "kind": "ANALYTICAL_CONSTRUCTED",
+      "title": "Existing adequate source, economical reference",
+      "property_ids": [
+        "AR-06",
+        "AR-09",
+        "AR-10"
+      ],
+      "profile_ids": [
+        "PROFILE-AR-02",
+        "PROFILE-AR-03"
+      ],
+      "premises": [
+        "A current maintained repository contains the needed record and accessible codebook.",
+        "The specified receiver already understands the format and the question is narrow.",
+        "Responsibility and accessibility for the relevant use horizon are evidenced."
+      ],
+      "derivation": "A concise reference plus identity/scope can supply the required information through the existing source. Copying all holdings or building a new archival service adds no information necessary to this declared question.",
+      "outcome": "On the stipulated premises, the existing reference and knowledge provide an adequate lower-burden realization of the applicable interpretation and stewardship requirements. Additional expansion is unnecessary; the underlying criteria are not thereby INAPPLICABLE. No empirical benefit or universal cost-effectiveness is quantified.",
+      "cheap_variant": "Use the reference and only the necessary scope note.",
+      "adverse_variant": "If access or codebook responsibility fails, the prior sufficiency premise is false; a stored copy or revised arrangement may become warranted.",
+      "evaluator": "A1 author assumption-driven analysis",
+      "empirical_observation": "NOT_EVALUATED; lower marginal copying is not a measured total-cost result"
+    },
+    {
+      "id": "CASE-AR-09",
+      "kind": "ANALYTICAL_CONSTRUCTED",
+      "title": "Same query, changed dynamic subject",
+      "property_ids": [
+        "AR-01",
+        "AR-05",
+        "AR-07",
+        "AR-12"
+      ],
+      "profile_ids": [
+        "PROFILE-AR-06"
+      ],
+      "premises": [
+        "Queryq is unchanged between times t1 andt2.",
+        "Underlying records or generating rules change.",
+        "The question concerns the issued answer att1."
+      ],
+      "derivation": "Runningq att2 can yield a different answer. Preservingq alone does not identify thet1 output. A captured issued result may answer the historical display question, while validating the generating computation can require data/rules/state.",
+      "outcome": "Record boundary and objective determine preservation inputs.",
+      "cheap_variant": "For a question about the issued text alone, preserve that fixed artifact and its issue context.",
+      "adverse_variant": "Preserving a screenshot may omit interactive behavior or provenance needed for a different question.",
+      "evaluator": "A1 author logical analysis",
+      "empirical_observation": "NOT_EVALUATED; no live database replay performed"
+    },
+    {
+      "id": "CASE-AR-10",
+      "kind": "ANALYTICAL_CONSTRUCTED",
+      "title": "Distributed documentation and situated stewardship",
+      "property_ids": [
+        "AR-03",
+        "AR-10",
+        "AR-11"
+      ],
+      "profile_ids": [
+        "PROFILE-AR-05",
+        "PROFILE-AR-06"
+      ],
+      "premises": [
+        "InstitutionI holds administrative records about activityA.",
+        "CommunityC holds complementary records and relevant contextual knowledge.",
+        "A declared shared documentation purpose requires both perspectives; actual access/authority remains separately determined."
+      ],
+      "derivation": "A coordinated finding relation and responsibility agreement can expose a gap that a single institution's appraisal misses. Centralizing every object is not logically necessary, and neither party alone automatically authorizes every use.",
+      "outcome": "Constructive alternative of linked holdings and attributed contexts, bounded by access, local knowledge and responsibilities.",
+      "cheap_variant": "A specific agreed cross-reference can suffice for a narrow question.",
+      "adverse_variant": "Generic claims to representC or indiscriminate open dissemination do not follow; some local protocols oppose perpetual preservation/access.",
+      "evaluator": "A1 author conceptual configuration, informed bySamuels/PNAAM",
+      "empirical_observation": "NOT_EVALUATED; no consultation, transfer or repository action"
+    },
+    {
+      "id": "CASE-AR-11",
+      "kind": "ANALYTICAL_CONSTRUCTED",
+      "title": "Generated descriptive assertion with known origin but false content",
+      "property_ids": [
+        "AR-02",
+        "AR-04"
+      ],
+      "profile_ids": [
+        "PROFILE-AR-04"
+      ],
+      "premises": [
+        "A generated description explicitly records its model/author and date.",
+        "It describes an object as being at locationL.",
+        "Independent source evidence contradictsL."
+      ],
+      "derivation": "DescriptionTraceable can be satisfied while FactualClaimSupported fails. An accurate provenance label does not turn the generated assertion into a reliable source fact.",
+      "outcome": "Keep traceability and corroboration as different criteria; revise the assertion with attributed evidence.",
+      "cheap_variant": "Omit an unsupported optional assertion rather than enrich a sufficient catalog with speculation.",
+      "adverse_variant": "A fluent unchanged catalog style hides the difference between source text and inferred description.",
+      "evaluator": "A1 author logical analysis; not another empirical replication ofArchiveGPT",
+      "empirical_observation": "NOT_EVALUATED; no model run"
+    }
+  ],
+  "received_empirical_observations": [
+    {
+      "id": "OBS-AR-01",
+      "source_id": "SRC-AR-17",
+      "status": "RECEIVED_PRIMARY_EMPIRICAL_REPORT",
+      "population": "One Finnish city's records management schedule, processed from18,874rows to16,003record-type/process associations spanning705processes",
+      "instrument": "Authors' schedule analysis",
+      "comparator": "Descriptive patterns across schedule classes; no causal comparison of appraisal paradigms",
+      "finding_consumed": "Published schedule data support examining what appraisal produces while revealing that excluded/disposed records and decision validity cannot be measured by this design.",
+      "uncertainty": "Residual duplicates estimated2.5–7%; associations are not item volumes; one institution and context",
+      "independence": "One dataset/study, not independent across article versions",
+      "replication_performed": false
+    },
+    {
+      "id": "OBS-AR-02",
+      "source_id": "SRC-AR-18",
+      "status": "RECEIVED_PRIMARY_EMPIRICAL_REPORT",
+      "population": "139participants,110nonexperts and29classified experts (23students);40selected labelled archaeological photo cards",
+      "instrument": "Counterbalanced80photo-description items; ratings, origin classification and general AI attitudes",
+      "comparator": "Expert-written versus InternVL2-Llama3-76B outputs after human selection/translation/verification pipeline",
+      "finding_consumed": "Participants distinguished origin above chance overall and rated expert-written descriptions more accurate/useful; perceived quality is not independently established factual reuse performance.",
+      "uncertainty": "Single collection and model; curated outputs and translation; small heterogeneous expert group; generic trust question; method dates2024–2025",
+      "independence": "One experiment, correlated items/evaluators; no general model ranking",
+      "replication_performed": false
+    }
+  ],
+  "execution_statement": "All CASE-AR-* examples are explicit manually reasoned analytical constructions, not executed experiments. No fake measured benefit, test count or target deployment result is inferred. Root A1 may receive a later separately identified integrated probe."
+}

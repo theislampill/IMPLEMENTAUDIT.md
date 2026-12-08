@@ -1,0 +1,1384 @@
+{
+  "schema": "A2-graph-repair-results-1",
+  "case_id": "CASE-GTS-V2-01",
+  "status": "PASS",
+  "evidence_class": "AUTHORED_TYPED_FINITE_GRAPH_CONSTRUCTION_NOT_PUBLISHED_BENCHMARK_REPLICATION",
+  "variants": [
+    {
+      "variant": "anchored_base",
+      "graph": {
+        "nodes": {
+          "X": "Class",
+          "Y": "Class",
+          "a": "Method",
+          "b": "Method",
+          "c": "Method"
+        },
+        "edges": [
+          [
+            "dep",
+            "a",
+            "b"
+          ],
+          [
+            "dep",
+            "a",
+            "c"
+          ],
+          [
+            "dep",
+            "b",
+            "a"
+          ],
+          [
+            "dep",
+            "b",
+            "c"
+          ],
+          [
+            "fixedHost",
+            "c",
+            "Y"
+          ],
+          [
+            "host",
+            "a",
+            "X"
+          ],
+          [
+            "host",
+            "b",
+            "X"
+          ],
+          [
+            "host",
+            "c",
+            "Y"
+          ]
+        ]
+      },
+      "movable_methods": [
+        "a",
+        "b"
+      ],
+      "complete_assignment_table": [
+        {
+          "state": "XX",
+          "host": {
+            "c": "Y",
+            "a": "X",
+            "b": "X"
+          },
+          "score": 2,
+          "violations": [
+            [
+              "w4",
+              "a",
+              "c"
+            ],
+            [
+              "w4",
+              "b",
+              "c"
+            ]
+          ],
+          "by_constraint": {
+            "w3": 0,
+            "w4": 2
+          }
+        },
+        {
+          "state": "XY",
+          "host": {
+            "c": "Y",
+            "a": "X",
+            "b": "Y"
+          },
+          "score": 3,
+          "violations": [
+            [
+              "w4",
+              "a",
+              "b"
+            ],
+            [
+              "w4",
+              "a",
+              "c"
+            ],
+            [
+              "w4",
+              "b",
+              "a"
+            ]
+          ],
+          "by_constraint": {
+            "w3": 0,
+            "w4": 3
+          }
+        },
+        {
+          "state": "YX",
+          "host": {
+            "c": "Y",
+            "a": "Y",
+            "b": "X"
+          },
+          "score": 3,
+          "violations": [
+            [
+              "w4",
+              "a",
+              "b"
+            ],
+            [
+              "w4",
+              "b",
+              "a"
+            ],
+            [
+              "w4",
+              "b",
+              "c"
+            ]
+          ],
+          "by_constraint": {
+            "w3": 0,
+            "w4": 3
+          }
+        },
+        {
+          "state": "YY",
+          "host": {
+            "c": "Y",
+            "a": "Y",
+            "b": "Y"
+          },
+          "score": 0,
+          "violations": [],
+          "by_constraint": {
+            "w3": 0,
+            "w4": 0
+          }
+        }
+      ],
+      "all_one_step_predictions": [
+        {
+          "from": "XX",
+          "to": "YX",
+          "move": [
+            "a",
+            "Y"
+          ],
+          "predicted_delta": 1,
+          "whole_reevaluation_delta": 1,
+          "hard_valid": true
+        },
+        {
+          "from": "XX",
+          "to": "XY",
+          "move": [
+            "b",
+            "Y"
+          ],
+          "predicted_delta": 1,
+          "whole_reevaluation_delta": 1,
+          "hard_valid": true
+        },
+        {
+          "from": "XY",
+          "to": "YY",
+          "move": [
+            "a",
+            "Y"
+          ],
+          "predicted_delta": -3,
+          "whole_reevaluation_delta": -3,
+          "hard_valid": true
+        },
+        {
+          "from": "XY",
+          "to": "XX",
+          "move": [
+            "b",
+            "X"
+          ],
+          "predicted_delta": -1,
+          "whole_reevaluation_delta": -1,
+          "hard_valid": true
+        },
+        {
+          "from": "YX",
+          "to": "XX",
+          "move": [
+            "a",
+            "X"
+          ],
+          "predicted_delta": -1,
+          "whole_reevaluation_delta": -1,
+          "hard_valid": true
+        },
+        {
+          "from": "YX",
+          "to": "YY",
+          "move": [
+            "b",
+            "Y"
+          ],
+          "predicted_delta": -3,
+          "whole_reevaluation_delta": -3,
+          "hard_valid": true
+        },
+        {
+          "from": "YY",
+          "to": "XY",
+          "move": [
+            "a",
+            "X"
+          ],
+          "predicted_delta": 3,
+          "whole_reevaluation_delta": 3,
+          "hard_valid": true
+        },
+        {
+          "from": "YY",
+          "to": "YX",
+          "move": [
+            "b",
+            "X"
+          ],
+          "predicted_delta": 3,
+          "whole_reevaluation_delta": 3,
+          "hard_valid": true
+        }
+      ],
+      "endpoint_space_equals_reachable_space": true,
+      "maximum_constructed_path_length": 2,
+      "strict_greedy": {
+        "score": 2,
+        "host": {
+          "a": "X",
+          "b": "X",
+          "c": "Y"
+        },
+        "path": [
+          {
+            "state": "XX",
+            "host": {
+              "a": "X",
+              "b": "X",
+              "c": "Y"
+            },
+            "score": 2
+          }
+        ],
+        "meter": {
+          "whole_score_calls": 1,
+          "whole_truth_tests": 10,
+          "move_scores": 2,
+          "local_truth_tests": 28
+        }
+      },
+      "bounded_initial_worsening": {
+        "score": 0,
+        "host": {
+          "a": "Y",
+          "b": "Y",
+          "c": "Y"
+        },
+        "path": [
+          {
+            "state": "XX",
+            "host": {
+              "a": "X",
+              "b": "X",
+              "c": "Y"
+            },
+            "score": 2
+          },
+          {
+            "state": "YX",
+            "host": {
+              "a": "Y",
+              "b": "X",
+              "c": "Y"
+            },
+            "score": 3,
+            "move": [
+              "a",
+              "Y"
+            ],
+            "delta": 1
+          },
+          {
+            "state": "YY",
+            "host": {
+              "a": "Y",
+              "b": "Y",
+              "c": "Y"
+            },
+            "score": 0,
+            "move": [
+              "b",
+              "Y"
+            ],
+            "delta": -3
+          }
+        ],
+        "branches_including_baseline": 3,
+        "meter": {
+          "whole_score_calls": 3,
+          "whole_truth_tests": 30,
+          "move_scores": 12,
+          "local_truth_tests": 168
+        },
+        "meaning": "Try each one-step departure from the greedy terminal, then strict descent; retain best including baseline."
+      },
+      "finite_global_control": {
+        "score": 0,
+        "host": {
+          "c": "Y",
+          "a": "Y",
+          "b": "Y"
+        },
+        "all_optimal_states": [
+          "YY"
+        ],
+        "path_with_same_rule": [
+          {
+            "state": "XX",
+            "host": {
+              "a": "X",
+              "b": "X",
+              "c": "Y"
+            },
+            "score": 2
+          },
+          {
+            "state": "YX",
+            "host": {
+              "a": "Y",
+              "b": "X",
+              "c": "Y"
+            },
+            "score": 3,
+            "move": [
+              "a",
+              "Y"
+            ],
+            "delta": 1
+          },
+          {
+            "state": "YY",
+            "host": {
+              "a": "Y",
+              "b": "Y",
+              "c": "Y"
+            },
+            "score": 0,
+            "move": [
+              "b",
+              "Y"
+            ],
+            "delta": -3
+          }
+        ],
+        "meter": {
+          "whole_score_calls": 4,
+          "whole_truth_tests": 40
+        },
+        "complete_for": "All 4 assignments to the declared fixed classes respecting fixedHost."
+      }
+    },
+    {
+      "variant": "changed_dependency",
+      "graph": {
+        "nodes": {
+          "X": "Class",
+          "Y": "Class",
+          "a": "Method",
+          "b": "Method",
+          "c": "Method"
+        },
+        "edges": [
+          [
+            "dep",
+            "a",
+            "b"
+          ],
+          [
+            "dep",
+            "b",
+            "a"
+          ],
+          [
+            "dep",
+            "b",
+            "c"
+          ],
+          [
+            "fixedHost",
+            "c",
+            "Y"
+          ],
+          [
+            "host",
+            "a",
+            "X"
+          ],
+          [
+            "host",
+            "b",
+            "X"
+          ],
+          [
+            "host",
+            "c",
+            "Y"
+          ]
+        ]
+      },
+      "movable_methods": [
+        "a",
+        "b"
+      ],
+      "complete_assignment_table": [
+        {
+          "state": "XX",
+          "host": {
+            "c": "Y",
+            "a": "X",
+            "b": "X"
+          },
+          "score": 1,
+          "violations": [
+            [
+              "w4",
+              "b",
+              "c"
+            ]
+          ],
+          "by_constraint": {
+            "w3": 0,
+            "w4": 1
+          }
+        },
+        {
+          "state": "XY",
+          "host": {
+            "c": "Y",
+            "a": "X",
+            "b": "Y"
+          },
+          "score": 2,
+          "violations": [
+            [
+              "w4",
+              "a",
+              "b"
+            ],
+            [
+              "w4",
+              "b",
+              "a"
+            ]
+          ],
+          "by_constraint": {
+            "w3": 0,
+            "w4": 2
+          }
+        },
+        {
+          "state": "YX",
+          "host": {
+            "c": "Y",
+            "a": "Y",
+            "b": "X"
+          },
+          "score": 5,
+          "violations": [
+            [
+              "w3",
+              "a",
+              "c"
+            ],
+            [
+              "w3",
+              "c",
+              "a"
+            ],
+            [
+              "w4",
+              "a",
+              "b"
+            ],
+            [
+              "w4",
+              "b",
+              "a"
+            ],
+            [
+              "w4",
+              "b",
+              "c"
+            ]
+          ],
+          "by_constraint": {
+            "w3": 2,
+            "w4": 3
+          }
+        },
+        {
+          "state": "YY",
+          "host": {
+            "c": "Y",
+            "a": "Y",
+            "b": "Y"
+          },
+          "score": 2,
+          "violations": [
+            [
+              "w3",
+              "a",
+              "c"
+            ],
+            [
+              "w3",
+              "c",
+              "a"
+            ]
+          ],
+          "by_constraint": {
+            "w3": 2,
+            "w4": 0
+          }
+        }
+      ],
+      "all_one_step_predictions": [
+        {
+          "from": "XX",
+          "to": "YX",
+          "move": [
+            "a",
+            "Y"
+          ],
+          "predicted_delta": 4,
+          "whole_reevaluation_delta": 4,
+          "hard_valid": true
+        },
+        {
+          "from": "XX",
+          "to": "XY",
+          "move": [
+            "b",
+            "Y"
+          ],
+          "predicted_delta": 1,
+          "whole_reevaluation_delta": 1,
+          "hard_valid": true
+        },
+        {
+          "from": "XY",
+          "to": "YY",
+          "move": [
+            "a",
+            "Y"
+          ],
+          "predicted_delta": 0,
+          "whole_reevaluation_delta": 0,
+          "hard_valid": true
+        },
+        {
+          "from": "XY",
+          "to": "XX",
+          "move": [
+            "b",
+            "X"
+          ],
+          "predicted_delta": -1,
+          "whole_reevaluation_delta": -1,
+          "hard_valid": true
+        },
+        {
+          "from": "YX",
+          "to": "XX",
+          "move": [
+            "a",
+            "X"
+          ],
+          "predicted_delta": -4,
+          "whole_reevaluation_delta": -4,
+          "hard_valid": true
+        },
+        {
+          "from": "YX",
+          "to": "YY",
+          "move": [
+            "b",
+            "Y"
+          ],
+          "predicted_delta": -3,
+          "whole_reevaluation_delta": -3,
+          "hard_valid": true
+        },
+        {
+          "from": "YY",
+          "to": "XY",
+          "move": [
+            "a",
+            "X"
+          ],
+          "predicted_delta": 0,
+          "whole_reevaluation_delta": 0,
+          "hard_valid": true
+        },
+        {
+          "from": "YY",
+          "to": "YX",
+          "move": [
+            "b",
+            "X"
+          ],
+          "predicted_delta": 3,
+          "whole_reevaluation_delta": 3,
+          "hard_valid": true
+        }
+      ],
+      "endpoint_space_equals_reachable_space": true,
+      "maximum_constructed_path_length": 2,
+      "strict_greedy": {
+        "score": 1,
+        "host": {
+          "a": "X",
+          "b": "X",
+          "c": "Y"
+        },
+        "path": [
+          {
+            "state": "XX",
+            "host": {
+              "a": "X",
+              "b": "X",
+              "c": "Y"
+            },
+            "score": 1
+          }
+        ],
+        "meter": {
+          "whole_score_calls": 1,
+          "whole_truth_tests": 9,
+          "move_scores": 2,
+          "local_truth_tests": 26
+        }
+      },
+      "bounded_initial_worsening": {
+        "score": 1,
+        "host": {
+          "a": "X",
+          "b": "X",
+          "c": "Y"
+        },
+        "path": [
+          {
+            "state": "XX",
+            "host": {
+              "a": "X",
+              "b": "X",
+              "c": "Y"
+            },
+            "score": 1
+          }
+        ],
+        "branches_including_baseline": 3,
+        "meter": {
+          "whole_score_calls": 3,
+          "whole_truth_tests": 27,
+          "move_scores": 12,
+          "local_truth_tests": 156
+        },
+        "meaning": "Try each one-step departure from the greedy terminal, then strict descent; retain best including baseline."
+      },
+      "finite_global_control": {
+        "score": 1,
+        "host": {
+          "c": "Y",
+          "a": "X",
+          "b": "X"
+        },
+        "all_optimal_states": [
+          "XX"
+        ],
+        "path_with_same_rule": [
+          {
+            "state": "XX",
+            "host": {
+              "a": "X",
+              "b": "X",
+              "c": "Y"
+            },
+            "score": 1
+          }
+        ],
+        "meter": {
+          "whole_score_calls": 4,
+          "whole_truth_tests": 36
+        },
+        "complete_for": "All 4 assignments to the declared fixed classes respecting fixedHost."
+      }
+    },
+    {
+      "variant": "relaxed_anchor",
+      "graph": {
+        "nodes": {
+          "X": "Class",
+          "Y": "Class",
+          "a": "Method",
+          "b": "Method",
+          "c": "Method"
+        },
+        "edges": [
+          [
+            "dep",
+            "a",
+            "b"
+          ],
+          [
+            "dep",
+            "a",
+            "c"
+          ],
+          [
+            "dep",
+            "b",
+            "a"
+          ],
+          [
+            "dep",
+            "b",
+            "c"
+          ],
+          [
+            "host",
+            "a",
+            "X"
+          ],
+          [
+            "host",
+            "b",
+            "X"
+          ],
+          [
+            "host",
+            "c",
+            "Y"
+          ]
+        ]
+      },
+      "movable_methods": [
+        "a",
+        "b",
+        "c"
+      ],
+      "complete_assignment_table": [
+        {
+          "state": "XXX",
+          "host": {
+            "a": "X",
+            "b": "X",
+            "c": "X"
+          },
+          "score": 0,
+          "violations": [],
+          "by_constraint": {
+            "w3": 0,
+            "w4": 0
+          }
+        },
+        {
+          "state": "XXY",
+          "host": {
+            "a": "X",
+            "b": "X",
+            "c": "Y"
+          },
+          "score": 2,
+          "violations": [
+            [
+              "w4",
+              "a",
+              "c"
+            ],
+            [
+              "w4",
+              "b",
+              "c"
+            ]
+          ],
+          "by_constraint": {
+            "w3": 0,
+            "w4": 2
+          }
+        },
+        {
+          "state": "XYX",
+          "host": {
+            "a": "X",
+            "b": "Y",
+            "c": "X"
+          },
+          "score": 3,
+          "violations": [
+            [
+              "w4",
+              "a",
+              "b"
+            ],
+            [
+              "w4",
+              "b",
+              "a"
+            ],
+            [
+              "w4",
+              "b",
+              "c"
+            ]
+          ],
+          "by_constraint": {
+            "w3": 0,
+            "w4": 3
+          }
+        },
+        {
+          "state": "XYY",
+          "host": {
+            "a": "X",
+            "b": "Y",
+            "c": "Y"
+          },
+          "score": 3,
+          "violations": [
+            [
+              "w4",
+              "a",
+              "b"
+            ],
+            [
+              "w4",
+              "a",
+              "c"
+            ],
+            [
+              "w4",
+              "b",
+              "a"
+            ]
+          ],
+          "by_constraint": {
+            "w3": 0,
+            "w4": 3
+          }
+        },
+        {
+          "state": "YXX",
+          "host": {
+            "a": "Y",
+            "b": "X",
+            "c": "X"
+          },
+          "score": 3,
+          "violations": [
+            [
+              "w4",
+              "a",
+              "b"
+            ],
+            [
+              "w4",
+              "a",
+              "c"
+            ],
+            [
+              "w4",
+              "b",
+              "a"
+            ]
+          ],
+          "by_constraint": {
+            "w3": 0,
+            "w4": 3
+          }
+        },
+        {
+          "state": "YXY",
+          "host": {
+            "a": "Y",
+            "b": "X",
+            "c": "Y"
+          },
+          "score": 3,
+          "violations": [
+            [
+              "w4",
+              "a",
+              "b"
+            ],
+            [
+              "w4",
+              "b",
+              "a"
+            ],
+            [
+              "w4",
+              "b",
+              "c"
+            ]
+          ],
+          "by_constraint": {
+            "w3": 0,
+            "w4": 3
+          }
+        },
+        {
+          "state": "YYX",
+          "host": {
+            "a": "Y",
+            "b": "Y",
+            "c": "X"
+          },
+          "score": 2,
+          "violations": [
+            [
+              "w4",
+              "a",
+              "c"
+            ],
+            [
+              "w4",
+              "b",
+              "c"
+            ]
+          ],
+          "by_constraint": {
+            "w3": 0,
+            "w4": 2
+          }
+        },
+        {
+          "state": "YYY",
+          "host": {
+            "a": "Y",
+            "b": "Y",
+            "c": "Y"
+          },
+          "score": 0,
+          "violations": [],
+          "by_constraint": {
+            "w3": 0,
+            "w4": 0
+          }
+        }
+      ],
+      "all_one_step_predictions": [
+        {
+          "from": "XXX",
+          "to": "YXX",
+          "move": [
+            "a",
+            "Y"
+          ],
+          "predicted_delta": 3,
+          "whole_reevaluation_delta": 3,
+          "hard_valid": true
+        },
+        {
+          "from": "XXX",
+          "to": "XYX",
+          "move": [
+            "b",
+            "Y"
+          ],
+          "predicted_delta": 3,
+          "whole_reevaluation_delta": 3,
+          "hard_valid": true
+        },
+        {
+          "from": "XXX",
+          "to": "XXY",
+          "move": [
+            "c",
+            "Y"
+          ],
+          "predicted_delta": 2,
+          "whole_reevaluation_delta": 2,
+          "hard_valid": true
+        },
+        {
+          "from": "XXY",
+          "to": "YXY",
+          "move": [
+            "a",
+            "Y"
+          ],
+          "predicted_delta": 1,
+          "whole_reevaluation_delta": 1,
+          "hard_valid": true
+        },
+        {
+          "from": "XXY",
+          "to": "XYY",
+          "move": [
+            "b",
+            "Y"
+          ],
+          "predicted_delta": 1,
+          "whole_reevaluation_delta": 1,
+          "hard_valid": true
+        },
+        {
+          "from": "XXY",
+          "to": "XXX",
+          "move": [
+            "c",
+            "X"
+          ],
+          "predicted_delta": -2,
+          "whole_reevaluation_delta": -2,
+          "hard_valid": true
+        },
+        {
+          "from": "XYX",
+          "to": "YYX",
+          "move": [
+            "a",
+            "Y"
+          ],
+          "predicted_delta": -1,
+          "whole_reevaluation_delta": -1,
+          "hard_valid": true
+        },
+        {
+          "from": "XYX",
+          "to": "XXX",
+          "move": [
+            "b",
+            "X"
+          ],
+          "predicted_delta": -3,
+          "whole_reevaluation_delta": -3,
+          "hard_valid": true
+        },
+        {
+          "from": "XYX",
+          "to": "XYY",
+          "move": [
+            "c",
+            "Y"
+          ],
+          "predicted_delta": 0,
+          "whole_reevaluation_delta": 0,
+          "hard_valid": true
+        },
+        {
+          "from": "XYY",
+          "to": "YYY",
+          "move": [
+            "a",
+            "Y"
+          ],
+          "predicted_delta": -3,
+          "whole_reevaluation_delta": -3,
+          "hard_valid": true
+        },
+        {
+          "from": "XYY",
+          "to": "XXY",
+          "move": [
+            "b",
+            "X"
+          ],
+          "predicted_delta": -1,
+          "whole_reevaluation_delta": -1,
+          "hard_valid": true
+        },
+        {
+          "from": "XYY",
+          "to": "XYX",
+          "move": [
+            "c",
+            "X"
+          ],
+          "predicted_delta": 0,
+          "whole_reevaluation_delta": 0,
+          "hard_valid": true
+        },
+        {
+          "from": "YXX",
+          "to": "XXX",
+          "move": [
+            "a",
+            "X"
+          ],
+          "predicted_delta": -3,
+          "whole_reevaluation_delta": -3,
+          "hard_valid": true
+        },
+        {
+          "from": "YXX",
+          "to": "YYX",
+          "move": [
+            "b",
+            "Y"
+          ],
+          "predicted_delta": -1,
+          "whole_reevaluation_delta": -1,
+          "hard_valid": true
+        },
+        {
+          "from": "YXX",
+          "to": "YXY",
+          "move": [
+            "c",
+            "Y"
+          ],
+          "predicted_delta": 0,
+          "whole_reevaluation_delta": 0,
+          "hard_valid": true
+        },
+        {
+          "from": "YXY",
+          "to": "XXY",
+          "move": [
+            "a",
+            "X"
+          ],
+          "predicted_delta": -1,
+          "whole_reevaluation_delta": -1,
+          "hard_valid": true
+        },
+        {
+          "from": "YXY",
+          "to": "YYY",
+          "move": [
+            "b",
+            "Y"
+          ],
+          "predicted_delta": -3,
+          "whole_reevaluation_delta": -3,
+          "hard_valid": true
+        },
+        {
+          "from": "YXY",
+          "to": "YXX",
+          "move": [
+            "c",
+            "X"
+          ],
+          "predicted_delta": 0,
+          "whole_reevaluation_delta": 0,
+          "hard_valid": true
+        },
+        {
+          "from": "YYX",
+          "to": "XYX",
+          "move": [
+            "a",
+            "X"
+          ],
+          "predicted_delta": 1,
+          "whole_reevaluation_delta": 1,
+          "hard_valid": true
+        },
+        {
+          "from": "YYX",
+          "to": "YXX",
+          "move": [
+            "b",
+            "X"
+          ],
+          "predicted_delta": 1,
+          "whole_reevaluation_delta": 1,
+          "hard_valid": true
+        },
+        {
+          "from": "YYX",
+          "to": "YYY",
+          "move": [
+            "c",
+            "Y"
+          ],
+          "predicted_delta": -2,
+          "whole_reevaluation_delta": -2,
+          "hard_valid": true
+        },
+        {
+          "from": "YYY",
+          "to": "XYY",
+          "move": [
+            "a",
+            "X"
+          ],
+          "predicted_delta": 3,
+          "whole_reevaluation_delta": 3,
+          "hard_valid": true
+        },
+        {
+          "from": "YYY",
+          "to": "YXY",
+          "move": [
+            "b",
+            "X"
+          ],
+          "predicted_delta": 3,
+          "whole_reevaluation_delta": 3,
+          "hard_valid": true
+        },
+        {
+          "from": "YYY",
+          "to": "YYX",
+          "move": [
+            "c",
+            "X"
+          ],
+          "predicted_delta": 2,
+          "whole_reevaluation_delta": 2,
+          "hard_valid": true
+        }
+      ],
+      "endpoint_space_equals_reachable_space": true,
+      "maximum_constructed_path_length": 3,
+      "strict_greedy": {
+        "score": 0,
+        "host": {
+          "a": "X",
+          "b": "X",
+          "c": "X"
+        },
+        "path": [
+          {
+            "state": "XXY",
+            "host": {
+              "a": "X",
+              "b": "X",
+              "c": "Y"
+            },
+            "score": 2
+          },
+          {
+            "state": "XXX",
+            "host": {
+              "a": "X",
+              "b": "X",
+              "c": "X"
+            },
+            "score": 0,
+            "move": [
+              "c",
+              "X"
+            ],
+            "delta": -2
+          }
+        ],
+        "meter": {
+          "whole_score_calls": 1,
+          "whole_truth_tests": 10,
+          "move_scores": 6,
+          "local_truth_tests": 80
+        }
+      },
+      "bounded_initial_worsening": {
+        "score": 0,
+        "host": {
+          "a": "X",
+          "b": "X",
+          "c": "X"
+        },
+        "path": [
+          {
+            "state": "XXY",
+            "host": {
+              "a": "X",
+              "b": "X",
+              "c": "Y"
+            },
+            "score": 2
+          },
+          {
+            "state": "XXX",
+            "host": {
+              "a": "X",
+              "b": "X",
+              "c": "X"
+            },
+            "score": 0,
+            "move": [
+              "c",
+              "X"
+            ],
+            "delta": -2
+          }
+        ],
+        "branches_including_baseline": 4,
+        "meter": {
+          "whole_score_calls": 4,
+          "whole_truth_tests": 40,
+          "move_scores": 27,
+          "local_truth_tests": 360
+        },
+        "meaning": "Try each one-step departure from the greedy terminal, then strict descent; retain best including baseline."
+      },
+      "finite_global_control": {
+        "score": 0,
+        "host": {
+          "a": "X",
+          "b": "X",
+          "c": "X"
+        },
+        "all_optimal_states": [
+          "XXX",
+          "YYY"
+        ],
+        "path_with_same_rule": [
+          {
+            "state": "XXY",
+            "host": {
+              "a": "X",
+              "b": "X",
+              "c": "Y"
+            },
+            "score": 2
+          },
+          {
+            "state": "XXX",
+            "host": {
+              "a": "X",
+              "b": "X",
+              "c": "X"
+            },
+            "score": 0,
+            "move": [
+              "c",
+              "X"
+            ],
+            "delta": -2
+          }
+        ],
+        "meter": {
+          "whole_score_calls": 8,
+          "whole_truth_tests": 80
+        },
+        "complete_for": "All 8 assignments to the declared fixed classes respecting fixedHost."
+      }
+    }
+  ],
+  "checked_states": 16,
+  "checked_one_step_deltas": 40,
+  "mismatched_deltas": 0,
+  "limits": [
+    "Restricted original typed graph example, not a general graph engine or the source implementation.",
+    "Operation counts exclude indexing/build/maintenance costs and are not measured runtime or memory.",
+    "A bounded escape succeeds here without a general global-optimality guarantee.",
+    "Finite exhaustive optimality is relative to the supplied graph, hard constraints, moves and objective.",
+    "No GIPS/Gurobi installation, published benchmark reproduction or external-quality claim."
+  ]
+}

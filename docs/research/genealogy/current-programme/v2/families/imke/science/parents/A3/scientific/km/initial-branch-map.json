@@ -1,0 +1,17 @@
+{
+  "created": "2026-12-06",
+  "stage": "BEFORE_EXTERNAL_SEARCH",
+  "role": "A3 contributing Knowledge Management investigator; not independent reviewer or S",
+  "question": "How does experience become usable capability for a changed receiver and task, and how can retention, articulation, practice and renewal construct better solutions?",
+  "branches": [
+    {"id":"KM-B01","name":"Memory and bearer distinctions","question":"Where does organizational memory reside, and when is retained information usable rather than inert or constraining?","routes":["Walsh and Ungson 1991", "organizational learning and memory criticism"],"rivals":["memory as repository","distributed retention and enactment"]},
+    {"id":"KM-B02","name":"Tacit, explicit, knowing and knowledge creation","question":"What can articulation transmit, and which claims of tacit-to-explicit conversion survive criticism?","routes":["Polanyi", "Nonaka 1994", "Tsoukas", "Gourlay", "Cook and Brown"],"rivals":["SECI conversion","knowing in practice","generative complementarity"]},
+    {"id":"KM-B03","name":"Codification and practice/expertise routes","question":"When should reusable content, direct contact, shared practice or combinations carry knowledge?","routes":["Hansen Nohria Tierney", "Brown and Duguid", "Wegner", "transactive memory"],"rivals":["central codification","personalization","community and expertise-location"]},
+    {"id":"KM-B04","name":"Transfer, absorption and reuse","question":"What distinguishes retrieval or correct recall from appropriate action, and why does apparently similar transfer fail?","routes":["Cohen and Levinthal", "Szulanski", "Markus"],"rivals":["motivation-only barriers","causal ambiguity/recipient capacity/context"]},
+    {"id":"KM-B05","name":"Learning, exploration and creative recombination","question":"How can experience improve already adequate solutions without trapping search in inherited routines?","routes":["Argyris and Schon", "March 1991", "Hargadon and Sutton"],"rivals":["repeated exploitation","exploration","technology brokering and analogy"]},
+    {"id":"KM-B06","name":"Forgetting, unlearning and revision","question":"When is retention harmful, what can be retired, and how is a valid old result preserved while current guidance changes?","routes":["Hedberg", "de Holan and Phillips", "Tsang and Zahra", "recent unlearning evidence"],"rivals":["unconditional retention","intentional retirement","loss of capability"]},
+    {"id":"KM-B07","name":"Human/AI boundary and contemporary frontier","question":"What do current workplace AI and agent-memory studies actually establish about knowledge transfer, learning and cost?","routes":["Brynjolfsson Li Raymond 2025", "primary 2024-2026 agent-memory benchmarks and negative transfer"],"rivals":["average assistance gain","heterogeneity and reliance","external memory vs weight learning vs human capability"]},
+    {"id":"KM-B08","name":"Internal composition, constructive comparison and burden","question":"Under a common changed-task setting, when do capture, discrimination, receiving and revision jointly improve action, and when does a cheap handoff suffice?","routes":["cross-branch primary evidence", "explicit analytical counterexamples"],"rivals":["stored-correctness implies useful transfer","conditional experience","unnecessary capture overhead"]}
+  ],
+  "status":"All branches initially NOT_YET_INVESTIGATED; final branch record will retain actual searches, inspected evidence, changed findings and stopping judgments."
+}

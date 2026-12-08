@@ -1,0 +1,32 @@
+[
+  {
+    "date": "2026-12-06",
+    "engine": "system2",
+    "queries": [
+      "Nash Segoufin Vianu Views and queries determinacy and rewriting 2010 pdf",
+      "Formal concept analysis attribute exploration counterexample information retrieval database query implications",
+      "database repairs model based diagnosis hitting sets inconsistency provenance primary paper"
+    ],
+    "question": "Determine closest established mechanisms for answer-preserving projections, retrieval-mediated counterexamples and database/diagnosis repair connections.",
+    "outcome": [
+      "S12-SRC-01",
+      "S12-SRC-02",
+      "S12-SRC-03",
+      "S12-SRC-04"
+    ]
+  },
+  {
+    "date": "2026-12-06",
+    "engine": "system1",
+    "query": "\"Verifiable Knowledge Expansion through Retrieval-Grounded Formal Concept Analysis\" arxiv",
+    "recency_days": 365,
+    "question": "Verify time-sensitive newly discovered retrieval/FCA primary identity and limit novelty claim.",
+    "outcome": [
+      "S12-SRC-04"
+    ],
+    "access_failures": [
+      "https://arxiv.org/html/2607.01773v1",
+      "https://arxiv.org/abs/2607.01773"
+    ]
+  }
+]

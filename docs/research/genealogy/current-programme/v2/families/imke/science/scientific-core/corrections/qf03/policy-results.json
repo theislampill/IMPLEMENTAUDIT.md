@@ -1,0 +1,789 @@
+{
+  "schema": "IMKE-S-QF03-policy-receiving-v2",
+  "evidence_class": "NEW_S_FINITE_ANALYTICAL_RECEIVING_OF_INHERITED_A3_VALUES",
+  "versions": {
+    "W100": {
+      "n": 100,
+      "maximum_expected_misses": {
+        "exact": "2",
+        "decimal": 2.0
+      },
+      "rows": {
+        "uniform_fast": {
+          "policy_id": "uniform_fast",
+          "total_time": {
+            "exact": "100",
+            "decimal": 100.0
+          },
+          "expected_misses": {
+            "exact": "49/10",
+            "decimal": 4.9
+          },
+          "expected_miss_rate": {
+            "exact": "49/1000",
+            "decimal": 0.049
+          },
+          "time_ok": true,
+          "expected_miss_rate_ok": false,
+          "feasible": false
+        },
+        "uniform_careful": {
+          "policy_id": "uniform_careful",
+          "total_time": {
+            "exact": "800",
+            "decimal": 800.0
+          },
+          "expected_misses": {
+            "exact": "29/100",
+            "decimal": 0.29
+          },
+          "expected_miss_rate": {
+            "exact": "29/10000",
+            "decimal": 0.0029
+          },
+          "time_ok": false,
+          "expected_miss_rate_ok": true,
+          "feasible": false
+        },
+        "typed_routing": {
+          "policy_id": "typed_routing",
+          "total_time": {
+            "exact": "255",
+            "decimal": 255.0
+          },
+          "expected_misses": {
+            "exact": "11/10",
+            "decimal": 1.1
+          },
+          "expected_miss_rate": {
+            "exact": "11/1000",
+            "decimal": 0.011
+          },
+          "time_ok": true,
+          "expected_miss_rate_ok": true,
+          "feasible": true
+        }
+      },
+      "feasible": [
+        "typed_routing"
+      ],
+      "cost_minimal_within_three": [
+        "typed_routing"
+      ],
+      "minimum_cost": {
+        "exact": "255",
+        "decimal": 255.0
+      },
+      "context": {
+        "uniform_fast": [
+          "time_ok"
+        ],
+        "uniform_careful": [
+          "expected_miss_rate_ok"
+        ],
+        "typed_routing": [
+          "expected_miss_rate_ok",
+          "time_ok"
+        ]
+      },
+      "closure_answers": [
+        {
+          "seed": [],
+          "closure": [],
+          "extent": [
+            "typed_routing",
+            "uniform_careful",
+            "uniform_fast"
+          ]
+        },
+        {
+          "seed": [
+            "time_ok"
+          ],
+          "closure": [
+            "time_ok"
+          ],
+          "extent": [
+            "typed_routing",
+            "uniform_fast"
+          ]
+        },
+        {
+          "seed": [
+            "expected_miss_rate_ok"
+          ],
+          "closure": [
+            "expected_miss_rate_ok"
+          ],
+          "extent": [
+            "typed_routing",
+            "uniform_careful"
+          ]
+        },
+        {
+          "seed": [
+            "expected_miss_rate_ok",
+            "time_ok"
+          ],
+          "closure": [
+            "expected_miss_rate_ok",
+            "time_ok"
+          ],
+          "extent": [
+            "typed_routing"
+          ]
+        }
+      ]
+    },
+    "W10": {
+      "n": 10,
+      "maximum_expected_misses": {
+        "exact": "1/5",
+        "decimal": 0.2
+      },
+      "rows": {
+        "uniform_fast": {
+          "policy_id": "uniform_fast",
+          "total_time": {
+            "exact": "10",
+            "decimal": 10.0
+          },
+          "expected_misses": {
+            "exact": "49/100",
+            "decimal": 0.49
+          },
+          "expected_miss_rate": {
+            "exact": "49/1000",
+            "decimal": 0.049
+          },
+          "time_ok": true,
+          "expected_miss_rate_ok": false,
+          "feasible": false
+        },
+        "uniform_careful": {
+          "policy_id": "uniform_careful",
+          "total_time": {
+            "exact": "80",
+            "decimal": 80.0
+          },
+          "expected_misses": {
+            "exact": "29/1000",
+            "decimal": 0.029
+          },
+          "expected_miss_rate": {
+            "exact": "29/10000",
+            "decimal": 0.0029
+          },
+          "time_ok": true,
+          "expected_miss_rate_ok": true,
+          "feasible": true
+        },
+        "typed_routing": {
+          "policy_id": "typed_routing",
+          "total_time": {
+            "exact": "84",
+            "decimal": 84.0
+          },
+          "expected_misses": {
+            "exact": "11/100",
+            "decimal": 0.11
+          },
+          "expected_miss_rate": {
+            "exact": "11/1000",
+            "decimal": 0.011
+          },
+          "time_ok": true,
+          "expected_miss_rate_ok": true,
+          "feasible": true
+        }
+      },
+      "feasible": [
+        "uniform_careful",
+        "typed_routing"
+      ],
+      "cost_minimal_within_three": [
+        "uniform_careful"
+      ],
+      "minimum_cost": {
+        "exact": "80",
+        "decimal": 80.0
+      },
+      "context": {
+        "uniform_fast": [
+          "time_ok"
+        ],
+        "uniform_careful": [
+          "expected_miss_rate_ok",
+          "time_ok"
+        ],
+        "typed_routing": [
+          "expected_miss_rate_ok",
+          "time_ok"
+        ]
+      },
+      "closure_answers": [
+        {
+          "seed": [],
+          "closure": [
+            "time_ok"
+          ],
+          "extent": [
+            "typed_routing",
+            "uniform_careful",
+            "uniform_fast"
+          ]
+        },
+        {
+          "seed": [
+            "time_ok"
+          ],
+          "closure": [
+            "time_ok"
+          ],
+          "extent": [
+            "typed_routing",
+            "uniform_careful",
+            "uniform_fast"
+          ]
+        },
+        {
+          "seed": [
+            "expected_miss_rate_ok"
+          ],
+          "closure": [
+            "expected_miss_rate_ok",
+            "time_ok"
+          ],
+          "extent": [
+            "typed_routing",
+            "uniform_careful"
+          ]
+        },
+        {
+          "seed": [
+            "expected_miss_rate_ok",
+            "time_ok"
+          ],
+          "closure": [
+            "expected_miss_rate_ok",
+            "time_ok"
+          ],
+          "extent": [
+            "typed_routing",
+            "uniform_careful"
+          ]
+        }
+      ]
+    }
+  },
+  "source_value_receipts": [
+    {
+      "version": "W100",
+      "policy": "uniform_fast",
+      "field": "total_time",
+      "source_value": 100.0,
+      "agrees": true
+    },
+    {
+      "version": "W100",
+      "policy": "uniform_fast",
+      "field": "expected_misses",
+      "source_value": 4.9,
+      "agrees": true
+    },
+    {
+      "version": "W100",
+      "policy": "uniform_careful",
+      "field": "total_time",
+      "source_value": 800.0,
+      "agrees": true
+    },
+    {
+      "version": "W100",
+      "policy": "uniform_careful",
+      "field": "expected_misses",
+      "source_value": 0.29000000000000004,
+      "agrees": true
+    },
+    {
+      "version": "W100",
+      "policy": "typed_routing",
+      "field": "total_time",
+      "source_value": 255.0,
+      "agrees": true
+    },
+    {
+      "version": "W100",
+      "policy": "typed_routing",
+      "field": "expected_misses",
+      "source_value": 1.1,
+      "agrees": true
+    }
+  ],
+  "FCA-01": {
+    "intent": [
+      "time_ok",
+      "expected_miss_rate_ok"
+    ],
+    "W100_extent": [
+      "typed_routing"
+    ],
+    "W10_extent": [
+      "typed_routing",
+      "uniform_careful"
+    ]
+  },
+  "FCA-02": {
+    "initial_example_universe": [
+      "typed_routing"
+    ],
+    "intended_universe": [
+      "uniform_fast",
+      "uniform_careful",
+      "typed_routing"
+    ],
+    "candidate_implication": {
+      "antecedent": [
+        "time_ok"
+      ],
+      "consequent": [
+        "expected_miss_rate_ok"
+      ]
+    },
+    "status_before": "unaccepted candidate from incomplete example context",
+    "actual_source_counterexamples": [
+      "uniform_fast"
+    ],
+    "status_after": "refuted in supplied full finite universe",
+    "no_new_oracle_observation": true
+  },
+  "FCA-04": {
+    "coarse_time_scale_closed_preimages": [
+      [
+        "typed_routing",
+        "uniform_careful",
+        "uniform_fast"
+      ],
+      [
+        "typed_routing",
+        "uniform_fast"
+      ]
+    ],
+    "continuous_on_declared_context": true,
+    "lost_distinction": {
+      "attributes": [
+        "time_ok"
+      ],
+      "fibers": {
+        "(True,)": [
+          "uniform_fast",
+          "typed_routing"
+        ],
+        "(False,)": [
+          "uniform_careful"
+        ]
+      },
+      "lost_distinctions": [
+        [
+          "uniform_fast",
+          "typed_routing"
+        ]
+      ],
+      "adequate_for_feasible": false
+    },
+    "refined_scale": {
+      "attributes": [
+        "time_ok",
+        "expected_miss_rate_ok"
+      ],
+      "fibers": {
+        "(True, False)": [
+          "uniform_fast"
+        ],
+        "(False, True)": [
+          "uniform_careful"
+        ],
+        "(True, True)": [
+          "typed_routing"
+        ]
+      },
+      "lost_distinctions": [],
+      "adequate_for_feasible": true
+    },
+    "scope": "Crisp predicates of stipulated expected values; no fuzzy truth or event probability grade."
+  },
+  "FCA-05": {
+    "all_subsets_of_two_predicates": {
+      "empty": {
+        "attributes": [],
+        "fibers": {
+          "()": [
+            "uniform_fast",
+            "uniform_careful",
+            "typed_routing"
+          ]
+        },
+        "lost_distinctions": [
+          [
+            "uniform_fast",
+            "uniform_careful",
+            "typed_routing"
+          ]
+        ],
+        "adequate_for_feasible": false
+      },
+      "time_ok": {
+        "attributes": [
+          "time_ok"
+        ],
+        "fibers": {
+          "(True,)": [
+            "uniform_fast",
+            "typed_routing"
+          ],
+          "(False,)": [
+            "uniform_careful"
+          ]
+        },
+        "lost_distinctions": [
+          [
+            "uniform_fast",
+            "typed_routing"
+          ]
+        ],
+        "adequate_for_feasible": false
+      },
+      "expected_miss_rate_ok": {
+        "attributes": [
+          "expected_miss_rate_ok"
+        ],
+        "fibers": {
+          "(False,)": [
+            "uniform_fast"
+          ],
+          "(True,)": [
+            "uniform_careful",
+            "typed_routing"
+          ]
+        },
+        "lost_distinctions": [
+          [
+            "uniform_careful",
+            "typed_routing"
+          ]
+        ],
+        "adequate_for_feasible": false
+      },
+      "time_ok+expected_miss_rate_ok": {
+        "attributes": [
+          "time_ok",
+          "expected_miss_rate_ok"
+        ],
+        "fibers": {
+          "(True, False)": [
+            "uniform_fast"
+          ],
+          "(False, True)": [
+            "uniform_careful"
+          ],
+          "(True, True)": [
+            "typed_routing"
+          ]
+        },
+        "lost_distinctions": [],
+        "adequate_for_feasible": true
+      }
+    },
+    "minimal_adequate_subset_within_dictionary": [
+      "time_ok",
+      "expected_miss_rate_ok"
+    ],
+    "alternative": "Store the derived feasibility bit or scan three rows; no total cost advantage of the two-attribute representation."
+  },
+  "MDE-05": {
+    "design_variable": "policy_id",
+    "domain": [
+      "uniform_fast",
+      "uniform_careful",
+      "typed_routing"
+    ],
+    "interpretation": "Identity on three inherited policy configurations",
+    "feasible_candidates": {
+      "W100": [
+        "typed_routing"
+      ],
+      "W10": [
+        "uniform_careful",
+        "typed_routing"
+      ]
+    },
+    "cost_minimal": {
+      "W100": [
+        "typed_routing"
+      ],
+      "W10": [
+        "uniform_careful"
+      ]
+    },
+    "not_a_new_routing_policy_or_learned_generator": true
+  },
+  "DIA-P07": {
+    "new_S_question": "Choose a policy before the workload identity is revealed, or buy a perfect workload observation.",
+    "information_order": "Policy commitment precedes workload revelation in this new S question; source type labels remain available to every policy when processing occurs.",
+    "feasibility_only_common_policy": [
+      "typed_routing"
+    ],
+    "cost_minimal_policy_requires_distinction": true,
+    "processing_saving_if_W10": {
+      "exact": "4",
+      "decimal": 4.0
+    },
+    "processing_saving_if_W100": 0,
+    "conditional_formula": "p=P(W10); expected processing saving=4*p; net saving=4*p-c; strictly beneficial iff c<4*p.",
+    "formula_scope": "Comparison against fixed common-feasible no-query R on retained H={W100,W10}; c>=0. It is the optimal displayed-policy value comparison when both workloads remain live (for example 0<p<1).",
+    "degenerate_prior_boundary": "If a trusted p=1 or p=0 removes the other workload from the task denominator, its best policy can be chosen without inquiry; perfect information then has zero processing value. Recompute the no-query comparator, not 4*p.",
+    "independent_unknowns": [
+      "p or nonprobabilistic preference profile",
+      "full query cost c in the same resource units",
+      "query availability/reliability",
+      "any extra setup, maintenance or correction burden"
+    ],
+    "ordinal_result": "No positive-cost perfect query gives a strictly lower processing-plus-query cost in every possible workload; W100 has zero processing saving.",
+    "not_an_observed_query_or_measured_saving": true
+  },
+  "CMP-01": {
+    "attributes": [
+      "time_ok"
+    ],
+    "fibers": {
+      "(True,)": [
+        "uniform_fast",
+        "typed_routing"
+      ],
+      "(False,)": [
+        "uniform_careful"
+      ]
+    },
+    "lost_distinctions": [
+      [
+        "uniform_fast",
+        "typed_routing"
+      ]
+    ],
+    "adequate_for_feasible": false
+  },
+  "CMP-02": {
+    "H": [
+      "W100",
+      "W10"
+    ],
+    "policy_identity": [
+      "uniform_fast",
+      "uniform_careful",
+      "typed_routing"
+    ],
+    "complete_feasible_menus": {
+      "W100": [
+        "typed_routing"
+      ],
+      "W10": [
+        "typed_routing",
+        "uniform_careful"
+      ]
+    },
+    "complete_cost_optimal_menus": {
+      "W100": [
+        "typed_routing"
+      ],
+      "W10": [
+        "uniform_careful"
+      ]
+    },
+    "common_feasible": [
+      "typed_routing"
+    ],
+    "common_cost_optimal": [],
+    "S_N07_received_support_cover": {
+      "feasible": {
+        "action_supports": {
+          "uniform_fast": [],
+          "uniform_careful": [
+            "W10"
+          ],
+          "typed_routing": [
+            "W10",
+            "W100"
+          ]
+        },
+        "minimum_support_cover_size": 1,
+        "minimum_covers": [
+          [
+            "typed_routing"
+          ]
+        ],
+        "encoding_premise": "Label/choice must be available from actual encoder observations; state-informed two-label encoding is not possible from an undistinguished workload alone."
+      },
+      "cost_minimal_within_three": {
+        "action_supports": {
+          "uniform_fast": [],
+          "uniform_careful": [
+            "W10"
+          ],
+          "typed_routing": [
+            "W100"
+          ]
+        },
+        "minimum_support_cover_size": 2,
+        "minimum_covers": [
+          [
+            "typed_routing",
+            "uniform_careful"
+          ]
+        ],
+        "encoding_premise": "Label/choice must be available from actual encoder observations; state-informed two-label encoding is not possible from an undistinguished workload alone."
+      }
+    },
+    "menu_scope": "Three explicitly named parameterized policies only; not all conceivable policies."
+  },
+  "CMP-03": {
+    "task": "Return feasible and cost-minimal named policies for each supplied workload",
+    "composed_feasible": {
+      "W100": [
+        "typed_routing"
+      ],
+      "W10": [
+        "typed_routing",
+        "uniform_careful"
+      ]
+    },
+    "direct_feasible": {
+      "W100": [
+        "typed_routing"
+      ],
+      "W10": [
+        "typed_routing",
+        "uniform_careful"
+      ]
+    },
+    "same_information": true,
+    "composed_cost_minimal": {
+      "W100": [
+        "typed_routing"
+      ],
+      "W10": [
+        "uniform_careful"
+      ]
+    },
+    "direct_cost_minimal": {
+      "W100": [
+        "typed_routing"
+      ],
+      "W10": [
+        "uniform_careful"
+      ]
+    },
+    "equal_output": true,
+    "direct_row_count": 6,
+    "extra_composition_benefit": "UNMEASURED",
+    "necessity_result": "The lattice/basis/generator stack is unnecessary for this finite output task; no general performance ranking."
+  },
+  "CMP-04": {
+    "common_assignment_W100": "typed_routing",
+    "all_requirements": [
+      "time <= 300",
+      "expected_misses / n <= .02"
+    ],
+    "separate_uniform_witnesses_do_not_jointly_suffice": true,
+    "uniform_fast": {
+      "policy_id": "uniform_fast",
+      "total_time": {
+        "exact": "100",
+        "decimal": 100.0
+      },
+      "expected_misses": {
+        "exact": "49/10",
+        "decimal": 4.9
+      },
+      "expected_miss_rate": {
+        "exact": "49/1000",
+        "decimal": 0.049
+      },
+      "time_ok": true,
+      "expected_miss_rate_ok": false,
+      "feasible": false
+    },
+    "uniform_careful": {
+      "policy_id": "uniform_careful",
+      "total_time": {
+        "exact": "800",
+        "decimal": 800.0
+      },
+      "expected_misses": {
+        "exact": "29/100",
+        "decimal": 0.29
+      },
+      "expected_miss_rate": {
+        "exact": "29/10000",
+        "decimal": 0.0029
+      },
+      "time_ok": false,
+      "expected_miss_rate_ok": true,
+      "feasible": false
+    },
+    "joint_witness": {
+      "policy_id": "typed_routing",
+      "total_time": {
+        "exact": "255",
+        "decimal": 255.0
+      },
+      "expected_misses": {
+        "exact": "11/10",
+        "decimal": 1.1
+      },
+      "expected_miss_rate": {
+        "exact": "11/1000",
+        "decimal": 0.011
+      },
+      "time_ok": true,
+      "expected_miss_rate_ok": true,
+      "feasible": true
+    }
+  },
+  "CMP-06": {
+    "version_transition": "modeled receiving tasks W100 -> W10",
+    "changed_binary_incidence": [
+      {
+        "policy": "uniform_careful",
+        "attribute": "time_ok",
+        "before": false,
+        "after": true
+      }
+    ],
+    "changed_closure_answers": [
+      {
+        "seed": [],
+        "before": [],
+        "after": [
+          "time_ok"
+        ]
+      },
+      {
+        "seed": [
+          "expected_miss_rate_ok"
+        ],
+        "before": [
+          "expected_miss_rate_ok"
+        ],
+        "after": [
+          "expected_miss_rate_ok",
+          "time_ok"
+        ]
+      }
+    ],
+    "feasibility_of_routing": "true -> true",
+    "cost_minimal_named_policy": "typed_routing -> uniform_careful",
+    "full_recompute_alternative": "Recompute four subset closures or scan the three current rows.",
+    "coverage": "All six binary cells and all four subset closures were compared; no empirical transition or learned semantic revision."
+  },
+  "ceiling": "Exact finite conditional model; expected misses are not per-run safety guarantees. No actual classification, field cost, query acquisition, autonomous learning or general scientific novelty is established."
+}

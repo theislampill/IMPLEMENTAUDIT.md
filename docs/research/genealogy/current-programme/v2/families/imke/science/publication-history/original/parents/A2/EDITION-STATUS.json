@@ -1,0 +1,22 @@
+{
+  "edition_id": "IMKE-A2-PUBLIC-CANDIDATE-20261206-v4",
+  "author_subject_id": "IMKE-A2-AUTHOR-20261206-v4",
+  "status": "UNPUBLISHED_BOUNDED_V4_AUTHOR_CANDIDATE_AFFECTED_RECEIVING_PENDING",
+  "predecessor_functions_completed": 2,
+  "current_core_terminal_positive_judgments": 0,
+  "first_function": "V3_COMPLETED_V4_AFFECTED_TERMINAL_RECEIVING_PENDING",
+  "existing_distinct_adversarial_function": "V3_COMPLETED_V4_AFFECTED_TERMINAL_RECEIVING_PENDING",
+  "fresh_replacement_review_required": false,
+  "same_final_core_required": true,
+  "qualified_for_S": false,
+  "publication_or_native_execution_are_S_prerequisites": false,
+  "public_fidelity_source_safety": "AFFECTED_V4_RECEIVING_PENDING_PRIOR_SCOPES_RETAINED",
+  "publication_authorized": false,
+  "destination_delivery": "NOT_PERFORMED",
+  "native_implementation_authorized": false,
+  "native_implementation_performed": false,
+  "public_manifest": "PUBLIC-MANIFEST.json",
+  "current_findings": "data/convergence-dispositions.json",
+  "three_deliveries": "data/three-delivery-handback.json",
+  "scientific_scope": "Accepted earlier science preserved; twelve FCA/formal-action receiving operations, separate reverse calculations and bounded precision/public repairs."
+}

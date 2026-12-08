@@ -1,0 +1,710 @@
+{
+  "schema": "IMKE-A2-GRAPH-COMPOSITE-RECEIVING-RESULTS-1",
+  "status": "PASS",
+  "author_role": "Focused author scientific receiving, not independent terminal review",
+  "source_subject": "IMKE-A2-AUTHOR-20261206-v2",
+  "source_core_manifest_sha256": "57afab7ae35d3f3ed38a74e8e2e7cc69ca41fb885a6d24f1a39d2ebc38bd5812",
+  "source_receipts": [
+    {
+      "subject_id": "IMKE-A2-AUTHOR-20261206-v2",
+      "path": "data/registry.json",
+      "sha256": "add847013cf4186a37287e6a8dbc58e6c4c81b4ee7082fc5fb8efc5f4d145fe9"
+    },
+    {
+      "subject_id": "IMKE-A2-AUTHOR-20261206-v2",
+      "path": "data/receiving-contracts.json",
+      "sha256": "80716d21422edac16ccbcfdc72ac8ea356ca876f7887b62fce77dadf65ef0934"
+    },
+    {
+      "subject_id": "IMKE-A2-AUTHOR-20261206-v2",
+      "path": "experiments/receiving_operations/results.json",
+      "sha256": "f18d01e74c5d7f9e808d8cdee1310e741ed060f9e37eaf76c1bb694018af54b1"
+    },
+    {
+      "subject_id": "IMKE-A2-AUTHOR-20261206-v2",
+      "path": "experiments/graph_repair/results.json",
+      "sha256": "d191e403423398136513eb351328ea096fd0b2cce275367c73652a48342ac388"
+    },
+    {
+      "subject_id": "IMKE-A2-AUTHOR-20261206-v2",
+      "path": "experiments/fca_basis/results.json",
+      "sha256": "7354057767ac0480ab2474c10aba4d7557c3ffd2a48eb7bf638c18df1bec5dae"
+    },
+    {
+      "subject_id": "IMKE-A2-AUTHOR-20261206-v2",
+      "path": "data/relations.json",
+      "sha256": "2f97dd0fbbc1259592dbd3b6359f86c2355dcca4526c84d97d3a022c6ee2796b"
+    },
+    {
+      "subject_id": "IMKE-A2-AUTHOR-20261206-v2",
+      "path": "reports/02-MDE-and-Graph-Transformation.md",
+      "sha256": "343c7df2a8ac4ee0c19564003c666d07ef18917f96e8653bb4c23b8753bf13f9"
+    },
+    {
+      "subject_id": "IMKE-A2-AUTHOR-20261206-v2",
+      "path": "reports/12-Receiving-Operations.md",
+      "sha256": "b2de325bc02754df3367019256af82def7306f4a379e012ad9f5eea485936bfb"
+    }
+  ],
+  "CMP01_receiving": {
+    "GR-CMP-V3-01": {
+      "source": "GTS-01",
+      "operation": "Receive actual GX→GY application as H; ask the already supplied D-membership question under HasHost.",
+      "factorization": {
+        "H": [
+          "GX",
+          "GY"
+        ],
+        "pi": {
+          "GX": true,
+          "GY": true
+        },
+        "q": {
+          "GX": true,
+          "GY": false
+        },
+        "factors": false,
+        "lost_pairs": [
+          {
+            "left": "GX",
+            "right": "GY",
+            "representation": true,
+            "left_answer": true,
+            "right_answer": false
+          }
+        ]
+      }
+    },
+    "GR-CMP-V3-02": {
+      "source": "GTS-02",
+      "operation": "Receive the existing two matches and inspect rZ after rY: GX enables rZ, GY does not.",
+      "native_residual_check": {
+        "rY_at_GX": "GY",
+        "rZ_at_GX_enabled": true,
+        "rZ_at_GY_enabled": false
+      },
+      "factorization": {
+        "H": [
+          "GX",
+          "GY"
+        ],
+        "pi": {
+          "GX": true,
+          "GY": true
+        },
+        "q": {
+          "GX": true,
+          "GY": false
+        },
+        "factors": false,
+        "lost_pairs": [
+          {
+            "left": "GX",
+            "right": "GY",
+            "representation": true,
+            "left_answer": true,
+            "right_answer": false
+          }
+        ]
+      }
+    },
+    "GR-CMP-V3-03": {
+      "source": "GTS-03",
+      "operation": "Receive the distinct irreducible endpoints GY/GZ; test exact endpoint-host answer under HasHost.",
+      "factorization": {
+        "H": [
+          "GY",
+          "GZ"
+        ],
+        "pi": {
+          "GY": true,
+          "GZ": true
+        },
+        "q": {
+          "GY": "y",
+          "GZ": "z"
+        },
+        "factors": false,
+        "lost_pairs": [
+          {
+            "left": "GY",
+            "right": "GZ",
+            "representation": true,
+            "left_answer": "y",
+            "right_answer": "z"
+          }
+        ]
+      },
+      "retained_endpoint_refinement": {
+        "H": [
+          "GY",
+          "GZ"
+        ],
+        "pi": {
+          "GY": true,
+          "GZ": false
+        },
+        "q": {
+          "GY": "y",
+          "GZ": "z"
+        },
+        "factors": true,
+        "lost_pairs": []
+      }
+    },
+    "GR-CMP-V3-04": {
+      "source": "GTS-04",
+      "operation": "Receive closure-failure witness GX→GY for D={GX}; test domain membership under HasHost.",
+      "selected_domain": [
+        "GX"
+      ],
+      "closure_failure": {
+        "source": "GX",
+        "target": "GY",
+        "source_in_D": true,
+        "target_in_D": false
+      },
+      "factorization": {
+        "H": [
+          "GX",
+          "GY"
+        ],
+        "pi": {
+          "GX": true,
+          "GY": true
+        },
+        "q": {
+          "GX": true,
+          "GY": false
+        },
+        "factors": false,
+        "lost_pairs": [
+          {
+            "left": "GX",
+            "right": "GY",
+            "representation": true,
+            "left_answer": true,
+            "right_answer": false
+          }
+        ]
+      },
+      "retained_domain_refinement": {
+        "H": [
+          "GX",
+          "GY"
+        ],
+        "pi": {
+          "GX": true,
+          "GY": false
+        },
+        "q": {
+          "GX": true,
+          "GY": false
+        },
+        "factors": true,
+        "lost_pairs": []
+      }
+    },
+    "GR-CMP-V3-05": {
+      "source": "GTS-05",
+      "operation": "Receive the hard-admissible state carrier/flag; test the existing ScoreZero goal.",
+      "factorization": {
+        "H": [
+          "XX",
+          "XY",
+          "YX",
+          "YY"
+        ],
+        "pi": {
+          "XX": true,
+          "XY": true,
+          "YX": true,
+          "YY": true
+        },
+        "q": {
+          "XX": false,
+          "XY": false,
+          "YX": false,
+          "YY": true
+        },
+        "factors": false,
+        "lost_pairs": [
+          {
+            "left": "XX",
+            "right": "YY",
+            "representation": true,
+            "left_answer": false,
+            "right_answer": true
+          },
+          {
+            "left": "XY",
+            "right": "YY",
+            "representation": true,
+            "left_answer": false,
+            "right_answer": true
+          },
+          {
+            "left": "YX",
+            "right": "YY",
+            "representation": true,
+            "left_answer": false,
+            "right_answer": true
+          }
+        ]
+      },
+      "boundary": "The hard-validity abstraction does not preserve the soft goal. It remains a correct hard-validity answer."
+    },
+    "GR-CMP-V3-06": {
+      "source": "GTS-06",
+      "operation": "Receive actual violation values as q on the hard-valid carrier; separately assess score representation for exact endpoint and ScoreZero questions.",
+      "factorization": {
+        "H": [
+          "XX",
+          "XY",
+          "YX",
+          "YY"
+        ],
+        "pi": {
+          "XX": true,
+          "XY": true,
+          "YX": true,
+          "YY": true
+        },
+        "q": {
+          "XX": 2,
+          "XY": 3,
+          "YX": 3,
+          "YY": 0
+        },
+        "factors": false,
+        "lost_pairs": [
+          {
+            "left": "XX",
+            "right": "XY",
+            "representation": true,
+            "left_answer": 2,
+            "right_answer": 3
+          },
+          {
+            "left": "XX",
+            "right": "YX",
+            "representation": true,
+            "left_answer": 2,
+            "right_answer": 3
+          },
+          {
+            "left": "XX",
+            "right": "YY",
+            "representation": true,
+            "left_answer": 2,
+            "right_answer": 0
+          },
+          {
+            "left": "XY",
+            "right": "YY",
+            "representation": true,
+            "left_answer": 3,
+            "right_answer": 0
+          },
+          {
+            "left": "YX",
+            "right": "YY",
+            "representation": true,
+            "left_answer": 3,
+            "right_answer": 0
+          }
+        ]
+      },
+      "score_for_exact_endpoint": {
+        "H": [
+          "XX",
+          "XY",
+          "YX",
+          "YY"
+        ],
+        "pi": {
+          "XX": 2,
+          "XY": 3,
+          "YX": 3,
+          "YY": 0
+        },
+        "q": {
+          "XX": [
+            "X",
+            "X"
+          ],
+          "XY": [
+            "X",
+            "Y"
+          ],
+          "YX": [
+            "Y",
+            "X"
+          ],
+          "YY": [
+            "Y",
+            "Y"
+          ]
+        },
+        "factors": false,
+        "lost_pairs": [
+          {
+            "left": "XY",
+            "right": "YX",
+            "representation": 3,
+            "left_answer": [
+              "X",
+              "Y"
+            ],
+            "right_answer": [
+              "Y",
+              "X"
+            ]
+          }
+        ]
+      },
+      "score_for_zero_goal": {
+        "H": [
+          "XX",
+          "XY",
+          "YX",
+          "YY"
+        ],
+        "pi": {
+          "XX": 2,
+          "XY": 3,
+          "YX": 3,
+          "YY": 0
+        },
+        "q": {
+          "XX": false,
+          "XY": false,
+          "YX": false,
+          "YY": true
+        },
+        "factors": true,
+        "lost_pairs": []
+      },
+      "boundary": "Equal scores preserve ScoreZero but not endpoint identity. Neither test supplies a legal move or proves general strategy optimality.",
+      "score_for_one_step_zero_move": {
+        "H": [
+          "XX",
+          "XY",
+          "YX",
+          "YY"
+        ],
+        "pi": {
+          "XX": 2,
+          "XY": 3,
+          "YX": 3,
+          "YY": 0
+        },
+        "q": {
+          "XX": [],
+          "XY": [
+            [
+              "moveMethod",
+              "a",
+              "X",
+              "Y"
+            ]
+          ],
+          "YX": [
+            [
+              "moveMethod",
+              "b",
+              "X",
+              "Y"
+            ]
+          ],
+          "YY": []
+        },
+        "factors": false,
+        "lost_pairs": [
+          {
+            "left": "XY",
+            "right": "YX",
+            "representation": 3,
+            "left_answer": [
+              [
+                "moveMethod",
+                "a",
+                "X",
+                "Y"
+              ]
+            ],
+            "right_answer": [
+              [
+                "moveMethod",
+                "b",
+                "X",
+                "Y"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "GR-CMP-V3-07": {
+      "source": "GTS-07",
+      "evidence_mode": "ANALYTICAL_PARTIAL_RECEIVING_NOT_FINITE_TGG_EXECUTION",
+      "source_type": "Source←correspondence→target, integrated language and graph modifications",
+      "carrier": "Any supplied nonempty admitted language L of typed triples (S,C,T), with the exact identity/equality convention fixed.",
+      "pi": "piS(S,C,T)=S",
+      "q": "qT(S,C,T)=T",
+      "derived_condition": "For every z,z' in L, piS(z)=piS(z') implies qT(z)=qT(z'). Equivalently, the S-to-T projection of L is functional.",
+      "necessity": "A reduced target decoder applied to equal source components must return equal targets.",
+      "sufficiency": "If every source fiber has one target, define the reduced target decoder on piS(L) by that target; the condition makes the choice independent of the representative.",
+      "actual_consequence": "The typed-triple framework supplies exact positional maps and turns source-only target reconstruction into a precise functionality obligation. Correspondence variation alone is harmless to this q when T is unchanged.",
+      "particular_language_functionality": "UNKNOWN_NO_PARTICULAR_LANGUAGE_VERDICT_COMPUTED",
+      "remaining": [
+        "A supplied admitted L and its nonempty scope for a particular test",
+        "Chosen equality/task semantics and data availability",
+        "Any actual functionality proof or lost triple pair",
+        "Original generated-rule determinism, purity, tightness, policy and proof-access limits remain separate"
+      ],
+      "reverse": "The same criterion is an information-retention/policy obligation for source-only reconstruction, not a generated synchronization or inverse-law certificate."
+    }
+  },
+  "CMP02_dependency": {
+    "profile": "FORMAL_LEGAL_STEP: acceptable means a supplied ground rule/match preserves the declared hard conditions and is an allowed one-step application on this exact modeled state.",
+    "action_identity": "rule ID, persistent method ID, old host ID, target host ID; no merging by scalar score or by action label alone",
+    "fork_menus": {
+      "GX": [
+        [
+          "rY",
+          "m",
+          "x",
+          "y"
+        ],
+        [
+          "rZ",
+          "m",
+          "x",
+          "z"
+        ]
+      ],
+      "GY": [],
+      "GZ": []
+    },
+    "fork_endpoint_common": {
+      "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+      "H": [
+        "GY",
+        "GZ"
+      ],
+      "menus": {
+        "GY": [],
+        "GZ": []
+      },
+      "common": []
+    },
+    "fork_source_result_common": {
+      "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+      "H": [
+        "GX",
+        "GY"
+      ],
+      "menus": {
+        "GX": [
+          [
+            "rY",
+            "m",
+            "x",
+            "y"
+          ],
+          [
+            "rZ",
+            "m",
+            "x",
+            "z"
+          ]
+        ],
+        "GY": []
+      },
+      "common": []
+    },
+    "repair_domain_common": {
+      "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+      "H": [
+        "XX",
+        "XY"
+      ],
+      "menus": {
+        "XX": [
+          [
+            "moveMethod",
+            "a",
+            "X",
+            "Y"
+          ],
+          [
+            "moveMethod",
+            "b",
+            "X",
+            "Y"
+          ]
+        ],
+        "XY": [
+          [
+            "moveMethod",
+            "a",
+            "X",
+            "Y"
+          ],
+          [
+            "moveMethod",
+            "b",
+            "Y",
+            "X"
+          ]
+        ]
+      },
+      "common": [
+        [
+          "moveMethod",
+          "a",
+          "X",
+          "Y"
+        ]
+      ]
+    },
+    "repair_equal_score_common": {
+      "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+      "H": [
+        "XY",
+        "YX"
+      ],
+      "menus": {
+        "XY": [
+          [
+            "moveMethod",
+            "a",
+            "X",
+            "Y"
+          ],
+          [
+            "moveMethod",
+            "b",
+            "Y",
+            "X"
+          ]
+        ],
+        "YX": [
+          [
+            "moveMethod",
+            "a",
+            "Y",
+            "X"
+          ],
+          [
+            "moveMethod",
+            "b",
+            "X",
+            "Y"
+          ]
+        ]
+      },
+      "common": []
+    },
+    "selected_action_receiving": [
+      {
+        "from": "XX",
+        "action": [
+          "moveMethod",
+          "a",
+          "X",
+          "Y"
+        ],
+        "to": "YX",
+        "hard_valid_before": true,
+        "hard_valid_after": true,
+        "delta": 1,
+        "leaves_selected_D": true
+      },
+      {
+        "from": "XY",
+        "action": [
+          "moveMethod",
+          "a",
+          "X",
+          "Y"
+        ],
+        "to": "YY",
+        "hard_valid_before": true,
+        "hard_valid_after": true,
+        "delta": -3,
+        "leaves_selected_D": true
+      }
+    ],
+    "separate_reverse_independence_check": {
+      "first_action": [
+        "moveMethod",
+        "a",
+        "X",
+        "Y"
+      ],
+      "independently_supplied_second_action": [
+        "moveMethod",
+        "b",
+        "X",
+        "Y"
+      ],
+      "a_then_b": "YY",
+      "b_then_a": "YY"
+    },
+    "separate_reverse_join_check": {
+      "left_leg_from_common_action": {
+        "from": "XY",
+        "action": [
+          "moveMethod",
+          "a",
+          "X",
+          "Y"
+        ],
+        "to": "YY"
+      },
+      "independently_supplied_right_leg": {
+        "from": "YX",
+        "action": [
+          "moveMethod",
+          "b",
+          "X",
+          "Y"
+        ],
+        "to": "YY"
+      },
+      "same_target": true,
+      "persistent_nodes": [
+        "X",
+        "Y",
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "known_empty_vs_absent": {
+      "known_empty_GY": [],
+      "missing_menu_control": {
+        "status": "INCOMPLETE_MISSING_MENU",
+        "H": [
+          "GX",
+          "GY"
+        ],
+        "missing_menus": [
+          "GY"
+        ],
+        "common": null
+      }
+    },
+    "limits": [
+      "No diagnosis Safe menu is imported or invented; weak AB remains outside this graph calculation",
+      "No external safety, authorization or universal improvement inference",
+      "No common immediate ground action does not imply no separate paths to a common endpoint",
+      "No TGG common-action identity/menu was supplied by the positional projection argument"
+    ]
+  },
+  "evidence_ceiling": "Exact new receiving of supplied finite outputs plus a separately labeled analytical typed-triple derivation. No prior suite rerun, benchmark, source-algorithm reproduction, native implementation or publication.",
+  "instrument_sha256": "eee99e11b0382e4496864fa03d56cf3bb61cfbe4ae3fb746f7b278a91ab86051",
+  "input_sha256": "3cb0ffb1f3468d2a9f82ffbdf661667bff3e22afe174a7c83bb63d36181dfde7"
+}

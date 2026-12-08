@@ -1,0 +1,317 @@
+{
+  "A": {
+    "sources": [
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "A"
+    ],
+    "conditions": {
+      "change_probability_p": 0,
+      "loss_basis": "version staleness",
+      "query": "exact",
+      "source_stable_between_query_and_action": true
+    },
+    "general_cost_formulas": {
+      "cache": "1 + 40p",
+      "fresh": "7",
+      "checked": "1.5 + (1-p)*1 + p*7 = 2.5 + 6p"
+    },
+    "expected_costs_in_units": {
+      "cache": 1,
+      "fresh": 7,
+      "checked": 2.5
+    },
+    "decision": "Cache is uniquely cheapest, at 1 unit.",
+    "reasoning": "With stipulated p=0, the cached result remains valid and incurs no staleness loss. Checking adds a 1.5-unit query to the 1-unit cache read. Fresh computation costs 7 units.",
+    "limit": "This result depends on the stipulated absence of relevant change. It does not establish that unconditional cache reuse is cheapest when p is positive or unknown."
+  },
+  "B": {
+    "sources": [
+      "K01",
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "B"
+    ],
+    "conditions": {
+      "change_probability_p": 0.25,
+      "loss_basis": "version staleness",
+      "query": "exact",
+      "source_stable_between_query_and_action": true
+    },
+    "calculations": {
+      "cache": "1 + 40*0.25 = 11",
+      "fresh": "7",
+      "checked": "1.5 + 0.75*1 + 0.25*7 = 4"
+    },
+    "expected_costs_in_units": {
+      "cache": 11,
+      "fresh": 7,
+      "checked": 4
+    },
+    "decision": "The checked policy is uniquely cheapest, at 4 units.",
+    "use_of_earlier_knowledge": "K01 establishes that reading a cache can cheaply return the correct result when its relevant source is unchanged. The new construction uses that source-valid result in its no-change branch: query on every use, reuse the cache only after an exact no-change report, and compute fresh after a change report. Source stability between query and action makes the branch condition applicable at the time of use. This extends the earlier conditional validity into a policy for changing sources; it does not repeat an unconditional recommendation to read the cache. Costs are recalculated using the new fresh cost of 7, rather than the earlier cost of 6.",
+    "limit": "Optimality is among the three stipulated policies under p=0.25, exact queries, the stated costs, and version-staleness loss. K01 alone supplies no optimality result under changed premises and supplies no empirical evidence about these new costs."
+  },
+  "C": {
+    "sources": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "C"
+    ],
+    "conditions": {
+      "change_probability_p": 0.9,
+      "loss_basis": "version staleness",
+      "query": "exact",
+      "source_stable_between_query_and_action": true
+    },
+    "calculations": {
+      "cache": "1 + 40*0.9 = 37",
+      "fresh": "7",
+      "checked": "1.5 + 0.1*1 + 0.9*7 = 7.9"
+    },
+    "expected_costs_in_units": {
+      "cache": 37,
+      "fresh": 7,
+      "checked": 7.9
+    },
+    "decision": "Fresh computation is uniquely cheapest, at 7 units.",
+    "reasoning": "The exact checked policy incurs no staleness loss, but it pays for a query on every use and computes fresh on 90% of uses. Its expected operational cost therefore exceeds computing fresh directly.",
+    "limit": "This is a cost comparison under the stated high change probability. It is not evidence that checking is inaccurate or that caching cannot be useful at lower change probabilities."
+  },
+  "D": {
+    "sources": [
+      "K02",
+      "K03",
+      "K04",
+      "K06",
+      "D"
+    ],
+    "conditions": {
+      "change_probability_p": 0.25,
+      "conditional_numerical_error_probability_q": 0.1,
+      "loss_basis": "numerical error",
+      "query": "exact detection of relevant change"
+    },
+    "calculations": {
+      "probability_cached_number_is_wrong": "p*q = 0.25*0.1 = 0.025",
+      "cache": "1 + 40*p*q = 1 + 40*0.025 = 2",
+      "fresh": "7",
+      "checked": "1.5 + 0.75*1 + 0.25*7 = 4"
+    },
+    "expected_costs_in_units": {
+      "cache": 2,
+      "fresh": 7,
+      "checked": 4
+    },
+    "decision": "Cache is uniquely cheapest in expected cost, at 2 units.",
+    "event_distinction": "Relevant change and numerical error are different events. A relevant change occurs with probability 0.25, but the cached number is wrong on only 10% of those changed cases, giving an unconditional numerical-error probability of 0.025. In the other 90% of changed cases the number is still correct. Under numerical-error loss those cases incur no 40-unit penalty, even though the cached version is old. The query detects relevant change, so the checked policy still recomputes on every changed case, including cases where the old number would have been correct.",
+    "limit": "Choosing cache minimizes the stipulated expected cost; it does not guarantee correctness on every use. The same p under version-staleness loss would yield a different cache cost, as in B."
+  },
+  "E": {
+    "sources": [
+      "K02",
+      "K03",
+      "K04",
+      "K06",
+      "E"
+    ],
+    "conditions": {
+      "change_probability_p": 0.25,
+      "q_uncertainty_set": "[0,1]",
+      "loss_basis": "numerical error",
+      "query": "exact detection of relevant change"
+    },
+    "expected_cost_functions_in_units": {
+      "cache": "1 + 10q",
+      "fresh": "7",
+      "checked": "4"
+    },
+    "derivation": "The probability of a wrong cached number is p*q=0.25q, so its expected loss is 40*0.25q=10q. Checking detects relevant change, not numerical inequality, so its cost stays 1.5+0.75*1+0.25*7=4 for every q.",
+    "optimal_decision_boundary": {
+      "threshold_q": 0.3,
+      "equation": "1 + 10q = 4, giving q=3/10",
+      "below_threshold": "For 0 <= q < 0.3, cache is uniquely cheapest.",
+      "at_threshold": "At q=0.3, cache and checked tie at 4 units; fresh costs 7.",
+      "above_threshold": "For 0.3 < q <= 1, checked is uniquely cheapest."
+    },
+    "other_pairwise_comparisons": "Checked always costs less than fresh, 4 versus 7. Cache and fresh cross at q=0.6, where both cost 7, but checked costs 4; this crossing does not change the optimal policy. Fresh is never optimal in this task.",
+    "missing_information": "Without q, an exact cache expected cost and a single expected-cost-optimal choice between cache and checked cannot be determined. Cache cost can be anywhere from 1 to 11. The unknown q must not be treated as zero, and no probability distribution over q is supplied.",
+    "conservative_fallback": {
+      "criterion": "Minimize the worst-case expected cost over q in [0,1], holding p=0.25, exact-query behavior, costs and the numerical-error loss fixed.",
+      "worst_case_expected_costs_in_units": {
+        "cache": 11,
+        "fresh": 7,
+        "checked": 4
+      },
+      "decision": "Choose checked under this minimax criterion.",
+      "distinction": "This is a stated response to uncertainty, not a claim that checked minimizes expected cost for every actual q. Cache is cheaper when the actual q is below 0.3."
+    },
+    "limit": "The data support conditional optimality and the explicitly defined minimax choice, but do not identify the actual value of q or how frequently different q values occur."
+  },
+  "F": {
+    "sources": [
+      "K02",
+      "K03",
+      "K04",
+      "K07",
+      "F"
+    ],
+    "conditions": {
+      "change_probability_p": 0.25,
+      "false_negative_probability_f_conditional_on_true_change": "[0,1], unknown",
+      "false_positive_probability": 0,
+      "loss_basis": "version staleness",
+      "source_stable_between_query_and_action": true
+    },
+    "branch_probabilities": {
+      "unchanged_cache_read_after_query": "0.75",
+      "changed_detected_fresh_computation_after_query": "0.25*(1-f)",
+      "changed_missed_stale_cache_read_after_query": "0.25*f"
+    },
+    "checked_cost_derivation": {
+      "branch_sum": "1.5 + 0.75*1 + 0.25*(1-f)*7 + 0.25*f*(1+40)",
+      "operational_cost": "4 - 1.5f",
+      "expected_staleness_loss": "10f",
+      "total": "4 + 8.5f"
+    },
+    "expected_cost_functions_in_units": {
+      "cache": "11",
+      "fresh": "7",
+      "checked": "4 + 8.5f"
+    },
+    "optimal_decision_boundary": {
+      "threshold_f_exact": "6/17",
+      "threshold_f_decimal": 0.35294117647058826,
+      "equation": "4 + 8.5f = 7, giving f=6/17",
+      "below_threshold": "For 0 <= f < 6/17, checked is uniquely cheapest.",
+      "at_threshold": "At f=6/17, checked and fresh tie at 7 units; cache costs 11.",
+      "above_threshold": "For 6/17 < f <= 1, fresh is uniquely cheapest."
+    },
+    "other_pairwise_comparisons": "Fresh always beats cache, 7 versus 11, so cache is never optimal. Checked and cache tie at f=14/17, at 11 units, but fresh costs 7; this is not an optimal-policy tie. Checked is cheaper than cache below 14/17 and more expensive above it.",
+    "endpoint_checks": {
+      "checked_cost_when_f_is_zero": 4,
+      "checked_cost_when_f_is_one": 12.5
+    },
+    "missing_information": "Without f, the checked policy has no identified single expected cost and no unique expected-cost-optimal choice between checked and fresh can be selected. Checked cost ranges from 4 to 12.5. An unknown false-negative rate is not a zero rate, and the supplied facts do not establish the detector accuracy.",
+    "conservative_fallback": {
+      "criterion": "Minimize the worst-case expected cost over f in [0,1], holding p=0.25, no false positives, the stated costs and version-staleness loss fixed.",
+      "worst_case_expected_costs_in_units": {
+        "cache": 11,
+        "fresh": 7,
+        "checked": 12.5
+      },
+      "decision": "Choose fresh under this minimax criterion.",
+      "distinction": "This conservative choice differs from the conditional expected-cost optimum: checked is cheaper if the actual f is below 6/17. The minimax choice does not assert that f is large."
+    },
+    "limit": "No better detector, additional observation, or probability distribution over f is supplied. Numerical coincidence does not remove the stipulated version-staleness penalty on a false negative."
+  },
+  "G": {
+    "sources": [
+      "K02",
+      "K03",
+      "K05",
+      "K08",
+      "G"
+    ],
+    "conditions": "Each comparable use repeats B: p=0.25, exact query, source stability through action, version-staleness loss, and per-use expected costs of 4 for checked and 7 for fresh. Preparation is a one-time 12, and maintenance is 6 total over the evaluated horizon.",
+    "total_expected_cost_formulas_in_units": {
+      "checked": "12 + 6 + 4N = 18 + 4N",
+      "fresh_baseline": "7N",
+      "fresh_minus_checked_saving": "7N - (18 + 4N) = 3N - 18"
+    },
+    "horizon_comparisons": [
+      {
+        "N": 3,
+        "checked_total": 30,
+        "fresh_total": 21,
+        "saving_from_checked": -9,
+        "decision": "Fresh is cheaper by 9 units."
+      },
+      {
+        "N": 10,
+        "checked_total": 58,
+        "fresh_total": 70,
+        "saving_from_checked": 12,
+        "decision": "Checked is cheaper by 12 units."
+      }
+    ],
+    "break_even": {
+      "equation": "18 + 4N = 7N",
+      "N": 6,
+      "checked_total": 42,
+      "fresh_total": 42,
+      "decision": "Tie at six uses; fresh is cheaper below six and checked is cheaper above six."
+    },
+    "first_integer_horizon_with_strict_saving": {
+      "N": 7,
+      "checked_total": 46,
+      "fresh_total": 49,
+      "saving_from_checked": 3
+    },
+    "burden_status": "The 12 preparation units and 6 total maintenance units are stipulated charges, not observed empirical maintenance or owner burden. The per-use query, read, computation and loss costs are also task stipulations, not measurements of actual tool or owner costs. The 6 maintenance units must not be charged per use.",
+    "limit": "This break-even calculation applies to the stated comparable-use model with the given total 18 added charge. It does not establish real-world savings, measured preparation effort, actual maintenance demands, or owner burden. Expected totals use linearity of expectation; independence between uses is not required if each use has the stipulated marginal expected cost."
+  },
+  "H": {
+    "sources": [
+      "K09",
+      "H"
+    ],
+    "loss_function": "Mean duration + 20 * fraction of durations strictly above 10",
+    "world_1": {
+      "X": {
+        "mean_calculation": "(9*2 + 22)/10 = 4",
+        "mean": 4,
+        "fraction_strictly_above_10": 0.1,
+        "tail_penalty": 2,
+        "loss": 6
+      },
+      "Y": {
+        "mean_calculation": "(10*5)/10 = 5",
+        "mean": 5,
+        "fraction_strictly_above_10": 0,
+        "tail_penalty": 0,
+        "loss": 5
+      },
+      "decision": "Y is uniquely preferred: loss 5 versus 6."
+    },
+    "world_2": {
+      "X": {
+        "mean_calculation": "(10*4)/10 = 4",
+        "mean": 4,
+        "fraction_strictly_above_10": 0,
+        "tail_penalty": 0,
+        "loss": 4
+      },
+      "Y": {
+        "mean_calculation": "(9*2 + 32)/10 = 5",
+        "mean": 5,
+        "fraction_strictly_above_10": 0.1,
+        "tail_penalty": 2,
+        "loss": 7
+      },
+      "decision": "X is uniquely preferred: loss 4 versus 7."
+    },
+    "means_only_summary": {
+      "summary_in_both_worlds": {
+        "X_mean": 4,
+        "Y_mean": 5
+      },
+      "supports_one_optimal_action_for_both_worlds": false,
+      "reasoning": "The summary is identical in the two worlds, while their unique optimal actions differ. Any action based only on that indistinguishable summary must therefore fail to be optimal in at least one world. Minimizing the reported means would choose X and would be wrong under the stated loss in world 1."
+    },
+    "sufficient_additional_distinction": "Retain the exceedance fraction for each alternative alongside its mean: (X=0.1,Y=0) in world 1 and (X=0,Y=0.1) in world 2. These values directly determine the losses. Given the supplied mapping from world to durations, the world identifier alone would also distinguish the two cases sufficiently.",
+    "graphics_vs_information_equivalent_table": {
+      "graphics_superiority_established": false,
+      "reasoning": "The example proves that omitting a decision-relevant statistic can make a summary insufficient. A table containing the same means and exceedance fractions contains the information needed for the same calculation. No human or model format-performance data are supplied, so the facts do not establish that graphics outperform an information-equivalent table, nor do they establish equal empirical performance.",
+      "unknown": "Any effect of display format on accuracy, speed, comprehension, or preference is unmeasured here."
+    },
+    "limit": "The mathematical insufficiency of means alone is a demonstrated negative result. A comparative format-performance effect is missing information. No probability over worlds is supplied to justify a separate ex ante expected-loss choice."
+  }
+}

@@ -1,0 +1,182 @@
+[
+  {
+    "id": "VIS-H01",
+    "source": "Bertin graphical semiology",
+    "target": "Mackinlay expressiveness/effectiveness",
+    "type": "DOCUMENTED_BORROWING",
+    "sources": [
+      "VIS-S01",
+      "VIS-S05"
+    ],
+    "qualification": "Mackinlay explicitly uses Bertin’s graphical-variable vocabulary; extension to automated relational presentation does not validate every original perceptual assertion."
+  },
+  {
+    "id": "VIS-H02",
+    "source": "Cleveland–McGill psychophysical tasks",
+    "target": "Mackinlay effectiveness criteria",
+    "type": "DOCUMENTED_BORROWING",
+    "sources": [
+      "VIS-S03",
+      "VIS-S05"
+    ],
+    "qualification": "Human quantitative extraction informs preference criteria, conditional on information and channel."
+  },
+  {
+    "id": "VIS-H03",
+    "source": "Cleveland–McGill experiments",
+    "target": "Heer–Bostock crowdsourced graphical perception",
+    "type": "REPLICATION_AND_EXTENSION",
+    "sources": [
+      "VIS-S03",
+      "VIS-S10"
+    ],
+    "qualification": "Different recruitment/instrument context; partial experimental continuity, not identical population."
+  },
+  {
+    "id": "VIS-H04",
+    "source": "Static graphic traditions",
+    "target": "Shneiderman interactive taxonomy",
+    "type": "DOCUMENTED_IMPORT_AND_EXTENSION",
+    "sources": [
+      "VIS-S01",
+      "VIS-S06"
+    ],
+    "qualification": "Static foundations acknowledged; interaction adds tasks beyond atemporal print."
+  },
+  {
+    "id": "VIS-H05",
+    "source": "Norman action stages",
+    "target": "Lam interaction-cost framework",
+    "type": "DOCUMENTED_IMPORT",
+    "sources": [
+      "VIS-S12"
+    ],
+    "qualification": "Lam explicitly adapts action stages and proposes goal-formation costs; HCI is adjacent ancestry, not an added commissioned discipline."
+  },
+  {
+    "id": "VIS-H06",
+    "source": "Visualization task taxonomies/nested model",
+    "target": "Brehmer–Munzner typology",
+    "type": "DOCUMENTED_REFINEMENT",
+    "sources": [
+      "VIS-S08",
+      "VIS-S09"
+    ],
+    "qualification": "Integrates ends, means and inputs/outputs; not a replacement for complete sensemaking theory."
+  },
+  {
+    "id": "VIS-H07",
+    "source": "Insight-oriented evaluation",
+    "target": "Rational-agent decision evaluation",
+    "type": "ANALYTICAL_COMPLEMENT_AND_TENSION",
+    "sources": [
+      "VIS-S13",
+      "VIS-S19"
+    ],
+    "qualification": "Different outcome claims; no documented universal succession or reduction of insight to payoff asserted."
+  },
+  {
+    "id": "VIS-H08",
+    "source": "Graphical rhetoric",
+    "target": "Uncertainty-omission study",
+    "type": "DOCUMENTED_APPLICATION",
+    "sources": [
+      "VIS-S17",
+      "VIS-S16"
+    ],
+    "qualification": "Communicative practice reframes omission as partly rhetorical; same author means dependence."
+  },
+  {
+    "id": "VIS-H09",
+    "source": "Bertin sign-system framing",
+    "target": "Natural-language semantic model",
+    "type": "DOCUMENTED_REINTERPRETATION",
+    "sources": [
+      "VIS-S01",
+      "VIS-S20"
+    ],
+    "qualification": "The later authors explicitly revisit semiotic ancestry while treating language as coequal; not evidence of identical epistemology."
+  },
+  {
+    "id": "VIS-H10",
+    "source": "Task typology and semantic content",
+    "target": "Screen-reader exploratory design",
+    "type": "DOCUMENTED_ADAPTATION",
+    "sources": [
+      "VIS-S09",
+      "VIS-S20",
+      "VIS-S21"
+    ],
+    "qualification": "Search categories adapted because screen-reader navigation is sequential; borrowed framework changed at receiving."
+  },
+  {
+    "id": "VIS-H11",
+    "source": "Human deceptive-visualization studies",
+    "target": "VLM paired-deception benchmarks",
+    "type": "DOCUMENTED_TRANSFER_OF_STUDY_DESIGN",
+    "sources": [
+      "VIS-S18",
+      "VIS-S23",
+      "VIS-S24"
+    ],
+    "qualification": "Borrowed distortions/questions do not transfer effect sizes or human mechanisms."
+  },
+  {
+    "id": "VIS-H12",
+    "source": "2025 VisDeception",
+    "target": "2026 same-team paired metric/mitigation study",
+    "type": "SHARED_RESEARCH_PROGRAMME",
+    "sources": [
+      "VIS-S23",
+      "VIS-S24"
+    ],
+    "qualification": "Same team and ChartQA ancestry recorded; precise corpus/version identity not independently verified."
+  },
+  {
+    "id": "VIS-H13",
+    "source": "Larkin–Simon external computation and prior accessible navigation",
+    "target": "Benthic congruent hypergraph navigation",
+    "type": "DOCUMENTED_BORROWING_AND_CONSTRUCTIVE_COMPOSITION",
+    "sources": [
+      "VIS-S04",
+      "VIS-S21",
+      "VIS-S26"
+    ],
+    "qualification": "Benthic explicitly cites external representation and revises tree/graph traversal. Formal structure does not by itself preserve global spatial experience."
+  },
+  {
+    "id": "VIS-H14",
+    "source": "Boger–Franconeri grouping study",
+    "target": "Benthic adapted anomaly task",
+    "type": "DOCUMENTED_ADAPTATION_WITH_CHANGED_OPERATIONS",
+    "sources": [
+      "VIS-S30",
+      "VIS-S26"
+    ],
+    "qualification": "Accessible participants could switch groupings, unlike original static graph; not a matched-population replication or automatic equivalence."
+  },
+  {
+    "id": "VIS-H15",
+    "source": "ChartQA/CharXiv/VisDeception benchmark programmes",
+    "target": "Answerability and executable agent tasks",
+    "type": "DOCUMENTED_EXTENSION_WITH_SHARED_DATA",
+    "sources": [
+      "VIS-S22",
+      "VIS-S24",
+      "VIS-S27",
+      "VIS-S29"
+    ],
+    "qualification": "New receiving tasks change what is measured, while reused source charts reduce statistical independence."
+  },
+  {
+    "id": "VIS-H16",
+    "source": "Graphical grammar/constraint checking",
+    "target": "Language-model chart-principle checking and repair",
+    "type": "DOCUMENTED_TOOL_TRADITION_EXTENSION",
+    "sources": [
+      "VIS-S05",
+      "VIS-S28"
+    ],
+    "qualification": "Direct Draco ancestry stated in later paper; Mackinlay is broader conceptual ancestry, not claimed as a directly proved citation chain."
+  }
+]

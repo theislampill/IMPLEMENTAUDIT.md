@@ -1,0 +1,249 @@
+{
+  "schema": "IMKE-S-v4-public-script-support-1",
+  "role": "Current operative source guidance; no independent scientific acceptance",
+  "current_public_entry": {
+    "path": "methods/check_v4_receiving.py",
+    "command_from_public_package_root": "python scientific-core/methods/check_v4_receiving.py --output current-receiving-check.json",
+    "optional_arguments": {
+      "--core": "Explicit scientific-core location; otherwise inferred by the checker.",
+      "--baseline": "Exact private v3 predecessor scientific core or package if available; absence does not turn public summaries into private originals."
+    },
+    "operation": "Check received predecessor operand identity, any changed encoding/binding and current active scientific/directional/intake consistency for the narrow v4 correction.",
+    "scientific_experiments_executed": 0,
+    "does_not_run": [
+      "Eight accepted v3 finite experiments",
+      "Qualified A1/A2/A3 investigations",
+      "Closed QF02/QF03 science",
+      "New possible-world, physical-branch or probability experiments"
+    ]
+  },
+  "register": "corrections/v3/CAUSAL-RECEIVING-REGISTER.json",
+  "historical_v3_support": {
+    "guide": "receiving/PUBLIC-SCRIPT-SUPPORT-v3.json",
+    "guide_sha256": "a4cac2edb609df00a5d05fa8716ea106233e35fbf811005251921658a0943e3a",
+    "entry": "methods/replay_final_receiving.py",
+    "status": "Preserved historical replay support; prior finite calculations remain evidence. Not the current v4 entry or a required new experimental programme.",
+    "instrument_count": 8,
+    "instruments": [
+      {
+        "name": "native_receiving",
+        "status": "ACCEPTED_V3_HISTORICAL_INSTRUMENT_NOT_NEWLY_EXECUTED_FOR_V4",
+        "files": [
+          {
+            "role": "instrument",
+            "path": "corrections/v3/native/receiving.py",
+            "bytes": 17262,
+            "sha256": "008567775b5f2f3d82d1dce2b729da85abf005c90889f7047751c7c09a4023d3"
+          },
+          {
+            "role": "input",
+            "path": "corrections/v3/native/INPUTS.json",
+            "bytes": 1564983,
+            "sha256": "5979c0230f2a844e322fea90c20f8ed67ccd7f8211b39760aed1c41eed1dac4d"
+          },
+          {
+            "role": "output",
+            "path": "corrections/v3/native/RESULTS.json",
+            "bytes": 342583,
+            "sha256": "91a5d4dc353ce9663a06885b388baea56d4a8e97a12bba567150887cc9c5c84a"
+          }
+        ]
+      },
+      {
+        "name": "currentness",
+        "status": "ACCEPTED_V3_HISTORICAL_INSTRUMENT_NOT_NEWLY_EXECUTED_FOR_V4",
+        "files": [
+          {
+            "role": "instrument",
+            "path": "corrections/v3/currentness/currentness_receiving.py",
+            "bytes": 15134,
+            "sha256": "3713de7a6807c31851fdcd9448d38adf06eb1a5280861c882be27ab9f25b08f5"
+          },
+          {
+            "role": "input",
+            "path": "corrections/v3/currentness/receiving-inputs.json",
+            "bytes": 46969,
+            "sha256": "d27e624ac0932b5e94e7b0290ba0b51b810ee50202bd91aee1de440c6b4cdf7d"
+          },
+          {
+            "role": "output",
+            "path": "corrections/v3/currentness/receiving-results.json",
+            "bytes": 28880,
+            "sha256": "a319910470c1560b9aa86f371abfb6fc3566f1b97edb6cdc5f105c019215e329"
+          }
+        ]
+      },
+      {
+        "name": "currentness_extension",
+        "status": "ACCEPTED_V3_HISTORICAL_INSTRUMENT_NOT_NEWLY_EXECUTED_FOR_V4",
+        "files": [
+          {
+            "role": "instrument",
+            "path": "corrections/v3/currentness_extension/receiving.py",
+            "bytes": 36343,
+            "sha256": "2318e13897665b76f8ba85ca20383326441747fd4bd66754253d8df251d365e7"
+          },
+          {
+            "role": "input",
+            "path": "corrections/v3/currentness_extension/INPUTS.json",
+            "bytes": 1069000,
+            "sha256": "13922902d30d676fd506984d3603c75ce42c5243a516f1990fdca875ceeadc17"
+          },
+          {
+            "role": "output",
+            "path": "corrections/v3/currentness_extension/RESULTS.json",
+            "bytes": 232065,
+            "sha256": "f755576f35d24a1a73a99e17e557d518e5595cb2d17d89fcb264a18b631db40e"
+          }
+        ]
+      },
+      {
+        "name": "residual_audit",
+        "status": "ACCEPTED_V3_HISTORICAL_INSTRUMENT_NOT_NEWLY_EXECUTED_FOR_V4",
+        "files": [
+          {
+            "role": "instrument",
+            "path": "corrections/v3/residual_audit/receiving.py",
+            "bytes": 37420,
+            "sha256": "c37f77724dc5a99c1bf8de96609eecd1571fe8222e72080b35a368b1aa5e64bd"
+          },
+          {
+            "role": "input",
+            "path": "corrections/v3/residual_audit/INPUTS.json",
+            "bytes": 4700737,
+            "sha256": "0cba44bab5e220f9b8e020e8deda17a3e6ff466a272f4a6379c29222d45bd82f"
+          },
+          {
+            "role": "output",
+            "path": "corrections/v3/residual_audit/RESULTS.json",
+            "bytes": 112012,
+            "sha256": "74fc828deba12b593607fa357ec31fc4bb1d444e34d329d31f40790a948efc9b"
+          }
+        ]
+      },
+      {
+        "name": "context_view",
+        "status": "ACCEPTED_V3_HISTORICAL_INSTRUMENT_NOT_NEWLY_EXECUTED_FOR_V4",
+        "files": [
+          {
+            "role": "instrument",
+            "path": "corrections/v3/context_view/receiving.py",
+            "bytes": 20125,
+            "sha256": "aed1664c0769393058543dea0cf66e9ccf5d32bb691cd6ec792f310d6f64c549"
+          },
+          {
+            "role": "input",
+            "path": "corrections/v3/context_view/INPUTS.json",
+            "bytes": 86295,
+            "sha256": "313b523c00e4c1674eb72abb70d172ec0274b4ae6740262e1a636fc72109e796"
+          },
+          {
+            "role": "output",
+            "path": "corrections/v3/context_view/RESULTS.json",
+            "bytes": 50021,
+            "sha256": "b8dc46f9f0654ebf69159de8f1e545d2016a4e401f5b066039945dbcccb2d735"
+          }
+        ]
+      },
+      {
+        "name": "finite_native_ports",
+        "status": "ACCEPTED_V3_HISTORICAL_INSTRUMENT_NOT_NEWLY_EXECUTED_FOR_V4",
+        "files": [
+          {
+            "role": "instrument",
+            "path": "corrections/v3/root/finite_ports.py",
+            "bytes": 5825,
+            "sha256": "504b664be61afbfee05371db342681f99a8c621091235d44cbd3702f38276f00"
+          },
+          {
+            "role": "input",
+            "path": "corrections/v3/root/finite-port-inputs.json",
+            "bytes": 1059984,
+            "sha256": "2b63373a4e6d792cfde190b735c6a84d6ad1ca638202af7b75ad0f460da8ba69"
+          },
+          {
+            "role": "output",
+            "path": "corrections/v3/root/finite-port-results.json",
+            "bytes": 766645,
+            "sha256": "9f8e3b5e4af93e2aa955c5ea34aea6cd44b2fe36cf5e4569197d2a6aa054153f"
+          }
+        ]
+      },
+      {
+        "name": "additional_partial_ports",
+        "status": "ACCEPTED_V3_HISTORICAL_INSTRUMENT_NOT_NEWLY_EXECUTED_FOR_V4",
+        "files": [
+          {
+            "role": "instrument",
+            "path": "corrections/v3/root/additional_receiving.py",
+            "bytes": 4856,
+            "sha256": "0fb6409dec82d433d51c2278b67acb93f291c1554999f73bf07544c6839fb640"
+          },
+          {
+            "role": "input",
+            "path": "corrections/v3/root/additional-inputs.json",
+            "bytes": 4732,
+            "sha256": "a5fb8b4aebd3a4e42797ca89de750fd1adfb90e57b64c2f23498ac71582fe96a"
+          },
+          {
+            "role": "output",
+            "path": "corrections/v3/root/additional-results.json",
+            "bytes": 5234,
+            "sha256": "7dd12886003818d512ff919045386dc6e6fe668f08741ce4e513295569e9f967"
+          }
+        ]
+      },
+      {
+        "name": "qualitative_root_packet",
+        "status": "ACCEPTED_V3_HISTORICAL_INSTRUMENT_NOT_NEWLY_EXECUTED_FOR_V4",
+        "files": [
+          {
+            "role": "instrument",
+            "path": "corrections/v3/root/qualitative_packet.py",
+            "bytes": 3943,
+            "sha256": "e7652c3d81d80efcc83c7afb78f67007c76a84b6c4819f04b2a4e319d313b151"
+          },
+          {
+            "role": "input",
+            "path": "corrections/v3/root/qualitative-packet-inputs.json",
+            "bytes": 6311,
+            "sha256": "d0fd7403ec8f7d0fb2e1c6a2771e2359f6dda4ae804dd27dffb3d121ee8dde00"
+          },
+          {
+            "role": "output",
+            "path": "corrections/v3/root/qualitative-packet-results.json",
+            "bytes": 9931,
+            "sha256": "646e4842005affd91965020e36a2b514a19c87346c976f852534a49f299b511f"
+          }
+        ]
+      }
+    ],
+    "guide_digest_scope": "Current delivered scientific-core guide bytes after the authorized private-checker navigation correction.",
+    "predecessor_guide": {
+      "sha256": "f167679295a172bba04222a38d2371147c44469d2cdf1215404dc6a33a258136",
+      "scope": "Exact unchanged original v3 guide bytes; this is a predecessor digest, not the digest of the current delivered guide.",
+      "private_restored_path": "prior/IMKE-S-AUTHOR-20261207-v3/scientific-core/receiving/PUBLIC-SCRIPT-SUPPORT-v3.json",
+      "recovery": "Complete exact v3 dependency; public digest routes preserve source-versus-delivered distinctions."
+    }
+  },
+  "private_custody_only": [
+    {
+      "package_relative_path": "scientific-core/methods/receive_inputs.py",
+      "requires": "Pinned complete v3 author ZIP and 258-member raw v3 qualification ZIP; calls unchanged v3 restoration for v2/v1/launch and older review packets.",
+      "operation": "Exact source restoration only; zero scientific experiments.",
+      "public_boundary": "Private ZIP dependencies are not delivered in the proposed public edition."
+    },
+    {
+      "package_relative_path": "verification/preservation/check_preservation.py",
+      "working_directory": "Private package root",
+      "requires": "Exact pinned private v3 predecessor and current package; root supplies the focused v4 preservation checker.",
+      "scope": "Focused unchanged-source/payload and affected correction custody, not either scientific terminal."
+    }
+  ],
+  "projection_utility": {
+    "author_support_path": "preparation/author-assembly/project_public.py",
+    "scope": "Separate public projection after private core freeze, then separate package stage; no publication or experimental replay."
+  },
+  "current_review_status": "Both v3 scientific terminal judgments are received as predecessor evidence. The same two existing functions must judge the exact final v4 core without resetting their exposure histories.",
+  "authority": "No publication, RLGWO mutation, native implementation, engineering acceptance or closure."
+}

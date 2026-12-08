@@ -1,0 +1,11 @@
+# L2 complete proposed public edition — v4
+
+Start with `A2-Public-Scientific-Edition.md` for the full science, or `reports/16-Bounded-FCA-Action-Convergence.md` for the bounded correction. The exact edition is `IMKE-A2-PUBLIC-CANDIDATE-20261206-v4`, inventoried by `PUBLIC-MANIFEST.json`. `EDITION-STATUS.json` contains its actual current public status fields.
+
+All twelve FCA/CMP-02 positions receive native graph values and complete formal menus, with separate reverse operations. Accepted v3 science remains, including 118 scoped direction conclusions, 37 constructions and all 36 earlier experiment files. The independent-move-fork key is precise; physical and incomplete-menu limits are retained. Every current direction, actual configuration, scientific source limit and all documentation/operative intake records accompany the complete body.
+
+Run `python verify_public.py` for exact inventory recovery; `python receiving_coherence.py` for affected values/propagation/preservation; `python public_fidelity_check.py` for bounded referent/navigation checks; and `python reproduce.py --fca-actions-only` for the new calculations in a temporary copy. The old explicit flags remain available for a later justified need. Default reproduction runs all eleven routes; it is not the bounded v4 command. No accepted runner or v3 receiving instrument was executed for this correction.
+
+Current finding dispositions are in `data/convergence-dispositions.json`. The three distinct delivery columns are in `data/three-delivery-handback.json`, and the independent receiving boundary is in `REVIEW-STATUS.md`. Historical private source identities retain their real member names and hashes with explicit nonlocal availability; they do not masquerade as this edition's public manifest or status schema.
+
+This candidate is unpublished. Both existing functions completed v3 and must receive the affected exact v4 core. No fresh replacement function, broad campaign, publication or native implementation is commissioned by this artifact. A1/A3 are unchanged, and publication/native execution is not an extra scientific S prerequisite. Private predecessor/review evidence and third-party source originals are not fully recoverable here; see `ACCESS-LIMITS.md`.

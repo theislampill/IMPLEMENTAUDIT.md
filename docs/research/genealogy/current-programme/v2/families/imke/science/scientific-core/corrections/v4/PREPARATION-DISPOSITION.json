@@ -1,0 +1,50 @@
+{
+  "schema": "IMKE-S-v4-author-receiving-of-nonauthor-preparation",
+  "finding": "IMKE-S-V3-QF01-R",
+  "critic_role": "Continuing nonauthor preparation critic; not either D terminal function",
+  "challenge_fixed_before_v4_author_draft_exposure": true,
+  "received_full_report_and_actual_exposure": true,
+  "criticism_disposition": "No concrete discrepancy found within the single-direction draft scientific correction. No material author correction required by this preparation readback.",
+  "actual_scoped_checks": 27,
+  "reviewed_snapshot_sha256": "9f9fd6179dfbfc94f3f87f6893c596260d2e45cb1b73fdcaee0778ef753f9bb6",
+  "snapshot_delivered_at": "corrections/v4/preparation/DRAFT-SNAPSHOT.json",
+  "selected_files_match_at_author_receiving": 22,
+  "records": [
+    {
+      "path": "corrections/v4/preparation/V4-CHALLENGE-FIXING-RECEIPT.json",
+      "sha256": "54f784a04347e6c417f63ccb3b1b7f7bccbac25e2f1548a4ee03d9b3644acfe6"
+    },
+    {
+      "path": "corrections/v4/preparation/V4-DRAFT-READBACK-EXPOSURE.json",
+      "sha256": "b21ca9a3cb5f39e0dfaad8be119c625056ae64847419b625455a8f098067b170"
+    },
+    {
+      "path": "corrections/v4/preparation/V4-FIRST-AUTHOR-EXPOSURE.json",
+      "sha256": "8d111a203a760700f35e5826f16ab75a755145613e75c13e876a2bdbe53ff51b"
+    },
+    {
+      "path": "corrections/v4/preparation/V4-FOCUSED-CRITIQUE-FIXING-RECEIPT.json",
+      "sha256": "a2a340033d5facccf804136d4219ed0a4a51b7f4d84e8efba00387cc05b042dd"
+    },
+    {
+      "path": "corrections/v4/preparation/V4-FOCUSED-PREPARATION-CRITIQUE.md",
+      "sha256": "e0879931fc50cd6b154b68c2d96b49880c75231ad21f937ebdde8e206ef6e3e2"
+    },
+    {
+      "path": "corrections/v4/preparation/V4-FOCUSED-READBACK-CHECKS.json",
+      "sha256": "336b5c6e348096f4e9a249329728be65d54a4fdca027df085160476755a1c373"
+    },
+    {
+      "path": "corrections/v4/preparation/V4-INITIAL-CHALLENGE.md",
+      "sha256": "14987a73419697cd7bd539a7998a8173c26fcb4e686f3e4350908c467f8d2516"
+    },
+    {
+      "path": "corrections/v4/preparation/V4-PREAUTHOR-EXPOSURE.json",
+      "sha256": "963b09d91db2b0ecf5848f20472aed261ddb403f4b581839ff48bb6a1969cada"
+    }
+  ],
+  "author_preparation_scope": "Actual endpoints and S premises, certain/possible and negative-warrant distinction, one active-cell correction, independent reverse and seventeen scientific boundaries, affected propagation and current operative receiving.",
+  "limits": "The 27 checks and criticism are draft preparation, not either terminal qualification. Frozen private/public identity and archive/source receiving are separate outer delivery records. The same two existing D functions retain original maps and actual ordered exposure history.",
+  "new_scientific_experiments": 0,
+  "broader_population_reassessment": false
+}

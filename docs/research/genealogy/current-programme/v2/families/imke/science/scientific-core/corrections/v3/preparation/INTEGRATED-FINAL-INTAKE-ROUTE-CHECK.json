@@ -1,0 +1,13 @@
+{
+  "status": "ACTIVE_RECEIVING_AND_INTAKE_ROUTES_PASS",
+  "current_references_checked": 9879,
+  "assessed_final_directions": 873,
+  "complete_causal_decisions": 3864,
+  "inherited_intake_records": 128,
+  "S_opportunities": 16,
+  "accepted_supplement_endpoint_links": 18,
+  "MDE01_ONT03_navigation_corrected": true,
+  "all_opposite_statuses_agree_with_separate_current_record": true,
+  "exact_author_checkpoint_routes": 8,
+  "scientific_acceptance": false
+}

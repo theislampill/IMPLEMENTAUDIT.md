@@ -1,0 +1,149 @@
+{
+  "schema": "scientific-json-storage-index/1",
+  "logical_path": "scientific-core/corrections/v3/residual_audit/REVIEWED-NEGATIVE-MEMBERS.json",
+  "logical_schema": "IMKE-S-v3-explicit-reviewed-negative-members-v1",
+  "purpose": "Lossless physical storage index. Decompress payload before applying the original scientific schema or identity checks.",
+  "payload": {
+    "href": "REVIEWED-NEGATIVE-MEMBERS.json.gz",
+    "bytes": 1017131,
+    "sha256": "85d2947bd0fd8d6aca85368817796c470ba9121312cfcf3cfab2481073e19bd0",
+    "git_blob_sha1": "63e2a843251010724ce0df8803a6b02606179c95",
+    "uncompressed": {
+      "bytes": 11646332,
+      "sha256": "bfa77bce9c3539351374850427b80212a794494b203b06521bb5771758620a15",
+      "git_blob_sha1": "7896b97c5078d5417aca48b9c57128f995ebc2e5"
+    }
+  },
+  "original_metadata": {
+    "schema": "IMKE-S-v3-explicit-reviewed-negative-members-v1",
+    "role": "Literal author-assessed scientific source-role boundaries; not a fallback classifier",
+    "review_scope": "Grouped actual source/native-operation assessment over the complete48-class population, with all actual positive exceptions and independent reverse assessments retained. A listed U is a bounded non-establishment at its native receiver role, not source absence or impossibility.",
+    "input_sha256": "0cba44bab5e220f9b8e020e8deda17a3e6ff466a272f4a6379c29222d45bd82f",
+    "source_role_index_sha256": "fe670e043d3a261d0e85f2331f81ad7f3038d8187b57d5818cd536534bb995e1",
+    "reviewed_positive_and_exception_receipts": [
+      {
+        "lane": "native",
+        "author_path": "native_receiving/DIRECTIONAL-DISPOSITIONS.json",
+        "sha256": "0c8dd35cf1774cb98d06df634aa1990cc5cbaf857e236caf5539f73f69c824f4"
+      },
+      {
+        "lane": "currentness",
+        "author_path": "currentness/directional-deltas.json",
+        "sha256": "50db8381b47b23cd2ef8c82c545b4962b5670df57c5578200baf3fadb18de5ff"
+      },
+      {
+        "lane": "currentness_extension",
+        "author_path": "currentness_extension/DIRECTIONAL-DISPOSITIONS.json",
+        "sha256": "0e09cb2f4b2206dd088c03adf6af499d24bfd7226579f2084254b67726a67d57"
+      },
+      {
+        "lane": "root",
+        "author_path": "root/ROOT-DIRECTIONAL-DISPOSITIONS.json",
+        "sha256": "b5bf3bd2f2927fb603f443e63beeca6b11a39a0b93a340dab3bc1002e4696d01"
+      },
+      {
+        "lane": "semantic_usability",
+        "author_path": "root/SEMANTIC-USABILITY-DISPOSITIONS.json",
+        "sha256": "7fc45938886c5ac9b2d614053f8ba8784330cf7f237b2056d57d6a76feaff1ac"
+      },
+      {
+        "lane": "residual",
+        "author_path": "residual_audit/DIRECTIONAL-DISPOSITIONS.json",
+        "sha256": "cea8da9b4832ebf4e43ba6d51ff8f3276f655005facf20a4aa66847d6d1d490c"
+      },
+      {
+        "lane": "context_view",
+        "author_path": "context_view/DIRECTIONAL-DISPOSITIONS.json",
+        "sha256": "ba7a86363ce0a1ac1bf9d16c457200f1258b33c8407fef7d257c375be8c634c6"
+      },
+      {
+        "lane": "qualitative_dag",
+        "author_path": "root/QUALITATIVE-PACKET-DISPOSITIONS.json",
+        "sha256": "72d95317ad9c9487a35b7517b5732b020d6f3f8480aa371cb674d0fdf7b2c8df"
+      }
+    ],
+    "membership_count": 2913,
+    "assembly_rule": "An assembler may consume only these exact explicit U rows after fingerprint checks. Missing source/member/receipt, a changed input or a new relationship raises a review error. It may not manufacture U because positive membership is absent. New positive scientific receiving can explicitly supersede a listed U with preserved history.",
+    "scientific_revision_history": [
+      "Native DB05/02/08/13 and C01/C02/03/04/05/06/08 contributions received before this register was frozen.",
+      "Preparation source-only product-dispatch defect corrected across all then-existing168 constructive dossiers, with before exposure retained.",
+      "Preparation challenged C05 adequate-table/scaling and CMP05 qualitative query premises; actual new receiving and explicit source bindings replace those negative claims.",
+      "Context-view and root qualitative packet final positive/negative memberships received before freezing this literal register."
+    ],
+    "metadata_receipt_reconciliation": {
+      "previous_register_sha256": "8289367bc8593af09cc72e34803ef051a2a70e59490a4697704c7dc91b30c4b7",
+      "updates": [
+        {
+          "path": "residual_audit/DIRECTIONAL-DISPOSITIONS.json",
+          "before": "47bd456e0cda946fe78b744a17cae1eeb2732b941a3df17cbc7114a6d625d012",
+          "after": "741aecdfbe11ca13de86b28b3057a6650b3ce7a60d45027e365e7fb493351dc2",
+          "reason": "Source-binding receipt SHA additions only; receiving results/statuses/source-role boundaries unchanged."
+        }
+      ],
+      "scientific_status_changes": 0,
+      "subsequent_changes": [
+        {
+          "previous_register_sha256": "d029919e353f92df632fed632c50b4bb760d6bfa76ba792aba18328c0f93d5ad",
+          "updates": [
+            {
+              "path": "residual_audit/DIRECTIONAL-DISPOSITIONS.json",
+              "before": "741aecdfbe11ca13de86b28b3057a6650b3ce7a60d45027e365e7fb493351dc2",
+              "after": "c71d27e30f948389ee4142f244086e2114e2bb62732235987e7bd3b4bbb7e275"
+            }
+          ],
+          "reason": "Correct active residual_audit delivery prefix and explicitly scope unchanged predecessor receipts; no scientific source values, operations, status or boundary changed."
+        },
+        {
+          "previous_register_sha256": "9d7a2a71c507f33ebb1b97101b7a98e27fb36e03f4bcd98a21a7141b4c2a7c84",
+          "updates": [
+            {
+              "path": "residual_audit/DIRECTIONAL-DISPOSITIONS.json",
+              "before": "c71d27e30f948389ee4142f244086e2114e2bb62732235987e7bd3b4bbb7e275",
+              "after": "cea8da9b4832ebf4e43ba6d51ff8f3276f655005facf20a4aa66847d6d1d490c"
+            }
+          ],
+          "reason": "Narrow source-owned values across the20 same-adapter C05 receptions; preserve shared arguments separately and name OP14 qualitative source. No received value, result, status or reviewed U boundary changed."
+        }
+      ]
+    },
+    "receipt_resolution": {
+      "active_scientific_core_prefix": "corrections/v3/residual_audit/",
+      "predecessor_snapshot": "IMKE-S-AUTHOR-20261207-v2",
+      "predecessor_path_prefixes": [
+        "scientific-core/",
+        "proposed-public-edition/"
+      ],
+      "predecessor_rule": "These package-root-relative source receipts identify unchanged predecessor bytes at their recorded hashes; they do not point to identically named mutated v3 files.",
+      "author_origin_rule": "Sibling work-v3 dossier references retain the explicitly recorded author file and hash and require the final integration route map."
+    },
+    "v4_explicit_supersession": {
+      "finding": "IMKE-S-V3-QF01-R",
+      "review_id": "V3A-U0503",
+      "direction": "A2:GTS-03>A1:DB-05",
+      "current_receiving": "corrections/v4/RECEIVING-EVIDENCE.json#/directions/0",
+      "original_record": "corrections/v4/BEFORE-AFTER.json#/superseded_negative_member",
+      "other_members": "All other explicit scientific member judgments are unchanged; list positions after the removed row shift."
+    }
+  },
+  "original_metadata_scope": "Exact all top-level non-array values, plus each top-level array whose encoded JSON is at most65536 bytes; every field remains in the exact complete payload.",
+  "records": {
+    "array": "/members",
+    "count": 2913
+  },
+  "record_arrays": [
+    {
+      "array": "/reviewed_positive_and_exception_receipts",
+      "count": 8
+    },
+    {
+      "array": "/members",
+      "count": 2913
+    },
+    {
+      "array": "/scientific_revision_history",
+      "count": 4
+    }
+  ],
+  "relative_reference_base": "Original logical file location: scientific-core/corrections/v3/residual_audit/REVIEWED-NEGATIVE-MEMBERS.json",
+  "restoration_guide": "../../../../SCIENTIFIC_DATA.md"
+}

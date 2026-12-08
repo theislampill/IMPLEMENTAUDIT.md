@@ -1,0 +1,54 @@
+{
+  "schema": "IMKE-S-v2-question-dependent-coupling-result",
+  "case": "S-V2-R01",
+  "evidence": "NEW_S_AUTHORED_COUNTERMODEL_ON_ADMITTED_STIPULATED_MARGINAL_VALUES",
+  "inputs_sha256": "9d915c520fb83a559bb92e885ca072b233732ebec58ccb596e0bec9f0b1eb1db",
+  "script_sha256": "4a636565561ae84e051c961ccbd6fb493a522c1015ee98090e5ba449f03004a6",
+  "joint_completions": [
+    {
+      "id": "nested_error_events",
+      "marginals": {
+        "routine_fast": "1/100",
+        "ambiguous_careful": "1/50"
+      },
+      "expected_error_count": "3/100",
+      "probability_any_error": "1/50",
+      "satisfies_supplied_mean_bound": true,
+      "satisfies_supplied_any_error_bound": true,
+      "independent_in_this_authored_law": false
+    },
+    {
+      "id": "independent_error_events",
+      "marginals": {
+        "routine_fast": "1/100",
+        "ambiguous_careful": "1/50"
+      },
+      "expected_error_count": "3/100",
+      "probability_any_error": "149/5000",
+      "satisfies_supplied_mean_bound": true,
+      "satisfies_supplied_any_error_bound": false,
+      "independent_in_this_authored_law": true
+    },
+    {
+      "id": "mutually_exclusive_error_events",
+      "marginals": {
+        "routine_fast": "1/100",
+        "ambiguous_careful": "1/50"
+      },
+      "expected_error_count": "3/100",
+      "probability_any_error": "3/100",
+      "satisfies_supplied_mean_bound": true,
+      "satisfies_supplied_any_error_bound": false,
+      "independent_in_this_authored_law": false
+    }
+  ],
+  "received_criteria": {
+    "expected_error_count_maximum": "3/100",
+    "probability_any_error_maximum": "1/40"
+  },
+  "inherited_W01_expected_misses": "11/10",
+  "changed_receiving_consequence": "Keep the expected-miss criterion calculable from the supplied marginals and counts. Do not require conditional independence for that expectation. A changed any-error criterion can have different acceptance across these completions, so its result remains unresolved without sufficient joint information.",
+  "does_not_rescue_old_adapter": "Evaluation purpose, authority and lifecycle cost still do not identify a joint law or source-event relation. The original mismatched products are not credited by this construction.",
+  "limits": "Two specified binary error indicators in an authored model; no real event identity, measured rate, observed joint law, intervention, native effectiveness or empirical calibration. Three completions are not three independent observations.",
+  "all_checks_pass": true
+}

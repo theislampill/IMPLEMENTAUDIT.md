@@ -1,0 +1,243 @@
+{
+  "finding": "QF01",
+  "scope": "Author propagation proposals for root integration; no new populations or acceptance",
+  "affected_native_claims": [
+    "A1:AR-01",
+    "A1:AR-06",
+    "A1:AR-07",
+    "A1:AR-08",
+    "A1:AR-09",
+    "A1:AR-12",
+    "A1:CI-02",
+    "A1:CI-03",
+    "A1:DB-01",
+    "A1:DB-05",
+    "A1:DB-07",
+    "A1:DB-08",
+    "A1:DB-09",
+    "A1:DB-12",
+    "A1:DB-15",
+    "A2:CMP-02",
+    "A2:CMP-03",
+    "A2:CMP-04",
+    "A2:CMP-05",
+    "A2:CMP-06",
+    "A2:DIA-P01",
+    "A2:DIA-P02",
+    "A2:DIA-P03",
+    "A2:DIA-P04",
+    "A2:DIA-P05",
+    "A2:DIA-P06",
+    "A2:DIA-P07",
+    "A2:DIA-P08",
+    "A2:DIA-P09",
+    "A2:DIA-P10",
+    "A2:DIA-P11",
+    "A2:DIA-P12",
+    "A2:DIA-P13",
+    "A2:FCA-01",
+    "A2:FCA-02",
+    "A2:FCA-03",
+    "A2:FCA-06",
+    "A2:GTS-01",
+    "A2:GTS-02",
+    "A2:GTS-03",
+    "A2:GTS-04",
+    "A2:GTS-05",
+    "A2:GTS-06",
+    "A2:GTS-07",
+    "A2:MDE-02",
+    "A2:MDE-03",
+    "A2:MDE-04",
+    "A2:MDE-05",
+    "A2:MDE-06",
+    "A2:MDE-07",
+    "A2:ONT-01",
+    "A2:ONT-02",
+    "A2:ONT-04",
+    "A2:ONT-05"
+  ],
+  "affected_inherited_intake_ids": [
+    "INTAKE-A1:AR-01",
+    "INTAKE-A1:AR-06",
+    "INTAKE-A1:AR-07",
+    "INTAKE-A1:AR-08",
+    "INTAKE-A1:AR-09",
+    "INTAKE-A1:AR-12",
+    "INTAKE-A1:CI-02",
+    "INTAKE-A1:CI-03",
+    "INTAKE-A1:DB-01",
+    "INTAKE-A1:DB-05",
+    "INTAKE-A1:DB-07",
+    "INTAKE-A1:DB-08",
+    "INTAKE-A1:DB-09",
+    "INTAKE-A1:DB-12",
+    "INTAKE-A1:DB-15",
+    "INTAKE-A2:CMP-02",
+    "INTAKE-A2:CMP-03",
+    "INTAKE-A2:CMP-04",
+    "INTAKE-A2:CMP-05",
+    "INTAKE-A2:CMP-06",
+    "INTAKE-A2:DIA-P01",
+    "INTAKE-A2:DIA-P02",
+    "INTAKE-A2:DIA-P03",
+    "INTAKE-A2:DIA-P04",
+    "INTAKE-A2:DIA-P05",
+    "INTAKE-A2:DIA-P06",
+    "INTAKE-A2:DIA-P07",
+    "INTAKE-A2:DIA-P08",
+    "INTAKE-A2:DIA-P09",
+    "INTAKE-A2:DIA-P10",
+    "INTAKE-A2:DIA-P11",
+    "INTAKE-A2:DIA-P12",
+    "INTAKE-A2:DIA-P13",
+    "INTAKE-A2:FCA-01",
+    "INTAKE-A2:FCA-02",
+    "INTAKE-A2:FCA-03",
+    "INTAKE-A2:FCA-06",
+    "INTAKE-A2:GTS-01",
+    "INTAKE-A2:GTS-02",
+    "INTAKE-A2:GTS-03",
+    "INTAKE-A2:GTS-04",
+    "INTAKE-A2:GTS-05",
+    "INTAKE-A2:GTS-06",
+    "INTAKE-A2:GTS-07",
+    "INTAKE-A2:MDE-02",
+    "INTAKE-A2:MDE-03",
+    "INTAKE-A2:MDE-04",
+    "INTAKE-A2:MDE-05",
+    "INTAKE-A2:MDE-06",
+    "INTAKE-A2:MDE-07",
+    "INTAKE-A2:ONT-01",
+    "INTAKE-A2:ONT-02",
+    "INTAKE-A2:ONT-04",
+    "INTAKE-A2:ONT-05"
+  ],
+  "candidate_dispositions": [
+    {
+      "id": "S-N01",
+      "effect": "Add actual occurrence/context and explicit completion operands; preserve accepted acquisition loop and cheap finite scan.",
+      "evidence": [
+        "QF01_C02"
+      ]
+    },
+    {
+      "id": "S-N03",
+      "effect": "Add exact occurrence context and decoder-dependent incidence; retain lawful-edit versus historical-event distinction.",
+      "evidence": [
+        "QF01_C02"
+      ]
+    },
+    {
+      "id": "S-N04",
+      "effect": "Retain association construction; add actual native answer-preservation cases without relabeling graph/diagnosis carriers.",
+      "evidence": [
+        "directional-deltas.json"
+      ]
+    },
+    {
+      "id": "S-N05",
+      "effect": "Add DIA-P11 exclusive joint-support discriminator and preserve actual premise lineage; coordinate QF02 separate adapter correction.",
+      "evidence": [
+        "A2:DIA-P11→A1:DB-15",
+        "A2:CMP-05→A1:DB-09"
+      ]
+    },
+    {
+      "id": "S-N07",
+      "effect": "Develop actual relational-bit success for exact formal-menu task and two-bit success for joint host/menu task; no physical safety or minimum-code claim.",
+      "evidence": [
+        "QF01_C01"
+      ]
+    },
+    {
+      "id": "S-N09",
+      "effect": "Add native version discriminator, changed closure decoder and migration definedness obligations; preserve existing total deterministic continuation theorem.",
+      "evidence": [
+        "QF01_C03",
+        "OP02",
+        "DIA-SCASE-02",
+        "OP09"
+      ]
+    },
+    {
+      "id": "S-N10",
+      "effect": "A real existing refinement or decoder supplies selective reopening; full source lookup remains sufficient.",
+      "evidence": [
+        "QF01_C01",
+        "QF01_C03"
+      ]
+    },
+    {
+      "id": "S-N12",
+      "effect": "Receive OP13 adverse distinction: preserved all-false joint question supplies no joint feasible witness; do not weaken the original joint-witness control.",
+      "evidence": [
+        "OP13"
+      ]
+    },
+    {
+      "id": "S-N13",
+      "effect": "Retain direct tables/full recomputation and unknown full costs; actual source output is not erased by cheap substitute.",
+      "evidence": [
+        "OP10",
+        "OP12",
+        "QF01_C01"
+      ]
+    },
+    {
+      "id": "S-N14",
+      "effect": "Add actual migration decoder and codebook-to-context observations; mathematically determined does not imply intended/available recovery.",
+      "evidence": [
+        "QF01_C02",
+        "OP09"
+      ]
+    },
+    {
+      "id": "S-N15",
+      "effect": "Develop bounded supplied-edit/decoder maintenance component; retain stronger recursive self-improvement as unresolved, with independent review and external evidence separate.",
+      "evidence": [
+        "QF01_C03",
+        "OP02",
+        "OP14"
+      ]
+    },
+    {
+      "id": "S-N16",
+      "effect": "No claim of universal human/LLM display superiority follows; retain negative/unresolved stronger conclusion.",
+      "evidence": [
+        "QF01_C02"
+      ]
+    }
+  ],
+  "directly_affected_configurations": {
+    "S-CFG01": "Direct sufficient table/decoder controls remain concrete choices.",
+    "S-CFG04": "Menu-only versus joint host/menu representation selection.",
+    "S-CFG06": "Actual relational refinement, intended decoder and changed closure reopening.",
+    "S-CFG07": "Version, intended answer, decoder definedness and dependency scope tested separately.",
+    "S-CFG10": "Optional joint configuration requires actual interpreted carrier and independently supplied receiver criterion; no irreducible ancestry.",
+    "S-CFG11": "Supplied-edit maintenance is useful but total burden and independent validation remain."
+  },
+  "inquiry_updates": {
+    "SQ01": "Actual formal-context and uncertainty operands received without relaunching counterexample research.",
+    "SQ02": "Versioned historic/current interpretation and actual decoder routes.",
+    "SQ03": "Transformation, relational packet and closure refinement receiving.",
+    "SQ04": "Exclusive fault-support and possible/certain restrictions; no true-cause identification.",
+    "SQ05": "Concrete task-specific representation alternatives.",
+    "SQ06": "Intended/available decoder distinguished from mathematical separation.",
+    "SQ07": "Joint task and joint witness remain separate.",
+    "SQ08": "Bounded correction/reuse component strengthens; self-certification/general learning remains unproved."
+  },
+  "operative_population": {
+    "inherited_total_retained": 128,
+    "S_total_retained": 16,
+    "additions_to_population": 0,
+    "receiving_formulators": [
+      "B1",
+      "B2",
+      "B3"
+    ],
+    "authority": "Neutral scientific alternatives only. Native consumer/actor/ownership/access/cost choice remains later formulation."
+  },
+  "DOC_and_public_correspondence": "Update affected scientific predicates and evidence links across all eight existing DOC disposition records and their public correspondence; preserve their disposition type and later publication obligations. Lane does not invent names/statuses for DOC entries not independently re-read here. Root receives exact current delivery records.",
+  "concurrency_boundaries": "QF02 dependence-adapter replacements and QF03 independent reverse products belong to their own correction lanes. No source subject or six constituent terminal judgments are changed."
+}

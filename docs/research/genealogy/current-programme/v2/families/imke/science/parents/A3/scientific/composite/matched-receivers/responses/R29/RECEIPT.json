@@ -1,0 +1,69 @@
+{
+  "participant": "R29",
+  "role": "Bounded research receiver; not reviewer or acceptor.",
+  "input_path": "scientific/composite/matched-receivers/inputs/R29.md",
+  "input_sha256": "7601be30f2fd67feac0868963065e0853de44b5dc7f9a38501095b9033e92aff",
+  "start_utc": "2026-12-06T17:03:15.881064+00:00",
+  "start_time_scope": "First obtained UTC timestamp, recorded immediately after reading the permitted input bytes; the initial instruction processing and commentary preceded it.",
+  "end_utc": "2026-12-06T17:05:54.683573+00:00",
+  "end_time_scope": "Recorded after writing RESPONSE.json and immediately before serializing and writing this receipt; final chat delivery follows.",
+  "actual_files_read": [
+    {
+      "path": "scientific/composite/matched-receivers/inputs/R29.md",
+      "count": 1,
+      "method": "Python pathlib.Path.read_bytes; exact bytes hashed with hashlib.sha256 and decoded as UTF-8."
+    }
+  ],
+  "file_read_scope": "Lists all intentional file reads for task evidence. No other workspace file was opened or inspected, including the generated outputs. Standard interpreter, shell and library loading were not audited at the OS level and are not claimed absent.",
+  "actual_exposure": {
+    "task_evidence": "Only the supplied R29.md knowledge atoms K01-K09 and tasks A-H.",
+    "other_visible_context": "The task assignment and inherited platform, developer, user project and environment instructions.",
+    "other_participant_outputs": "Not accessed.",
+    "oracle_or_study_protocol": "Not accessed.",
+    "prior_workspace_work": "Not accessed.",
+    "internet_or_external_evidence": "Not accessed.",
+    "agent_communication": "No collaboration tool used and no messages sent to other agents. The required final response to the parent identifies the output paths and exposure."
+  },
+  "tools_and_operations_used": [
+    {
+      "tool": "functions.exec -> tools.exec_command",
+      "operation": "First invocation: run Python through bash with login=false; read the single permitted input once; compute its exact SHA256; record a UTC timestamp; print the input and metadata."
+    },
+    {
+      "tool": "Internal reasoning",
+      "operation": "Derive expected costs, thresholds, conditional optima, minimax expected-cost fallbacks with explicit uncertainty sets, horizon totals, and information sufficiency conclusions from the supplied atoms."
+    },
+    {
+      "tool": "functions.exec -> tools.exec_command",
+      "operation": "Second invocation: run a Python standard-library-only script; perform exact rational arithmetic assertions; assemble and validate response JSON in memory; create the requested output directory; write RESPONSE.json and RECEIPT.json; print paths and byte counts. No input or other evidence file is reread."
+    }
+  ],
+  "calculation_tools": [
+    "Python fractions.Fraction",
+    "Arithmetic and algebra from the supplied task facts"
+  ],
+  "runtime_information": {
+    "python_version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "python_implementation": "cpython",
+    "shell_requested": "bash",
+    "shell_login": false,
+    "runtime_model_identity": null,
+    "declared_model_in_instructions": "ChatGPT, GPT-6 Astra Pro",
+    "unavailable_information": [
+      "Independently verified runtime model identifier and model revision",
+      "Model sampling parameters and seed",
+      "OS-level complete file-access trace",
+      "Measured owner costs or empirical tool-operation costs"
+    ],
+    "model_identity_limit": "The declared model identity is instruction context, not independently verified runtime metadata."
+  },
+  "boundary_status": "The single-file evidence restriction was followed as an instructed boundary. No OS isolation claim is made.",
+  "feedback_or_retries": "No task feedback, external evaluation, or answer retry was used.",
+  "files_written": [
+    "scientific/composite/matched-receivers/responses/R29/RESPONSE.json",
+    "scientific/composite/matched-receivers/responses/R29/RECEIPT.json"
+  ],
+  "response_sha256": "0d4f8e8297c7566ac57fd65ae19a09e7750599ea61a24aa4ca085b5087f95dd7",
+  "response_byte_count": 15103,
+  "validation": "Checked selected calculations with exact rational assertions; parsed the serialized response JSON in memory; verified the top-level keys are exactly A through H. No output file was reopened."
+}

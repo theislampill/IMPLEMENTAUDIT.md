@@ -1,0 +1,60 @@
+{
+  "schema": "scientific-json-storage-index/1",
+  "logical_path": "scientific-core/corrections/qf01/global-predecessor-seed.json",
+  "logical_schema": null,
+  "purpose": "Lossless physical storage index. Decompress payload before applying the original scientific schema or identity checks.",
+  "payload": {
+    "href": "global-predecessor-seed.json.gz",
+    "bytes": 642538,
+    "sha256": "9f4ff9f35198076b87b69ae46ba1f6861a4da1d6a308746fd11383ae1f625c2a",
+    "git_blob_sha1": "d35a1bf5b407ae22c7beb522324cf8ffa0ecc803",
+    "uncompressed": {
+      "bytes": 13285331,
+      "sha256": "cb2b2d32150a91f12800dd15cd11014bc5333f902c72e5bb0d28f69e78b5e07c",
+      "git_blob_sha1": "1a682010af0280a831ee81bc2a936e46e218c99d"
+    }
+  },
+  "original_metadata": {
+    "subject": "IMKE-S-AUTHOR-20261206-v1",
+    "purpose": "Exact global current A1/A2 seed, including the31 ROOT promotions absent from branch-local accounting. Immutable historical input to current bounded evidence-overlay generator.",
+    "source_receipts": [
+      {
+        "path": "scientific-core/data/PAIR-ACCOUNTING.json",
+        "sha256": "8fe8f4f4317beb7fd077d4d945782cff05d9a94056b4fed05793e1231cfbb727"
+      },
+      {
+        "path": "scientific-core/data/RELATION-BLOCKS.json",
+        "sha256": "34b35c9f8ecc6da6ed33eb488d137d2eaad7ad48e631b2be24759dc645ccfc61"
+      },
+      {
+        "path": "scientific-core/data/DIRECTIONAL-CONTRACTS.json",
+        "sha256": "efc57d4e80af7246281fca53c363aa49a5b447662ead4071edf5da0922fdcc16"
+      }
+    ]
+  },
+  "original_metadata_scope": "Exact all top-level non-array values, plus each top-level array whose encoded JSON is at most65536 bytes; every field remains in the exact complete payload.",
+  "records": {
+    "array": "/pairs",
+    "count": 1932
+  },
+  "record_arrays": [
+    {
+      "array": "/source_receipts",
+      "count": 3
+    },
+    {
+      "array": "/pairs",
+      "count": 1932
+    },
+    {
+      "array": "/blocks",
+      "count": 561
+    },
+    {
+      "array": "/contracts",
+      "count": 57
+    }
+  ],
+  "relative_reference_base": "Original logical file location: scientific-core/corrections/qf01/global-predecessor-seed.json",
+  "restoration_guide": "../../../SCIENTIFIC_DATA.md"
+}

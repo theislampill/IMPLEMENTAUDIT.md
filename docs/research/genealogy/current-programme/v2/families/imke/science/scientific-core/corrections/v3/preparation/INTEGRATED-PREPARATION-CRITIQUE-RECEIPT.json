@@ -1,0 +1,45 @@
+{
+  "role": "NONAUTHOR_PREPARATION_ONLY_NOT_EITHER_TERMINAL_FUNCTION",
+  "fixed_at_utc": "2026-12-07T08:45:04.234667+00:00",
+  "conclusion": "FOCUSED_PREPARATION_COMPLETE_WITH_REPORTED_REPAIRS_VERIFIED; no further concrete scoped defect found",
+  "report_sha256": "382a9801bbf28337de5cad8cbd2dfa2708133120fd7f4d244aee01e65b043b69",
+  "selected_snapshot_sha256": "0ebcb6e1fa84efb4aeb8f3e718218a5d97d0558432cb3b6206ca5bf162018f91",
+  "final_dossier_sha256": "c5dd678baa57c907e5b5b92d6d994a3875d9866fd80dd22599c3ac16bc26b782",
+  "files": [
+    {
+      "path": "INTEGRATED-PREPARATION-CRITIQUE.md",
+      "sha256": "382a9801bbf28337de5cad8cbd2dfa2708133120fd7f4d244aee01e65b043b69"
+    },
+    {
+      "path": "INTEGRATED-FINAL-PREPARATION-CHECKS.json",
+      "sha256": "34cc5fe2ee12c980c96dc6c49b221bb8c7699aba24ea403aba93cdce59595c9d"
+    },
+    {
+      "path": "INTEGRATED-FINAL-REGISTER-CHECK.json",
+      "sha256": "9d364f6170c34de8b3c154bc213f5ac9988d387012d7659452d83d528dfbfded"
+    },
+    {
+      "path": "INTEGRATED-FINAL-INTAKE-ROUTE-CHECK.json",
+      "sha256": "d92aa09e686060435c301e995a85d224c1b9f964c669d1bf8bef52cb322506ef"
+    },
+    {
+      "path": "INTEGRATED-REGISTER-CHECK.json",
+      "sha256": "2cee787f204f00f8a335650fa9b88021686ea3d78fe7f337490cba27420a3e64"
+    },
+    {
+      "path": "INTEGRATED-FINAL-EXPOSURE-RECEIPT.json",
+      "sha256": "14519cbc3a25a87a76e39cb5777d493171dc2016985ce54517fde81d1a3bf453"
+    },
+    {
+      "path": "INTEGRATED-PREPARATION-CONCERNS.json",
+      "sha256": "e753b9a48fb8d4626dcd0b44da8c207f96b96effc7be582bb9aabc6f936ab0c8"
+    },
+    {
+      "path": "POSTMAP-EXPOSURE.json",
+      "sha256": "1755780325e37cbbdac2ff40d3516fea4fb663a3684cd466a815b0d2cf11c714"
+    }
+  ],
+  "remaining_boundary": "Actual frozen-core/public/delivery readback follows as an outer receipt; both original D terminal functions remain required on the same final subject.",
+  "author_or_core_files_changed_by_critic": false,
+  "native_scientific_instruments_rerun_by_critic_in_integrated_pass": false
+}

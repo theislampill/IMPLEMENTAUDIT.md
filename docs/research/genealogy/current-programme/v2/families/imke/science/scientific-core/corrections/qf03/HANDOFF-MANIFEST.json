@@ -1,0 +1,106 @@
+{
+  "schema": "IMKE-S-QF03-author-lane-manifest-v2",
+  "role": "Author correction handoff, not frozen programme core or terminal judgment",
+  "canonical_final_directory": "scientific-core/corrections/qf03",
+  "file_count": 17,
+  "files": [
+    {
+      "path": "REPORT.md",
+      "sha256": "0be596b586abf394a70b02b21c7cbb42c60be5ee73bf05568ff287c2486e6161",
+      "bytes": 18478
+    },
+    {
+      "path": "baseline-receipt.json",
+      "sha256": "eba74b6ade229761017b340b629c1c51fdec3d14ff744e0b6d7f0bdd6b0174fb",
+      "bytes": 815805
+    },
+    {
+      "path": "build_accounting.patch",
+      "sha256": "d8296921648c8d71013b69e2278d96d0590305078c1de93e7ad54a626a340274",
+      "bytes": 2199
+    },
+    {
+      "path": "build_accounting.py.corrected",
+      "sha256": "00bdfaceae6d3832e39549a5a63f0006698af464ffe94b446eef9606159026b3",
+      "bytes": 75857
+    },
+    {
+      "path": "build_dispositions.py",
+      "sha256": "a3753279f30686b307e4bd69fbfaa44317f9b465d99026a18738838b4239b469",
+      "bytes": 24532
+    },
+    {
+      "path": "directional-deltas.json",
+      "sha256": "b0e9374e5ba66456a6662d13e6a56a39ef6874f70fcf355e0f07479441684e5a",
+      "bytes": 233194
+    },
+    {
+      "path": "policy-inputs.json",
+      "sha256": "28543af8733425a0aad7a5b74cd90e3e9853c76e30416decaf61d41bbfe688e3",
+      "bytes": 4696
+    },
+    {
+      "path": "policy-results.json",
+      "sha256": "a93a18d76edca49f8de307d625c836c08d2164395e9b0e6613be72491eb43b07",
+      "bytes": 19302
+    },
+    {
+      "path": "policy_receiving.py",
+      "sha256": "75d9024946748d4988b39776c8d8b9fc8df31ab4ccbf6e6e033311e1e0efbf90",
+      "bytes": 14513
+    },
+    {
+      "path": "preparation-critique.json",
+      "sha256": "60aa8c279d352c732d34f9508bc47584d74a6b3b581c612da4c63885549965c0",
+      "bytes": 5581
+    },
+    {
+      "path": "preparation-critique.md",
+      "sha256": "6854c26d6753fc2f01488c65b50e34b94e2504f312fa6ba043277f88688f0aac",
+      "bytes": 6596
+    },
+    {
+      "path": "propagation.json",
+      "sha256": "488372b4665f6046ef604f8f3d42abb0f42927a8aaa65c16a0dc95616fc34165",
+      "bytes": 19161
+    },
+    {
+      "path": "qf03_apply.py",
+      "sha256": "1487164db76004b0e2fc03c098c92b7de2d78e0d8ca9638260f8b572bfe9e0ef",
+      "bytes": 13454
+    },
+    {
+      "path": "qualification-receipt.json",
+      "sha256": "27ba2feb05b5cad6b04ca6474e881007cc5a6a8970a4e508739abd5b7048069b",
+      "bytes": 1562
+    },
+    {
+      "path": "read-scope.json",
+      "sha256": "1ea493910a5e3b75ab86622eef0d30be93525610bb153ac74ea2b29c468d9cc3",
+      "bytes": 2309
+    },
+    {
+      "path": "verification.json",
+      "sha256": "52f07a44f3251f691412ee2ab9bbf0dcf8fe25201e3ee1e34554b122efe20560",
+      "bytes": 11708
+    },
+    {
+      "path": "verify_affected.py",
+      "sha256": "35a5bda2be398dbec56e8f57a415cf18914082c39720d3c93d8394323c01736b",
+      "bytes": 10505
+    }
+  ],
+  "ready_for_root_integration": true,
+  "direction_population": 19,
+  "old_products_withdrawn": 19,
+  "new_scoped_material_branches": 11,
+  "examined_unresolved": 8,
+  "qualified_parent_mutations": 0,
+  "publications": 0,
+  "native_implementations": 0,
+  "RLGWO_mutations": 0,
+  "same_existing_independent_functions_required": true,
+  "source_digest_receipts": 19,
+  "material_selection_corrected": true,
+  "generator_installation_idempotent": true
+}

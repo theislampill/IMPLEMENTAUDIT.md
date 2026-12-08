@@ -1,0 +1,59 @@
+{
+  "id": "S-QF02-X01",
+  "source_rows": [
+    {
+      "id": "a",
+      "runtime": 0.4,
+      "outcome": "success"
+    },
+    {
+      "id": "b",
+      "runtime": 0.5,
+      "outcome": "success"
+    },
+    {
+      "id": "c",
+      "runtime": 2.0,
+      "outcome": "failure"
+    }
+  ],
+  "selected_rows": [
+    {
+      "id": "a",
+      "runtime": 0.4,
+      "outcome": "success"
+    },
+    {
+      "id": "b",
+      "runtime": 0.5,
+      "outcome": "success"
+    }
+  ],
+  "two_receiving_questions": {
+    "selected_runtime_lt_1_failure_fraction": "0",
+    "full_source_failure_fraction": "1/3"
+  },
+  "combined_description_fraction": "1/5",
+  "root_grouped_fraction": "1/3",
+  "direct_source_fraction": "1/3",
+  "composition": "Receive source-to-view row map; retain selection predicate in the claim; combine overlapping descriptions by original row identity; choose the declared population before forming a descriptive fraction.",
+  "removal_controls": {
+    "without_row_identity": "Combining view and source occurrences yields 1/5 instead of 1/3 for the full-source task.",
+    "without_population_condition": "The selected zero-failure statement is falsely generalized beyond runtime<1.",
+    "without_source_access": "Deduplicating a,b alone cannot recover missing c; full-source rate remains unknown unless missing outcomes are supplied.",
+    "without_claimed_combination": "No DB-15 operation is required merely to retain a view."
+  },
+  "independent_premises": [
+    "Literal row identities and source completeness.",
+    "Declared population and filter meanings.",
+    "No inference of independent sampling from distinct row IDs."
+  ],
+  "cheap_alternative": "Read the original three-row table directly: same 1/3, no extra view/lineage infrastructure.",
+  "scientific_newness": {
+    "inherited_foundation": "Selection, overlap, provenance and descriptive counting are inherited.",
+    "useful_scoped_composition": "Yes: it distinguishes population conditioning from repeated-description counting on the already admitted view.",
+    "relative_to_IMPLEMENTAUDIT": "New explicit receiving operation and 1/5-versus-1/3 joined example; S-IK-X01 already subsumes the generic mechanism.",
+    "wider_novelty": "Not claimed; no novel property or three-lineage necessity."
+  },
+  "resources": "Three source rows, two selected rows and their join inspected. All preparation, mapping, review, maintenance and owner costs remain outside those row counts; no measured net saving."
+}

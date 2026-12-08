@@ -1,0 +1,4630 @@
+{
+  "role": "Exact author record before preparation I01/I02 metadata repair; finite values/statuses unchanged",
+  "before_dossier_sha256": "59c4b94c9c28567f55af08bb8c8603d2e346bf681207a64d80a12017ed9463a7",
+  "currentness_before": [
+    {
+      "id": "V3-F0049",
+      "source": "A1:AR-08",
+      "target": "A2:CMP-05",
+      "receiver_output": "receiving-results.json#/reverse_CMP05",
+      "changed_consequence": "The unfiltered five-record premise population becomes four current-scope records, only three with known reversibility, while old-success remains historically available. The receiver may not count old-success as current corroboration or turn the unknown row into confirmation. This adds a current-scope constraint to the evidence ledger without manufacturing a new empirical root.",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0347",
+      "source": "A2:CMP-02",
+      "target": "A1:AR-08",
+      "receiver_output": {
+        "scope": "Exact actual results and evidence in the preserved scientific contract bodies; no new output claimed."
+      },
+      "changed_consequence": "PRESERVE_ACCEPTED_V2_BINDING",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0355",
+      "source": "A2:CMP-03",
+      "target": "A1:AR-08",
+      "receiver_output": "EXAMINED_UNRESOLVED_AT_THE_SPECIFIED_BINDING",
+      "changed_consequence": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0363",
+      "source": "A2:CMP-04",
+      "target": "A1:AR-08",
+      "receiver_output": "EXAMINED_UNRESOLVED_AT_THE_SPECIFIED_BINDING",
+      "changed_consequence": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0376",
+      "source": "A2:CMP-05",
+      "target": "A1:AR-08",
+      "receiver_output": "receiving-results.json#/directions/A2:CMP-05",
+      "changed_consequence": "BOUNDED_LEAD_RECEIVED",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0390",
+      "source": "A2:CMP-06",
+      "target": "A1:AR-08",
+      "receiver_output": "receiving-results.json#/directions/A2:CMP-06",
+      "changed_consequence": "RECONCILE_PERFORMED",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0412",
+      "source": "A2:DIA-P01",
+      "target": "A1:AR-08",
+      "receiver_output": "EXAMINED_UNRESOLVED_AT_THE_SPECIFIED_BINDING",
+      "changed_consequence": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0421",
+      "source": "A2:DIA-P02",
+      "target": "A1:AR-08",
+      "receiver_output": "EXAMINED_UNRESOLVED_AT_THE_SPECIFIED_BINDING",
+      "changed_consequence": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0430",
+      "source": "A2:DIA-P03",
+      "target": "A1:AR-08",
+      "receiver_output": "EXAMINED_UNRESOLVED_AT_THE_SPECIFIED_BINDING",
+      "changed_consequence": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0439",
+      "source": "A2:DIA-P04",
+      "target": "A1:AR-08",
+      "receiver_output": "EXAMINED_UNRESOLVED_AT_THE_SPECIFIED_BINDING",
+      "changed_consequence": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0447",
+      "source": "A2:DIA-P05",
+      "target": "A1:AR-08",
+      "receiver_output": "EXAMINED_UNRESOLVED_AT_THE_SPECIFIED_BINDING",
+      "changed_consequence": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0456",
+      "source": "A2:DIA-P06",
+      "target": "A1:AR-08",
+      "receiver_output": "EXAMINED_UNRESOLVED_AT_THE_SPECIFIED_BINDING",
+      "changed_consequence": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0465",
+      "source": "A2:DIA-P07",
+      "target": "A1:AR-08",
+      "receiver_output": "EXAMINED_UNRESOLVED_AT_THE_SPECIFIED_BINDING",
+      "changed_consequence": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0474",
+      "source": "A2:DIA-P08",
+      "target": "A1:AR-08",
+      "receiver_output": "EXAMINED_UNRESOLVED_AT_THE_SPECIFIED_BINDING",
+      "changed_consequence": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0483",
+      "source": "A2:DIA-P09",
+      "target": "A1:AR-08",
+      "receiver_output": "EXAMINED_UNRESOLVED_AT_THE_SPECIFIED_BINDING",
+      "changed_consequence": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0491",
+      "source": "A2:DIA-P10",
+      "target": "A1:AR-08",
+      "receiver_output": "EXAMINED_UNRESOLVED_AT_THE_SPECIFIED_BINDING",
+      "changed_consequence": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0500",
+      "source": "A2:DIA-P11",
+      "target": "A1:AR-08",
+      "receiver_output": "EXAMINED_UNRESOLVED_AT_THE_SPECIFIED_BINDING",
+      "changed_consequence": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0508",
+      "source": "A2:DIA-P12",
+      "target": "A1:AR-08",
+      "receiver_output": "EXAMINED_UNRESOLVED_AT_THE_SPECIFIED_BINDING",
+      "changed_consequence": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0517",
+      "source": "A2:DIA-P13",
+      "target": "A1:AR-08",
+      "receiver_output": {
+        "scope": "Exact actual results and evidence in the preserved scientific contract bodies; no new output claimed."
+      },
+      "changed_consequence": "PRESERVE_ACCEPTED_V2_BINDING",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0525",
+      "source": "A2:FCA-01",
+      "target": "A1:AR-08",
+      "receiver_output": "receiving-results.json#/directions/A2:FCA-01",
+      "changed_consequence": "RECONCILE_PERFORMED",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0545",
+      "source": "A2:FCA-02",
+      "target": "A1:AR-08",
+      "receiver_output": "receiving-results.json#/directions/A2:FCA-02",
+      "changed_consequence": "RECONCILE_PERFORMED",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0566",
+      "source": "A2:FCA-03",
+      "target": "A1:AR-08",
+      "receiver_output": "EXAMINED_UNRESOLVED_AT_THE_SPECIFIED_BINDING",
+      "changed_consequence": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0580",
+      "source": "A2:FCA-04",
+      "target": "A1:AR-08",
+      "receiver_output": "EXAMINED_UNRESOLVED_AT_THE_SPECIFIED_BINDING",
+      "changed_consequence": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0594",
+      "source": "A2:FCA-05",
+      "target": "A1:AR-08",
+      "receiver_output": "receiving-results.json#/directions/A2:FCA-05",
+      "changed_consequence": "RECONCILE_PERFORMED",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0616",
+      "source": "A2:FCA-06",
+      "target": "A1:AR-08",
+      "receiver_output": "receiving-results.json#/directions/A2:FCA-06",
+      "changed_consequence": "CAUSAL_NEIGHBOR_RECEIVED",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0627",
+      "source": "A2:GTS-01",
+      "target": "A1:AR-08",
+      "receiver_output": "receiving-results.json#/directions/A2:GTS-01",
+      "changed_consequence": "BOUNDED_LEAD_RECEIVED",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0639",
+      "source": "A2:GTS-02",
+      "target": "A1:AR-08",
+      "receiver_output": "receiving-results.json#/directions/A2:GTS-02",
+      "changed_consequence": "BOUNDED_LEAD_RECEIVED",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0651",
+      "source": "A2:GTS-03",
+      "target": "A1:AR-08",
+      "receiver_output": "receiving-results.json#/directions/A2:GTS-03",
+      "changed_consequence": "CAUSAL_NEIGHBOR_RECEIVED",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0663",
+      "source": "A2:GTS-04",
+      "target": "A1:AR-08",
+      "receiver_output": "receiving-results.json#/directions/A2:GTS-04",
+      "changed_consequence": "BOUNDED_LEAD_RECEIVED",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0674",
+      "source": "A2:GTS-05",
+      "target": "A1:AR-08",
+      "receiver_output": "receiving-results.json#/directions/A2:GTS-05",
+      "changed_consequence": "CAUSAL_NEIGHBOR_RECEIVED",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0687",
+      "source": "A2:GTS-06",
+      "target": "A1:AR-08",
+      "receiver_output": {
+        "scope": "Exact actual results and evidence in the preserved scientific contract bodies; no new output claimed."
+      },
+      "changed_consequence": "PRESERVE_ACCEPTED_V2_BINDING",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0697",
+      "source": "A2:GTS-07",
+      "target": "A1:AR-08",
+      "receiver_output": "EXAMINED_UNRESOLVED_AT_THE_SPECIFIED_BINDING",
+      "changed_consequence": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0706",
+      "source": "A2:MDE-01",
+      "target": "A1:AR-08",
+      "receiver_output": "receiving-results.json#/directions/A2:MDE-01",
+      "changed_consequence": "CAUSAL_NEIGHBOR_RECEIVED",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0729",
+      "source": "A2:MDE-02",
+      "target": "A1:AR-08",
+      "receiver_output": "receiving-results.json#/directions/A2:MDE-02",
+      "changed_consequence": "RECONCILE_PERFORMED",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0752",
+      "source": "A2:MDE-03",
+      "target": "A1:AR-08",
+      "receiver_output": "receiving-results.json#/directions/A2:MDE-03",
+      "changed_consequence": "CAUSAL_NEIGHBOR_RECEIVED",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0765",
+      "source": "A2:MDE-04",
+      "target": "A1:AR-08",
+      "receiver_output": {
+        "scope": "Exact actual results and evidence in the preserved scientific contract bodies; no new output claimed."
+      },
+      "changed_consequence": "PRESERVE_ACCEPTED_V2_BINDING",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0776",
+      "source": "A2:MDE-05",
+      "target": "A1:AR-08",
+      "receiver_output": "EXAMINED_UNRESOLVED_AT_THE_SPECIFIED_BINDING",
+      "changed_consequence": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0784",
+      "source": "A2:MDE-06",
+      "target": "A1:AR-08",
+      "receiver_output": "EXAMINED_UNRESOLVED_AT_THE_SPECIFIED_BINDING",
+      "changed_consequence": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0793",
+      "source": "A2:MDE-07",
+      "target": "A1:AR-08",
+      "receiver_output": "receiving-results.json#/directions/A2:MDE-07",
+      "changed_consequence": "RECONCILE_PERFORMED",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0819",
+      "source": "A2:ONT-01",
+      "target": "A1:AR-08",
+      "receiver_output": "EXAMINED_UNRESOLVED_AT_THE_SPECIFIED_BINDING",
+      "changed_consequence": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0829",
+      "source": "A2:ONT-02",
+      "target": "A1:AR-08",
+      "receiver_output": "EXAMINED_UNRESOLVED_AT_THE_SPECIFIED_BINDING",
+      "changed_consequence": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0838",
+      "source": "A2:ONT-03",
+      "target": "A1:AR-08",
+      "receiver_output": "EXAMINED_UNRESOLVED_AT_THE_SPECIFIED_BINDING",
+      "changed_consequence": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0846",
+      "source": "A2:ONT-04",
+      "target": "A1:AR-08",
+      "receiver_output": "EXAMINED_UNRESOLVED_AT_THE_SPECIFIED_BINDING",
+      "changed_consequence": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0857",
+      "source": "A2:ONT-05",
+      "target": "A1:AR-08",
+      "receiver_output": "EXAMINED_UNRESOLVED_AT_THE_SPECIFIED_BINDING",
+      "changed_consequence": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0864",
+      "source": "A2:ONT-06",
+      "target": "A1:AR-08",
+      "receiver_output": "EXAMINED_UNRESOLVED_AT_THE_SPECIFIED_BINDING",
+      "changed_consequence": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "result_pointer": null
+    },
+    {
+      "id": "V3-F0870",
+      "source": "A2:ONT-07",
+      "target": "A1:AR-08",
+      "receiver_output": "EXAMINED_UNRESOLVED_AT_THE_SPECIFIED_BINDING",
+      "changed_consequence": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "result_pointer": null
+    }
+  ],
+  "full_input_rule_before": "Every inherited trace retains its complete native record/locator and unchanged source-root package. Correction summaries are navigation only; B1\u2013B3 receive the full linked scientific inputs, the v1 review history and both eventual v2 terminal judgments.",
+  "S_qualification_before": [
+    {
+      "id": "INTAKE-S-N01",
+      "current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED"
+    },
+    {
+      "id": "INTAKE-S-N02",
+      "current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED"
+    },
+    {
+      "id": "INTAKE-S-N03",
+      "current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED"
+    },
+    {
+      "id": "INTAKE-S-N04",
+      "current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED"
+    },
+    {
+      "id": "INTAKE-S-N05",
+      "current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED"
+    },
+    {
+      "id": "INTAKE-S-N06",
+      "current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED"
+    },
+    {
+      "id": "INTAKE-S-N07",
+      "current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED"
+    },
+    {
+      "id": "INTAKE-S-N08",
+      "current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED"
+    },
+    {
+      "id": "INTAKE-S-N09",
+      "current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED"
+    },
+    {
+      "id": "INTAKE-S-N10",
+      "current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED"
+    },
+    {
+      "id": "INTAKE-S-N11",
+      "current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED"
+    },
+    {
+      "id": "INTAKE-S-N12",
+      "current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED"
+    },
+    {
+      "id": "INTAKE-S-N13",
+      "current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED"
+    },
+    {
+      "id": "INTAKE-S-N14",
+      "current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED"
+    },
+    {
+      "id": "INTAKE-S-N15",
+      "current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED"
+    },
+    {
+      "id": "INTAKE-S-N16",
+      "current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED"
+    }
+  ],
+  "after_dossier_sha256": "c5dd678baa57c907e5b5b92d6d994a3875d9866fd80dd22599c3ac16bc26b782",
+  "currentness_after": [
+    {
+      "id": "V3-F0049",
+      "result_pointer": "corrections/v3/currentness/receiving-results.json#/reverse_CMP05",
+      "changed_consequence": "The unfiltered five-record premise population becomes four current-scope records, only three with known reversibility, while old-success remains historically available. The receiver may not count old-success as current corroboration or turn the unknown row into confirmation. This adds a current-scope constraint to the evidence ledger without manufacturing a new empirical root.",
+      "assessment_category": "INDEPENDENT_SOURCE_CRITERION_RECEIVED",
+      "receiver_output_inlined": true
+    },
+    {
+      "id": "V3-F0347",
+      "result_pointer": null,
+      "changed_consequence": "Accepted existing currentness relation is preserved unchanged. Its precise scope is the current contract; no repetition or new positive credit.",
+      "assessment_category": "PRESERVE_ACCEPTED_V2_BINDING",
+      "receiver_output_inlined": true
+    },
+    {
+      "id": "V3-F0355",
+      "result_pointer": null,
+      "changed_consequence": "This exact supplied product lacks the stated change/reuse binding; the product itself is not called absent. No positive-dictionary test is used. Reopen if the named binding is supplied.",
+      "assessment_category": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "receiver_output_inlined": false
+    },
+    {
+      "id": "V3-F0363",
+      "result_pointer": null,
+      "changed_consequence": "This exact supplied product lacks the stated change/reuse binding; the product itself is not called absent. No positive-dictionary test is used. Reopen if the named binding is supplied.",
+      "assessment_category": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "receiver_output_inlined": false
+    },
+    {
+      "id": "V3-F0376",
+      "result_pointer": "corrections/v3/currentness/receiving-results.json#/directions/A2:CMP-05",
+      "changed_consequence": "Old K1 agreement is not a receipt that the changed-scope operation used u_abc. A current evaluation receipt or explicit reuse proof is required; the actual numerical K1/K2 comparison remains the independent OP02 input.",
+      "assessment_category": "BOUNDED_LEAD_RECEIVED",
+      "receiver_output_inlined": true
+    },
+    {
+      "id": "V3-F0390",
+      "result_pointer": "corrections/v3/currentness/receiving-results.json#/directions/A2:CMP-06",
+      "changed_consequence": "Attribute changed rule/answer status to the new context; do not erase the original scope.",
+      "assessment_category": "RECONCILE_PERFORMED",
+      "receiver_output_inlined": true
+    },
+    {
+      "id": "V3-F0412",
+      "result_pointer": null,
+      "changed_consequence": "This exact supplied product lacks the stated change/reuse binding; the product itself is not called absent. No positive-dictionary test is used. Reopen if the named binding is supplied.",
+      "assessment_category": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "receiver_output_inlined": false
+    },
+    {
+      "id": "V3-F0421",
+      "result_pointer": null,
+      "changed_consequence": "This exact supplied product lacks the stated change/reuse binding; the product itself is not called absent. No positive-dictionary test is used. Reopen if the named binding is supplied.",
+      "assessment_category": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "receiver_output_inlined": false
+    },
+    {
+      "id": "V3-F0430",
+      "result_pointer": null,
+      "changed_consequence": "This exact supplied product lacks the stated change/reuse binding; the product itself is not called absent. No positive-dictionary test is used. Reopen if the named binding is supplied.",
+      "assessment_category": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "receiver_output_inlined": false
+    },
+    {
+      "id": "V3-F0439",
+      "result_pointer": null,
+      "changed_consequence": "This exact supplied product lacks the stated change/reuse binding; the product itself is not called absent. No positive-dictionary test is used. Reopen if the named binding is supplied.",
+      "assessment_category": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "receiver_output_inlined": false
+    },
+    {
+      "id": "V3-F0447",
+      "result_pointer": null,
+      "changed_consequence": "This exact supplied product lacks the stated change/reuse binding; the product itself is not called absent. No positive-dictionary test is used. Reopen if the named binding is supplied.",
+      "assessment_category": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "receiver_output_inlined": false
+    },
+    {
+      "id": "V3-F0456",
+      "result_pointer": null,
+      "changed_consequence": "This exact supplied product lacks the stated change/reuse binding; the product itself is not called absent. No positive-dictionary test is used. Reopen if the named binding is supplied.",
+      "assessment_category": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "receiver_output_inlined": false
+    },
+    {
+      "id": "V3-F0465",
+      "result_pointer": null,
+      "changed_consequence": "This exact supplied product lacks the stated change/reuse binding; the product itself is not called absent. No positive-dictionary test is used. Reopen if the named binding is supplied.",
+      "assessment_category": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "receiver_output_inlined": false
+    },
+    {
+      "id": "V3-F0474",
+      "result_pointer": null,
+      "changed_consequence": "This exact supplied product lacks the stated change/reuse binding; the product itself is not called absent. No positive-dictionary test is used. Reopen if the named binding is supplied.",
+      "assessment_category": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "receiver_output_inlined": false
+    },
+    {
+      "id": "V3-F0483",
+      "result_pointer": null,
+      "changed_consequence": "This exact supplied product lacks the stated change/reuse binding; the product itself is not called absent. No positive-dictionary test is used. Reopen if the named binding is supplied.",
+      "assessment_category": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "receiver_output_inlined": false
+    },
+    {
+      "id": "V3-F0491",
+      "result_pointer": null,
+      "changed_consequence": "This exact supplied product lacks the stated change/reuse binding; the product itself is not called absent. No positive-dictionary test is used. Reopen if the named binding is supplied.",
+      "assessment_category": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "receiver_output_inlined": false
+    },
+    {
+      "id": "V3-F0500",
+      "result_pointer": null,
+      "changed_consequence": "This exact supplied product lacks the stated change/reuse binding; the product itself is not called absent. No positive-dictionary test is used. Reopen if the named binding is supplied.",
+      "assessment_category": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "receiver_output_inlined": false
+    },
+    {
+      "id": "V3-F0508",
+      "result_pointer": null,
+      "changed_consequence": "This exact supplied product lacks the stated change/reuse binding; the product itself is not called absent. No positive-dictionary test is used. Reopen if the named binding is supplied.",
+      "assessment_category": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "receiver_output_inlined": false
+    },
+    {
+      "id": "V3-F0517",
+      "result_pointer": null,
+      "changed_consequence": "Accepted existing currentness relation is preserved unchanged. Its precise scope is the current contract; no repetition or new positive credit.",
+      "assessment_category": "PRESERVE_ACCEPTED_V2_BINDING",
+      "receiver_output_inlined": true
+    },
+    {
+      "id": "V3-F0525",
+      "result_pointer": "corrections/v3/currentness/receiving-results.json#/directions/A2:FCA-01",
+      "changed_consequence": "A true original context-local implication is not reusable unchanged as the expanded-context implication.",
+      "assessment_category": "RECONCILE_PERFORMED",
+      "receiver_output_inlined": true
+    },
+    {
+      "id": "V3-F0545",
+      "result_pointer": "corrections/v3/currentness/receiving-results.json#/directions/A2:FCA-02",
+      "changed_consequence": "Keep K1 answers historical; return K2 answers for the explicit K2 request.",
+      "assessment_category": "RECONCILE_PERFORMED",
+      "receiver_output_inlined": true
+    },
+    {
+      "id": "V3-F0566",
+      "result_pointer": null,
+      "changed_consequence": "This exact supplied product lacks the stated change/reuse binding; the product itself is not called absent. No positive-dictionary test is used. Reopen if the named binding is supplied.",
+      "assessment_category": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "receiver_output_inlined": false
+    },
+    {
+      "id": "V3-F0580",
+      "result_pointer": null,
+      "changed_consequence": "This exact supplied product lacks the stated change/reuse binding; the product itself is not called absent. No positive-dictionary test is used. Reopen if the named binding is supplied.",
+      "assessment_category": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "receiver_output_inlined": false
+    },
+    {
+      "id": "V3-F0594",
+      "result_pointer": "corrections/v3/currentness/receiving-results.json#/directions/A2:FCA-05",
+      "changed_consequence": "Reject unchanged use of the old selected view for this K2 task; retain it as a valid K1 view.",
+      "assessment_category": "RECONCILE_PERFORMED",
+      "receiver_output_inlined": true
+    },
+    {
+      "id": "V3-F0616",
+      "result_pointer": "corrections/v3/currentness/receiving-results.json#/directions/A2:FCA-06",
+      "changed_consequence": "The old positive relational answer is not the current successor-state answer; this does not assert physical execution or authorization.",
+      "assessment_category": "CAUSAL_NEIGHBOR_RECEIVED",
+      "receiver_output_inlined": true
+    },
+    {
+      "id": "V3-F0627",
+      "result_pointer": "corrections/v3/currentness/receiving-results.json#/directions/A2:GTS-01",
+      "changed_consequence": "Keep the source-state certificate attached to GX; it does not answer D-membership at the supplied successor GY.",
+      "assessment_category": "BOUNDED_LEAD_RECEIVED",
+      "receiver_output_inlined": true
+    },
+    {
+      "id": "V3-F0639",
+      "result_pointer": "corrections/v3/currentness/receiving-results.json#/directions/A2:GTS-02",
+      "changed_consequence": "A historical rZ match certificate at GX is not current enabledness after the interfering rY step.",
+      "assessment_category": "BOUNDED_LEAD_RECEIVED",
+      "receiver_output_inlined": true
+    },
+    {
+      "id": "V3-F0651",
+      "result_pointer": "corrections/v3/currentness/receiving-results.json#/directions/A2:GTS-03",
+      "changed_consequence": "Reject old HostX reuse under every received endpoint, while preserving uncertainty about HostY. No branch is invented.",
+      "assessment_category": "CAUSAL_NEIGHBOR_RECEIVED",
+      "receiver_output_inlined": true
+    },
+    {
+      "id": "V3-F0663",
+      "result_pointer": "corrections/v3/currentness/receiving-results.json#/directions/A2:GTS-04",
+      "changed_consequence": "Retain the historical input-domain membership fact; reject its transfer as a current domain premise.",
+      "assessment_category": "BOUNDED_LEAD_RECEIVED",
+      "receiver_output_inlined": true
+    },
+    {
+      "id": "V3-F0674",
+      "result_pointer": "corrections/v3/currentness/receiving-results.json#/directions/A2:GTS-05",
+      "changed_consequence": "The current hard-condition check succeeds after the actual formal move; that preserved fact does not preserve the soft score or establish progress/authority.",
+      "assessment_category": "CAUSAL_NEIGHBOR_RECEIVED",
+      "receiver_output_inlined": true
+    },
+    {
+      "id": "V3-F0687",
+      "result_pointer": null,
+      "changed_consequence": "Accepted existing currentness relation is preserved unchanged. Its precise scope is the current contract; no repetition or new positive credit.",
+      "assessment_category": "PRESERVE_ACCEPTED_V2_BINDING",
+      "receiver_output_inlined": true
+    },
+    {
+      "id": "V3-F0697",
+      "result_pointer": null,
+      "changed_consequence": "This exact supplied product lacks the stated change/reuse binding; the product itself is not called absent. No positive-dictionary test is used. Reopen if the named binding is supplied.",
+      "assessment_category": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "receiver_output_inlined": false
+    },
+    {
+      "id": "V3-F0706",
+      "result_pointer": "corrections/v3/currentness/receiving-results.json#/directions/A2:MDE-01",
+      "changed_consequence": "The source purpose selects the actual protected question and changes the current-use verdict on the same independently supplied update. It need not itself produce the update; sharing OP08 genealogy adds no independent observation or discovery.",
+      "assessment_category": "CAUSAL_NEIGHBOR_RECEIVED",
+      "receiver_output_inlined": true
+    },
+    {
+      "id": "V3-F0729",
+      "result_pointer": "corrections/v3/currentness/receiving-results.json#/directions/A2:MDE-02",
+      "changed_consequence": "Preservation of the named answer and current execution of the old renderer have different results. Use the supplied new decoder for current rows.",
+      "assessment_category": "RECONCILE_PERFORMED",
+      "receiver_output_inlined": true
+    },
+    {
+      "id": "V3-F0752",
+      "result_pointer": "corrections/v3/currentness/receiving-results.json#/directions/A2:MDE-03",
+      "changed_consequence": "Same first-coordinate value permits that bounded reuse; the complementary answer changes. A single update therefore has different current-use consequences by question.",
+      "assessment_category": "CAUSAL_NEIGHBOR_RECEIVED",
+      "receiver_output_inlined": true
+    },
+    {
+      "id": "V3-F0765",
+      "result_pointer": null,
+      "changed_consequence": "Accepted existing currentness relation is preserved unchanged. Its precise scope is the current contract; no repetition or new positive credit.",
+      "assessment_category": "PRESERVE_ACCEPTED_V2_BINDING",
+      "receiver_output_inlined": true
+    },
+    {
+      "id": "V3-F0776",
+      "result_pointer": null,
+      "changed_consequence": "This exact supplied product lacks the stated change/reuse binding; the product itself is not called absent. No positive-dictionary test is used. Reopen if the named binding is supplied.",
+      "assessment_category": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "receiver_output_inlined": false
+    },
+    {
+      "id": "V3-F0784",
+      "result_pointer": null,
+      "changed_consequence": "This exact supplied product lacks the stated change/reuse binding; the product itself is not called absent. No positive-dictionary test is used. Reopen if the named binding is supplied.",
+      "assessment_category": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "receiver_output_inlined": false
+    },
+    {
+      "id": "V3-F0793",
+      "result_pointer": "corrections/v3/currentness/receiving-results.json#/directions/A2:MDE-07",
+      "changed_consequence": "The retained current failure receipt defeats transfer of the old-expression success claim; the two repaired observations support only their stated finite scope.",
+      "assessment_category": "RECONCILE_PERFORMED",
+      "receiver_output_inlined": true
+    },
+    {
+      "id": "V3-F0819",
+      "result_pointer": null,
+      "changed_consequence": "This exact supplied product lacks the stated change/reuse binding; the product itself is not called absent. No positive-dictionary test is used. Reopen if the named binding is supplied.",
+      "assessment_category": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "receiver_output_inlined": false
+    },
+    {
+      "id": "V3-F0829",
+      "result_pointer": null,
+      "changed_consequence": "This exact supplied product lacks the stated change/reuse binding; the product itself is not called absent. No positive-dictionary test is used. Reopen if the named binding is supplied.",
+      "assessment_category": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "receiver_output_inlined": false
+    },
+    {
+      "id": "V3-F0838",
+      "result_pointer": null,
+      "changed_consequence": "This exact supplied product lacks the stated change/reuse binding; the product itself is not called absent. No positive-dictionary test is used. Reopen if the named binding is supplied.",
+      "assessment_category": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "receiver_output_inlined": false
+    },
+    {
+      "id": "V3-F0846",
+      "result_pointer": null,
+      "changed_consequence": "This exact supplied product lacks the stated change/reuse binding; the product itself is not called absent. No positive-dictionary test is used. Reopen if the named binding is supplied.",
+      "assessment_category": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "receiver_output_inlined": false
+    },
+    {
+      "id": "V3-F0857",
+      "result_pointer": null,
+      "changed_consequence": "This exact supplied product lacks the stated change/reuse binding; the product itself is not called absent. No positive-dictionary test is used. Reopen if the named binding is supplied.",
+      "assessment_category": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "receiver_output_inlined": false
+    },
+    {
+      "id": "V3-F0864",
+      "result_pointer": null,
+      "changed_consequence": "This exact supplied product lacks the stated change/reuse binding; the product itself is not called absent. No positive-dictionary test is used. Reopen if the named binding is supplied.",
+      "assessment_category": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "receiver_output_inlined": false
+    },
+    {
+      "id": "V3-F0870",
+      "result_pointer": null,
+      "changed_consequence": "This exact supplied product lacks the stated change/reuse binding; the product itself is not called absent. No positive-dictionary test is used. Reopen if the named binding is supplied.",
+      "assessment_category": "EXPLICIT_NATIVE_ROLE_ASSESSMENT",
+      "receiver_output_inlined": false
+    }
+  ],
+  "full_input_rule_after": "Every inherited trace retains its complete native record/locator and unchanged source-root package. Correction summaries are navigation only; B1\u2013B3 receive the full linked scientific inputs, the v1 and v2 review histories and both eventual v3 terminal judgments.",
+  "S_qualification_after": [
+    {
+      "id": "INTAKE-S-N01",
+      "current_qualification": "AUTHOR_CORRECTED_V3; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED",
+      "inherited_v2_current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED"
+    },
+    {
+      "id": "INTAKE-S-N02",
+      "current_qualification": "AUTHOR_CORRECTED_V3; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED",
+      "inherited_v2_current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED"
+    },
+    {
+      "id": "INTAKE-S-N03",
+      "current_qualification": "AUTHOR_CORRECTED_V3; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED",
+      "inherited_v2_current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED"
+    },
+    {
+      "id": "INTAKE-S-N04",
+      "current_qualification": "AUTHOR_CORRECTED_V3; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED",
+      "inherited_v2_current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED"
+    },
+    {
+      "id": "INTAKE-S-N05",
+      "current_qualification": "AUTHOR_CORRECTED_V3; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED",
+      "inherited_v2_current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED"
+    },
+    {
+      "id": "INTAKE-S-N06",
+      "current_qualification": "AUTHOR_CORRECTED_V3; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED",
+      "inherited_v2_current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED"
+    },
+    {
+      "id": "INTAKE-S-N07",
+      "current_qualification": "AUTHOR_CORRECTED_V3; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED",
+      "inherited_v2_current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED"
+    },
+    {
+      "id": "INTAKE-S-N08",
+      "current_qualification": "AUTHOR_CORRECTED_V3; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED",
+      "inherited_v2_current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED"
+    },
+    {
+      "id": "INTAKE-S-N09",
+      "current_qualification": "AUTHOR_CORRECTED_V3; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED",
+      "inherited_v2_current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED"
+    },
+    {
+      "id": "INTAKE-S-N10",
+      "current_qualification": "AUTHOR_CORRECTED_V3; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED",
+      "inherited_v2_current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED"
+    },
+    {
+      "id": "INTAKE-S-N11",
+      "current_qualification": "AUTHOR_CORRECTED_V3; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED",
+      "inherited_v2_current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED"
+    },
+    {
+      "id": "INTAKE-S-N12",
+      "current_qualification": "AUTHOR_CORRECTED_V3; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED",
+      "inherited_v2_current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED"
+    },
+    {
+      "id": "INTAKE-S-N13",
+      "current_qualification": "AUTHOR_CORRECTED_V3; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED",
+      "inherited_v2_current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED"
+    },
+    {
+      "id": "INTAKE-S-N14",
+      "current_qualification": "AUTHOR_CORRECTED_V3; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED",
+      "inherited_v2_current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED"
+    },
+    {
+      "id": "INTAKE-S-N15",
+      "current_qualification": "AUTHOR_CORRECTED_V3; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED",
+      "inherited_v2_current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED"
+    },
+    {
+      "id": "INTAKE-S-N16",
+      "current_qualification": "AUTHOR_CORRECTED_V3; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED",
+      "inherited_v2_current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED"
+    }
+  ],
+  "scientific_status_changes": 0,
+  "finite_inputs_instruments_results_changes": 0,
+  "preservation_checker_scope": "All original scientific fields and governance retained; only the exact V2-to-V3 active subject/history strings change, with original strings retained and checked separately.",
+  "nested_result_location_before": [
+    {
+      "id": "V3-F0002",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/SEMANTIC_FEASIBILITY_BEFORE_COST",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/0"
+    },
+    {
+      "id": "V3-F0004",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/1"
+    },
+    {
+      "id": "V3-F0005",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/2"
+    },
+    {
+      "id": "V3-F0013",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/SEMANTIC_FEASIBILITY_BEFORE_COST",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/3"
+    },
+    {
+      "id": "V3-F0014",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/4"
+    },
+    {
+      "id": "V3-F0033",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/5"
+    },
+    {
+      "id": "V3-F0035",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/7"
+    },
+    {
+      "id": "V3-F0037",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING/codebook_receiving",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/8"
+    },
+    {
+      "id": "V3-F0038",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/9"
+    },
+    {
+      "id": "V3-F0040",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/SEMANTIC_FEASIBILITY_BEFORE_COST",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/10"
+    },
+    {
+      "id": "V3-F0043",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/11"
+    },
+    {
+      "id": "V3-F0044",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/12"
+    },
+    {
+      "id": "V3-F0046",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/SEMANTIC_FEASIBILITY_BEFORE_COST",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/13"
+    },
+    {
+      "id": "V3-F0047",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/14"
+    },
+    {
+      "id": "V3-F0053",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/SEMANTIC_FEASIBILITY_BEFORE_COST",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/15"
+    },
+    {
+      "id": "V3-F0055",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/16"
+    },
+    {
+      "id": "V3-F0056",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/17"
+    },
+    {
+      "id": "V3-F0058",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/SEMANTIC_FEASIBILITY_BEFORE_COST",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/18"
+    },
+    {
+      "id": "V3-F0059",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/19"
+    },
+    {
+      "id": "V3-F0060",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/independent_reverse_operations/A1:AR-12>A2:CMP-05",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/7"
+    },
+    {
+      "id": "V3-F0062",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/independent_reverse_operations/A1:AR-12>A2:FCA-01",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/23"
+    },
+    {
+      "id": "V3-F0064",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/independent_reverse_operations/A1:AR-12>A2:FCA-05",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/39"
+    },
+    {
+      "id": "V3-F0065",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/independent_reverse_operations/A1:AR-12>A2:FCA-06",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/47"
+    },
+    {
+      "id": "V3-F0071",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/independent_reverse_operations/A1:AR-12>A2:MDE-01",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/95"
+    },
+    {
+      "id": "V3-F0072",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/independent_reverse_operations/A1:AR-12>A2:MDE-02",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/103"
+    },
+    {
+      "id": "V3-F0074",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/independent_reverse_operations/A1:AR-12>A2:MDE-07",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/119"
+    },
+    {
+      "id": "V3-F0084",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/SEMANTIC_FEASIBILITY_BEFORE_COST",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/20"
+    },
+    {
+      "id": "V3-F0087",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/21"
+    },
+    {
+      "id": "V3-F0088",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/22"
+    },
+    {
+      "id": "V3-F0090",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/SEMANTIC_FEASIBILITY_BEFORE_COST",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/23"
+    },
+    {
+      "id": "V3-F0091",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/24"
+    },
+    {
+      "id": "V3-F0092",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/independent_reverse_operations/A1:CI-03>A2:CMP-05",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/5"
+    },
+    {
+      "id": "V3-F0096",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/independent_reverse_operations/A1:CI-03>A2:FCA-05",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/37"
+    },
+    {
+      "id": "V3-F0097",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/independent_reverse_operations/A1:CI-03>A2:FCA-06",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/45"
+    },
+    {
+      "id": "V3-F0103",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/independent_reverse_operations/A1:CI-03>A2:MDE-01",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/93"
+    },
+    {
+      "id": "V3-F0106",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/independent_reverse_operations/A1:CI-03>A2:MDE-07",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/117"
+    },
+    {
+      "id": "V3-F0109",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/SEMANTIC_FEASIBILITY_BEFORE_COST",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/27"
+    },
+    {
+      "id": "V3-F0112",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/30"
+    },
+    {
+      "id": "V3-F0127",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/45"
+    },
+    {
+      "id": "V3-F0144",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/SEMANTIC_FEASIBILITY_BEFORE_COST",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/62"
+    },
+    {
+      "id": "V3-F0145",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/63"
+    },
+    {
+      "id": "V3-F0213",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/independent_reverse_operations/A1:DB-07>A2:CMP-05",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/1"
+    },
+    {
+      "id": "V3-F0220",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/independent_reverse_operations/A1:DB-07>A2:FCA-06",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/41"
+    },
+    {
+      "id": "V3-F0226",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/independent_reverse_operations/A1:DB-07>A2:MDE-01",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/89"
+    },
+    {
+      "id": "V3-F0230",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/CONDITIONED_VALIDATION_RECEIVING",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/77"
+    },
+    {
+      "id": "V3-F0246",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/independent_reverse_operations/A1:DB-12>A2:CMP-05",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/3"
+    },
+    {
+      "id": "V3-F0250",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/independent_reverse_operations/A1:DB-12>A2:FCA-05",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/35"
+    },
+    {
+      "id": "V3-F0251",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/independent_reverse_operations/A1:DB-12>A2:FCA-06",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/43"
+    },
+    {
+      "id": "V3-F0257",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/independent_reverse_operations/A1:DB-12>A2:MDE-01",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/91"
+    },
+    {
+      "id": "V3-F0260",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/independent_reverse_operations/A1:DB-12>A2:MDE-07",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/115"
+    },
+    {
+      "id": "V3-F0314",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/independent_reverse_operations/A1:IR-08>A2:FCA-03",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/125"
+    },
+    {
+      "id": "V3-F0349",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:CMP-02",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/79"
+    },
+    {
+      "id": "V3-F0358",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:CMP-03",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/82"
+    },
+    {
+      "id": "V3-F0365",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:CMP-04",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/83"
+    },
+    {
+      "id": "V3-F0377",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:CMP-05>A1:AR-12",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/6"
+    },
+    {
+      "id": "V3-F0379",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:CMP-05>A1:CI-03",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/4"
+    },
+    {
+      "id": "V3-F0380",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:CMP-05",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/84"
+    },
+    {
+      "id": "V3-F0383",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:CMP-05>A1:DB-07",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/0"
+    },
+    {
+      "id": "V3-F0384",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:CMP-05>A1:DB-12",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/2"
+    },
+    {
+      "id": "V3-F0396",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:CMP-06",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/90"
+    },
+    {
+      "id": "V3-F0401",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/CONTEXT_COMPATIBILITY_RECEIVING/closure",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/91"
+    },
+    {
+      "id": "V3-F0408",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:CMP-06>A1:IR-08",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/128"
+    },
+    {
+      "id": "V3-F0414",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:DIA-P01",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/92"
+    },
+    {
+      "id": "V3-F0423",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:DIA-P02",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/93"
+    },
+    {
+      "id": "V3-F0432",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:DIA-P03",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/94"
+    },
+    {
+      "id": "V3-F0441",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:DIA-P04",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/95"
+    },
+    {
+      "id": "V3-F0449",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:DIA-P05",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/96"
+    },
+    {
+      "id": "V3-F0458",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:DIA-P06",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/97"
+    },
+    {
+      "id": "V3-F0467",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:DIA-P07",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/98"
+    },
+    {
+      "id": "V3-F0476",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:DIA-P08",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/99"
+    },
+    {
+      "id": "V3-F0485",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:DIA-P09",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/100"
+    },
+    {
+      "id": "V3-F0493",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:DIA-P10",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/101"
+    },
+    {
+      "id": "V3-F0502",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:DIA-P11",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/102"
+    },
+    {
+      "id": "V3-F0510",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:DIA-P12",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/103"
+    },
+    {
+      "id": "V3-F0515",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/AVAILABLE_DECODER_RECEIVING/diagnosis",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/104"
+    },
+    {
+      "id": "V3-F0519",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:DIA-P13",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/105"
+    },
+    {
+      "id": "V3-F0526",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:FCA-01>A1:AR-12",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/22"
+    },
+    {
+      "id": "V3-F0530",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:FCA-01",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/106"
+    },
+    {
+      "id": "V3-F0533",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/CONTEXT_COMPATIBILITY_RECEIVING/snapshot",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/107"
+    },
+    {
+      "id": "V3-F0539",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:FCA-01>A1:IR-08",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/120"
+    },
+    {
+      "id": "V3-F0551",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:FCA-02",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/113"
+    },
+    {
+      "id": "V3-F0555",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/CONTEXT_COMPATIBILITY_RECEIVING/closure",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/114"
+    },
+    {
+      "id": "V3-F0562",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:FCA-02>A1:IR-08",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/122"
+    },
+    {
+      "id": "V3-F0569",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:FCA-03",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/115"
+    },
+    {
+      "id": "V3-F0575",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:FCA-03>A1:IR-08",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/124"
+    },
+    {
+      "id": "V3-F0582",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:FCA-04",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/116"
+    },
+    {
+      "id": "V3-F0592",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/AVAILABLE_DECODER_RECEIVING/closure",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/117"
+    },
+    {
+      "id": "V3-F0595",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:FCA-05>A1:AR-12",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/38"
+    },
+    {
+      "id": "V3-F0598",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:FCA-05>A1:CI-03",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/36"
+    },
+    {
+      "id": "V3-F0599",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:FCA-05",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/118"
+    },
+    {
+      "id": "V3-F0604",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/CONTEXT_COMPATIBILITY_RECEIVING/closure",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/119"
+    },
+    {
+      "id": "V3-F0606",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:FCA-05>A1:DB-12",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/34"
+    },
+    {
+      "id": "V3-F0612",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:FCA-05>A1:IR-08",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/126"
+    },
+    {
+      "id": "V3-F0617",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:FCA-06>A1:AR-12",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/46"
+    },
+    {
+      "id": "V3-F0619",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:FCA-06>A1:CI-03",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/44"
+    },
+    {
+      "id": "V3-F0620",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:FCA-06",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/120"
+    },
+    {
+      "id": "V3-F0622",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:FCA-06>A1:DB-07",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/40"
+    },
+    {
+      "id": "V3-F0623",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:FCA-06>A1:DB-12",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/42"
+    },
+    {
+      "id": "V3-F0628",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:GTS-01>A1:AR-12",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/54"
+    },
+    {
+      "id": "V3-F0630",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:GTS-01>A1:CI-03",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/52"
+    },
+    {
+      "id": "V3-F0631",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:GTS-01",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/121"
+    },
+    {
+      "id": "V3-F0633",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:GTS-01>A1:DB-07",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/48"
+    },
+    {
+      "id": "V3-F0635",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:GTS-01>A1:DB-12",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/50"
+    },
+    {
+      "id": "V3-F0640",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:GTS-02>A1:AR-12",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/62"
+    },
+    {
+      "id": "V3-F0642",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:GTS-02>A1:CI-03",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/60"
+    },
+    {
+      "id": "V3-F0643",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:GTS-02",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/122"
+    },
+    {
+      "id": "V3-F0645",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:GTS-02>A1:DB-07",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/56"
+    },
+    {
+      "id": "V3-F0647",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:GTS-02>A1:DB-12",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/58"
+    },
+    {
+      "id": "V3-F0652",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:GTS-03>A1:AR-12",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/70"
+    },
+    {
+      "id": "V3-F0654",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:GTS-03>A1:CI-03",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/68"
+    },
+    {
+      "id": "V3-F0655",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:GTS-03",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/123"
+    },
+    {
+      "id": "V3-F0657",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:GTS-03>A1:DB-07",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/64"
+    },
+    {
+      "id": "V3-F0659",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:GTS-03>A1:DB-12",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/66"
+    },
+    {
+      "id": "V3-F0664",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:GTS-04>A1:AR-12",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/78"
+    },
+    {
+      "id": "V3-F0666",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:GTS-04>A1:CI-03",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/76"
+    },
+    {
+      "id": "V3-F0667",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:GTS-04",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/124"
+    },
+    {
+      "id": "V3-F0669",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:GTS-04>A1:DB-07",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/72"
+    },
+    {
+      "id": "V3-F0670",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:GTS-04>A1:DB-12",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/74"
+    },
+    {
+      "id": "V3-F0675",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:GTS-05>A1:AR-12",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/86"
+    },
+    {
+      "id": "V3-F0677",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:GTS-05>A1:CI-03",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/84"
+    },
+    {
+      "id": "V3-F0678",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:GTS-05",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/125"
+    },
+    {
+      "id": "V3-F0681",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:GTS-05>A1:DB-07",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/80"
+    },
+    {
+      "id": "V3-F0682",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:GTS-05>A1:DB-12",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/82"
+    },
+    {
+      "id": "V3-F0689",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:GTS-06",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/126"
+    },
+    {
+      "id": "V3-F0699",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:GTS-07",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/127"
+    },
+    {
+      "id": "V3-F0707",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:MDE-01>A1:AR-12",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/94"
+    },
+    {
+      "id": "V3-F0710",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:MDE-01>A1:CI-03",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/92"
+    },
+    {
+      "id": "V3-F0711",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:MDE-01",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/128"
+    },
+    {
+      "id": "V3-F0714",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:MDE-01>A1:DB-07",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/88"
+    },
+    {
+      "id": "V3-F0716",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:MDE-01>A1:DB-12",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/90"
+    },
+    {
+      "id": "V3-F0725",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:MDE-02>A1:AR-02",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/130"
+    },
+    {
+      "id": "V3-F0730",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:MDE-02>A1:AR-12",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/102"
+    },
+    {
+      "id": "V3-F0734",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:MDE-02",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/129"
+    },
+    {
+      "id": "V3-F0737",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/CONTEXT_COMPATIBILITY_RECEIVING/migration",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/130"
+    },
+    {
+      "id": "V3-F0755",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:MDE-03>A1:CI-03",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/108"
+    },
+    {
+      "id": "V3-F0756",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:MDE-03",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/131"
+    },
+    {
+      "id": "V3-F0759",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:MDE-03>A1:DB-07",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/104"
+    },
+    {
+      "id": "V3-F0760",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:MDE-03>A1:DB-12",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/106"
+    },
+    {
+      "id": "V3-F0762",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:MDE-04>A1:AR-02",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/132"
+    },
+    {
+      "id": "V3-F0767",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:MDE-04",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/132"
+    },
+    {
+      "id": "V3-F0769",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/CONTEXT_COMPATIBILITY_RECEIVING/migration",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/133"
+    },
+    {
+      "id": "V3-F0778",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:MDE-05",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/134"
+    },
+    {
+      "id": "V3-F0787",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:MDE-06",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/137"
+    },
+    {
+      "id": "V3-F0790",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:MDE-07>A1:AR-02",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/134"
+    },
+    {
+      "id": "V3-F0791",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/AVAILABLE_DECODER_RECEIVING/migration",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/139"
+    },
+    {
+      "id": "V3-F0795",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:MDE-07>A1:AR-12",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/118"
+    },
+    {
+      "id": "V3-F0798",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:MDE-07>A1:CI-03",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/116"
+    },
+    {
+      "id": "V3-F0799",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:MDE-07",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/143"
+    },
+    {
+      "id": "V3-F0804",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/CONTEXT_COMPATIBILITY_RECEIVING/migration",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/144"
+    },
+    {
+      "id": "V3-F0807",
+      "field": "result_pointer",
+      "reference": "RESULTS.json#/incoming_operations/A2:MDE-07>A1:DB-12",
+      "source_assessment": "corrections/v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json#/directions/114"
+    },
+    {
+      "id": "V3-F0821",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:ONT-01",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/145"
+    },
+    {
+      "id": "V3-F0831",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:ONT-02",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/146"
+    },
+    {
+      "id": "V3-F0840",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:ONT-03",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/147"
+    },
+    {
+      "id": "V3-F0848",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:ONT-04",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/148"
+    },
+    {
+      "id": "V3-F0859",
+      "field": "receiver_output/results_pointer",
+      "reference": "RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:ONT-05",
+      "source_assessment": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/149"
+    }
+  ],
+  "bare_result_json_pointers_before": [
+    {
+      "id": "V3-F0048",
+      "pointer": "/forward_receiving/A1:AR-08",
+      "source_assessment": "corrections/v3/context_view/DIRECTIONAL-DISPOSITIONS.json#/directions/5"
+    },
+    {
+      "id": "V3-F0050",
+      "pointer": "/C01_MODEL_VIEW",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/152"
+    },
+    {
+      "id": "V3-F0051",
+      "pointer": "/C01_MODEL_VIEW",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/153"
+    },
+    {
+      "id": "V3-F0052",
+      "pointer": "/C01_MODEL_VIEW",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/154"
+    },
+    {
+      "id": "V3-F0075",
+      "pointer": "/forward_receiving/A1:CI-01",
+      "source_assessment": "corrections/v3/context_view/DIRECTIONAL-DISPOSITIONS.json#/directions/6"
+    },
+    {
+      "id": "V3-F0081",
+      "pointer": "/C01_MODEL_VIEW",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/155"
+    },
+    {
+      "id": "V3-F0082",
+      "pointer": "/C01_MODEL_VIEW",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/156"
+    },
+    {
+      "id": "V3-F0083",
+      "pointer": "/C01_MODEL_VIEW",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/157"
+    },
+    {
+      "id": "V3-F0153",
+      "pointer": "/C03_JOINT",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/136"
+    },
+    {
+      "id": "V3-F0173",
+      "pointer": "/C05_FAMILY",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/126"
+    },
+    {
+      "id": "V3-F0174",
+      "pointer": "/C05_FAMILY",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/125"
+    },
+    {
+      "id": "V3-F0176",
+      "pointer": "/C05_FCA_SCALE",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/169"
+    },
+    {
+      "id": "V3-F0177",
+      "pointer": "/C05_FCA_SCALE",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/168"
+    },
+    {
+      "id": "V3-F0178",
+      "pointer": "/C05_FAMILY",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/124"
+    },
+    {
+      "id": "V3-F0179",
+      "pointer": "/C05_FAMILY",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/129"
+    },
+    {
+      "id": "V3-F0181",
+      "pointer": "/C05_FAMILY",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/128"
+    },
+    {
+      "id": "V3-F0183",
+      "pointer": "/C05_FCA_SCALE",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/171"
+    },
+    {
+      "id": "V3-F0184",
+      "pointer": "/C05_FCA_SCALE",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/170"
+    },
+    {
+      "id": "V3-F0185",
+      "pointer": "/C05_FAMILY",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/127"
+    },
+    {
+      "id": "V3-F0186",
+      "pointer": "/forward_receiving/A1:DB-05",
+      "source_assessment": "corrections/v3/context_view/DIRECTIONAL-DISPOSITIONS.json#/directions/7"
+    },
+    {
+      "id": "V3-F0190",
+      "pointer": "/DB05/DIA-P03",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/98"
+    },
+    {
+      "id": "V3-F0193",
+      "pointer": "/DB05/DIA-P06",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/100"
+    },
+    {
+      "id": "V3-F0195",
+      "pointer": "/DB05/DIA-P08",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/99"
+    },
+    {
+      "id": "V3-F0202",
+      "pointer": "/DB05/INCIDENT",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/93"
+    },
+    {
+      "id": "V3-F0203",
+      "pointer": "/DB05/INCIDENT",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/94"
+    },
+    {
+      "id": "V3-F0204",
+      "pointer": "/DB05/OCCURRENCE",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/95"
+    },
+    {
+      "id": "V3-F0205",
+      "pointer": "/DB05/OCCURRENCE",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/96"
+    },
+    {
+      "id": "V3-F0206",
+      "pointer": "/C01_MODEL_VIEW",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/158"
+    },
+    {
+      "id": "V3-F0211",
+      "pointer": "/forward_receiving/A1:DB-07",
+      "source_assessment": "corrections/v3/context_view/DIRECTIONAL-DISPOSITIONS.json#/directions/0"
+    },
+    {
+      "id": "V3-F0212",
+      "pointer": "/C05_FAMILY",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/132"
+    },
+    {
+      "id": "V3-F0218",
+      "pointer": "/C05_FCA_SCALE",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/173"
+    },
+    {
+      "id": "V3-F0245",
+      "pointer": "/C03_JOINT",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/137"
+    },
+    {
+      "id": "V3-F0261",
+      "pointer": "/forward_receiving/A1:DB-13",
+      "source_assessment": "corrections/v3/context_view/DIRECTIONAL-DISPOSITIONS.json#/directions/9"
+    },
+    {
+      "id": "V3-F0270",
+      "pointer": "/C01_MODEL_VIEW",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/162"
+    },
+    {
+      "id": "V3-F0271",
+      "pointer": "/C01_MODEL_VIEW",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/163"
+    },
+    {
+      "id": "V3-F0272",
+      "pointer": "/C01_MODEL_VIEW",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/164"
+    },
+    {
+      "id": "V3-F0273",
+      "pointer": "/C05_FAMILY",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/135"
+    },
+    {
+      "id": "V3-F0274",
+      "pointer": "/C05_FAMILY",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/134"
+    },
+    {
+      "id": "V3-F0277",
+      "pointer": "/C05_FCA_SCALE",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/175"
+    },
+    {
+      "id": "V3-F0278",
+      "pointer": "/C05_FCA_SCALE",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/174"
+    },
+    {
+      "id": "V3-F0282",
+      "pointer": "/C05_FAMILY",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/133"
+    },
+    {
+      "id": "V3-F0283",
+      "pointer": "/forward_receiving/A1:IR-02",
+      "source_assessment": "corrections/v3/context_view/DIRECTIONAL-DISPOSITIONS.json#/directions/1"
+    },
+    {
+      "id": "V3-F0284",
+      "pointer": "/C01_MODEL_VIEW",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/140"
+    },
+    {
+      "id": "V3-F0285",
+      "pointer": "/C01_MODEL_VIEW",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/141"
+    },
+    {
+      "id": "V3-F0286",
+      "pointer": "/C01_MODEL_VIEW",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/142"
+    },
+    {
+      "id": "V3-F0287",
+      "pointer": "/forward_receiving/A1:IR-05",
+      "source_assessment": "corrections/v3/context_view/DIRECTIONAL-DISPOSITIONS.json#/directions/2"
+    },
+    {
+      "id": "V3-F0293",
+      "pointer": "/C01_MODEL_VIEW",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/143"
+    },
+    {
+      "id": "V3-F0294",
+      "pointer": "/C01_MODEL_VIEW",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/144"
+    },
+    {
+      "id": "V3-F0295",
+      "pointer": "/C01_MODEL_VIEW",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/145"
+    },
+    {
+      "id": "V3-F0301",
+      "pointer": "/forward_receiving/A1:IR-07",
+      "source_assessment": "corrections/v3/context_view/DIRECTIONAL-DISPOSITIONS.json#/directions/3"
+    },
+    {
+      "id": "V3-F0307",
+      "pointer": "/C01_MODEL_VIEW",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/146"
+    },
+    {
+      "id": "V3-F0308",
+      "pointer": "/C01_MODEL_VIEW",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/147"
+    },
+    {
+      "id": "V3-F0309",
+      "pointer": "/C01_MODEL_VIEW",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/148"
+    },
+    {
+      "id": "V3-F0310",
+      "pointer": "/forward_receiving/A1:IR-08",
+      "source_assessment": "corrections/v3/context_view/DIRECTIONAL-DISPOSITIONS.json#/directions/4"
+    },
+    {
+      "id": "V3-F0316",
+      "pointer": "/C01_MODEL_VIEW",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/149"
+    },
+    {
+      "id": "V3-F0317",
+      "pointer": "/C01_MODEL_VIEW",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/150"
+    },
+    {
+      "id": "V3-F0318",
+      "pointer": "/C01_MODEL_VIEW",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/151"
+    },
+    {
+      "id": "V3-F0319",
+      "pointer": "/forward_receiving/A1:IR-09",
+      "source_assessment": "corrections/v3/context_view/DIRECTIONAL-DISPOSITIONS.json#/directions/8"
+    },
+    {
+      "id": "V3-F0320",
+      "pointer": "/C01_MODEL_VIEW",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/159"
+    },
+    {
+      "id": "V3-F0321",
+      "pointer": "/C01_MODEL_VIEW",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/160"
+    },
+    {
+      "id": "V3-F0322",
+      "pointer": "/C01_MODEL_VIEW",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/161"
+    },
+    {
+      "id": "V3-F0323",
+      "pointer": "/forward_receiving/A1:IR-10",
+      "source_assessment": "corrections/v3/context_view/DIRECTIONAL-DISPOSITIONS.json#/directions/10"
+    },
+    {
+      "id": "V3-F0324",
+      "pointer": "/C01_MODEL_VIEW",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/165"
+    },
+    {
+      "id": "V3-F0325",
+      "pointer": "/C01_MODEL_VIEW",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/166"
+    },
+    {
+      "id": "V3-F0326",
+      "pointer": "/C01_MODEL_VIEW",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/167"
+    },
+    {
+      "id": "V3-F0327",
+      "pointer": "/AR01",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/119"
+    },
+    {
+      "id": "V3-F0328",
+      "pointer": "/AR02_CODEBOOK",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/123"
+    },
+    {
+      "id": "V3-F0329",
+      "pointer": "/AR05/CODEBOOK",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/92"
+    },
+    {
+      "id": "V3-F0330",
+      "pointer": "/reverse_receiving/A1:AR-08",
+      "source_assessment": "corrections/v3/context_view/DIRECTIONAL-DISPOSITIONS.json#/directions/21"
+    },
+    {
+      "id": "V3-F0331",
+      "pointer": "/reverse_receiving/A1:CI-01",
+      "source_assessment": "corrections/v3/context_view/DIRECTIONAL-DISPOSITIONS.json#/directions/14"
+    },
+    {
+      "id": "V3-F0334",
+      "pointer": "/reverse_receiving/A1:DB-05",
+      "source_assessment": "corrections/v3/context_view/DIRECTIONAL-DISPOSITIONS.json#/directions/15"
+    },
+    {
+      "id": "V3-F0335",
+      "pointer": "/reverse_receiving/A1:DB-07",
+      "source_assessment": "corrections/v3/context_view/DIRECTIONAL-DISPOSITIONS.json#/directions/19"
+    },
+    {
+      "id": "V3-F0336",
+      "pointer": "/DB08/CODEBOOK_INTERPRETATION",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/47"
+    },
+    {
+      "id": "V3-F0337",
+      "pointer": "/reverse_receiving/A1:DB-13",
+      "source_assessment": "corrections/v3/context_view/DIRECTIONAL-DISPOSITIONS.json#/directions/17"
+    },
+    {
+      "id": "V3-F0338",
+      "pointer": "/reverse_receiving/A1:IR-02",
+      "source_assessment": "corrections/v3/context_view/DIRECTIONAL-DISPOSITIONS.json#/directions/11"
+    },
+    {
+      "id": "V3-F0339",
+      "pointer": "/reverse_receiving/A1:IR-05",
+      "source_assessment": "corrections/v3/context_view/DIRECTIONAL-DISPOSITIONS.json#/directions/12"
+    },
+    {
+      "id": "V3-F0340",
+      "pointer": "/reverse_receiving/A1:IR-07",
+      "source_assessment": "corrections/v3/context_view/DIRECTIONAL-DISPOSITIONS.json#/directions/13"
+    },
+    {
+      "id": "V3-F0341",
+      "pointer": "/reverse_receiving/A1:IR-08",
+      "source_assessment": "corrections/v3/context_view/DIRECTIONAL-DISPOSITIONS.json#/directions/20"
+    },
+    {
+      "id": "V3-F0342",
+      "pointer": "/reverse_receiving/A1:IR-09",
+      "source_assessment": "corrections/v3/context_view/DIRECTIONAL-DISPOSITIONS.json#/directions/16"
+    },
+    {
+      "id": "V3-F0343",
+      "pointer": "/reverse_receiving/A1:IR-10",
+      "source_assessment": "corrections/v3/context_view/DIRECTIONAL-DISPOSITIONS.json#/directions/18"
+    },
+    {
+      "id": "V3-F0351",
+      "pointer": "/AR01",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/120"
+    },
+    {
+      "id": "V3-F0366",
+      "pointer": "/DB02/CMP-04",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/28"
+    },
+    {
+      "id": "V3-F0370",
+      "pointer": "/DB11/CMP-04",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/109"
+    },
+    {
+      "id": "V3-F0373",
+      "pointer": "/AR04/CMP-05",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/83"
+    },
+    {
+      "id": "V3-F0381",
+      "pointer": "/DB02/CMP-05",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/101"
+    },
+    {
+      "id": "V3-F0382",
+      "pointer": "/DB04_CMP05_ROOT_QUERY",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/176"
+    },
+    {
+      "id": "V3-F0387",
+      "pointer": "/AR05/CLOSURE",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/88"
+    },
+    {
+      "id": "V3-F0393",
+      "pointer": "/C01",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/75"
+    },
+    {
+      "id": "V3-F0397",
+      "pointer": "/DB02/IMPLICATION",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/39"
+    },
+    {
+      "id": "V3-F0400",
+      "pointer": "/DB05/C02",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/111"
+    },
+    {
+      "id": "V3-F0403",
+      "pointer": "/DB13/CMP-06",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/51"
+    },
+    {
+      "id": "V3-F0404",
+      "pointer": "/DB14/CLOSURE_REFERENCE",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/104"
+    },
+    {
+      "id": "V3-F0405",
+      "pointer": "/C01",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/72"
+    },
+    {
+      "id": "V3-F0406",
+      "pointer": "/C01",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/73"
+    },
+    {
+      "id": "V3-F0407",
+      "pointer": "/C01",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/74"
+    },
+    {
+      "id": "V3-F0415",
+      "pointer": "/DB02/DIA-P01",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/29"
+    },
+    {
+      "id": "V3-F0417",
+      "pointer": "/DB05/DIA-P01",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/0"
+    },
+    {
+      "id": "V3-F0424",
+      "pointer": "/DB02/DIA-P02",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/30"
+    },
+    {
+      "id": "V3-F0426",
+      "pointer": "/DB05/DIA-P02",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/1"
+    },
+    {
+      "id": "V3-F0433",
+      "pointer": "/DB02/REPAIRS",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/31"
+    },
+    {
+      "id": "V3-F0435",
+      "pointer": "/DB05/DIA-P03",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/2"
+    },
+    {
+      "id": "V3-F0443",
+      "pointer": "/DB05/DIA-P04",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/3"
+    },
+    {
+      "id": "V3-F0450",
+      "pointer": "/DB02/DIA-P05",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/33"
+    },
+    {
+      "id": "V3-F0452",
+      "pointer": "/DB05/DIA-P05",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/4"
+    },
+    {
+      "id": "V3-F0460",
+      "pointer": "/DB05/DIA-P06",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/5"
+    },
+    {
+      "id": "V3-F0461",
+      "pointer": "/DB13/DIAGNOSIS_POLICIES",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/52"
+    },
+    {
+      "id": "V3-F0469",
+      "pointer": "/DB05/DIA-P07",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/6"
+    },
+    {
+      "id": "V3-F0470",
+      "pointer": "/DB13/DIAGNOSIS_POLICIES",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/53"
+    },
+    {
+      "id": "V3-F0477",
+      "pointer": "/DB02/DIA-P08",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/34"
+    },
+    {
+      "id": "V3-F0479",
+      "pointer": "/DB05/DIA-P08",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/7"
+    },
+    {
+      "id": "V3-F0487",
+      "pointer": "/DB05/DIA-P09",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/8"
+    },
+    {
+      "id": "V3-F0494",
+      "pointer": "/DB02/REPAIRS",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/32"
+    },
+    {
+      "id": "V3-F0496",
+      "pointer": "/DB05/DIA-P10",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/9"
+    },
+    {
+      "id": "V3-F0504",
+      "pointer": "/DB05/DIA-P11",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/10"
+    },
+    {
+      "id": "V3-F0512",
+      "pointer": "/DB05/DIA-P12",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/11"
+    },
+    {
+      "id": "V3-F0514",
+      "pointer": "/AR05/DIA-P13",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/89"
+    },
+    {
+      "id": "V3-F0521",
+      "pointer": "/DB05/DIA-P13",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/12"
+    },
+    {
+      "id": "V3-F0527",
+      "pointer": "/C01",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/59"
+    },
+    {
+      "id": "V3-F0531",
+      "pointer": "/DB02/IMPLICATION",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/35"
+    },
+    {
+      "id": "V3-F0535",
+      "pointer": "/DB13/FCA-01",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/50"
+    },
+    {
+      "id": "V3-F0536",
+      "pointer": "/C01",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/56"
+    },
+    {
+      "id": "V3-F0537",
+      "pointer": "/C01",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/57"
+    },
+    {
+      "id": "V3-F0538",
+      "pointer": "/C01",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/58"
+    },
+    {
+      "id": "V3-F0542",
+      "pointer": "/AR05/CLOSURE",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/86"
+    },
+    {
+      "id": "V3-F0548",
+      "pointer": "/C01",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/63"
+    },
+    {
+      "id": "V3-F0552",
+      "pointer": "/DB02/IMPLICATION",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/36"
+    },
+    {
+      "id": "V3-F0554",
+      "pointer": "/DB05/C02",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/110"
+    },
+    {
+      "id": "V3-F0557",
+      "pointer": "/DB13/CLOSURE",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/48"
+    },
+    {
+      "id": "V3-F0558",
+      "pointer": "/DB14/CLOSURE_REFERENCE",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/102"
+    },
+    {
+      "id": "V3-F0559",
+      "pointer": "/C01",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/60"
+    },
+    {
+      "id": "V3-F0560",
+      "pointer": "/C01",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/61"
+    },
+    {
+      "id": "V3-F0561",
+      "pointer": "/C01",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/62"
+    },
+    {
+      "id": "V3-F0567",
+      "pointer": "/C01",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/67"
+    },
+    {
+      "id": "V3-F0570",
+      "pointer": "/DB02/IMPLICATION",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/37"
+    },
+    {
+      "id": "V3-F0572",
+      "pointer": "/C01",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/64"
+    },
+    {
+      "id": "V3-F0573",
+      "pointer": "/C01",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/65"
+    },
+    {
+      "id": "V3-F0574",
+      "pointer": "/C01",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/66"
+    },
+    {
+      "id": "V3-F0576",
+      "pointer": "/AR01",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/112"
+    },
+    {
+      "id": "V3-F0583",
+      "pointer": "/C05_FCA_SCALE",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/177"
+    },
+    {
+      "id": "V3-F0585",
+      "pointer": "/DB05/INCIDENT",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/13"
+    },
+    {
+      "id": "V3-F0586",
+      "pointer": "/C05_FCA_SCALE",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/179"
+    },
+    {
+      "id": "V3-F0587",
+      "pointer": "/DB08/INCIDENT_CONVERSION",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/42"
+    },
+    {
+      "id": "V3-F0588",
+      "pointer": "/C05_FCA_SCALE",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/180"
+    },
+    {
+      "id": "V3-F0589",
+      "pointer": "/AR01",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/113"
+    },
+    {
+      "id": "V3-F0591",
+      "pointer": "/AR05/CLOSURE",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/87"
+    },
+    {
+      "id": "V3-F0596",
+      "pointer": "/C01",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/71"
+    },
+    {
+      "id": "V3-F0600",
+      "pointer": "/DB02/IMPLICATION",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/38"
+    },
+    {
+      "id": "V3-F0603",
+      "pointer": "/DB05/INCIDENT",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/14"
+    },
+    {
+      "id": "V3-F0605",
+      "pointer": "/DB08/INCIDENT_CONVERSION",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/43"
+    },
+    {
+      "id": "V3-F0607",
+      "pointer": "/DB13/CLOSURE",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/49"
+    },
+    {
+      "id": "V3-F0608",
+      "pointer": "/DB14/CLOSURE_REFERENCE",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/103"
+    },
+    {
+      "id": "V3-F0609",
+      "pointer": "/C01",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/68"
+    },
+    {
+      "id": "V3-F0610",
+      "pointer": "/C01",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/69"
+    },
+    {
+      "id": "V3-F0611",
+      "pointer": "/C01",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/70"
+    },
+    {
+      "id": "V3-F0634",
+      "pointer": "/DB09/GTS-01",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/76"
+    },
+    {
+      "id": "V3-F0646",
+      "pointer": "/DB09/GTS-02",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/77"
+    },
+    {
+      "id": "V3-F0658",
+      "pointer": "/DB09/GTS-03",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/78"
+    },
+    {
+      "id": "V3-F0679",
+      "pointer": "/DB02/GRAPH",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/26"
+    },
+    {
+      "id": "V3-F0683",
+      "pointer": "/DB13/GRAPH_REPAIR",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/54"
+    },
+    {
+      "id": "V3-F0690",
+      "pointer": "/DB02/GRAPH",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/27"
+    },
+    {
+      "id": "V3-F0692",
+      "pointer": "/DB09/GTS-06",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/79"
+    },
+    {
+      "id": "V3-F0693",
+      "pointer": "/DB13/GRAPH_REPAIR",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/55"
+    },
+    {
+      "id": "V3-F0694",
+      "pointer": "/DB14/GRAPH_DELTA_REFERENCE",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/108"
+    },
+    {
+      "id": "V3-F0701",
+      "pointer": "/AR01",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/114"
+    },
+    {
+      "id": "V3-F0703",
+      "pointer": "/AR05/CODEBOOK",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/90"
+    },
+    {
+      "id": "V3-F0713",
+      "pointer": "/DB05/OCCURRENCE",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/19"
+    },
+    {
+      "id": "V3-F0715",
+      "pointer": "/DB08/CODEBOOK_INTERPRETATION",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/46"
+    },
+    {
+      "id": "V3-F0724",
+      "pointer": "/AR01",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/115"
+    },
+    {
+      "id": "V3-F0726",
+      "pointer": "/AR05/CODEBOOK",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/91"
+    },
+    {
+      "id": "V3-F0736",
+      "pointer": "/DB05/OCCURRENCE",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/20"
+    },
+    {
+      "id": "V3-F0738",
+      "pointer": "/DB09/MDE-02",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/80"
+    },
+    {
+      "id": "V3-F0747",
+      "pointer": "/AR01",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/116"
+    },
+    {
+      "id": "V3-F0749",
+      "pointer": "/AR04/MDE-03",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/85"
+    },
+    {
+      "id": "V3-F0757",
+      "pointer": "/DB02/MDE-03",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/25"
+    },
+    {
+      "id": "V3-F0761",
+      "pointer": "/DB14/LENS_REFERENCE",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/107"
+    },
+    {
+      "id": "V3-F0770",
+      "pointer": "/DB09/MDE-04",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/81"
+    },
+    {
+      "id": "V3-F0771",
+      "pointer": "/DB14/MIGRATION_REFERENCE",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/105"
+    },
+    {
+      "id": "V3-F0772",
+      "pointer": "/AR01",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/117"
+    },
+    {
+      "id": "V3-F0780",
+      "pointer": "/AR01",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/118"
+    },
+    {
+      "id": "V3-F0800",
+      "pointer": "/DB02/MDE-07",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/40"
+    },
+    {
+      "id": "V3-F0805",
+      "pointer": "/DB08/MIGRATION_VALIDATION",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/41"
+    },
+    {
+      "id": "V3-F0806",
+      "pointer": "/DB09/MDE-07",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/82"
+    },
+    {
+      "id": "V3-F0809",
+      "pointer": "/DB14/MIGRATION_REFERENCE",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/106"
+    },
+    {
+      "id": "V3-F0822",
+      "pointer": "/DB02/ONTOLOGY_ALIGNMENT",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/22"
+    },
+    {
+      "id": "V3-F0824",
+      "pointer": "/DB05/INCIDENT",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/15"
+    },
+    {
+      "id": "V3-F0825",
+      "pointer": "/DB08/INCIDENT_CONVERSION",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/44"
+    },
+    {
+      "id": "V3-F0832",
+      "pointer": "/DB02/ONT-02",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/24"
+    },
+    {
+      "id": "V3-F0834",
+      "pointer": "/AR01",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/121"
+    },
+    {
+      "id": "V3-F0842",
+      "pointer": "/DB05/MODULE",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/17"
+    },
+    {
+      "id": "V3-F0849",
+      "pointer": "/DB02/ONTOLOGY_ALIGNMENT",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/23"
+    },
+    {
+      "id": "V3-F0851",
+      "pointer": "/DB05/INCIDENT",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/16"
+    },
+    {
+      "id": "V3-F0852",
+      "pointer": "/DB08/INCIDENT_CONVERSION",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/45"
+    },
+    {
+      "id": "V3-F0854",
+      "pointer": "/AR04/ONT-05",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/84"
+    },
+    {
+      "id": "V3-F0861",
+      "pointer": "/DB05/MODULE",
+      "source_assessment": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/18"
+    }
+  ],
+  "nested_result_location_after": [
+    {
+      "id": "V3-F0002",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/SEMANTIC_FEASIBILITY_BEFORE_COST",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/SEMANTIC_FEASIBILITY_BEFORE_COST"
+      ]
+    },
+    {
+      "id": "V3-F0004",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING"
+      ]
+    },
+    {
+      "id": "V3-F0005",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING"
+      ]
+    },
+    {
+      "id": "V3-F0013",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/SEMANTIC_FEASIBILITY_BEFORE_COST",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/SEMANTIC_FEASIBILITY_BEFORE_COST"
+      ]
+    },
+    {
+      "id": "V3-F0014",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING"
+      ]
+    },
+    {
+      "id": "V3-F0033",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING"
+      ]
+    },
+    {
+      "id": "V3-F0035",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING"
+      ]
+    },
+    {
+      "id": "V3-F0037",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING/codebook_receiving",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING/codebook_receiving"
+      ]
+    },
+    {
+      "id": "V3-F0038",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING"
+      ]
+    },
+    {
+      "id": "V3-F0040",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/SEMANTIC_FEASIBILITY_BEFORE_COST",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/SEMANTIC_FEASIBILITY_BEFORE_COST"
+      ]
+    },
+    {
+      "id": "V3-F0043",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING"
+      ]
+    },
+    {
+      "id": "V3-F0044",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING"
+      ]
+    },
+    {
+      "id": "V3-F0046",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/SEMANTIC_FEASIBILITY_BEFORE_COST",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/SEMANTIC_FEASIBILITY_BEFORE_COST"
+      ]
+    },
+    {
+      "id": "V3-F0047",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING"
+      ]
+    },
+    {
+      "id": "V3-F0053",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/SEMANTIC_FEASIBILITY_BEFORE_COST",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/SEMANTIC_FEASIBILITY_BEFORE_COST"
+      ]
+    },
+    {
+      "id": "V3-F0055",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING"
+      ]
+    },
+    {
+      "id": "V3-F0056",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING"
+      ]
+    },
+    {
+      "id": "V3-F0058",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/SEMANTIC_FEASIBILITY_BEFORE_COST",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/SEMANTIC_FEASIBILITY_BEFORE_COST"
+      ]
+    },
+    {
+      "id": "V3-F0059",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING"
+      ]
+    },
+    {
+      "id": "V3-F0060",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/independent_reverse_operations/A1:AR-12>A2:CMP-05",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/independent_reverse_operations/A1:AR-12>A2:CMP-05"
+      ]
+    },
+    {
+      "id": "V3-F0062",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/independent_reverse_operations/A1:AR-12>A2:FCA-01",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/independent_reverse_operations/A1:AR-12>A2:FCA-01"
+      ]
+    },
+    {
+      "id": "V3-F0064",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/independent_reverse_operations/A1:AR-12>A2:FCA-05",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/independent_reverse_operations/A1:AR-12>A2:FCA-05"
+      ]
+    },
+    {
+      "id": "V3-F0065",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/independent_reverse_operations/A1:AR-12>A2:FCA-06",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/independent_reverse_operations/A1:AR-12>A2:FCA-06"
+      ]
+    },
+    {
+      "id": "V3-F0071",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/independent_reverse_operations/A1:AR-12>A2:MDE-01",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/independent_reverse_operations/A1:AR-12>A2:MDE-01"
+      ]
+    },
+    {
+      "id": "V3-F0072",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/independent_reverse_operations/A1:AR-12>A2:MDE-02",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/independent_reverse_operations/A1:AR-12>A2:MDE-02"
+      ]
+    },
+    {
+      "id": "V3-F0074",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/independent_reverse_operations/A1:AR-12>A2:MDE-07",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/independent_reverse_operations/A1:AR-12>A2:MDE-07"
+      ]
+    },
+    {
+      "id": "V3-F0084",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/SEMANTIC_FEASIBILITY_BEFORE_COST",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/SEMANTIC_FEASIBILITY_BEFORE_COST"
+      ]
+    },
+    {
+      "id": "V3-F0087",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING"
+      ]
+    },
+    {
+      "id": "V3-F0088",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING"
+      ]
+    },
+    {
+      "id": "V3-F0090",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/SEMANTIC_FEASIBILITY_BEFORE_COST",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/SEMANTIC_FEASIBILITY_BEFORE_COST"
+      ]
+    },
+    {
+      "id": "V3-F0091",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING"
+      ]
+    },
+    {
+      "id": "V3-F0092",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/independent_reverse_operations/A1:CI-03>A2:CMP-05",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/independent_reverse_operations/A1:CI-03>A2:CMP-05"
+      ]
+    },
+    {
+      "id": "V3-F0096",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/independent_reverse_operations/A1:CI-03>A2:FCA-05",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/independent_reverse_operations/A1:CI-03>A2:FCA-05"
+      ]
+    },
+    {
+      "id": "V3-F0097",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/independent_reverse_operations/A1:CI-03>A2:FCA-06",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/independent_reverse_operations/A1:CI-03>A2:FCA-06"
+      ]
+    },
+    {
+      "id": "V3-F0103",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/independent_reverse_operations/A1:CI-03>A2:MDE-01",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/independent_reverse_operations/A1:CI-03>A2:MDE-01"
+      ]
+    },
+    {
+      "id": "V3-F0106",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/independent_reverse_operations/A1:CI-03>A2:MDE-07",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/independent_reverse_operations/A1:CI-03>A2:MDE-07"
+      ]
+    },
+    {
+      "id": "V3-F0109",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/SEMANTIC_FEASIBILITY_BEFORE_COST",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/SEMANTIC_FEASIBILITY_BEFORE_COST"
+      ]
+    },
+    {
+      "id": "V3-F0112",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING"
+      ]
+    },
+    {
+      "id": "V3-F0127",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING"
+      ]
+    },
+    {
+      "id": "V3-F0144",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/SEMANTIC_FEASIBILITY_BEFORE_COST",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/SEMANTIC_FEASIBILITY_BEFORE_COST"
+      ]
+    },
+    {
+      "id": "V3-F0145",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/OCCURRENCE_NATIVE_RECEIVING"
+      ]
+    },
+    {
+      "id": "V3-F0213",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/independent_reverse_operations/A1:DB-07>A2:CMP-05",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/independent_reverse_operations/A1:DB-07>A2:CMP-05"
+      ]
+    },
+    {
+      "id": "V3-F0220",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/independent_reverse_operations/A1:DB-07>A2:FCA-06",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/independent_reverse_operations/A1:DB-07>A2:FCA-06"
+      ]
+    },
+    {
+      "id": "V3-F0226",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/independent_reverse_operations/A1:DB-07>A2:MDE-01",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/independent_reverse_operations/A1:DB-07>A2:MDE-01"
+      ]
+    },
+    {
+      "id": "V3-F0230",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/CONDITIONED_VALIDATION_RECEIVING",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/CONDITIONED_VALIDATION_RECEIVING"
+      ]
+    },
+    {
+      "id": "V3-F0246",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/independent_reverse_operations/A1:DB-12>A2:CMP-05",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/independent_reverse_operations/A1:DB-12>A2:CMP-05"
+      ]
+    },
+    {
+      "id": "V3-F0250",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/independent_reverse_operations/A1:DB-12>A2:FCA-05",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/independent_reverse_operations/A1:DB-12>A2:FCA-05"
+      ]
+    },
+    {
+      "id": "V3-F0251",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/independent_reverse_operations/A1:DB-12>A2:FCA-06",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/independent_reverse_operations/A1:DB-12>A2:FCA-06"
+      ]
+    },
+    {
+      "id": "V3-F0257",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/independent_reverse_operations/A1:DB-12>A2:MDE-01",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/independent_reverse_operations/A1:DB-12>A2:MDE-01"
+      ]
+    },
+    {
+      "id": "V3-F0260",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/independent_reverse_operations/A1:DB-12>A2:MDE-07",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/independent_reverse_operations/A1:DB-12>A2:MDE-07"
+      ]
+    },
+    {
+      "id": "V3-F0314",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/independent_reverse_operations/A1:IR-08>A2:FCA-03",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/independent_reverse_operations/A1:IR-08>A2:FCA-03"
+      ]
+    },
+    {
+      "id": "V3-F0349",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:CMP-02",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:CMP-02"
+      ]
+    },
+    {
+      "id": "V3-F0358",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:CMP-03",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:CMP-03"
+      ]
+    },
+    {
+      "id": "V3-F0365",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:CMP-04",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:CMP-04"
+      ]
+    },
+    {
+      "id": "V3-F0377",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:CMP-05>A1:AR-12",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:CMP-05>A1:AR-12"
+      ]
+    },
+    {
+      "id": "V3-F0379",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:CMP-05>A1:CI-03",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:CMP-05>A1:CI-03"
+      ]
+    },
+    {
+      "id": "V3-F0380",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:CMP-05",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:CMP-05"
+      ]
+    },
+    {
+      "id": "V3-F0383",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:CMP-05>A1:DB-07",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:CMP-05>A1:DB-07"
+      ]
+    },
+    {
+      "id": "V3-F0384",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:CMP-05>A1:DB-12",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:CMP-05>A1:DB-12"
+      ]
+    },
+    {
+      "id": "V3-F0396",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:CMP-06",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:CMP-06"
+      ]
+    },
+    {
+      "id": "V3-F0401",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/CONTEXT_COMPATIBILITY_RECEIVING/closure",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/CONTEXT_COMPATIBILITY_RECEIVING/closure"
+      ]
+    },
+    {
+      "id": "V3-F0408",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:CMP-06>A1:IR-08",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:CMP-06>A1:IR-08"
+      ]
+    },
+    {
+      "id": "V3-F0414",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:DIA-P01",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:DIA-P01"
+      ]
+    },
+    {
+      "id": "V3-F0423",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:DIA-P02",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:DIA-P02"
+      ]
+    },
+    {
+      "id": "V3-F0432",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:DIA-P03",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:DIA-P03"
+      ]
+    },
+    {
+      "id": "V3-F0441",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:DIA-P04",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:DIA-P04"
+      ]
+    },
+    {
+      "id": "V3-F0449",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:DIA-P05",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:DIA-P05"
+      ]
+    },
+    {
+      "id": "V3-F0458",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:DIA-P06",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:DIA-P06"
+      ]
+    },
+    {
+      "id": "V3-F0467",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:DIA-P07",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:DIA-P07"
+      ]
+    },
+    {
+      "id": "V3-F0476",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:DIA-P08",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:DIA-P08"
+      ]
+    },
+    {
+      "id": "V3-F0485",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:DIA-P09",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:DIA-P09"
+      ]
+    },
+    {
+      "id": "V3-F0493",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:DIA-P10",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:DIA-P10"
+      ]
+    },
+    {
+      "id": "V3-F0502",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:DIA-P11",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:DIA-P11"
+      ]
+    },
+    {
+      "id": "V3-F0510",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:DIA-P12",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:DIA-P12"
+      ]
+    },
+    {
+      "id": "V3-F0515",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/AVAILABLE_DECODER_RECEIVING/diagnosis",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/AVAILABLE_DECODER_RECEIVING/diagnosis"
+      ]
+    },
+    {
+      "id": "V3-F0519",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:DIA-P13",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:DIA-P13"
+      ]
+    },
+    {
+      "id": "V3-F0526",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:FCA-01>A1:AR-12",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:FCA-01>A1:AR-12"
+      ]
+    },
+    {
+      "id": "V3-F0530",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:FCA-01",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:FCA-01"
+      ]
+    },
+    {
+      "id": "V3-F0533",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/CONTEXT_COMPATIBILITY_RECEIVING/snapshot",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/CONTEXT_COMPATIBILITY_RECEIVING/snapshot"
+      ]
+    },
+    {
+      "id": "V3-F0539",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:FCA-01>A1:IR-08",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:FCA-01>A1:IR-08"
+      ]
+    },
+    {
+      "id": "V3-F0551",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:FCA-02",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:FCA-02"
+      ]
+    },
+    {
+      "id": "V3-F0555",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/CONTEXT_COMPATIBILITY_RECEIVING/closure",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/CONTEXT_COMPATIBILITY_RECEIVING/closure"
+      ]
+    },
+    {
+      "id": "V3-F0562",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:FCA-02>A1:IR-08",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:FCA-02>A1:IR-08"
+      ]
+    },
+    {
+      "id": "V3-F0569",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:FCA-03",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:FCA-03"
+      ]
+    },
+    {
+      "id": "V3-F0575",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:FCA-03>A1:IR-08",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:FCA-03>A1:IR-08"
+      ]
+    },
+    {
+      "id": "V3-F0582",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:FCA-04",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:FCA-04"
+      ]
+    },
+    {
+      "id": "V3-F0592",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/AVAILABLE_DECODER_RECEIVING/closure",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/AVAILABLE_DECODER_RECEIVING/closure"
+      ]
+    },
+    {
+      "id": "V3-F0595",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:FCA-05>A1:AR-12",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:FCA-05>A1:AR-12"
+      ]
+    },
+    {
+      "id": "V3-F0598",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:FCA-05>A1:CI-03",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:FCA-05>A1:CI-03"
+      ]
+    },
+    {
+      "id": "V3-F0599",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:FCA-05",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:FCA-05"
+      ]
+    },
+    {
+      "id": "V3-F0604",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/CONTEXT_COMPATIBILITY_RECEIVING/closure",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/CONTEXT_COMPATIBILITY_RECEIVING/closure"
+      ]
+    },
+    {
+      "id": "V3-F0606",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:FCA-05>A1:DB-12",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:FCA-05>A1:DB-12"
+      ]
+    },
+    {
+      "id": "V3-F0612",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:FCA-05>A1:IR-08",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:FCA-05>A1:IR-08"
+      ]
+    },
+    {
+      "id": "V3-F0617",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:FCA-06>A1:AR-12",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:FCA-06>A1:AR-12"
+      ]
+    },
+    {
+      "id": "V3-F0619",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:FCA-06>A1:CI-03",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:FCA-06>A1:CI-03"
+      ]
+    },
+    {
+      "id": "V3-F0620",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:FCA-06",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:FCA-06"
+      ]
+    },
+    {
+      "id": "V3-F0622",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:FCA-06>A1:DB-07",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:FCA-06>A1:DB-07"
+      ]
+    },
+    {
+      "id": "V3-F0623",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:FCA-06>A1:DB-12",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:FCA-06>A1:DB-12"
+      ]
+    },
+    {
+      "id": "V3-F0628",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:GTS-01>A1:AR-12",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:GTS-01>A1:AR-12"
+      ]
+    },
+    {
+      "id": "V3-F0630",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:GTS-01>A1:CI-03",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:GTS-01>A1:CI-03"
+      ]
+    },
+    {
+      "id": "V3-F0631",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:GTS-01",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:GTS-01"
+      ]
+    },
+    {
+      "id": "V3-F0633",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:GTS-01>A1:DB-07",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:GTS-01>A1:DB-07"
+      ]
+    },
+    {
+      "id": "V3-F0635",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:GTS-01>A1:DB-12",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:GTS-01>A1:DB-12"
+      ]
+    },
+    {
+      "id": "V3-F0640",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:GTS-02>A1:AR-12",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:GTS-02>A1:AR-12"
+      ]
+    },
+    {
+      "id": "V3-F0642",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:GTS-02>A1:CI-03",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:GTS-02>A1:CI-03"
+      ]
+    },
+    {
+      "id": "V3-F0643",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:GTS-02",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:GTS-02"
+      ]
+    },
+    {
+      "id": "V3-F0645",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:GTS-02>A1:DB-07",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:GTS-02>A1:DB-07"
+      ]
+    },
+    {
+      "id": "V3-F0647",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:GTS-02>A1:DB-12",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:GTS-02>A1:DB-12"
+      ]
+    },
+    {
+      "id": "V3-F0652",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:GTS-03>A1:AR-12",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:GTS-03>A1:AR-12"
+      ]
+    },
+    {
+      "id": "V3-F0654",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:GTS-03>A1:CI-03",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:GTS-03>A1:CI-03"
+      ]
+    },
+    {
+      "id": "V3-F0655",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:GTS-03",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:GTS-03"
+      ]
+    },
+    {
+      "id": "V3-F0657",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:GTS-03>A1:DB-07",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:GTS-03>A1:DB-07"
+      ]
+    },
+    {
+      "id": "V3-F0659",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:GTS-03>A1:DB-12",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:GTS-03>A1:DB-12"
+      ]
+    },
+    {
+      "id": "V3-F0664",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:GTS-04>A1:AR-12",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:GTS-04>A1:AR-12"
+      ]
+    },
+    {
+      "id": "V3-F0666",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:GTS-04>A1:CI-03",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:GTS-04>A1:CI-03"
+      ]
+    },
+    {
+      "id": "V3-F0667",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:GTS-04",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:GTS-04"
+      ]
+    },
+    {
+      "id": "V3-F0669",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:GTS-04>A1:DB-07",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:GTS-04>A1:DB-07"
+      ]
+    },
+    {
+      "id": "V3-F0670",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:GTS-04>A1:DB-12",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:GTS-04>A1:DB-12"
+      ]
+    },
+    {
+      "id": "V3-F0675",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:GTS-05>A1:AR-12",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:GTS-05>A1:AR-12"
+      ]
+    },
+    {
+      "id": "V3-F0677",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:GTS-05>A1:CI-03",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:GTS-05>A1:CI-03"
+      ]
+    },
+    {
+      "id": "V3-F0678",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:GTS-05",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:GTS-05"
+      ]
+    },
+    {
+      "id": "V3-F0681",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:GTS-05>A1:DB-07",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:GTS-05>A1:DB-07"
+      ]
+    },
+    {
+      "id": "V3-F0682",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:GTS-05>A1:DB-12",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:GTS-05>A1:DB-12"
+      ]
+    },
+    {
+      "id": "V3-F0689",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:GTS-06",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:GTS-06"
+      ]
+    },
+    {
+      "id": "V3-F0699",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:GTS-07",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:GTS-07"
+      ]
+    },
+    {
+      "id": "V3-F0707",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:MDE-01>A1:AR-12",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:MDE-01>A1:AR-12"
+      ]
+    },
+    {
+      "id": "V3-F0710",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:MDE-01>A1:CI-03",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:MDE-01>A1:CI-03"
+      ]
+    },
+    {
+      "id": "V3-F0711",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:MDE-01",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:MDE-01"
+      ]
+    },
+    {
+      "id": "V3-F0714",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:MDE-01>A1:DB-07",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:MDE-01>A1:DB-07"
+      ]
+    },
+    {
+      "id": "V3-F0716",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:MDE-01>A1:DB-12",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:MDE-01>A1:DB-12"
+      ]
+    },
+    {
+      "id": "V3-F0725",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:MDE-02>A1:AR-02",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:MDE-02>A1:AR-02"
+      ]
+    },
+    {
+      "id": "V3-F0730",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:MDE-02>A1:AR-12",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:MDE-02>A1:AR-12"
+      ]
+    },
+    {
+      "id": "V3-F0734",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:MDE-02",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:MDE-02"
+      ]
+    },
+    {
+      "id": "V3-F0737",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/CONTEXT_COMPATIBILITY_RECEIVING/migration",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/CONTEXT_COMPATIBILITY_RECEIVING/migration"
+      ]
+    },
+    {
+      "id": "V3-F0755",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:MDE-03>A1:CI-03",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:MDE-03>A1:CI-03"
+      ]
+    },
+    {
+      "id": "V3-F0756",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:MDE-03",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:MDE-03"
+      ]
+    },
+    {
+      "id": "V3-F0759",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:MDE-03>A1:DB-07",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:MDE-03>A1:DB-07"
+      ]
+    },
+    {
+      "id": "V3-F0760",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:MDE-03>A1:DB-12",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:MDE-03>A1:DB-12"
+      ]
+    },
+    {
+      "id": "V3-F0762",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:MDE-04>A1:AR-02",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:MDE-04>A1:AR-02"
+      ]
+    },
+    {
+      "id": "V3-F0767",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:MDE-04",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:MDE-04"
+      ]
+    },
+    {
+      "id": "V3-F0769",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/CONTEXT_COMPATIBILITY_RECEIVING/migration",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/CONTEXT_COMPATIBILITY_RECEIVING/migration"
+      ]
+    },
+    {
+      "id": "V3-F0778",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:MDE-05",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:MDE-05"
+      ]
+    },
+    {
+      "id": "V3-F0787",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:MDE-06",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:MDE-06"
+      ]
+    },
+    {
+      "id": "V3-F0790",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:MDE-07>A1:AR-02",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:MDE-07>A1:AR-02"
+      ]
+    },
+    {
+      "id": "V3-F0791",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/AVAILABLE_DECODER_RECEIVING/migration",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/AVAILABLE_DECODER_RECEIVING/migration"
+      ]
+    },
+    {
+      "id": "V3-F0795",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:MDE-07>A1:AR-12",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:MDE-07>A1:AR-12"
+      ]
+    },
+    {
+      "id": "V3-F0798",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:MDE-07>A1:CI-03",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:MDE-07>A1:CI-03"
+      ]
+    },
+    {
+      "id": "V3-F0799",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:MDE-07",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:MDE-07"
+      ]
+    },
+    {
+      "id": "V3-F0804",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/CONTEXT_COMPATIBILITY_RECEIVING/migration",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/CONTEXT_COMPATIBILITY_RECEIVING/migration"
+      ]
+    },
+    {
+      "id": "V3-F0807",
+      "current_result_pointer": "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:MDE-07>A1:DB-12",
+      "all_actual_result_references": [
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:MDE-07>A1:DB-12"
+      ]
+    },
+    {
+      "id": "V3-F0821",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:ONT-01",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:ONT-01"
+      ]
+    },
+    {
+      "id": "V3-F0831",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:ONT-02",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:ONT-02"
+      ]
+    },
+    {
+      "id": "V3-F0840",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:ONT-03",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:ONT-03"
+      ]
+    },
+    {
+      "id": "V3-F0848",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:ONT-04",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:ONT-04"
+      ]
+    },
+    {
+      "id": "V3-F0859",
+      "current_result_pointer": "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:ONT-05",
+      "all_actual_result_references": [
+        "corrections/v3/native/RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:ONT-05"
+      ]
+    }
+  ],
+  "bare_result_json_pointers_after": [
+    {
+      "id": "V3-F0048",
+      "current_result_pointer": "corrections/v3/context_view/RESULTS.json#/forward_receiving/A1:AR-08"
+    },
+    {
+      "id": "V3-F0050",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01_MODEL_VIEW"
+    },
+    {
+      "id": "V3-F0051",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01_MODEL_VIEW"
+    },
+    {
+      "id": "V3-F0052",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01_MODEL_VIEW"
+    },
+    {
+      "id": "V3-F0075",
+      "current_result_pointer": "corrections/v3/context_view/RESULTS.json#/forward_receiving/A1:CI-01"
+    },
+    {
+      "id": "V3-F0081",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01_MODEL_VIEW"
+    },
+    {
+      "id": "V3-F0082",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01_MODEL_VIEW"
+    },
+    {
+      "id": "V3-F0083",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01_MODEL_VIEW"
+    },
+    {
+      "id": "V3-F0153",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C03_JOINT"
+    },
+    {
+      "id": "V3-F0173",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C05_FAMILY"
+    },
+    {
+      "id": "V3-F0174",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C05_FAMILY"
+    },
+    {
+      "id": "V3-F0176",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C05_FCA_SCALE"
+    },
+    {
+      "id": "V3-F0177",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C05_FCA_SCALE"
+    },
+    {
+      "id": "V3-F0178",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C05_FAMILY"
+    },
+    {
+      "id": "V3-F0179",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C05_FAMILY"
+    },
+    {
+      "id": "V3-F0181",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C05_FAMILY"
+    },
+    {
+      "id": "V3-F0183",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C05_FCA_SCALE"
+    },
+    {
+      "id": "V3-F0184",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C05_FCA_SCALE"
+    },
+    {
+      "id": "V3-F0185",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C05_FAMILY"
+    },
+    {
+      "id": "V3-F0186",
+      "current_result_pointer": "corrections/v3/context_view/RESULTS.json#/forward_receiving/A1:DB-05"
+    },
+    {
+      "id": "V3-F0190",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB05/DIA-P03"
+    },
+    {
+      "id": "V3-F0193",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB05/DIA-P06"
+    },
+    {
+      "id": "V3-F0195",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB05/DIA-P08"
+    },
+    {
+      "id": "V3-F0202",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB05/INCIDENT"
+    },
+    {
+      "id": "V3-F0203",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB05/INCIDENT"
+    },
+    {
+      "id": "V3-F0204",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB05/OCCURRENCE"
+    },
+    {
+      "id": "V3-F0205",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB05/OCCURRENCE"
+    },
+    {
+      "id": "V3-F0206",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01_MODEL_VIEW"
+    },
+    {
+      "id": "V3-F0211",
+      "current_result_pointer": "corrections/v3/context_view/RESULTS.json#/forward_receiving/A1:DB-07"
+    },
+    {
+      "id": "V3-F0212",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C05_FAMILY"
+    },
+    {
+      "id": "V3-F0218",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C05_FCA_SCALE"
+    },
+    {
+      "id": "V3-F0245",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C03_JOINT"
+    },
+    {
+      "id": "V3-F0261",
+      "current_result_pointer": "corrections/v3/context_view/RESULTS.json#/forward_receiving/A1:DB-13"
+    },
+    {
+      "id": "V3-F0270",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01_MODEL_VIEW"
+    },
+    {
+      "id": "V3-F0271",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01_MODEL_VIEW"
+    },
+    {
+      "id": "V3-F0272",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01_MODEL_VIEW"
+    },
+    {
+      "id": "V3-F0273",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C05_FAMILY"
+    },
+    {
+      "id": "V3-F0274",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C05_FAMILY"
+    },
+    {
+      "id": "V3-F0277",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C05_FCA_SCALE"
+    },
+    {
+      "id": "V3-F0278",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C05_FCA_SCALE"
+    },
+    {
+      "id": "V3-F0282",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C05_FAMILY"
+    },
+    {
+      "id": "V3-F0283",
+      "current_result_pointer": "corrections/v3/context_view/RESULTS.json#/forward_receiving/A1:IR-02"
+    },
+    {
+      "id": "V3-F0284",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01_MODEL_VIEW"
+    },
+    {
+      "id": "V3-F0285",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01_MODEL_VIEW"
+    },
+    {
+      "id": "V3-F0286",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01_MODEL_VIEW"
+    },
+    {
+      "id": "V3-F0287",
+      "current_result_pointer": "corrections/v3/context_view/RESULTS.json#/forward_receiving/A1:IR-05"
+    },
+    {
+      "id": "V3-F0293",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01_MODEL_VIEW"
+    },
+    {
+      "id": "V3-F0294",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01_MODEL_VIEW"
+    },
+    {
+      "id": "V3-F0295",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01_MODEL_VIEW"
+    },
+    {
+      "id": "V3-F0301",
+      "current_result_pointer": "corrections/v3/context_view/RESULTS.json#/forward_receiving/A1:IR-07"
+    },
+    {
+      "id": "V3-F0307",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01_MODEL_VIEW"
+    },
+    {
+      "id": "V3-F0308",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01_MODEL_VIEW"
+    },
+    {
+      "id": "V3-F0309",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01_MODEL_VIEW"
+    },
+    {
+      "id": "V3-F0310",
+      "current_result_pointer": "corrections/v3/context_view/RESULTS.json#/forward_receiving/A1:IR-08"
+    },
+    {
+      "id": "V3-F0316",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01_MODEL_VIEW"
+    },
+    {
+      "id": "V3-F0317",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01_MODEL_VIEW"
+    },
+    {
+      "id": "V3-F0318",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01_MODEL_VIEW"
+    },
+    {
+      "id": "V3-F0319",
+      "current_result_pointer": "corrections/v3/context_view/RESULTS.json#/forward_receiving/A1:IR-09"
+    },
+    {
+      "id": "V3-F0320",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01_MODEL_VIEW"
+    },
+    {
+      "id": "V3-F0321",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01_MODEL_VIEW"
+    },
+    {
+      "id": "V3-F0322",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01_MODEL_VIEW"
+    },
+    {
+      "id": "V3-F0323",
+      "current_result_pointer": "corrections/v3/context_view/RESULTS.json#/forward_receiving/A1:IR-10"
+    },
+    {
+      "id": "V3-F0324",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01_MODEL_VIEW"
+    },
+    {
+      "id": "V3-F0325",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01_MODEL_VIEW"
+    },
+    {
+      "id": "V3-F0326",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01_MODEL_VIEW"
+    },
+    {
+      "id": "V3-F0327",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/AR01"
+    },
+    {
+      "id": "V3-F0328",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/AR02_CODEBOOK"
+    },
+    {
+      "id": "V3-F0329",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/AR05/CODEBOOK"
+    },
+    {
+      "id": "V3-F0330",
+      "current_result_pointer": "corrections/v3/context_view/RESULTS.json#/reverse_receiving/A1:AR-08"
+    },
+    {
+      "id": "V3-F0331",
+      "current_result_pointer": "corrections/v3/context_view/RESULTS.json#/reverse_receiving/A1:CI-01"
+    },
+    {
+      "id": "V3-F0334",
+      "current_result_pointer": "corrections/v3/context_view/RESULTS.json#/reverse_receiving/A1:DB-05"
+    },
+    {
+      "id": "V3-F0335",
+      "current_result_pointer": "corrections/v3/context_view/RESULTS.json#/reverse_receiving/A1:DB-07"
+    },
+    {
+      "id": "V3-F0336",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB08/CODEBOOK_INTERPRETATION"
+    },
+    {
+      "id": "V3-F0337",
+      "current_result_pointer": "corrections/v3/context_view/RESULTS.json#/reverse_receiving/A1:DB-13"
+    },
+    {
+      "id": "V3-F0338",
+      "current_result_pointer": "corrections/v3/context_view/RESULTS.json#/reverse_receiving/A1:IR-02"
+    },
+    {
+      "id": "V3-F0339",
+      "current_result_pointer": "corrections/v3/context_view/RESULTS.json#/reverse_receiving/A1:IR-05"
+    },
+    {
+      "id": "V3-F0340",
+      "current_result_pointer": "corrections/v3/context_view/RESULTS.json#/reverse_receiving/A1:IR-07"
+    },
+    {
+      "id": "V3-F0341",
+      "current_result_pointer": "corrections/v3/context_view/RESULTS.json#/reverse_receiving/A1:IR-08"
+    },
+    {
+      "id": "V3-F0342",
+      "current_result_pointer": "corrections/v3/context_view/RESULTS.json#/reverse_receiving/A1:IR-09"
+    },
+    {
+      "id": "V3-F0343",
+      "current_result_pointer": "corrections/v3/context_view/RESULTS.json#/reverse_receiving/A1:IR-10"
+    },
+    {
+      "id": "V3-F0351",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/AR01"
+    },
+    {
+      "id": "V3-F0366",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB02/CMP-04"
+    },
+    {
+      "id": "V3-F0370",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB11/CMP-04"
+    },
+    {
+      "id": "V3-F0373",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/AR04/CMP-05"
+    },
+    {
+      "id": "V3-F0381",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB02/CMP-05"
+    },
+    {
+      "id": "V3-F0382",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB04_CMP05_ROOT_QUERY"
+    },
+    {
+      "id": "V3-F0387",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/AR05/CLOSURE"
+    },
+    {
+      "id": "V3-F0393",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01"
+    },
+    {
+      "id": "V3-F0397",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB02/IMPLICATION"
+    },
+    {
+      "id": "V3-F0400",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB05/C02"
+    },
+    {
+      "id": "V3-F0403",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB13/CMP-06"
+    },
+    {
+      "id": "V3-F0404",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB14/CLOSURE_REFERENCE"
+    },
+    {
+      "id": "V3-F0405",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01"
+    },
+    {
+      "id": "V3-F0406",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01"
+    },
+    {
+      "id": "V3-F0407",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01"
+    },
+    {
+      "id": "V3-F0415",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB02/DIA-P01"
+    },
+    {
+      "id": "V3-F0417",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB05/DIA-P01"
+    },
+    {
+      "id": "V3-F0424",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB02/DIA-P02"
+    },
+    {
+      "id": "V3-F0426",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB05/DIA-P02"
+    },
+    {
+      "id": "V3-F0433",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB02/REPAIRS"
+    },
+    {
+      "id": "V3-F0435",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB05/DIA-P03"
+    },
+    {
+      "id": "V3-F0443",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB05/DIA-P04"
+    },
+    {
+      "id": "V3-F0450",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB02/DIA-P05"
+    },
+    {
+      "id": "V3-F0452",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB05/DIA-P05"
+    },
+    {
+      "id": "V3-F0460",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB05/DIA-P06"
+    },
+    {
+      "id": "V3-F0461",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB13/DIAGNOSIS_POLICIES"
+    },
+    {
+      "id": "V3-F0469",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB05/DIA-P07"
+    },
+    {
+      "id": "V3-F0470",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB13/DIAGNOSIS_POLICIES"
+    },
+    {
+      "id": "V3-F0477",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB02/DIA-P08"
+    },
+    {
+      "id": "V3-F0479",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB05/DIA-P08"
+    },
+    {
+      "id": "V3-F0487",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB05/DIA-P09"
+    },
+    {
+      "id": "V3-F0494",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB02/REPAIRS"
+    },
+    {
+      "id": "V3-F0496",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB05/DIA-P10"
+    },
+    {
+      "id": "V3-F0504",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB05/DIA-P11"
+    },
+    {
+      "id": "V3-F0512",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB05/DIA-P12"
+    },
+    {
+      "id": "V3-F0514",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/AR05/DIA-P13"
+    },
+    {
+      "id": "V3-F0521",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB05/DIA-P13"
+    },
+    {
+      "id": "V3-F0527",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01"
+    },
+    {
+      "id": "V3-F0531",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB02/IMPLICATION"
+    },
+    {
+      "id": "V3-F0535",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB13/FCA-01"
+    },
+    {
+      "id": "V3-F0536",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01"
+    },
+    {
+      "id": "V3-F0537",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01"
+    },
+    {
+      "id": "V3-F0538",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01"
+    },
+    {
+      "id": "V3-F0542",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/AR05/CLOSURE"
+    },
+    {
+      "id": "V3-F0548",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01"
+    },
+    {
+      "id": "V3-F0552",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB02/IMPLICATION"
+    },
+    {
+      "id": "V3-F0554",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB05/C02"
+    },
+    {
+      "id": "V3-F0557",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB13/CLOSURE"
+    },
+    {
+      "id": "V3-F0558",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB14/CLOSURE_REFERENCE"
+    },
+    {
+      "id": "V3-F0559",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01"
+    },
+    {
+      "id": "V3-F0560",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01"
+    },
+    {
+      "id": "V3-F0561",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01"
+    },
+    {
+      "id": "V3-F0567",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01"
+    },
+    {
+      "id": "V3-F0570",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB02/IMPLICATION"
+    },
+    {
+      "id": "V3-F0572",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01"
+    },
+    {
+      "id": "V3-F0573",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01"
+    },
+    {
+      "id": "V3-F0574",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01"
+    },
+    {
+      "id": "V3-F0576",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/AR01"
+    },
+    {
+      "id": "V3-F0583",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C05_FCA_SCALE"
+    },
+    {
+      "id": "V3-F0585",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB05/INCIDENT"
+    },
+    {
+      "id": "V3-F0586",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C05_FCA_SCALE"
+    },
+    {
+      "id": "V3-F0587",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB08/INCIDENT_CONVERSION"
+    },
+    {
+      "id": "V3-F0588",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C05_FCA_SCALE"
+    },
+    {
+      "id": "V3-F0589",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/AR01"
+    },
+    {
+      "id": "V3-F0591",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/AR05/CLOSURE"
+    },
+    {
+      "id": "V3-F0596",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01"
+    },
+    {
+      "id": "V3-F0600",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB02/IMPLICATION"
+    },
+    {
+      "id": "V3-F0603",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB05/INCIDENT"
+    },
+    {
+      "id": "V3-F0605",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB08/INCIDENT_CONVERSION"
+    },
+    {
+      "id": "V3-F0607",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB13/CLOSURE"
+    },
+    {
+      "id": "V3-F0608",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB14/CLOSURE_REFERENCE"
+    },
+    {
+      "id": "V3-F0609",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01"
+    },
+    {
+      "id": "V3-F0610",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01"
+    },
+    {
+      "id": "V3-F0611",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/C01"
+    },
+    {
+      "id": "V3-F0634",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB09/GTS-01"
+    },
+    {
+      "id": "V3-F0646",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB09/GTS-02"
+    },
+    {
+      "id": "V3-F0658",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB09/GTS-03"
+    },
+    {
+      "id": "V3-F0679",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB02/GRAPH"
+    },
+    {
+      "id": "V3-F0683",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB13/GRAPH_REPAIR"
+    },
+    {
+      "id": "V3-F0690",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB02/GRAPH"
+    },
+    {
+      "id": "V3-F0692",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB09/GTS-06"
+    },
+    {
+      "id": "V3-F0693",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB13/GRAPH_REPAIR"
+    },
+    {
+      "id": "V3-F0694",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB14/GRAPH_DELTA_REFERENCE"
+    },
+    {
+      "id": "V3-F0701",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/AR01"
+    },
+    {
+      "id": "V3-F0703",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/AR05/CODEBOOK"
+    },
+    {
+      "id": "V3-F0713",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB05/OCCURRENCE"
+    },
+    {
+      "id": "V3-F0715",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB08/CODEBOOK_INTERPRETATION"
+    },
+    {
+      "id": "V3-F0724",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/AR01"
+    },
+    {
+      "id": "V3-F0726",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/AR05/CODEBOOK"
+    },
+    {
+      "id": "V3-F0736",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB05/OCCURRENCE"
+    },
+    {
+      "id": "V3-F0738",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB09/MDE-02"
+    },
+    {
+      "id": "V3-F0747",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/AR01"
+    },
+    {
+      "id": "V3-F0749",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/AR04/MDE-03"
+    },
+    {
+      "id": "V3-F0757",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB02/MDE-03"
+    },
+    {
+      "id": "V3-F0761",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB14/LENS_REFERENCE"
+    },
+    {
+      "id": "V3-F0770",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB09/MDE-04"
+    },
+    {
+      "id": "V3-F0771",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB14/MIGRATION_REFERENCE"
+    },
+    {
+      "id": "V3-F0772",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/AR01"
+    },
+    {
+      "id": "V3-F0780",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/AR01"
+    },
+    {
+      "id": "V3-F0800",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB02/MDE-07"
+    },
+    {
+      "id": "V3-F0805",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB08/MIGRATION_VALIDATION"
+    },
+    {
+      "id": "V3-F0806",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB09/MDE-07"
+    },
+    {
+      "id": "V3-F0809",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB14/MIGRATION_REFERENCE"
+    },
+    {
+      "id": "V3-F0822",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB02/ONTOLOGY_ALIGNMENT"
+    },
+    {
+      "id": "V3-F0824",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB05/INCIDENT"
+    },
+    {
+      "id": "V3-F0825",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB08/INCIDENT_CONVERSION"
+    },
+    {
+      "id": "V3-F0832",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB02/ONT-02"
+    },
+    {
+      "id": "V3-F0834",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/AR01"
+    },
+    {
+      "id": "V3-F0842",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB05/MODULE"
+    },
+    {
+      "id": "V3-F0849",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB02/ONTOLOGY_ALIGNMENT"
+    },
+    {
+      "id": "V3-F0851",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB05/INCIDENT"
+    },
+    {
+      "id": "V3-F0852",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB08/INCIDENT_CONVERSION"
+    },
+    {
+      "id": "V3-F0854",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/AR04/ONT-05"
+    },
+    {
+      "id": "V3-F0861",
+      "current_result_pointer": "corrections/v3/residual_audit/RESULTS.json#/DB05/MODULE"
+    }
+  ],
+  "result_route_resolution_rule": "Every actual local result-file/JSON-pointer pair is resolved and checked at its original primary lane, then moved to a core-relative location; bare JSON pointers are bound to their actual lane RESULTS.json. No result or status is inferred from a missing path; missing actual files/pointers raise an assembly error."
+}

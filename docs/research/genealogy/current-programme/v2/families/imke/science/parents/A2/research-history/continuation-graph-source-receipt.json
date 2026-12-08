@@ -1,0 +1,80 @@
+{
+  "schema": "A2-primary-source-continuation-receipt-1",
+  "source_id": "SRC-GTS-08",
+  "receipt_id": "SRC-GTS-08-CONTINUATION-20261206",
+  "received_on": "2026-12-06",
+  "title": "Using weakest application conditions to rank graph transformations for graph repair",
+  "authors": [
+    "Lars Fritsche",
+    "Alexander Lauer",
+    "Maximilian Kratz",
+    "Andy Schürr",
+    "Gabriele Taentzer"
+  ],
+  "version": "Final published LMCS22(1:10), pp. 10:1–51, published 2026-02-27",
+  "url": "https://lmcs.episciences.org/17597/pdf",
+  "doi": "10.46298/lmcs-22(1:10)2026",
+  "access_mode": "Primary final PDF text received through web open/find; no abstract-only source claim",
+  "inspected_regions": [
+    {
+      "region": "§2 and selected §3",
+      "purpose": "Running graph schema, rule/constraint meanings, typed/injective-morphism context"
+    },
+    {
+      "region": "Definition 4.1",
+      "purpose": "Violations as anchored extensions and their occurrence count"
+    },
+    {
+      "region": "§5.3 Theorem 5.22, Example 5.23, Corollary 5.24 and selected adjoining proof context",
+      "purpose": "Exact local delta, ordered occurrence multiplicity, weighted extension and sign convention"
+    },
+    {
+      "region": "§6 implementation opening and §6.1.1",
+      "purpose": "Handwritten conditions, incremental matching and original experiment threats"
+    },
+    {
+      "region": "§6.2 through 6.2.4, printed pp. 10:33–37 including Figures 17–19 text",
+      "purpose": "Actual objective, stronger strategy, GIPS mechanism and comparative resource/optimality boundaries"
+    }
+  ],
+  "historical_receipt_preserved": {
+    "file": "A2-Conceptual-Models-Author-v1/data/registry.json",
+    "id": "SRC-GTS-08",
+    "old_inspected_sections": "§3 typed-graph/injective-morphism preliminaries; §5.3 Thm5.22 pp. 10:27–29; §5.4; §6 pp. 10:30–32 methods/threats; §6.2.4 pp. 10:36–37",
+    "old_access_status": "selected_primary_text",
+    "old_access_limitation": "No tool replication. Δviolations sign follows theorem5.22; illustrative prose around example5.25 has an inconsistent intermediate sign, so it is not used as a sign oracle.",
+    "receiving_correction": "The old mention of a section did not constitute adequate scientific integration of the stronger comparison; the new report supplies that missing operation and boundary."
+  },
+  "claims_locator": {
+    "occurrence_count": "Definition 4.1",
+    "exact_local_delta": "Theorem 5.22",
+    "symmetric_occurrences": "Example 5.23",
+    "weighted_extension": "Corollary 5.24",
+    "handwritten_conditions_and_incremental_implementation": "§6 opening; §6.1.1",
+    "initial_worsening": "§6.2.1; §6.2.4",
+    "global_assignment_comparator": "§6.2.2",
+    "objective_and_resource_boundaries": "§6.2 introduction; §6.2.3–6.2.4"
+  },
+  "limitations": [
+    "Only listed regions received substantively; not an independent audit of the full 51-page proof corpus.",
+    "No published source-code/GIPSL implementation inspected or executed in this subtask; no exact implementation-reproduction claim.",
+    "The initial-worsening schedule/count/randomization policy is not fully specified in the received sections; the authored bounded strategy is separate.",
+    "No GIPS, Gurobi or benchmark solver installation, published timing reproduction, or memory measurement.",
+    "Best-of-many outcomes and unequal repetitions do not establish matched-budget method superiority.",
+    "The finite-selector expressibility qualification and all new typed fixtures are author analysis, not claims that the paper proves them."
+  ],
+  "public_source_handling": "Final PDF is publicly accessible and identifies CC BY4.0; link and cite the source. No full third-party PDF redistributed by this continuation.",
+  "web_refs_for_session_trace_only": [
+    "[internal retrieval reference omitted; primary locator retained]",
+    "[internal retrieval reference omitted; primary locator retained]",
+    "[internal retrieval reference omitted; primary locator retained]",
+    "[internal retrieval reference omitted; primary locator retained]",
+    "[internal retrieval reference omitted; primary locator retained]",
+    "[internal retrieval reference omitted; primary locator retained]",
+    "[internal retrieval reference omitted; primary locator retained]",
+    "[internal retrieval reference omitted; primary locator retained]",
+    "[internal retrieval reference omitted; primary locator retained]",
+    "[internal retrieval reference omitted; primary locator retained]",
+    "[internal retrieval reference omitted; primary locator retained]"
+  ]
+}

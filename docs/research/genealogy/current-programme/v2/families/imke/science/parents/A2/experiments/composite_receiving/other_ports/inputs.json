@@ -1,0 +1,2378 @@
+{
+  "schema": "IMKE.A2.v3.other-receiving-inputs.v1",
+  "role": "Author continuation, not independent review",
+  "predecessor_subject": "IMKE-A2-AUTHOR-20261206-v2",
+  "predecessor_core_manifest_sha256": "57afab7ae35d3f3ed38a74e8e2e7cc69ca41fb885a6d24f1a39d2ebc38bd5812",
+  "scope": "Copied existing source outputs and exact source-code literals; no previous suite is rerun by the receiving calculator.",
+  "source_receipts": [
+    {
+      "path": "A2-Conceptual-Models-Author-v2/CORE-MANIFEST.json",
+      "relative_path": "CORE-MANIFEST.json",
+      "sha256": "57afab7ae35d3f3ed38a74e8e2e7cc69ca41fb885a6d24f1a39d2ebc38bd5812",
+      "bytes": 42049
+    },
+    {
+      "path": "A2-Conceptual-Models-Author-v2/data/registry.json",
+      "relative_path": "data/registry.json",
+      "sha256": "add847013cf4186a37287e6a8dbc58e6c4c81b4ee7082fc5fb8efc5f4d145fe9",
+      "bytes": 822208
+    },
+    {
+      "path": "A2-Conceptual-Models-Author-v2/data/relations.json",
+      "relative_path": "data/relations.json",
+      "sha256": "2f97dd0fbbc1259592dbd3b6359f86c2355dcca4526c84d97d3a022c6ee2796b",
+      "bytes": 7631574
+    },
+    {
+      "path": "A2-Conceptual-Models-Author-v2/data/receiving-contracts.json",
+      "relative_path": "data/receiving-contracts.json",
+      "sha256": "80716d21422edac16ccbcfdc72ac8ea356ca876f7887b62fce77dadf65ef0934",
+      "bytes": 104699
+    },
+    {
+      "path": "A2-Conceptual-Models-Author-v2/experiments/concepts_ontology/probes.py",
+      "relative_path": "experiments/concepts_ontology/probes.py",
+      "sha256": "920391b4742851a725a218654f775f058f19184623ba8283cebe38ef67cb2707",
+      "bytes": 4976
+    },
+    {
+      "path": "A2-Conceptual-Models-Author-v2/experiments/concepts_ontology/probe-results.json",
+      "relative_path": "experiments/concepts_ontology/probe-results.json",
+      "sha256": "f6664f99f9f37a47ccd86fad8c7eccc8ba163a1a3a90ec150a2fd03018c55eea",
+      "bytes": 4420
+    },
+    {
+      "path": "A2-Conceptual-Models-Author-v2/experiments/models_graphs/discriminators.py",
+      "relative_path": "experiments/models_graphs/discriminators.py",
+      "sha256": "39b82b36231189d5f8e8798ef781cad0bfabb97fc8c83c5ca887932c908054db",
+      "bytes": 10025
+    },
+    {
+      "path": "A2-Conceptual-Models-Author-v2/experiments/models_graphs/discriminator-results.json",
+      "relative_path": "experiments/models_graphs/discriminator-results.json",
+      "sha256": "eaac554132d42eeafc0cc94510da0350dcdec4ea185aab4d76f7583ce5ac8e04",
+      "bytes": 6120
+    },
+    {
+      "path": "A2-Conceptual-Models-Author-v2/experiments/fca_basis/results.json",
+      "relative_path": "experiments/fca_basis/results.json",
+      "sha256": "7354057767ac0480ab2474c10aba4d7557c3ffd2a48eb7bf638c18df1bec5dae",
+      "bytes": 44608
+    },
+    {
+      "path": "A2-Conceptual-Models-Author-v2/experiments/receiving_operations/results.json",
+      "relative_path": "experiments/receiving_operations/results.json",
+      "sha256": "f18d01e74c5d7f9e808d8cdee1310e741ed060f9e37eaf76c1bb694018af54b1",
+      "bytes": 11076
+    },
+    {
+      "path": "A2-Conceptual-Models-Author-v2/experiments/composite/probe_inputs.json",
+      "relative_path": "experiments/composite/probe_inputs.json",
+      "sha256": "5099581e63727f9811fcff0ec87a46f30cea5354696cee4e1280dcd1d6dfee65",
+      "bytes": 2328
+    },
+    {
+      "path": "A2-Conceptual-Models-Author-v2/experiments/composite/results/probe_results.json",
+      "relative_path": "experiments/composite/results/probe_results.json",
+      "sha256": "555ba2b98d01bd690beb7cc84c8c4e5a60d9efd12223287eef6935a8fb09680a",
+      "bytes": 20939
+    },
+    {
+      "path": "A2-Conceptual-Models-Author-v2/reports/12-Receiving-Operations.md",
+      "relative_path": "reports/12-Receiving-Operations.md",
+      "sha256": "b2de325bc02754df3367019256af82def7306f4a379e012ad9f5eea485936bfb",
+      "bytes": 33547
+    }
+  ],
+  "snapshot": {
+    "objects": {
+      "local_snapshot": [
+        "local",
+        "offline",
+        "reversible",
+        "snapshot"
+      ],
+      "remote_snapshot": [
+        "remote",
+        "reversible",
+        "snapshot"
+      ],
+      "local_stream": [
+        "local",
+        "offline",
+        "stream"
+      ],
+      "remote_stream": [
+        "remote",
+        "stream"
+      ]
+    },
+    "attributes": [
+      "local",
+      "offline",
+      "remote",
+      "reversible",
+      "snapshot",
+      "stream"
+    ],
+    "concepts": [
+      {
+        "extent": [],
+        "intent": [
+          "local",
+          "offline",
+          "remote",
+          "reversible",
+          "snapshot",
+          "stream"
+        ]
+      },
+      {
+        "extent": [
+          "local_snapshot"
+        ],
+        "intent": [
+          "local",
+          "offline",
+          "reversible",
+          "snapshot"
+        ]
+      },
+      {
+        "extent": [
+          "local_stream"
+        ],
+        "intent": [
+          "local",
+          "offline",
+          "stream"
+        ]
+      },
+      {
+        "extent": [
+          "remote_snapshot"
+        ],
+        "intent": [
+          "remote",
+          "reversible",
+          "snapshot"
+        ]
+      },
+      {
+        "extent": [
+          "remote_stream"
+        ],
+        "intent": [
+          "remote",
+          "stream"
+        ]
+      },
+      {
+        "extent": [
+          "local_snapshot",
+          "local_stream"
+        ],
+        "intent": [
+          "local",
+          "offline"
+        ]
+      },
+      {
+        "extent": [
+          "local_snapshot",
+          "remote_snapshot"
+        ],
+        "intent": [
+          "reversible",
+          "snapshot"
+        ]
+      },
+      {
+        "extent": [
+          "local_stream",
+          "remote_stream"
+        ],
+        "intent": [
+          "stream"
+        ]
+      },
+      {
+        "extent": [
+          "remote_snapshot",
+          "remote_stream"
+        ],
+        "intent": [
+          "remote"
+        ]
+      },
+      {
+        "extent": [
+          "local_snapshot",
+          "local_stream",
+          "remote_snapshot",
+          "remote_stream"
+        ],
+        "intent": []
+      }
+    ],
+    "new_group": {
+      "extent": [
+        "local_snapshot",
+        "remote_snapshot"
+      ],
+      "intent": [
+        "reversible",
+        "snapshot"
+      ]
+    },
+    "snapshot_implies_reversible_before": true,
+    "after_material_counterexample": false,
+    "refined_rule_with_declared_verified_attribute": true,
+    "direct_selected_rule_row_checks": 4,
+    "exhaustive_closure_seed_count": 64,
+    "unique_concept_count": 10,
+    "warning": "Verification incidence is stipulated. Refined rule validity is local, not established general efficacy of snapshot verification."
+  },
+  "snapshot_added_row_literal": {
+    "id": "remote_corrupt_snapshot",
+    "attributes": [
+      "remote",
+      "snapshot"
+    ],
+    "source": "experiments/concepts_ontology/probes.py: revised[\"remote_corrupt_snapshot\"] = frozenset((\"remote\",\"snapshot\"))"
+  },
+  "partial_context": [
+    {
+      "id": "known",
+      "A": true,
+      "B": true
+    },
+    {
+      "id": "unknown_A",
+      "A": null,
+      "B": false
+    }
+  ],
+  "partial_completions": [
+    {
+      "A_implies_B": true,
+      "unknown_A_completion": false
+    },
+    {
+      "A_implies_B": false,
+      "unknown_A_completion": true
+    }
+  ],
+  "scale_case": {
+    "id": "CASE-FCA-03",
+    "kind": "analytical_constructed_counterexample",
+    "question": "Does formal scale continuity preserve required decisions?",
+    "setup": "Source objects f,o have disjoint attributes component_fault and observation_invalid, so all subsets are closed extents. Target has one object incident and no attributes; constant σ maps both source objects to it.",
+    "observation": "Only target extent is its full object set, whose preimage is source G, hence σ is a scale-measure. Yet f requires component investigation and o requires remeasurement, while the target observation is identical.",
+    "interpretation": "A correct scale can lose the needed distinction. Adding an observation-validity feature or retaining the original table repairs this task.",
+    "limits": "Analytical example, not executed scale library or real diagnostic evidence. Task outcomes stipulated.",
+    "property_ids": [
+      "FCA-04",
+      "FCA-05"
+    ]
+  },
+  "alignment_case": {
+    "id": "CASE-ONT-02",
+    "kind": "analytical_constructed_alignment_loss",
+    "question": "Can a coherent mapping erase a meaningful explanation distinction?",
+    "setup": "Intended case f has component_fault=true, observation_invalid=false; case o has opposite values. A mapper identifies the predicates as equivalent without supporting meaning evidence.",
+    "observation": "Equivalence can be logically satisfiable in other interpretations, yet excludes both intended contrasting cases and makes the intended independent explanations inseparable.",
+    "interpretation": "Incoherence repair cannot detect every misleading equivalence. Use separate predicates or a weaker shared incident supercategory with retained explanation fields.",
+    "limits": "Not a measured matcher output; no claim about a deployed diagnostic system. Formal consistency witness is in CASE-ONT-01.",
+    "property_ids": [
+      "ONT-01",
+      "ONT-04"
+    ]
+  },
+  "ontology_models": {
+    "models_of_sensor_device_assertions": [
+      {
+        "Sensor_s": true,
+        "Device_s": true,
+        "Fault_s": false
+      },
+      {
+        "Sensor_s": true,
+        "Device_s": true,
+        "Fault_s": true
+      }
+    ],
+    "Fault_s_entailed": false,
+    "not_Fault_s_entailed": false,
+    "mapping_models": [
+      {
+        "component_fault": false,
+        "observation_invalid": false
+      },
+      {
+        "component_fault": true,
+        "observation_invalid": true
+      }
+    ],
+    "wrong_equivalence_satisfiable": true,
+    "name_interpretations": [
+      {
+        "a": 0,
+        "b": 0
+      },
+      {
+        "a": 0,
+        "b": 1
+      },
+      {
+        "a": 1,
+        "b": 0
+      },
+      {
+        "a": 1,
+        "b": 1
+      }
+    ],
+    "names_forced_distinct": false,
+    "warning": "Finite illustrations witness non-entailment for these formulas only; no completeness claim for full OWL or benchmark of reasoners."
+  },
+  "module_query_case": {
+    "id": "CASE-ONT-03",
+    "kind": "source_counterexample_received_and_analyzed",
+    "source_ids": [
+      "SRC-ONT-14"
+    ],
+    "source_locator": "§3.2 Example2,printedp6",
+    "question": "Does every conditional module preserve every query over its signature?",
+    "setup": "KB={A(a)}, signatureΣ={A}, conditional moduleM=∅.",
+    "observation": "KB entails∃xA(x), but M does not. This query is outside the guaranteed restricted class even though it uses only A.",
+    "interpretation": "Choose preservation by query class and anchoring, not signature alone. A smaller module can be valid for one contract and inadequate for another.",
+    "limits": "Received published counterexample analyzed; no independent implementation replication.",
+    "property_ids": [
+      "ONT-05",
+      "ONT-03"
+    ]
+  },
+  "closure": {
+    "context": [
+      {
+        "id": "u0",
+        "attributes": []
+      },
+      {
+        "id": "u_c",
+        "attributes": [
+          "c"
+        ]
+      },
+      {
+        "id": "u_d",
+        "attributes": [
+          "d"
+        ]
+      },
+      {
+        "id": "u_ab",
+        "attributes": [
+          "a",
+          "b"
+        ]
+      },
+      {
+        "id": "u_cd",
+        "attributes": [
+          "c",
+          "d"
+        ]
+      },
+      {
+        "id": "u_abd",
+        "attributes": [
+          "a",
+          "b",
+          "d"
+        ]
+      },
+      {
+        "id": "u_abcd",
+        "attributes": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      }
+    ],
+    "all_closures": [
+      {
+        "seed": [],
+        "closure": []
+      },
+      {
+        "seed": [
+          "a"
+        ],
+        "closure": [
+          "a",
+          "b"
+        ]
+      },
+      {
+        "seed": [
+          "b"
+        ],
+        "closure": [
+          "a",
+          "b"
+        ]
+      },
+      {
+        "seed": [
+          "c"
+        ],
+        "closure": [
+          "c"
+        ]
+      },
+      {
+        "seed": [
+          "d"
+        ],
+        "closure": [
+          "d"
+        ]
+      },
+      {
+        "seed": [
+          "a",
+          "b"
+        ],
+        "closure": [
+          "a",
+          "b"
+        ]
+      },
+      {
+        "seed": [
+          "a",
+          "c"
+        ],
+        "closure": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      },
+      {
+        "seed": [
+          "b",
+          "c"
+        ],
+        "closure": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      },
+      {
+        "seed": [
+          "a",
+          "d"
+        ],
+        "closure": [
+          "a",
+          "b",
+          "d"
+        ]
+      },
+      {
+        "seed": [
+          "b",
+          "d"
+        ],
+        "closure": [
+          "a",
+          "b",
+          "d"
+        ]
+      },
+      {
+        "seed": [
+          "c",
+          "d"
+        ],
+        "closure": [
+          "c",
+          "d"
+        ]
+      },
+      {
+        "seed": [
+          "a",
+          "b",
+          "c"
+        ],
+        "closure": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      },
+      {
+        "seed": [
+          "a",
+          "b",
+          "d"
+        ],
+        "closure": [
+          "a",
+          "b",
+          "d"
+        ]
+      },
+      {
+        "seed": [
+          "a",
+          "c",
+          "d"
+        ],
+        "closure": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      },
+      {
+        "seed": [
+          "b",
+          "c",
+          "d"
+        ],
+        "closure": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      },
+      {
+        "seed": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "closure": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      }
+    ],
+    "changed_context": {
+      "added_object": {
+        "id": "u_abc",
+        "attributes": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "old_version": "K1",
+      "new_version": "K2",
+      "invalidated_DG_rules": [
+        {
+          "premise": [
+            "a",
+            "b",
+            "c"
+          ],
+          "conclusion": [
+            "d"
+          ]
+        }
+      ],
+      "surviving_DG_rules": [
+        {
+          "premise": [
+            "a"
+          ],
+          "conclusion": [
+            "b"
+          ]
+        },
+        {
+          "premise": [
+            "b"
+          ],
+          "conclusion": [
+            "a"
+          ]
+        }
+      ],
+      "new_DG": [
+        {
+          "premise": [
+            "a"
+          ],
+          "conclusion": [
+            "b"
+          ]
+        },
+        {
+          "premise": [
+            "b"
+          ],
+          "conclusion": [
+            "a"
+          ]
+        }
+      ],
+      "new_CDUB": [
+        {
+          "premise": [
+            "b"
+          ],
+          "conclusion": [
+            "a"
+          ]
+        },
+        {
+          "premise": [
+            "a"
+          ],
+          "conclusion": [
+            "b"
+          ]
+        }
+      ],
+      "affected_seeds": [
+        {
+          "seed": [
+            "a",
+            "c"
+          ],
+          "old_closure": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "new_closure": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        {
+          "seed": [
+            "b",
+            "c"
+          ],
+          "old_closure": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "new_closure": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        {
+          "seed": [
+            "a",
+            "b",
+            "c"
+          ],
+          "old_closure": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "new_closure": [
+            "a",
+            "b",
+            "c"
+          ]
+        }
+      ],
+      "incremental_row_addition_formula_checked_all_16": true,
+      "reextracted_basis_setup_operations": {
+        "row_subset_tests": 128,
+        "matching_row_intersections": 45,
+        "DG_candidate_subsets": 16,
+        "DG_previous_pseudointent_checks": 10,
+        "CDUB_attribute_candidate_pairs": 64,
+        "CDUB_immediate_predecessor_checks": 14
+      },
+      "updated_exploration": {
+        "status": "complete_for_declared_finite_universe",
+        "mode": "bundled",
+        "background": [
+          {
+            "premise": [
+              "a"
+            ],
+            "conclusion": [
+              "b"
+            ]
+          }
+        ],
+        "initial_example_ids": [
+          "u0",
+          "u_c",
+          "u_d",
+          "u_ab",
+          "u_cd",
+          "u_abd",
+          "u_abcd",
+          "u_abc"
+        ],
+        "transcript": [],
+        "accepted_theory": [
+          {
+            "premise": [
+              "a"
+            ],
+            "conclusion": [
+              "b"
+            ]
+          },
+          {
+            "premise": [
+              "b"
+            ],
+            "conclusion": [
+              "a"
+            ]
+          }
+        ],
+        "final_example_ids": [
+          "u0",
+          "u_c",
+          "u_d",
+          "u_ab",
+          "u_cd",
+          "u_abd",
+          "u_abcd",
+          "u_abc"
+        ],
+        "counts": {
+          "candidate_subsets_examined": 16,
+          "row_subset_tests": 64,
+          "matching_row_intersections": 27
+        },
+        "all_16_closures_equal_to_declared_universe": true,
+        "certificate_scope": "Finite declared universe; no external empirical or omniscient-human claim."
+      },
+      "deletion_reverse": "Removing u_abc returns K1: old K2 implications remain valid, but the two-rule K2 basis becomes incomplete for K1."
+    },
+    "basis_comparison_certificate": {
+      "DG": [
+        {
+          "premise": [
+            "a"
+          ],
+          "conclusion": [
+            "b"
+          ]
+        },
+        {
+          "premise": [
+            "b"
+          ],
+          "conclusion": [
+            "a"
+          ]
+        },
+        {
+          "premise": [
+            "a",
+            "b",
+            "c"
+          ],
+          "conclusion": [
+            "d"
+          ]
+        }
+      ],
+      "CDUB": [
+        {
+          "premise": [
+            "b"
+          ],
+          "conclusion": [
+            "a"
+          ]
+        },
+        {
+          "premise": [
+            "a"
+          ],
+          "conclusion": [
+            "b"
+          ]
+        },
+        {
+          "premise": [
+            "a",
+            "c"
+          ],
+          "conclusion": [
+            "d"
+          ]
+        },
+        {
+          "premise": [
+            "b",
+            "c"
+          ],
+          "conclusion": [
+            "d"
+          ]
+        }
+      ],
+      "DG_rule_count": 3,
+      "CDUB_rule_count": 4,
+      "DG_literal_occurrences": 8,
+      "CDUB_literal_occurrences": 10,
+      "DG_parallel_one_round_failures": [
+        [
+          "a",
+          "c"
+        ],
+        [
+          "b",
+          "c"
+        ]
+      ],
+      "CDUB_parallel_one_round_failures": [],
+      "DG_all_six_in_place_orders": [
+        {
+          "rules": [
+            {
+              "premise": [
+                "a"
+              ],
+              "conclusion": [
+                "b"
+              ]
+            },
+            {
+              "premise": [
+                "b"
+              ],
+              "conclusion": [
+                "a"
+              ]
+            },
+            {
+              "premise": [
+                "a",
+                "b",
+                "c"
+              ],
+              "conclusion": [
+                "d"
+              ]
+            }
+          ],
+          "failed_seeds": []
+        },
+        {
+          "rules": [
+            {
+              "premise": [
+                "a"
+              ],
+              "conclusion": [
+                "b"
+              ]
+            },
+            {
+              "premise": [
+                "a",
+                "b",
+                "c"
+              ],
+              "conclusion": [
+                "d"
+              ]
+            },
+            {
+              "premise": [
+                "b"
+              ],
+              "conclusion": [
+                "a"
+              ]
+            }
+          ],
+          "failed_seeds": [
+            [
+              "b",
+              "c"
+            ]
+          ]
+        },
+        {
+          "rules": [
+            {
+              "premise": [
+                "b"
+              ],
+              "conclusion": [
+                "a"
+              ]
+            },
+            {
+              "premise": [
+                "a"
+              ],
+              "conclusion": [
+                "b"
+              ]
+            },
+            {
+              "premise": [
+                "a",
+                "b",
+                "c"
+              ],
+              "conclusion": [
+                "d"
+              ]
+            }
+          ],
+          "failed_seeds": []
+        },
+        {
+          "rules": [
+            {
+              "premise": [
+                "b"
+              ],
+              "conclusion": [
+                "a"
+              ]
+            },
+            {
+              "premise": [
+                "a",
+                "b",
+                "c"
+              ],
+              "conclusion": [
+                "d"
+              ]
+            },
+            {
+              "premise": [
+                "a"
+              ],
+              "conclusion": [
+                "b"
+              ]
+            }
+          ],
+          "failed_seeds": [
+            [
+              "a",
+              "c"
+            ]
+          ]
+        },
+        {
+          "rules": [
+            {
+              "premise": [
+                "a",
+                "b",
+                "c"
+              ],
+              "conclusion": [
+                "d"
+              ]
+            },
+            {
+              "premise": [
+                "a"
+              ],
+              "conclusion": [
+                "b"
+              ]
+            },
+            {
+              "premise": [
+                "b"
+              ],
+              "conclusion": [
+                "a"
+              ]
+            }
+          ],
+          "failed_seeds": [
+            [
+              "a",
+              "c"
+            ],
+            [
+              "b",
+              "c"
+            ]
+          ]
+        },
+        {
+          "rules": [
+            {
+              "premise": [
+                "a",
+                "b",
+                "c"
+              ],
+              "conclusion": [
+                "d"
+              ]
+            },
+            {
+              "premise": [
+                "b"
+              ],
+              "conclusion": [
+                "a"
+              ]
+            },
+            {
+              "premise": [
+                "a"
+              ],
+              "conclusion": [
+                "b"
+              ]
+            }
+          ],
+          "failed_seeds": [
+            [
+              "a",
+              "c"
+            ],
+            [
+              "b",
+              "c"
+            ]
+          ]
+        }
+      ],
+      "DG_universally_successful_in_place_orders": 2,
+      "DG_tested_order": [
+        {
+          "premise": [
+            "a"
+          ],
+          "conclusion": [
+            "b"
+          ]
+        },
+        {
+          "premise": [
+            "b"
+          ],
+          "conclusion": [
+            "a"
+          ]
+        },
+        {
+          "premise": [
+            "a",
+            "b",
+            "c"
+          ],
+          "conclusion": [
+            "d"
+          ]
+        }
+      ],
+      "DG_order_verification_setup": {
+        "permutations": 6,
+        "seeds_per_permutation": 16,
+        "rule_premise_tests": 288,
+        "scope": "Exhaustive verification used in this reproduction; not a scalable ordering algorithm."
+      },
+      "D_example_has_equivalent_attributes": true,
+      "D_basis_standard_condition_met": false,
+      "basis_extraction_setup_operations": {
+        "row_subset_tests": 112,
+        "matching_row_intersections": 37,
+        "DG_candidate_subsets": 16,
+        "DG_previous_pseudointent_checks": 12,
+        "CDUB_attribute_candidate_pairs": 64,
+        "CDUB_immediate_predecessor_checks": 19
+      },
+      "DG_index_setup_operations": {
+        "rule_records": 3,
+        "incidence_links": 5
+      },
+      "closure_table_entries": 16,
+      "workloads": {
+        "one_query_ac": {
+          "direct_rows": {
+            "queries": 1,
+            "operations": {
+              "row_subset_tests": 7,
+              "matching_row_intersections": 1
+            }
+          },
+          "DG_parallel_fixed_point": {
+            "queries": 1,
+            "operations": {
+              "rule_premise_tests": 9,
+              "rule_head_unions": 7,
+              "parallel_rounds_including_terminal_check": 3
+            }
+          },
+          "DG_verified_ordered_sweep": {
+            "queries": 1,
+            "operations": {
+              "rule_premise_tests": 3,
+              "rule_head_unions": 3,
+              "in_place_sweeps": 1
+            }
+          },
+          "CDUB_parallel_one_round": {
+            "queries": 1,
+            "operations": {
+              "rule_premise_tests": 4,
+              "rule_head_unions": 2
+            }
+          },
+          "DG_indexed_agenda": {
+            "queries": 1,
+            "operations": {
+              "counter_initializations": 3,
+              "agenda_attribute_pops": 4,
+              "incidence_link_visits": 5,
+              "rule_head_unions": 3
+            }
+          },
+          "precomputed_closure_table": {
+            "queries": 1,
+            "operations": {
+              "table_lookups": 1
+            }
+          }
+        },
+        "all_16_seeds_once": {
+          "direct_rows": {
+            "queries": 16,
+            "operations": {
+              "row_subset_tests": 112,
+              "matching_row_intersections": 37
+            }
+          },
+          "DG_parallel_fixed_point": {
+            "queries": 16,
+            "operations": {
+              "rule_premise_tests": 81,
+              "parallel_rounds_including_terminal_check": 27,
+              "rule_head_unions": 47
+            }
+          },
+          "DG_verified_ordered_sweep": {
+            "queries": 16,
+            "operations": {
+              "rule_premise_tests": 48,
+              "in_place_sweeps": 16,
+              "rule_head_unions": 26
+            }
+          },
+          "CDUB_parallel_one_round": {
+            "queries": 16,
+            "operations": {
+              "rule_premise_tests": 64,
+              "rule_head_unions": 24
+            }
+          },
+          "DG_indexed_agenda": {
+            "queries": 16,
+            "operations": {
+              "counter_initializations": 48,
+              "agenda_attribute_pops": 43,
+              "incidence_link_visits": 56,
+              "rule_head_unions": 30
+            }
+          },
+          "precomputed_closure_table": {
+            "queries": 16,
+            "operations": {
+              "table_lookups": 16
+            }
+          }
+        },
+        "ac_bc_each_50_times": {
+          "direct_rows": {
+            "queries": 100,
+            "operations": {
+              "row_subset_tests": 700,
+              "matching_row_intersections": 100
+            }
+          },
+          "DG_parallel_fixed_point": {
+            "queries": 100,
+            "operations": {
+              "rule_premise_tests": 900,
+              "rule_head_unions": 700,
+              "parallel_rounds_including_terminal_check": 300
+            }
+          },
+          "DG_verified_ordered_sweep": {
+            "queries": 100,
+            "operations": {
+              "rule_premise_tests": 300,
+              "rule_head_unions": 250,
+              "in_place_sweeps": 100
+            }
+          },
+          "CDUB_parallel_one_round": {
+            "queries": 100,
+            "operations": {
+              "rule_premise_tests": 400,
+              "rule_head_unions": 200
+            }
+          },
+          "DG_indexed_agenda": {
+            "queries": 100,
+            "operations": {
+              "counter_initializations": 300,
+              "agenda_attribute_pops": 400,
+              "incidence_link_visits": 500,
+              "rule_head_unions": 300
+            }
+          },
+          "precomputed_closure_table": {
+            "queries": 100,
+            "operations": {
+              "table_lookups": 100
+            }
+          }
+        }
+      },
+      "cost_boundary": "Typed operation counts; basis extraction, ordering verification, index construction, per-query resets and table storage are distinct. No measured time, energy or human cost."
+    }
+  },
+  "relational": {
+    "case_id": "CASE-REL-V2-03",
+    "graph_profile": "finite typed directed multigraphs, injective matches, node-preserving DPO host-edge replacement",
+    "complete_hosts": {
+      "x": {
+        "nodes": {
+          "m": "Method",
+          "x": "ClassX",
+          "y": "ClassY",
+          "z": "ClassZ",
+          "w": "Aux"
+        },
+        "edges": [
+          [
+            "m",
+            "host",
+            "x"
+          ]
+        ]
+      },
+      "y": {
+        "nodes": {
+          "m": "Method",
+          "x": "ClassX",
+          "y": "ClassY",
+          "z": "ClassZ",
+          "w": "Aux"
+        },
+        "edges": [
+          [
+            "m",
+            "host",
+            "y"
+          ]
+        ]
+      },
+      "z": {
+        "nodes": {
+          "m": "Method",
+          "x": "ClassX",
+          "y": "ClassY",
+          "z": "ClassZ",
+          "w": "Aux"
+        },
+        "edges": [
+          [
+            "m",
+            "host",
+            "z"
+          ]
+        ]
+      }
+    },
+    "predicate_dictionary": {
+      "HostX": "host(m,x) exists",
+      "HostY": "host(m,y) exists",
+      "HostZ": "host(m,z) exists"
+    },
+    "context_rows": {
+      "GX": [
+        "HostX"
+      ],
+      "GY": [
+        "HostY"
+      ],
+      "GZ": [
+        "HostZ"
+      ]
+    },
+    "rules": {
+      "rY": {
+        "L_nodes": [
+          "m",
+          "x",
+          "y",
+          "z"
+        ],
+        "L_edges": [
+          [
+            "m",
+            "host",
+            "x"
+          ]
+        ],
+        "K_edges": [],
+        "R_edges": [
+          [
+            "m",
+            "host",
+            "y"
+          ]
+        ]
+      },
+      "rZ": {
+        "L_nodes": [
+          "m",
+          "x",
+          "y",
+          "z"
+        ],
+        "L_edges": [
+          [
+            "m",
+            "host",
+            "x"
+          ]
+        ],
+        "K_edges": [],
+        "R_edges": [
+          [
+            "m",
+            "host",
+            "z"
+          ]
+        ]
+      }
+    },
+    "intent_to_host_guard": {
+      "intent": [
+        "HostX"
+      ],
+      "guard": "host(m,x) exists",
+      "finite_admitted_domain": [
+        "GX"
+      ],
+      "actual_applicable_rules": [
+        "rY",
+        "rZ"
+      ]
+    },
+    "overlap": {
+      "nodes": {
+        "m": "Method",
+        "x": "ClassX",
+        "y": "ClassY",
+        "z": "ClassZ"
+      },
+      "edges": [
+        [
+          "m",
+          "host",
+          "x"
+        ]
+      ]
+    },
+    "subgraph_relevance_control": {
+      "overlap_is_literal_complete_context_row": false,
+      "overlap_embeds_in_admitted_GX": true,
+      "overlap_embeds_in_GY": false,
+      "consequence": "Complete-row membership would discard a relevant overlap; retain a subgraph-closure/embedding obligation."
+    },
+    "fork": {
+      "source": "GX",
+      "left": "GY",
+      "right": "GZ",
+      "left_reachable": [
+        "y"
+      ],
+      "right_reachable": [
+        "z"
+      ],
+      "common_reducts": [],
+      "reason": "Both targets are irreducible and their host endpoints have different node types."
+    },
+    "selected_domain_closed": false,
+    "partial_input": {
+      "HostX": null,
+      "HostY": null,
+      "HostZ": false,
+      "background": "exactly one host among x,y,z",
+      "admitted_completions": [
+        "GX",
+        "GY"
+      ],
+      "fork_possible": true,
+      "fork_necessary": false
+    },
+    "scope": "The input genuinely lacks host evidence. If its host is already available, use it and remove incompatible completions. This is an exact two-rule construction, not a general critical-pair implementation or a theorem that FCA computes confluence.",
+    "reverse": "The rewrite fork can be projected to modeled rows by this dictionary. Its existence alone neither resolves an unknown actual host nor supplies an expert's universal FCA answer."
+  },
+  "lens": {
+    "id": "CASE-MDE-01",
+    "label": "Lawful projection with preserved complement",
+    "input_domain": "C={0,1,2}^2; A={0,1,2}; get(c)=c[0]; put(a,c)=(a,c[1])",
+    "result": {
+      "GetPut": true,
+      "PutGet": true,
+      "PutPut": true
+    },
+    "adverse_witness": {
+      "input": [
+        1,
+        2
+      ],
+      "bad_put": [
+        1,
+        0
+      ]
+    },
+    "external_limit": "Relabeling the first component from meters to seconds changes intended meaning without changing any checked equation.",
+    "cheap_control": "Direct assignment of the first field gives identical values on this domain; a lens framework earns its cost only through composition, repeated updates, or stronger checked obligations."
+  },
+  "designs": {
+    "id": "CASE-MDE-02",
+    "label": "Generate feasible alternatives without an initial defect",
+    "input": {
+      "tasks": [
+        "u",
+        "v",
+        "w"
+      ],
+      "processors": [
+        "A",
+        "B"
+      ],
+      "constraint": "u and v colocated",
+      "objectives": [
+        "cross-processor dependency count",
+        "maximum processor load"
+      ]
+    },
+    "generated_options": 8,
+    "feasible": [
+      {
+        "u": "A",
+        "v": "A",
+        "w": "A"
+      },
+      {
+        "u": "A",
+        "v": "A",
+        "w": "B"
+      },
+      {
+        "u": "B",
+        "v": "B",
+        "w": "A"
+      },
+      {
+        "u": "B",
+        "v": "B",
+        "w": "B"
+      }
+    ],
+    "pareto_scores": [
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "result": "All four feasible solutions are Pareto-optimal because communication and load trade off; no universal best solution follows.",
+    "cheap_control": "Plain relation/table enumeration with identical inputs yields exactly the same feasible set.",
+    "external_limit": "The dependency and load definitions are stipulated. No operational suitability, scalability, or cost advantage is measured."
+  },
+  "migration": {
+    "id": "CASE-MDE-03",
+    "label": "Coupled field migration and selective revision",
+    "migration": "name -> display_name preserving IDs and values",
+    "migrated_models": [
+      {
+        "id": "p1",
+        "display_name": "Ada"
+      },
+      {
+        "id": "p2",
+        "display_name": "Lin"
+      }
+    ],
+    "stale_consumer_failure": "'name'",
+    "repaired_output": [
+      "ADA",
+      "LIN"
+    ],
+    "affected": [
+      "models",
+      "renderer",
+      "snapshot"
+    ],
+    "unaffected": [
+      "billing"
+    ],
+    "cheap_control": "A one-off explicit migration and renderer edit is sufficient here. Dependency indexing becomes useful when the map is large or reused.",
+    "external_limit": "Exclusion of billing is conditional on the declared complete dependency map, not a discovered real-system independence fact."
+  },
+  "migration_old_models_literal": {
+    "value": [
+      {
+        "id": "p1",
+        "name": "Ada"
+      },
+      {
+        "id": "p2",
+        "name": "Lin"
+      }
+    ],
+    "source": "experiments/models_graphs/discriminators.py: old_models literal"
+  },
+  "composite_inputs": {
+    "kind": "Author-constructed finite mathematical fixtures; not field data",
+    "hypotheses": [
+      {
+        "id": "healthy",
+        "fault_A": false,
+        "fault_B": false
+      },
+      {
+        "id": "A_failed",
+        "fault_A": true,
+        "fault_B": false
+      },
+      {
+        "id": "B_failed",
+        "fault_A": false,
+        "fault_B": true
+      },
+      {
+        "id": "both_failed",
+        "fault_A": true,
+        "fault_B": true
+      }
+    ],
+    "diagnostic_queries": [
+      {
+        "id": "balanced_expensive",
+        "yes": [
+          "healthy",
+          "A_failed"
+        ],
+        "cost": 9
+      },
+      {
+        "id": "is_healthy",
+        "yes": [
+          "healthy"
+        ],
+        "cost": 1
+      },
+      {
+        "id": "is_A",
+        "yes": [
+          "A_failed"
+        ],
+        "cost": 1
+      },
+      {
+        "id": "is_B",
+        "yes": [
+          "B_failed"
+        ],
+        "cost": 1
+      },
+      {
+        "id": "is_both",
+        "yes": [
+          "both_failed"
+        ],
+        "cost": 1
+      }
+    ],
+    "query_assumptions": {
+      "prior": "uniform over the four declared hypotheses",
+      "oracle": "deterministic, total and correct",
+      "cost_units": "stipulated units, not measured time, money or tokens",
+      "objective": "identify the hypothesis exactly",
+      "observation_costs_include": "fixture query cost only; preparation and maintenance unmeasured"
+    },
+    "safe_actions": {
+      "A_failed": [
+        "pause",
+        "repair_A"
+      ],
+      "B_failed": [
+        "pause",
+        "repair_B"
+      ]
+    },
+    "design_space": {
+      "workers": [
+        1,
+        2
+      ],
+      "resource_mode": [
+        "shared",
+        "distinct"
+      ],
+      "monitor_mode": [
+        "aggregate",
+        "individual"
+      ],
+      "requirements": [
+        "two independently writable workers",
+        "identify all declared per-worker fault states"
+      ],
+      "model_class": "finite deployment sketches with named worker, resource and monitor nodes",
+      "effect_boundary": "JSON artifacts only; no real service or deployment"
+    },
+    "fca_cases": [
+      {
+        "id": "serial_observed",
+        "attributes": [
+          "isolated",
+          "observable"
+        ]
+      },
+      {
+        "id": "shared_parallel",
+        "attributes": [
+          "parallel"
+        ]
+      },
+      {
+        "id": "separate_parallel",
+        "attributes": [
+          "parallel",
+          "isolated"
+        ]
+      },
+      {
+        "id": "separate_parallel_observed",
+        "attributes": [
+          "parallel",
+          "isolated",
+          "observable"
+        ]
+      }
+    ],
+    "partial_context": [
+      {
+        "id": "known",
+        "A": true,
+        "B": true
+      },
+      {
+        "id": "unknown_A",
+        "A": null,
+        "B": false
+      }
+    ],
+    "trace_model": {
+      "initial": "s0",
+      "transitions": [
+        [
+          "s0",
+          "send",
+          "s1"
+        ],
+        [
+          "s0",
+          "send",
+          "dead"
+        ],
+        [
+          "s1",
+          "hidden_fault",
+          "s2"
+        ],
+        [
+          "s1",
+          "receive_ok",
+          "s3"
+        ],
+        [
+          "s2",
+          "receive_bad",
+          "s3"
+        ]
+      ],
+      "observable": [
+        "send",
+        "receive_ok",
+        "receive_bad"
+      ],
+      "observation": [
+        "send",
+        "receive_bad"
+      ]
+    }
+  },
+  "composite_alarm": {
+    "A_failed": "fault",
+    "B_failed": "fault",
+    "both_failed": "fault",
+    "healthy": "healthy"
+  },
+  "composite_design": {
+    "ceiling": "Finite constructive configuration and same-information table equivalence for this exact task; no general superiority, native deployment, throughput or reliability measurement.",
+    "constructive_sequence": [
+      {
+        "assessment": {
+          "conforms": true,
+          "distinct_signatures": 2,
+          "fault_localization_complete": false,
+          "fault_states": 4,
+          "independent_writes": false,
+          "meets_task": false,
+          "representation_nodes": 4
+        },
+        "model": {
+          "monitors": [
+            "m0"
+          ],
+          "observes": [
+            [
+              "m0",
+              "w0"
+            ],
+            [
+              "m0",
+              "w1"
+            ]
+          ],
+          "resources": [
+            "r0"
+          ],
+          "workers": [
+            "w0",
+            "w1"
+          ],
+          "writes": [
+            [
+              "w0",
+              "r0"
+            ],
+            [
+              "w1",
+              "r0"
+            ]
+          ]
+        },
+        "operation": "baseline"
+      },
+      {
+        "assessment": {
+          "conforms": true,
+          "distinct_signatures": 2,
+          "fault_localization_complete": false,
+          "fault_states": 4,
+          "independent_writes": true,
+          "meets_task": false,
+          "representation_nodes": 5
+        },
+        "model": {
+          "monitors": [
+            "m0"
+          ],
+          "observes": [
+            [
+              "m0",
+              "w0"
+            ],
+            [
+              "m0",
+              "w1"
+            ]
+          ],
+          "resources": [
+            "r0",
+            "r1"
+          ],
+          "workers": [
+            "w0",
+            "w1"
+          ],
+          "writes": [
+            [
+              "w0",
+              "r0"
+            ],
+            [
+              "w1",
+              "r1"
+            ]
+          ]
+        },
+        "operation": "split_resource"
+      },
+      {
+        "assessment": {
+          "conforms": true,
+          "distinct_signatures": 4,
+          "fault_localization_complete": true,
+          "fault_states": 4,
+          "independent_writes": true,
+          "meets_task": true,
+          "representation_nodes": 6
+        },
+        "model": {
+          "monitors": [
+            "m0",
+            "m1"
+          ],
+          "observes": [
+            [
+              "m0",
+              "w0"
+            ],
+            [
+              "m1",
+              "w1"
+            ]
+          ],
+          "resources": [
+            "r0",
+            "r1"
+          ],
+          "workers": [
+            "w0",
+            "w1"
+          ],
+          "writes": [
+            [
+              "w0",
+              "r0"
+            ],
+            [
+              "w1",
+              "r1"
+            ]
+          ]
+        },
+        "operation": "split_monitor"
+      }
+    ],
+    "direct_table_solutions": [
+      [
+        2,
+        "distinct",
+        "individual"
+      ]
+    ],
+    "enumerated": [
+      {
+        "assessment": {
+          "conforms": true,
+          "distinct_signatures": 2,
+          "fault_localization_complete": true,
+          "fault_states": 2,
+          "independent_writes": true,
+          "meets_task": false,
+          "representation_nodes": 3
+        },
+        "choice": [
+          1,
+          "shared",
+          "aggregate"
+        ],
+        "model": {
+          "monitors": [
+            "m0"
+          ],
+          "observes": [
+            [
+              "m0",
+              "w0"
+            ]
+          ],
+          "resources": [
+            "r0"
+          ],
+          "workers": [
+            "w0"
+          ],
+          "writes": [
+            [
+              "w0",
+              "r0"
+            ]
+          ]
+        }
+      },
+      {
+        "assessment": {
+          "conforms": true,
+          "distinct_signatures": 2,
+          "fault_localization_complete": true,
+          "fault_states": 2,
+          "independent_writes": true,
+          "meets_task": false,
+          "representation_nodes": 3
+        },
+        "choice": [
+          1,
+          "shared",
+          "individual"
+        ],
+        "model": {
+          "monitors": [
+            "m0"
+          ],
+          "observes": [
+            [
+              "m0",
+              "w0"
+            ]
+          ],
+          "resources": [
+            "r0"
+          ],
+          "workers": [
+            "w0"
+          ],
+          "writes": [
+            [
+              "w0",
+              "r0"
+            ]
+          ]
+        }
+      },
+      {
+        "assessment": {
+          "conforms": true,
+          "distinct_signatures": 2,
+          "fault_localization_complete": true,
+          "fault_states": 2,
+          "independent_writes": true,
+          "meets_task": false,
+          "representation_nodes": 3
+        },
+        "choice": [
+          1,
+          "distinct",
+          "aggregate"
+        ],
+        "model": {
+          "monitors": [
+            "m0"
+          ],
+          "observes": [
+            [
+              "m0",
+              "w0"
+            ]
+          ],
+          "resources": [
+            "r0"
+          ],
+          "workers": [
+            "w0"
+          ],
+          "writes": [
+            [
+              "w0",
+              "r0"
+            ]
+          ]
+        }
+      },
+      {
+        "assessment": {
+          "conforms": true,
+          "distinct_signatures": 2,
+          "fault_localization_complete": true,
+          "fault_states": 2,
+          "independent_writes": true,
+          "meets_task": false,
+          "representation_nodes": 3
+        },
+        "choice": [
+          1,
+          "distinct",
+          "individual"
+        ],
+        "model": {
+          "monitors": [
+            "m0"
+          ],
+          "observes": [
+            [
+              "m0",
+              "w0"
+            ]
+          ],
+          "resources": [
+            "r0"
+          ],
+          "workers": [
+            "w0"
+          ],
+          "writes": [
+            [
+              "w0",
+              "r0"
+            ]
+          ]
+        }
+      },
+      {
+        "assessment": {
+          "conforms": true,
+          "distinct_signatures": 2,
+          "fault_localization_complete": false,
+          "fault_states": 4,
+          "independent_writes": false,
+          "meets_task": false,
+          "representation_nodes": 4
+        },
+        "choice": [
+          2,
+          "shared",
+          "aggregate"
+        ],
+        "model": {
+          "monitors": [
+            "m0"
+          ],
+          "observes": [
+            [
+              "m0",
+              "w0"
+            ],
+            [
+              "m0",
+              "w1"
+            ]
+          ],
+          "resources": [
+            "r0"
+          ],
+          "workers": [
+            "w0",
+            "w1"
+          ],
+          "writes": [
+            [
+              "w0",
+              "r0"
+            ],
+            [
+              "w1",
+              "r0"
+            ]
+          ]
+        }
+      },
+      {
+        "assessment": {
+          "conforms": true,
+          "distinct_signatures": 4,
+          "fault_localization_complete": true,
+          "fault_states": 4,
+          "independent_writes": false,
+          "meets_task": false,
+          "representation_nodes": 5
+        },
+        "choice": [
+          2,
+          "shared",
+          "individual"
+        ],
+        "model": {
+          "monitors": [
+            "m0",
+            "m1"
+          ],
+          "observes": [
+            [
+              "m0",
+              "w0"
+            ],
+            [
+              "m1",
+              "w1"
+            ]
+          ],
+          "resources": [
+            "r0"
+          ],
+          "workers": [
+            "w0",
+            "w1"
+          ],
+          "writes": [
+            [
+              "w0",
+              "r0"
+            ],
+            [
+              "w1",
+              "r0"
+            ]
+          ]
+        }
+      },
+      {
+        "assessment": {
+          "conforms": true,
+          "distinct_signatures": 2,
+          "fault_localization_complete": false,
+          "fault_states": 4,
+          "independent_writes": true,
+          "meets_task": false,
+          "representation_nodes": 5
+        },
+        "choice": [
+          2,
+          "distinct",
+          "aggregate"
+        ],
+        "model": {
+          "monitors": [
+            "m0"
+          ],
+          "observes": [
+            [
+              "m0",
+              "w0"
+            ],
+            [
+              "m0",
+              "w1"
+            ]
+          ],
+          "resources": [
+            "r0",
+            "r1"
+          ],
+          "workers": [
+            "w0",
+            "w1"
+          ],
+          "writes": [
+            [
+              "w0",
+              "r0"
+            ],
+            [
+              "w1",
+              "r1"
+            ]
+          ]
+        }
+      },
+      {
+        "assessment": {
+          "conforms": true,
+          "distinct_signatures": 4,
+          "fault_localization_complete": true,
+          "fault_states": 4,
+          "independent_writes": true,
+          "meets_task": true,
+          "representation_nodes": 6
+        },
+        "choice": [
+          2,
+          "distinct",
+          "individual"
+        ],
+        "model": {
+          "monitors": [
+            "m0",
+            "m1"
+          ],
+          "observes": [
+            [
+              "m0",
+              "w0"
+            ],
+            [
+              "m1",
+              "w1"
+            ]
+          ],
+          "resources": [
+            "r0",
+            "r1"
+          ],
+          "workers": [
+            "w0",
+            "w1"
+          ],
+          "writes": [
+            [
+              "w0",
+              "r0"
+            ],
+            [
+              "w1",
+              "r1"
+            ]
+          ]
+        }
+      }
+    ],
+    "generated_solutions": [
+      [
+        2,
+        "distinct",
+        "individual"
+      ]
+    ],
+    "id": "EX-C04",
+    "inference": "A conforming baseline admits a new useful configuration; changing resource ownership alone leaves diagnostic ambiguity. A compact table recovers the same solution.",
+    "same_information_extensional_agreement": true,
+    "scope": {
+      "effect_boundary": "JSON artifacts only; no real service or deployment",
+      "model_class": "finite deployment sketches with named worker, resource and monitor nodes",
+      "monitor_mode": [
+        "aggregate",
+        "individual"
+      ],
+      "requirements": [
+        "two independently writable workers",
+        "identify all declared per-worker fault states"
+      ],
+      "resource_mode": [
+        "shared",
+        "distinct"
+      ],
+      "workers": [
+        1,
+        2
+      ]
+    },
+    "table_status": "Analytical comparator from declared resource and observation semantics; not an independent observation of intended meaning or usability."
+  },
+  "composite_joint": {
+    "assignments_examined": 8,
+    "ceiling": "Finite counterexample to pairwise-satisfaction implying joint satisfaction; no domain-specific impossibility theorem.",
+    "id": "EX-C05",
+    "joint_witnesses": [],
+    "pair_witnesses": {
+      "x_eq_y+x_ne_z": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "x_eq_y+y_eq_z": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "y_eq_z+x_ne_z": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "evidence_dependencies": {
+    "K1_incidence": {
+      "kind": "author_stipulated_context",
+      "parents": []
+    },
+    "DG_basis_and_answers": {
+      "kind": "derived",
+      "parents": [
+        "K1_incidence"
+      ]
+    },
+    "CDUB_basis_and_answers": {
+      "kind": "derived",
+      "parents": [
+        "K1_incidence"
+      ]
+    },
+    "old_closure_answer_agreement": {
+      "kind": "derived",
+      "parents": [
+        "DG_basis_and_answers",
+        "CDUB_basis_and_answers"
+      ]
+    },
+    "CMP01_old_answer_factorization": {
+      "kind": "derived",
+      "parents": [
+        "old_closure_answer_agreement"
+      ]
+    },
+    "u_abc_received_row": {
+      "kind": "author_stipulated_context_delta",
+      "parents": []
+    },
+    "CMP01_changed_answer_factorization": {
+      "kind": "derived",
+      "parents": [
+        "K1_incidence",
+        "u_abc_received_row"
+      ]
+    }
+  },
+  "dependency_ledger_scope": "Reconstructed analytical derivation identities from shipped fixture/result dependencies, not a newly observed source dataset or statistical independence model."
+}

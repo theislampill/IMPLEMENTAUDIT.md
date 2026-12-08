@@ -1,0 +1,5131 @@
+[
+  {
+    "id": "V3-AR08-K001",
+    "source": "A2:CMP-05",
+    "target": "A1:AR-08",
+    "status": "material",
+    "kind": "SCOPED_NATIVE_PARTIAL_RECEIVING",
+    "finding": "IMKE-S-V2-QF01-R",
+    "actual_source_product": {
+      "name": "Actual premise lineage received at the external-interpretation boundary",
+      "analytical_dependency_graph": {
+        "K1_incidence": {
+          "kind": "author_stipulated_context",
+          "parents": []
+        },
+        "DG_basis_and_answers": {
+          "kind": "derived",
+          "parents": [
+            "K1_incidence"
+          ]
+        },
+        "CDUB_basis_and_answers": {
+          "kind": "derived",
+          "parents": [
+            "K1_incidence"
+          ]
+        },
+        "old_closure_answer_agreement": {
+          "kind": "derived",
+          "parents": [
+            "DG_basis_and_answers",
+            "CDUB_basis_and_answers"
+          ]
+        },
+        "CMP01_old_answer_factorization": {
+          "kind": "derived",
+          "parents": [
+            "old_closure_answer_agreement"
+          ]
+        },
+        "u_abc_received_row": {
+          "kind": "author_stipulated_context_delta",
+          "parents": []
+        },
+        "CMP01_changed_answer_factorization": {
+          "kind": "derived",
+          "parents": [
+            "K1_incidence",
+            "u_abc_received_row"
+          ]
+        }
+      },
+      "leaf_dependencies": {
+        "K1_incidence": [
+          "K1_incidence"
+        ],
+        "DG_basis_and_answers": [
+          "K1_incidence"
+        ],
+        "CDUB_basis_and_answers": [
+          "K1_incidence"
+        ],
+        "old_closure_answer_agreement": [
+          "K1_incidence"
+        ],
+        "CMP01_old_answer_factorization": [
+          "K1_incidence"
+        ],
+        "u_abc_received_row": [
+          "u_abc_received_row"
+        ],
+        "CMP01_changed_answer_factorization": [
+          "K1_incidence",
+          "u_abc_received_row"
+        ]
+      },
+      "shared_context_premise": [
+        "K1_incidence"
+      ],
+      "independent_empirical_observation_leaves": [],
+      "receiving_slot": "CMP-01 input: External interpretation if applied",
+      "mathematical_factorization_change": "NONE: the finite theorem and computed fiber verdicts stand",
+      "consequence": "The actual basis/evaluator/factorization outputs reuse K1 and supply no independent empirical observation. They establish the stated finite answer relation; world adequacy remains a distinct premise. The v2 u_abc row adds a stipulated context delta, not a measured field observation.",
+      "limit": "This is a premise-identity ledger, not a statistical independence model or a new inference that all evidence is dependent."
+    },
+    "carrier": {
+      "description": "The actual K1 context is the shared premise of the DG/CDUB answers and their agreement. The new u_abc row is a stipulated context delta. The source dependency operation distinguishes those derived/constructed outputs from independent empirical observations.",
+      "source_native_branch": "The actual K1 context is the shared premise of the DG/CDUB answers and their agreement. The new u_abc row is a stipulated context delta. The source dependency operation distinguishes those derived/constructed outputs from independent empirical observations.",
+      "construction_ids": [
+        "OP14",
+        "OP02"
+      ],
+      "classification": "ACTUAL_SCOPED_PARTIAL_OPERATION"
+    },
+    "interpretation_mapping": "Identity on the native object/state IDs and supplied predicate/question meanings; the before/after relation is only the explicit formal update or version change recorded in the source. No unobserved real-world event is introduced.",
+    "receiving_operation": "Receive the actual premise DAG. Old agreement/factorization leaves are {K1}; the changed-scope certificate has leaves {K1,u_abc}. An old receipt is not evidence that a K2 evaluation was performed. Require a K2 receipt or an explicit reuse proof while preserving the old certificate. This does not infer that every old numerical answer changed.",
+    "actual_receiving_output": {
+      "receiving_kind": "PREMISE_SCOPE_CERTIFICATE_RECEIVING",
+      "old_certificate_leaves": [
+        "K1_incidence"
+      ],
+      "current_certificate_leaves": [
+        "K1_incidence",
+        "u_abc_received_row"
+      ],
+      "current_delta_not_in_old_receipt": [
+        "u_abc_received_row"
+      ],
+      "old_is_receipt_of_K2_evaluation": false,
+      "old_certificate_historically_retained": true,
+      "old_numerical_answers_all_false": false,
+      "current_numeric_value_status_from_lineage_alone": "UNDETERMINED",
+      "output": "Old K1 agreement is not a receipt that the changed-scope operation used u_abc. A current evaluation receipt or explicit reuse proof is required; the actual numerical K1/K2 comparison remains the independent OP02 input."
+    },
+    "changed_consequence": "Old K1 agreement is not a receipt that the changed-scope operation used u_abc. A current evaluation receipt or explicit reuse proof is required; the actual numerical K1/K2 comparison remains the independent OP02 input.",
+    "independent_premises": [
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "cheap_alternative": "A small premise ledger and scope comparison; numerical recomputation is a separate input.",
+    "resource_consequences": "A few retained table cells, scope labels or dependency links suffice. Reuse checks incur lookup/recording work; no empirical runtime, memory or lifecycle benefit is inferred.",
+    "evidence_ceiling": [
+      "Bounded formal receiving on already supplied source values.",
+      "No real historical event, empirical truth, general update completeness, automatic execution or authority.",
+      "Shared OP/graph constructions remain one genealogy, not multiple independent discoveries."
+    ],
+    "genealogy": "The named unchanged OP/graph construction is shared across receiving destinations. This is not another empirical trial or scientific discovery.",
+    "full_dossier": "corrections/qf01_residual/currentness/directional-deltas.json",
+    "source_receipts": "corrections/qf01_residual/currentness/source-receipts.json",
+    "actual_receiving": "corrections/qf01_residual/currentness/receiving-results.json",
+    "author_role": "S author scientific correction; independent terminal acceptance remains separate."
+  },
+  {
+    "id": "V3-AR08-K002",
+    "source": "A2:CMP-06",
+    "target": "A1:AR-08",
+    "status": "material",
+    "kind": "SCOPED_NATIVE_PARTIAL_RECEIVING",
+    "finding": "IMKE-S-V2-QF01-R",
+    "actual_source_product": {
+      "name": "Changed-context closure received through a sufficient cache refinement",
+      "same_version_control": {
+        "domain": [
+          "empty",
+          "a",
+          "b",
+          "c",
+          "d",
+          "ab",
+          "ac",
+          "bc",
+          "ad",
+          "bd",
+          "cd",
+          "abc",
+          "abd",
+          "acd",
+          "bcd",
+          "abcd"
+        ],
+        "pi": {
+          "empty": [],
+          "a": [
+            "a",
+            "b"
+          ],
+          "b": [
+            "a",
+            "b"
+          ],
+          "c": [
+            "c"
+          ],
+          "d": [
+            "d"
+          ],
+          "ab": [
+            "a",
+            "b"
+          ],
+          "ac": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "bc": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "ad": [
+            "a",
+            "b",
+            "d"
+          ],
+          "bd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "cd": [
+            "c",
+            "d"
+          ],
+          "abc": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "abd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "acd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "bcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "abcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        "q": {
+          "empty": [],
+          "a": [
+            "a",
+            "b"
+          ],
+          "b": [
+            "a",
+            "b"
+          ],
+          "c": [
+            "c"
+          ],
+          "d": [
+            "d"
+          ],
+          "ab": [
+            "a",
+            "b"
+          ],
+          "ac": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "bc": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "ad": [
+            "a",
+            "b",
+            "d"
+          ],
+          "bd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "cd": [
+            "c",
+            "d"
+          ],
+          "abc": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "abd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "acd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "bcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "abcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        "fibers": [
+          [
+            "empty"
+          ],
+          [
+            "a",
+            "b",
+            "ab"
+          ],
+          [
+            "c"
+          ],
+          [
+            "d"
+          ],
+          [
+            "ac",
+            "bc",
+            "abc",
+            "acd",
+            "bcd",
+            "abcd"
+          ],
+          [
+            "ad",
+            "bd",
+            "abd"
+          ],
+          [
+            "cd"
+          ]
+        ],
+        "factorable": true,
+        "lost_pairs": [],
+        "lost_pair_count": 0,
+        "decoder_on_image": [
+          {
+            "representation": [],
+            "answer": []
+          },
+          {
+            "representation": [
+              "a",
+              "b"
+            ],
+            "answer": [
+              "a",
+              "b"
+            ]
+          },
+          {
+            "representation": [
+              "c"
+            ],
+            "answer": [
+              "c"
+            ]
+          },
+          {
+            "representation": [
+              "d"
+            ],
+            "answer": [
+              "d"
+            ]
+          },
+          {
+            "representation": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "answer": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          },
+          {
+            "representation": [
+              "a",
+              "b",
+              "d"
+            ],
+            "answer": [
+              "a",
+              "b",
+              "d"
+            ]
+          },
+          {
+            "representation": [
+              "c",
+              "d"
+            ],
+            "answer": [
+              "c",
+              "d"
+            ]
+          }
+        ]
+      },
+      "old_closure_for_new_question": {
+        "domain": [
+          "empty",
+          "a",
+          "b",
+          "c",
+          "d",
+          "ab",
+          "ac",
+          "bc",
+          "ad",
+          "bd",
+          "cd",
+          "abc",
+          "abd",
+          "acd",
+          "bcd",
+          "abcd"
+        ],
+        "pi": {
+          "empty": [],
+          "a": [
+            "a",
+            "b"
+          ],
+          "b": [
+            "a",
+            "b"
+          ],
+          "c": [
+            "c"
+          ],
+          "d": [
+            "d"
+          ],
+          "ab": [
+            "a",
+            "b"
+          ],
+          "ac": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "bc": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "ad": [
+            "a",
+            "b",
+            "d"
+          ],
+          "bd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "cd": [
+            "c",
+            "d"
+          ],
+          "abc": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "abd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "acd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "bcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "abcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        "q": {
+          "empty": [],
+          "a": [
+            "a",
+            "b"
+          ],
+          "b": [
+            "a",
+            "b"
+          ],
+          "c": [
+            "c"
+          ],
+          "d": [
+            "d"
+          ],
+          "ab": [
+            "a",
+            "b"
+          ],
+          "ac": [
+            "a",
+            "b",
+            "c"
+          ],
+          "bc": [
+            "a",
+            "b",
+            "c"
+          ],
+          "ad": [
+            "a",
+            "b",
+            "d"
+          ],
+          "bd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "cd": [
+            "c",
+            "d"
+          ],
+          "abc": [
+            "a",
+            "b",
+            "c"
+          ],
+          "abd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "acd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "bcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "abcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        "fibers": [
+          [
+            "empty"
+          ],
+          [
+            "a",
+            "b",
+            "ab"
+          ],
+          [
+            "c"
+          ],
+          [
+            "d"
+          ],
+          [
+            "ac",
+            "bc",
+            "abc",
+            "acd",
+            "bcd",
+            "abcd"
+          ],
+          [
+            "ad",
+            "bd",
+            "abd"
+          ],
+          [
+            "cd"
+          ]
+        ],
+        "factorable": false,
+        "lost_pairs": [
+          [
+            "ac",
+            "acd"
+          ],
+          [
+            "ac",
+            "bcd"
+          ],
+          [
+            "ac",
+            "abcd"
+          ],
+          [
+            "bc",
+            "acd"
+          ],
+          [
+            "bc",
+            "bcd"
+          ],
+          [
+            "bc",
+            "abcd"
+          ],
+          [
+            "abc",
+            "acd"
+          ],
+          [
+            "abc",
+            "bcd"
+          ],
+          [
+            "abc",
+            "abcd"
+          ]
+        ],
+        "lost_pair_count": 9
+      },
+      "refined_representation": {
+        "domain": [
+          "empty",
+          "a",
+          "b",
+          "c",
+          "d",
+          "ab",
+          "ac",
+          "bc",
+          "ad",
+          "bd",
+          "cd",
+          "abc",
+          "abd",
+          "acd",
+          "bcd",
+          "abcd"
+        ],
+        "pi": {
+          "empty": [
+            [],
+            true
+          ],
+          "a": [
+            [
+              "a",
+              "b"
+            ],
+            true
+          ],
+          "b": [
+            [
+              "a",
+              "b"
+            ],
+            true
+          ],
+          "c": [
+            [
+              "c"
+            ],
+            true
+          ],
+          "d": [
+            [
+              "d"
+            ],
+            false
+          ],
+          "ab": [
+            [
+              "a",
+              "b"
+            ],
+            true
+          ],
+          "ac": [
+            [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            true
+          ],
+          "bc": [
+            [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            true
+          ],
+          "ad": [
+            [
+              "a",
+              "b",
+              "d"
+            ],
+            false
+          ],
+          "bd": [
+            [
+              "a",
+              "b",
+              "d"
+            ],
+            false
+          ],
+          "cd": [
+            [
+              "c",
+              "d"
+            ],
+            false
+          ],
+          "abc": [
+            [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            true
+          ],
+          "abd": [
+            [
+              "a",
+              "b",
+              "d"
+            ],
+            false
+          ],
+          "acd": [
+            [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            false
+          ],
+          "bcd": [
+            [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            false
+          ],
+          "abcd": [
+            [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            false
+          ]
+        },
+        "q": {
+          "empty": [],
+          "a": [
+            "a",
+            "b"
+          ],
+          "b": [
+            "a",
+            "b"
+          ],
+          "c": [
+            "c"
+          ],
+          "d": [
+            "d"
+          ],
+          "ab": [
+            "a",
+            "b"
+          ],
+          "ac": [
+            "a",
+            "b",
+            "c"
+          ],
+          "bc": [
+            "a",
+            "b",
+            "c"
+          ],
+          "ad": [
+            "a",
+            "b",
+            "d"
+          ],
+          "bd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "cd": [
+            "c",
+            "d"
+          ],
+          "abc": [
+            "a",
+            "b",
+            "c"
+          ],
+          "abd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "acd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "bcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "abcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        "fibers": [
+          [
+            "empty"
+          ],
+          [
+            "a",
+            "b",
+            "ab"
+          ],
+          [
+            "c"
+          ],
+          [
+            "d"
+          ],
+          [
+            "ac",
+            "bc",
+            "abc"
+          ],
+          [
+            "ad",
+            "bd",
+            "abd"
+          ],
+          [
+            "cd"
+          ],
+          [
+            "acd",
+            "bcd",
+            "abcd"
+          ]
+        ],
+        "factorable": true,
+        "lost_pairs": [],
+        "lost_pair_count": 0,
+        "decoder_on_image": [
+          {
+            "representation": [
+              [],
+              true
+            ],
+            "answer": []
+          },
+          {
+            "representation": [
+              [
+                "a",
+                "b"
+              ],
+              true
+            ],
+            "answer": [
+              "a",
+              "b"
+            ]
+          },
+          {
+            "representation": [
+              [
+                "c"
+              ],
+              true
+            ],
+            "answer": [
+              "c"
+            ]
+          },
+          {
+            "representation": [
+              [
+                "d"
+              ],
+              false
+            ],
+            "answer": [
+              "d"
+            ]
+          },
+          {
+            "representation": [
+              [
+                "a",
+                "b",
+                "c",
+                "d"
+              ],
+              true
+            ],
+            "answer": [
+              "a",
+              "b",
+              "c"
+            ]
+          },
+          {
+            "representation": [
+              [
+                "a",
+                "b",
+                "d"
+              ],
+              false
+            ],
+            "answer": [
+              "a",
+              "b",
+              "d"
+            ]
+          },
+          {
+            "representation": [
+              [
+                "c",
+                "d"
+              ],
+              false
+            ],
+            "answer": [
+              "c",
+              "d"
+            ]
+          },
+          {
+            "representation": [
+              [
+                "a",
+                "b",
+                "c",
+                "d"
+              ],
+              false
+            ],
+            "answer": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          }
+        ]
+      },
+      "row_membership_bit": {
+        "empty": true,
+        "a": true,
+        "b": true,
+        "c": true,
+        "d": false,
+        "ab": true,
+        "ac": true,
+        "bc": true,
+        "ad": false,
+        "bd": false,
+        "cd": false,
+        "abc": true,
+        "abd": false,
+        "acd": false,
+        "bcd": false,
+        "abcd": false
+      },
+      "decoder_formula": "d(B,t) = B intersect r if t else B; r={a,b,c}",
+      "decoder_results_equal_received_K2_answers": true,
+      "worked_pair": {
+        "seeds": [
+          "ac",
+          "abcd"
+        ],
+        "old_closures": [
+          [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        ],
+        "new_closures": [
+          [
+            "a",
+            "b",
+            "c"
+          ],
+          [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        ],
+        "membership_bits": [
+          true,
+          false
+        ]
+      },
+      "consequence": "C_K1 alone is insufficient for the K2 question. (C_K1(X), X subset r) suffices by the received row-addition formula; retaining the old seed is another sufficient option.",
+      "limit": "No basis extraction/evaluator comparison was rerun. Sufficiency does not prove a minimal encoder, general deletion strategy, optimal storage, or measured cache benefit."
+    },
+    "carrier": {
+      "description": "The actual u_abc row edit, invalidated abc=>d rule and changed closure answers on ac,bc,abc; the current old/new context identity is explicit.",
+      "source_native_branch": "The actual u_abc row edit, invalidated abc=>d rule and changed closure answers on ac,bc,abc; the current old/new context identity is explicit.",
+      "construction_ids": [
+        "OP02"
+      ],
+      "classification": "ACTUAL_SCOPED_PARTIAL_OPERATION"
+    },
+    "interpretation_mapping": "Identity on the native object/state IDs and supplied predicate/question meanings; the before/after relation is only the explicit formal update or version change recorded in the source. No unobserved real-world event is introduced.",
+    "receiving_operation": "Receive u_abc and the typed context revision. Link the invalidated abc⇒d candidate and the three changed answers to K2 while retaining their K1 scope; do not rewrite the old history as false.",
+    "actual_receiving_output": {
+      "receiving_kind": "RECONCILE_PERFORMED_REVISION_SCOPE",
+      "received_delta": "u_abc={a,b,c}",
+      "rule": "abc⇒d",
+      "rule_historical_K1": true,
+      "rule_current_K2": false,
+      "affected_seeds": [
+        "ac",
+        "bc",
+        "abc"
+      ],
+      "unaffected_seed_count": 13,
+      "historical_record_erased": false,
+      "output": "Attribute changed rule/answer status to the new context; do not erase the original scope."
+    },
+    "changed_consequence": "Attribute changed rule/answer status to the new context; do not erase the original scope.",
+    "independent_premises": [
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "cheap_alternative": "One row-subset test and the declared intersection decoder, or the direct current answer table.",
+    "resource_consequences": "A few retained table cells, scope labels or dependency links suffice. Reuse checks incur lookup/recording work; no empirical runtime, memory or lifecycle benefit is inferred.",
+    "evidence_ceiling": [
+      "Bounded formal receiving on already supplied source values.",
+      "No real historical event, empirical truth, general update completeness, automatic execution or authority.",
+      "Shared OP/graph constructions remain one genealogy, not multiple independent discoveries."
+    ],
+    "genealogy": "The named unchanged OP/graph construction is shared across receiving destinations. This is not another empirical trial or scientific discovery.",
+    "full_dossier": "corrections/qf01_residual/currentness/directional-deltas.json",
+    "source_receipts": "corrections/qf01_residual/currentness/source-receipts.json",
+    "actual_receiving": "corrections/qf01_residual/currentness/receiving-results.json",
+    "author_role": "S author scientific correction; independent terminal acceptance remains separate."
+  },
+  {
+    "id": "V3-AR08-K003",
+    "source": "A2:FCA-01",
+    "target": "A1:AR-08",
+    "status": "material",
+    "kind": "SCOPED_NATIVE_PARTIAL_RECEIVING",
+    "finding": "IMKE-S-V2-QF01-R",
+    "actual_source_product": {
+      "name": "Closed snapshot extent received as a question-bearing view",
+      "original": {
+        "domain": [
+          "local_snapshot",
+          "remote_snapshot",
+          "local_stream",
+          "remote_stream"
+        ],
+        "pi": {
+          "local_snapshot": true,
+          "remote_snapshot": true,
+          "local_stream": false,
+          "remote_stream": false
+        },
+        "q": {
+          "local_snapshot": true,
+          "remote_snapshot": true,
+          "local_stream": false,
+          "remote_stream": false
+        },
+        "fibers": [
+          [
+            "local_snapshot",
+            "remote_snapshot"
+          ],
+          [
+            "local_stream",
+            "remote_stream"
+          ]
+        ],
+        "factorable": true,
+        "lost_pairs": [],
+        "lost_pair_count": 0,
+        "decoder_on_image": [
+          {
+            "representation": true,
+            "answer": true
+          },
+          {
+            "representation": false,
+            "answer": false
+          }
+        ]
+      },
+      "changed_context": {
+        "domain": [
+          "local_snapshot",
+          "remote_snapshot",
+          "local_stream",
+          "remote_stream",
+          "remote_corrupt_snapshot"
+        ],
+        "pi": {
+          "local_snapshot": true,
+          "remote_snapshot": true,
+          "local_stream": false,
+          "remote_stream": false,
+          "remote_corrupt_snapshot": true
+        },
+        "q": {
+          "local_snapshot": true,
+          "remote_snapshot": true,
+          "local_stream": false,
+          "remote_stream": false,
+          "remote_corrupt_snapshot": false
+        },
+        "fibers": [
+          [
+            "local_snapshot",
+            "remote_snapshot",
+            "remote_corrupt_snapshot"
+          ],
+          [
+            "local_stream",
+            "remote_stream"
+          ]
+        ],
+        "factorable": false,
+        "lost_pairs": [
+          [
+            "local_snapshot",
+            "remote_corrupt_snapshot"
+          ],
+          [
+            "remote_snapshot",
+            "remote_corrupt_snapshot"
+          ]
+        ],
+        "lost_pair_count": 2
+      },
+      "consequence": "Snapshot membership answers reversibility on the original four rows, but not after the supplied corrupt snapshot; two concrete pairs are lost.",
+      "limit": "Both incidences and verification meanings remain stipulated; no storage-system generalization."
+    },
+    "carrier": {
+      "description": "Closed snapshot extent {local_snapshot,remote_snapshot} and intent {snapshot,reversible}; the source also records the actual corrupt-snapshot counterexample.",
+      "source_native_branch": "Closed snapshot extent {local_snapshot,remote_snapshot} and intent {snapshot,reversible}; the source also records the actual corrupt-snapshot counterexample.",
+      "construction_ids": [
+        "OP01"
+      ],
+      "classification": "ACTUAL_SCOPED_PARTIAL_OPERATION"
+    },
+    "interpretation_mapping": "Identity on the native object/state IDs and supplied predicate/question meanings; the before/after relation is only the explicit formal update or version change recorded in the source. No unobserved real-world event is introduced.",
+    "receiving_operation": "The source supplies the actual original and expanded interpreted incidence. Evaluate Snapshot⇒Reversible in each received scope; preserve its original four-row truth and reject current reuse on the five-row scope because remote_corrupt_snapshot is a counterexample.",
+    "actual_receiving_output": {
+      "receiving_kind": "RECONCILE_PERFORMED_CONTEXT_EXPANSION",
+      "implication": "Snapshot⇒Reversible",
+      "original_refuters": [],
+      "current_refuters": [
+        "remote_corrupt_snapshot"
+      ],
+      "historical_truth": true,
+      "current_truth": false,
+      "historical_record_erased": false,
+      "output": "A true original context-local implication is not reusable unchanged as the expanded-context implication."
+    },
+    "changed_consequence": "A true original context-local implication is not reusable unchanged as the expanded-context implication.",
+    "independent_premises": [
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "cheap_alternative": "A direct five-row implication scan; no lattice or oracle is needed.",
+    "resource_consequences": "A few retained table cells, scope labels or dependency links suffice. Reuse checks incur lookup/recording work; no empirical runtime, memory or lifecycle benefit is inferred.",
+    "evidence_ceiling": [
+      "Bounded formal receiving on already supplied source values.",
+      "No real historical event, empirical truth, general update completeness, automatic execution or authority.",
+      "Shared OP/graph constructions remain one genealogy, not multiple independent discoveries."
+    ],
+    "genealogy": "The named unchanged OP/graph construction is shared across receiving destinations. This is not another empirical trial or scientific discovery.",
+    "full_dossier": "corrections/qf01_residual/currentness/directional-deltas.json",
+    "source_receipts": "corrections/qf01_residual/currentness/source-receipts.json",
+    "actual_receiving": "corrections/qf01_residual/currentness/receiving-results.json",
+    "author_role": "S author scientific correction; independent terminal acceptance remains separate."
+  },
+  {
+    "id": "V3-AR08-K004",
+    "source": "A2:FCA-02",
+    "target": "A1:AR-08",
+    "status": "material",
+    "kind": "SCOPED_NATIVE_PARTIAL_RECEIVING",
+    "finding": "IMKE-S-V2-QF01-R",
+    "actual_source_product": {
+      "name": "Changed-context closure received through a sufficient cache refinement",
+      "same_version_control": {
+        "domain": [
+          "empty",
+          "a",
+          "b",
+          "c",
+          "d",
+          "ab",
+          "ac",
+          "bc",
+          "ad",
+          "bd",
+          "cd",
+          "abc",
+          "abd",
+          "acd",
+          "bcd",
+          "abcd"
+        ],
+        "pi": {
+          "empty": [],
+          "a": [
+            "a",
+            "b"
+          ],
+          "b": [
+            "a",
+            "b"
+          ],
+          "c": [
+            "c"
+          ],
+          "d": [
+            "d"
+          ],
+          "ab": [
+            "a",
+            "b"
+          ],
+          "ac": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "bc": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "ad": [
+            "a",
+            "b",
+            "d"
+          ],
+          "bd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "cd": [
+            "c",
+            "d"
+          ],
+          "abc": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "abd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "acd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "bcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "abcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        "q": {
+          "empty": [],
+          "a": [
+            "a",
+            "b"
+          ],
+          "b": [
+            "a",
+            "b"
+          ],
+          "c": [
+            "c"
+          ],
+          "d": [
+            "d"
+          ],
+          "ab": [
+            "a",
+            "b"
+          ],
+          "ac": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "bc": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "ad": [
+            "a",
+            "b",
+            "d"
+          ],
+          "bd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "cd": [
+            "c",
+            "d"
+          ],
+          "abc": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "abd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "acd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "bcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "abcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        "fibers": [
+          [
+            "empty"
+          ],
+          [
+            "a",
+            "b",
+            "ab"
+          ],
+          [
+            "c"
+          ],
+          [
+            "d"
+          ],
+          [
+            "ac",
+            "bc",
+            "abc",
+            "acd",
+            "bcd",
+            "abcd"
+          ],
+          [
+            "ad",
+            "bd",
+            "abd"
+          ],
+          [
+            "cd"
+          ]
+        ],
+        "factorable": true,
+        "lost_pairs": [],
+        "lost_pair_count": 0,
+        "decoder_on_image": [
+          {
+            "representation": [],
+            "answer": []
+          },
+          {
+            "representation": [
+              "a",
+              "b"
+            ],
+            "answer": [
+              "a",
+              "b"
+            ]
+          },
+          {
+            "representation": [
+              "c"
+            ],
+            "answer": [
+              "c"
+            ]
+          },
+          {
+            "representation": [
+              "d"
+            ],
+            "answer": [
+              "d"
+            ]
+          },
+          {
+            "representation": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "answer": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          },
+          {
+            "representation": [
+              "a",
+              "b",
+              "d"
+            ],
+            "answer": [
+              "a",
+              "b",
+              "d"
+            ]
+          },
+          {
+            "representation": [
+              "c",
+              "d"
+            ],
+            "answer": [
+              "c",
+              "d"
+            ]
+          }
+        ]
+      },
+      "old_closure_for_new_question": {
+        "domain": [
+          "empty",
+          "a",
+          "b",
+          "c",
+          "d",
+          "ab",
+          "ac",
+          "bc",
+          "ad",
+          "bd",
+          "cd",
+          "abc",
+          "abd",
+          "acd",
+          "bcd",
+          "abcd"
+        ],
+        "pi": {
+          "empty": [],
+          "a": [
+            "a",
+            "b"
+          ],
+          "b": [
+            "a",
+            "b"
+          ],
+          "c": [
+            "c"
+          ],
+          "d": [
+            "d"
+          ],
+          "ab": [
+            "a",
+            "b"
+          ],
+          "ac": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "bc": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "ad": [
+            "a",
+            "b",
+            "d"
+          ],
+          "bd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "cd": [
+            "c",
+            "d"
+          ],
+          "abc": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "abd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "acd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "bcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "abcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        "q": {
+          "empty": [],
+          "a": [
+            "a",
+            "b"
+          ],
+          "b": [
+            "a",
+            "b"
+          ],
+          "c": [
+            "c"
+          ],
+          "d": [
+            "d"
+          ],
+          "ab": [
+            "a",
+            "b"
+          ],
+          "ac": [
+            "a",
+            "b",
+            "c"
+          ],
+          "bc": [
+            "a",
+            "b",
+            "c"
+          ],
+          "ad": [
+            "a",
+            "b",
+            "d"
+          ],
+          "bd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "cd": [
+            "c",
+            "d"
+          ],
+          "abc": [
+            "a",
+            "b",
+            "c"
+          ],
+          "abd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "acd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "bcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "abcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        "fibers": [
+          [
+            "empty"
+          ],
+          [
+            "a",
+            "b",
+            "ab"
+          ],
+          [
+            "c"
+          ],
+          [
+            "d"
+          ],
+          [
+            "ac",
+            "bc",
+            "abc",
+            "acd",
+            "bcd",
+            "abcd"
+          ],
+          [
+            "ad",
+            "bd",
+            "abd"
+          ],
+          [
+            "cd"
+          ]
+        ],
+        "factorable": false,
+        "lost_pairs": [
+          [
+            "ac",
+            "acd"
+          ],
+          [
+            "ac",
+            "bcd"
+          ],
+          [
+            "ac",
+            "abcd"
+          ],
+          [
+            "bc",
+            "acd"
+          ],
+          [
+            "bc",
+            "bcd"
+          ],
+          [
+            "bc",
+            "abcd"
+          ],
+          [
+            "abc",
+            "acd"
+          ],
+          [
+            "abc",
+            "bcd"
+          ],
+          [
+            "abc",
+            "abcd"
+          ]
+        ],
+        "lost_pair_count": 9
+      },
+      "refined_representation": {
+        "domain": [
+          "empty",
+          "a",
+          "b",
+          "c",
+          "d",
+          "ab",
+          "ac",
+          "bc",
+          "ad",
+          "bd",
+          "cd",
+          "abc",
+          "abd",
+          "acd",
+          "bcd",
+          "abcd"
+        ],
+        "pi": {
+          "empty": [
+            [],
+            true
+          ],
+          "a": [
+            [
+              "a",
+              "b"
+            ],
+            true
+          ],
+          "b": [
+            [
+              "a",
+              "b"
+            ],
+            true
+          ],
+          "c": [
+            [
+              "c"
+            ],
+            true
+          ],
+          "d": [
+            [
+              "d"
+            ],
+            false
+          ],
+          "ab": [
+            [
+              "a",
+              "b"
+            ],
+            true
+          ],
+          "ac": [
+            [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            true
+          ],
+          "bc": [
+            [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            true
+          ],
+          "ad": [
+            [
+              "a",
+              "b",
+              "d"
+            ],
+            false
+          ],
+          "bd": [
+            [
+              "a",
+              "b",
+              "d"
+            ],
+            false
+          ],
+          "cd": [
+            [
+              "c",
+              "d"
+            ],
+            false
+          ],
+          "abc": [
+            [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            true
+          ],
+          "abd": [
+            [
+              "a",
+              "b",
+              "d"
+            ],
+            false
+          ],
+          "acd": [
+            [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            false
+          ],
+          "bcd": [
+            [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            false
+          ],
+          "abcd": [
+            [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            false
+          ]
+        },
+        "q": {
+          "empty": [],
+          "a": [
+            "a",
+            "b"
+          ],
+          "b": [
+            "a",
+            "b"
+          ],
+          "c": [
+            "c"
+          ],
+          "d": [
+            "d"
+          ],
+          "ab": [
+            "a",
+            "b"
+          ],
+          "ac": [
+            "a",
+            "b",
+            "c"
+          ],
+          "bc": [
+            "a",
+            "b",
+            "c"
+          ],
+          "ad": [
+            "a",
+            "b",
+            "d"
+          ],
+          "bd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "cd": [
+            "c",
+            "d"
+          ],
+          "abc": [
+            "a",
+            "b",
+            "c"
+          ],
+          "abd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "acd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "bcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "abcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        "fibers": [
+          [
+            "empty"
+          ],
+          [
+            "a",
+            "b",
+            "ab"
+          ],
+          [
+            "c"
+          ],
+          [
+            "d"
+          ],
+          [
+            "ac",
+            "bc",
+            "abc"
+          ],
+          [
+            "ad",
+            "bd",
+            "abd"
+          ],
+          [
+            "cd"
+          ],
+          [
+            "acd",
+            "bcd",
+            "abcd"
+          ]
+        ],
+        "factorable": true,
+        "lost_pairs": [],
+        "lost_pair_count": 0,
+        "decoder_on_image": [
+          {
+            "representation": [
+              [],
+              true
+            ],
+            "answer": []
+          },
+          {
+            "representation": [
+              [
+                "a",
+                "b"
+              ],
+              true
+            ],
+            "answer": [
+              "a",
+              "b"
+            ]
+          },
+          {
+            "representation": [
+              [
+                "c"
+              ],
+              true
+            ],
+            "answer": [
+              "c"
+            ]
+          },
+          {
+            "representation": [
+              [
+                "d"
+              ],
+              false
+            ],
+            "answer": [
+              "d"
+            ]
+          },
+          {
+            "representation": [
+              [
+                "a",
+                "b",
+                "c",
+                "d"
+              ],
+              true
+            ],
+            "answer": [
+              "a",
+              "b",
+              "c"
+            ]
+          },
+          {
+            "representation": [
+              [
+                "a",
+                "b",
+                "d"
+              ],
+              false
+            ],
+            "answer": [
+              "a",
+              "b",
+              "d"
+            ]
+          },
+          {
+            "representation": [
+              [
+                "c",
+                "d"
+              ],
+              false
+            ],
+            "answer": [
+              "c",
+              "d"
+            ]
+          },
+          {
+            "representation": [
+              [
+                "a",
+                "b",
+                "c",
+                "d"
+              ],
+              false
+            ],
+            "answer": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          }
+        ]
+      },
+      "row_membership_bit": {
+        "empty": true,
+        "a": true,
+        "b": true,
+        "c": true,
+        "d": false,
+        "ab": true,
+        "ac": true,
+        "bc": true,
+        "ad": false,
+        "bd": false,
+        "cd": false,
+        "abc": true,
+        "abd": false,
+        "acd": false,
+        "bcd": false,
+        "abcd": false
+      },
+      "decoder_formula": "d(B,t) = B intersect r if t else B; r={a,b,c}",
+      "decoder_results_equal_received_K2_answers": true,
+      "worked_pair": {
+        "seeds": [
+          "ac",
+          "abcd"
+        ],
+        "old_closures": [
+          [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        ],
+        "new_closures": [
+          [
+            "a",
+            "b",
+            "c"
+          ],
+          [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        ],
+        "membership_bits": [
+          true,
+          false
+        ]
+      },
+      "consequence": "C_K1 alone is insufficient for the K2 question. (C_K1(X), X subset r) suffices by the received row-addition formula; retaining the old seed is another sufficient option.",
+      "limit": "No basis extraction/evaluator comparison was rerun. Sufficiency does not prove a minimal encoder, general deletion strategy, optimal storage, or measured cache benefit."
+    },
+    "carrier": {
+      "description": "The certified 16 K1 closure answers and the three changed K2 answers: ac,bc,abc change from abcd to abc; all other supplied answers retain their values. The actual new row is u_abc={a,b,c}.",
+      "source_native_branch": "The certified 16 K1 closure answers and the three changed K2 answers: ac,bc,abc change from abcd to abc; all other supplied answers retain their values. The actual new row is u_abc={a,b,c}.",
+      "construction_ids": [
+        "OP02"
+      ],
+      "classification": "ACTUAL_SCOPED_PARTIAL_OPERATION"
+    },
+    "interpretation_mapping": "Identity on the native object/state IDs and supplied predicate/question meanings; the before/after relation is only the explicit formal update or version change recorded in the source. No unobserved real-world event is introduced.",
+    "receiving_operation": "Receive actual C_K1 and C_K2 answers under the same seed dictionary. Historical C_K1(ac)=abcd remains true at K1; the explicitly requested K2 answer is abc. Preserve both rather than overwrite or reuse the old answer.",
+    "actual_receiving_output": {
+      "receiving_kind": "RECONCILE_PERFORMED_CLOSURE_CURRENTNESS",
+      "comparisons": {
+        "empty": {
+          "question": "closure(empty)",
+          "historical_record": {
+            "scope": "K1",
+            "answer": [],
+            "valid_at_its_stated_scope": true
+          },
+          "current_request": {
+            "scope": "K2",
+            "answer": []
+          },
+          "unchanged_value_reuse": true,
+          "historical_record_erased": false,
+          "authority": "UNTRIGGERED_NO_ACTION_PERMISSION_CLAIM",
+          "execution": "This S receiving comparison was computed from retained formal source values; no external or native action executed."
+        },
+        "a": {
+          "question": "closure(a)",
+          "historical_record": {
+            "scope": "K1",
+            "answer": [
+              "a",
+              "b"
+            ],
+            "valid_at_its_stated_scope": true
+          },
+          "current_request": {
+            "scope": "K2",
+            "answer": [
+              "a",
+              "b"
+            ]
+          },
+          "unchanged_value_reuse": true,
+          "historical_record_erased": false,
+          "authority": "UNTRIGGERED_NO_ACTION_PERMISSION_CLAIM",
+          "execution": "This S receiving comparison was computed from retained formal source values; no external or native action executed."
+        },
+        "b": {
+          "question": "closure(b)",
+          "historical_record": {
+            "scope": "K1",
+            "answer": [
+              "a",
+              "b"
+            ],
+            "valid_at_its_stated_scope": true
+          },
+          "current_request": {
+            "scope": "K2",
+            "answer": [
+              "a",
+              "b"
+            ]
+          },
+          "unchanged_value_reuse": true,
+          "historical_record_erased": false,
+          "authority": "UNTRIGGERED_NO_ACTION_PERMISSION_CLAIM",
+          "execution": "This S receiving comparison was computed from retained formal source values; no external or native action executed."
+        },
+        "c": {
+          "question": "closure(c)",
+          "historical_record": {
+            "scope": "K1",
+            "answer": [
+              "c"
+            ],
+            "valid_at_its_stated_scope": true
+          },
+          "current_request": {
+            "scope": "K2",
+            "answer": [
+              "c"
+            ]
+          },
+          "unchanged_value_reuse": true,
+          "historical_record_erased": false,
+          "authority": "UNTRIGGERED_NO_ACTION_PERMISSION_CLAIM",
+          "execution": "This S receiving comparison was computed from retained formal source values; no external or native action executed."
+        },
+        "d": {
+          "question": "closure(d)",
+          "historical_record": {
+            "scope": "K1",
+            "answer": [
+              "d"
+            ],
+            "valid_at_its_stated_scope": true
+          },
+          "current_request": {
+            "scope": "K2",
+            "answer": [
+              "d"
+            ]
+          },
+          "unchanged_value_reuse": true,
+          "historical_record_erased": false,
+          "authority": "UNTRIGGERED_NO_ACTION_PERMISSION_CLAIM",
+          "execution": "This S receiving comparison was computed from retained formal source values; no external or native action executed."
+        },
+        "ab": {
+          "question": "closure(ab)",
+          "historical_record": {
+            "scope": "K1",
+            "answer": [
+              "a",
+              "b"
+            ],
+            "valid_at_its_stated_scope": true
+          },
+          "current_request": {
+            "scope": "K2",
+            "answer": [
+              "a",
+              "b"
+            ]
+          },
+          "unchanged_value_reuse": true,
+          "historical_record_erased": false,
+          "authority": "UNTRIGGERED_NO_ACTION_PERMISSION_CLAIM",
+          "execution": "This S receiving comparison was computed from retained formal source values; no external or native action executed."
+        },
+        "ac": {
+          "question": "closure(ac)",
+          "historical_record": {
+            "scope": "K1",
+            "answer": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "valid_at_its_stated_scope": true
+          },
+          "current_request": {
+            "scope": "K2",
+            "answer": [
+              "a",
+              "b",
+              "c"
+            ]
+          },
+          "unchanged_value_reuse": false,
+          "historical_record_erased": false,
+          "authority": "UNTRIGGERED_NO_ACTION_PERMISSION_CLAIM",
+          "execution": "This S receiving comparison was computed from retained formal source values; no external or native action executed."
+        },
+        "bc": {
+          "question": "closure(bc)",
+          "historical_record": {
+            "scope": "K1",
+            "answer": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "valid_at_its_stated_scope": true
+          },
+          "current_request": {
+            "scope": "K2",
+            "answer": [
+              "a",
+              "b",
+              "c"
+            ]
+          },
+          "unchanged_value_reuse": false,
+          "historical_record_erased": false,
+          "authority": "UNTRIGGERED_NO_ACTION_PERMISSION_CLAIM",
+          "execution": "This S receiving comparison was computed from retained formal source values; no external or native action executed."
+        },
+        "ad": {
+          "question": "closure(ad)",
+          "historical_record": {
+            "scope": "K1",
+            "answer": [
+              "a",
+              "b",
+              "d"
+            ],
+            "valid_at_its_stated_scope": true
+          },
+          "current_request": {
+            "scope": "K2",
+            "answer": [
+              "a",
+              "b",
+              "d"
+            ]
+          },
+          "unchanged_value_reuse": true,
+          "historical_record_erased": false,
+          "authority": "UNTRIGGERED_NO_ACTION_PERMISSION_CLAIM",
+          "execution": "This S receiving comparison was computed from retained formal source values; no external or native action executed."
+        },
+        "bd": {
+          "question": "closure(bd)",
+          "historical_record": {
+            "scope": "K1",
+            "answer": [
+              "a",
+              "b",
+              "d"
+            ],
+            "valid_at_its_stated_scope": true
+          },
+          "current_request": {
+            "scope": "K2",
+            "answer": [
+              "a",
+              "b",
+              "d"
+            ]
+          },
+          "unchanged_value_reuse": true,
+          "historical_record_erased": false,
+          "authority": "UNTRIGGERED_NO_ACTION_PERMISSION_CLAIM",
+          "execution": "This S receiving comparison was computed from retained formal source values; no external or native action executed."
+        },
+        "cd": {
+          "question": "closure(cd)",
+          "historical_record": {
+            "scope": "K1",
+            "answer": [
+              "c",
+              "d"
+            ],
+            "valid_at_its_stated_scope": true
+          },
+          "current_request": {
+            "scope": "K2",
+            "answer": [
+              "c",
+              "d"
+            ]
+          },
+          "unchanged_value_reuse": true,
+          "historical_record_erased": false,
+          "authority": "UNTRIGGERED_NO_ACTION_PERMISSION_CLAIM",
+          "execution": "This S receiving comparison was computed from retained formal source values; no external or native action executed."
+        },
+        "abc": {
+          "question": "closure(abc)",
+          "historical_record": {
+            "scope": "K1",
+            "answer": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "valid_at_its_stated_scope": true
+          },
+          "current_request": {
+            "scope": "K2",
+            "answer": [
+              "a",
+              "b",
+              "c"
+            ]
+          },
+          "unchanged_value_reuse": false,
+          "historical_record_erased": false,
+          "authority": "UNTRIGGERED_NO_ACTION_PERMISSION_CLAIM",
+          "execution": "This S receiving comparison was computed from retained formal source values; no external or native action executed."
+        },
+        "abd": {
+          "question": "closure(abd)",
+          "historical_record": {
+            "scope": "K1",
+            "answer": [
+              "a",
+              "b",
+              "d"
+            ],
+            "valid_at_its_stated_scope": true
+          },
+          "current_request": {
+            "scope": "K2",
+            "answer": [
+              "a",
+              "b",
+              "d"
+            ]
+          },
+          "unchanged_value_reuse": true,
+          "historical_record_erased": false,
+          "authority": "UNTRIGGERED_NO_ACTION_PERMISSION_CLAIM",
+          "execution": "This S receiving comparison was computed from retained formal source values; no external or native action executed."
+        },
+        "acd": {
+          "question": "closure(acd)",
+          "historical_record": {
+            "scope": "K1",
+            "answer": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "valid_at_its_stated_scope": true
+          },
+          "current_request": {
+            "scope": "K2",
+            "answer": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          },
+          "unchanged_value_reuse": true,
+          "historical_record_erased": false,
+          "authority": "UNTRIGGERED_NO_ACTION_PERMISSION_CLAIM",
+          "execution": "This S receiving comparison was computed from retained formal source values; no external or native action executed."
+        },
+        "bcd": {
+          "question": "closure(bcd)",
+          "historical_record": {
+            "scope": "K1",
+            "answer": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "valid_at_its_stated_scope": true
+          },
+          "current_request": {
+            "scope": "K2",
+            "answer": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          },
+          "unchanged_value_reuse": true,
+          "historical_record_erased": false,
+          "authority": "UNTRIGGERED_NO_ACTION_PERMISSION_CLAIM",
+          "execution": "This S receiving comparison was computed from retained formal source values; no external or native action executed."
+        },
+        "abcd": {
+          "question": "closure(abcd)",
+          "historical_record": {
+            "scope": "K1",
+            "answer": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "valid_at_its_stated_scope": true
+          },
+          "current_request": {
+            "scope": "K2",
+            "answer": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          },
+          "unchanged_value_reuse": true,
+          "historical_record_erased": false,
+          "authority": "UNTRIGGERED_NO_ACTION_PERMISSION_CLAIM",
+          "execution": "This S receiving comparison was computed from retained formal source values; no external or native action executed."
+        }
+      },
+      "changed_seeds": [
+        "ac",
+        "bc",
+        "abc"
+      ],
+      "unchanged_seed_count": 13,
+      "output": "Keep K1 answers historical; return K2 answers for the explicit K2 request."
+    },
+    "changed_consequence": "Keep K1 answers historical; return K2 answers for the explicit K2 request.",
+    "independent_premises": [
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "cheap_alternative": "Read the two supplied closure-table cells, or compare all sixteen rows when all answers are requested.",
+    "resource_consequences": "A few retained table cells, scope labels or dependency links suffice. Reuse checks incur lookup/recording work; no empirical runtime, memory or lifecycle benefit is inferred.",
+    "evidence_ceiling": [
+      "Bounded formal receiving on already supplied source values.",
+      "No real historical event, empirical truth, general update completeness, automatic execution or authority.",
+      "Shared OP/graph constructions remain one genealogy, not multiple independent discoveries."
+    ],
+    "genealogy": "The named unchanged OP/graph construction is shared across receiving destinations. This is not another empirical trial or scientific discovery.",
+    "full_dossier": "corrections/qf01_residual/currentness/directional-deltas.json",
+    "source_receipts": "corrections/qf01_residual/currentness/source-receipts.json",
+    "actual_receiving": "corrections/qf01_residual/currentness/receiving-results.json",
+    "author_role": "S author scientific correction; independent terminal acceptance remains separate."
+  },
+  {
+    "id": "V3-AR08-K005",
+    "source": "A2:FCA-05",
+    "target": "A1:AR-08",
+    "status": "material",
+    "kind": "SCOPED_NATIVE_PARTIAL_RECEIVING",
+    "finding": "IMKE-S-V2-QF01-R",
+    "actual_source_product": {
+      "name": "Changed-context closure received through a sufficient cache refinement",
+      "same_version_control": {
+        "domain": [
+          "empty",
+          "a",
+          "b",
+          "c",
+          "d",
+          "ab",
+          "ac",
+          "bc",
+          "ad",
+          "bd",
+          "cd",
+          "abc",
+          "abd",
+          "acd",
+          "bcd",
+          "abcd"
+        ],
+        "pi": {
+          "empty": [],
+          "a": [
+            "a",
+            "b"
+          ],
+          "b": [
+            "a",
+            "b"
+          ],
+          "c": [
+            "c"
+          ],
+          "d": [
+            "d"
+          ],
+          "ab": [
+            "a",
+            "b"
+          ],
+          "ac": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "bc": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "ad": [
+            "a",
+            "b",
+            "d"
+          ],
+          "bd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "cd": [
+            "c",
+            "d"
+          ],
+          "abc": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "abd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "acd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "bcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "abcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        "q": {
+          "empty": [],
+          "a": [
+            "a",
+            "b"
+          ],
+          "b": [
+            "a",
+            "b"
+          ],
+          "c": [
+            "c"
+          ],
+          "d": [
+            "d"
+          ],
+          "ab": [
+            "a",
+            "b"
+          ],
+          "ac": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "bc": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "ad": [
+            "a",
+            "b",
+            "d"
+          ],
+          "bd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "cd": [
+            "c",
+            "d"
+          ],
+          "abc": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "abd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "acd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "bcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "abcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        "fibers": [
+          [
+            "empty"
+          ],
+          [
+            "a",
+            "b",
+            "ab"
+          ],
+          [
+            "c"
+          ],
+          [
+            "d"
+          ],
+          [
+            "ac",
+            "bc",
+            "abc",
+            "acd",
+            "bcd",
+            "abcd"
+          ],
+          [
+            "ad",
+            "bd",
+            "abd"
+          ],
+          [
+            "cd"
+          ]
+        ],
+        "factorable": true,
+        "lost_pairs": [],
+        "lost_pair_count": 0,
+        "decoder_on_image": [
+          {
+            "representation": [],
+            "answer": []
+          },
+          {
+            "representation": [
+              "a",
+              "b"
+            ],
+            "answer": [
+              "a",
+              "b"
+            ]
+          },
+          {
+            "representation": [
+              "c"
+            ],
+            "answer": [
+              "c"
+            ]
+          },
+          {
+            "representation": [
+              "d"
+            ],
+            "answer": [
+              "d"
+            ]
+          },
+          {
+            "representation": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "answer": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          },
+          {
+            "representation": [
+              "a",
+              "b",
+              "d"
+            ],
+            "answer": [
+              "a",
+              "b",
+              "d"
+            ]
+          },
+          {
+            "representation": [
+              "c",
+              "d"
+            ],
+            "answer": [
+              "c",
+              "d"
+            ]
+          }
+        ]
+      },
+      "old_closure_for_new_question": {
+        "domain": [
+          "empty",
+          "a",
+          "b",
+          "c",
+          "d",
+          "ab",
+          "ac",
+          "bc",
+          "ad",
+          "bd",
+          "cd",
+          "abc",
+          "abd",
+          "acd",
+          "bcd",
+          "abcd"
+        ],
+        "pi": {
+          "empty": [],
+          "a": [
+            "a",
+            "b"
+          ],
+          "b": [
+            "a",
+            "b"
+          ],
+          "c": [
+            "c"
+          ],
+          "d": [
+            "d"
+          ],
+          "ab": [
+            "a",
+            "b"
+          ],
+          "ac": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "bc": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "ad": [
+            "a",
+            "b",
+            "d"
+          ],
+          "bd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "cd": [
+            "c",
+            "d"
+          ],
+          "abc": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "abd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "acd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "bcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "abcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        "q": {
+          "empty": [],
+          "a": [
+            "a",
+            "b"
+          ],
+          "b": [
+            "a",
+            "b"
+          ],
+          "c": [
+            "c"
+          ],
+          "d": [
+            "d"
+          ],
+          "ab": [
+            "a",
+            "b"
+          ],
+          "ac": [
+            "a",
+            "b",
+            "c"
+          ],
+          "bc": [
+            "a",
+            "b",
+            "c"
+          ],
+          "ad": [
+            "a",
+            "b",
+            "d"
+          ],
+          "bd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "cd": [
+            "c",
+            "d"
+          ],
+          "abc": [
+            "a",
+            "b",
+            "c"
+          ],
+          "abd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "acd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "bcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "abcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        "fibers": [
+          [
+            "empty"
+          ],
+          [
+            "a",
+            "b",
+            "ab"
+          ],
+          [
+            "c"
+          ],
+          [
+            "d"
+          ],
+          [
+            "ac",
+            "bc",
+            "abc",
+            "acd",
+            "bcd",
+            "abcd"
+          ],
+          [
+            "ad",
+            "bd",
+            "abd"
+          ],
+          [
+            "cd"
+          ]
+        ],
+        "factorable": false,
+        "lost_pairs": [
+          [
+            "ac",
+            "acd"
+          ],
+          [
+            "ac",
+            "bcd"
+          ],
+          [
+            "ac",
+            "abcd"
+          ],
+          [
+            "bc",
+            "acd"
+          ],
+          [
+            "bc",
+            "bcd"
+          ],
+          [
+            "bc",
+            "abcd"
+          ],
+          [
+            "abc",
+            "acd"
+          ],
+          [
+            "abc",
+            "bcd"
+          ],
+          [
+            "abc",
+            "abcd"
+          ]
+        ],
+        "lost_pair_count": 9
+      },
+      "refined_representation": {
+        "domain": [
+          "empty",
+          "a",
+          "b",
+          "c",
+          "d",
+          "ab",
+          "ac",
+          "bc",
+          "ad",
+          "bd",
+          "cd",
+          "abc",
+          "abd",
+          "acd",
+          "bcd",
+          "abcd"
+        ],
+        "pi": {
+          "empty": [
+            [],
+            true
+          ],
+          "a": [
+            [
+              "a",
+              "b"
+            ],
+            true
+          ],
+          "b": [
+            [
+              "a",
+              "b"
+            ],
+            true
+          ],
+          "c": [
+            [
+              "c"
+            ],
+            true
+          ],
+          "d": [
+            [
+              "d"
+            ],
+            false
+          ],
+          "ab": [
+            [
+              "a",
+              "b"
+            ],
+            true
+          ],
+          "ac": [
+            [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            true
+          ],
+          "bc": [
+            [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            true
+          ],
+          "ad": [
+            [
+              "a",
+              "b",
+              "d"
+            ],
+            false
+          ],
+          "bd": [
+            [
+              "a",
+              "b",
+              "d"
+            ],
+            false
+          ],
+          "cd": [
+            [
+              "c",
+              "d"
+            ],
+            false
+          ],
+          "abc": [
+            [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            true
+          ],
+          "abd": [
+            [
+              "a",
+              "b",
+              "d"
+            ],
+            false
+          ],
+          "acd": [
+            [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            false
+          ],
+          "bcd": [
+            [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            false
+          ],
+          "abcd": [
+            [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            false
+          ]
+        },
+        "q": {
+          "empty": [],
+          "a": [
+            "a",
+            "b"
+          ],
+          "b": [
+            "a",
+            "b"
+          ],
+          "c": [
+            "c"
+          ],
+          "d": [
+            "d"
+          ],
+          "ab": [
+            "a",
+            "b"
+          ],
+          "ac": [
+            "a",
+            "b",
+            "c"
+          ],
+          "bc": [
+            "a",
+            "b",
+            "c"
+          ],
+          "ad": [
+            "a",
+            "b",
+            "d"
+          ],
+          "bd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "cd": [
+            "c",
+            "d"
+          ],
+          "abc": [
+            "a",
+            "b",
+            "c"
+          ],
+          "abd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "acd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "bcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "abcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        "fibers": [
+          [
+            "empty"
+          ],
+          [
+            "a",
+            "b",
+            "ab"
+          ],
+          [
+            "c"
+          ],
+          [
+            "d"
+          ],
+          [
+            "ac",
+            "bc",
+            "abc"
+          ],
+          [
+            "ad",
+            "bd",
+            "abd"
+          ],
+          [
+            "cd"
+          ],
+          [
+            "acd",
+            "bcd",
+            "abcd"
+          ]
+        ],
+        "factorable": true,
+        "lost_pairs": [],
+        "lost_pair_count": 0,
+        "decoder_on_image": [
+          {
+            "representation": [
+              [],
+              true
+            ],
+            "answer": []
+          },
+          {
+            "representation": [
+              [
+                "a",
+                "b"
+              ],
+              true
+            ],
+            "answer": [
+              "a",
+              "b"
+            ]
+          },
+          {
+            "representation": [
+              [
+                "c"
+              ],
+              true
+            ],
+            "answer": [
+              "c"
+            ]
+          },
+          {
+            "representation": [
+              [
+                "d"
+              ],
+              false
+            ],
+            "answer": [
+              "d"
+            ]
+          },
+          {
+            "representation": [
+              [
+                "a",
+                "b",
+                "c",
+                "d"
+              ],
+              true
+            ],
+            "answer": [
+              "a",
+              "b",
+              "c"
+            ]
+          },
+          {
+            "representation": [
+              [
+                "a",
+                "b",
+                "d"
+              ],
+              false
+            ],
+            "answer": [
+              "a",
+              "b",
+              "d"
+            ]
+          },
+          {
+            "representation": [
+              [
+                "c",
+                "d"
+              ],
+              false
+            ],
+            "answer": [
+              "c",
+              "d"
+            ]
+          },
+          {
+            "representation": [
+              [
+                "a",
+                "b",
+                "c",
+                "d"
+              ],
+              false
+            ],
+            "answer": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          }
+        ]
+      },
+      "row_membership_bit": {
+        "empty": true,
+        "a": true,
+        "b": true,
+        "c": true,
+        "d": false,
+        "ab": true,
+        "ac": true,
+        "bc": true,
+        "ad": false,
+        "bd": false,
+        "cd": false,
+        "abc": true,
+        "abd": false,
+        "acd": false,
+        "bcd": false,
+        "abcd": false
+      },
+      "decoder_formula": "d(B,t) = B intersect r if t else B; r={a,b,c}",
+      "decoder_results_equal_received_K2_answers": true,
+      "worked_pair": {
+        "seeds": [
+          "ac",
+          "abcd"
+        ],
+        "old_closures": [
+          [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        ],
+        "new_closures": [
+          [
+            "a",
+            "b",
+            "c"
+          ],
+          [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        ],
+        "membership_bits": [
+          true,
+          false
+        ]
+      },
+      "consequence": "C_K1 alone is insufficient for the K2 question. (C_K1(X), X subset r) suffices by the received row-addition formula; retaining the old seed is another sufficient option.",
+      "limit": "No basis extraction/evaluator comparison was rerun. Sufficiency does not prove a minimal encoder, general deletion strategy, optimal storage, or measured cache benefit."
+    },
+    "carrier": {
+      "description": "The selected compact closure-answer table and CASE-FCA-03's smaller incident view; the source explicitly requires protecting questions and accounting for version changes.",
+      "source_native_branch": "The selected compact closure-answer table and CASE-FCA-03's smaller incident view; the source explicitly requires protecting questions and accounting for version changes.",
+      "construction_ids": [
+        "OP02",
+        "OP04"
+      ],
+      "classification": "ACTUAL_SCOPED_PARTIAL_OPERATION"
+    },
+    "interpretation_mapping": "Identity on the native object/state IDs and supplied predicate/question meanings; the before/after relation is only the explicit formal update or version change recorded in the source. No unobserved real-world event is introduced.",
+    "receiving_operation": "The old closure-view carrier is available but merges ac with acd although their K2 answers differ. Receive its actual nine lost pairs at the current request; preserve the old view for K1 and select the already supplied refinement/direct table for K2.",
+    "actual_receiving_output": {
+      "receiving_kind": "RECONCILE_PERFORMED_VIEW_CURRENTNESS",
+      "historical_view_scope": "K1 closure answers",
+      "current_question_scope": "K2 closure answers",
+      "unchanged_old_view_sufficient": false,
+      "actual_lost_pairs": [
+        [
+          "ac",
+          "acd"
+        ],
+        [
+          "ac",
+          "bcd"
+        ],
+        [
+          "ac",
+          "abcd"
+        ],
+        [
+          "bc",
+          "acd"
+        ],
+        [
+          "bc",
+          "bcd"
+        ],
+        [
+          "bc",
+          "abcd"
+        ],
+        [
+          "abc",
+          "acd"
+        ],
+        [
+          "abc",
+          "bcd"
+        ],
+        [
+          "abc",
+          "abcd"
+        ]
+      ],
+      "refined_view_sufficient": true,
+      "direct_alternative": "The already supplied sixteen-row K2 table.",
+      "historical_view_false_at_K1": false,
+      "output": "Reject unchanged use of the old selected view for this K2 task; retain it as a valid K1 view."
+    },
+    "changed_consequence": "Reject unchanged use of the old selected view for this K2 task; retain it as a valid K1 view.",
+    "independent_premises": [
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "cheap_alternative": "Use the sixteen-row current table or retain the original seed; no compact-view stack is necessary.",
+    "resource_consequences": "A few retained table cells, scope labels or dependency links suffice. Reuse checks incur lookup/recording work; no empirical runtime, memory or lifecycle benefit is inferred.",
+    "evidence_ceiling": [
+      "Bounded formal receiving on already supplied source values.",
+      "No real historical event, empirical truth, general update completeness, automatic execution or authority.",
+      "Shared OP/graph constructions remain one genealogy, not multiple independent discoveries."
+    ],
+    "genealogy": "The named unchanged OP/graph construction is shared across receiving destinations. This is not another empirical trial or scientific discovery.",
+    "full_dossier": "corrections/qf01_residual/currentness/directional-deltas.json",
+    "source_receipts": "corrections/qf01_residual/currentness/source-receipts.json",
+    "actual_receiving": "corrections/qf01_residual/currentness/receiving-results.json",
+    "author_role": "S author scientific correction; independent terminal acceptance remains separate."
+  },
+  {
+    "id": "V3-AR08-K006",
+    "source": "A2:FCA-06",
+    "target": "A1:AR-08",
+    "status": "material",
+    "kind": "SCOPED_NATIVE_PARTIAL_RECEIVING",
+    "finding": "IMKE-S-V2-QF01-R",
+    "actual_source_product": {
+      "name": "Finite relational attribute received independently of RCA convergence",
+      "witnessedStep": [
+        [
+          "GX",
+          "GY"
+        ],
+        [
+          "GX",
+          "GZ"
+        ]
+      ],
+      "exists_witnessedStep_HostY": {
+        "GX": true,
+        "GY": false,
+        "GZ": false
+      },
+      "endpoint_question": {
+        "domain": [
+          "GX",
+          "GY",
+          "GZ"
+        ],
+        "pi": {
+          "GX": true,
+          "GY": false,
+          "GZ": false
+        },
+        "q": {
+          "GX": "HostX",
+          "GY": "HostY",
+          "GZ": "HostZ"
+        },
+        "fibers": [
+          [
+            "GX"
+          ],
+          [
+            "GY",
+            "GZ"
+          ]
+        ],
+        "factorable": false,
+        "lost_pairs": [
+          [
+            "GY",
+            "GZ"
+          ]
+        ],
+        "lost_pair_count": 1
+      },
+      "add_already_supplied_HostY": {
+        "domain": [
+          "GX",
+          "GY",
+          "GZ"
+        ],
+        "pi": {
+          "GX": [
+            true,
+            false
+          ],
+          "GY": [
+            false,
+            true
+          ],
+          "GZ": [
+            false,
+            false
+          ]
+        },
+        "q": {
+          "GX": "HostX",
+          "GY": "HostY",
+          "GZ": "HostZ"
+        },
+        "fibers": [
+          [
+            "GX"
+          ],
+          [
+            "GY"
+          ],
+          [
+            "GZ"
+          ]
+        ],
+        "factorable": true,
+        "lost_pairs": [],
+        "lost_pair_count": 0,
+        "decoder_on_image": [
+          {
+            "representation": [
+              true,
+              false
+            ],
+            "answer": "HostX"
+          },
+          {
+            "representation": [
+              false,
+              true
+            ],
+            "answer": "HostY"
+          },
+          {
+            "representation": [
+              false,
+              false
+            ],
+            "answer": "HostZ"
+          }
+        ]
+      },
+      "consequence": "The finite relation attribute merges GY/GZ for their current host question; retaining the existing HostY predicate restores the distinction on these three states.",
+      "limit": "witnessedStep is exactly the two supplied edges. It is not all rewrite reachability, a learned relation, an RCA iteration, or a convergence proof."
+    },
+    "carrier": {
+      "description": "Report 12 explicitly supplies R=witnessedStep={(GX,GY),(GX,GZ)} and the relation attribute exists-R.HostY. Directly evaluating that already defined operand yields GX=true, GY=false, GZ=false.",
+      "source_native_branch": "Report 12 explicitly supplies R=witnessedStep={(GX,GY),(GX,GZ)} and the relation attribute exists-R.HostY. Directly evaluating that already defined operand yields GX=true, GY=false, GZ=false.",
+      "construction_ids": [
+        "OP05"
+      ],
+      "classification": "ACTUAL_SCOPED_PARTIAL_OPERATION"
+    },
+    "interpretation_mapping": "Identity on the native object/state IDs and supplied predicate/question meanings; the before/after relation is only the explicit formal update or version change recorded in the source. No unobserved real-world event is introduced.",
+    "receiving_operation": "Receive the interpreted exists-witnessedStep.HostY bit: GX=true, GY=false. With the independently supplied rY step GX→GY, the old relational answer cannot be reused for the current successor state. This is a current semantic availability predicate, not physical executability or authorization.",
+    "actual_receiving_output": {
+      "receiving_kind": "RELATIONAL_ATTRIBUTE_CURRENTNESS",
+      "independent_transition": {
+        "before": "GX",
+        "operation": "rY",
+        "after": "GY"
+      },
+      "source_relation": [
+        [
+          "GX",
+          "GY"
+        ],
+        [
+          "GX",
+          "GZ"
+        ]
+      ],
+      "comparison": {
+        "question": "exists witnessedStep successor with HostY",
+        "historical_record": {
+          "scope": "GX",
+          "answer": true,
+          "valid_at_its_stated_scope": true
+        },
+        "current_request": {
+          "scope": "GY",
+          "answer": false
+        },
+        "unchanged_value_reuse": false,
+        "historical_record_erased": false,
+        "authority": "UNTRIGGERED_NO_ACTION_PERMISSION_CLAIM",
+        "execution": "This S receiving comparison was computed from retained formal source values; no external or native action executed."
+      },
+      "output": "The old positive relational answer is not the current successor-state answer; this does not assert physical execution or authorization."
+    },
+    "changed_consequence": "The old positive relational answer is not the current successor-state answer; this does not assert physical execution or authorization.",
+    "independent_premises": [
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "cheap_alternative": "One relation-row scan on the supplied finite relation, or the already available two bit values.",
+    "resource_consequences": "A few retained table cells, scope labels or dependency links suffice. Reuse checks incur lookup/recording work; no empirical runtime, memory or lifecycle benefit is inferred.",
+    "evidence_ceiling": [
+      "Bounded formal receiving on already supplied source values.",
+      "No real historical event, empirical truth, general update completeness, automatic execution or authority.",
+      "Shared OP/graph constructions remain one genealogy, not multiple independent discoveries."
+    ],
+    "genealogy": "The named unchanged OP/graph construction is shared across receiving destinations. This is not another empirical trial or scientific discovery.",
+    "full_dossier": "corrections/qf01_residual/currentness/directional-deltas.json",
+    "source_receipts": "corrections/qf01_residual/currentness/source-receipts.json",
+    "actual_receiving": "corrections/qf01_residual/currentness/receiving-results.json",
+    "author_role": "S author scientific correction; independent terminal acceptance remains separate."
+  },
+  {
+    "id": "V3-AR08-K007",
+    "source": "A2:GTS-01",
+    "target": "A1:AR-08",
+    "status": "material",
+    "kind": "SCOPED_NATIVE_PARTIAL_RECEIVING",
+    "finding": "IMKE-S-V2-QF01-R",
+    "actual_source_product": {
+      "source": "GTS-01",
+      "operation": "Receive actual GX→GY application as H; ask the already supplied D-membership question under HasHost.",
+      "factorization": {
+        "H": [
+          "GX",
+          "GY"
+        ],
+        "pi": {
+          "GX": true,
+          "GY": true
+        },
+        "q": {
+          "GX": true,
+          "GY": false
+        },
+        "factors": false,
+        "lost_pairs": [
+          {
+            "left": "GX",
+            "right": "GY",
+            "representation": true,
+            "left_answer": true,
+            "right_answer": false
+          }
+        ]
+      }
+    },
+    "carrier": {
+      "derivation": "GX --rY--> GY",
+      "graphs": [
+        "GX",
+        "GY"
+      ]
+    },
+    "interpretation_mapping": "Identity on the native object/state IDs and supplied predicate/question meanings; the before/after relation is only the explicit formal update or version change recorded in the source. No unobserved real-world event is introduced.",
+    "receiving_operation": "Receive the actual GX --rY--> GY derivation as an oriented formal change, not an external event. Bind the historical D(GX)=true receipt to GX; evaluate the same independently supplied D predicate at the supplied successor GY=false for the stated successor-use task.",
+    "actual_receiving_output": {
+      "receiving_kind": "FORMAL_STEP_SCOPE_RECEIVING",
+      "source_product": "Admitted oriented GX --rY--> GY derivation",
+      "independent_predicate": "The supplied D-membership predicate, not a physical/authority claim.",
+      "transition": {
+        "before": "GX",
+        "operation": "rY",
+        "after": "GY"
+      },
+      "comparison": {
+        "question": "D-membership",
+        "historical_record": {
+          "scope": "GX",
+          "answer": true,
+          "valid_at_its_stated_scope": true
+        },
+        "current_request": {
+          "scope": "GY",
+          "answer": false
+        },
+        "unchanged_value_reuse": false,
+        "historical_record_erased": false,
+        "authority": "UNTRIGGERED_NO_ACTION_PERMISSION_CLAIM",
+        "execution": "This S receiving comparison was computed from retained formal source values; no external or native action executed."
+      },
+      "output": "Keep the source-state certificate attached to GX; it does not answer D-membership at the supplied successor GY."
+    },
+    "changed_consequence": "Keep the source-state certificate attached to GX; it does not answer D-membership at the supplied successor GY.",
+    "independent_premises": [
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "cheap_alternative": "Read the exact source/result IDs and two predicate values; no graph engine or archival platform is needed.",
+    "resource_consequences": "A few retained table cells, scope labels or dependency links suffice. Reuse checks incur lookup/recording work; no empirical runtime, memory or lifecycle benefit is inferred.",
+    "evidence_ceiling": [
+      "Bounded formal receiving on already supplied source values.",
+      "No real historical event, empirical truth, general update completeness, automatic execution or authority.",
+      "Shared OP/graph constructions remain one genealogy, not multiple independent discoveries."
+    ],
+    "genealogy": "The named unchanged OP/graph construction is shared across receiving destinations. This is not another empirical trial or scientific discovery.",
+    "full_dossier": "corrections/qf01_residual/currentness/directional-deltas.json",
+    "source_receipts": "corrections/qf01_residual/currentness/source-receipts.json",
+    "actual_receiving": "corrections/qf01_residual/currentness/receiving-results.json",
+    "author_role": "S author scientific correction; independent terminal acceptance remains separate."
+  },
+  {
+    "id": "V3-AR08-K008",
+    "source": "A2:GTS-02",
+    "target": "A1:AR-08",
+    "status": "material",
+    "kind": "SCOPED_NATIVE_PARTIAL_RECEIVING",
+    "finding": "IMKE-S-V2-QF01-R",
+    "actual_source_product": {
+      "source": "GTS-02",
+      "operation": "Receive the existing two matches and inspect rZ after rY: GX enables rZ, GY does not.",
+      "native_residual_check": {
+        "rY_at_GX": "GY",
+        "rZ_at_GX_enabled": true,
+        "rZ_at_GY_enabled": false
+      },
+      "factorization": {
+        "H": [
+          "GX",
+          "GY"
+        ],
+        "pi": {
+          "GX": true,
+          "GY": true
+        },
+        "q": {
+          "GX": true,
+          "GY": false
+        },
+        "factors": false,
+        "lost_pairs": [
+          {
+            "left": "GX",
+            "right": "GY",
+            "representation": true,
+            "left_answer": true,
+            "right_answer": false
+          }
+        ]
+      }
+    },
+    "carrier": {
+      "rY_at_GX_result": "GY",
+      "rZ_enabled_before": true,
+      "rZ_enabled_after": false,
+      "shared_deleted_edge": [
+        "m",
+        "host",
+        "x"
+      ]
+    },
+    "interpretation_mapping": "Identity on the native object/state IDs and supplied predicate/question meanings; the before/after relation is only the explicit formal update or version change recorded in the source. No unobserved real-world event is introduced.",
+    "receiving_operation": "Receive rZ enabled at GX and disabled after rY yields GY. Preserve the old applicability certificate as a fact about GX; reject its reuse as a current enabled-match certificate at GY. Formal enabledness is distinct from external action authority.",
+    "actual_receiving_output": {
+      "receiving_kind": "RESIDUAL_APPLICABILITY_RECEIVING",
+      "transition": {
+        "before": "GX",
+        "operation": "rY",
+        "after": "GY"
+      },
+      "comparison": {
+        "question": "rZ enabled",
+        "historical_record": {
+          "scope": "GX",
+          "answer": true,
+          "valid_at_its_stated_scope": true
+        },
+        "current_request": {
+          "scope": "GY",
+          "answer": false
+        },
+        "unchanged_value_reuse": false,
+        "historical_record_erased": false,
+        "authority": "UNTRIGGERED_NO_ACTION_PERMISSION_CLAIM",
+        "execution": "This S receiving comparison was computed from retained formal source values; no external or native action executed."
+      },
+      "output": "A historical rZ match certificate at GX is not current enabledness after the interfering rY step."
+    },
+    "changed_consequence": "A historical rZ match certificate at GX is not current enabledness after the interfering rY step.",
+    "independent_premises": [
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "cheap_alternative": "Check the single consumed host(m,x) edge or read the two retained residual-check values.",
+    "resource_consequences": "A few retained table cells, scope labels or dependency links suffice. Reuse checks incur lookup/recording work; no empirical runtime, memory or lifecycle benefit is inferred.",
+    "evidence_ceiling": [
+      "Bounded formal receiving on already supplied source values.",
+      "No real historical event, empirical truth, general update completeness, automatic execution or authority.",
+      "Shared OP/graph constructions remain one genealogy, not multiple independent discoveries."
+    ],
+    "genealogy": "The named unchanged OP/graph construction is shared across receiving destinations. This is not another empirical trial or scientific discovery.",
+    "full_dossier": "corrections/qf01_residual/currentness/directional-deltas.json",
+    "source_receipts": "corrections/qf01_residual/currentness/source-receipts.json",
+    "actual_receiving": "corrections/qf01_residual/currentness/receiving-results.json",
+    "author_role": "S author scientific correction; independent terminal acceptance remains separate."
+  },
+  {
+    "id": "V3-AR08-K009",
+    "source": "A2:GTS-03",
+    "target": "A1:AR-08",
+    "status": "material",
+    "kind": "SCOPED_NATIVE_PARTIAL_RECEIVING",
+    "finding": "IMKE-S-V2-QF01-R",
+    "actual_source_product": {
+      "source": "GTS-03",
+      "operation": "Receive the distinct irreducible endpoints GY/GZ; test exact endpoint-host answer under HasHost.",
+      "factorization": {
+        "H": [
+          "GY",
+          "GZ"
+        ],
+        "pi": {
+          "GY": true,
+          "GZ": true
+        },
+        "q": {
+          "GY": "y",
+          "GZ": "z"
+        },
+        "factors": false,
+        "lost_pairs": [
+          {
+            "left": "GY",
+            "right": "GZ",
+            "representation": true,
+            "left_answer": "y",
+            "right_answer": "z"
+          }
+        ]
+      },
+      "retained_endpoint_refinement": {
+        "H": [
+          "GY",
+          "GZ"
+        ],
+        "pi": {
+          "GY": true,
+          "GZ": false
+        },
+        "q": {
+          "GY": "y",
+          "GZ": "z"
+        },
+        "factors": true,
+        "lost_pairs": []
+      }
+    },
+    "carrier": {
+      "source": "GX",
+      "endpoints": [
+        "GY",
+        "GZ"
+      ],
+      "supplied_nonjoinability_scope": "The declared two ground rules; both endpoints irreducible with differently typed host endpoints."
+    },
+    "interpretation_mapping": "Identity on the native object/state IDs and supplied predicate/question meanings; the before/after relation is only the explicit formal update or version change recorded in the source. No unobserved real-world event is introduced.",
+    "receiving_operation": "Receive the two actual irreducible fork endpoints GY/GZ and the fixed host dictionary. After the supplied fork, the historical HostX answer is false at every retained successor, while current HostY remains unknown until branch identity is supplied. Do not fabricate a chosen current endpoint.",
+    "actual_receiving_output": {
+      "receiving_kind": "PARTIAL_CURRENT_STATE_FAMILY",
+      "historical_scope": "GX",
+      "historical_HostX": true,
+      "received_current_state_family": [
+        "GY",
+        "GZ"
+      ],
+      "post_HostX_values": {
+        "GY": false,
+        "GZ": false
+      },
+      "post_HostY_values": {
+        "GY": true,
+        "GZ": false
+      },
+      "current_HostX": "FALSE",
+      "current_HostY": "UNKNOWN",
+      "chosen_branch": null,
+      "historical_record_erased": false,
+      "output": "Reject old HostX reuse under every received endpoint, while preserving uncertainty about HostY. No branch is invented."
+    },
+    "changed_consequence": "Reject old HostX reuse under every received endpoint, while preserving uncertainty about HostY. No branch is invented.",
+    "independent_premises": [
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "cheap_alternative": "Read the two endpoint rows; no joinability rerun or external observation.",
+    "resource_consequences": "A few retained table cells, scope labels or dependency links suffice. Reuse checks incur lookup/recording work; no empirical runtime, memory or lifecycle benefit is inferred.",
+    "evidence_ceiling": [
+      "Bounded formal receiving on already supplied source values.",
+      "No real historical event, empirical truth, general update completeness, automatic execution or authority.",
+      "Shared OP/graph constructions remain one genealogy, not multiple independent discoveries."
+    ],
+    "genealogy": "The named unchanged OP/graph construction is shared across receiving destinations. This is not another empirical trial or scientific discovery.",
+    "full_dossier": "corrections/qf01_residual/currentness/directional-deltas.json",
+    "source_receipts": "corrections/qf01_residual/currentness/source-receipts.json",
+    "actual_receiving": "corrections/qf01_residual/currentness/receiving-results.json",
+    "author_role": "S author scientific correction; independent terminal acceptance remains separate."
+  },
+  {
+    "id": "V3-AR08-K010",
+    "source": "A2:GTS-04",
+    "target": "A1:AR-08",
+    "status": "material",
+    "kind": "SCOPED_NATIVE_PARTIAL_RECEIVING",
+    "finding": "IMKE-S-V2-QF01-R",
+    "actual_source_product": {
+      "source": "GTS-04",
+      "operation": "Receive closure-failure witness GX→GY for D={GX}; test domain membership under HasHost.",
+      "selected_domain": [
+        "GX"
+      ],
+      "closure_failure": {
+        "source": "GX",
+        "target": "GY",
+        "source_in_D": true,
+        "target_in_D": false
+      },
+      "factorization": {
+        "H": [
+          "GX",
+          "GY"
+        ],
+        "pi": {
+          "GX": true,
+          "GY": true
+        },
+        "q": {
+          "GX": true,
+          "GY": false
+        },
+        "factors": false,
+        "lost_pairs": [
+          {
+            "left": "GX",
+            "right": "GY",
+            "representation": true,
+            "left_answer": true,
+            "right_answer": false
+          }
+        ]
+      },
+      "retained_domain_refinement": {
+        "H": [
+          "GX",
+          "GY"
+        ],
+        "pi": {
+          "GX": true,
+          "GY": false
+        },
+        "q": {
+          "GX": true,
+          "GY": false
+        },
+        "factors": true,
+        "lost_pairs": []
+      }
+    },
+    "carrier": {
+      "step": [
+        "GX",
+        "GY"
+      ],
+      "D": [
+        "GX"
+      ],
+      "GX_in_D": true,
+      "GY_in_D": false
+    },
+    "interpretation_mapping": "Identity on the native object/state IDs and supplied predicate/question meanings; the before/after relation is only the explicit formal update or version change recorded in the source. No unobserved real-world event is introduced.",
+    "receiving_operation": "Receive the explicit D={GX} and closure-failure witness GX→GY. A correct historical membership record cannot establish current membership at GY; the receiver retains the old proof and records failure of the current domain premise.",
+    "actual_receiving_output": {
+      "receiving_kind": "DOMAIN_PREMISE_CURRENTNESS",
+      "selected_domain": [
+        "GX"
+      ],
+      "transition": {
+        "before": "GX",
+        "operation": "rY",
+        "after": "GY"
+      },
+      "comparison": {
+        "question": "membership in restricted D",
+        "historical_record": {
+          "scope": "GX",
+          "answer": true,
+          "valid_at_its_stated_scope": true
+        },
+        "current_request": {
+          "scope": "GY",
+          "answer": false
+        },
+        "unchanged_value_reuse": false,
+        "historical_record_erased": false,
+        "authority": "UNTRIGGERED_NO_ACTION_PERMISSION_CLAIM",
+        "execution": "This S receiving comparison was computed from retained formal source values; no external or native action executed."
+      },
+      "output": "Retain the historical input-domain membership fact; reject its transfer as a current domain premise."
+    },
+    "changed_consequence": "Retain the historical input-domain membership fact; reject its transfer as a current domain premise.",
+    "independent_premises": [
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "cheap_alternative": "A two-ID membership comparison; no confluence prover.",
+    "resource_consequences": "A few retained table cells, scope labels or dependency links suffice. Reuse checks incur lookup/recording work; no empirical runtime, memory or lifecycle benefit is inferred.",
+    "evidence_ceiling": [
+      "Bounded formal receiving on already supplied source values.",
+      "No real historical event, empirical truth, general update completeness, automatic execution or authority.",
+      "Shared OP/graph constructions remain one genealogy, not multiple independent discoveries."
+    ],
+    "genealogy": "The named unchanged OP/graph construction is shared across receiving destinations. This is not another empirical trial or scientific discovery.",
+    "full_dossier": "corrections/qf01_residual/currentness/directional-deltas.json",
+    "source_receipts": "corrections/qf01_residual/currentness/source-receipts.json",
+    "actual_receiving": "corrections/qf01_residual/currentness/receiving-results.json",
+    "author_role": "S author scientific correction; independent terminal acceptance remains separate."
+  },
+  {
+    "id": "V3-AR08-K011",
+    "source": "A2:GTS-05",
+    "target": "A1:AR-08",
+    "status": "material",
+    "kind": "SCOPED_NATIVE_PARTIAL_RECEIVING",
+    "finding": "IMKE-S-V2-QF01-R",
+    "actual_source_product": {
+      "source": "GTS-05",
+      "operation": "Receive the hard-admissible state carrier/flag; test the existing ScoreZero goal.",
+      "factorization": {
+        "H": [
+          "XX",
+          "XY",
+          "YX",
+          "YY"
+        ],
+        "pi": {
+          "XX": true,
+          "XY": true,
+          "YX": true,
+          "YY": true
+        },
+        "q": {
+          "XX": false,
+          "XY": false,
+          "YX": false,
+          "YY": true
+        },
+        "factors": false,
+        "lost_pairs": [
+          {
+            "left": "XX",
+            "right": "YY",
+            "representation": true,
+            "left_answer": false,
+            "right_answer": true
+          },
+          {
+            "left": "XY",
+            "right": "YY",
+            "representation": true,
+            "left_answer": false,
+            "right_answer": true
+          },
+          {
+            "left": "YX",
+            "right": "YY",
+            "representation": true,
+            "left_answer": false,
+            "right_answer": true
+          }
+        ]
+      },
+      "boundary": "The hard-validity abstraction does not preserve the soft goal. It remains a correct hard-validity answer."
+    },
+    "carrier": {
+      "H": [
+        "XX",
+        "XY",
+        "YX",
+        "YY"
+      ],
+      "HardValid": {
+        "XX": true,
+        "XY": true,
+        "YX": true,
+        "YY": true
+      }
+    },
+    "interpretation_mapping": "Identity on the native object/state IDs and supplied predicate/question meanings; the before/after relation is only the explicit formal update or version change recorded in the source. No unobserved real-world event is introduced.",
+    "receiving_operation": "Receive the actual hard-valid carrier and the supplied legal XX→YX move. HardValid remains true on the supplied successor, so the explicit current factual-use check succeeds. That success does not preserve the soft score (2→3), prove progress, or create authority.",
+    "actual_receiving_output": {
+      "receiving_kind": "SUCCESSFUL_CURRENT_CONDITION_REUSE",
+      "transition": {
+        "before": "XX",
+        "operation": [
+          "a",
+          "Y"
+        ],
+        "after": "YX"
+      },
+      "comparison": {
+        "question": "HardValid",
+        "historical_record": {
+          "scope": "XX",
+          "answer": true,
+          "valid_at_its_stated_scope": true
+        },
+        "current_request": {
+          "scope": "YX",
+          "answer": true
+        },
+        "unchanged_value_reuse": true,
+        "historical_record_erased": false,
+        "authority": "UNTRIGGERED_NO_ACTION_PERMISSION_CLAIM",
+        "execution": "This S receiving comparison was computed from retained formal source values; no external or native action executed."
+      },
+      "received_move_hard_valid": true,
+      "soft_scores": {
+        "before": 2,
+        "after": 3
+      },
+      "output": "The current hard-condition check succeeds after the actual formal move; that preserved fact does not preserve the soft score or establish progress/authority."
+    },
+    "changed_consequence": "The current hard-condition check succeeds after the actual formal move; that preserved fact does not preserve the soft score or establish progress/authority.",
+    "independent_premises": [
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "cheap_alternative": "Read the received move/hard-validity row and the two state records; no repair search or score recomputation.",
+    "resource_consequences": "A few retained table cells, scope labels or dependency links suffice. Reuse checks incur lookup/recording work; no empirical runtime, memory or lifecycle benefit is inferred.",
+    "evidence_ceiling": [
+      "Bounded formal receiving on already supplied source values.",
+      "No real historical event, empirical truth, general update completeness, automatic execution or authority.",
+      "Shared OP/graph constructions remain one genealogy, not multiple independent discoveries."
+    ],
+    "genealogy": "The named unchanged OP/graph construction is shared across receiving destinations. This is not another empirical trial or scientific discovery.",
+    "full_dossier": "corrections/qf01_residual/currentness/directional-deltas.json",
+    "source_receipts": "corrections/qf01_residual/currentness/source-receipts.json",
+    "actual_receiving": "corrections/qf01_residual/currentness/receiving-results.json",
+    "author_role": "S author scientific correction; independent terminal acceptance remains separate."
+  },
+  {
+    "id": "V3-AR08-K012",
+    "source": "A2:MDE-01",
+    "target": "A1:AR-08",
+    "status": "material",
+    "kind": "SCOPED_NATIVE_PARTIAL_RECEIVING",
+    "finding": "IMKE-S-V2-QF01-R",
+    "actual_source_product": {
+      "source_role": "Declared task/purpose, not the independently supplied update",
+      "questions": {
+        "first_coordinate": {
+          "0,0": 0,
+          "0,1": 0,
+          "0,2": 0,
+          "1,0": 1,
+          "1,1": 1,
+          "1,2": 1,
+          "2,0": 2,
+          "2,1": 2,
+          "2,2": 2
+        },
+        "complement": {
+          "0,0": 0,
+          "0,1": 1,
+          "0,2": 2,
+          "1,0": 0,
+          "1,1": 1,
+          "1,2": 2,
+          "2,0": 0,
+          "2,1": 1,
+          "2,2": 2
+        }
+      }
+    },
+    "carrier": {
+      "description": "The explicit purposes are first-field observation versus complement recovery in CASE-MDE-01, and two independent workers with exact fault localization in EX-C04; the actual view/model values are supplied.",
+      "source_native_branch": "The explicit purposes are first-field observation versus complement recovery in CASE-MDE-01, and two independent workers with exact fault localization in EX-C04; the actual view/model values are supplied.",
+      "construction_ids": [
+        "OP08",
+        "OP12"
+      ],
+      "classification": "ACTUAL_SCOPED_PARTIAL_OPERATION"
+    },
+    "interpretation_mapping": "Identity on the native object/state IDs and supplied predicate/question meanings; the before/after relation is only the explicit formal update or version change recorded in the source. No unobserved real-world event is introduced.",
+    "receiving_operation": "Receive the actual first-coordinate and complement purposes as the present protected questions. On the independently supplied native bad_put update (1,2)→(1,0), the first-coordinate question permits unchanged answer reuse while the complement question rejects it. The purpose producer need not supply the update itself; its question changes the receiver consequence.",
+    "actual_receiving_output": {
+      "receiving_kind": "PROTECTED_QUESTION_INPUT_TO_CURRENTNESS",
+      "source_product": {
+        "first_coordinate_question": "q_first(a,b)=a",
+        "complement_question": "q_complement(a,b)=b"
+      },
+      "independently_supplied_update": {
+        "before": [
+          1,
+          2
+        ],
+        "operation": "bad_put(get(s),s)",
+        "after": [
+          1,
+          0
+        ]
+      },
+      "question_selected_results": {
+        "first_coordinate": {
+          "historical_answer": 1,
+          "current_answer": 1,
+          "unchanged_reuse": true
+        },
+        "complement": {
+          "historical_answer": 2,
+          "current_answer": 0,
+          "unchanged_reuse": false
+        }
+      },
+      "output": "The source purpose selects the actual protected question and changes the current-use verdict on the same independently supplied update. It need not itself produce the update; sharing OP08 genealogy adds no independent observation or discovery."
+    },
+    "changed_consequence": "The source purpose selects the actual protected question and changes the current-use verdict on the same independently supplied update. It need not itself produce the update; sharing OP08 genealogy adds no independent observation or discovery.",
+    "independent_premises": [
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "cheap_alternative": "Name the protected coordinate and compare the two retained tuples; no abstraction framework is necessary.",
+    "resource_consequences": "A few retained table cells, scope labels or dependency links suffice. Reuse checks incur lookup/recording work; no empirical runtime, memory or lifecycle benefit is inferred.",
+    "evidence_ceiling": [
+      "Bounded formal receiving on already supplied source values.",
+      "No real historical event, empirical truth, general update completeness, automatic execution or authority.",
+      "Shared OP/graph constructions remain one genealogy, not multiple independent discoveries."
+    ],
+    "genealogy": "The named unchanged OP/graph construction is shared across receiving destinations. This is not another empirical trial or scientific discovery.",
+    "full_dossier": "corrections/qf01_residual/currentness/directional-deltas.json",
+    "source_receipts": "corrections/qf01_residual/currentness/source-receipts.json",
+    "actual_receiving": "corrections/qf01_residual/currentness/receiving-results.json",
+    "author_role": "S author scientific correction; independent terminal acceptance remains separate."
+  },
+  {
+    "id": "V3-AR08-K013",
+    "source": "A2:MDE-02",
+    "target": "A1:AR-08",
+    "status": "material",
+    "kind": "SCOPED_NATIVE_PARTIAL_RECEIVING",
+    "finding": "IMKE-S-V2-QF01-R",
+    "actual_source_product": {
+      "name": "Migration output received with its actual answer decoder",
+      "receiving": {
+        "domain": [
+          "p1",
+          "p2"
+        ],
+        "pi": {
+          "p1": {
+            "id": "p1",
+            "display_name": "Ada"
+          },
+          "p2": {
+            "id": "p2",
+            "display_name": "Lin"
+          }
+        },
+        "q": {
+          "p1": "ADA",
+          "p2": "LIN"
+        },
+        "fibers": [
+          [
+            "p1"
+          ],
+          [
+            "p2"
+          ]
+        ],
+        "factorable": true,
+        "lost_pairs": [],
+        "lost_pair_count": 0,
+        "decoder_on_image": [
+          {
+            "representation": {
+              "id": "p1",
+              "display_name": "Ada"
+            },
+            "answer": "ADA"
+          },
+          {
+            "representation": {
+              "id": "p2",
+              "display_name": "Lin"
+            },
+            "answer": "LIN"
+          }
+        ]
+      },
+      "new_decoder_values": {
+        "p1": "ADA",
+        "p2": "LIN"
+      },
+      "old_renderer_on_new_objects": {
+        "p1": "UNDEFINED: missing name",
+        "p2": "UNDEFINED: missing name"
+      },
+      "affected_dependencies": [
+        "models",
+        "renderer",
+        "snapshot"
+      ],
+      "conditional_unaffected_dependencies": [
+        "billing"
+      ],
+      "consequence": "The migrated representation admits the exact uppercase-name decoder, yielding ADA/LIN. The old renderer is undefined on both new rows; existence of a decoder does not make the old consumer valid.",
+      "limit": "Undefined old expressions are not passed to the total-map theorem. This is actual field/renderer semantics, not merely distinct ID preservation. Dependency completeness remains stipulated."
+    },
+    "carrier": {
+      "description": "The actual transformation name->display_name preserves Ada/Lin, and the new renderer returns ADA/LIN; the unchanged old renderer fails on the new records.",
+      "source_native_branch": "The actual transformation name->display_name preserves Ada/Lin, and the new renderer returns ADA/LIN; the unchanged old renderer fails on the new records.",
+      "construction_ids": [
+        "OP09"
+      ],
+      "classification": "ACTUAL_SCOPED_PARTIAL_OPERATION"
+    },
+    "interpretation_mapping": "Identity on the native object/state IDs and supplied predicate/question meanings; the before/after relation is only the explicit formal update or version change recorded in the source. No unobserved real-world event is introduced.",
+    "receiving_operation": "Receive T and the actual old/new query interpretation. The mathematical answer survives, but the old expression is undefined on both new records; the current interpreter must use display_name.",
+    "actual_receiving_output": {
+      "receiving_kind": "RECONCILE_PERFORMED_TRANSFORMATION_INTERPRETATION",
+      "rows": {
+        "p1": {
+          "historical_question_answer": "ADA",
+          "new_question_answer": "ADA",
+          "intended_answer_preserved": true,
+          "old_expression_current_result": "UNDEFINED: missing name",
+          "old_expression_currently_defined": false,
+          "new_expression_currently_defined": true
+        },
+        "p2": {
+          "historical_question_answer": "LIN",
+          "new_question_answer": "LIN",
+          "intended_answer_preserved": true,
+          "old_expression_current_result": "UNDEFINED: missing name",
+          "old_expression_currently_defined": false,
+          "new_expression_currently_defined": true
+        }
+      },
+      "historical_expression_scope": "old name field",
+      "current_expression_scope": "new display_name field",
+      "intended_question": "uppercase person name",
+      "output": "Preservation of the named answer and current execution of the old renderer have different results. Use the supplied new decoder for current rows."
+    },
+    "changed_consequence": "Preservation of the named answer and current execution of the old renderer have different results. Use the supplied new decoder for current rows.",
+    "independent_premises": [
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "cheap_alternative": "A direct renderer field edit and two-row check.",
+    "resource_consequences": "A few retained table cells, scope labels or dependency links suffice. Reuse checks incur lookup/recording work; no empirical runtime, memory or lifecycle benefit is inferred.",
+    "evidence_ceiling": [
+      "Bounded formal receiving on already supplied source values.",
+      "No real historical event, empirical truth, general update completeness, automatic execution or authority.",
+      "Shared OP/graph constructions remain one genealogy, not multiple independent discoveries."
+    ],
+    "genealogy": "The named unchanged OP/graph construction is shared across receiving destinations. This is not another empirical trial or scientific discovery.",
+    "full_dossier": "corrections/qf01_residual/currentness/directional-deltas.json",
+    "source_receipts": "corrections/qf01_residual/currentness/source-receipts.json",
+    "actual_receiving": "corrections/qf01_residual/currentness/receiving-results.json",
+    "author_role": "S author scientific correction; independent terminal acceptance remains separate."
+  },
+  {
+    "id": "V3-AR08-K014",
+    "source": "A2:MDE-03",
+    "target": "A1:AR-08",
+    "status": "material",
+    "kind": "SCOPED_NATIVE_PARTIAL_RECEIVING",
+    "finding": "IMKE-S-V2-QF01-R",
+    "actual_source_product": {
+      "name": "Existing lawful view received against two different questions",
+      "first_field": {
+        "domain": [
+          "0,0",
+          "0,1",
+          "0,2",
+          "1,0",
+          "1,1",
+          "1,2",
+          "2,0",
+          "2,1",
+          "2,2"
+        ],
+        "pi": {
+          "0,0": 0,
+          "0,1": 0,
+          "0,2": 0,
+          "1,0": 1,
+          "1,1": 1,
+          "1,2": 1,
+          "2,0": 2,
+          "2,1": 2,
+          "2,2": 2
+        },
+        "q": {
+          "0,0": 0,
+          "0,1": 0,
+          "0,2": 0,
+          "1,0": 1,
+          "1,1": 1,
+          "1,2": 1,
+          "2,0": 2,
+          "2,1": 2,
+          "2,2": 2
+        },
+        "fibers": [
+          [
+            "0,0",
+            "0,1",
+            "0,2"
+          ],
+          [
+            "1,0",
+            "1,1",
+            "1,2"
+          ],
+          [
+            "2,0",
+            "2,1",
+            "2,2"
+          ]
+        ],
+        "factorable": true,
+        "lost_pairs": [],
+        "lost_pair_count": 0,
+        "decoder_on_image": [
+          {
+            "representation": 0,
+            "answer": 0
+          },
+          {
+            "representation": 1,
+            "answer": 1
+          },
+          {
+            "representation": 2,
+            "answer": 2
+          }
+        ]
+      },
+      "complement_field": {
+        "domain": [
+          "0,0",
+          "0,1",
+          "0,2",
+          "1,0",
+          "1,1",
+          "1,2",
+          "2,0",
+          "2,1",
+          "2,2"
+        ],
+        "pi": {
+          "0,0": 0,
+          "0,1": 0,
+          "0,2": 0,
+          "1,0": 1,
+          "1,1": 1,
+          "1,2": 1,
+          "2,0": 2,
+          "2,1": 2,
+          "2,2": 2
+        },
+        "q": {
+          "0,0": 0,
+          "0,1": 1,
+          "0,2": 2,
+          "1,0": 0,
+          "1,1": 1,
+          "1,2": 2,
+          "2,0": 0,
+          "2,1": 1,
+          "2,2": 2
+        },
+        "fibers": [
+          [
+            "0,0",
+            "0,1",
+            "0,2"
+          ],
+          [
+            "1,0",
+            "1,1",
+            "1,2"
+          ],
+          [
+            "2,0",
+            "2,1",
+            "2,2"
+          ]
+        ],
+        "factorable": false,
+        "lost_pairs": [
+          [
+            "0,0",
+            "0,1"
+          ],
+          [
+            "0,0",
+            "0,2"
+          ],
+          [
+            "0,1",
+            "0,2"
+          ],
+          [
+            "1,0",
+            "1,1"
+          ],
+          [
+            "1,0",
+            "1,2"
+          ],
+          [
+            "1,1",
+            "1,2"
+          ],
+          [
+            "2,0",
+            "2,1"
+          ],
+          [
+            "2,0",
+            "2,2"
+          ],
+          [
+            "2,1",
+            "2,2"
+          ]
+        ],
+        "lost_pair_count": 9
+      },
+      "native_bad_put_witness": {
+        "input": [
+          1,
+          2
+        ],
+        "bad_put": [
+          1,
+          0
+        ]
+      },
+      "consequence": "The first-field view suffices for the first-field task but loses the complement; the existing bad_put witness (1,2)->(1,0) is exactly a lost pair for the second-field question.",
+      "limit": "No old lens-law suite is rerun. Factorization neither proves put laws nor establishes meters/seconds meaning."
+    },
+    "carrier": {
+      "description": "The existing lens has get(a,b)=a and retained complement b; the bad_put witness sends (1,2) to (1,0). Source law checks are preserved, not rerun.",
+      "source_native_branch": "The existing lens has get(a,b)=a and retained complement b; the bad_put witness sends (1,2) to (1,0). Source law checks are preserved, not rerun.",
+      "construction_ids": [
+        "OP08"
+      ],
+      "classification": "ACTUAL_SCOPED_PARTIAL_OPERATION"
+    },
+    "interpretation_mapping": "Identity on the native object/state IDs and supplied predicate/question meanings; the before/after relation is only the explicit formal update or version change recorded in the source. No unobserved real-world event is introduced.",
+    "receiving_operation": "Receive the literal update (1,2)→(1,0) and the already defined second-coordinate question. The old answer 2 remains valid for the input; current answer 0 refutes unchanged reuse. First-coordinate value 1 is preserved, showing that currentness is question-relative.",
+    "actual_receiving_output": {
+      "receiving_kind": "UPDATED_TUPLE_CURRENTNESS",
+      "transition": {
+        "before": [
+          1,
+          2
+        ],
+        "operation": "bad_put(get(s),s)",
+        "after": [
+          1,
+          0
+        ]
+      },
+      "question_comparisons": {
+        "first_coordinate": {
+          "question": "first coordinate",
+          "historical_record": {
+            "scope": [
+              1,
+              2
+            ],
+            "answer": 1,
+            "valid_at_its_stated_scope": true
+          },
+          "current_request": {
+            "scope": [
+              1,
+              0
+            ],
+            "answer": 1
+          },
+          "unchanged_value_reuse": true,
+          "historical_record_erased": false,
+          "authority": "UNTRIGGERED_NO_ACTION_PERMISSION_CLAIM",
+          "execution": "This S receiving comparison was computed from retained formal source values; no external or native action executed."
+        },
+        "complement": {
+          "question": "second coordinate",
+          "historical_record": {
+            "scope": [
+              1,
+              2
+            ],
+            "answer": 2,
+            "valid_at_its_stated_scope": true
+          },
+          "current_request": {
+            "scope": [
+              1,
+              0
+            ],
+            "answer": 0
+          },
+          "unchanged_value_reuse": false,
+          "historical_record_erased": false,
+          "authority": "UNTRIGGERED_NO_ACTION_PERMISSION_CLAIM",
+          "execution": "This S receiving comparison was computed from retained formal source values; no external or native action executed."
+        }
+      },
+      "output": "Same first-coordinate value permits that bounded reuse; the complementary answer changes. A single update therefore has different current-use consequences by question."
+    },
+    "changed_consequence": "Same first-coordinate value permits that bounded reuse; the complementary answer changes. A single update therefore has different current-use consequences by question.",
+    "independent_premises": [
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "cheap_alternative": "Read the two tuples and named coordinate; no lens engine or repeated law suite.",
+    "resource_consequences": "A few retained table cells, scope labels or dependency links suffice. Reuse checks incur lookup/recording work; no empirical runtime, memory or lifecycle benefit is inferred.",
+    "evidence_ceiling": [
+      "Bounded formal receiving on already supplied source values.",
+      "No real historical event, empirical truth, general update completeness, automatic execution or authority.",
+      "Shared OP/graph constructions remain one genealogy, not multiple independent discoveries."
+    ],
+    "genealogy": "The named unchanged OP/graph construction is shared across receiving destinations. This is not another empirical trial or scientific discovery.",
+    "full_dossier": "corrections/qf01_residual/currentness/directional-deltas.json",
+    "source_receipts": "corrections/qf01_residual/currentness/source-receipts.json",
+    "actual_receiving": "corrections/qf01_residual/currentness/receiving-results.json",
+    "author_role": "S author scientific correction; independent terminal acceptance remains separate."
+  },
+  {
+    "id": "V3-AR08-K015",
+    "source": "A2:MDE-07",
+    "target": "A1:AR-08",
+    "status": "material",
+    "kind": "SCOPED_NATIVE_PARTIAL_RECEIVING",
+    "finding": "IMKE-S-V2-QF01-R",
+    "actual_source_product": {
+      "name": "Migration output received with its actual answer decoder",
+      "receiving": {
+        "domain": [
+          "p1",
+          "p2"
+        ],
+        "pi": {
+          "p1": {
+            "id": "p1",
+            "display_name": "Ada"
+          },
+          "p2": {
+            "id": "p2",
+            "display_name": "Lin"
+          }
+        },
+        "q": {
+          "p1": "ADA",
+          "p2": "LIN"
+        },
+        "fibers": [
+          [
+            "p1"
+          ],
+          [
+            "p2"
+          ]
+        ],
+        "factorable": true,
+        "lost_pairs": [],
+        "lost_pair_count": 0,
+        "decoder_on_image": [
+          {
+            "representation": {
+              "id": "p1",
+              "display_name": "Ada"
+            },
+            "answer": "ADA"
+          },
+          {
+            "representation": {
+              "id": "p2",
+              "display_name": "Lin"
+            },
+            "answer": "LIN"
+          }
+        ]
+      },
+      "new_decoder_values": {
+        "p1": "ADA",
+        "p2": "LIN"
+      },
+      "old_renderer_on_new_objects": {
+        "p1": "UNDEFINED: missing name",
+        "p2": "UNDEFINED: missing name"
+      },
+      "affected_dependencies": [
+        "models",
+        "renderer",
+        "snapshot"
+      ],
+      "conditional_unaffected_dependencies": [
+        "billing"
+      ],
+      "consequence": "The migrated representation admits the exact uppercase-name decoder, yielding ADA/LIN. The old renderer is undefined on both new rows; existence of a decoder does not make the old consumer valid.",
+      "limit": "Undefined old expressions are not passed to the total-map theorem. This is actual field/renderer semantics, not merely distinct ID preservation. Dependency completeness remains stipulated."
+    },
+    "carrier": {
+      "description": "This property is bounded translator validation, not ontology learning. Its existing CASE-MDE-03 receipt contains actual migration rows, old/new expected render observations, the missing-name failure and coverage; CASE-MDE-01 supplies the actual bad_put complement witness.",
+      "source_native_branch": "This property is bounded translator validation, not ontology learning. Its existing CASE-MDE-03 receipt contains actual migration rows, old/new expected render observations, the missing-name failure and coverage; CASE-MDE-01 supplies the actual bad_put complement witness.",
+      "construction_ids": [
+        "OP09",
+        "OP08"
+      ],
+      "classification": "ACTUAL_SCOPED_PARTIAL_OPERATION"
+    },
+    "interpretation_mapping": "Identity on the native object/state IDs and supplied predicate/question meanings; the before/after relation is only the explicit formal update or version change recorded in the source. No unobserved real-world event is introduced.",
+    "receiving_operation": "Receive the actual two-record validation scope, repaired outputs ADA/LIN and adverse old-renderer result. Preserve old successful observations for old-schema rows; they do not validate the same expression on migrated rows.",
+    "actual_receiving_output": {
+      "receiving_kind": "RECONCILE_PERFORMED_VALIDATION_SCOPE",
+      "received_test_ids": [
+        "p1",
+        "p2"
+      ],
+      "rows": {
+        "p1": {
+          "historical_question_answer": "ADA",
+          "new_question_answer": "ADA",
+          "intended_answer_preserved": true,
+          "old_expression_current_result": "UNDEFINED: missing name",
+          "old_expression_currently_defined": false,
+          "new_expression_currently_defined": true
+        },
+        "p2": {
+          "historical_question_answer": "LIN",
+          "new_question_answer": "LIN",
+          "intended_answer_preserved": true,
+          "old_expression_current_result": "UNDEFINED: missing name",
+          "old_expression_currently_defined": false,
+          "new_expression_currently_defined": true
+        }
+      },
+      "coverage": "Exactly p1 and p2 at the supplied field meanings.",
+      "old_success_history_preserved": true,
+      "output": "The retained current failure receipt defeats transfer of the old-expression success claim; the two repaired observations support only their stated finite scope."
+    },
+    "changed_consequence": "The retained current failure receipt defeats transfer of the old-expression success claim; the two repaired observations support only their stated finite scope.",
+    "independent_premises": [
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "cheap_alternative": "Read the retained two paired observations and failure receipt; no new validation campaign.",
+    "resource_consequences": "A few retained table cells, scope labels or dependency links suffice. Reuse checks incur lookup/recording work; no empirical runtime, memory or lifecycle benefit is inferred.",
+    "evidence_ceiling": [
+      "Bounded formal receiving on already supplied source values.",
+      "No real historical event, empirical truth, general update completeness, automatic execution or authority.",
+      "Shared OP/graph constructions remain one genealogy, not multiple independent discoveries."
+    ],
+    "genealogy": "The named unchanged OP/graph construction is shared across receiving destinations. This is not another empirical trial or scientific discovery.",
+    "full_dossier": "corrections/qf01_residual/currentness/directional-deltas.json",
+    "source_receipts": "corrections/qf01_residual/currentness/source-receipts.json",
+    "actual_receiving": "corrections/qf01_residual/currentness/receiving-results.json",
+    "author_role": "S author scientific correction; independent terminal acceptance remains separate."
+  },
+  {
+    "id": "V3-AR08-RK001",
+    "source": "A1:AR-08",
+    "target": "A2:CMP-05",
+    "status": "material",
+    "kind": "SCOPED_NATIVE_PARTIAL_RECEIVING",
+    "finding": "IMKE-S-V2-QF01-R",
+    "actual_source_product": {
+      "records": [
+        {
+          "id": "r1",
+          "version": 1,
+          "snapshot": true,
+          "reversible": true,
+          "root": "old-success"
+        },
+        {
+          "id": "r2",
+          "version": 2,
+          "snapshot": true,
+          "reversible": true,
+          "root": "new-success"
+        },
+        {
+          "id": "r4",
+          "version": 2,
+          "snapshot": false,
+          "reversible": false,
+          "root": "non-snapshot"
+        },
+        {
+          "id": "r3",
+          "version": 2,
+          "snapshot": true,
+          "reversible": false,
+          "root": "current-failure"
+        },
+        {
+          "id": "r5",
+          "version": 2,
+          "snapshot": true,
+          "reversible": null,
+          "root": "unmeasured"
+        }
+      ]
+    },
+    "carrier": "The actual C01 evidence records and their literal id/version/root/reversible fields; these are authored model records, not measured observations.",
+    "interpretation_mapping": "Identity from each C01 record id/root to a premise-source node in CMP-05's native source/observation-identity ledger. Version 2 is the already supplied current question. No map to the A2 K1/u_abc nodes is invented.",
+    "receiving_operation": "Build a source-eligibility ledger for the existing current Snapshot⇒Reversible question. Keep r1/old-success in history but exclude it from the current confirmation premises; retain r2/r3/r4/r5 as current-scope records, with r5 unknown and therefore not a positive incidence. Record the true current counterexample r3 separately from the incomplete top-k sample.",
+    "actual_receiving_output": {
+      "source": "A1:AR-08",
+      "target": "A2:CMP-05",
+      "receiving_kind": "INDEPENDENT_CURRENT_PREMISE_ELIGIBILITY",
+      "identity_map": {
+        "r1": {
+          "premise_source_id": "old-success",
+          "version": 1,
+          "snapshot": true,
+          "reversible": true
+        },
+        "r2": {
+          "premise_source_id": "new-success",
+          "version": 2,
+          "snapshot": true,
+          "reversible": true
+        },
+        "r4": {
+          "premise_source_id": "non-snapshot",
+          "version": 2,
+          "snapshot": false,
+          "reversible": false
+        },
+        "r3": {
+          "premise_source_id": "current-failure",
+          "version": 2,
+          "snapshot": true,
+          "reversible": false
+        },
+        "r5": {
+          "premise_source_id": "unmeasured",
+          "version": 2,
+          "snapshot": true,
+          "reversible": null
+        }
+      },
+      "unfiltered_premise_ids": [
+        "r1",
+        "r2",
+        "r4",
+        "r3",
+        "r5"
+      ],
+      "current_scope_premise_ids": [
+        "r2",
+        "r4",
+        "r3",
+        "r5"
+      ],
+      "known_current_incidence_ids": [
+        "r2",
+        "r4",
+        "r3"
+      ],
+      "unknown_current_ids": [
+        "r5"
+      ],
+      "history_retained_ids": [
+        "r1"
+      ],
+      "current_positive_snapshot_roots": [
+        "new-success"
+      ],
+      "unfiltered_positive_snapshot_roots": [
+        "old-success",
+        "new-success"
+      ],
+      "current_counterexample_ids": [
+        "r3"
+      ],
+      "statistical_independence_from_distinct_root_names": "NOT_ESTABLISHED",
+      "new_empirical_observation_count": 0,
+      "output": "CMP-05 receives an additional current-source eligibility constraint: old-success remains historical and cannot be counted as present confirmation; the unknown record remains unknown. Its own K1/u_abc product was not returned as an A1 contribution."
+    },
+    "changed_consequence": "The unfiltered five-record premise population becomes four current-scope records, only three with known reversibility, while old-success remains historically available. The receiver may not count old-success as current corroboration or turn the unknown row into confirmation. This adds a current-scope constraint to the evidence ledger without manufacturing a new empirical root.",
+    "independent_premises": [
+      "Use C01's actual current-version question and literal field meanings.",
+      "CMP-05 still requires explicit inference dependencies to infer dependence of derived claims; distinct root labels do not establish statistical independence.",
+      "The existing C01 r3 counterexample and old/new statuses are authored evidence, not new measurements."
+    ],
+    "cheap_alternative": "A five-row premise ledger and version/unknown filter; no provenance platform or new source inquiry.",
+    "resource_consequences": "Five record inspections plus explicit history retention; no measured economic gain.",
+    "evidence_ceiling": [
+      "No A2 product is returned unchanged as an A1 contribution.",
+      "No independent empirical confirmation, completeness beyond C01, or scientific novelty claim."
+    ],
+    "genealogy": "S12-C01 supplies this A1 source product; the opposite CMP-05→AR-08 uses the distinct A2 OP14 K1/u_abc ledger.",
+    "full_dossier": "corrections/qf01_residual/currentness/directional-deltas.json",
+    "source_receipts": "corrections/qf01_residual/currentness/source-receipts.json",
+    "actual_receiving": "corrections/qf01_residual/currentness/receiving-results.json",
+    "author_role": "S author scientific correction; independent terminal acceptance remains separate."
+  }
+]

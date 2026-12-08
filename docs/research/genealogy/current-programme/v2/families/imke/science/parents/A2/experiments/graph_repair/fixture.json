@@ -1,0 +1,38 @@
+{
+  "schema": "A2-graph-repair-fixture-1",
+  "case_id": "CASE-GTS-V2-01",
+  "evidence_class": "AUTHORED_TYPED_FINITE_GRAPH_CONSTRUCTION_NOT_PUBLISHED_BENCHMARK_REPLICATION",
+  "node_types": {"X": "Class", "Y": "Class", "a": "Method", "b": "Method", "c": "Method"},
+  "classes": ["X", "Y"],
+  "methods": ["a", "b", "c"],
+  "dependencies": [["a", "b"], ["b", "a"], ["a", "c"], ["b", "c"]],
+  "initial_host": {"a": "X", "b": "X", "c": "Y"},
+  "fixed_host": {"c": "Y"},
+  "rule": {
+    "name": "moveMethod",
+    "L": "Distinct Class nodes old,new; Method m; host(m,old).",
+    "K": "All three nodes; no host edge.",
+    "R": "The same nodes; host(m,new).",
+    "negative_application_condition": "There is no fixedHost(m,k) edge for any Class k.",
+    "preserved": "Node identities, types, dependencies and all fixedHost edges.",
+    "hard_constraints": ["Every Method has exactly one host Class", "Every fixedHost(m,k) agrees with host(m,k)"]
+  },
+  "soft_objective": {
+    "w3": "For each ordered distinct Method pair (u,v) with the same host, count one violation if neither dependency direction exists.",
+    "w4": "For each directed dependency edge (u,v), count one violation if the hosts differ.",
+    "weights": {"w3": 1, "w4": 1},
+    "scope": "A declared method-only restriction of the paper's w3/w4 pattern semantics, with simple dependency edges and unique hosting. It is not the CRA index."
+  },
+  "variants": [
+    {"name": "anchored_base", "changes": "none"},
+    {"name": "changed_dependency", "remove_dependency": ["a", "c"]},
+    {"name": "relaxed_anchor", "remove_fixed_host": "c"}
+  ],
+  "comparison": {
+    "shared_information": "Identical typed graph, host/fixedHost predicates, immutable dependency set, objective, allowed move rule and accepted endpoint constraints for every method within a variant.",
+    "strict_greedy": "Choose a minimum-delta move only if its delta is negative; deterministic lexical tie breaking.",
+    "one_step_escape": "At the greedy terminal, try every legal first move, then run strict descent from each successor. Retain the original best result. This bounded author strategy is not a replication of the paper's published implementation.",
+    "cheap_complete_control": "Enumerate all assignments to the same fixed classes respecting anchors; score each and construct a sequence of the same moveMethod rule to the selected optimum.",
+    "resource_measure": "Exact instrument counts of predicate evaluations and scored moves; no timing, memory benchmark, or general efficiency inference."
+  }
+}

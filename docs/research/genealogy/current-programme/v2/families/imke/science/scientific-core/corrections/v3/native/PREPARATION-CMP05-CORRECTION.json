@@ -1,0 +1,29 @@
+{
+  "finding": "PREPARATION-CMP05-SOURCE-ROLE-ADAPTER",
+  "received_from": "Independent preparation criticism communicated by root",
+  "scope": "Draft native lane; not a terminal qualification finding",
+  "cause": "Generic finite-table branch ran before source-specific CMP05 qualitative lineage branch. CMP05 carries OP02 contextual tables but supplies a premise/derivation ledger, not the numeric closures as its distinctive contribution.",
+  "before_sha256": {
+    "receiving.py": "a2cfdfa265b74f88773a71dfd6701ad8ac259531b23dbc606497bb8b41cdbd5e",
+    "RESULTS.json": "eab516fccb77487ec05954f438d01049033661b247d3b8a22204ee956276befd",
+    "build_dispositions.py": "012b06fb619ed5bd9a15a6abc02be603c8ee2005ab43d1f346ed425a0da4551d",
+    "DIRECTIONAL-DISPOSITIONS.json": "e74581c9d8357fa2e8f7c909393845868a8e717d0588239d47b541fff4dacbd0"
+  },
+  "recorded_at_utc": "2026-12-07T06:57:27.657405+00:00",
+  "required_correction": "Dispatch on native scientific source role before result shape; CMP05 roots change interpretation warrant only. Preserve the actual OP02 values as context and other source roles.",
+  "after_sha256": {
+    "receiving.py": "008567775b5f2f3d82d1dce2b729da85abf005c90889f7047751c7c09a4023d3",
+    "RESULTS.json": "91a5d4dc353ce9663a06885b388baea56d4a8e97a12bba567150887cc9c5c84a",
+    "build_dispositions.py": "f38bafc01941c966379f3acd51e39be36781ba9323e6af223cc9ae7107d60fc1",
+    "DIRECTIONAL-DISPOSITIONS.json": "0c8dd35cf1774cb98d06df634aa1990cc5cbaf857e236caf5539f73f69c824f4"
+  },
+  "actual_correction": "CMP05 contextual tables are retained as input context but excluded from numeric producer dispatch. Root traversal returns K1 shared roots, the added stipulated u_abc root and zero independent empirical leaves; dossier receives this actual qualitative restriction.",
+  "status": "AUTHOR_CORRECTED_AND_NONAUTHOR_PREPARATION_READBACK_RECEIVED",
+  "preparation_readback": {
+    "path": "work-v3/preparation/DRAFT-CONCERN-CMP05-EVIDENCE.json",
+    "sha256": "b1941affab5006e528f9cf05a50bf6e5a5cee72e39db640de7766574ec20ce6f",
+    "finding_id": "PREP-V3-C01",
+    "current_status": "ADDRESSED_IN_AUTHOR_DRAFT_PENDING_COMPLETE_PACKAGE_REVIEW",
+    "scope": "Selected draft preparation criticism, not terminal S acceptance. Later local edits only linked four independently authored root opposites and clarified CMP05/GTS07 disposition-kind names."
+  }
+}

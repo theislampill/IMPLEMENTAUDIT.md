@@ -1,0 +1,235 @@
+{
+  "metadata": {
+    "version": "DSR-1.0",
+    "initial_map": "initial-branch-map.json",
+    "coverage_claim": "Purposeful branch investigation, not exhaustive systematic review",
+    "author_role": "A3 contributing author"
+  },
+  "branches": [
+    {
+      "branch_id": "DSR-B01",
+      "title": "Sciences of the artificial; bounded search",
+      "source_ids": [
+        "DSR-S01",
+        "DSR-S05",
+        "DSR-S06"
+      ],
+      "properties": [
+        "DSR-P01",
+        "DSR-P08",
+        "DSR-P10"
+      ],
+      "investigation": "Purpose, environmental fit, practical search and sufficiency; distinguished formal optimum from economical construction.",
+      "stopping_rationale": "Recovered original book selected chapters and IS uptake. Remaining historical breadth would not establish unmeasured modern search efficacy.",
+      "reopen": "Reopen if a transfer depends on Simon's uninspected cognitive theory or a different optimality notion.",
+      "status": "EXAMINED_WITH_DECLARED_LIMITS",
+      "origin": "PROVISIONAL_PRE_SEARCH_BRANCH"
+    },
+    {
+      "branch_id": "DSR-B02",
+      "title": "Framing, reflection and co-evolution",
+      "source_ids": [
+        "DSR-S02",
+        "DSR-S03",
+        "DSR-S04",
+        "DSR-S16"
+      ],
+      "properties": [
+        "DSR-P01",
+        "DSR-P02",
+        "DSR-P08"
+      ],
+      "investigation": "Compared wicked planning, reflective practice, protocol evidence and engaged formulation; separated discovery from goalpost movement.",
+      "stopping_rationale": "Conceptual, interpretive and empirical accounts inspected; limits differ rather than treating every design problem as wicked.",
+      "reopen": "Reopen for a claimed causal training benefit or a specific agent analogue.",
+      "status": "EXAMINED_WITH_DECLARED_LIMITS",
+      "origin": "PROVISIONAL_PRE_SEARCH_BRANCH"
+    },
+    {
+      "branch_id": "DSR-B03",
+      "title": "Artifact and research-activity taxonomy",
+      "source_ids": [
+        "DSR-S05",
+        "DSR-S06"
+      ],
+      "properties": [
+        "DSR-P01",
+        "DSR-P03"
+      ],
+      "investigation": "Construct/model/method/instantiation and build/evaluate/theorize/justify; context already present in artifact-centered accounts.",
+      "stopping_rationale": "Original framework and subsequent guideline sections inspected. Types retained without assuming an exhaustive ontology.",
+      "reopen": "Reopen if an excluded bearer makes the taxonomy materially inadequate.",
+      "status": "EXAMINED_WITH_DECLARED_LIMITS",
+      "origin": "PROVISIONAL_PRE_SEARCH_BRANCH"
+    },
+    {
+      "branch_id": "DSR-B04",
+      "title": "Design theories and reusable prescriptions",
+      "source_ids": [
+        "DSR-S07",
+        "DSR-S08",
+        "DSR-S12",
+        "DSR-S15",
+        "DSR-S17"
+      ],
+      "properties": [
+        "DSR-P03",
+        "DSR-P04"
+      ],
+      "investigation": "Original theory initiative, expanded anatomy, justificatory knowledge and criticism of inflated theory labels.",
+      "stopping_rationale": "Walls original is abstract-only; detailed development grounded in inspected Gregor–Jones and explicit Iivari critique. No original component claim based solely on unavailable Walls body.",
+      "reopen": "Recover Walls full text before adjudicating disputed wording beyond inspected successor accounts.",
+      "status": "EXAMINED_WITH_DECLARED_LIMITS",
+      "origin": "PROVISIONAL_PRE_SEARCH_BRANCH"
+    },
+    {
+      "branch_id": "DSR-B05",
+      "title": "Process, cycles and situated intervention",
+      "source_ids": [
+        "DSR-S09",
+        "DSR-S10",
+        "DSR-S14",
+        "DSR-S16"
+      ],
+      "properties": [
+        "DSR-P02",
+        "DSR-P05",
+        "DSR-P06",
+        "DSR-P08"
+      ],
+      "investigation": "Nominal DSRM sequence permits multiple starts; ADR changes the bearer and interleaves intervention; three cycles connect environment/knowledge.",
+      "stopping_rationale": "Multiple methods compared on actual claims. ADR p.41 erratum inaccessible, so diagram topology excluded.",
+      "reopen": "Reopen for exact ADR figure replication or a method-efficacy comparative claim.",
+      "status": "EXAMINED_WITH_DECLARED_LIMITS",
+      "origin": "PROVISIONAL_PRE_SEARCH_BRANCH"
+    },
+    {
+      "branch_id": "DSR-B06",
+      "title": "Evaluation and evidence boundaries",
+      "source_ids": [
+        "DSR-S06",
+        "DSR-S09",
+        "DSR-S11"
+      ],
+      "properties": [
+        "DSR-P03",
+        "DSR-P05",
+        "DSR-P10"
+      ],
+      "investigation": "Purpose/setting/timing, artifact versus principle versus method, controlled versus situated evidence, comparators.",
+      "stopping_rationale": "FEDS main argument and acknowledged small validation base inspected; own analytical counterexamples discriminate key implications.",
+      "reopen": "Reopen when a real receiving task requires a study design, participants or unobserved context correspondence.",
+      "status": "EXAMINED_WITH_DECLARED_LIMITS",
+      "origin": "PROVISIONAL_PRE_SEARCH_BRANCH"
+    },
+    {
+      "branch_id": "DSR-B07",
+      "title": "Contribution, maturity and exaptation",
+      "source_ids": [
+        "DSR-S04",
+        "DSR-S12",
+        "DSR-S15"
+      ],
+      "properties": [
+        "DSR-P07"
+      ],
+      "investigation": "Novelty relative to prior knowledge; exaptation requires a material delta; routine utility and contribution separated.",
+      "stopping_rationale": "Primary framework and critique examined. No global novelty asserted for the new analytical examples.",
+      "reopen": "Reopen before claiming first-in-literature status or a new-to-target implementation contribution.",
+      "status": "EXAMINED_WITH_DECLARED_LIMITS",
+      "origin": "PROVISIONAL_PRE_SEARCH_BRANCH"
+    },
+    {
+      "branch_id": "DSR-B08",
+      "title": "Constructive alternatives and economical stopping",
+      "source_ids": [
+        "DSR-S01",
+        "DSR-S04",
+        "DSR-S06",
+        "DSR-S09"
+      ],
+      "properties": [
+        "DSR-P02",
+        "DSR-P04",
+        "DSR-P08",
+        "DSR-P10"
+      ],
+      "investigation": "Candidate generation, partial-solution recombination, failure-guided change and sufficient stopping.",
+      "stopping_rationale": "Finite constructive witness executed with adverse/nontrigger cost variants; no general competence inference.",
+      "reopen": "Reopen on unmodeled integration costs, imperfect classification or changed constraint.",
+      "status": "EXAMINED_WITH_DECLARED_LIMITS",
+      "origin": "PROVISIONAL_PRE_SEARCH_BRANCH"
+    },
+    {
+      "branch_id": "DSR-B09",
+      "title": "Criticism, transparency and retrospective reconstruction",
+      "source_ids": [
+        "DSR-S15",
+        "DSR-S18",
+        "DSR-S09"
+      ],
+      "properties": [
+        "DSR-P03",
+        "DSR-P07",
+        "DSR-P09"
+      ],
+      "investigation": "Theory fetish, incidental artifact features, reconstructibility, costly capture and post-hoc overlays.",
+      "stopping_rationale": "Current commentary inspected with explicit future-empirical-research limit; legitimate retrospective analysis distinguished from invented chronology.",
+      "reopen": "Reopen when an actual receiving task can measure inspectability or when confidential evidence changes the argument.",
+      "status": "EXAMINED_WITH_DECLARED_LIMITS",
+      "origin": "PROVISIONAL_PRE_SEARCH_BRANCH"
+    },
+    {
+      "branch_id": "DSR-B10",
+      "title": "Contemporary frontier and AI transfer",
+      "source_ids": [
+        "DSR-S19",
+        "DSR-S20"
+      ],
+      "properties": [
+        "DSR-P10",
+        "DSR-P11"
+      ],
+      "investigation": "Actual 2026 primary checks: evaluation economy and generative/self-design methodology; capability claims separated from proposed scaffolds.",
+      "stopping_rationale": "MEDS full text blocked; GeDSR scope/data statement inspected. Unresolved effects preserved, not converted to positive findings.",
+      "reopen": "Recover MEDS evaluation or conduct a bounded matched AI-design trial before asserting efficiency or improvement.",
+      "status": "EXAMINED_WITH_DECLARED_LIMITS",
+      "origin": "PROVISIONAL_PRE_SEARCH_BRANCH"
+    },
+    {
+      "branch_id": "DSR-B11",
+      "title": "Management and industrial technological rules",
+      "source_ids": [
+        "DSR-S17",
+        "DSR-S08",
+        "DSR-S10"
+      ],
+      "properties": [
+        "DSR-P01",
+        "DSR-P03",
+        "DSR-P04",
+        "DSR-P06"
+      ],
+      "investigation": "Added during inquiry to close industrial interpretation gap: heuristic prescriptions, professional adaptation, beta testing and generative/blocking mechanisms.",
+      "stopping_rationale": "Original van Aken selected body recovered after abstract-only route; normative managerial alignment assumptions explicitly limited.",
+      "reopen": "Reopen for a particular industrial transfer, affected stakeholder conflict or comparative rule effectiveness.",
+      "status": "EXAMINED_WITH_DECLARED_LIMITS",
+      "origin": "ADDED_AFTER_GAP_DISCOVERY"
+    }
+  ],
+  "discovery_routes": [
+    "Seed→Hevner antecedents March/Simon and theory tradition.",
+    "Seed→FEDS methodological rivals DSRM/ADR and current MEDS.",
+    "Seed→transparency→rationalization/theory criticism.",
+    "Framing gap→Schön/Rittel/Dorst–Cross and engaged formulation.",
+    "Industrial gap→van Aken original selected text.",
+    "Current frontier search→GeDSR body, conceptual-scope and no-data check."
+  ],
+  "unperformed_work": [
+    "No human participant experiment.",
+    "No organizational intervention.",
+    "No empirical AI self-design trial.",
+    "No exhaustive bibliometric citation census.",
+    "No native implementation or adoption mapping."
+  ]
+}

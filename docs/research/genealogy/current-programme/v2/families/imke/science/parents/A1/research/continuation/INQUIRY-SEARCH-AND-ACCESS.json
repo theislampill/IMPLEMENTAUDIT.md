@@ -1,0 +1,220 @@
+{
+  "id": "A1-W02-PRIMARY-RECEIVING",
+  "date": "2026-12-06",
+  "reader_role": "A1 IR scientific coauthor; not independent reviewer",
+  "scope": "Targeted continuation of IR09/10 following A1-F02; no restart of completed disciplinary research",
+  "recording_basis": "Actual tool requests and returned receipt references in this continuation; query metadata and read scopes only, no full source payloads",
+  "calls": [
+    {
+      "sequence": 1,
+      "operation": "open",
+      "arguments": {
+        "urls": [
+          "https://strathprints.strath.ac.uk/58952/1/Azzopardi_Zuccon_ICTIR2016_An_analysis_of_the_cost_and_benefit_of_search_interactions.pdf",
+          "https://eprints.gla.ac.uk/149219/1/149219.pdf"
+        ]
+      },
+      "receipts": [
+        "[ephemeral retrieval handle omitted]",
+        "[ephemeral retrieval handle omitted]"
+      ],
+      "observed": "Both primary PDFs opened; initial abstract/introduction/model/data passages returned. Source records distinguish selected text from whole-work receiving."
+    },
+    {
+      "sequence": 2,
+      "operation": "find_and_open",
+      "arguments": {
+        "source": "https://strathprints.strath.ac.uk/58952/1/Azzopardi_Zuccon_ICTIR2016_An_analysis_of_the_cost_and_benefit_of_search_interactions.pdf",
+        "find": [
+          "3.2",
+          "5.1",
+          "6."
+        ],
+        "line_opens": [
+          220,
+          390
+        ]
+      },
+      "receipts": [
+        "[ephemeral retrieval handle omitted]",
+        "[ephemeral retrieval handle omitted]",
+        "[ephemeral retrieval handle omitted]",
+        "[ephemeral retrieval handle omitted]",
+        "[ephemeral retrieval handle omitted]"
+      ],
+      "observed": "Action notation, selected cost-model comparisons, surrounding query/diversity passages and model limits returned."
+    },
+    {
+      "sequence": 3,
+      "operation": "open_selected_passages",
+      "arguments": {
+        "source": "https://strathprints.strath.ac.uk/58952/1/Azzopardi_Zuccon_ICTIR2016_An_analysis_of_the_cost_and_benefit_of_search_interactions.pdf",
+        "line_opens": [
+          299,
+          650,
+          672,
+          748,
+          841
+        ]
+      },
+      "receipts": [
+        "[ephemeral retrieval handle omitted]",
+        "[ephemeral retrieval handle omitted]",
+        "[ephemeral retrieval handle omitted]",
+        "[ephemeral retrieval handle omitted]",
+        "[ephemeral retrieval handle omitted]"
+      ],
+      "observed": "Read §§3.2–3.3 opening, §§5.1–5.3 action comparisons and §6 opening; not all source sections."
+    },
+    {
+      "sequence": 4,
+      "operation": "system1_search_query",
+      "arguments": {
+        "queries": [
+          "Fuhr 2008 probability ranking principle interactive information retrieval pdf uni duisburg",
+          "Azzopardi Zuccon 2015 analysis theories search behavior information foraging interactive probability ranking principle paper"
+        ]
+      },
+      "receipts": [
+        "[ephemeral retrieval handle omitted]",
+        "[ephemeral retrieval handle omitted]",
+        "[ephemeral retrieval handle omitted]",
+        "[ephemeral retrieval handle omitted]",
+        "[ephemeral retrieval handle omitted]",
+        "[ephemeral retrieval handle omitted]",
+        "[ephemeral retrieval handle omitted]",
+        "[ephemeral retrieval handle omitted]"
+      ],
+      "observed": "Primary paper/author/repository routes and metadata discovered; no Fuhr proof received. Ancillary search results were not treated as read papers."
+    },
+    {
+      "sequence": 5,
+      "operation": "open",
+      "arguments": {
+        "urls": [
+          "https://ccc.inaoep.mx/~villasen/bib/A%20probability%20ranking%20principle%20for%20interactive%20information%20retrieval.pdf",
+          "https://eprints.gla.ac.uk/110908/"
+        ]
+      },
+      "receipts": [
+        "[ephemeral retrieval handle omitted]",
+        "[ephemeral retrieval handle omitted]"
+      ],
+      "observed": "Fuhr PDF route returned inaccessible/internal error. Glasgow2015 landing read; it states full text is not currently available. Abstract/metadata only."
+    },
+    {
+      "sequence": 6,
+      "operation": "open_selected_passages",
+      "arguments": {
+        "sources": [
+          {
+            "url": "https://eprints.gla.ac.uk/149219/1/149219.pdf",
+            "line_opens": [
+              208,
+              275,
+              357,
+              444
+            ]
+          },
+          {
+            "url": "https://strathprints.strath.ac.uk/58952/1/Azzopardi_Zuccon_ICTIR2016_An_analysis_of_the_cost_and_benefit_of_search_interactions.pdf",
+            "line_opens": [
+              866
+            ]
+          }
+        ]
+      },
+      "receipts": [
+        "[ephemeral retrieval handle omitted]",
+        "[ephemeral retrieval handle omitted]",
+        "[ephemeral retrieval handle omitted]",
+        "[ephemeral retrieval handle omitted]",
+        "[ephemeral retrieval handle omitted]"
+      ],
+      "observed": "Read2017 model/data/method, event reconstruction, estimation, results/limits and conclusion; completed2016§6. No experiment reproduced."
+    },
+    {
+      "sequence": 7,
+      "operation": "open_selected_passages",
+      "arguments": {
+        "sources": [
+          {
+            "url": "https://strathprints.strath.ac.uk/58952/1/Azzopardi_Zuccon_ICTIR2016_An_analysis_of_the_cost_and_benefit_of_search_interactions.pdf",
+            "line_opens": [
+              330,
+              600
+            ]
+          },
+          {
+            "url": "https://eprints.gla.ac.uk/149219/1/149219.pdf",
+            "line_opens": [
+              402
+            ]
+          }
+        ]
+      },
+      "receipts": [
+        "[ephemeral retrieval handle omitted]",
+        "[ephemeral retrieval handle omitted]",
+        "[ephemeral retrieval handle omitted]"
+      ],
+      "observed": "Completed2016§3.3 and4.3; read2017 train/test and personalized-estimation passages. Parsed formula glyph corruption limits any reliance on unverified exact personalized-estimator typography."
+    },
+    {
+      "sequence": 8,
+      "operation": "screenshot",
+      "arguments": {
+        "source": "https://strathprints.strath.ac.uk/58952/1/Azzopardi_Zuccon_ICTIR2016_An_analysis_of_the_cost_and_benefit_of_search_interactions.pdf",
+        "pageno_zero_based": 7
+      },
+      "receipts": [
+        "[ephemeral retrieval handle omitted]"
+      ],
+      "observed": "Visually inspected original page7 to check unequal-benefit function/exponent and equation16 typography; no source figure redistributed."
+    }
+  ],
+  "source_scope": [
+    {
+      "source_id": "SRC-IR-28",
+      "status": "SELECTED_FULL_TEXT",
+      "edition": "ICTIR2016 repository proceedings PDF",
+      "actual_reading": "Introduction/ancestry; §§3.2–3.3,4.3,5.1–5.3,6; selected query-length/diversity passages. Main action comparisons and limits received; no claim entire paper/references were read."
+    },
+    {
+      "source_id": "SRC-IR-29",
+      "status": "SELECTED_FULL_TEXT",
+      "edition": "ICTIR2017 author manuscript deposited24October2017",
+      "actual_reading": "Abstract/introduction, model/data, §§3–6 including approximation, training/test, estimates, results and limitations; no independent reconstruction of data or results."
+    },
+    {
+      "source_id": "SRC-IR-30",
+      "status": "DISCOVERED_PRIMARY_SEARCH_EXCERPT_FULL_TEXT_BLOCKED",
+      "edition": "2008 publication identity only",
+      "actual_reading": "Indexed abstract/first-page excerpt and metadata; original model/proof not received from failed route."
+    },
+    {
+      "source_id": "SRC-IR-31",
+      "status": "ABSTRACT_AND_METADATA_ONLY",
+      "edition": "ICTIR2015 repository/publisher record",
+      "actual_reading": "Landing page and abstract; full text unavailable on opened route; no equivalence theorem adopted."
+    }
+  ],
+  "selection_and_stop": "2016 provides the necessary received action-comparison construction;2017 supplies a concrete estimation alternative and its applicability limit. A1 develops and checks its own finite conditional comparison against a competent two-step table. Inaccessible unused named theorems are not required source quotas.",
+  "negative_dispositions": [
+    "No empirical IMKE costs, utility, calibrated outcome probabilities or policy gains imported.",
+    "No complete Fuhr theorem or 2015 three-theory equivalence asserted.",
+    "No claim a2017 time-to-mark estimate supplies task utility or a ready next-action policy."
+  ],
+  "local_artifacts": [
+    "research/continuation/INQUIRY-SOURCE-ANALYSIS.md",
+    "research/continuation/INQUIRY-DECISION-MECHANISM.md",
+    "research/retrieval/sources.json",
+    "research/retrieval/search-log.json"
+  ],
+  "post_receiving_scope_correction": {
+    "date": "2026-12-06",
+    "reason": "Fresh affected-consistency check relayed by root exposed cost-timing ambiguity.",
+    "clarification": "All source accesses and read scopes are unchanged. In the A1 finite model, forecasts are supplied before choice; h is a known prospective information-policy activation charge incurred only if D/T starts. The cost/value of acquiring unknown forecasts remains a separate unmodeled metainquiry.",
+    "instrument_boundary": "Root also corrects the prior metadata-only missing-input entry; this source receipt does not certify executable missing-field handling."
+  }
+}

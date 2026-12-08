@@ -1,0 +1,365 @@
+{
+  "status": "EXECUTED_AUTHOR_AFFECTED_CONSTRUCTIONS",
+  "not_independent_acceptance": true,
+  "cases": [
+    {
+      "id": "QF01_C01",
+      "name": "One relational feature supports two different receiving tasks with different adequacy results",
+      "carrier": [
+        "GX",
+        "GY",
+        "GZ"
+      ],
+      "source_values": {
+        "relation_feature": {
+          "GX": true,
+          "GY": false,
+          "GZ": false
+        },
+        "native_host_question": {
+          "GX": "HostX",
+          "GY": "HostY",
+          "GZ": "HostZ"
+        },
+        "independently_supplied_complete_formal_menus": {
+          "GX": [
+            [
+              "rY",
+              "m",
+              "x",
+              "y"
+            ],
+            [
+              "rZ",
+              "m",
+              "x",
+              "z"
+            ]
+          ],
+          "GY": [],
+          "GZ": []
+        },
+        "existing_refined_representation": {
+          "GX": [
+            true,
+            false
+          ],
+          "GY": [
+            false,
+            true
+          ],
+          "GZ": [
+            false,
+            false
+          ]
+        }
+      },
+      "actual_operations": {
+        "feature_for_host": {
+          "lost_pairs": [
+            [
+              "GY",
+              "GZ"
+            ]
+          ],
+          "factorable": false,
+          "decoder_on_image": null
+        },
+        "feature_for_exact_legal_menu": {
+          "lost_pairs": [],
+          "factorable": true,
+          "decoder_on_image": [
+            {
+              "representation": true,
+              "answer": [
+                [
+                  "rY",
+                  "m",
+                  "x",
+                  "y"
+                ],
+                [
+                  "rZ",
+                  "m",
+                  "x",
+                  "z"
+                ]
+              ]
+            },
+            {
+              "representation": false,
+              "answer": []
+            }
+          ]
+        },
+        "refined_for_host_and_menu": {
+          "lost_pairs": [],
+          "factorable": true,
+          "decoder_on_image": [
+            {
+              "representation": [
+                true,
+                false
+              ],
+              "answer": {
+                "host": "HostX",
+                "legal_menu": [
+                  [
+                    "rY",
+                    "m",
+                    "x",
+                    "y"
+                  ],
+                  [
+                    "rZ",
+                    "m",
+                    "x",
+                    "z"
+                  ]
+                ]
+              }
+            },
+            {
+              "representation": [
+                false,
+                true
+              ],
+              "answer": {
+                "host": "HostY",
+                "legal_menu": []
+              }
+            },
+            {
+              "representation": [
+                false,
+                false
+              ],
+              "answer": {
+                "host": "HostZ",
+                "legal_menu": []
+              }
+            }
+          ]
+        },
+        "HostY_alone_for_menu_control": {
+          "lost_pairs": [
+            [
+              "GX",
+              "GZ"
+            ]
+          ],
+          "factorable": false,
+          "decoder_on_image": null
+        }
+      },
+      "changed_scientific_consequence": "A relational feature previously omitted from S supports a sufficient one-bit exact-menu handoff on this carrier even though it loses the current-host question. The existing second bit is needed for the joint host-and-menu task on this three-state representation, not for every receiver. A receiver may choose the smaller sufficient packet when its actual question is narrower.",
+      "independent_premises": [
+        "The shared GX/GY/GZ carrier and host dictionary are exactly the same native fork fixture in these routes.",
+        "Legal-step menus are independently supplied; the relation feature does not generate safety, authority or a general rule application semantics.",
+        "Empty GY/GZ menus are COMPLETE_EMPTY, not missing.",
+        "The two-edge relation is witnessedStep only, without extra reachability/RCA iteration."
+      ],
+      "cheap_alternative": "Direct three-row host/menu table; a stored feature/decoder has no demonstrated economic advantage.",
+      "evidence_ceiling": "Useful bounded composition new to this S correction; constituent values and component mathematics already admitted. No wider novelty or full action authority claimed.",
+      "source_receipts": [
+        {
+          "path": "proposed-public-edition/parents/A2/experiments/composite_receiving/other_ports/results.json",
+          "sha256": "5c47fd1277f8e9026c75805d595573e64f42ac1c5fc83fd7407a6a507eb862e2",
+          "json_pointer": "/constructions/OP05"
+        },
+        {
+          "path": "proposed-public-edition/parents/A2/experiments/fca_actions/results.json",
+          "sha256": "c581118e824cbd8d485fbda37dc493ea7ebcd21483d2386ab6f16bc79e34ff13",
+          "json_pointer": "/constructions/FCA-CMP02-V4-06"
+        },
+        {
+          "path": "proposed-public-edition/parents/A2/experiments/fca_actions/results.json",
+          "sha256": "c581118e824cbd8d485fbda37dc493ea7ebcd21483d2386ab6f16bc79e34ff13",
+          "json_pointer": "/constructions/FCA-CMP02-V4-05"
+        }
+      ],
+      "resource_counts": {
+        "states": 3,
+        "questions": 3,
+        "representation_comparisons_per_check": 3,
+        "checks": 4
+      }
+    },
+    {
+      "id": "QF01_C02",
+      "name": "A codebook is a consequential dependency of the received formal context",
+      "source_occurrences": {
+        "draft-event": {
+          "content": "same text",
+          "role": "draft"
+        },
+        "approval-event": {
+          "content": "same text",
+          "role": "approved"
+        }
+      },
+      "unchanged_codes": {
+        "approval-event": 1,
+        "draft-event": 0
+      },
+      "original_context": {
+        "objects": [
+          "draft-event",
+          "approval-event"
+        ],
+        "attributes": [
+          "Approved"
+        ],
+        "incidence": [
+          [
+            "approval-event",
+            "Approved"
+          ]
+        ],
+        "Approved_extent": [
+          "approval-event"
+        ],
+        "answer_by_object": {
+          "draft-event": false,
+          "approval-event": true
+        }
+      },
+      "altered_decoder_context": {
+        "objects": [
+          "draft-event",
+          "approval-event"
+        ],
+        "attributes": [
+          "Approved"
+        ],
+        "incidence": [
+          [
+            "draft-event",
+            "Approved"
+          ]
+        ],
+        "Approved_extent": [
+          "draft-event"
+        ],
+        "answer_by_object": {
+          "draft-event": true,
+          "approval-event": false
+        }
+      },
+      "content_quotient_control": {
+        "status": "NOT_A_WELL_DEFINED_CRISP_APPROVAL_INCIDENCE",
+        "mixed_attribute_values": {
+          "same text": [
+            false,
+            true
+          ]
+        }
+      },
+      "missing_decoder_status": "UNKNOWN intended incidence; do not substitute false, and do not claim the two displayed codebooks exhaust all possible community meanings.",
+      "changed_scientific_consequence": "Unchanged source codes and injective representation do not preserve the intended Approved context when the decoder changes. The receiving version/dependency record must bind the intended decoder as well as the object IDs. The earlier omission hid this concrete input to FCA-01, not a new closure theorem.",
+      "independent_premises": [
+        "Occurrence identity and roles are supplied modeled records.",
+        "The original codebook is the intended decoder by independent stipulation.",
+        "No external approval event, discovery of categories or actual community consultation is inferred."
+      ],
+      "cheap_alternative": "Retain the two uncoded role rows or the two-row codebook with its exact version.",
+      "source_receipts": [
+        {
+          "path": "scientific-core/studies/information_models/construction-inputs.json",
+          "sha256": "6a5af5dbd583440987f1c7953ace720c2a593c03a4e442b338328523f1e6feec",
+          "json_pointer": "/C04"
+        },
+        {
+          "path": "scientific-core/studies/information_models/construction-results.json",
+          "sha256": "19b6e738500b840c1d12ddd99c5b47cbb50a377a86058e5a68f2608a26e67f50",
+          "json_pointer": "/cases/S12-C04"
+        },
+        {
+          "path": "scientific-core/studies/information_models/construction-results.json",
+          "sha256": "19b6e738500b840c1d12ddd99c5b47cbb50a377a86058e5a68f2608a26e67f50",
+          "json_pointer": "/cases/S12-C08"
+        }
+      ],
+      "resource_counts": {
+        "objects": 2,
+        "attributes": 1,
+        "supplied_decoders": 2,
+        "decoded_incidence_cells": 4
+      }
+    },
+    {
+      "id": "QF01_C03",
+      "name": "Three noninterchangeable outcomes of changed receiving context",
+      "branches": [
+        {
+          "carrier": "diagnosis model versions v1/v2 at observation 1",
+          "change": "model version",
+          "old_value": [
+            "a"
+          ],
+          "current_value": [
+            "b"
+          ],
+          "decision": "answer changes; observation-only reuse must be rejected",
+          "exact_source": "A2:experiments/diagnosis_supplement/probe-results.json#DIA-SCASE-02"
+        },
+        {
+          "carrier": "two migrated p1/p2 records",
+          "change": "name to display_name",
+          "old_and_new_intended_answers": [
+            "ADA",
+            "LIN"
+          ],
+          "current_old_renderer": "UNDEFINED missing name",
+          "decision": "intended answer preserved but stale consumer unusable; restore supplied decoder and revalidate affected dependencies",
+          "exact_source": "A2:experiments/composite_receiving/other_ports/results.json#/constructions/OP09"
+        },
+        {
+          "carrier": "sixteen attribute seeds of {a,b,c,d}",
+          "change": "add u_abc row",
+          "answer_changes": [
+            "ac",
+            "bc",
+            "abc"
+          ],
+          "unchanged_answer_count": 13,
+          "decision": "old closure alone insufficient; explicit row-membership bit plus intersection decoder recovers every supplied updated answer",
+          "exact_source": "A2:experiments/composite_receiving/other_ports/results.json#/constructions/OP02"
+        }
+      ],
+      "receiving_obligation": "A reuse receipt needs the declared question, source/model interpretation, representation, intended decoder and affected dependency scope. Compare value, recoverability and scope separately; success in one component cannot stand in for another.",
+      "scientific_status": "Bounded constructive maintenance composition, no generic completeness theorem for dependency discovery and no autonomous self-improving loop.",
+      "counterexamples": [
+        "Equal observations do not imply equal diagnosis answers.",
+        "An exact decoder exists but the current consumer expression can be undefined.",
+        "A previously adequate closure view can become inadequate for an updated question while a small supplied refinement restores it."
+      ],
+      "cheap_alternative": "Direct source lookup or full recomputation on these tiny carriers; no measured maintenance advantage.",
+      "source_receipts": [
+        {
+          "path": "proposed-public-edition/parents/A2/experiments/diagnosis_supplement/probe-results.json",
+          "sha256": "1e4da8bb30198ecdd714e9ffc3af50ef17367b4c5f067d9061041b0d5a24973b",
+          "json_pointer": ""
+        },
+        {
+          "path": "proposed-public-edition/parents/A2/experiments/composite_receiving/other_ports/results.json",
+          "sha256": "5c47fd1277f8e9026c75805d595573e64f42ac1c5fc83fd7407a6a507eb862e2",
+          "json_pointer": "/constructions/OP09"
+        },
+        {
+          "path": "proposed-public-edition/parents/A2/experiments/composite_receiving/other_ports/results.json",
+          "sha256": "5c47fd1277f8e9026c75805d595573e64f42ac1c5fc83fd7407a6a507eb862e2",
+          "json_pointer": "/constructions/OP02"
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "feature_loses_host_but_preserves_menu": true,
+    "refinement_preserves_joint_task": true,
+    "decoder_change_changes_context_without_code_change": true,
+    "content_quotient_not_well_defined": true,
+    "source_carriers_not_identified": true
+  },
+  "script_sha256": "7a639776c29e5b3e4ad9cdb0bf38dc293351bb5a627159dc6137dcd663e46c88"
+}

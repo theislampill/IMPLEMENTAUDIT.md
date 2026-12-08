@@ -1,0 +1,26 @@
+{
+  "role": "PREPARATION_ONLY",
+  "fixed_at_utc": "2026-12-07T10:09:33.423546+00:00",
+  "finding": "IMKE-S-V3-QF01-R",
+  "conclusion": "No concrete discrepancy identified in the single-direction draft scientific correction and affected current-record readback; not terminal qualification or frozen/public correspondence.",
+  "snapshot_sha256": "9f9fd6179dfbfc94f3f87f6893c596260d2e45cb1b73fdcaee0778ef753f9bb6",
+  "report": {
+    "path": "/workspace/scratch/7547a8aa813d/work-v4/preparation/V4-FOCUSED-PREPARATION-CRITIQUE.md",
+    "sha256": "e0879931fc50cd6b154b68c2d96b49880c75231ad21f937ebdde8e206ef6e3e2"
+  },
+  "exposure": {
+    "path": "/workspace/scratch/7547a8aa813d/work-v4/preparation/V4-DRAFT-READBACK-EXPOSURE.json",
+    "sha256": "b21ca9a3cb5f39e0dfaad8be119c625056ae64847419b625455a8f098067b170"
+  },
+  "checks": {
+    "path": "/workspace/scratch/7547a8aa813d/work-v4/preparation/V4-FOCUSED-READBACK-CHECKS.json",
+    "sha256": "336b5c6e348096f4e9a249329728be65d54a4fdca027df085160476755a1c373",
+    "passed": 27,
+    "failed": 0
+  },
+  "initial_challenge_sha256": "14987a73419697cd7bd539a7998a8173c26fcb4e686f3e4350908c467f8d2516",
+  "first_author_exposure_receipt_sha256": "8d111a203a760700f35e5826f16ab75a755145613e75c13e876a2bdbe53ff51b",
+  "exact_selected_files_at_fixing": true,
+  "separate_frozen_public_readback": "Pending actual final manifest identities; no claim in this report.",
+  "independent_terminal_judgments": "Both existing D functions remain separate and pending."
+}

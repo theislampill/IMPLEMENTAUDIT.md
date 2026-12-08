@@ -1,0 +1,37 @@
+{
+  "role": "NONAUTHOR_PREPARATION_ONLY",
+  "first_exposure_at_utc": "2026-12-07T07:53:07.695471+00:00",
+  "files": [
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/residual_audit/INPUTS.json",
+      "sha256": "b65d00decebba10548b32633c557a2f4f34e8708bd2f60a928738f82a3e8178e",
+      "read_at_utc": "2026-12-07T07:53:07.695471+00:00",
+      "scope": "Metadata and schema only at first residual-scientific-draft boundary; content reads follow."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/residual_audit/RESULTS.json",
+      "sha256": "5df0b434a9dfa0e86589678c5e2843715dc438a80f7ddd8e2ca933ea5711286a",
+      "read_at_utc": "2026-12-07T07:53:07.695471+00:00",
+      "scope": "Metadata and schema only at first residual-scientific-draft boundary; content reads follow."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/residual_audit/receiving.py",
+      "sha256": "88fcc0cc68865da6f5dd0c787065801057baf93b59d254130462c7f53cd22181",
+      "read_at_utc": "2026-12-07T07:53:07.695471+00:00",
+      "scope": "Metadata and schema only at first residual-scientific-draft boundary; content reads follow."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json",
+      "sha256": "d999df00f2eac1c54ad30b1180fe68cff139969e76e009aa972d6f6739f60798",
+      "read_at_utc": "2026-12-07T07:53:07.695471+00:00",
+      "scope": "Metadata and schema only at first residual-scientific-draft boundary; content reads follow."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/root/SEMANTIC-USABILITY-DISPOSITIONS.json",
+      "sha256": "a82b1dbd0e36890d6a26c77d14c61229d0ad590e6afc12ea341a47a11bafe17a",
+      "read_at_utc": "2026-12-07T07:53:07.695471+00:00",
+      "scope": "Metadata and schema only at first residual-scientific-draft boundary; content reads follow."
+    }
+  ],
+  "scope": "Scientific operation draft only; complete residual class screen not yet supplied."
+}

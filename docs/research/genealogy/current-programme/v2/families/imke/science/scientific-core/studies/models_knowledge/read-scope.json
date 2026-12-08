@@ -1,0 +1,180 @@
+{
+  "agent_role": "/root/models_knowledge S coauthor support",
+  "commission_date": "2026-12-06",
+  "reads": [
+    {
+      "path": "received/programme/S-Scientific-Synthesis-Commission.md",
+      "read_scope": "full_text",
+      "sha256": "872f036c869078eb1c108b3c316e6d4f89938b67fd3e031d36ce9a128add22e2",
+      "receiving_note": "Read substantively; no execution or new qualification of source."
+    },
+    {
+      "path": "received/programme/S-Input-Guide.md",
+      "read_scope": "full_text",
+      "sha256": "a0200563065c01eb4e54e54a860c3e08f1b7693e2ef38671ea3d5b6cffab79cb",
+      "receiving_note": "Read substantively; no execution or new qualification of source."
+    },
+    {
+      "path": "inputs/governing-strengthened/06-Scientific-Standards-and-Qualification.md",
+      "read_scope": "full_text",
+      "sha256": "60b74c8e89f1accf61a4ebd2d6a848d2c6e311c171d75ea828942d82e9ad1b83",
+      "receiving_note": "Read substantively; no execution or new qualification of source."
+    },
+    {
+      "path": "inputs/IMKE-Qualified-S-Inputs-Evidence-20261206/IMKE-S-Admission-and-Receiving-Boundaries.md",
+      "read_scope": "full_text",
+      "sha256": "f49938d74b04ae90d4ea5c71121769a1d32dc61842056388a04875f6932f59aa",
+      "receiving_note": "Read substantively; no execution or new qualification of source."
+    },
+    {
+      "path": "inputs/IMKE-Qualified-S-Inputs-Evidence-20261206/IMKE-A2-v4-First-Scientific-Judgment.md",
+      "read_scope": "full_text",
+      "sha256": "e179657e89dc7b53fd441c8e96e18132fd747d24e8df919077444f83a98735f7",
+      "receiving_note": "Read substantively; no execution or new qualification of source."
+    },
+    {
+      "path": "inputs/IMKE-Qualified-S-Inputs-Evidence-20261206/IMKE-A2-v4-Adversarial-Judgment.md",
+      "read_scope": "full_text",
+      "sha256": "838cd6636bb8155d9fabc5a633cd33be1ba0e7a40c47e8bfb6ad3496d3f2a6a1",
+      "receiving_note": "Read substantively; no execution or new qualification of source."
+    },
+    {
+      "path": "inputs/IMKE-Qualified-S-Inputs-Evidence-20261206/preserved/qualified/IMKE-A3-First-Scientific-Judgment.md",
+      "read_scope": "full_text",
+      "sha256": "d353eb4bc1596534c358e5791af493d4db06303dd3a03fd1beac800de54734c3",
+      "receiving_note": "Read substantively; no execution or new qualification of source."
+    },
+    {
+      "path": "inputs/IMKE-Qualified-S-Inputs-Evidence-20261206/preserved/qualified/IMKE-A3-Adversarial-Judgment.md",
+      "read_scope": "full_text",
+      "sha256": "1b24f981f526519547692d93507535a9f507a489012fa4c50992813e82f65f5f",
+      "receiving_note": "Read substantively; no execution or new qualification of source."
+    },
+    {
+      "path": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/reports/01-FCA-and-Ontology.md",
+      "read_scope": "full_text",
+      "sha256": "9ba37a1f86ba3feed3b88dae3c005ba370338f944a37e07d203bac274ff9e930",
+      "receiving_note": "Read substantively; no execution or new qualification of source."
+    },
+    {
+      "path": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/reports/02-MDE-and-Graph-Transformation.md",
+      "read_scope": "full_text",
+      "sha256": "343c7df2a8ac4ee0c19564003c666d07ef18917f96e8653bb4c23b8753bf13f9",
+      "receiving_note": "Read substantively; no execution or new qualification of source."
+    },
+    {
+      "path": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/reports/03-Model-Based-Diagnosis.md",
+      "read_scope": "full_text",
+      "sha256": "1d529af662ad002fe27941410491034e5d87aa77c3493245f3c966449cf28785",
+      "receiving_note": "Read substantively; no execution or new qualification of source."
+    },
+    {
+      "path": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/reports/04-Diagnosis-Frontier-Supplement.md",
+      "read_scope": "full_text",
+      "sha256": "fe763c86e633505814a7b1054b8ee88920c8d4b82fcb3c0c0db42b88fcd0f739",
+      "receiving_note": "Read substantively; no execution or new qualification of source."
+    },
+    {
+      "path": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/reports/05-Composite-Synthesis.md",
+      "read_scope": "full_text",
+      "sha256": "0556ccca10f3b62e55fe9d69215a9670a2e0ac932f2e92b5d32986bf5312c300",
+      "receiving_note": "Read substantively; no execution or new qualification of source."
+    },
+    {
+      "path": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/reports/13-Cost-Aware-Query-Control.md",
+      "read_scope": "full_text",
+      "sha256": "9f9083b62346a70ba8158f704ca2753de15d4d37c9acd3dd55cadccd8cb84358",
+      "receiving_note": "Read substantively; no execution or new qualification of source."
+    },
+    {
+      "path": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/reports/16-Bounded-FCA-Action-Convergence.md",
+      "read_scope": "full_text",
+      "sha256": "15591f1a5d40eca223fe399657b5f5748fd87fb0f9c9de7fd6e556fc1f040ff7",
+      "receiving_note": "Read substantively; no execution or new qualification of source."
+    },
+    {
+      "path": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/experiments/fca_actions/inputs.json",
+      "read_scope": "full_text",
+      "sha256": "a6c18eb001e40955aace442c00b7bbabfe04096d3915cddecfa4ad180cfc6592",
+      "receiving_note": "Read substantively; no execution or new qualification of source."
+    },
+    {
+      "path": "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/DSR-Research-Report.md",
+      "read_scope": "full_text",
+      "sha256": "2a7c5b01a7b1978c9dcb6579eb93db625dd5a8224b2c3b260c02ddd1111541e7",
+      "receiving_note": "Read substantively; no execution or new qualification of source."
+    },
+    {
+      "path": "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/vis/report.md",
+      "read_scope": "full_text",
+      "sha256": "067d90cfabecbce075a9703e6f82e6a19c0593714becd5ea9e2ee3fff15e2299",
+      "receiving_note": "Read substantively; no execution or new qualification of source."
+    },
+    {
+      "path": "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/km/report.md",
+      "read_scope": "full_text",
+      "sha256": "a887164f2d7e8f7b6873e8e75b1c1525d08ea36859e3b8bc5f631cbc27938247",
+      "receiving_note": "Read substantively; no execution or new qualification of source."
+    },
+    {
+      "path": "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/composite/report.md",
+      "read_scope": "full_text",
+      "sha256": "c5ae04cdf83d2a2ad7f04ddd80fd78c07099df370668cf264fd20c1ed701f3e0",
+      "receiving_note": "Read substantively; no execution or new qualification of source."
+    },
+    {
+      "path": "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/continuation/report.md",
+      "read_scope": "full_text",
+      "sha256": "aa2fdf117e38359685b147d5dd900ec5cbabc4bdb284c086686ba78f6cf10814",
+      "receiving_note": "Read substantively; no execution or new qualification of source."
+    },
+    {
+      "path": "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/composite/matched-receivers/REPORT.md",
+      "read_scope": "full_text",
+      "sha256": "5df3f3a2df8f927e8b36e774d2acbdbe67e706dc9f5d06f86299f6bd34ff1701",
+      "receiving_note": "Read substantively; no execution or new qualification of source."
+    },
+    {
+      "path": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json",
+      "read_scope": "all46 canonical properties: original/evolved statements, bearers, inputs/outputs/mechanisms, assumptions, cost/cheap alternatives, evidence ceilings, profile/predicate/source links; all51 predicates through segmented reads with truncated middle recovered; selected profiles only; CASE-MDE-02 full",
+      "not_claimed": "Not every raw source record, branch, candidate, attribute or internal relation read line-by-line. Large initial outputs truncated; not counted as full reads. Canonical histories and source routes retained through exact admitted records and root catalogue."
+    },
+    {
+      "path": "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/model/properties.json",
+      "read_scope": "all40 canonical identities/titles and normalized relevant records; exact originating-register routes followed",
+      "not_claimed": "No new canonicalization or every raw normalized field receiving claim."
+    },
+    {
+      "path": "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/properties.json",
+      "read_scope": "all11 semantic mechanisms, evolved statements, inputs/outputs, assumptions, predicates, evaluation dimensions, ceilings and history links"
+    },
+    {
+      "path": "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/km/properties.json",
+      "read_scope": "all14 evolved statements, constructive contribution, assumption profiles, inputs/outputs, predicates, evidence ceilings and development questions"
+    },
+    {
+      "path": "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/vis/properties.json",
+      "read_scope": "all12 evolved mechanisms, bearers, inputs/outputs, assumptions, profile/predicate definitions, ceilings and dispositions"
+    },
+    {
+      "path": "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/composite/properties.json",
+      "read_scope": "all3 evolved mechanisms, bearers, inputs/outputs, assumptions, profile/predicate definitions, ceilings and dispositions"
+    },
+    {
+      "path": "inputs/IMKE-Qualified-S-Inputs-Evidence-20261206/preserved/historical-packets/IMKE-D-Final-Qualification-Evidence-20261206.zip!qualification/a3-adversary/independent-discriminators.json",
+      "read_scope": "Actual extracted evidence member; joint_representation triangle and associated discriminator inspected",
+      "member_sha256": "ad1d631af1b2a6a40882442f2e8f3ba75d514c83602b97d4929ffb1d70384af3",
+      "local_copy": "work/models_knowledge/A3-inherited-adversarial-discriminators.json",
+      "note": "Inherited private reviewer evidence; not S independent review or a new S triangle."
+    }
+  ],
+  "not_read_or_not_repeated": [
+    "No blanket replay of A2 or A3 experiment suites",
+    "No claim to full line-by-line receipt of A2 assembled 1.3MB rendering or every internal direction row",
+    "No new human/model receiver study",
+    "No D-coordinated S terminal review or acceptance",
+    "A1 and full predecessor comparison belong to root/other branch; their actual content is not claimed as this child’s first-hand receipt",
+    "No standalone proposed-public correspondence audit in this branch; root owns complete core/public delivery"
+  ],
+  "substantive_admission_receiving": "Both actual A2 judgments and both actual A3 judgments read fully with their material scientific limits. Current external admission controls frozen-author pending labels."
+}

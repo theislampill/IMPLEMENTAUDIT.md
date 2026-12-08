@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "meaning": "Exact arithmetic/set checks of authored finite constructions, not empirical performance or independent scientific review.",
+  "results": {
+    "query_transition": {
+      "old": 20,
+      "new": 7
+    },
+    "portfolio_overlap": {
+      "v": 2,
+      "w": 1
+    },
+    "coverage_examined": [
+      "pB"
+    ],
+    "coverage_completion_dominating": [
+      "pC"
+    ],
+    "coverage_completion_dominated": [
+      "pB"
+    ],
+    "decoder_answers": [
+      false,
+      true
+    ],
+    "dynamic_count": {
+      "D0": 1,
+      "D1": 2
+    },
+    "original_plateau_reused": {
+      "old": 11,
+      "replacement": 11
+    },
+    "record_count": {
+      "mentions": 2,
+      "distinct_trials": 1
+    },
+    "aggregate_collision": {
+      "first": 10,
+      "second": 10
+    }
+  }
+}

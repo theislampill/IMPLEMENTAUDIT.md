@@ -1,0 +1,125 @@
+{
+  "schema": "IMKE-S-v3-residual-author-consistency-v1",
+  "role": "Author preparation verification only; not independent scientific acceptance",
+  "predecessor": "IMKE-S-AUTHOR-20261207-v2",
+  "local_counts": {
+    "directions": 328,
+    "new_material": 178,
+    "preserved_material": 36,
+    "retained_unresolved": 114
+  },
+  "class_counts": {
+    "material": 950,
+    "unresolved": 2914,
+    "explicit_pending": 0
+  },
+  "class_count": 48,
+  "directed_population": 3864,
+  "explicit_source_owned_receivings_checked": 184,
+  "distinct_source_files_checked": 16,
+  "source_json_pointers_checked": 848,
+  "native_records": 88,
+  "inventory_records": 80,
+  "semantic_checks": [
+    {
+      "name": "Weak/strong negative differs",
+      "pass": true
+    },
+    {
+      "name": "Minimal class omits compatible both_failed",
+      "pass": true
+    },
+    {
+      "name": "Known C01 result and missing-witness unknown preserved",
+      "pass": true
+    },
+    {
+      "name": "Envelope is honest without exact recovery",
+      "pass": true
+    },
+    {
+      "name": "Counterexamples retained for three independent DB02 facets",
+      "pass": true
+    },
+    {
+      "name": "Rule-count preference does not bypass correctness",
+      "pass": true
+    },
+    {
+      "name": "C05 native scale closed-preimage and witness-reflection distinction",
+      "pass": true
+    },
+    {
+      "name": "CMP05 qualitative root entity query preserves kinds",
+      "pass": true
+    }
+  ],
+  "required_separate_lanes": {
+    "context_view": 22,
+    "qualitative_packet": 8
+  },
+  "literal_negative_member_check": {
+    "removed_direction": "A2:CMP-02>A1:AR-01",
+    "changed_only": "Isolated copied literal negative member register, membership_count adjusted",
+    "returncode": 1,
+    "expected_error": "No explicit scientific disposition for A2:CMP-02>A1:AR-01; absence from positives does not establish missing binding or U",
+    "observed_error": "RuntimeError: No explicit scientific disposition for A2:CMP-02>A1:AR-01; absence from positives does not establish missing binding or U",
+    "pass": true,
+    "final_files_mutated": false
+  },
+  "files": [
+    {
+      "path": "INPUTS.json",
+      "sha256": "0cba44bab5e220f9b8e020e8deda17a3e6ff466a272f4a6379c29222d45bd82f"
+    },
+    {
+      "path": "RESULTS.json",
+      "sha256": "74fc828deba12b593607fa357ec31fc4bb1d444e34d329d31f40790a948efc9b"
+    },
+    {
+      "path": "DIRECTIONAL-DISPOSITIONS.json",
+      "sha256": "cea8da9b4832ebf4e43ba6d51ff8f3276f655005facf20a4aa66847d6d1d490c"
+    },
+    {
+      "path": "GAP-CLASS-AUDIT.json",
+      "sha256": "c80817af1e27106bbb68b22bf594eea6e9c1de2f99263785d1b05bed8f0f96b0"
+    },
+    {
+      "path": "REVIEWED-GAP-CLASSES.json",
+      "sha256": "c80817af1e27106bbb68b22bf594eea6e9c1de2f99263785d1b05bed8f0f96b0"
+    },
+    {
+      "path": "REVIEWED-NEGATIVE-MEMBERS.json",
+      "sha256": "7c141a24321d0dab8bc0e4b7f7e3a819b9d96ed45575a5690cc64acd89086072"
+    },
+    {
+      "path": "SOURCE-ROLE-INDEX.json",
+      "sha256": "fe670e043d3a261d0e85f2331f81ad7f3038d8187b57d5818cd536534bb995e1"
+    },
+    {
+      "path": "receiving.py",
+      "sha256": "c37f77724dc5a99c1bf8de96609eecd1571fe8222e72080b35a368b1aa5e64bd"
+    },
+    {
+      "path": "build_dispositions.py",
+      "sha256": "22619f9c13c21043e1a537ed22acd89cc89aa51dd1bbdcbe2b97eb4a8a56602e"
+    },
+    {
+      "path": "source_binding.py",
+      "sha256": "fc4bbd2af1442f105a4e194161b52cb6f8948501da98bf65f595ff73114233b6"
+    },
+    {
+      "path": "build_gap_audit.py",
+      "sha256": "689bcec06959e2057a24f1562994d69f526955b10c4a8b3ffc7f88baeced6408"
+    },
+    {
+      "path": "verify_author_consistency.py",
+      "sha256": "dc34a0057374016c8036e3a880c9dc49750daa335b1ea20694813ea3309d6336"
+    }
+  ],
+  "limits": [
+    "Checks reconcile the author record and bounded receiving only.",
+    "No predecessor experiment or completed QF02/QF03 investigation is rerun.",
+    "The existing two independent scientific functions must judge the final exact core."
+  ]
+}

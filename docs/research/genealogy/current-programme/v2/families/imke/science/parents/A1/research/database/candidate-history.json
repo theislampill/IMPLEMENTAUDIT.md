@@ -1,0 +1,739 @@
+{
+  "note": "History records questions and adversarial strong versions; these were not prior endorsements. No exact-meaning duplicates were manufactured to reduce relation work.",
+  "candidate_history": [
+    {
+      "id": "H-DB-01",
+      "date": "2026-12-06",
+      "origin_kind": "research question developed from field mechanisms",
+      "initial_statement": "Logical facts can be separated from their physical access representation.",
+      "stages": [
+        "Provisional branch question",
+        "Primary mechanism and rival/boundary material received",
+        "Applicability and cheaper path specified",
+        "Scoped property admitted to author synthesis"
+      ],
+      "disposition": "ADMITTED_SCOPED",
+      "canonical_claim_ids": [
+        "DB-01"
+      ],
+      "semantic_content_retained": [
+        "Choose identity and representational distinctions sufficient for the intended queries; a physical rewrite preserves answers only under the declared logical semantics. Relational, navigational, object, semistructured and property-graph choices expose different identities and operations.",
+        "A value-equal copy may represent a different object; a path can connect records without asserting the intended relationship; access-path changes can leak into semantics if preconditions fail.",
+        "Chen's conceptual-semantic concern and object identity show that relational organization alone does not choose an adequate model; semistructured and graph models remain alternatives. Learned indexes can retain exact correction, so learning in access machinery is not automatically semantic approximation.",
+        "DB-CASE-02",
+        "DB-CASE-11"
+      ],
+      "exclusion_reason": null,
+      "relationship_eligibility": "Retained canonical meaning includes negative/conditional content; no exclusion for rejected universal wording."
+    },
+    {
+      "id": "H-DB-02",
+      "date": "2026-12-06",
+      "origin_kind": "research question and explicitly tested strong interpretation",
+      "initial_statement": "A consistent database provides trustworthy facts.",
+      "stages": [
+        "Provisional branch question",
+        "Strong implication formulated as a discriminator, not endorsed as a recommendation",
+        "Primary support/contrary evidence received",
+        "Universal implication rejected or narrowed; valid mechanism and counterexample retained"
+      ],
+      "disposition": "ADMITTED_BOUNDARY",
+      "canonical_claim_ids": [
+        "DB-02"
+      ],
+      "semantic_content_retained": [
+        "Constraint satisfaction establishes internal admissibility under supplied rules. A structurally valid database can contain false, obsolete or unauthorized assertions; repair-consistent answers remain policy-relative.",
+        "The constraint theory omits external facts; several contradictory realities can satisfy the same structural conditions. Combining locally consistent sources can violate a global constraint.",
+        "Consistent-query-answer repair semantics is useful precisely because inconsistent sources can still support some stable answers; rejecting external-truth sufficiency does not reject integrity checking.",
+        "DB-CASE-01"
+      ],
+      "exclusion_reason": null,
+      "relationship_eligibility": "Retained canonical meaning includes negative/conditional content; no exclusion for rejected universal wording."
+    },
+    {
+      "id": "H-DB-03",
+      "date": "2026-12-06",
+      "origin_kind": "research question developed from field mechanisms",
+      "initial_statement": "Normalize repeated data to preserve correctness and reduce redundancy.",
+      "stages": [
+        "Provisional branch question",
+        "Primary mechanism and rival/boundary material received",
+        "Applicability and cheaper path specified",
+        "Scoped property admitted to author synthesis"
+      ],
+      "disposition": "ADMITTED_SCOPED",
+      "canonical_claim_ids": [
+        "DB-03"
+      ],
+      "semantic_content_retained": [
+        "Declared dependencies can justify lossless decomposition and reduce particular update anomalies. Dependency preservation, query cost, and reconstruction of the intended information are separate obligations.",
+        "Repeated facts diverge during update; a join of projections can add tuples if the dependency needed for losslessness does not hold.",
+        "A normalized design need not minimize total cost. One successful reconstruction does not prove a dependency; DB-CASE-03 includes both a valid conditional example and a lossy alternative.",
+        "DB-CASE-03"
+      ],
+      "exclusion_reason": null,
+      "relationship_eligibility": "Retained canonical meaning includes negative/conditional content; no exclusion for rejected universal wording."
+    },
+    {
+      "id": "H-DB-04",
+      "date": "2026-12-06",
+      "origin_kind": "research question developed from field mechanisms",
+      "initial_statement": "Correct execution of a query produces the correct answer.",
+      "stages": [
+        "Provisional branch question",
+        "Primary mechanism and rival/boundary material received",
+        "Applicability and cheaper path specified",
+        "Scoped property admitted to author synthesis"
+      ],
+      "disposition": "ADMITTED_SCOPED",
+      "canonical_claim_ids": [
+        "DB-04"
+      ],
+      "semantic_content_retained": [
+        "Execution correctness concerns a specified query under a specified language and data model. Set/bag behavior, nulls, keys, joins and operator order must match the intended question before a result is justified.",
+        "Join multiplicity inflates sums; DISTINCT can erase meaningful multiplicity; null comparisons and equality rules alter selection; a path is mistaken for a domain assertion.",
+        "Changing to set semantics is not a universal repair: bags legitimately count events, occurrences and derivations. Probabilistic/graph languages require their own semantics.",
+        "DB-CASE-04",
+        "DB-CASE-05"
+      ],
+      "exclusion_reason": null,
+      "relationship_eligibility": "Retained canonical meaning includes negative/conditional content; no exclusion for rejected universal wording."
+    },
+    {
+      "id": "H-DB-05",
+      "date": "2026-12-06",
+      "origin_kind": "research question and explicitly tested strong interpretation",
+      "initial_statement": "If a query finds no supporting row, the proposition is false.",
+      "stages": [
+        "Provisional branch question",
+        "Strong implication formulated as a discriminator, not endorsed as a recommendation",
+        "Primary support/contrary evidence received",
+        "Universal implication rejected or narrowed; valid mechanism and counterexample retained"
+      ],
+      "disposition": "ADMITTED_BOUNDARY",
+      "canonical_claim_ids": [
+        "DB-05"
+      ],
+      "semantic_content_retained": [
+        "Failure to find a tuple supports negation only under an adequate local completeness assumption. Under incomplete information, truth, falsity, possible truth and insufficient evidence are distinct.",
+        "Open or partial sources omit true tuples; marked unknowns can correlate across operations; an empty result can also reflect access or scope failure.",
+        "Closed-world reasoning is valuable within justified domains; not all absent evidence is permanently unknowable. Universal-solution UCQ results do not extend unchanged to inequalities.",
+        "DB-CASE-05",
+        "DB-CASE-08"
+      ],
+      "exclusion_reason": null,
+      "relationship_eligibility": "Retained canonical meaning includes negative/conditional content; no exclusion for rejected universal wording."
+    },
+    {
+      "id": "H-DB-06",
+      "date": "2026-12-06",
+      "origin_kind": "research question and explicitly tested strong interpretation",
+      "initial_statement": "A consistent snapshot or committed transaction preserves all relevant invariants.",
+      "stages": [
+        "Provisional branch question",
+        "Strong implication formulated as a discriminator, not endorsed as a recommendation",
+        "Primary support/contrary evidence received",
+        "Universal implication rejected or narrowed; valid mechanism and counterexample retained"
+      ],
+      "disposition": "ADMITTED_BOUNDARY",
+      "canonical_claim_ids": [
+        "DB-06"
+      ],
+      "semantic_content_retained": [
+        "Visibility, atomic commit, serializability and failure recovery have different scopes. Snapshot isolation can admit write skew; recovery preserves logged state transitions rather than correcting false source assertions.",
+        "Concurrent decisions depend on a common old snapshot but update different rows; crash recovery and semantic correction are conflated.",
+        "Isolation-level names alone are insufficient; a stronger level can cost more and still does not prove the application transaction is correct.",
+        "DB-CASE-06"
+      ],
+      "exclusion_reason": null,
+      "relationship_eligibility": "Retained canonical meaning includes negative/conditional content; no exclusion for rejected universal wording."
+    },
+    {
+      "id": "H-DB-07",
+      "date": "2026-12-06",
+      "origin_kind": "research question developed from field mechanisms",
+      "initial_statement": "Matching entity identifiers allow records to be combined.",
+      "stages": [
+        "Provisional branch question",
+        "Primary mechanism and rival/boundary material received",
+        "Applicability and cheaper path specified",
+        "Scoped property admitted to author synthesis"
+      ],
+      "disposition": "ADMITTED_SCOPED",
+      "canonical_claim_ids": [
+        "DB-07"
+      ],
+      "semantic_content_retained": [
+        "A join intended to justify a claim must align identity, role, valid-time/context and relevant observation/version scope. Transaction time and valid time answer different historical questions.",
+        "An old test is joined to a new requirement by name; time of recording is treated as time of validity; nonoverlapping valid intervals yield a fabricated combined state.",
+        "Requiring exact version equality can be overly strict if a justified compatibility relation exists. A timestamp is not itself proof of currentness.",
+        "DB-CASE-01"
+      ],
+      "exclusion_reason": null,
+      "relationship_eligibility": "Retained canonical meaning includes negative/conditional content; no exclusion for rejected universal wording."
+    },
+    {
+      "id": "H-DB-08",
+      "date": "2026-12-06",
+      "origin_kind": "research question developed from field mechanisms",
+      "initial_statement": "A successful format migration preserves the meaning of records.",
+      "stages": [
+        "Provisional branch question",
+        "Primary mechanism and rival/boundary material received",
+        "Applicability and cheaper path specified",
+        "Scoped property admitted to author synthesis"
+      ],
+      "disposition": "ADMITTED_SCOPED",
+      "canonical_claim_ids": [
+        "DB-08"
+      ],
+      "semantic_content_retained": [
+        "A migration preserves only the distinctions retained or reconstructible under its declared mapping. Origin, units and old query meaning may require tags, inverse mappings or explicit loss declarations.",
+        "Union merges two sources without origins; identical bytes acquire different units; dropped information makes inversion impossible for some questions.",
+        "PRISM includes noninvertible operations and practical workarounds; preservation is not guaranteed by naming an operator. Retaining all history can be unnecessary for a narrow use.",
+        "DB-CASE-02",
+        "DB-CASE-11"
+      ],
+      "exclusion_reason": null,
+      "relationship_eligibility": "Retained canonical meaning includes negative/conditional content; no exclusion for rejected universal wording."
+    },
+    {
+      "id": "H-DB-09",
+      "date": "2026-12-06",
+      "origin_kind": "research question developed from field mechanisms",
+      "initial_statement": "Attach provenance and the output becomes justified.",
+      "stages": [
+        "Provisional branch question",
+        "Primary mechanism and rival/boundary material received",
+        "Applicability and cheaper path specified",
+        "Scoped property admitted to author synthesis"
+      ],
+      "disposition": "ADMITTED_SCOPED",
+      "canonical_claim_ids": [
+        "DB-09"
+      ],
+      "semantic_content_retained": [
+        "Origin/location, supporting witnesses and derivational algebra answer different questions. Preserve the needed provenance type and operator scope; none alone establishes the truth, independence or authority of the inputs.",
+        "Where a cell was copied from differs from which tuples support an answer; a derivation polynomial preserves combinations/multiplicity but not arbitrary external causation or truth.",
+        "Where-provenance may vary with rewriting; why-provenance is easier than complete future maintenance. A bare source list does not reconstruct a computation.",
+        "DB-CASE-07",
+        "DB-CASE-08",
+        "DB-CASE-12"
+      ],
+      "exclusion_reason": null,
+      "relationship_eligibility": "Retained canonical meaning includes negative/conditional content; no exclusion for rejected universal wording."
+    },
+    {
+      "id": "H-DB-10",
+      "date": "2026-12-06",
+      "origin_kind": "research question and explicitly tested strong interpretation",
+      "initial_statement": "The positive provenance algebra composes through difference, aggregation and summarization.",
+      "stages": [
+        "Provisional branch question",
+        "Strong implication formulated as a discriminator, not endorsed as a recommendation",
+        "Primary support/contrary evidence received",
+        "Universal implication rejected or narrowed; valid mechanism and counterexample retained"
+      ],
+      "disposition": "ADMITTED_BOUNDARY",
+      "canonical_claim_ids": [
+        "DB-10"
+      ],
+      "semantic_content_retained": [
+        "Negation and aggregation require additional semantics and may conflict with desired algebraic identities. Numeric aggregate-value provenance has a scoped construction; natural-language aggregation requires separate validation of its assumptions.",
+        "Difference interacts with monus axioms that fail for some semirings; tuple-only tags miss how an aggregate value changes; a nonassociative summarizer is treated as a commutative monoid.",
+        "The negative result is an incompatibility among chosen axioms, not impossibility of every negation provenance. LOTUS's operator definition does not prove arbitrary text summarizers satisfy associativity.",
+        "DB-CASE-08",
+        "DB-CASE-12"
+      ],
+      "exclusion_reason": null,
+      "relationship_eligibility": "Retained canonical meaning includes negative/conditional content; no exclusion for rejected universal wording."
+    },
+    {
+      "id": "H-DB-11",
+      "date": "2026-12-06",
+      "origin_kind": "research question developed from field mechanisms",
+      "initial_statement": "Integrating individually valid sources yields one consistent answer.",
+      "stages": [
+        "Provisional branch question",
+        "Primary mechanism and rival/boundary material received",
+        "Applicability and cheaper path specified",
+        "Scoped property admitted to author synthesis"
+      ],
+      "disposition": "ADMITTED_SCOPED",
+      "canonical_claim_ids": [
+        "DB-11"
+      ],
+      "semantic_content_retained": [
+        "Integrated answers depend on explicit source/global mappings, completeness assumptions and conflict/repair policy. Universal-solution and repair invariance provide distinct, scoped notions of robustness.",
+        "One key identifies incompatible source assertions; source coverage differs; many target instances satisfy mappings; different repairs support different answers.",
+        "Certain answers can be too conservative for a decision; repairs encode a preference notion rather than discovering truth. UCQ guarantees fail for naive inequality extensions.",
+        "DB-CASE-01",
+        "DB-CASE-11"
+      ],
+      "exclusion_reason": null,
+      "relationship_eligibility": "Retained canonical meaning includes negative/conditional content; no exclusion for rejected universal wording."
+    },
+    {
+      "id": "H-DB-12",
+      "date": "2026-12-06",
+      "origin_kind": "research question and explicitly tested strong interpretation",
+      "initial_statement": "Current answer provenance identifies everything that must be refreshed.",
+      "stages": [
+        "Provisional branch question",
+        "Strong implication formulated as a discriminator, not endorsed as a recommendation",
+        "Primary support/contrary evidence received",
+        "Universal implication rejected or narrowed; valid mechanism and counterexample retained"
+      ],
+      "disposition": "ADMITTED_BOUNDARY",
+      "canonical_claim_ids": [
+        "DB-12"
+      ],
+      "semantic_content_retained": [
+        "A maintained view can remain correct through complete delta/dependency semantics for its operators and update domain. Existing positive witnesses alone can miss future insertions, negation and interpretation changes; equal result values can hide changed support.",
+        "An anti-join result has no existing blocker tuple to track; changes to schema/context affect meaning; cancelling updates preserve output bytes while changing its derivation.",
+        "A universal provenance-to-refresh equivalence is rejected. DBToaster provides powerful fragments but auxiliary materialization/search has cost and not every query/update mix is favorable.",
+        "DB-CASE-08",
+        "DB-CASE-09",
+        "DB-CASE-12"
+      ],
+      "exclusion_reason": null,
+      "relationship_eligibility": "Retained canonical meaning includes negative/conditional content; no exclusion for rejected universal wording."
+    },
+    {
+      "id": "H-DB-13",
+      "date": "2026-12-06",
+      "origin_kind": "research question developed from field mechanisms",
+      "initial_statement": "The optimized or materialized plan is the best way to answer.",
+      "stages": [
+        "Provisional branch question",
+        "Primary mechanism and rival/boundary material received",
+        "Applicability and cheaper path specified",
+        "Scoped property admitted to author synthesis"
+      ],
+      "disposition": "ADMITTED_SCOPED",
+      "canonical_claim_ids": [
+        "DB-13"
+      ],
+      "semantic_content_retained": [
+        "A cost-based selection is conditional on semantic validity, considered alternatives, model estimates and workload. Setup, maintenance, validation, retention and failure/retry costs belong in comparison with direct access.",
+        "Bad cardinality/quality estimates choose poor plans; setup dominates a small task; stored state creates upkeep; uncounted retries or sampling bias distort comparison.",
+        "JOB exposes estimator sensitivity in its tested setting; learned indexes with correction and semantic operators pose different correctness questions. No general preference for either learned or conventional access follows.",
+        "DB-CASE-09",
+        "DB-CASE-10"
+      ],
+      "exclusion_reason": null,
+      "relationship_eligibility": "Retained canonical meaning includes negative/conditional content; no exclusion for rejected universal wording."
+    },
+    {
+      "id": "H-DB-14",
+      "date": "2026-12-06",
+      "origin_kind": "research question and explicitly tested strong interpretation",
+      "initial_statement": "An accuracy-guaranteed semantic operator provides a correct final factual answer.",
+      "stages": [
+        "Provisional branch question",
+        "Strong implication formulated as a discriminator, not endorsed as a recommendation",
+        "Primary support/contrary evidence received",
+        "Universal implication rejected or narrowed; valid mechanism and counterexample retained"
+      ],
+      "disposition": "ADMITTED_BOUNDARY",
+      "canonical_claim_ids": [
+        "DB-14"
+      ],
+      "semantic_content_retained": [
+        "Reference-relative statistical accuracy, human/domain correctness and end-to-end pipeline quality are separate. Specify model, prompts, reference algorithm, metric, sampling and uncertainty; validate interactions and final task outcomes.",
+        "A reference is itself wrong; downstream input depends on upstream errors; estimates or LLM judges do not match actual task quality; backend/model changes invalidate calibration.",
+        "LOTUS itself defines the reference-relative scope; Abacus acknowledges correlated operators; SemBench exposes evaluation/control costs. Sema is a distinct contemporary integration route received at abstract level only."
+      ],
+      "exclusion_reason": null,
+      "relationship_eligibility": "Retained canonical meaning includes negative/conditional content; no exclusion for rejected universal wording."
+    },
+    {
+      "id": "H-DB-15",
+      "date": "2026-12-06",
+      "origin_kind": "research question and explicitly tested strong interpretation",
+      "initial_statement": "Multiple derivations or sources increase support as independent evidence.",
+      "stages": [
+        "Provisional branch question",
+        "Strong implication formulated as a discriminator, not endorsed as a recommendation",
+        "Primary support/contrary evidence received",
+        "Universal implication rejected or narrowed; valid mechanism and counterexample retained"
+      ],
+      "disposition": "ADMITTED_BOUNDARY",
+      "canonical_claim_ids": [
+        "DB-15"
+      ],
+      "semantic_content_retained": [
+        "Derived records can share base events and errors. Combine probabilities only under an explicit dependence model; duplicate evidence may add multiplicity or an alternative derivation without adding independent confirmation.",
+        "Naive multiplication/union treats correlated derived tuples as independent, even when base tuples were independent; duplicated text repeats one base event.",
+        "Knowing lineage alone does not give probabilities; a probabilistic DB formalism does not supply human trust calibration. Repeated observations can add information when the event/error model actually differs.",
+        "DB-CASE-07"
+      ],
+      "exclusion_reason": null,
+      "relationship_eligibility": "Retained canonical meaning includes negative/conditional content; no exclusion for rejected universal wording."
+    },
+    {
+      "id": "H-DB-16",
+      "date": "2026-12-06",
+      "origin_kind": "published universal implication subjected to adversarial examination; no prior endorsement",
+      "initial_statement": "Every subplan of a Pareto-optimal plan is Pareto-optimal under independent operator metrics.",
+      "stages": [
+        "Contemporary primary source encountered during frontier search",
+        "Exact cost model and proof received",
+        "Constructed noncritical-path counterexample executed",
+        "Weaker representative/pruning possibility retained for independent assessment"
+      ],
+      "disposition": "ADMITTED_ADVERSARIAL_BOUNDARY",
+      "canonical_claim_ids": [
+        "DB-16"
+      ],
+      "semantic_content_retained": [
+        "Under the published max-path latency model and ordinary nondominance, a strict local improvement can leave the root metric vector unchanged. A weaker existence-of-equally-good-representative claim may justify pruning under monotone substitutable composition.",
+        "Faster noncritical path is absorbed by max while other metrics stay equal; independence alone does not remove the plateau.",
+        "The finite witness does not show Abacus fails to find a useful plan. Restricting to strictly sensitive chains or quotienting equal outcomes could change the intended statement; author clarification and independent examination remain appropriate.",
+        "DB-CASE-10"
+      ],
+      "exclusion_reason": null,
+      "relationship_eligibility": "Retained canonical meaning includes negative/conditional content; no exclusion for rejected universal wording."
+    },
+    {
+      "id": "H-DB-17",
+      "date": "2026-12-06",
+      "origin_kind": "explicit cheaper-path/rival candidate",
+      "initial_statement": "Every evidence workflow should use a persistent database, provenance graph or materialized view.",
+      "stages": [
+        "Field methods compared with direct access",
+        "One-use and small-source controls retained"
+      ],
+      "disposition": "REJECTED_UNIVERSAL_RETAINED_BOUNDARY",
+      "canonical_claim_ids": [
+        "DB-01",
+        "DB-09",
+        "DB-12",
+        "DB-13"
+      ],
+      "semantic_content_retained": [
+        "A direct exact source read is an admissible positive outcome.",
+        "Setup, maintenance and retention can exceed reuse benefit."
+      ],
+      "exclusion_reason": null,
+      "relationship_eligibility": "ELIGIBLE through explicit canonical boundary content"
+    },
+    {
+      "id": "H-DB-18",
+      "date": "2026-12-06",
+      "origin_kind": "historical lead",
+      "initial_statement": "Further normalization history beyond received Fagin theorem could materially sharpen the admitted property.",
+      "stages": [
+        "Source lead discovered",
+        "Fagin primary supplies load-bearing dependency/lossless mechanism",
+        "Specific Codd1971/1972 priority detail left unclaimed"
+      ],
+      "disposition": "UNRESOLVED_SOURCE_DETAIL_NONLOADBEARING",
+      "canonical_claim_ids": [
+        "DB-03"
+      ],
+      "semantic_content_retained": [
+        "Do not assert unreceived 2NF/3NF genealogy details as established."
+      ],
+      "exclusion_reason": "No distinct scientific property excluded; the bibliographic lead is not evidence for an unread theorem.",
+      "relationship_eligibility": "Boundary eligible through DB-03; source lead remains in register"
+    },
+    {
+      "id": "H-DB-19",
+      "date": "2026-12-06",
+      "origin_kind": "contemporary inaccessible research lead",
+      "initial_statement": "October2026 run-to-run semantic-query variance research might change reliability conclusions.",
+      "stages": [
+        "Discovered via benchmark catalog/search",
+        "Primary abstract route failed",
+        "Official-domain search did not recover primary text",
+        "PDF recovery failed",
+        "Specific empirical claims withheld; observed repeat-variability concern already received from SemBench"
+      ],
+      "disposition": "UNRESOLVED_PRIMARY_ACCESS",
+      "canonical_claim_ids": [
+        "DB-14"
+      ],
+      "semantic_content_retained": [
+        "No numeric variance claim or independence inference from unreceived source.",
+        "Reopen after primary receipt or materially changed variance evidence."
+      ],
+      "exclusion_reason": "No hypothesis excluded as false; source access caps the claim.",
+      "relationship_eligibility": "Access limit and repeat-run condition remain eligible via DB-14"
+    }
+  ],
+  "canonical_map": [
+    {
+      "history_id": "H-DB-01",
+      "canonical_claim_ids": [
+        "DB-01"
+      ],
+      "relation": "DEVELOPED_INTO_OR_LIMITS",
+      "semantic_preservation": [
+        "Choose identity and representational distinctions sufficient for the intended queries; a physical rewrite preserves answers only under the declared logical semantics. Relational, navigational, object, semistructured and property-graph choices expose different identities and operations.",
+        "A value-equal copy may represent a different object; a path can connect records without asserting the intended relationship; access-path changes can leak into semantics if preconditions fail.",
+        "Chen's conceptual-semantic concern and object identity show that relational organization alone does not choose an adequate model; semistructured and graph models remain alternatives. Learned indexes can retain exact correction, so learning in access machinery is not automatically semantic approximation.",
+        "DB-CASE-02",
+        "DB-CASE-11"
+      ],
+      "exact_alias": false
+    },
+    {
+      "history_id": "H-DB-02",
+      "canonical_claim_ids": [
+        "DB-02"
+      ],
+      "relation": "NARROWED_WITH_BOUNDARY_PRESERVATION",
+      "semantic_preservation": [
+        "Constraint satisfaction establishes internal admissibility under supplied rules. A structurally valid database can contain false, obsolete or unauthorized assertions; repair-consistent answers remain policy-relative.",
+        "The constraint theory omits external facts; several contradictory realities can satisfy the same structural conditions. Combining locally consistent sources can violate a global constraint.",
+        "Consistent-query-answer repair semantics is useful precisely because inconsistent sources can still support some stable answers; rejecting external-truth sufficiency does not reject integrity checking.",
+        "DB-CASE-01"
+      ],
+      "exact_alias": false
+    },
+    {
+      "history_id": "H-DB-03",
+      "canonical_claim_ids": [
+        "DB-03"
+      ],
+      "relation": "DEVELOPED_INTO_OR_LIMITS",
+      "semantic_preservation": [
+        "Declared dependencies can justify lossless decomposition and reduce particular update anomalies. Dependency preservation, query cost, and reconstruction of the intended information are separate obligations.",
+        "Repeated facts diverge during update; a join of projections can add tuples if the dependency needed for losslessness does not hold.",
+        "A normalized design need not minimize total cost. One successful reconstruction does not prove a dependency; DB-CASE-03 includes both a valid conditional example and a lossy alternative.",
+        "DB-CASE-03"
+      ],
+      "exact_alias": false
+    },
+    {
+      "history_id": "H-DB-04",
+      "canonical_claim_ids": [
+        "DB-04"
+      ],
+      "relation": "DEVELOPED_INTO_OR_LIMITS",
+      "semantic_preservation": [
+        "Execution correctness concerns a specified query under a specified language and data model. Set/bag behavior, nulls, keys, joins and operator order must match the intended question before a result is justified.",
+        "Join multiplicity inflates sums; DISTINCT can erase meaningful multiplicity; null comparisons and equality rules alter selection; a path is mistaken for a domain assertion.",
+        "Changing to set semantics is not a universal repair: bags legitimately count events, occurrences and derivations. Probabilistic/graph languages require their own semantics.",
+        "DB-CASE-04",
+        "DB-CASE-05"
+      ],
+      "exact_alias": false
+    },
+    {
+      "history_id": "H-DB-05",
+      "canonical_claim_ids": [
+        "DB-05"
+      ],
+      "relation": "NARROWED_WITH_BOUNDARY_PRESERVATION",
+      "semantic_preservation": [
+        "Failure to find a tuple supports negation only under an adequate local completeness assumption. Under incomplete information, truth, falsity, possible truth and insufficient evidence are distinct.",
+        "Open or partial sources omit true tuples; marked unknowns can correlate across operations; an empty result can also reflect access or scope failure.",
+        "Closed-world reasoning is valuable within justified domains; not all absent evidence is permanently unknowable. Universal-solution UCQ results do not extend unchanged to inequalities.",
+        "DB-CASE-05",
+        "DB-CASE-08"
+      ],
+      "exact_alias": false
+    },
+    {
+      "history_id": "H-DB-06",
+      "canonical_claim_ids": [
+        "DB-06"
+      ],
+      "relation": "NARROWED_WITH_BOUNDARY_PRESERVATION",
+      "semantic_preservation": [
+        "Visibility, atomic commit, serializability and failure recovery have different scopes. Snapshot isolation can admit write skew; recovery preserves logged state transitions rather than correcting false source assertions.",
+        "Concurrent decisions depend on a common old snapshot but update different rows; crash recovery and semantic correction are conflated.",
+        "Isolation-level names alone are insufficient; a stronger level can cost more and still does not prove the application transaction is correct.",
+        "DB-CASE-06"
+      ],
+      "exact_alias": false
+    },
+    {
+      "history_id": "H-DB-07",
+      "canonical_claim_ids": [
+        "DB-07"
+      ],
+      "relation": "DEVELOPED_INTO_OR_LIMITS",
+      "semantic_preservation": [
+        "A join intended to justify a claim must align identity, role, valid-time/context and relevant observation/version scope. Transaction time and valid time answer different historical questions.",
+        "An old test is joined to a new requirement by name; time of recording is treated as time of validity; nonoverlapping valid intervals yield a fabricated combined state.",
+        "Requiring exact version equality can be overly strict if a justified compatibility relation exists. A timestamp is not itself proof of currentness.",
+        "DB-CASE-01"
+      ],
+      "exact_alias": false
+    },
+    {
+      "history_id": "H-DB-08",
+      "canonical_claim_ids": [
+        "DB-08"
+      ],
+      "relation": "DEVELOPED_INTO_OR_LIMITS",
+      "semantic_preservation": [
+        "A migration preserves only the distinctions retained or reconstructible under its declared mapping. Origin, units and old query meaning may require tags, inverse mappings or explicit loss declarations.",
+        "Union merges two sources without origins; identical bytes acquire different units; dropped information makes inversion impossible for some questions.",
+        "PRISM includes noninvertible operations and practical workarounds; preservation is not guaranteed by naming an operator. Retaining all history can be unnecessary for a narrow use.",
+        "DB-CASE-02",
+        "DB-CASE-11"
+      ],
+      "exact_alias": false
+    },
+    {
+      "history_id": "H-DB-09",
+      "canonical_claim_ids": [
+        "DB-09"
+      ],
+      "relation": "DEVELOPED_INTO_OR_LIMITS",
+      "semantic_preservation": [
+        "Origin/location, supporting witnesses and derivational algebra answer different questions. Preserve the needed provenance type and operator scope; none alone establishes the truth, independence or authority of the inputs.",
+        "Where a cell was copied from differs from which tuples support an answer; a derivation polynomial preserves combinations/multiplicity but not arbitrary external causation or truth.",
+        "Where-provenance may vary with rewriting; why-provenance is easier than complete future maintenance. A bare source list does not reconstruct a computation.",
+        "DB-CASE-07",
+        "DB-CASE-08",
+        "DB-CASE-12"
+      ],
+      "exact_alias": false
+    },
+    {
+      "history_id": "H-DB-10",
+      "canonical_claim_ids": [
+        "DB-10"
+      ],
+      "relation": "NARROWED_WITH_BOUNDARY_PRESERVATION",
+      "semantic_preservation": [
+        "Negation and aggregation require additional semantics and may conflict with desired algebraic identities. Numeric aggregate-value provenance has a scoped construction; natural-language aggregation requires separate validation of its assumptions.",
+        "Difference interacts with monus axioms that fail for some semirings; tuple-only tags miss how an aggregate value changes; a nonassociative summarizer is treated as a commutative monoid.",
+        "The negative result is an incompatibility among chosen axioms, not impossibility of every negation provenance. LOTUS's operator definition does not prove arbitrary text summarizers satisfy associativity.",
+        "DB-CASE-08",
+        "DB-CASE-12"
+      ],
+      "exact_alias": false
+    },
+    {
+      "history_id": "H-DB-11",
+      "canonical_claim_ids": [
+        "DB-11"
+      ],
+      "relation": "DEVELOPED_INTO_OR_LIMITS",
+      "semantic_preservation": [
+        "Integrated answers depend on explicit source/global mappings, completeness assumptions and conflict/repair policy. Universal-solution and repair invariance provide distinct, scoped notions of robustness.",
+        "One key identifies incompatible source assertions; source coverage differs; many target instances satisfy mappings; different repairs support different answers.",
+        "Certain answers can be too conservative for a decision; repairs encode a preference notion rather than discovering truth. UCQ guarantees fail for naive inequality extensions.",
+        "DB-CASE-01",
+        "DB-CASE-11"
+      ],
+      "exact_alias": false
+    },
+    {
+      "history_id": "H-DB-12",
+      "canonical_claim_ids": [
+        "DB-12"
+      ],
+      "relation": "NARROWED_WITH_BOUNDARY_PRESERVATION",
+      "semantic_preservation": [
+        "A maintained view can remain correct through complete delta/dependency semantics for its operators and update domain. Existing positive witnesses alone can miss future insertions, negation and interpretation changes; equal result values can hide changed support.",
+        "An anti-join result has no existing blocker tuple to track; changes to schema/context affect meaning; cancelling updates preserve output bytes while changing its derivation.",
+        "A universal provenance-to-refresh equivalence is rejected. DBToaster provides powerful fragments but auxiliary materialization/search has cost and not every query/update mix is favorable.",
+        "DB-CASE-08",
+        "DB-CASE-09",
+        "DB-CASE-12"
+      ],
+      "exact_alias": false
+    },
+    {
+      "history_id": "H-DB-13",
+      "canonical_claim_ids": [
+        "DB-13"
+      ],
+      "relation": "DEVELOPED_INTO_OR_LIMITS",
+      "semantic_preservation": [
+        "A cost-based selection is conditional on semantic validity, considered alternatives, model estimates and workload. Setup, maintenance, validation, retention and failure/retry costs belong in comparison with direct access.",
+        "Bad cardinality/quality estimates choose poor plans; setup dominates a small task; stored state creates upkeep; uncounted retries or sampling bias distort comparison.",
+        "JOB exposes estimator sensitivity in its tested setting; learned indexes with correction and semantic operators pose different correctness questions. No general preference for either learned or conventional access follows.",
+        "DB-CASE-09",
+        "DB-CASE-10"
+      ],
+      "exact_alias": false
+    },
+    {
+      "history_id": "H-DB-14",
+      "canonical_claim_ids": [
+        "DB-14"
+      ],
+      "relation": "NARROWED_WITH_BOUNDARY_PRESERVATION",
+      "semantic_preservation": [
+        "Reference-relative statistical accuracy, human/domain correctness and end-to-end pipeline quality are separate. Specify model, prompts, reference algorithm, metric, sampling and uncertainty; validate interactions and final task outcomes.",
+        "A reference is itself wrong; downstream input depends on upstream errors; estimates or LLM judges do not match actual task quality; backend/model changes invalidate calibration.",
+        "LOTUS itself defines the reference-relative scope; Abacus acknowledges correlated operators; SemBench exposes evaluation/control costs. Sema is a distinct contemporary integration route received at abstract level only."
+      ],
+      "exact_alias": false
+    },
+    {
+      "history_id": "H-DB-15",
+      "canonical_claim_ids": [
+        "DB-15"
+      ],
+      "relation": "NARROWED_WITH_BOUNDARY_PRESERVATION",
+      "semantic_preservation": [
+        "Derived records can share base events and errors. Combine probabilities only under an explicit dependence model; duplicate evidence may add multiplicity or an alternative derivation without adding independent confirmation.",
+        "Naive multiplication/union treats correlated derived tuples as independent, even when base tuples were independent; duplicated text repeats one base event.",
+        "Knowing lineage alone does not give probabilities; a probabilistic DB formalism does not supply human trust calibration. Repeated observations can add information when the event/error model actually differs.",
+        "DB-CASE-07"
+      ],
+      "exact_alias": false
+    },
+    {
+      "history_id": "H-DB-16",
+      "canonical_claim_ids": [
+        "DB-16"
+      ],
+      "relation": "NARROWED_WITH_BOUNDARY_PRESERVATION",
+      "semantic_preservation": [
+        "Under the published max-path latency model and ordinary nondominance, a strict local improvement can leave the root metric vector unchanged. A weaker existence-of-equally-good-representative claim may justify pruning under monotone substitutable composition.",
+        "Faster noncritical path is absorbed by max while other metrics stay equal; independence alone does not remove the plateau.",
+        "The finite witness does not show Abacus fails to find a useful plan. Restricting to strictly sensitive chains or quotienting equal outcomes could change the intended statement; author clarification and independent examination remain appropriate.",
+        "DB-CASE-10"
+      ],
+      "exact_alias": false
+    },
+    {
+      "history_id": "H-DB-17",
+      "canonical_claim_ids": [
+        "DB-01",
+        "DB-09",
+        "DB-12",
+        "DB-13"
+      ],
+      "relation": "NARROWED_WITH_BOUNDARY_PRESERVATION",
+      "semantic_preservation": [
+        "A direct exact source read is an admissible positive outcome.",
+        "Setup, maintenance and retention can exceed reuse benefit."
+      ],
+      "exact_alias": false
+    },
+    {
+      "history_id": "H-DB-18",
+      "canonical_claim_ids": [
+        "DB-03"
+      ],
+      "relation": "DEVELOPED_INTO_OR_LIMITS",
+      "semantic_preservation": [
+        "Do not assert unreceived 2NF/3NF genealogy details as established."
+      ],
+      "exact_alias": false
+    },
+    {
+      "history_id": "H-DB-19",
+      "canonical_claim_ids": [
+        "DB-14"
+      ],
+      "relation": "DEVELOPED_INTO_OR_LIMITS",
+      "semantic_preservation": [
+        "No numeric variance claim or independence inference from unreceived source.",
+        "Reopen after primary receipt or materially changed variance evidence."
+      ],
+      "exact_alias": false
+    }
+  ]
+}

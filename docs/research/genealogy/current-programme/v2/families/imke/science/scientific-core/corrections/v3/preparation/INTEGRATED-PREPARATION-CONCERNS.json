@@ -1,0 +1,385 @@
+{
+  "role": "NONAUTHOR_PREPARATION_ONLY",
+  "id": "PREP-V3-I01",
+  "observed_at_utc": "2026-12-07T08:32:16.788254+00:00",
+  "status": "CORRECTED_AND_VERIFIED_IN_FINAL_PREPARATION_SNAPSHOT",
+  "classification": "CANONICAL_RESULT_ROUTE_AND_CONSEQUENCE_NORMALIZATION",
+  "dossier_path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json",
+  "dossier_sha256": "59c4b94c9c28567f55af08bb8c8603d2e346bf681207a64d80a12017ed9463a7",
+  "finding": "Lane-local currentness result refs were copied into canonical dossiers/contracts without their location context;15 incoming consequence fields retain category tags. The actual scientific operations/results are present and no status or finite science reversal is requested.",
+  "affected_records": [
+    {
+      "id": "V3-F0049",
+      "source": "A1:AR-08",
+      "target": "A2:CMP-05",
+      "receiver_output": "receiving-results.json#/reverse_CMP05",
+      "changed_consequence": "The unfiltered five-record premise population becomes four current-scope records, only three with known reversibility, while old-success remains historically available. The receiver may not count old-success as current corroboration or turn the unknown row into confirmation. This adds a current-scope constraint to the evidence ledger without manufacturing a new empirical root.",
+      "result_pointer": null,
+      "primary_assessment": "corrections/v3/currentness/directional-deltas.json#/directions/15",
+      "active_cell": {
+        "status": "material",
+        "block_id": "V3-M0049",
+        "contract_ids": [
+          "V3-K0049"
+        ]
+      }
+    },
+    {
+      "id": "V3-F0376",
+      "source": "A2:CMP-05",
+      "target": "A1:AR-08",
+      "receiver_output": "receiving-results.json#/directions/A2:CMP-05",
+      "changed_consequence": "BOUNDED_LEAD_RECEIVED",
+      "result_pointer": null,
+      "primary_assessment": "corrections/v3/currentness/directional-deltas.json#/directions/0",
+      "active_cell": {
+        "status": "material",
+        "block_id": "V3-M0376",
+        "contract_ids": [
+          "V3-K0376"
+        ]
+      }
+    },
+    {
+      "id": "V3-F0390",
+      "source": "A2:CMP-06",
+      "target": "A1:AR-08",
+      "receiver_output": "receiving-results.json#/directions/A2:CMP-06",
+      "changed_consequence": "RECONCILE_PERFORMED",
+      "result_pointer": null,
+      "primary_assessment": "corrections/v3/currentness/directional-deltas.json#/directions/1",
+      "active_cell": {
+        "status": "material",
+        "block_id": "V3-M0390",
+        "contract_ids": [
+          "V3-K0390"
+        ]
+      }
+    },
+    {
+      "id": "V3-F0525",
+      "source": "A2:FCA-01",
+      "target": "A1:AR-08",
+      "receiver_output": "receiving-results.json#/directions/A2:FCA-01",
+      "changed_consequence": "RECONCILE_PERFORMED",
+      "result_pointer": null,
+      "primary_assessment": "corrections/v3/currentness/directional-deltas.json#/directions/2",
+      "active_cell": {
+        "status": "material",
+        "block_id": "V3-M0525",
+        "contract_ids": [
+          "V3-K0525"
+        ]
+      }
+    },
+    {
+      "id": "V3-F0545",
+      "source": "A2:FCA-02",
+      "target": "A1:AR-08",
+      "receiver_output": "receiving-results.json#/directions/A2:FCA-02",
+      "changed_consequence": "RECONCILE_PERFORMED",
+      "result_pointer": null,
+      "primary_assessment": "corrections/v3/currentness/directional-deltas.json#/directions/3",
+      "active_cell": {
+        "status": "material",
+        "block_id": "V3-M0545",
+        "contract_ids": [
+          "V3-K0545"
+        ]
+      }
+    },
+    {
+      "id": "V3-F0594",
+      "source": "A2:FCA-05",
+      "target": "A1:AR-08",
+      "receiver_output": "receiving-results.json#/directions/A2:FCA-05",
+      "changed_consequence": "RECONCILE_PERFORMED",
+      "result_pointer": null,
+      "primary_assessment": "corrections/v3/currentness/directional-deltas.json#/directions/4",
+      "active_cell": {
+        "status": "material",
+        "block_id": "V3-M0594",
+        "contract_ids": [
+          "V3-K0594"
+        ]
+      }
+    },
+    {
+      "id": "V3-F0616",
+      "source": "A2:FCA-06",
+      "target": "A1:AR-08",
+      "receiver_output": "receiving-results.json#/directions/A2:FCA-06",
+      "changed_consequence": "CAUSAL_NEIGHBOR_RECEIVED",
+      "result_pointer": null,
+      "primary_assessment": "corrections/v3/currentness/directional-deltas.json#/directions/5",
+      "active_cell": {
+        "status": "material",
+        "block_id": "V3-M0616",
+        "contract_ids": [
+          "V3-K0616"
+        ]
+      }
+    },
+    {
+      "id": "V3-F0627",
+      "source": "A2:GTS-01",
+      "target": "A1:AR-08",
+      "receiver_output": "receiving-results.json#/directions/A2:GTS-01",
+      "changed_consequence": "BOUNDED_LEAD_RECEIVED",
+      "result_pointer": null,
+      "primary_assessment": "corrections/v3/currentness/directional-deltas.json#/directions/6",
+      "active_cell": {
+        "status": "material",
+        "block_id": "V3-M0627",
+        "contract_ids": [
+          "V3-K0627"
+        ]
+      }
+    },
+    {
+      "id": "V3-F0639",
+      "source": "A2:GTS-02",
+      "target": "A1:AR-08",
+      "receiver_output": "receiving-results.json#/directions/A2:GTS-02",
+      "changed_consequence": "BOUNDED_LEAD_RECEIVED",
+      "result_pointer": null,
+      "primary_assessment": "corrections/v3/currentness/directional-deltas.json#/directions/7",
+      "active_cell": {
+        "status": "material",
+        "block_id": "V3-M0639",
+        "contract_ids": [
+          "V3-K0639"
+        ]
+      }
+    },
+    {
+      "id": "V3-F0651",
+      "source": "A2:GTS-03",
+      "target": "A1:AR-08",
+      "receiver_output": "receiving-results.json#/directions/A2:GTS-03",
+      "changed_consequence": "CAUSAL_NEIGHBOR_RECEIVED",
+      "result_pointer": null,
+      "primary_assessment": "corrections/v3/currentness/directional-deltas.json#/directions/8",
+      "active_cell": {
+        "status": "material",
+        "block_id": "V3-M0651",
+        "contract_ids": [
+          "V3-K0651"
+        ]
+      }
+    },
+    {
+      "id": "V3-F0663",
+      "source": "A2:GTS-04",
+      "target": "A1:AR-08",
+      "receiver_output": "receiving-results.json#/directions/A2:GTS-04",
+      "changed_consequence": "BOUNDED_LEAD_RECEIVED",
+      "result_pointer": null,
+      "primary_assessment": "corrections/v3/currentness/directional-deltas.json#/directions/9",
+      "active_cell": {
+        "status": "material",
+        "block_id": "V3-M0663",
+        "contract_ids": [
+          "V3-K0663"
+        ]
+      }
+    },
+    {
+      "id": "V3-F0674",
+      "source": "A2:GTS-05",
+      "target": "A1:AR-08",
+      "receiver_output": "receiving-results.json#/directions/A2:GTS-05",
+      "changed_consequence": "CAUSAL_NEIGHBOR_RECEIVED",
+      "result_pointer": null,
+      "primary_assessment": "corrections/v3/currentness/directional-deltas.json#/directions/10",
+      "active_cell": {
+        "status": "material",
+        "block_id": "V3-M0674",
+        "contract_ids": [
+          "V3-K0674"
+        ]
+      }
+    },
+    {
+      "id": "V3-F0706",
+      "source": "A2:MDE-01",
+      "target": "A1:AR-08",
+      "receiver_output": "receiving-results.json#/directions/A2:MDE-01",
+      "changed_consequence": "CAUSAL_NEIGHBOR_RECEIVED",
+      "result_pointer": null,
+      "primary_assessment": "corrections/v3/currentness/directional-deltas.json#/directions/11",
+      "active_cell": {
+        "status": "material",
+        "block_id": "V3-M0706",
+        "contract_ids": [
+          "V3-K0706"
+        ]
+      }
+    },
+    {
+      "id": "V3-F0729",
+      "source": "A2:MDE-02",
+      "target": "A1:AR-08",
+      "receiver_output": "receiving-results.json#/directions/A2:MDE-02",
+      "changed_consequence": "RECONCILE_PERFORMED",
+      "result_pointer": null,
+      "primary_assessment": "corrections/v3/currentness/directional-deltas.json#/directions/12",
+      "active_cell": {
+        "status": "material",
+        "block_id": "V3-M0729",
+        "contract_ids": [
+          "V3-K0729"
+        ]
+      }
+    },
+    {
+      "id": "V3-F0752",
+      "source": "A2:MDE-03",
+      "target": "A1:AR-08",
+      "receiver_output": "receiving-results.json#/directions/A2:MDE-03",
+      "changed_consequence": "CAUSAL_NEIGHBOR_RECEIVED",
+      "result_pointer": null,
+      "primary_assessment": "corrections/v3/currentness/directional-deltas.json#/directions/13",
+      "active_cell": {
+        "status": "material",
+        "block_id": "V3-M0752",
+        "contract_ids": [
+          "V3-K0752"
+        ]
+      }
+    },
+    {
+      "id": "V3-F0793",
+      "source": "A2:MDE-07",
+      "target": "A1:AR-08",
+      "receiver_output": "receiving-results.json#/directions/A2:MDE-07",
+      "changed_consequence": "RECONCILE_PERFORMED",
+      "result_pointer": null,
+      "primary_assessment": "corrections/v3/currentness/directional-deltas.json#/directions/14",
+      "active_cell": {
+        "status": "material",
+        "block_id": "V3-M0793",
+        "contract_ids": [
+          "V3-K0793"
+        ]
+      }
+    }
+  ],
+  "desired_evidence": "Current explicit result routes and actual scoped consequences, with category labels separately retained; original snapshot/exposure retained.",
+  "additional_findings": [
+    {
+      "id": "PREP-V3-I02",
+      "status": "CORRECTED_AND_VERIFIED_IN_FINAL_PREPARATION_SNAPSHOT",
+      "observed_at_utc": "2026-12-07T08:33:46.770913+00:00",
+      "classification": "STALE_ACTIVE_INTAKE_SUBJECT_LABEL",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/data/NEUTRAL-INTAKE.json",
+      "sha256": "5a6e2ab1700ebefdf46d171d00d539e04eb9277a3a0c6c8bb035dfabe4db36a6",
+      "current_qualifications": [
+        {
+          "id": "INTAKE-S-N01",
+          "current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED",
+          "final_readiness": "PENDING_SAME_TWO_EXISTING_FUNCTIONS_TERMINALS_ON_EXACT_V3_CORE"
+        },
+        {
+          "id": "INTAKE-S-N02",
+          "current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED",
+          "final_readiness": "PENDING_SAME_TWO_EXISTING_FUNCTIONS_TERMINALS_ON_EXACT_V3_CORE"
+        },
+        {
+          "id": "INTAKE-S-N03",
+          "current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED",
+          "final_readiness": "PENDING_SAME_TWO_EXISTING_FUNCTIONS_TERMINALS_ON_EXACT_V3_CORE"
+        },
+        {
+          "id": "INTAKE-S-N04",
+          "current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED",
+          "final_readiness": "PENDING_SAME_TWO_EXISTING_FUNCTIONS_TERMINALS_ON_EXACT_V3_CORE"
+        },
+        {
+          "id": "INTAKE-S-N05",
+          "current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED",
+          "final_readiness": "PENDING_SAME_TWO_EXISTING_FUNCTIONS_TERMINALS_ON_EXACT_V3_CORE"
+        },
+        {
+          "id": "INTAKE-S-N06",
+          "current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED",
+          "final_readiness": "PENDING_SAME_TWO_EXISTING_FUNCTIONS_TERMINALS_ON_EXACT_V3_CORE"
+        },
+        {
+          "id": "INTAKE-S-N07",
+          "current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED",
+          "final_readiness": "PENDING_SAME_TWO_EXISTING_FUNCTIONS_TERMINALS_ON_EXACT_V3_CORE"
+        },
+        {
+          "id": "INTAKE-S-N08",
+          "current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED",
+          "final_readiness": "PENDING_SAME_TWO_EXISTING_FUNCTIONS_TERMINALS_ON_EXACT_V3_CORE"
+        },
+        {
+          "id": "INTAKE-S-N09",
+          "current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED",
+          "final_readiness": "PENDING_SAME_TWO_EXISTING_FUNCTIONS_TERMINALS_ON_EXACT_V3_CORE"
+        },
+        {
+          "id": "INTAKE-S-N10",
+          "current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED",
+          "final_readiness": "PENDING_SAME_TWO_EXISTING_FUNCTIONS_TERMINALS_ON_EXACT_V3_CORE"
+        },
+        {
+          "id": "INTAKE-S-N11",
+          "current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED",
+          "final_readiness": "PENDING_SAME_TWO_EXISTING_FUNCTIONS_TERMINALS_ON_EXACT_V3_CORE"
+        },
+        {
+          "id": "INTAKE-S-N12",
+          "current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED",
+          "final_readiness": "PENDING_SAME_TWO_EXISTING_FUNCTIONS_TERMINALS_ON_EXACT_V3_CORE"
+        },
+        {
+          "id": "INTAKE-S-N13",
+          "current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED",
+          "final_readiness": "PENDING_SAME_TWO_EXISTING_FUNCTIONS_TERMINALS_ON_EXACT_V3_CORE"
+        },
+        {
+          "id": "INTAKE-S-N14",
+          "current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED",
+          "final_readiness": "PENDING_SAME_TWO_EXISTING_FUNCTIONS_TERMINALS_ON_EXACT_V3_CORE"
+        },
+        {
+          "id": "INTAKE-S-N15",
+          "current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED",
+          "final_readiness": "PENDING_SAME_TWO_EXISTING_FUNCTIONS_TERMINALS_ON_EXACT_V3_CORE"
+        },
+        {
+          "id": "INTAKE-S-N16",
+          "current_qualification": "AUTHOR_CORRECTED_V2; SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS_REQUIRED",
+          "final_readiness": "PENDING_SAME_TWO_EXISTING_FUNCTIONS_TERMINALS_ON_EXACT_V3_CORE"
+        }
+      ],
+      "full_input_rule": "Every inherited trace retains its complete native record/locator and unchanged source-root package. Correction summaries are navigation only; B1–B3 receive the full linked scientific inputs, the v1 review history and both eventual v2 terminal judgments.",
+      "finding": "The 16 current qualification labels still name V2 while the final current readiness names exact V3; full_input_rule calls actual historic v2 judgments eventual. Existing final v3 receiving scope is correct; reconcile active labels or explicitly historical-scope them."
+    }
+  ],
+  "first_repair_readback": {
+    "at_utc": "2026-12-07T08:39:48.214112+00:00",
+    "snapshot_sha256": "a620fd7133d1119b10d85549f49ce715d9b8a780bc5fdbb16b3ce37d2d467129",
+    "dossier_sha256": "6971e3b48d54f63dd03c850b6481149301158cb778eee450ef0a9cfefd07305e",
+    "I01_original16_currentness_records": "CORRECTED_AND_READ_BACK",
+    "I02_current_subject_labels": "CORRECTED_AND_READ_BACK",
+    "same_cause_followup": "83 nested native receiver_output pointers still retained RESULTS.json local context. Author subsequently traced155 nested local result paths across all canonical lanes and is repairing the full location-only class. No science/status changes requested.",
+    "affected_nested_native_list": "INTEGRATED-NESTED-RESULT-ROUTES.json"
+  },
+  "non_scientific_guidance_note": {
+    "path": "receiving/PUBLIC-SCRIPT-SUPPORT-v3.json",
+    "field": "/guidance_alignment_note/remaining_narrative_count",
+    "note": "Historical support task note still requested six-to-eight narrative count update although actual boundary document already says eight. Sent as minor history/currentness reconciliation; no scientific defect or acceptance gate."
+  },
+  "final_readback": {
+    "checked_at_utc": "2026-12-07T08:42:38.265566+00:00",
+    "snapshot_sha256": "0ebcb6e1fa84efb4aeb8f3e718218a5d97d0558432cb3b6206ca5bf162018f91",
+    "final_dossier_sha256": "c5dd678baa57c907e5b5b92d6d994a3875d9866fd80dd22599c3ac16bc26b782",
+    "repair_receipt_sha256": "45ee3838864e86e35b3c9a38bd6dc38c037c97014132715628ef9ac2b28c2b62",
+    "all_checks_pass": true,
+    "evidence": "INTEGRATED-FINAL-PREPARATION-CHECKS.json"
+  }
+}

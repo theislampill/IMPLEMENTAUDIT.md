@@ -1,0 +1,3357 @@
+{
+  "scope": "All 28 outward VIS-P03 directions plus actual internal/rule reach; classifications are author decisions, not D receiving",
+  "predecessor_core_manifest_sha256": "f2eba09d3db13d1e11227d06f840dbe40059f39e32cc10c11ec1196f393d6032",
+  "population_rule": "Every normalized relation with source==VIS-P03; all28 directions, independent of status. Extend to the one outward intra-VIS relation and shared rule V03 because the same candidate/result interface appears there.",
+  "rows": [
+    {
+      "id": "VIS-P03__TO__C-P01",
+      "normalized_index_v2": 856,
+      "disposition": "STATUS_AND_SUBSTANTIVE_RATIONALE_RETAINED",
+      "reason": "Retain U for the explicitly selected comparative reduction in reuse error. No occurrence or improvement is inferred. A candidate may remain an inquiry alternative; this U must not be read as denying all possible partial inputs.",
+      "status_changed": false,
+      "before": {
+        "id": "VIS-P03__TO__C-P01",
+        "source": "VIS-P03",
+        "target": "C-P01",
+        "status": "UNRESOLVED_AFTER_EXAMINATION",
+        "semantic_type": "PLAUSIBLE_RECEIVING_EFFECT_UNESTABLISHED",
+        "operation_or_rationale": "A candidate lower-error encoding could reduce receiving mistakes in a numerical reuse task, but no actual encoding/reader comparison in this packet establishes that effect.",
+        "source_output": [
+          "candidate lower-error encoding"
+        ],
+        "receiving_inputs": [
+          "source claim, rationale, evidence and scope",
+          "receiving task and changed premises",
+          "available primitives and skills",
+          "criterion and sufficient alternative"
+        ],
+        "guard": "A versioned design-and-use or renewal episode meeting the named properties' activation conditions; the concrete receiving operation below defines the narrower shared question",
+        "independent_premises": [],
+        "discriminator": "A specified receiving task, equal-information sufficient alternative and actual outcome/cost comparison for the named effect; fixed tasks do not require an unnecessary interface",
+        "source_ids": [
+          "C-S01",
+          "C-S03",
+          "C-S04",
+          "C-S05",
+          "VIS-S03",
+          "VIS-S10",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S30"
+        ],
+        "profile_ids": [
+          "C-PROFILE-ECONOMY",
+          "C-PROFILE-EPISODE",
+          "C-PROFILE-REUSE",
+          "VIS-PROFILE-EVIDENCE",
+          "VIS-PROFILE-READER"
+        ],
+        "detail_locator": "scientific/composite/composite-relations.json#/pairs/13/slots/1",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "source": "VIS-P03",
+        "target": "C-P01",
+        "assessment_origin": "EXPLICIT_AUTHOR_SEMANTIC_EXAMINATION",
+        "context": "A versioned design-and-use or renewal episode meeting the named properties' activation conditions; the concrete receiving operation below defines the narrower shared question",
+        "profiles": "Intersection of both endpoint profiles; joint feasibility must be checked separately",
+        "reverse": "Separate slot in this pair; no reversal inferred",
+        "evidence_basis": "Endpoint property/source registers plus the identified analytical mechanism; no new causal empirical effect is inferred from this edge",
+        "authority": "No permission, implementation obligation or truth certification",
+        "status": "UNRESOLVED_AFTER_EXAMINATION",
+        "semantic_type": "PLAUSIBLE_RECEIVING_EFFECT_UNESTABLISHED",
+        "rationale": "A candidate lower-error encoding could reduce receiving mistakes in a numerical reuse task, but no actual encoding/reader comparison in this packet establishes that effect.",
+        "discriminator": "A specified receiving task, equal-information sufficient alternative and actual outcome/cost comparison for the named effect; fixed tasks do not require an unnecessary interface"
+      }
+    },
+    {
+      "id": "VIS-P03__TO__C-P02",
+      "normalized_index_v2": 857,
+      "disposition": "STATUS_AND_SUBSTANTIVE_RATIONALE_RETAINED",
+      "reason": "Retain M: offers an admissible representation candidate on a quantitative reframing path. It does not call the candidate an observation or establish reframing benefit.",
+      "status_changed": false,
+      "before": {
+        "id": "VIS-P03__TO__C-P02",
+        "source": "VIS-P03",
+        "target": "C-P02",
+        "status": "MATERIAL_RELATION",
+        "semantic_type": "CONDITIONAL_PARTIAL_INPUT_OR_REFINEMENT",
+        "operation_or_rationale": "offer one admissible representation where quantitative extraction lies on the actual reframing path",
+        "source_output": "Candidate lower-error encoding",
+        "receiving_inputs": [
+          "task and decision consequence",
+          "observations and current abstraction",
+          "reader modality and inference operations",
+          "alternative representations and candidate actions"
+        ],
+        "guard": [
+          "Source output exists with its stated evidence ceiling",
+          "The specific receiving operation is active and uses this operand",
+          "Shared identities, meanings and time/context are compatible",
+          "Cost can defeat adoption even when the informational contribution exists"
+        ],
+        "independent_premises": [
+          "Target's remaining inputs and assumptions",
+          "Truth of any underlying data or source claim",
+          "Actual receiver capability and outcome when an empirical effect is asserted",
+          "Appropriate comparator and total burden"
+        ],
+        "discriminator": null,
+        "source_ids": [
+          "C-S01",
+          "C-S02",
+          "C-S03",
+          "C-S04",
+          "VIS-S03",
+          "VIS-S10",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S30"
+        ],
+        "profile_ids": [
+          "C-PROFILE-ECONOMY",
+          "C-PROFILE-EPISODE",
+          "C-PROFILE-REPRESENTATION",
+          "VIS-PROFILE-EVIDENCE",
+          "VIS-PROFILE-READER"
+        ],
+        "detail_locator": "scientific/composite/composite-relations.json#/pairs/50/slots/1",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "source": "VIS-P03",
+        "target": "C-P02",
+        "assessment_origin": "EXPLICIT_AUTHOR_SEMANTIC_EXAMINATION",
+        "context": "A versioned design-and-use or renewal episode meeting the named properties' activation conditions; the concrete receiving operation below defines the narrower shared question",
+        "profiles": "Intersection of both endpoint profiles; joint feasibility must be checked separately",
+        "reverse": "Separate slot in this pair; no reversal inferred",
+        "evidence_basis": "Endpoint property/source registers plus the identified analytical mechanism; no new causal empirical effect is inferred from this edge",
+        "authority": "No permission, implementation obligation or truth certification",
+        "status": "MATERIAL_RELATION",
+        "semantic_type": "CONDITIONAL_PARTIAL_INPUT_OR_REFINEMENT",
+        "source_output": "Candidate lower-error encoding",
+        "receiving_operation": "offer one admissible representation where quantitative extraction lies on the actual reframing path",
+        "consequence": "The target operation gains the stated operand, constraint, alternative or counterexample; its whole proposition remains separately assessable",
+        "guards": [
+          "Source output exists with its stated evidence ceiling",
+          "The specific receiving operation is active and uses this operand",
+          "Shared identities, meanings and time/context are compatible",
+          "Cost can defeat adoption even when the informational contribution exists"
+        ],
+        "independent_premises": [
+          "Target's remaining inputs and assumptions",
+          "Truth of any underlying data or source claim",
+          "Actual receiver capability and outcome when an empirical effect is asserted",
+          "Appropriate comparator and total burden"
+        ],
+        "witness_scope": "C-W01–C-W04 instantiate selected mechanisms, not every edge; literature support is inherited only at the endpoint's stated scope"
+      }
+    },
+    {
+      "id": "VIS-P03__TO__C-P03",
+      "normalized_index_v2": 858,
+      "disposition": "STATUS_AND_SUBSTANTIVE_RATIONALE_RETAINED",
+      "reason": "Retain U for repeated burden/retention-horizon improvement; the rationale explicitly states candidate insufficiency for that stronger effect. Do not erase candidate inquiry role.",
+      "status_changed": false,
+      "before": {
+        "id": "VIS-P03__TO__C-P03",
+        "source": "VIS-P03",
+        "target": "C-P03",
+        "status": "UNRESOLVED_AFTER_EXAMINATION",
+        "semantic_type": "PLAUSIBLE_RECEIVING_EFFECT_UNESTABLISHED",
+        "operation_or_rationale": "A lower-error encoding might reduce repeated receiving burden, but candidate encoding alone does not establish total benefit or a worthwhile retention horizon.",
+        "source_output": [
+          "candidate lower-error encoding"
+        ],
+        "receiving_inputs": [
+          "existing claim and versioned experience",
+          "new outcome or drift evidence",
+          "reuse horizon and receiving demand",
+          "creation, inquiry, use and maintenance costs",
+          "sufficient alternative and constraints"
+        ],
+        "guard": "A versioned design-and-use or renewal episode meeting the named properties' activation conditions; the concrete receiving operation below defines the narrower shared question",
+        "independent_premises": [],
+        "discriminator": "A specified receiving task, equal-information sufficient alternative and actual outcome/cost comparison for the named effect; fixed tasks do not require an unnecessary interface",
+        "source_ids": [
+          "C-S02",
+          "C-S04",
+          "C-S05",
+          "VIS-S03",
+          "VIS-S10",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S30"
+        ],
+        "profile_ids": [
+          "C-PROFILE-ECONOMY",
+          "C-PROFILE-EPISODE",
+          "C-PROFILE-REUSE",
+          "VIS-PROFILE-EVIDENCE",
+          "VIS-PROFILE-READER"
+        ],
+        "detail_locator": "scientific/composite/composite-relations.json#/pairs/87/slots/1",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "source": "VIS-P03",
+        "target": "C-P03",
+        "assessment_origin": "EXPLICIT_AUTHOR_SEMANTIC_EXAMINATION",
+        "context": "A versioned design-and-use or renewal episode meeting the named properties' activation conditions; the concrete receiving operation below defines the narrower shared question",
+        "profiles": "Intersection of both endpoint profiles; joint feasibility must be checked separately",
+        "reverse": "Separate slot in this pair; no reversal inferred",
+        "evidence_basis": "Endpoint property/source registers plus the identified analytical mechanism; no new causal empirical effect is inferred from this edge",
+        "authority": "No permission, implementation obligation or truth certification",
+        "status": "UNRESOLVED_AFTER_EXAMINATION",
+        "semantic_type": "PLAUSIBLE_RECEIVING_EFFECT_UNESTABLISHED",
+        "rationale": "A lower-error encoding might reduce repeated receiving burden, but candidate encoding alone does not establish total benefit or a worthwhile retention horizon.",
+        "discriminator": "A specified receiving task, equal-information sufficient alternative and actual outcome/cost comparison for the named effect; fixed tasks do not require an unnecessary interface"
+      }
+    },
+    {
+      "id": "VIS-P03__TO__DSR-P01",
+      "normalized_index_v2": 859,
+      "disposition": "STATUS_AND_SUBSTANTIVE_RATIONALE_RETAINED",
+      "reason": "Retain M: a candidate evaluand, expressly not demonstrated fitness.",
+      "status_changed": false,
+      "before": {
+        "id": "VIS-P03__TO__DSR-P01",
+        "source": "VIS-P03",
+        "target": "DSR-P01",
+        "status": "MATERIAL_RELATION",
+        "semantic_type": "V03",
+        "operation_or_rationale": "Treat the scoped lower-error encoding as a candidate artifact to evaluate, not as already fit for the final decision.",
+        "source_output": [
+          "candidate lower-error encoding"
+        ],
+        "receiving_inputs": [
+          {
+            "type": "PurposeContext",
+            "fields": [
+              "purpose",
+              "affected parties",
+              "task",
+              "environment",
+              "constraint priorities"
+            ]
+          },
+          {
+            "type": "OutcomeComparison",
+            "fields": [
+              "candidate",
+              "baseline",
+              "outcome vector",
+              "uncertainty",
+              "total cost"
+            ]
+          }
+        ],
+        "guard": "The receiving construction or claim uses the particular source-conditioned quantitative comparison. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "independent_premises": {
+          "target_predicate": "DSR-Q01",
+          "required": [
+            {
+              "type": "PurposeContext",
+              "fields": [
+                "purpose",
+                "affected parties",
+                "task",
+                "environment",
+                "constraint priorities"
+              ]
+            },
+            {
+              "type": "OutcomeComparison",
+              "fields": [
+                "candidate",
+                "baseline",
+                "outcome vector",
+                "uncertainty",
+                "total cost"
+              ]
+            }
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, source-to-target correspondence, actual effects and novelty/causal evidence remain independent."
+        },
+        "discriminator": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes.",
+        "source_ids": [
+          "DSR-S01",
+          "DSR-S02",
+          "DSR-S05",
+          "DSR-S06",
+          "DSR-S17",
+          "VIS-S03",
+          "VIS-S10",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S30"
+        ],
+        "profile_ids": [
+          "DSR-PROFILE-P01",
+          "VIS-PROFILE-EVIDENCE",
+          "VIS-PROFILE-READER"
+        ],
+        "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/5",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "id": "DSR-VIS-01-03-V_TO_D",
+        "source": "VIS-P03",
+        "target": "DSR-P01",
+        "status": "MATERIAL_RELATION",
+        "state": "MATERIAL_RELATION",
+        "code": "V03",
+        "pair": [
+          "DSR-P01",
+          "VIS-P03"
+        ],
+        "direction": "VIS_TO_DSR",
+        "source_locator": "../vis/properties.json#/2",
+        "target_locator": "properties.json#/properties/0",
+        "source_output_locator": "../vis/properties.json#/2/produced_outputs",
+        "receiver_input_locator": "properties.json#/properties/0/consumes",
+        "source_outputs": [
+          "candidate lower-error encoding"
+        ],
+        "receiver_inputs": [
+          {
+            "type": "PurposeContext",
+            "fields": [
+              "purpose",
+              "affected parties",
+              "task",
+              "environment",
+              "constraint priorities"
+            ]
+          },
+          {
+            "type": "OutcomeComparison",
+            "fields": [
+              "candidate",
+              "baseline",
+              "outcome vector",
+              "uncertainty",
+              "total cost"
+            ]
+          }
+        ],
+        "rule_binding": "Treat the scoped lower-error encoding as a candidate artifact to evaluate, not as already fit for the final decision.",
+        "rationale": "Treat the scoped lower-error encoding as a candidate artifact to evaluate, not as already fit for the final decision.",
+        "shared_question": "A bounded design/evaluation/reuse question linking Context-relative artifact fitness with Perceptual efficiency is task and population conditioned; only the cell-specific operation is claimed.",
+        "guard": "The receiving construction or claim uses the particular source-conditioned quantitative comparison. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "nontrigger": "The named operand does not affect this task, the source result lacks the needed scope, or use consists only of plotting/recording arbitrary content.",
+        "independent_premises": {
+          "target_predicate": "DSR-Q01",
+          "required": [
+            {
+              "type": "PurposeContext",
+              "fields": [
+                "purpose",
+                "affected parties",
+                "task",
+                "environment",
+                "constraint priorities"
+              ]
+            },
+            {
+              "type": "OutcomeComparison",
+              "fields": [
+                "candidate",
+                "baseline",
+                "outcome vector",
+                "uncertainty",
+                "total cost"
+              ]
+            }
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, source-to-target correspondence, actual effects and novelty/causal evidence remain independent."
+        },
+        "attribute_predicate_correspondence": {
+          "source_attributes": [
+            "VIS-A03",
+            "VIS-A06",
+            "VIS-A07"
+          ],
+          "target_predicate": "DSR-Q01",
+          "criterion_alignment": "Treat the scoped lower-error encoding as a candidate artifact to evaluate, not as already fit for the final decision."
+        },
+        "consequence": "The named receiving operation can revise a construction, constraint, study, interpretation or recovered scope; no full target predicate is certified.",
+        "evidence": {
+          "received_dsr_property": "DSR-P01",
+          "received_vis_property": "VIS-P03",
+          "inherited_primary_anchors": [
+            "DSR-S01",
+            "VIS-S03"
+          ],
+          "bridge": "Contributing-author analytical examination, not independent review or a published causal interaction test.",
+          "source_limits": [
+            "A defensible fitness specification is not evidence that an artifact meets it. The worked counterexamples establish non-entailment within stated models, not measured deployment performance.",
+            "Published task-specific human evidence; no local human or VLM effect estimate"
+          ]
+        },
+        "costs": "Acquisition, transformation, interpretation, evaluation and maintenance must be counted for the actual use; no numerical saving is assumed.",
+        "authority": "Scientific input only; no authorization to implement, publish, activate or accept.",
+        "currentness": "Bound to the exact property-file hashes in input_snapshots; material semantic edits require affected rescreen.",
+        "reverse_relation": "DSR-VIS-01-03-D_TO_V",
+        "reentry": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes."
+      }
+    },
+    {
+      "id": "VIS-P03__TO__DSR-P02",
+      "normalized_index_v2": 860,
+      "disposition": "STATUS_AND_SUBSTANTIVE_RATIONALE_RETAINED",
+      "reason": "Retain N within the specifically untested-candidate/no-surprise problem-revision scope. Newly received counterevidence or a changed problem distinction reopens it; no inference that candidates cannot inform design generally.",
+      "status_changed": false,
+      "before": {
+        "id": "VIS-P03__TO__DSR-P02",
+        "source": "VIS-P03",
+        "target": "DSR-P02",
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+        "semantic_type": "N",
+        "operation_or_rationale": "A merely candidate lower-error encoding does not itself revise a problem or supply constructive feedback about the objective.",
+        "source_output": [
+          "candidate lower-error encoding"
+        ],
+        "receiving_inputs": [
+          {
+            "type": "Frame",
+            "fields": [
+              "need",
+              "stakeholders",
+              "assumptions",
+              "objective",
+              "scope"
+            ]
+          },
+          {
+            "type": "ConstructiveFeedback",
+            "fields": [
+              "candidate consequence",
+              "surprise",
+              "contradiction",
+              "source"
+            ]
+          }
+        ],
+        "guard": "Only the currently declared outputs and question are considered; no speculative artifact, data or measured effect is added.",
+        "independent_premises": {
+          "target_predicate": "DSR-Q02",
+          "required": [
+            {
+              "type": "Frame",
+              "fields": [
+                "need",
+                "stakeholders",
+                "assumptions",
+                "objective",
+                "scope"
+              ]
+            },
+            {
+              "type": "ConstructiveFeedback",
+              "fields": [
+                "candidate consequence",
+                "surprise",
+                "contradiction",
+                "source"
+              ]
+            }
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, source-to-target correspondence, actual effects and novelty/causal evidence remain independent."
+        },
+        "discriminator": "A changed encoding yields a concrete surprising consequence or new problem distinction, rather than merely an untested alternative.",
+        "source_ids": [
+          "DSR-S02",
+          "DSR-S03",
+          "DSR-S04",
+          "DSR-S16",
+          "DSR-S18",
+          "VIS-S03",
+          "VIS-S10",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S30"
+        ],
+        "profile_ids": [
+          "DSR-PROFILE-P02",
+          "VIS-PROFILE-EVIDENCE",
+          "VIS-PROFILE-READER"
+        ],
+        "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/29",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "id": "DSR-VIS-02-03-V_TO_D",
+        "source": "VIS-P03",
+        "target": "DSR-P02",
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+        "state": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+        "code": "N",
+        "pair": [
+          "DSR-P02",
+          "VIS-P03"
+        ],
+        "direction": "VIS_TO_DSR",
+        "source_locator": "../vis/properties.json#/2",
+        "target_locator": "properties.json#/properties/1",
+        "source_output_locator": "../vis/properties.json#/2/produced_outputs",
+        "receiver_input_locator": "properties.json#/properties/1/consumes",
+        "source_outputs": [
+          "candidate lower-error encoding"
+        ],
+        "receiver_inputs": [
+          {
+            "type": "Frame",
+            "fields": [
+              "need",
+              "stakeholders",
+              "assumptions",
+              "objective",
+              "scope"
+            ]
+          },
+          {
+            "type": "ConstructiveFeedback",
+            "fields": [
+              "candidate consequence",
+              "surprise",
+              "contradiction",
+              "source"
+            ]
+          }
+        ],
+        "rule_binding": "A merely candidate lower-error encoding does not itself revise a problem or supply constructive feedback about the objective.",
+        "rationale": "A merely candidate lower-error encoding does not itself revise a problem or supply constructive feedback about the objective.",
+        "shared_question": "A bounded design/evaluation/reuse question linking Accountable problem–solution co-evolution with Perceptual efficiency is task and population conditioned; only the cell-specific operation is claimed.",
+        "guard": "Only the currently declared outputs and question are considered; no speculative artifact, data or measured effect is added.",
+        "nontrigger": "The absent connecting context is not supplied; missing work is not called a negative experimental result.",
+        "independent_premises": {
+          "target_predicate": "DSR-Q02",
+          "required": [
+            {
+              "type": "Frame",
+              "fields": [
+                "need",
+                "stakeholders",
+                "assumptions",
+                "objective",
+                "scope"
+              ]
+            },
+            {
+              "type": "ConstructiveFeedback",
+              "fields": [
+                "candidate consequence",
+                "surprise",
+                "contradiction",
+                "source"
+              ]
+            }
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, source-to-target correspondence, actual effects and novelty/causal evidence remain independent."
+        },
+        "attribute_predicate_correspondence": {
+          "source_attributes": [
+            "VIS-A03",
+            "VIS-A06",
+            "VIS-A07"
+          ],
+          "target_predicate": "DSR-Q02",
+          "criterion_alignment": "A merely candidate lower-error encoding does not itself revise a problem or supply constructive feedback about the objective."
+        },
+        "consequence": "No material operation received within this declared scope; re-open on a concrete changed input.",
+        "evidence": {
+          "received_dsr_property": "DSR-P02",
+          "received_vis_property": "VIS-P03",
+          "inherited_primary_anchors": [
+            "DSR-S04",
+            "VIS-S03"
+          ],
+          "bridge": "Contributing-author analytical examination, not independent review or a published causal interaction test.",
+          "source_limits": [
+            "Process evidence supports possible discovery through reframing. It does not establish that requiring an iterative ritual improves all designers or that every task is wicked.",
+            "Published task-specific human evidence; no local human or VLM effect estimate"
+          ]
+        },
+        "costs": "Acquisition, transformation, interpretation, evaluation and maintenance must be counted for the actual use; no numerical saving is assumed.",
+        "authority": "Scientific input only; no authorization to implement, publish, activate or accept.",
+        "currentness": "Bound to the exact property-file hashes in input_snapshots; material semantic edits require affected rescreen.",
+        "reverse_relation": "DSR-VIS-02-03-D_TO_V",
+        "reentry": "A changed encoding yields a concrete surprising consequence or new problem distinction, rather than merely an untested alternative."
+      }
+    },
+    {
+      "id": "VIS-P03__TO__DSR-P03",
+      "normalized_index_v2": 861,
+      "disposition": "REQUIRED_OPERAND_REPAIR",
+      "reason": "A candidate output is called a human encoding result. The support map may receive both a candidate hypothesis and an actual separately identified inherited observation, but these are different operands.",
+      "status_changed": false,
+      "before": {
+        "id": "VIS-P03__TO__DSR-P03",
+        "source": "VIS-P03",
+        "target": "DSR-P03",
+        "status": "MATERIAL_RELATION",
+        "semantic_type": "V03",
+        "operation_or_rationale": "The source-conditioned human encoding result supplies a bounded utility claim; the support map must not promote it to decision quality or another population.",
+        "source_output": [
+          "candidate lower-error encoding"
+        ],
+        "receiving_inputs": [
+          {
+            "type": "ClaimSet",
+            "fields": [
+              "utility",
+              "mechanism",
+              "method efficacy",
+              "transfer",
+              "novelty"
+            ]
+          },
+          {
+            "type": "EvidenceAndRivals",
+            "fields": [
+              "observations",
+              "design",
+              "alternative causal accounts",
+              "scope"
+            ]
+          }
+        ],
+        "guard": "The receiving construction or claim uses the particular source-conditioned quantitative comparison. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "independent_premises": {
+          "target_predicate": "DSR-Q03",
+          "required": [
+            {
+              "type": "ClaimSet",
+              "fields": [
+                "utility",
+                "mechanism",
+                "method efficacy",
+                "transfer",
+                "novelty"
+              ]
+            },
+            {
+              "type": "EvidenceAndRivals",
+              "fields": [
+                "observations",
+                "design",
+                "alternative causal accounts",
+                "scope"
+              ]
+            }
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, source-to-target correspondence, actual effects and novelty/causal evidence remain independent."
+        },
+        "discriminator": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes.",
+        "source_ids": [
+          "DSR-S05",
+          "DSR-S06",
+          "DSR-S08",
+          "DSR-S15",
+          "DSR-S18",
+          "VIS-S03",
+          "VIS-S10",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S30"
+        ],
+        "profile_ids": [
+          "DSR-PROFILE-P03",
+          "VIS-PROFILE-EVIDENCE",
+          "VIS-PROFILE-READER"
+        ],
+        "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/53",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "id": "DSR-VIS-03-03-V_TO_D",
+        "source": "VIS-P03",
+        "target": "DSR-P03",
+        "status": "MATERIAL_RELATION",
+        "state": "MATERIAL_RELATION",
+        "code": "V03",
+        "pair": [
+          "DSR-P03",
+          "VIS-P03"
+        ],
+        "direction": "VIS_TO_DSR",
+        "source_locator": "../vis/properties.json#/2",
+        "target_locator": "properties.json#/properties/2",
+        "source_output_locator": "../vis/properties.json#/2/produced_outputs",
+        "receiver_input_locator": "properties.json#/properties/2/consumes",
+        "source_outputs": [
+          "candidate lower-error encoding"
+        ],
+        "receiver_inputs": [
+          {
+            "type": "ClaimSet",
+            "fields": [
+              "utility",
+              "mechanism",
+              "method efficacy",
+              "transfer",
+              "novelty"
+            ]
+          },
+          {
+            "type": "EvidenceAndRivals",
+            "fields": [
+              "observations",
+              "design",
+              "alternative causal accounts",
+              "scope"
+            ]
+          }
+        ],
+        "rule_binding": "The source-conditioned human encoding result supplies a bounded utility claim; the support map must not promote it to decision quality or another population.",
+        "rationale": "The source-conditioned human encoding result supplies a bounded utility claim; the support map must not promote it to decision quality or another population.",
+        "shared_question": "A bounded design/evaluation/reuse question linking Separation of artifact, mechanism and knowledge claims with Perceptual efficiency is task and population conditioned; only the cell-specific operation is claimed.",
+        "guard": "The receiving construction or claim uses the particular source-conditioned quantitative comparison. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "nontrigger": "The named operand does not affect this task, the source result lacks the needed scope, or use consists only of plotting/recording arbitrary content.",
+        "independent_premises": {
+          "target_predicate": "DSR-Q03",
+          "required": [
+            {
+              "type": "ClaimSet",
+              "fields": [
+                "utility",
+                "mechanism",
+                "method efficacy",
+                "transfer",
+                "novelty"
+              ]
+            },
+            {
+              "type": "EvidenceAndRivals",
+              "fields": [
+                "observations",
+                "design",
+                "alternative causal accounts",
+                "scope"
+              ]
+            }
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, source-to-target correspondence, actual effects and novelty/causal evidence remain independent."
+        },
+        "attribute_predicate_correspondence": {
+          "source_attributes": [
+            "VIS-A03",
+            "VIS-A06",
+            "VIS-A07"
+          ],
+          "target_predicate": "DSR-Q03",
+          "criterion_alignment": "The source-conditioned human encoding result supplies a bounded utility claim; the support map must not promote it to decision quality or another population."
+        },
+        "consequence": "The named receiving operation can revise a construction, constraint, study, interpretation or recovered scope; no full target predicate is certified.",
+        "evidence": {
+          "received_dsr_property": "DSR-P03",
+          "received_vis_property": "VIS-P03",
+          "inherited_primary_anchors": [
+            "DSR-S05",
+            "VIS-S03"
+          ],
+          "bridge": "Contributing-author analytical examination, not independent review or a published causal interaction test.",
+          "source_limits": [
+            "This is an inference boundary and research-design device. It does not by itself choose a philosophical definition of truth or supply a causal identification method.",
+            "Published task-specific human evidence; no local human or VLM effect estimate"
+          ]
+        },
+        "costs": "Acquisition, transformation, interpretation, evaluation and maintenance must be counted for the actual use; no numerical saving is assumed.",
+        "authority": "Scientific input only; no authorization to implement, publish, activate or accept.",
+        "currentness": "Bound to the exact property-file hashes in input_snapshots; material semantic edits require affected rescreen.",
+        "reverse_relation": "DSR-VIS-03-03-D_TO_V",
+        "reentry": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes."
+      }
+    },
+    {
+      "id": "VIS-P03__TO__DSR-P04",
+      "normalized_index_v2": 862,
+      "disposition": "STATUS_AND_SUBSTANTIVE_RATIONALE_RETAINED",
+      "reason": "Retain M: candidate design principle is received with limits, without current transfer benefit.",
+      "status_changed": false,
+      "before": {
+        "id": "VIS-P03__TO__DSR-P04",
+        "source": "VIS-P03",
+        "target": "DSR-P04",
+        "status": "MATERIAL_RELATION",
+        "semantic_type": "V03",
+        "operation_or_rationale": "Receive the encoding as a scoped candidate design principle with its population/task limitations.",
+        "source_output": [
+          "candidate lower-error encoding"
+        ],
+        "receiving_inputs": [
+          {
+            "type": "SourceDesignKnowledge",
+            "fields": [
+              "goal",
+              "intervention",
+              "mechanism",
+              "context",
+              "evidence",
+              "limits"
+            ]
+          },
+          {
+            "type": "ReceiverSituation",
+            "fields": [
+              "task differences",
+              "available skills",
+              "controllable variables",
+              "resources"
+            ]
+          }
+        ],
+        "guard": "The receiving construction or claim uses the particular source-conditioned quantitative comparison. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "independent_premises": {
+          "target_predicate": "DSR-Q04",
+          "required": [
+            {
+              "type": "SourceDesignKnowledge",
+              "fields": [
+                "goal",
+                "intervention",
+                "mechanism",
+                "context",
+                "evidence",
+                "limits"
+              ]
+            },
+            {
+              "type": "ReceiverSituation",
+              "fields": [
+                "task differences",
+                "available skills",
+                "controllable variables",
+                "resources"
+              ]
+            }
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, source-to-target correspondence, actual effects and novelty/causal evidence remain independent."
+        },
+        "discriminator": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes.",
+        "source_ids": [
+          "DSR-S03",
+          "DSR-S08",
+          "DSR-S10",
+          "DSR-S15",
+          "DSR-S17",
+          "VIS-S03",
+          "VIS-S10",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S30"
+        ],
+        "profile_ids": [
+          "DSR-PROFILE-P04",
+          "VIS-PROFILE-EVIDENCE",
+          "VIS-PROFILE-READER"
+        ],
+        "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/77",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "id": "DSR-VIS-04-03-V_TO_D",
+        "source": "VIS-P03",
+        "target": "DSR-P04",
+        "status": "MATERIAL_RELATION",
+        "state": "MATERIAL_RELATION",
+        "code": "V03",
+        "pair": [
+          "DSR-P04",
+          "VIS-P03"
+        ],
+        "direction": "VIS_TO_DSR",
+        "source_locator": "../vis/properties.json#/2",
+        "target_locator": "properties.json#/properties/3",
+        "source_output_locator": "../vis/properties.json#/2/produced_outputs",
+        "receiver_input_locator": "properties.json#/properties/3/consumes",
+        "source_outputs": [
+          "candidate lower-error encoding"
+        ],
+        "receiver_inputs": [
+          {
+            "type": "SourceDesignKnowledge",
+            "fields": [
+              "goal",
+              "intervention",
+              "mechanism",
+              "context",
+              "evidence",
+              "limits"
+            ]
+          },
+          {
+            "type": "ReceiverSituation",
+            "fields": [
+              "task differences",
+              "available skills",
+              "controllable variables",
+              "resources"
+            ]
+          }
+        ],
+        "rule_binding": "Receive the encoding as a scoped candidate design principle with its population/task limitations.",
+        "rationale": "Receive the encoding as a scoped candidate design principle with its population/task limitations.",
+        "shared_question": "A bounded design/evaluation/reuse question linking Conditional design knowledge and contextual adaptation with Perceptual efficiency is task and population conditioned; only the cell-specific operation is claimed.",
+        "guard": "The receiving construction or claim uses the particular source-conditioned quantitative comparison. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "nontrigger": "The named operand does not affect this task, the source result lacks the needed scope, or use consists only of plotting/recording arbitrary content.",
+        "independent_premises": {
+          "target_predicate": "DSR-Q04",
+          "required": [
+            {
+              "type": "SourceDesignKnowledge",
+              "fields": [
+                "goal",
+                "intervention",
+                "mechanism",
+                "context",
+                "evidence",
+                "limits"
+              ]
+            },
+            {
+              "type": "ReceiverSituation",
+              "fields": [
+                "task differences",
+                "available skills",
+                "controllable variables",
+                "resources"
+              ]
+            }
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, source-to-target correspondence, actual effects and novelty/causal evidence remain independent."
+        },
+        "attribute_predicate_correspondence": {
+          "source_attributes": [
+            "VIS-A03",
+            "VIS-A06",
+            "VIS-A07"
+          ],
+          "target_predicate": "DSR-Q04",
+          "criterion_alignment": "Receive the encoding as a scoped candidate design principle with its population/task limitations."
+        },
+        "consequence": "The named receiving operation can revise a construction, constraint, study, interpretation or recovered scope; no full target predicate is certified.",
+        "evidence": {
+          "received_dsr_property": "DSR-P04",
+          "received_vis_property": "VIS-P03",
+          "inherited_primary_anchors": [
+            "DSR-S17",
+            "VIS-S03"
+          ],
+          "bridge": "Contributing-author analytical examination, not independent review or a published causal interaction test.",
+          "source_limits": [
+            "Conditional adaptation is an analytical reconstruction. It is not proof that transfer has occurred in human, model or autonomous-agent settings.",
+            "Published task-specific human evidence; no local human or VLM effect estimate"
+          ]
+        },
+        "costs": "Acquisition, transformation, interpretation, evaluation and maintenance must be counted for the actual use; no numerical saving is assumed.",
+        "authority": "Scientific input only; no authorization to implement, publish, activate or accept.",
+        "currentness": "Bound to the exact property-file hashes in input_snapshots; material semantic edits require affected rescreen.",
+        "reverse_relation": "DSR-VIS-04-03-D_TO_V",
+        "reentry": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes."
+      }
+    },
+    {
+      "id": "VIS-P03__TO__DSR-P05",
+      "normalized_index_v2": 863,
+      "disposition": "STATUS_AND_SUBSTANTIVE_RATIONALE_RETAINED",
+      "reason": "Retain M: alternative supplies an evaluand for a matched comparison, not its result.",
+      "status_changed": false,
+      "before": {
+        "id": "VIS-P03__TO__DSR-P05",
+        "source": "VIS-P03",
+        "target": "DSR-P05",
+        "status": "MATERIAL_RELATION",
+        "semantic_type": "V03",
+        "operation_or_rationale": "A candidate encoding supplies an actual alternative for a matched reader comparison.",
+        "source_output": [
+          "candidate lower-error encoding"
+        ],
+        "receiving_inputs": [
+          {
+            "type": "EvaluationQuestion",
+            "fields": [
+              "claim",
+              "bearer",
+              "criterion",
+              "comparator",
+              "uncertainty",
+              "risk"
+            ]
+          },
+          {
+            "type": "ResourcesAndContext",
+            "fields": [
+              "setting availability",
+              "participants",
+              "cost",
+              "timing"
+            ]
+          }
+        ],
+        "guard": "The receiving construction or claim uses the particular source-conditioned quantitative comparison. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "independent_premises": {
+          "target_predicate": "DSR-Q05",
+          "required": [
+            {
+              "type": "EvaluationQuestion",
+              "fields": [
+                "claim",
+                "bearer",
+                "criterion",
+                "comparator",
+                "uncertainty",
+                "risk"
+              ]
+            },
+            {
+              "type": "ResourcesAndContext",
+              "fields": [
+                "setting availability",
+                "participants",
+                "cost",
+                "timing"
+              ]
+            }
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, source-to-target correspondence, actual effects and novelty/causal evidence remain independent."
+        },
+        "discriminator": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes.",
+        "source_ids": [
+          "DSR-S09",
+          "DSR-S10",
+          "DSR-S11",
+          "VIS-S03",
+          "VIS-S10",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S30"
+        ],
+        "profile_ids": [
+          "DSR-PROFILE-P05",
+          "VIS-PROFILE-EVIDENCE",
+          "VIS-PROFILE-READER"
+        ],
+        "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/101",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "id": "DSR-VIS-05-03-V_TO_D",
+        "source": "VIS-P03",
+        "target": "DSR-P05",
+        "status": "MATERIAL_RELATION",
+        "state": "MATERIAL_RELATION",
+        "code": "V03",
+        "pair": [
+          "DSR-P05",
+          "VIS-P03"
+        ],
+        "direction": "VIS_TO_DSR",
+        "source_locator": "../vis/properties.json#/2",
+        "target_locator": "properties.json#/properties/4",
+        "source_output_locator": "../vis/properties.json#/2/produced_outputs",
+        "receiver_input_locator": "properties.json#/properties/4/consumes",
+        "source_outputs": [
+          "candidate lower-error encoding"
+        ],
+        "receiver_inputs": [
+          {
+            "type": "EvaluationQuestion",
+            "fields": [
+              "claim",
+              "bearer",
+              "criterion",
+              "comparator",
+              "uncertainty",
+              "risk"
+            ]
+          },
+          {
+            "type": "ResourcesAndContext",
+            "fields": [
+              "setting availability",
+              "participants",
+              "cost",
+              "timing"
+            ]
+          }
+        ],
+        "rule_binding": "A candidate encoding supplies an actual alternative for a matched reader comparison.",
+        "rationale": "A candidate encoding supplies an actual alternative for a matched reader comparison.",
+        "shared_question": "A bounded design/evaluation/reuse question linking Question- and risk-matched evaluation episodes with Perceptual efficiency is task and population conditioned; only the cell-specific operation is claimed.",
+        "guard": "The receiving construction or claim uses the particular source-conditioned quantitative comparison. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "nontrigger": "The named operand does not affect this task, the source result lacks the needed scope, or use consists only of plotting/recording arbitrary content.",
+        "independent_premises": {
+          "target_predicate": "DSR-Q05",
+          "required": [
+            {
+              "type": "EvaluationQuestion",
+              "fields": [
+                "claim",
+                "bearer",
+                "criterion",
+                "comparator",
+                "uncertainty",
+                "risk"
+              ]
+            },
+            {
+              "type": "ResourcesAndContext",
+              "fields": [
+                "setting availability",
+                "participants",
+                "cost",
+                "timing"
+              ]
+            }
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, source-to-target correspondence, actual effects and novelty/causal evidence remain independent."
+        },
+        "attribute_predicate_correspondence": {
+          "source_attributes": [
+            "VIS-A03",
+            "VIS-A06",
+            "VIS-A07"
+          ],
+          "target_predicate": "DSR-Q05",
+          "criterion_alignment": "A candidate encoding supplies an actual alternative for a matched reader comparison."
+        },
+        "consequence": "The named receiving operation can revise a construction, constraint, study, interpretation or recovered scope; no full target predicate is certified.",
+        "evidence": {
+          "received_dsr_property": "DSR-P05",
+          "received_vis_property": "VIS-P03",
+          "inherited_primary_anchors": [
+            "DSR-S11",
+            "VIS-S03"
+          ],
+          "bridge": "Contributing-author analytical examination, not independent review or a published causal interaction test.",
+          "source_limits": [
+            "Framework-guided choice is a defensible method proposal, not a guarantee of rigor or method efficacy. An author's constructed episode is not independent evaluation.",
+            "Published task-specific human evidence; no local human or VLM effect estimate"
+          ]
+        },
+        "costs": "Acquisition, transformation, interpretation, evaluation and maintenance must be counted for the actual use; no numerical saving is assumed.",
+        "authority": "Scientific input only; no authorization to implement, publish, activate or accept.",
+        "currentness": "Bound to the exact property-file hashes in input_snapshots; material semantic edits require affected rescreen.",
+        "reverse_relation": "DSR-VIS-05-03-D_TO_V",
+        "reentry": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes."
+      }
+    },
+    {
+      "id": "VIS-P03__TO__DSR-P06",
+      "normalized_index_v2": 864,
+      "disposition": "STATUS_AND_SUBSTANTIVE_RATIONALE_RETAINED",
+      "reason": "Retain M: visual component candidate for a situated intervention; organizational effects remain unproved.",
+      "status_changed": false,
+      "before": {
+        "id": "VIS-P03__TO__DSR-P06",
+        "source": "VIS-P03",
+        "target": "DSR-P06",
+        "status": "MATERIAL_RELATION",
+        "semantic_type": "V03",
+        "operation_or_rationale": "A scoped candidate encoding can be a specific visual-component intervention, leaving organizational effects unproved.",
+        "source_output": [
+          "candidate lower-error encoding"
+        ],
+        "receiving_inputs": [
+          {
+            "type": "SituatedEnsemble",
+            "fields": [
+              "artifact versions",
+              "participant roles",
+              "practice",
+              "interventions",
+              "feedback"
+            ]
+          }
+        ],
+        "guard": "The receiving construction or claim uses the particular source-conditioned quantitative comparison. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "independent_premises": {
+          "target_predicate": "DSR-Q06",
+          "required": [
+            {
+              "type": "SituatedEnsemble",
+              "fields": [
+                "artifact versions",
+                "participant roles",
+                "practice",
+                "interventions",
+                "feedback"
+              ]
+            }
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, source-to-target correspondence, actual effects and novelty/causal evidence remain independent."
+        },
+        "discriminator": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes.",
+        "source_ids": [
+          "DSR-S06",
+          "DSR-S10",
+          "DSR-S16",
+          "DSR-S17",
+          "VIS-S03",
+          "VIS-S10",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S30"
+        ],
+        "profile_ids": [
+          "DSR-PROFILE-P06",
+          "VIS-PROFILE-EVIDENCE",
+          "VIS-PROFILE-READER"
+        ],
+        "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/125",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "id": "DSR-VIS-06-03-V_TO_D",
+        "source": "VIS-P03",
+        "target": "DSR-P06",
+        "status": "MATERIAL_RELATION",
+        "state": "MATERIAL_RELATION",
+        "code": "V03",
+        "pair": [
+          "DSR-P06",
+          "VIS-P03"
+        ],
+        "direction": "VIS_TO_DSR",
+        "source_locator": "../vis/properties.json#/2",
+        "target_locator": "properties.json#/properties/5",
+        "source_output_locator": "../vis/properties.json#/2/produced_outputs",
+        "receiver_input_locator": "properties.json#/properties/5/consumes",
+        "source_outputs": [
+          "candidate lower-error encoding"
+        ],
+        "receiver_inputs": [
+          {
+            "type": "SituatedEnsemble",
+            "fields": [
+              "artifact versions",
+              "participant roles",
+              "practice",
+              "interventions",
+              "feedback"
+            ]
+          }
+        ],
+        "rule_binding": "A scoped candidate encoding can be a specific visual-component intervention, leaving organizational effects unproved.",
+        "rationale": "A scoped candidate encoding can be a specific visual-component intervention, leaving organizational effects unproved.",
+        "shared_question": "A bounded design/evaluation/reuse question linking Situated reciprocal shaping with Perceptual efficiency is task and population conditioned; only the cell-specific operation is claimed.",
+        "guard": "The receiving construction or claim uses the particular source-conditioned quantitative comparison. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "nontrigger": "The named operand does not affect this task, the source result lacks the needed scope, or use consists only of plotting/recording arbitrary content.",
+        "independent_premises": {
+          "target_predicate": "DSR-Q06",
+          "required": [
+            {
+              "type": "SituatedEnsemble",
+              "fields": [
+                "artifact versions",
+                "participant roles",
+                "practice",
+                "interventions",
+                "feedback"
+              ]
+            }
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, source-to-target correspondence, actual effects and novelty/causal evidence remain independent."
+        },
+        "attribute_predicate_correspondence": {
+          "source_attributes": [
+            "VIS-A03",
+            "VIS-A06",
+            "VIS-A07"
+          ],
+          "target_predicate": "DSR-Q06",
+          "criterion_alignment": "A scoped candidate encoding can be a specific visual-component intervention, leaving organizational effects unproved."
+        },
+        "consequence": "The named receiving operation can revise a construction, constraint, study, interpretation or recovered scope; no full target predicate is certified.",
+        "evidence": {
+          "received_dsr_property": "DSR-P06",
+          "received_vis_property": "VIS-P03",
+          "inherited_primary_anchors": [
+            "DSR-S10",
+            "VIS-S03"
+          ],
+          "bridge": "Contributing-author analytical examination, not independent review or a published causal interaction test.",
+          "source_limits": [
+            "No organizational intervention was conducted in this commission. The claim is a conditional methodological opportunity grounded in original accounts.",
+            "Published task-specific human evidence; no local human or VLM effect estimate"
+          ]
+        },
+        "costs": "Acquisition, transformation, interpretation, evaluation and maintenance must be counted for the actual use; no numerical saving is assumed.",
+        "authority": "Scientific input only; no authorization to implement, publish, activate or accept.",
+        "currentness": "Bound to the exact property-file hashes in input_snapshots; material semantic edits require affected rescreen.",
+        "reverse_relation": "DSR-VIS-06-03-D_TO_V",
+        "reentry": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes."
+      }
+    },
+    {
+      "id": "VIS-P03__TO__DSR-P07",
+      "normalized_index_v2": 865,
+      "disposition": "STATUS_AND_SUBSTANTIVE_RATIONALE_RETAINED",
+      "reason": "Retain M: possible technical improvement is a hypothesis; prior art/nontriviality and benefit remain separate.",
+      "status_changed": false,
+      "before": {
+        "id": "VIS-P03__TO__DSR-P07",
+        "source": "VIS-P03",
+        "target": "DSR-P07",
+        "status": "MATERIAL_RELATION",
+        "semantic_type": "V03",
+        "operation_or_rationale": "A scoped encoding candidate supplies a possible technical improvement; prior art and nontriviality remain separate.",
+        "source_output": [
+          "candidate lower-error encoding"
+        ],
+        "receiving_inputs": [
+          {
+            "type": "PriorKnowledgeComparison",
+            "fields": [
+              "known problem",
+              "known solution",
+              "search boundary",
+              "candidate change",
+              "unresolved prior art"
+            ]
+          }
+        ],
+        "guard": "The receiving construction or claim uses the particular source-conditioned quantitative comparison. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "independent_premises": {
+          "target_predicate": "DSR-Q07",
+          "required": [
+            {
+              "type": "PriorKnowledgeComparison",
+              "fields": [
+                "known problem",
+                "known solution",
+                "search boundary",
+                "candidate change",
+                "unresolved prior art"
+              ]
+            }
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, source-to-target correspondence, actual effects and novelty/causal evidence remain independent."
+        },
+        "discriminator": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes.",
+        "source_ids": [
+          "DSR-S04",
+          "DSR-S12",
+          "DSR-S15",
+          "VIS-S03",
+          "VIS-S10",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S30"
+        ],
+        "profile_ids": [
+          "DSR-PROFILE-P07",
+          "VIS-PROFILE-EVIDENCE",
+          "VIS-PROFILE-READER"
+        ],
+        "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/149",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "id": "DSR-VIS-07-03-V_TO_D",
+        "source": "VIS-P03",
+        "target": "DSR-P07",
+        "status": "MATERIAL_RELATION",
+        "state": "MATERIAL_RELATION",
+        "code": "V03",
+        "pair": [
+          "DSR-P07",
+          "VIS-P03"
+        ],
+        "direction": "VIS_TO_DSR",
+        "source_locator": "../vis/properties.json#/2",
+        "target_locator": "properties.json#/properties/6",
+        "source_output_locator": "../vis/properties.json#/2/produced_outputs",
+        "receiver_input_locator": "properties.json#/properties/6/consumes",
+        "source_outputs": [
+          "candidate lower-error encoding"
+        ],
+        "receiver_inputs": [
+          {
+            "type": "PriorKnowledgeComparison",
+            "fields": [
+              "known problem",
+              "known solution",
+              "search boundary",
+              "candidate change",
+              "unresolved prior art"
+            ]
+          }
+        ],
+        "rule_binding": "A scoped encoding candidate supplies a possible technical improvement; prior art and nontriviality remain separate.",
+        "rationale": "A scoped encoding candidate supplies a possible technical improvement; prior art and nontriviality remain separate.",
+        "shared_question": "A bounded design/evaluation/reuse question linking Knowledge-relative contribution and exaptation with Perceptual efficiency is task and population conditioned; only the cell-specific operation is claimed.",
+        "guard": "The receiving construction or claim uses the particular source-conditioned quantitative comparison. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "nontrigger": "The named operand does not affect this task, the source result lacks the needed scope, or use consists only of plotting/recording arbitrary content.",
+        "independent_premises": {
+          "target_predicate": "DSR-Q07",
+          "required": [
+            {
+              "type": "PriorKnowledgeComparison",
+              "fields": [
+                "known problem",
+                "known solution",
+                "search boundary",
+                "candidate change",
+                "unresolved prior art"
+              ]
+            }
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, source-to-target correspondence, actual effects and novelty/causal evidence remain independent."
+        },
+        "attribute_predicate_correspondence": {
+          "source_attributes": [
+            "VIS-A03",
+            "VIS-A06",
+            "VIS-A07"
+          ],
+          "target_predicate": "DSR-Q07",
+          "criterion_alignment": "A scoped encoding candidate supplies a possible technical improvement; prior art and nontriviality remain separate."
+        },
+        "consequence": "The named receiving operation can revise a construction, constraint, study, interpretation or recovered scope; no full target predicate is certified.",
+        "evidence": {
+          "received_dsr_property": "DSR-P07",
+          "received_vis_property": "VIS-P03",
+          "inherited_primary_anchors": [
+            "DSR-S12",
+            "VIS-S03"
+          ],
+          "bridge": "Contributing-author analytical examination, not independent review or a published causal interaction test.",
+          "source_limits": [
+            "Classification is an interpretive, search-bounded argument; this study establishes no world-first mechanism. The examples below are analytical constructions using known ideas.",
+            "Published task-specific human evidence; no local human or VLM effect estimate"
+          ]
+        },
+        "costs": "Acquisition, transformation, interpretation, evaluation and maintenance must be counted for the actual use; no numerical saving is assumed.",
+        "authority": "Scientific input only; no authorization to implement, publish, activate or accept.",
+        "currentness": "Bound to the exact property-file hashes in input_snapshots; material semantic edits require affected rescreen.",
+        "reverse_relation": "DSR-VIS-07-03-D_TO_V",
+        "reentry": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes."
+      }
+    },
+    {
+      "id": "VIS-P03__TO__DSR-P08",
+      "normalized_index_v2": 866,
+      "disposition": "STATUS_AND_SUBSTANTIVE_RATIONALE_RETAINED",
+      "reason": "Retain M: conditional component candidate for construction. Lower-error label must be read as hypothesized, not observed.",
+      "status_changed": false,
+      "before": {
+        "id": "VIS-P03__TO__DSR-P08",
+        "source": "VIS-P03",
+        "target": "DSR-P08",
+        "status": "MATERIAL_RELATION",
+        "semantic_type": "V03",
+        "operation_or_rationale": "Receive a lower-error encoding as a conditional component candidate for construction.",
+        "source_output": [
+          "candidate lower-error encoding"
+        ],
+        "receiving_inputs": [
+          {
+            "type": "ConstructionSpace",
+            "fields": [
+              "available principles",
+              "interfaces",
+              "constraints",
+              "known alternatives"
+            ]
+          },
+          {
+            "type": "SearchFeedback",
+            "fields": [
+              "failure",
+              "comparison",
+              "remaining uncertainty",
+              "budget"
+            ]
+          }
+        ],
+        "guard": "The receiving construction or claim uses the particular source-conditioned quantitative comparison. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "independent_premises": {
+          "target_predicate": "DSR-Q08",
+          "required": [
+            {
+              "type": "ConstructionSpace",
+              "fields": [
+                "available principles",
+                "interfaces",
+                "constraints",
+                "known alternatives"
+              ]
+            },
+            {
+              "type": "SearchFeedback",
+              "fields": [
+                "failure",
+                "comparison",
+                "remaining uncertainty",
+                "budget"
+              ]
+            }
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, source-to-target correspondence, actual effects and novelty/causal evidence remain independent."
+        },
+        "discriminator": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes.",
+        "source_ids": [
+          "DSR-S01",
+          "DSR-S02",
+          "DSR-S04",
+          "DSR-S06",
+          "DSR-S09",
+          "VIS-S03",
+          "VIS-S10",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S30"
+        ],
+        "profile_ids": [
+          "DSR-PROFILE-P08",
+          "VIS-PROFILE-EVIDENCE",
+          "VIS-PROFILE-READER"
+        ],
+        "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/173",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "id": "DSR-VIS-08-03-V_TO_D",
+        "source": "VIS-P03",
+        "target": "DSR-P08",
+        "status": "MATERIAL_RELATION",
+        "state": "MATERIAL_RELATION",
+        "code": "V03",
+        "pair": [
+          "DSR-P08",
+          "VIS-P03"
+        ],
+        "direction": "VIS_TO_DSR",
+        "source_locator": "../vis/properties.json#/2",
+        "target_locator": "properties.json#/properties/7",
+        "source_output_locator": "../vis/properties.json#/2/produced_outputs",
+        "receiver_input_locator": "properties.json#/properties/7/consumes",
+        "source_outputs": [
+          "candidate lower-error encoding"
+        ],
+        "receiver_inputs": [
+          {
+            "type": "ConstructionSpace",
+            "fields": [
+              "available principles",
+              "interfaces",
+              "constraints",
+              "known alternatives"
+            ]
+          },
+          {
+            "type": "SearchFeedback",
+            "fields": [
+              "failure",
+              "comparison",
+              "remaining uncertainty",
+              "budget"
+            ]
+          }
+        ],
+        "rule_binding": "Receive a lower-error encoding as a conditional component candidate for construction.",
+        "rationale": "Receive a lower-error encoding as a conditional component candidate for construction.",
+        "shared_question": "A bounded design/evaluation/reuse question linking Bounded constructive search and recombination with Perceptual efficiency is task and population conditioned; only the cell-specific operation is claimed.",
+        "guard": "The receiving construction or claim uses the particular source-conditioned quantitative comparison. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "nontrigger": "The named operand does not affect this task, the source result lacks the needed scope, or use consists only of plotting/recording arbitrary content.",
+        "independent_premises": {
+          "target_predicate": "DSR-Q08",
+          "required": [
+            {
+              "type": "ConstructionSpace",
+              "fields": [
+                "available principles",
+                "interfaces",
+                "constraints",
+                "known alternatives"
+              ]
+            },
+            {
+              "type": "SearchFeedback",
+              "fields": [
+                "failure",
+                "comparison",
+                "remaining uncertainty",
+                "budget"
+              ]
+            }
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, source-to-target correspondence, actual effects and novelty/causal evidence remain independent."
+        },
+        "attribute_predicate_correspondence": {
+          "source_attributes": [
+            "VIS-A03",
+            "VIS-A06",
+            "VIS-A07"
+          ],
+          "target_predicate": "DSR-Q08",
+          "criterion_alignment": "Receive a lower-error encoding as a conditional component candidate for construction."
+        },
+        "consequence": "The named receiving operation can revise a construction, constraint, study, interpretation or recovered scope; no full target predicate is certified.",
+        "evidence": {
+          "received_dsr_property": "DSR-P08",
+          "received_vis_property": "VIS-P03",
+          "inherited_primary_anchors": [
+            "DSR-S01",
+            "VIS-S03"
+          ],
+          "bridge": "Contributing-author analytical examination, not independent review or a published causal interaction test.",
+          "source_limits": [
+            "A finite constructed model can establish an available combination and its model-relative advantage. It cannot demonstrate broad design competence or guaranteed discovery.",
+            "Published task-specific human evidence; no local human or VLM effect estimate"
+          ]
+        },
+        "costs": "Acquisition, transformation, interpretation, evaluation and maintenance must be counted for the actual use; no numerical saving is assumed.",
+        "authority": "Scientific input only; no authorization to implement, publish, activate or accept.",
+        "currentness": "Bound to the exact property-file hashes in input_snapshots; material semantic edits require affected rescreen.",
+        "reverse_relation": "DSR-VIS-08-03-D_TO_V",
+        "reentry": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes."
+      }
+    },
+    {
+      "id": "VIS-P03__TO__DSR-P09",
+      "normalized_index_v2": 867,
+      "disposition": "STATUS_AND_SUBSTANTIVE_RATIONALE_RETAINED",
+      "reason": "Retain U for improved reconstruction of the complete qualified argument. Source-task perception findings do not establish this outcome; candidate inspection aid remains a distinct possible input.",
+      "status_changed": false,
+      "before": {
+        "id": "VIS-P03__TO__DSR-P09",
+        "source": "VIS-P03",
+        "target": "DSR-P09",
+        "status": "UNRESOLVED_AFTER_EXAMINATION",
+        "semantic_type": "U",
+        "operation_or_rationale": "A lower-error quantitative encoding may reduce errors when a receiver inspects numerical evidence in a rationale, but transfer to reconstructing the full qualified argument is untested.",
+        "source_output": [
+          "candidate lower-error encoding"
+        ],
+        "receiving_inputs": [
+          {
+            "type": "ActualResearchTrace",
+            "fields": [
+              "choices",
+              "versions",
+              "evidence",
+              "failures",
+              "access limits",
+              "retrospective reconstructions"
+            ]
+          }
+        ],
+        "guard": "The constructive pathway is plausible but a material receiver/operator or empirical bridge is unavailable.",
+        "independent_premises": {
+          "target_predicate": "DSR-Q09",
+          "required": [
+            {
+              "type": "ActualResearchTrace",
+              "fields": [
+                "choices",
+                "versions",
+                "evidence",
+                "failures",
+                "access limits",
+                "retrospective reconstructions"
+              ]
+            }
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, source-to-target correspondence, actual effects and novelty/causal evidence remain independent."
+        },
+        "discriminator": "Compare the same numerical rationale under encoding alternatives with actual receivers, measuring reconstruction of qualifications and total burden.",
+        "source_ids": [
+          "DSR-S09",
+          "DSR-S15",
+          "DSR-S18",
+          "VIS-S03",
+          "VIS-S10",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S30"
+        ],
+        "profile_ids": [
+          "DSR-PROFILE-P09",
+          "VIS-PROFILE-EVIDENCE",
+          "VIS-PROFILE-READER"
+        ],
+        "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/197",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "id": "DSR-VIS-09-03-V_TO_D",
+        "source": "VIS-P03",
+        "target": "DSR-P09",
+        "status": "UNRESOLVED_AFTER_EXAMINATION",
+        "state": "UNRESOLVED_AFTER_EXAMINATION",
+        "code": "U",
+        "pair": [
+          "DSR-P09",
+          "VIS-P03"
+        ],
+        "direction": "VIS_TO_DSR",
+        "source_locator": "../vis/properties.json#/2",
+        "target_locator": "properties.json#/properties/8",
+        "source_output_locator": "../vis/properties.json#/2/produced_outputs",
+        "receiver_input_locator": "properties.json#/properties/8/consumes",
+        "source_outputs": [
+          "candidate lower-error encoding"
+        ],
+        "receiver_inputs": [
+          {
+            "type": "ActualResearchTrace",
+            "fields": [
+              "choices",
+              "versions",
+              "evidence",
+              "failures",
+              "access limits",
+              "retrospective reconstructions"
+            ]
+          }
+        ],
+        "rule_binding": "A lower-error quantitative encoding may reduce errors when a receiver inspects numerical evidence in a rationale, but transfer to reconstructing the full qualified argument is untested.",
+        "rationale": "A lower-error quantitative encoding may reduce errors when a receiver inspects numerical evidence in a rationale, but transfer to reconstructing the full qualified argument is untested.",
+        "shared_question": "A bounded design/evaluation/reuse question linking Proportionate rationale transparency with Perceptual efficiency is task and population conditioned; only the cell-specific operation is claimed.",
+        "guard": "The constructive pathway is plausible but a material receiver/operator or empirical bridge is unavailable.",
+        "nontrigger": "The absent connecting context is not supplied; missing work is not called a negative experimental result.",
+        "independent_premises": {
+          "target_predicate": "DSR-Q09",
+          "required": [
+            {
+              "type": "ActualResearchTrace",
+              "fields": [
+                "choices",
+                "versions",
+                "evidence",
+                "failures",
+                "access limits",
+                "retrospective reconstructions"
+              ]
+            }
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, source-to-target correspondence, actual effects and novelty/causal evidence remain independent."
+        },
+        "attribute_predicate_correspondence": {
+          "source_attributes": [
+            "VIS-A03",
+            "VIS-A06",
+            "VIS-A07"
+          ],
+          "target_predicate": "DSR-Q09",
+          "criterion_alignment": "A lower-error quantitative encoding may reduce errors when a receiver inspects numerical evidence in a rationale, but transfer to reconstructing the full qualified argument is untested."
+        },
+        "consequence": "Withhold the constructive benefit claim pending the stated bridge/trial.",
+        "evidence": {
+          "received_dsr_property": "DSR-P09",
+          "received_vis_property": "VIS-P03",
+          "inherited_primary_anchors": [
+            "DSR-S18",
+            "VIS-S03"
+          ],
+          "bridge": "Contributing-author analytical examination, not independent review or a published causal interaction test.",
+          "source_limits": [
+            "Reconstructibility supports inspection; it does not certify a claim's validity or eliminate dependence between authors and evaluators. The transparency commentary does not establish a measured causal benefit.",
+            "Published task-specific human evidence; no local human or VLM effect estimate"
+          ]
+        },
+        "costs": "Acquisition, transformation, interpretation, evaluation and maintenance must be counted for the actual use; no numerical saving is assumed.",
+        "authority": "Scientific input only; no authorization to implement, publish, activate or accept.",
+        "currentness": "Bound to the exact property-file hashes in input_snapshots; material semantic edits require affected rescreen.",
+        "reverse_relation": "DSR-VIS-09-03-D_TO_V",
+        "reentry": "Compare the same numerical rationale under encoding alternatives with actual receivers, measuring reconstruction of qualifications and total burden."
+      }
+    },
+    {
+      "id": "VIS-P03__TO__DSR-P10",
+      "normalized_index_v2": 868,
+      "disposition": "REQUIRED_ROUTE_CLARIFICATION",
+      "reason": "Existing wording already distinguishes alternative and inherited task evidence, but the source-output field contains only the candidate and inherited primary anchors do not name an observation. Bind each operand before it affects the inquiry portfolio.",
+      "status_changed": false,
+      "before": {
+        "id": "VIS-P03__TO__DSR-P10",
+        "source": "VIS-P03",
+        "target": "DSR-P10",
+        "status": "MATERIAL_RELATION",
+        "semantic_type": "V03",
+        "operation_or_rationale": "A scoped encoding alternative and inherited task evidence identify a study option; actual cost and payoff remain separate.",
+        "source_output": [
+          "candidate lower-error encoding"
+        ],
+        "receiving_inputs": [
+          {
+            "type": "InquiryPortfolio",
+            "fields": [
+              "questions",
+              "decision effects",
+              "study options",
+              "cost bounds",
+              "mandatory constraints",
+              "existing evidence"
+            ]
+          }
+        ],
+        "guard": "The receiving construction or claim uses the particular source-conditioned quantitative comparison. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "independent_premises": {
+          "target_predicate": "DSR-Q10",
+          "required": [
+            {
+              "type": "InquiryPortfolio",
+              "fields": [
+                "questions",
+                "decision effects",
+                "study options",
+                "cost bounds",
+                "mandatory constraints",
+                "existing evidence"
+              ]
+            }
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, source-to-target correspondence, actual effects and novelty/causal evidence remain independent."
+        },
+        "discriminator": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes.",
+        "source_ids": [
+          "DSR-S01",
+          "DSR-S11",
+          "DSR-S18",
+          "DSR-S19",
+          "VIS-S03",
+          "VIS-S10",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S30"
+        ],
+        "profile_ids": [
+          "DSR-PROFILE-P10",
+          "VIS-PROFILE-EVIDENCE",
+          "VIS-PROFILE-READER"
+        ],
+        "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/221",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "id": "DSR-VIS-10-03-V_TO_D",
+        "source": "VIS-P03",
+        "target": "DSR-P10",
+        "status": "MATERIAL_RELATION",
+        "state": "MATERIAL_RELATION",
+        "code": "V03",
+        "pair": [
+          "DSR-P10",
+          "VIS-P03"
+        ],
+        "direction": "VIS_TO_DSR",
+        "source_locator": "../vis/properties.json#/2",
+        "target_locator": "properties.json#/properties/9",
+        "source_output_locator": "../vis/properties.json#/2/produced_outputs",
+        "receiver_input_locator": "properties.json#/properties/9/consumes",
+        "source_outputs": [
+          "candidate lower-error encoding"
+        ],
+        "receiver_inputs": [
+          {
+            "type": "InquiryPortfolio",
+            "fields": [
+              "questions",
+              "decision effects",
+              "study options",
+              "cost bounds",
+              "mandatory constraints",
+              "existing evidence"
+            ]
+          }
+        ],
+        "rule_binding": "A scoped encoding alternative and inherited task evidence identify a study option; actual cost and payoff remain separate.",
+        "rationale": "A scoped encoding alternative and inherited task evidence identify a study option; actual cost and payoff remain separate.",
+        "shared_question": "A bounded design/evaluation/reuse question linking Evaluation economy by consequential uncertainty with Perceptual efficiency is task and population conditioned; only the cell-specific operation is claimed.",
+        "guard": "The receiving construction or claim uses the particular source-conditioned quantitative comparison. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "nontrigger": "The named operand does not affect this task, the source result lacks the needed scope, or use consists only of plotting/recording arbitrary content.",
+        "independent_premises": {
+          "target_predicate": "DSR-Q10",
+          "required": [
+            {
+              "type": "InquiryPortfolio",
+              "fields": [
+                "questions",
+                "decision effects",
+                "study options",
+                "cost bounds",
+                "mandatory constraints",
+                "existing evidence"
+              ]
+            }
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, source-to-target correspondence, actual effects and novelty/causal evidence remain independent."
+        },
+        "attribute_predicate_correspondence": {
+          "source_attributes": [
+            "VIS-A03",
+            "VIS-A06",
+            "VIS-A07"
+          ],
+          "target_predicate": "DSR-Q10",
+          "criterion_alignment": "A scoped encoding alternative and inherited task evidence identify a study option; actual cost and payoff remain separate."
+        },
+        "consequence": "The named receiving operation can revise a construction, constraint, study, interpretation or recovered scope; no full target predicate is certified.",
+        "evidence": {
+          "received_dsr_property": "DSR-P10",
+          "received_vis_property": "VIS-P03",
+          "inherited_primary_anchors": [
+            "DSR-S11",
+            "VIS-S03"
+          ],
+          "bridge": "Contributing-author analytical examination, not independent review or a published causal interaction test.",
+          "source_limits": [
+            "MEDS detailed methods/results were inaccessible. This report retains its economic problem as material but asserts no measured MEDS advantage. Analytical examples establish only scenario-specific cost comparisons.",
+            "Published task-specific human evidence; no local human or VLM effect estimate"
+          ]
+        },
+        "costs": "Acquisition, transformation, interpretation, evaluation and maintenance must be counted for the actual use; no numerical saving is assumed.",
+        "authority": "Scientific input only; no authorization to implement, publish, activate or accept.",
+        "currentness": "Bound to the exact property-file hashes in input_snapshots; material semantic edits require affected rescreen.",
+        "reverse_relation": "DSR-VIS-10-03-D_TO_V",
+        "reentry": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes."
+      }
+    },
+    {
+      "id": "VIS-P03__TO__DSR-P11",
+      "normalized_index_v2": 869,
+      "disposition": "STATUS_AND_SUBSTANTIVE_RATIONALE_RETAINED",
+      "reason": "Retain U: no specified generator/reader comparison establishes human-to-AI transfer.",
+      "status_changed": false,
+      "before": {
+        "id": "VIS-P03__TO__DSR-P11",
+        "source": "VIS-P03",
+        "target": "DSR-P11",
+        "status": "UNRESOLVED_AFTER_EXAMINATION",
+        "semantic_type": "U",
+        "operation_or_rationale": "Whether a human encoding advantage becomes a usable AI-design component is unresolved for the unspecified generator/reader.",
+        "source_output": [
+          "candidate lower-error encoding"
+        ],
+        "receiving_inputs": [
+          {
+            "type": "BoundedDesignTrial",
+            "fields": [
+              "generator version",
+              "task",
+              "baseline",
+              "candidate",
+              "external criteria",
+              "actual observations"
+            ]
+          }
+        ],
+        "guard": "The constructive pathway is plausible but a material receiver/operator or empirical bridge is unavailable.",
+        "independent_premises": {
+          "target_predicate": "DSR-Q11",
+          "required": [
+            {
+              "type": "BoundedDesignTrial",
+              "fields": [
+                "generator version",
+                "task",
+                "baseline",
+                "candidate",
+                "external criteria",
+                "actual observations"
+              ]
+            }
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, source-to-target correspondence, actual effects and novelty/causal evidence remain independent."
+        },
+        "discriminator": "Implement the bounded generator/visual interface with fixed external criteria and matched information; measure changed-task behavior, regression, dependence and total cost.",
+        "source_ids": [
+          "DSR-S03",
+          "DSR-S20",
+          "VIS-S03",
+          "VIS-S10",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S30"
+        ],
+        "profile_ids": [
+          "DSR-PROFILE-P11",
+          "VIS-PROFILE-EVIDENCE",
+          "VIS-PROFILE-READER"
+        ],
+        "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/245",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "id": "DSR-VIS-11-03-V_TO_D",
+        "source": "VIS-P03",
+        "target": "DSR-P11",
+        "status": "UNRESOLVED_AFTER_EXAMINATION",
+        "state": "UNRESOLVED_AFTER_EXAMINATION",
+        "code": "U",
+        "pair": [
+          "DSR-P11",
+          "VIS-P03"
+        ],
+        "direction": "VIS_TO_DSR",
+        "source_locator": "../vis/properties.json#/2",
+        "target_locator": "properties.json#/properties/10",
+        "source_output_locator": "../vis/properties.json#/2/produced_outputs",
+        "receiver_input_locator": "properties.json#/properties/10/consumes",
+        "source_outputs": [
+          "candidate lower-error encoding"
+        ],
+        "receiver_inputs": [
+          {
+            "type": "BoundedDesignTrial",
+            "fields": [
+              "generator version",
+              "task",
+              "baseline",
+              "candidate",
+              "external criteria",
+              "actual observations"
+            ]
+          }
+        ],
+        "rule_binding": "Whether a human encoding advantage becomes a usable AI-design component is unresolved for the unspecified generator/reader.",
+        "rationale": "Whether a human encoding advantage becomes a usable AI-design component is unresolved for the unspecified generator/reader.",
+        "shared_question": "A bounded design/evaluation/reuse question linking Bounded AI-assisted or self-design hypothesis with Perceptual efficiency is task and population conditioned; only the cell-specific operation is claimed.",
+        "guard": "The constructive pathway is plausible but a material receiver/operator or empirical bridge is unavailable.",
+        "nontrigger": "The absent connecting context is not supplied; missing work is not called a negative experimental result.",
+        "independent_premises": {
+          "target_predicate": "DSR-Q11",
+          "required": [
+            {
+              "type": "BoundedDesignTrial",
+              "fields": [
+                "generator version",
+                "task",
+                "baseline",
+                "candidate",
+                "external criteria",
+                "actual observations"
+              ]
+            }
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, source-to-target correspondence, actual effects and novelty/causal evidence remain independent."
+        },
+        "attribute_predicate_correspondence": {
+          "source_attributes": [
+            "VIS-A03",
+            "VIS-A06",
+            "VIS-A07"
+          ],
+          "target_predicate": "DSR-Q11",
+          "criterion_alignment": "Whether a human encoding advantage becomes a usable AI-design component is unresolved for the unspecified generator/reader."
+        },
+        "consequence": "Withhold the constructive benefit claim pending the stated bridge/trial.",
+        "evidence": {
+          "received_dsr_property": "DSR-P11",
+          "received_vis_property": "VIS-P03",
+          "inherited_primary_anchors": [
+            "DSR-S20",
+            "VIS-S03"
+          ],
+          "bridge": "Contributing-author analytical examination, not independent review or a published causal interaction test.",
+          "source_limits": [
+            "No AI-design trial was conducted here. General autonomous improvement, ethical alignment and economic superiority remain unresolved; the logical inference from named stages to those results is rejected.",
+            "Published task-specific human evidence; no local human or VLM effect estimate"
+          ]
+        },
+        "costs": "Acquisition, transformation, interpretation, evaluation and maintenance must be counted for the actual use; no numerical saving is assumed.",
+        "authority": "Scientific input only; no authorization to implement, publish, activate or accept.",
+        "currentness": "Bound to the exact property-file hashes in input_snapshots; material semantic edits require affected rescreen.",
+        "reverse_relation": "DSR-VIS-11-03-D_TO_V",
+        "reentry": "Implement the bounded generator/visual interface with fixed external criteria and matched information; measure changed-task behavior, regression, dependence and total cost."
+      }
+    },
+    {
+      "id": "VIS-P03__TO__KM-P01",
+      "normalized_index_v2": 870,
+      "disposition": "STATUS_AND_SUBSTANTIVE_RATIONALE_RETAINED",
+      "reason": "Retain M: candidate interpretation aid to a named retained numerical contribution. No storage or measured recovery result is asserted. Coordinate tighter common-object guard with A3-F02 correction.",
+      "status_changed": false,
+      "before": {
+        "id": "VIS-P03__TO__KM-P01",
+        "source": "VIS-P03",
+        "target": "KM-P01",
+        "status": "MATERIAL_RELATION",
+        "semantic_type": "typed partial-input or constructive enablement",
+        "operation_or_rationale": "KM-P01 reconstructs and interprets the historical quantitative contribution as part of bounded recovery. The encoding supplies a candidate interpretation aid within recovery; it need not implement storage or prove current usability.",
+        "source_output": [
+          "candidate lower-error encoding"
+        ],
+        "receiving_inputs": [
+          "Past decision/action record",
+          "Bearer/access information",
+          "Current question and context"
+        ],
+        "guard": "The retained material already contains the quantitative comparison, and the receiver/display match the evidence scope.",
+        "independent_premises": [
+          "Access-path availability, accurate retained content, actual recovery performance and current use remain independently required.",
+          "No end-to-end gain is inferred from admission as a partial input.",
+          "Both original canonical scope, costs and authority boundaries remain binding."
+        ],
+        "discriminator": "Reassess if the named shared task, operand or receiving operation changes; remove the material classification when its guard is false.",
+        "source_ids": [
+          "KM-S01",
+          "KM-S10",
+          "KM-S18",
+          "VIS-S03",
+          "VIS-S10",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S30"
+        ],
+        "profile_ids": [
+          "KM-PROFILE-P01",
+          "VIS-PROFILE-EVIDENCE",
+          "VIS-PROFILE-READER"
+        ],
+        "detail_locator": "scientific/vis/cross-km-relations.json#/relations/56",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "id": "VK-03-01",
+        "direction": "VIS_TO_KM",
+        "source": "VIS-P03",
+        "target": "KM-P01",
+        "code": "M-E",
+        "state": "MATERIAL_CONDITIONAL_RELATION",
+        "source_output_interface": [
+          "candidate lower-error encoding"
+        ],
+        "receiving_inputs": [
+          "Past decision/action record",
+          "Bearer/access information",
+          "Current question and context"
+        ],
+        "receiving_operation_and_consequence": "KM-P01 reconstructs and interprets the historical quantitative contribution as part of bounded recovery. The encoding supplies a candidate interpretation aid within recovery; it need not implement storage or prove current usability.",
+        "guard": "The retained material already contains the quantitative comparison, and the receiver/display match the evidence scope.",
+        "independent_premises": [
+          "Access-path availability, accurate retained content, actual recovery performance and current use remain independently required.",
+          "No end-to-end gain is inferred from admission as a partial input.",
+          "Both original canonical scope, costs and authority boundaries remain binding."
+        ],
+        "evidence": {
+          "source_records": [
+            "VIS-S03",
+            "VIS-S10"
+          ],
+          "target_records": [
+            "KM-S01",
+            "KM-S10",
+            "KM-S18"
+          ],
+          "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+        },
+        "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+        "shared_question_and_context": "How can a receiver accurately reread retained quantitative decision evidence?",
+        "qualified_source_operand": "A task/population-matched candidate lower-error encoding for the retained comparison.",
+        "nontrigger": "Nonquantitative retention, unavailable source data or a receiver outside the encoding evidence scope.",
+        "premises_supplied": "A task/population-matched candidate lower-error encoding for the retained comparison.",
+        "screening_revision": {
+          "version": "v2",
+          "previous_code": "N",
+          "previous_rationale": "Lower quantitative extraction error is not a retention mechanism or recovery route.",
+          "basis": "All 45 negatives re-screened under partial-input admission, Scientific Standards §§4.1 and 5."
+        },
+        "costs": "Contribution acquisition, interpretation, representation or practice burden remains part of the source and receiving canonical cost profiles; no measured saving is asserted.",
+        "currentness_and_authority": "Author re-screen as of 2026-12-06; no independent qualification or authority to act. Exact canonical input snapshots unchanged.",
+        "attribute_predicate_correspondence": "The qualified source operand is used by the named receiving operation above; its other required inputs and assessment outcome remain independent.",
+        "relation_kind": "typed partial-input or constructive enablement",
+        "assessment_limit": "Admitted because a native operand, constraint or diagnostic question is supplied. This is not proof of the receiving predicate or a measured combined benefit.",
+        "reentry": "Reassess if the named shared task, operand or receiving operation changes; remove the material classification when its guard is false."
+      }
+    },
+    {
+      "id": "VIS-P03__TO__KM-P02",
+      "normalized_index_v2": 871,
+      "disposition": "STATUS_AND_SUBSTANTIVE_RATIONALE_RETAINED",
+      "reason": "Retain U for embodied skill/enactment under variation; published extraction evidence does not establish this effect.",
+      "status_changed": false,
+      "before": {
+        "id": "VIS-P03__TO__KM-P02",
+        "source": "VIS-P03",
+        "target": "KM-P02",
+        "status": "UNRESOLVED_AFTER_EXAMINATION",
+        "semantic_type": "U-SKILL",
+        "operation_or_rationale": "If a required skill depends on the tested quantitative comparison, a lower-error encoding may help; enactment under variation remains untested.",
+        "source_output": [
+          "candidate lower-error encoding"
+        ],
+        "receiving_inputs": [
+          "Articulated account",
+          "Relevant examples/practice environment",
+          "Receiver prior capability"
+        ],
+        "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+        "independent_premises": [
+          "Truth and adequacy of source evidence remain separate from representation.",
+          "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+          "No combined causal gain is established by this pair classification."
+        ],
+        "discriminator": "Compare the same receiver/task with an information-equivalent simpler aid; assess immediate enactment and a changed or unsupported task separately, including quality and training cost.",
+        "source_ids": [
+          "KM-S02",
+          "KM-S03",
+          "KM-S04",
+          "KM-S05",
+          "VIS-S03",
+          "VIS-S10",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S30"
+        ],
+        "profile_ids": [
+          "KM-PROFILE-P02",
+          "VIS-PROFILE-EVIDENCE",
+          "VIS-PROFILE-READER"
+        ],
+        "detail_locator": "scientific/vis/cross-km-relations.json#/relations/58",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "id": "VK-03-02",
+        "direction": "VIS_TO_KM",
+        "source": "VIS-P03",
+        "target": "KM-P02",
+        "code": "U-SKILL",
+        "state": "UNRESOLVED_CONDITIONAL_GAIN",
+        "source_output_interface": [
+          "candidate lower-error encoding"
+        ],
+        "receiving_inputs": [
+          "Articulated account",
+          "Relevant examples/practice environment",
+          "Receiver prior capability"
+        ],
+        "receiving_operation_and_consequence": "If a required skill depends on the tested quantitative comparison, a lower-error encoding may help; enactment under variation remains untested.",
+        "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+        "independent_premises": [
+          "Truth and adequacy of source evidence remain separate from representation.",
+          "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+          "No combined causal gain is established by this pair classification."
+        ],
+        "evidence": {
+          "source_records": [
+            "VIS-S03",
+            "VIS-S10"
+          ],
+          "target_records": [
+            "KM-S03",
+            "KM-S04",
+            "KM-S05",
+            "KM-S02"
+          ],
+          "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+        },
+        "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+        "discriminator": "Compare the same receiver/task with an information-equivalent simpler aid; assess immediate enactment and a changed or unsupported task separately, including quality and training cost."
+      }
+    },
+    {
+      "id": "VIS-P03__TO__KM-P03",
+      "normalized_index_v2": 872,
+      "disposition": "STATUS_AND_SUBSTANTIVE_RATIONALE_RETAINED",
+      "reason": "Retain M: a candidate is existing material for inquiry; no new concept or conversion-theory truth inferred.",
+      "status_changed": false,
+      "before": {
+        "id": "VIS-P03__TO__KM-P03",
+        "source": "VIS-P03",
+        "target": "KM-P03",
+        "status": "MATERIAL_RELATION",
+        "semantic_type": "typed partial-input or constructive enablement",
+        "operation_or_rationale": "KM-P03 uses existing concepts/materials to generate and compare candidate configurations. The scoped encoding becomes a constructive input to inquiry, without proving that any new concept was generated or that a conversion account is correct.",
+        "source_output": [
+          "candidate lower-error encoding"
+        ],
+        "receiving_inputs": [
+          "Experience and observations",
+          "Existing concepts/materials",
+          "Unresolved problem or opportunity"
+        ],
+        "guard": "The inquiry concerns the relevant quantitative comparison and actually uses this design alternative.",
+        "independent_premises": [
+          "Before/after change, broader usefulness, costs and causal process attribution require separate evidence.",
+          "No end-to-end gain is inferred from admission as a partial input.",
+          "Both original canonical scope, costs and authority boundaries remain binding."
+        ],
+        "discriminator": "Reassess if the named shared task, operand or receiving operation changes; remove the material classification when its guard is false.",
+        "source_ids": [
+          "KM-S02",
+          "KM-S04",
+          "KM-S05",
+          "KM-S06",
+          "KM-S07",
+          "VIS-S03",
+          "VIS-S10",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S30"
+        ],
+        "profile_ids": [
+          "KM-PROFILE-P03",
+          "VIS-PROFILE-EVIDENCE",
+          "VIS-PROFILE-READER"
+        ],
+        "detail_locator": "scientific/vis/cross-km-relations.json#/relations/60",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "id": "VK-03-03",
+        "direction": "VIS_TO_KM",
+        "source": "VIS-P03",
+        "target": "KM-P03",
+        "code": "M-E",
+        "state": "MATERIAL_CONDITIONAL_RELATION",
+        "source_output_interface": [
+          "candidate lower-error encoding"
+        ],
+        "receiving_inputs": [
+          "Experience and observations",
+          "Existing concepts/materials",
+          "Unresolved problem or opportunity"
+        ],
+        "receiving_operation_and_consequence": "KM-P03 uses existing concepts/materials to generate and compare candidate configurations. The scoped encoding becomes a constructive input to inquiry, without proving that any new concept was generated or that a conversion account is correct.",
+        "guard": "The inquiry concerns the relevant quantitative comparison and actually uses this design alternative.",
+        "independent_premises": [
+          "Before/after change, broader usefulness, costs and causal process attribution require separate evidence.",
+          "No end-to-end gain is inferred from admission as a partial input.",
+          "Both original canonical scope, costs and authority boundaries remain binding."
+        ],
+        "evidence": {
+          "source_records": [
+            "VIS-S03",
+            "VIS-S10"
+          ],
+          "target_records": [
+            "KM-S02",
+            "KM-S04",
+            "KM-S05",
+            "KM-S06",
+            "KM-S07"
+          ],
+          "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+        },
+        "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+        "shared_question_and_context": "What existing representational design knowledge can an inquiry use to construct an improved quantitative aid?",
+        "qualified_source_operand": "A candidate lower-error encoding and its task/population limits.",
+        "nontrigger": "A creation question unrelated to quantitative representation or merely citing a chart preference.",
+        "premises_supplied": "A candidate lower-error encoding and its task/population limits.",
+        "screening_revision": {
+          "version": "v2",
+          "previous_code": "N",
+          "previous_rationale": "An elementary perception result neither generates knowledge candidates nor distinguishes rival creation ontologies.",
+          "basis": "All 45 negatives re-screened under partial-input admission, Scientific Standards §§4.1 and 5."
+        },
+        "costs": "Contribution acquisition, interpretation, representation or practice burden remains part of the source and receiving canonical cost profiles; no measured saving is asserted.",
+        "currentness_and_authority": "Author re-screen as of 2026-12-06; no independent qualification or authority to act. Exact canonical input snapshots unchanged.",
+        "attribute_predicate_correspondence": "The qualified source operand is used by the named receiving operation above; its other required inputs and assessment outcome remain independent.",
+        "relation_kind": "typed partial-input or constructive enablement",
+        "assessment_limit": "Admitted because a native operand, constraint or diagnostic question is supplied. This is not proof of the receiving predicate or a measured combined benefit.",
+        "reentry": "Reassess if the named shared task, operand or receiving operation changes; remove the material classification when its guard is false."
+      }
+    },
+    {
+      "id": "VIS-P03__TO__KM-P04",
+      "normalized_index_v2": 873,
+      "disposition": "STATUS_AND_SUBSTANTIVE_RATIONALE_RETAINED",
+      "reason": "Retain U for comparative reuse benefit; extraction bottleneck and matched receiver outcome are unestablished. Preserve candidate as a possible inquiry alternative without calling improvement observed.",
+      "status_changed": false,
+      "before": {
+        "id": "VIS-P03__TO__KM-P04",
+        "source": "VIS-P03",
+        "target": "KM-P04",
+        "status": "UNRESOLVED_AFTER_EXAMINATION",
+        "semantic_type": "U-REUSE",
+        "operation_or_rationale": "Perceptual efficiency may improve a particular reuse task, but only if extraction is a consequential bottleneck for that receiver.",
+        "source_output": [
+          "candidate lower-error encoding"
+        ],
+        "receiving_inputs": [
+          "Source contribution",
+          "Receiver task/profile",
+          "Reuse/cost estimate"
+        ],
+        "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+        "independent_premises": [
+          "Truth and adequacy of source evidence remain separate from representation.",
+          "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+          "No combined causal gain is established by this pair classification."
+        ],
+        "discriminator": "Compare matched-information formats for the named reuser operation, including training and total preparation/maintenance cost; reading precision alone is not the criterion.",
+        "source_ids": [
+          "KM-S09",
+          "KM-S14",
+          "VIS-S03",
+          "VIS-S10",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S30"
+        ],
+        "profile_ids": [
+          "KM-PROFILE-P04",
+          "VIS-PROFILE-EVIDENCE",
+          "VIS-PROFILE-READER"
+        ],
+        "detail_locator": "scientific/vis/cross-km-relations.json#/relations/62",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "id": "VK-03-04",
+        "direction": "VIS_TO_KM",
+        "source": "VIS-P03",
+        "target": "KM-P04",
+        "code": "U-REUSE",
+        "state": "UNRESOLVED_CONDITIONAL_GAIN",
+        "source_output_interface": [
+          "candidate lower-error encoding"
+        ],
+        "receiving_inputs": [
+          "Source contribution",
+          "Receiver task/profile",
+          "Reuse/cost estimate"
+        ],
+        "receiving_operation_and_consequence": "Perceptual efficiency may improve a particular reuse task, but only if extraction is a consequential bottleneck for that receiver.",
+        "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+        "independent_premises": [
+          "Truth and adequacy of source evidence remain separate from representation.",
+          "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+          "No combined causal gain is established by this pair classification."
+        ],
+        "evidence": {
+          "source_records": [
+            "VIS-S03",
+            "VIS-S10"
+          ],
+          "target_records": [
+            "KM-S14",
+            "KM-S09"
+          ],
+          "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+        },
+        "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+        "discriminator": "Compare matched-information formats for the named reuser operation, including training and total preparation/maintenance cost; reading precision alone is not the criterion."
+      }
+    },
+    {
+      "id": "VIS-P03__TO__KM-P05",
+      "normalized_index_v2": 874,
+      "disposition": "STATUS_AND_SUBSTANTIVE_RATIONALE_RETAINED",
+      "reason": "Retain U for routing quality: no reached expertise/coordination observation. An expertise display is only a proposed comparison.",
+      "status_changed": false,
+      "before": {
+        "id": "VIS-P03__TO__KM-P05",
+        "source": "VIS-P03",
+        "target": "KM-P05",
+        "status": "UNRESOLVED_AFTER_EXAMINATION",
+        "semantic_type": "U-ROUTE",
+        "operation_or_rationale": "An expertise display might make a comparison easier; routing quality still depends on availability, competence and coordination.",
+        "source_output": [
+          "candidate lower-error encoding"
+        ],
+        "receiving_inputs": [
+          "Problem/topic",
+          "Expertise/source directory",
+          "Availability and communication/retrieval route"
+        ],
+        "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+        "independent_premises": [
+          "Truth and adequacy of source evidence remain separate from representation.",
+          "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+          "No combined causal gain is established by this pair classification."
+        ],
+        "discriminator": "Compare the existing routing arrangement with the proposed representational aid under matched source availability and task opportunities; assess reached expertise and downstream result, including disruption.",
+        "source_ids": [
+          "KM-S10",
+          "KM-S11",
+          "KM-S23",
+          "VIS-S03",
+          "VIS-S10",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S30"
+        ],
+        "profile_ids": [
+          "KM-PROFILE-P05",
+          "VIS-PROFILE-EVIDENCE",
+          "VIS-PROFILE-READER"
+        ],
+        "detail_locator": "scientific/vis/cross-km-relations.json#/relations/64",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "id": "VK-03-05",
+        "direction": "VIS_TO_KM",
+        "source": "VIS-P03",
+        "target": "KM-P05",
+        "code": "U-ROUTE",
+        "state": "UNRESOLVED_CONDITIONAL_GAIN",
+        "source_output_interface": [
+          "candidate lower-error encoding"
+        ],
+        "receiving_inputs": [
+          "Problem/topic",
+          "Expertise/source directory",
+          "Availability and communication/retrieval route"
+        ],
+        "receiving_operation_and_consequence": "An expertise display might make a comparison easier; routing quality still depends on availability, competence and coordination.",
+        "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+        "independent_premises": [
+          "Truth and adequacy of source evidence remain separate from representation.",
+          "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+          "No combined causal gain is established by this pair classification."
+        ],
+        "evidence": {
+          "source_records": [
+            "VIS-S03",
+            "VIS-S10"
+          ],
+          "target_records": [
+            "KM-S10",
+            "KM-S11",
+            "KM-S23"
+          ],
+          "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+        },
+        "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+        "discriminator": "Compare the existing routing arrangement with the proposed representational aid under matched source availability and task opportunities; assess reached expertise and downstream result, including disruption."
+      }
+    },
+    {
+      "id": "VIS-P03__TO__KM-P06",
+      "normalized_index_v2": 875,
+      "disposition": "STATUS_AND_SUBSTANTIVE_RATIONALE_RETAINED",
+      "reason": "Retain U for improved application/absorption: even a real source-task reading effect does not establish acquired concepts or complementary resources.",
+      "status_changed": false,
+      "before": {
+        "id": "VIS-P03__TO__KM-P06",
+        "source": "VIS-P03",
+        "target": "KM-P06",
+        "status": "UNRESOLVED_AFTER_EXAMINATION",
+        "semantic_type": "U-TRANSFER",
+        "operation_or_rationale": "Improved number reading may help local application but cannot establish acquired concepts or missing complements.",
+        "source_output": [
+          "candidate lower-error encoding"
+        ],
+        "receiving_inputs": [
+          "Source practice/rationale",
+          "Recipient resources",
+          "Local goals/conditions"
+        ],
+        "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+        "independent_premises": [
+          "Truth and adequacy of source evidence remain separate from representation.",
+          "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+          "No combined causal gain is established by this pair classification."
+        ],
+        "discriminator": "Identify a specific visual/interpretive bottleneck, hold source information and opportunity constant, then test recipient-side application and missing complements; report local failures and total adaptation cost.",
+        "source_ids": [
+          "KM-S12",
+          "KM-S13",
+          "VIS-S03",
+          "VIS-S10",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S30"
+        ],
+        "profile_ids": [
+          "KM-PROFILE-P06",
+          "VIS-PROFILE-EVIDENCE",
+          "VIS-PROFILE-READER"
+        ],
+        "detail_locator": "scientific/vis/cross-km-relations.json#/relations/66",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "id": "VK-03-06",
+        "direction": "VIS_TO_KM",
+        "source": "VIS-P03",
+        "target": "KM-P06",
+        "code": "U-TRANSFER",
+        "state": "UNRESOLVED_CONDITIONAL_GAIN",
+        "source_output_interface": [
+          "candidate lower-error encoding"
+        ],
+        "receiving_inputs": [
+          "Source practice/rationale",
+          "Recipient resources",
+          "Local goals/conditions"
+        ],
+        "receiving_operation_and_consequence": "Improved number reading may help local application but cannot establish acquired concepts or missing complements.",
+        "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+        "independent_premises": [
+          "Truth and adequacy of source evidence remain separate from representation.",
+          "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+          "No combined causal gain is established by this pair classification."
+        ],
+        "evidence": {
+          "source_records": [
+            "VIS-S03",
+            "VIS-S10"
+          ],
+          "target_records": [
+            "KM-S12",
+            "KM-S13"
+          ],
+          "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+        },
+        "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+        "discriminator": "Identify a specific visual/interpretive bottleneck, hold source information and opportunity constant, then test recipient-side application and missing complements; report local failures and total adaptation cost."
+      }
+    },
+    {
+      "id": "VIS-P03__TO__KM-P07",
+      "normalized_index_v2": 876,
+      "disposition": "STATUS_AND_SUBSTANTIVE_RATIONALE_RETAINED",
+      "reason": "Retain U for improved diagnosis: a candidate does not supply anomalous observations or a tested explanation.",
+      "status_changed": false,
+      "before": {
+        "id": "VIS-P03__TO__KM-P07",
+        "source": "VIS-P03",
+        "target": "KM-P07",
+        "status": "UNRESOLVED_AFTER_EXAMINATION",
+        "semantic_type": "U-DIAGNOSIS",
+        "operation_or_rationale": "Lower error reading evidence may help diagnosis; the evidence-to-explanation step and joint test remain separate.",
+        "source_output": [
+          "candidate lower-error encoding"
+        ],
+        "receiving_inputs": [
+          "Anomalous observations",
+          "Different experiential accounts",
+          "Shared test opportunities"
+        ],
+        "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+        "independent_premises": [
+          "Truth and adequacy of source evidence remain separate from representation.",
+          "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+          "No combined causal gain is established by this pair classification."
+        ],
+        "discriminator": "Test whether the changed evidence-reading operation alters a correct discriminating diagnosis under matched observations; distinguish perceptual, inferential and social effects.",
+        "source_ids": [
+          "KM-S05",
+          "KM-S08",
+          "VIS-S03",
+          "VIS-S10",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S30"
+        ],
+        "profile_ids": [
+          "KM-PROFILE-P07",
+          "VIS-PROFILE-EVIDENCE",
+          "VIS-PROFILE-READER"
+        ],
+        "detail_locator": "scientific/vis/cross-km-relations.json#/relations/68",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "id": "VK-03-07",
+        "direction": "VIS_TO_KM",
+        "source": "VIS-P03",
+        "target": "KM-P07",
+        "code": "U-DIAGNOSIS",
+        "state": "UNRESOLVED_CONDITIONAL_GAIN",
+        "source_output_interface": [
+          "candidate lower-error encoding"
+        ],
+        "receiving_inputs": [
+          "Anomalous observations",
+          "Different experiential accounts",
+          "Shared test opportunities"
+        ],
+        "receiving_operation_and_consequence": "Lower error reading evidence may help diagnosis; the evidence-to-explanation step and joint test remain separate.",
+        "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+        "independent_premises": [
+          "Truth and adequacy of source evidence remain separate from representation.",
+          "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+          "No combined causal gain is established by this pair classification."
+        ],
+        "evidence": {
+          "source_records": [
+            "VIS-S03",
+            "VIS-S10"
+          ],
+          "target_records": [
+            "KM-S08",
+            "KM-S05"
+          ],
+          "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+        },
+        "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+        "discriminator": "Test whether the changed evidence-reading operation alters a correct discriminating diagnosis under matched observations; distinguish perceptual, inferential and social effects."
+      }
+    },
+    {
+      "id": "VIS-P03__TO__KM-P08",
+      "normalized_index_v2": 877,
+      "disposition": "STATUS_AND_SUBSTANTIVE_RATIONALE_RETAINED",
+      "reason": "Retain M: substantive alternative in a relevant encoding search; no empirical superiority or optimal search-budget inference.",
+      "status_changed": false,
+      "before": {
+        "id": "VIS-P03__TO__KM-P08",
+        "source": "VIS-P03",
+        "target": "KM-P08",
+        "status": "MATERIAL_RELATION",
+        "semantic_type": "typed partial-input or constructive enablement",
+        "operation_or_rationale": "KM-P08 receives it as an alternative candidate and evaluates its possible value under the stated horizon. The source supplies a substantive alternative; it need not create organizational diversity or set the entire exploration budget.",
+        "source_output": [
+          "candidate lower-error encoding"
+        ],
+        "receiving_inputs": [
+          "Current solution/code",
+          "Alternative candidates",
+          "Feedback and resource horizon"
+        ],
+        "guard": "The ongoing search is actually for an encoding serving the matched quantitative task.",
+        "independent_premises": [
+          "Target benefit, adaptation/learning cost and stopping judgment remain independent.",
+          "No end-to-end gain is inferred from admission as a partial input.",
+          "Both original canonical scope, costs and authority boundaries remain binding."
+        ],
+        "discriminator": "Reassess if the named shared task, operand or receiving operation changes; remove the material classification when its guard is false.",
+        "source_ids": [
+          "KM-S12",
+          "KM-S15",
+          "VIS-S03",
+          "VIS-S10",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S30"
+        ],
+        "profile_ids": [
+          "KM-PROFILE-P08",
+          "VIS-PROFILE-EVIDENCE",
+          "VIS-PROFILE-READER"
+        ],
+        "detail_locator": "scientific/vis/cross-km-relations.json#/relations/70",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "id": "VK-03-08",
+        "direction": "VIS_TO_KM",
+        "source": "VIS-P03",
+        "target": "KM-P08",
+        "code": "M-E",
+        "state": "MATERIAL_CONDITIONAL_RELATION",
+        "source_output_interface": [
+          "candidate lower-error encoding"
+        ],
+        "receiving_inputs": [
+          "Current solution/code",
+          "Alternative candidates",
+          "Feedback and resource horizon"
+        ],
+        "receiving_operation_and_consequence": "KM-P08 receives it as an alternative candidate and evaluates its possible value under the stated horizon. The source supplies a substantive alternative; it need not create organizational diversity or set the entire exploration budget.",
+        "guard": "The ongoing search is actually for an encoding serving the matched quantitative task.",
+        "independent_premises": [
+          "Target benefit, adaptation/learning cost and stopping judgment remain independent.",
+          "No end-to-end gain is inferred from admission as a partial input.",
+          "Both original canonical scope, costs and authority boundaries remain binding."
+        ],
+        "evidence": {
+          "source_records": [
+            "VIS-S03",
+            "VIS-S10"
+          ],
+          "target_records": [
+            "KM-S15",
+            "KM-S12"
+          ],
+          "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+        },
+        "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+        "shared_question_and_context": "Should a quantitative decision-aid design retain another encoding for evaluation instead of converging immediately?",
+        "qualified_source_operand": "A scoped candidate lower-error encoding that differs materially from the current option.",
+        "nontrigger": "Unrelated organizational search or multiple labels for the same encoding.",
+        "premises_supplied": "A scoped candidate lower-error encoding that differs materially from the current option.",
+        "screening_revision": {
+          "version": "v2",
+          "previous_code": "N",
+          "previous_rationale": "Perceptual precision does not supply substantive hypothesis diversity or a justified exploration budget.",
+          "basis": "All 45 negatives re-screened under partial-input admission, Scientific Standards §§4.1 and 5."
+        },
+        "costs": "Contribution acquisition, interpretation, representation or practice burden remains part of the source and receiving canonical cost profiles; no measured saving is asserted.",
+        "currentness_and_authority": "Author re-screen as of 2026-12-06; no independent qualification or authority to act. Exact canonical input snapshots unchanged.",
+        "attribute_predicate_correspondence": "The qualified source operand is used by the named receiving operation above; its other required inputs and assessment outcome remain independent.",
+        "relation_kind": "typed partial-input or constructive enablement",
+        "assessment_limit": "Admitted because a native operand, constraint or diagnostic question is supplied. This is not proof of the receiving predicate or a measured combined benefit.",
+        "reentry": "Reassess if the named shared task, operand or receiving operation changes; remove the material classification when its guard is false."
+      }
+    },
+    {
+      "id": "VIS-P03__TO__KM-P09",
+      "normalized_index_v2": 878,
+      "disposition": "STATUS_AND_SUBSTANTIVE_RATIONALE_RETAINED",
+      "reason": "Retain U for better transferable mechanism mapping: numerical resemblance does not establish causal roles.",
+      "status_changed": false,
+      "before": {
+        "id": "VIS-P03__TO__KM-P09",
+        "source": "VIS-P03",
+        "target": "KM-P09",
+        "status": "UNRESOLVED_AFTER_EXAMINATION",
+        "semantic_type": "U-ANALOGY",
+        "operation_or_rationale": "More accurate comparisons may aid a mechanism mapping; similarity of visible quantities does not establish transferable causal roles.",
+        "source_output": [
+          "candidate lower-error encoding"
+        ],
+        "receiving_inputs": [
+          "Prior solutions from distinct contexts",
+          "Current problem/constraints",
+          "Mechanism mappings"
+        ],
+        "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+        "independent_premises": [
+          "Truth and adequacy of source evidence remain separate from representation.",
+          "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+          "No combined causal gain is established by this pair classification."
+        ],
+        "discriminator": "Specify source-target roles and mismatches, then compare a constructed candidate against a simpler alternative; measure feasibility/usefulness rather than visual similarity.",
+        "source_ids": [
+          "KM-S05",
+          "KM-S12",
+          "KM-S17",
+          "VIS-S03",
+          "VIS-S10",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S30"
+        ],
+        "profile_ids": [
+          "KM-PROFILE-P09",
+          "VIS-PROFILE-EVIDENCE",
+          "VIS-PROFILE-READER"
+        ],
+        "detail_locator": "scientific/vis/cross-km-relations.json#/relations/72",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "id": "VK-03-09",
+        "direction": "VIS_TO_KM",
+        "source": "VIS-P03",
+        "target": "KM-P09",
+        "code": "U-ANALOGY",
+        "state": "UNRESOLVED_CONDITIONAL_GAIN",
+        "source_output_interface": [
+          "candidate lower-error encoding"
+        ],
+        "receiving_inputs": [
+          "Prior solutions from distinct contexts",
+          "Current problem/constraints",
+          "Mechanism mappings"
+        ],
+        "receiving_operation_and_consequence": "More accurate comparisons may aid a mechanism mapping; similarity of visible quantities does not establish transferable causal roles.",
+        "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+        "independent_premises": [
+          "Truth and adequacy of source evidence remain separate from representation.",
+          "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+          "No combined causal gain is established by this pair classification."
+        ],
+        "evidence": {
+          "source_records": [
+            "VIS-S03",
+            "VIS-S10"
+          ],
+          "target_records": [
+            "KM-S17",
+            "KM-S05",
+            "KM-S12"
+          ],
+          "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+        },
+        "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+        "discriminator": "Specify source-target roles and mismatches, then compare a constructed candidate against a simpler alternative; measure feasibility/usefulness rather than visual similarity."
+      }
+    },
+    {
+      "id": "VIS-P03__TO__KM-P10",
+      "normalized_index_v2": 879,
+      "disposition": "REQUIRED_OPERAND_REPAIR",
+      "reason": "The retained candidate is expressly consumed as current utility/interference evidence. Domain relevance alone does not produce that observation.",
+      "status_changed": false,
+      "before": {
+        "id": "VIS-P03__TO__KM-P10",
+        "source": "VIS-P03",
+        "target": "KM-P10",
+        "status": "MATERIAL_RELATION",
+        "semantic_type": "diagnostic feedback or revision trigger",
+        "operation_or_rationale": "KM-P10 uses this as current evidence of utility/interference when considering narrowing active guidance. The source supplies a reason to reassess an empirical design lesson, without deciding deletion or total value.",
+        "source_output": [
+          "candidate lower-error encoding"
+        ],
+        "receiving_inputs": [
+          "Retained contributions/routines",
+          "Current conditions",
+          "Evidence of utility/interference"
+        ],
+        "guard": "The retained guidance makes a relevant perceptual claim and the comparison matches its domain.",
+        "independent_premises": [
+          "Costs, rare useful cases, alternative objectives and preservation obligations remain independent.",
+          "No end-to-end gain is inferred from admission as a partial input.",
+          "Both original canonical scope, costs and authority boundaries remain binding."
+        ],
+        "discriminator": "Reassess if the named shared task, operand or receiving operation changes; remove the material classification when its guard is false.",
+        "source_ids": [
+          "KM-S18",
+          "KM-S19",
+          "KM-S21",
+          "KM-S22",
+          "VIS-S03",
+          "VIS-S10",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S30"
+        ],
+        "profile_ids": [
+          "KM-PROFILE-P10",
+          "VIS-PROFILE-EVIDENCE",
+          "VIS-PROFILE-READER"
+        ],
+        "detail_locator": "scientific/vis/cross-km-relations.json#/relations/74",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "id": "VK-03-10",
+        "direction": "VIS_TO_KM",
+        "source": "VIS-P03",
+        "target": "KM-P10",
+        "code": "M-F",
+        "state": "MATERIAL_CONDITIONAL_RELATION",
+        "source_output_interface": [
+          "candidate lower-error encoding"
+        ],
+        "receiving_inputs": [
+          "Retained contributions/routines",
+          "Current conditions",
+          "Evidence of utility/interference"
+        ],
+        "receiving_operation_and_consequence": "KM-P10 uses this as current evidence of utility/interference when considering narrowing active guidance. The source supplies a reason to reassess an empirical design lesson, without deciding deletion or total value.",
+        "guard": "The retained guidance makes a relevant perceptual claim and the comparison matches its domain.",
+        "independent_premises": [
+          "Costs, rare useful cases, alternative objectives and preservation obligations remain independent.",
+          "No end-to-end gain is inferred from admission as a partial input.",
+          "Both original canonical scope, costs and authority boundaries remain binding."
+        ],
+        "evidence": {
+          "source_records": [
+            "VIS-S03",
+            "VIS-S10"
+          ],
+          "target_records": [
+            "KM-S18",
+            "KM-S19",
+            "KM-S21",
+            "KM-S22"
+          ],
+          "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+        },
+        "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+        "shared_question_and_context": "Should a retained graphical-design rule remain active for the quantitative task and population it claims to serve?",
+        "qualified_source_operand": "Task-matched perceptual evidence supporting a lower-error alternative to the retained rule.",
+        "nontrigger": "Retirement of unrelated knowledge, or evidence from a mismatched population/task.",
+        "premises_supplied": "Task-matched perceptual evidence supporting a lower-error alternative to the retained rule.",
+        "screening_revision": {
+          "version": "v2",
+          "previous_code": "N",
+          "previous_rationale": "A perceptual channel ranking provides no evidence that a retained contribution is obsolete or should lose influence.",
+          "basis": "All 45 negatives re-screened under partial-input admission, Scientific Standards §§4.1 and 5."
+        },
+        "costs": "Contribution acquisition, interpretation, representation or practice burden remains part of the source and receiving canonical cost profiles; no measured saving is asserted.",
+        "currentness_and_authority": "Author re-screen as of 2026-12-06; no independent qualification or authority to act. Exact canonical input snapshots unchanged.",
+        "attribute_predicate_correspondence": "The qualified source operand is used by the named receiving operation above; its other required inputs and assessment outcome remain independent.",
+        "relation_kind": "diagnostic feedback or revision trigger",
+        "assessment_limit": "Admitted because a native operand, constraint or diagnostic question is supplied. This is not proof of the receiving predicate or a measured combined benefit.",
+        "reentry": "Reassess if the named shared task, operand or receiving operation changes; remove the material classification when its guard is false."
+      }
+    },
+    {
+      "id": "VIS-P03__TO__KM-P11",
+      "normalized_index_v2": 880,
+      "disposition": "STATUS_AND_SUBSTANTIVE_RATIONALE_RETAINED",
+      "reason": "Retain U for agent use of retrieved visual experience; human evidence cannot instantiate the machine trial.",
+      "status_changed": false,
+      "before": {
+        "id": "VIS-P03__TO__KM-P11",
+        "source": "VIS-P03",
+        "target": "KM-P11",
+        "status": "UNRESOLVED_AFTER_EXAMINATION",
+        "semantic_type": "U-MODEL",
+        "operation_or_rationale": "Human graphical-perception findings cannot establish that an agent will use a retrieved visual experience correctly.",
+        "source_output": [
+          "candidate lower-error encoding"
+        ],
+        "receiving_inputs": [
+          "Query–trajectory or abstract experience",
+          "Retrieval/evaluation configuration",
+          "Task outcomes and costs"
+        ],
+        "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+        "independent_premises": [
+          "Truth and adequacy of source evidence remain separate from representation.",
+          "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+          "No combined causal gain is established by this pair classification."
+        ],
+        "discriminator": "Specify model/version, input modality, tools, tasks and budget; run paired or held-out receiving comparisons including task shift, baseline errors and total cost. Human evidence is not the missing trial.",
+        "source_ids": [
+          "KM-S21",
+          "KM-S22",
+          "KM-S23",
+          "VIS-S03",
+          "VIS-S10",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S30"
+        ],
+        "profile_ids": [
+          "KM-PROFILE-P11",
+          "VIS-PROFILE-EVIDENCE",
+          "VIS-PROFILE-READER"
+        ],
+        "detail_locator": "scientific/vis/cross-km-relations.json#/relations/76",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "id": "VK-03-11",
+        "direction": "VIS_TO_KM",
+        "source": "VIS-P03",
+        "target": "KM-P11",
+        "code": "U-MODEL",
+        "state": "UNRESOLVED_CONDITIONAL_GAIN",
+        "source_output_interface": [
+          "candidate lower-error encoding"
+        ],
+        "receiving_inputs": [
+          "Query–trajectory or abstract experience",
+          "Retrieval/evaluation configuration",
+          "Task outcomes and costs"
+        ],
+        "receiving_operation_and_consequence": "Human graphical-perception findings cannot establish that an agent will use a retrieved visual experience correctly.",
+        "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+        "independent_premises": [
+          "Truth and adequacy of source evidence remain separate from representation.",
+          "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+          "No combined causal gain is established by this pair classification."
+        ],
+        "evidence": {
+          "source_records": [
+            "VIS-S03",
+            "VIS-S10"
+          ],
+          "target_records": [
+            "KM-S21",
+            "KM-S22",
+            "KM-S23"
+          ],
+          "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+        },
+        "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+        "discriminator": "Specify model/version, input modality, tools, tasks and budget; run paired or held-out receiving comparisons including task shift, baseline errors and total cost. Human evidence is not the missing trial."
+      }
+    },
+    {
+      "id": "VIS-P03__TO__KM-P12",
+      "normalized_index_v2": 881,
+      "disposition": "STATUS_AND_SUBSTANTIVE_RATIONALE_RETAINED",
+      "reason": "Retain U for durable unsupported learning: assisted or inherited accurate reading is not learning evidence.",
+      "status_changed": false,
+      "before": {
+        "id": "VIS-P03__TO__KM-P12",
+        "source": "VIS-P03",
+        "target": "KM-P12",
+        "status": "UNRESOLVED_AFTER_EXAMINATION",
+        "semantic_type": "U-SKILL",
+        "operation_or_rationale": "Accurate reading during assistance does not demonstrate that a worker learns a durable unsupported capability.",
+        "source_output": [
+          "candidate lower-error encoding"
+        ],
+        "receiving_inputs": [
+          "Workplace traces and AI suggestions",
+          "Worker action/discretion",
+          "Outcome and availability data"
+        ],
+        "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+        "independent_premises": [
+          "Truth and adequacy of source evidence remain separate from representation.",
+          "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+          "No combined causal gain is established by this pair classification."
+        ],
+        "discriminator": "Compare the same receiver/task with an information-equivalent simpler aid; assess immediate enactment and a changed or unsupported task separately, including quality and training cost.",
+        "source_ids": [
+          "KM-S20",
+          "KM-S25",
+          "VIS-S03",
+          "VIS-S10",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S30"
+        ],
+        "profile_ids": [
+          "KM-PROFILE-P12",
+          "VIS-PROFILE-EVIDENCE",
+          "VIS-PROFILE-READER"
+        ],
+        "detail_locator": "scientific/vis/cross-km-relations.json#/relations/78",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "id": "VK-03-12",
+        "direction": "VIS_TO_KM",
+        "source": "VIS-P03",
+        "target": "KM-P12",
+        "code": "U-SKILL",
+        "state": "UNRESOLVED_CONDITIONAL_GAIN",
+        "source_output_interface": [
+          "candidate lower-error encoding"
+        ],
+        "receiving_inputs": [
+          "Workplace traces and AI suggestions",
+          "Worker action/discretion",
+          "Outcome and availability data"
+        ],
+        "receiving_operation_and_consequence": "Accurate reading during assistance does not demonstrate that a worker learns a durable unsupported capability.",
+        "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+        "independent_premises": [
+          "Truth and adequacy of source evidence remain separate from representation.",
+          "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+          "No combined causal gain is established by this pair classification."
+        ],
+        "evidence": {
+          "source_records": [
+            "VIS-S03",
+            "VIS-S10"
+          ],
+          "target_records": [
+            "KM-S20",
+            "KM-S25"
+          ],
+          "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+        },
+        "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+        "discriminator": "Compare the same receiver/task with an information-equivalent simpler aid; assess immediate enactment and a changed or unsupported task separately, including quality and training cost."
+      }
+    },
+    {
+      "id": "VIS-P03__TO__KM-P13",
+      "normalized_index_v2": 882,
+      "disposition": "STATUS_AND_SUBSTANTIVE_RATIONALE_RETAINED",
+      "reason": "Retain U for joint feasible action; a quantitative aid does not measure negotiated/consequential effects.",
+      "status_changed": false,
+      "before": {
+        "id": "VIS-P03__TO__KM-P13",
+        "source": "VIS-P03",
+        "target": "KM-P13",
+        "status": "UNRESOLVED_AFTER_EXAMINATION",
+        "semantic_type": "U-BOUNDARY",
+        "operation_or_rationale": "Precision can help compare a numeric dependency, but shared feasibility and competing interests require additional criteria and action.",
+        "source_output": [
+          "candidate lower-error encoding"
+        ],
+        "receiving_inputs": [
+          "Local knowledge/ends",
+          "Shared manipulable representation",
+          "Differences/dependencies"
+        ],
+        "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+        "independent_premises": [
+          "Truth and adequacy of source evidence remain separate from representation.",
+          "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+          "No combined causal gain is established by this pair classification."
+        ],
+        "discriminator": "Elicit both local criteria, then test whether accurate accessible representation changes joint feasible action relative to a simpler shared object; authority and incompatible goals remain separate.",
+        "source_ids": [
+          "KM-S12",
+          "KM-S13",
+          "KM-S24",
+          "VIS-S03",
+          "VIS-S10",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S30"
+        ],
+        "profile_ids": [
+          "KM-PROFILE-P13",
+          "VIS-PROFILE-EVIDENCE",
+          "VIS-PROFILE-READER"
+        ],
+        "detail_locator": "scientific/vis/cross-km-relations.json#/relations/80",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "id": "VK-03-13",
+        "direction": "VIS_TO_KM",
+        "source": "VIS-P03",
+        "target": "KM-P13",
+        "code": "U-BOUNDARY",
+        "state": "UNRESOLVED_CONDITIONAL_GAIN",
+        "source_output_interface": [
+          "candidate lower-error encoding"
+        ],
+        "receiving_inputs": [
+          "Local knowledge/ends",
+          "Shared manipulable representation",
+          "Differences/dependencies"
+        ],
+        "receiving_operation_and_consequence": "Precision can help compare a numeric dependency, but shared feasibility and competing interests require additional criteria and action.",
+        "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+        "independent_premises": [
+          "Truth and adequacy of source evidence remain separate from representation.",
+          "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+          "No combined causal gain is established by this pair classification."
+        ],
+        "evidence": {
+          "source_records": [
+            "VIS-S03",
+            "VIS-S10"
+          ],
+          "target_records": [
+            "KM-S24",
+            "KM-S12",
+            "KM-S13"
+          ],
+          "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+        },
+        "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+        "discriminator": "Elicit both local criteria, then test whether accurate accessible representation changes joint feasible action relative to a simpler shared object; authority and incompatible goals remain separate."
+      }
+    },
+    {
+      "id": "VIS-P03__TO__KM-P14",
+      "normalized_index_v2": 883,
+      "disposition": "REQUIRED_OPERAND_REPAIR",
+      "reason": "A candidate output is relabeled observed/established limitation. Alternative hypothesis and evidence implicating a governing empirical premise must be separated.",
+      "status_changed": false,
+      "before": {
+        "id": "VIS-P03__TO__KM-P14",
+        "source": "VIS-P03",
+        "target": "KM-P14",
+        "status": "MATERIAL_RELATION",
+        "semantic_type": "diagnostic feedback or revision trigger",
+        "operation_or_rationale": "KM-P14 compares the empirical governing account with observed/established task limitations before deciding whether premise inquiry is warranted. The source can implicate a perceptual premise; it need not choose a normative objective or prove the whole revised account.",
+        "source_output": [
+          "candidate lower-error encoding"
+        ],
+        "receiving_inputs": [
+          "Observed outcomes",
+          "Espoused/action-governing account",
+          "Alternative frames"
+        ],
+        "guard": "The governing account actually depends on that extraction claim and the evidence scope matches.",
+        "independent_premises": [
+          "Execution faults, domain errors, broader outcome relevance and any authorized normative change remain separate.",
+          "No end-to-end gain is inferred from admission as a partial input.",
+          "Both original canonical scope, costs and authority boundaries remain binding."
+        ],
+        "discriminator": "Reassess if the named shared task, operand or receiving operation changes; remove the material classification when its guard is false.",
+        "source_ids": [
+          "KM-S15",
+          "KM-S16",
+          "VIS-S03",
+          "VIS-S10",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S30"
+        ],
+        "profile_ids": [
+          "KM-PROFILE-P14",
+          "VIS-PROFILE-EVIDENCE",
+          "VIS-PROFILE-READER"
+        ],
+        "detail_locator": "scientific/vis/cross-km-relations.json#/relations/82",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "id": "VK-03-14",
+        "direction": "VIS_TO_KM",
+        "source": "VIS-P03",
+        "target": "KM-P14",
+        "code": "M-F",
+        "state": "MATERIAL_CONDITIONAL_RELATION",
+        "source_output_interface": [
+          "candidate lower-error encoding"
+        ],
+        "receiving_inputs": [
+          "Observed outcomes",
+          "Espoused/action-governing account",
+          "Alternative frames"
+        ],
+        "receiving_operation_and_consequence": "KM-P14 compares the empirical governing account with observed/established task limitations before deciding whether premise inquiry is warranted. The source can implicate a perceptual premise; it need not choose a normative objective or prove the whole revised account.",
+        "guard": "The governing account actually depends on that extraction claim and the evidence scope matches.",
+        "independent_premises": [
+          "Execution faults, domain errors, broader outcome relevance and any authorized normative change remain separate.",
+          "No end-to-end gain is inferred from admission as a partial input.",
+          "Both original canonical scope, costs and authority boundaries remain binding."
+        ],
+        "evidence": {
+          "source_records": [
+            "VIS-S03",
+            "VIS-S10"
+          ],
+          "target_records": [
+            "KM-S16",
+            "KM-S15"
+          ],
+          "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+        },
+        "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+        "shared_question_and_context": "Is a governing empirical premise that readers can reliably extract a specified quantity supported?",
+        "qualified_source_operand": "Scoped perceptual evidence identifying an extraction limitation or a better matched encoding.",
+        "nontrigger": "A normative disagreement or a governing premise unrelated to quantitative perception.",
+        "premises_supplied": "Scoped perceptual evidence identifying an extraction limitation or a better matched encoding.",
+        "screening_revision": {
+          "version": "v2",
+          "previous_code": "N",
+          "previous_rationale": "A channel's extraction accuracy cannot decide whether a governing assumption or normative goal should change.",
+          "basis": "All 45 negatives re-screened under partial-input admission, Scientific Standards §§4.1 and 5."
+        },
+        "costs": "Contribution acquisition, interpretation, representation or practice burden remains part of the source and receiving canonical cost profiles; no measured saving is asserted.",
+        "currentness_and_authority": "Author re-screen as of 2026-12-06; no independent qualification or authority to act. Exact canonical input snapshots unchanged.",
+        "attribute_predicate_correspondence": "The qualified source operand is used by the named receiving operation above; its other required inputs and assessment outcome remain independent.",
+        "relation_kind": "diagnostic feedback or revision trigger",
+        "assessment_limit": "Admitted because a native operand, constraint or diagnostic question is supplied. This is not proof of the receiving predicate or a measured combined benefit.",
+        "reentry": "Reassess if the named shared task, operand or receiving operation changes; remove the material classification when its guard is false."
+      }
+    }
+  ],
+  "additional_affected": [
+    {
+      "id": "VIS-RL07",
+      "cause": "Output says measured extraction performance but property output only names a candidate; actual inherited observation and applicability must be explicit. VIS-S19 is an analytical claim-separation framework, not this candidate's perceptual observation."
+    },
+    {
+      "id": "V03",
+      "cause": "Shared source rule must preserve selected operand type"
+    }
+  ],
+  "required_external_operand_repairs": [
+    "VIS-P03__TO__DSR-P03",
+    "VIS-P03__TO__DSR-P10",
+    "VIS-P03__TO__KM-P10",
+    "VIS-P03__TO__KM-P14"
+  ],
+  "reverse_rule": "Every reverse remains independently classified; canonical input digests updated without deriving reverse effects."
+}

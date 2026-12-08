@@ -1,0 +1,48 @@
+{
+  "role": "NONAUTHOR_PREPARATION_CONCERNS_ONLY",
+  "recorded_at_utc": "2026-12-07T08:06:08.547717+00:00",
+  "gap_draft_sha256": "c94a3ee033122cbf387e48608c956c61fcfe8688e35c65237ff60cf8fb685cd4",
+  "first_gap_exposure_sha256": "ee5584b98eef1832c4aaeb284e0e90427b244efba39ae19b1a96e0c19771e062",
+  "reviewed_stopping_classes": 48,
+  "not_a_terminal_judgment": true,
+  "concerns": [
+    {
+      "id": "PREP-V3-G01",
+      "directions": [
+        "A1:DB-03>A2:FCA-05",
+        "A1:DB-04>A2:FCA-05",
+        "A1:DB-14>A2:FCA-05"
+      ],
+      "stated_ground": "The family premise denies an already interpreted object/attribute/scale/relation input and requires an FCA selected-feature object-identity policy for the relational projection/rejoin.",
+      "native_counterevidence": "S12-K11 explicitly supplies original C05 tuples, tuple-to-observation identity, q_humid_PASS, exact original/reconstructed answer and reference discriminator. Native FCA05 includes selecting a direct table and comparing direct rows/adequate small tables for the required answers.",
+      "bounded_question": "Identify the genuinely missing native partial facet beyond those supplied bindings, or receive the actual representation/reference restriction. A further whole feature-selection policy cannot be demanded merely to admit a partial input. No assertion that every join is FCA and no target count.",
+      "status": "ADDRESSED_IN_AUTHOR_DRAFT_PENDING_FINAL_INTEGRATION",
+      "resolution_readback": {
+        "path": "/workspace/scratch/7547a8aa813d/work-v3/preparation/G01-G02-RESOLUTION-READBACK.json",
+        "sha256": "c8d354fe75a0859f16b2ba5be2b473510bf434017962558a27a7bf1d3a245b7c",
+        "at_utc": "2026-12-07T08:25:56.992008+00:00"
+      }
+    },
+    {
+      "id": "PREP-V3-G02",
+      "directions": [
+        "A2:CMP-05>A1:DB-04"
+      ],
+      "stated_ground": "Qualitative premise graph does not supply an own numerical query table.",
+      "native_counterevidence": "DB04 requires query, collection/null semantics, input and intended result. CMP05 supplies exact named premise/display-root identities, including C03/C07 shared-root descendants; actual root tracing already exists. Those identities can restrict the counted entity and duplicate-display/set semantics without supplying OP02 closure tables.",
+      "bounded_question": "Identify a missing actual native query/input interpretation if one exists, or examine the literal identity/denotation contribution. Do not treat a source-produced numeric table as a universal prerequisite. Distinct roots are not automatically empirical independence; QF02 remains untouched.",
+      "status": "ADDRESSED_IN_AUTHOR_DRAFT_PENDING_FINAL_INTEGRATION",
+      "resolution_readback": {
+        "path": "/workspace/scratch/7547a8aa813d/work-v3/preparation/G01-G02-RESOLUTION-READBACK.json",
+        "sha256": "c8d354fe75a0859f16b2ba5be2b473510bf434017962558a27a7bf1d3a245b7c",
+        "at_utc": "2026-12-07T08:25:56.992008+00:00"
+      }
+    }
+  ],
+  "subsequent_C05_source_ownership_followup": {
+    "finding": "The first resolution bundled common C05 rows/candidate/query/reference under each source_owned_value. Author narrowed all20 affected source-role records and made OP14 attribution explicit.",
+    "initial_resolution_exposure_sha256": "741aecdfbe11ca13de86b28b3057a6650b3ce7a60d45027e365e7fb493351dc2",
+    "readback_status": "ADDRESSED",
+    "readback_path": "/workspace/scratch/7547a8aa813d/work-v3/preparation/G01-G02-RESOLUTION-READBACK.json"
+  }
+}

@@ -1,0 +1,351 @@
+{
+  "schema": "IMKE-S-v3-qualitative-packet-receiving",
+  "source": "A2:CMP-05 actual OP14 premise DAG/root identities/kinds",
+  "source_outputs": {
+    "native_node_ids": [
+      "K1_incidence",
+      "DG_basis_and_answers",
+      "CDUB_basis_and_answers",
+      "old_closure_answer_agreement",
+      "CMP01_old_answer_factorization",
+      "u_abc_received_row",
+      "CMP01_changed_answer_factorization"
+    ],
+    "actual_leaf_dependencies": {
+      "K1_incidence": [
+        "K1_incidence"
+      ],
+      "DG_basis_and_answers": [
+        "K1_incidence"
+      ],
+      "CDUB_basis_and_answers": [
+        "K1_incidence"
+      ],
+      "old_closure_answer_agreement": [
+        "K1_incidence"
+      ],
+      "CMP01_old_answer_factorization": [
+        "K1_incidence"
+      ],
+      "u_abc_received_row": [
+        "u_abc_received_row"
+      ],
+      "CMP01_changed_answer_factorization": [
+        "K1_incidence",
+        "u_abc_received_row"
+      ]
+    },
+    "actual_root_kind_dictionary": {
+      "K1_incidence": {
+        "root_id": "K1_incidence",
+        "kind": "author_stipulated_context"
+      },
+      "u_abc_received_row": {
+        "root_id": "u_abc_received_row",
+        "kind": "author_stipulated_context_delta"
+      }
+    }
+  },
+  "independently_declared_receiving_task": "For each of the seven named OP14 derivation nodes, recover exactly the source-root identities and their supplied author-stipulated kinds. This is the root-genealogy question already meaningful in CMP05; it is not the numerical closure question or a full derivation-path/physical independence query.",
+  "required_answers": {
+    "K1_incidence": [
+      {
+        "root_id": "K1_incidence",
+        "kind": "author_stipulated_context"
+      }
+    ],
+    "DG_basis_and_answers": [
+      {
+        "root_id": "K1_incidence",
+        "kind": "author_stipulated_context"
+      }
+    ],
+    "CDUB_basis_and_answers": [
+      {
+        "root_id": "K1_incidence",
+        "kind": "author_stipulated_context"
+      }
+    ],
+    "old_closure_answer_agreement": [
+      {
+        "root_id": "K1_incidence",
+        "kind": "author_stipulated_context"
+      }
+    ],
+    "CMP01_old_answer_factorization": [
+      {
+        "root_id": "K1_incidence",
+        "kind": "author_stipulated_context"
+      }
+    ],
+    "u_abc_received_row": [
+      {
+        "root_id": "u_abc_received_row",
+        "kind": "author_stipulated_context_delta"
+      }
+    ],
+    "CMP01_changed_answer_factorization": [
+      {
+        "root_id": "K1_incidence",
+        "kind": "author_stipulated_context"
+      },
+      {
+        "root_id": "u_abc_received_row",
+        "kind": "author_stipulated_context_delta"
+      }
+    ]
+  },
+  "count_only_candidate": {
+    "projection": {
+      "K1_incidence": 1,
+      "DG_basis_and_answers": 1,
+      "CDUB_basis_and_answers": 1,
+      "old_closure_answer_agreement": 1,
+      "CMP01_old_answer_factorization": 1,
+      "u_abc_received_row": 1,
+      "CMP01_changed_answer_factorization": 2
+    },
+    "collision_witnesses": [
+      [
+        "K1_incidence",
+        "u_abc_received_row"
+      ],
+      [
+        "DG_basis_and_answers",
+        "u_abc_received_row"
+      ],
+      [
+        "CDUB_basis_and_answers",
+        "u_abc_received_row"
+      ],
+      [
+        "old_closure_answer_agreement",
+        "u_abc_received_row"
+      ],
+      [
+        "CMP01_old_answer_factorization",
+        "u_abc_received_row"
+      ]
+    ],
+    "verdict": "INSUFFICIENT_FOR_ROOT_IDENTITY_AND_KIND",
+    "adequate_for_the_distinct_count_only_question": true
+  },
+  "root_id_packet": {
+    "projection": {
+      "K1_incidence": [
+        "K1_incidence"
+      ],
+      "DG_basis_and_answers": [
+        "K1_incidence"
+      ],
+      "CDUB_basis_and_answers": [
+        "K1_incidence"
+      ],
+      "old_closure_answer_agreement": [
+        "K1_incidence"
+      ],
+      "CMP01_old_answer_factorization": [
+        "K1_incidence"
+      ],
+      "u_abc_received_row": [
+        "u_abc_received_row"
+      ],
+      "CMP01_changed_answer_factorization": [
+        "K1_incidence",
+        "u_abc_received_row"
+      ]
+    },
+    "available_dictionary": {
+      "K1_incidence": {
+        "root_id": "K1_incidence",
+        "kind": "author_stipulated_context"
+      },
+      "u_abc_received_row": {
+        "root_id": "u_abc_received_row",
+        "kind": "author_stipulated_context_delta"
+      }
+    },
+    "consumed": {
+      "K1_incidence": {
+        "status": "EXACT_FOR_DECLARED_ROOT_ID_AND_KIND_QUESTION",
+        "answer": [
+          {
+            "root_id": "K1_incidence",
+            "kind": "author_stipulated_context"
+          }
+        ]
+      },
+      "DG_basis_and_answers": {
+        "status": "EXACT_FOR_DECLARED_ROOT_ID_AND_KIND_QUESTION",
+        "answer": [
+          {
+            "root_id": "K1_incidence",
+            "kind": "author_stipulated_context"
+          }
+        ]
+      },
+      "CDUB_basis_and_answers": {
+        "status": "EXACT_FOR_DECLARED_ROOT_ID_AND_KIND_QUESTION",
+        "answer": [
+          {
+            "root_id": "K1_incidence",
+            "kind": "author_stipulated_context"
+          }
+        ]
+      },
+      "old_closure_answer_agreement": {
+        "status": "EXACT_FOR_DECLARED_ROOT_ID_AND_KIND_QUESTION",
+        "answer": [
+          {
+            "root_id": "K1_incidence",
+            "kind": "author_stipulated_context"
+          }
+        ]
+      },
+      "CMP01_old_answer_factorization": {
+        "status": "EXACT_FOR_DECLARED_ROOT_ID_AND_KIND_QUESTION",
+        "answer": [
+          {
+            "root_id": "K1_incidence",
+            "kind": "author_stipulated_context"
+          }
+        ]
+      },
+      "u_abc_received_row": {
+        "status": "EXACT_FOR_DECLARED_ROOT_ID_AND_KIND_QUESTION",
+        "answer": [
+          {
+            "root_id": "u_abc_received_row",
+            "kind": "author_stipulated_context_delta"
+          }
+        ]
+      },
+      "CMP01_changed_answer_factorization": {
+        "status": "EXACT_FOR_DECLARED_ROOT_ID_AND_KIND_QUESTION",
+        "answer": [
+          {
+            "root_id": "K1_incidence",
+            "kind": "author_stipulated_context"
+          },
+          {
+            "root_id": "u_abc_received_row",
+            "kind": "author_stipulated_context_delta"
+          }
+        ]
+      }
+    },
+    "all_declared_answers_preserved": true
+  },
+  "deliberately_unavailable_dictionary_control": {
+    "K1_incidence": {
+      "status": "UNKNOWN_INTERPRETATION_KIND",
+      "received_root_ids": [
+        "K1_incidence"
+      ],
+      "reason": "No kind is inferred from a suggestive root-ID spelling."
+    },
+    "DG_basis_and_answers": {
+      "status": "UNKNOWN_INTERPRETATION_KIND",
+      "received_root_ids": [
+        "K1_incidence"
+      ],
+      "reason": "No kind is inferred from a suggestive root-ID spelling."
+    },
+    "CDUB_basis_and_answers": {
+      "status": "UNKNOWN_INTERPRETATION_KIND",
+      "received_root_ids": [
+        "K1_incidence"
+      ],
+      "reason": "No kind is inferred from a suggestive root-ID spelling."
+    },
+    "old_closure_answer_agreement": {
+      "status": "UNKNOWN_INTERPRETATION_KIND",
+      "received_root_ids": [
+        "K1_incidence"
+      ],
+      "reason": "No kind is inferred from a suggestive root-ID spelling."
+    },
+    "CMP01_old_answer_factorization": {
+      "status": "UNKNOWN_INTERPRETATION_KIND",
+      "received_root_ids": [
+        "K1_incidence"
+      ],
+      "reason": "No kind is inferred from a suggestive root-ID spelling."
+    },
+    "u_abc_received_row": {
+      "status": "UNKNOWN_INTERPRETATION_KIND",
+      "received_root_ids": [
+        "u_abc_received_row"
+      ],
+      "reason": "No kind is inferred from a suggestive root-ID spelling."
+    },
+    "CMP01_changed_answer_factorization": {
+      "status": "UNKNOWN_INTERPRETATION_KIND",
+      "received_root_ids": [
+        "K1_incidence",
+        "u_abc_received_row"
+      ],
+      "reason": "No kind is inferred from a suggestive root-ID spelling."
+    }
+  },
+  "richer_source_observations_not_preserved": {
+    "node_identity_collisions": [
+      [
+        "K1_incidence",
+        "DG_basis_and_answers"
+      ],
+      [
+        "K1_incidence",
+        "CDUB_basis_and_answers"
+      ],
+      [
+        "K1_incidence",
+        "old_closure_answer_agreement"
+      ],
+      [
+        "K1_incidence",
+        "CMP01_old_answer_factorization"
+      ],
+      [
+        "DG_basis_and_answers",
+        "CDUB_basis_and_answers"
+      ],
+      [
+        "DG_basis_and_answers",
+        "old_closure_answer_agreement"
+      ],
+      [
+        "DG_basis_and_answers",
+        "CMP01_old_answer_factorization"
+      ],
+      [
+        "CDUB_basis_and_answers",
+        "old_closure_answer_agreement"
+      ],
+      [
+        "CDUB_basis_and_answers",
+        "CMP01_old_answer_factorization"
+      ],
+      [
+        "old_closure_answer_agreement",
+        "CMP01_old_answer_factorization"
+      ]
+    ],
+    "full_derivation_path": "NOT_PRESERVED_BY_ROOT_SET_ALONE"
+  },
+  "empirical_interpretation": {
+    "independent_empirical_roots": [],
+    "distinct_named_roots_are_independent_measurements": false,
+    "source_root_kinds_preserved": true
+  },
+  "checks": {
+    "native_root_values_match": true,
+    "actual_count_collision": true,
+    "executed_consumer_matches_reference": true,
+    "missing_dictionary_retains_unknown": true,
+    "no_full_graph_recovery_claim": true
+  },
+  "scope": "Authored finite packet/interpretation/fidelity/usability comparison on seven existing derivation-node requests. Missing-dictionary control is an authored withholding control, not an observed historical loss. No OP02 numerical closures, statistical calibration, human comprehension or native deployment is inferred.",
+  "inputs_sha256": "d0fd7403ec8f7d0fb2e1c6a2771e2359f6dda4ae804dd27dffb3d121ee8dde00",
+  "instrument_sha256": "e7652c3d81d80efcc83c7afb78f67007c76a84b6c4819f04b2a4e319d313b151"
+}

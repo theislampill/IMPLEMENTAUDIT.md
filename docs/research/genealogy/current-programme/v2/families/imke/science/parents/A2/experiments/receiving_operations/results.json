@@ -1,0 +1,472 @@
+{
+  "schema": "IMKE.W03.original-discriminators.v1",
+  "author_role": "A2 continuation coauthor, not independent D reviewer",
+  "module": {
+    "case_id": "CASE-REL-V2-01",
+    "component_map": {
+      "k1": "a",
+      "k2": "a implies b",
+      "k3": "c",
+      "k4": "c implies b"
+    },
+    "same_background": [],
+    "observation": "not b",
+    "full_theory": [
+      "k1",
+      "k2",
+      "k3",
+      "k4"
+    ],
+    "module": [
+      "k1",
+      "k2"
+    ],
+    "before_observation_projected_models_on_b": {
+      "full": [
+        true
+      ],
+      "module": [
+        true
+      ]
+    },
+    "full_minimal_conflicts": [
+      [
+        "k1",
+        "k2"
+      ],
+      [
+        "k3",
+        "k4"
+      ]
+    ],
+    "module_minimal_conflicts": [
+      [
+        "k1",
+        "k2"
+      ]
+    ],
+    "full_minimal_repairs": [
+      [
+        "k1",
+        "k3"
+      ],
+      [
+        "k1",
+        "k4"
+      ],
+      [
+        "k2",
+        "k3"
+      ],
+      [
+        "k2",
+        "k4"
+      ]
+    ],
+    "module_minimal_repairs": [
+      [
+        "k1"
+      ],
+      [
+        "k2"
+      ]
+    ],
+    "all_module_minimal_repairs_fail_full_problem": true,
+    "partial_conflict_operation": {
+      "operand": [
+        [
+          "k1",
+          "k2"
+        ]
+      ],
+      "receiver_constraint": "For every returned conflict C, require at least one removed component in C.",
+      "unfiltered_removal_sets": 16,
+      "surviving_removal_sets": 12,
+      "all_full_consistency_repairs_retained": true,
+      "surviving_nonrepairs": [
+        [
+          "k1"
+        ],
+        [
+          "k2"
+        ],
+        [
+          "k1",
+          "k2"
+        ]
+      ],
+      "soundness_reason": "If Delta misses C, the remaining full theory contains the same inconsistent C under the same background and observation."
+    },
+    "cheap_frequency_control": {
+      "module_conflicts": {
+        "k1": 1,
+        "k2": 1,
+        "k3": 0,
+        "k4": 0
+      },
+      "full_conflicts": {
+        "k1": 1,
+        "k2": 1,
+        "k3": 1,
+        "k4": 1
+      },
+      "meaning": "number of received conflicts containing the component; not a posterior"
+    },
+    "ranking_nonentailment": {
+      "stipulated_full_weights": [
+        {
+          "diagnosis": [
+            "k1",
+            "k3"
+          ],
+          "weight": 0.02
+        },
+        {
+          "diagnosis": [
+            "k1",
+            "k4"
+          ],
+          "weight": 0.03
+        },
+        {
+          "diagnosis": [
+            "k2",
+            "k3"
+          ],
+          "weight": 0.6
+        },
+        {
+          "diagnosis": [
+            "k2",
+            "k4"
+          ],
+          "weight": 0.35
+        }
+      ],
+      "stipulated_module_weights": [
+        {
+          "diagnosis": [
+            "k1"
+          ],
+          "weight": 0.9
+        },
+        {
+          "diagnosis": [
+            "k2"
+          ],
+          "weight": 0.1
+        }
+      ],
+      "full_component_marginals": {
+        "k1": 0.05,
+        "k2": 0.95,
+        "k3": 0.62,
+        "k4": 0.38
+      },
+      "module_component_marginals": {
+        "k1": 0.9,
+        "k2": 0.1
+      },
+      "k1_vs_k2_order_reversed": true,
+      "ceiling": "Query preservation places no restriction on these weights. A probability-preserving projection would prohibit choosing incompatible weights this way and must be supplied separately."
+    },
+    "source_boundary": "This does not claim the selected M was produced by Bonatti's extractor, or that the published component estimator accepts this incomplete family."
+  },
+  "context_lens": {
+    "case_id": "CASE-REL-V2-02",
+    "source_type": "C = V x N",
+    "view_type": "stable object/attribute IDs, attribute meanings, three-valued incidence, evidence labels",
+    "get": "get(V,N)=V",
+    "put": "put(Vnew,(Vold,N))=(Vnew,N)",
+    "laws_checked": {
+      "GetPut": true,
+      "PutGet": true,
+      "PutPut": true
+    },
+    "semantic_versions": {
+      "K1": "b3cdb2d569bedd0ae9198c379b7cd049cb3e992cb709379c3b467a2305cd84f1",
+      "K2_actual_negative_d": "eecc0334526fb931b2280d128a6d53b0af29ba39c5ede85e2d445bff8d72ab0b",
+      "K2_unknown_d": "9959f73e38aa7c3ab33b664f84011f20a165243ed5665e42bf5abc70e08b1a6b"
+    },
+    "actual_delta": {
+      "kind": "add_row",
+      "object_id": "u_abc",
+      "cells": {
+        "a": true,
+        "b": true,
+        "c": true,
+        "d": false
+      }
+    },
+    "abc_implies_d": {
+      "before": {
+        "status": "true_in_declared_context",
+        "counterexamples": [],
+        "unresolved_rows": []
+      },
+      "after_actual_row": {
+        "status": "false",
+        "counterexamples": [
+          "u_abc"
+        ],
+        "unresolved_rows": []
+      },
+      "unknown_instead_of_negative": {
+        "status": "unknown",
+        "counterexamples": [],
+        "unresolved_rows": [
+          "u_abc"
+        ]
+      }
+    },
+    "a_implies_b_after": {
+      "status": "true_in_declared_context",
+      "counterexamples": [],
+      "unresolved_rows": []
+    },
+    "b_implies_a_after": {
+      "status": "true_in_declared_context",
+      "counterexamples": [],
+      "unresolved_rows": []
+    },
+    "note_only_edit_preserves_semantic_version": true,
+    "row_reorder_preserves_semantic_version": true,
+    "cheap_direct_assignment_equals_lens_put_view": true,
+    "counterexample_boundary": "A known-positive antecedent and known-negative consequent refute the implication; unknown d does not.",
+    "law_boundary": "These equations establish this product lens. They establish neither the truth of cells nor a law for an arbitrary history-incrementing synchronization algorithm."
+  },
+  "fca_graph": {
+    "case_id": "CASE-REL-V2-03",
+    "graph_profile": "finite typed directed multigraphs, injective matches, node-preserving DPO host-edge replacement",
+    "complete_hosts": {
+      "x": {
+        "nodes": {
+          "m": "Method",
+          "x": "ClassX",
+          "y": "ClassY",
+          "z": "ClassZ",
+          "w": "Aux"
+        },
+        "edges": [
+          [
+            "m",
+            "host",
+            "x"
+          ]
+        ]
+      },
+      "y": {
+        "nodes": {
+          "m": "Method",
+          "x": "ClassX",
+          "y": "ClassY",
+          "z": "ClassZ",
+          "w": "Aux"
+        },
+        "edges": [
+          [
+            "m",
+            "host",
+            "y"
+          ]
+        ]
+      },
+      "z": {
+        "nodes": {
+          "m": "Method",
+          "x": "ClassX",
+          "y": "ClassY",
+          "z": "ClassZ",
+          "w": "Aux"
+        },
+        "edges": [
+          [
+            "m",
+            "host",
+            "z"
+          ]
+        ]
+      }
+    },
+    "predicate_dictionary": {
+      "HostX": "host(m,x) exists",
+      "HostY": "host(m,y) exists",
+      "HostZ": "host(m,z) exists"
+    },
+    "context_rows": {
+      "GX": [
+        "HostX"
+      ],
+      "GY": [
+        "HostY"
+      ],
+      "GZ": [
+        "HostZ"
+      ]
+    },
+    "rules": {
+      "rY": {
+        "L_nodes": [
+          "m",
+          "x",
+          "y",
+          "z"
+        ],
+        "L_edges": [
+          [
+            "m",
+            "host",
+            "x"
+          ]
+        ],
+        "K_edges": [],
+        "R_edges": [
+          [
+            "m",
+            "host",
+            "y"
+          ]
+        ]
+      },
+      "rZ": {
+        "L_nodes": [
+          "m",
+          "x",
+          "y",
+          "z"
+        ],
+        "L_edges": [
+          [
+            "m",
+            "host",
+            "x"
+          ]
+        ],
+        "K_edges": [],
+        "R_edges": [
+          [
+            "m",
+            "host",
+            "z"
+          ]
+        ]
+      }
+    },
+    "intent_to_host_guard": {
+      "intent": [
+        "HostX"
+      ],
+      "guard": "host(m,x) exists",
+      "finite_admitted_domain": [
+        "GX"
+      ],
+      "actual_applicable_rules": [
+        "rY",
+        "rZ"
+      ]
+    },
+    "overlap": {
+      "nodes": {
+        "m": "Method",
+        "x": "ClassX",
+        "y": "ClassY",
+        "z": "ClassZ"
+      },
+      "edges": [
+        [
+          "m",
+          "host",
+          "x"
+        ]
+      ]
+    },
+    "subgraph_relevance_control": {
+      "overlap_is_literal_complete_context_row": false,
+      "overlap_embeds_in_admitted_GX": true,
+      "overlap_embeds_in_GY": false,
+      "consequence": "Complete-row membership would discard a relevant overlap; retain a subgraph-closure/embedding obligation."
+    },
+    "fork": {
+      "source": "GX",
+      "left": "GY",
+      "right": "GZ",
+      "left_reachable": [
+        "y"
+      ],
+      "right_reachable": [
+        "z"
+      ],
+      "common_reducts": [],
+      "reason": "Both targets are irreducible and their host endpoints have different node types."
+    },
+    "selected_domain_closed": false,
+    "partial_input": {
+      "HostX": null,
+      "HostY": null,
+      "HostZ": false,
+      "background": "exactly one host among x,y,z",
+      "admitted_completions": [
+        "GX",
+        "GY"
+      ],
+      "fork_possible": true,
+      "fork_necessary": false
+    },
+    "scope": "The input genuinely lacks host evidence. If its host is already available, use it and remove incompatible completions. This is an exact two-rule construction, not a general critical-pair implementation or a theorem that FCA computes confluence.",
+    "reverse": "The rewrite fork can be projected to modeled rows by this dictionary. Its existence alone neither resolves an unknown actual host nor supplies an expert's universal FCA answer."
+  },
+  "alignment": {
+    "case_id": "CASE-REL-V2-04",
+    "observation_universe": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "supplied_diagnostic_mapping": {
+      "0": 0,
+      "1": 0,
+      "2": 1,
+      "3": 1
+    },
+    "two_compatible_ontology_interpretations": {
+      "I1": {
+        "Low": [
+          0,
+          1
+        ],
+        "High": [
+          2,
+          3
+        ]
+      },
+      "I2": {
+        "Low": [
+          2,
+          3
+        ],
+        "High": [
+          0,
+          1
+        ]
+      }
+    },
+    "different_required_alignment_maps": {
+      "I1": {
+        "0": "Low",
+        "1": "High"
+      },
+      "I2": {
+        "0": "High",
+        "1": "Low"
+      }
+    },
+    "nonidentifiability": "Diagnostic symbols and cache answers are identical in the two interpretations, while correct ontology correspondences differ.",
+    "actual_reverse_construction": {
+      "extra_received_input": "An explicit vocabulary interpretation I1 and dictionary {0:Low,1:High}",
+      "operation": "Rename already interpreted symbols, retain the interpretation/version in the diagnostic context, and test whether the diagnostic answer factors through this renaming.",
+      "ceiling": "This is a hand-supplied alignment adapter; it is not produced by learning, caching, or an unnamed ontology matcher."
+    },
+    "exclusion": "No statement about the accuracy, internal features, or actual cache key of Discret2DiMO or Discret2DiMO-DC follows."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "role": "CONTINUING_NONAUTHOR_PREPARATION_ONLY_NOT_EITHER_D_TERMINAL_FUNCTION",
+  "first_v4_author_draft_read_start_utc": "2026-12-07T10:00:29.158533+00:00",
+  "parent_v4_draft_notification_exposure": "Received before this timestamp: author reports one changed global cell,873prior dossiers/4058contracts exact,reverse947 exact and17neighbor science unchanged. These are attributed author assertions, not independent terminal findings.",
+  "snapshot_path": "/workspace/scratch/7547a8aa813d/work-v4/root/DRAFT-SNAPSHOT.json",
+  "snapshot_sha256": "9f9fd6179dfbfc94f3f87f6893c596260d2e45cb1b73fdcaee0778ef753f9bb6",
+  "initial_challenge_sha256": "14987a73419697cd7bd539a7998a8173c26fcb4e686f3e4350908c467f8d2516",
+  "initial_challenge_fixed_at_utc": "2026-12-07T09:47:12.923719+00:00",
+  "scope": "Only affected v4 science, current routes and bounded preservation; no experiments, general restudy, author edits or terminal substitution."
+}

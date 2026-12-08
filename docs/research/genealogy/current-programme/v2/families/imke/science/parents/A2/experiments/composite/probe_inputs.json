@@ -1,0 +1,57 @@
+{
+  "kind": "Author-constructed finite mathematical fixtures; not field data",
+  "hypotheses": [
+    {"id": "healthy", "fault_A": false, "fault_B": false},
+    {"id": "A_failed", "fault_A": true, "fault_B": false},
+    {"id": "B_failed", "fault_A": false, "fault_B": true},
+    {"id": "both_failed", "fault_A": true, "fault_B": true}
+  ],
+  "diagnostic_queries": [
+    {"id": "balanced_expensive", "yes": ["healthy", "A_failed"], "cost": 9},
+    {"id": "is_healthy", "yes": ["healthy"], "cost": 1},
+    {"id": "is_A", "yes": ["A_failed"], "cost": 1},
+    {"id": "is_B", "yes": ["B_failed"], "cost": 1},
+    {"id": "is_both", "yes": ["both_failed"], "cost": 1}
+  ],
+  "query_assumptions": {
+    "prior": "uniform over the four declared hypotheses",
+    "oracle": "deterministic, total and correct",
+    "cost_units": "stipulated units, not measured time, money or tokens",
+    "objective": "identify the hypothesis exactly",
+    "observation_costs_include": "fixture query cost only; preparation and maintenance unmeasured"
+  },
+  "safe_actions": {
+    "A_failed": ["pause", "repair_A"],
+    "B_failed": ["pause", "repair_B"]
+  },
+  "design_space": {
+    "workers": [1, 2],
+    "resource_mode": ["shared", "distinct"],
+    "monitor_mode": ["aggregate", "individual"],
+    "requirements": ["two independently writable workers", "identify all declared per-worker fault states"],
+    "model_class": "finite deployment sketches with named worker, resource and monitor nodes",
+    "effect_boundary": "JSON artifacts only; no real service or deployment"
+  },
+  "fca_cases": [
+    {"id": "serial_observed", "attributes": ["isolated", "observable"]},
+    {"id": "shared_parallel", "attributes": ["parallel"]},
+    {"id": "separate_parallel", "attributes": ["parallel", "isolated"]},
+    {"id": "separate_parallel_observed", "attributes": ["parallel", "isolated", "observable"]}
+  ],
+  "partial_context": [
+    {"id": "known", "A": true, "B": true},
+    {"id": "unknown_A", "A": null, "B": false}
+  ],
+  "trace_model": {
+    "initial": "s0",
+    "transitions": [
+      ["s0", "send", "s1"],
+      ["s0", "send", "dead"],
+      ["s1", "hidden_fault", "s2"],
+      ["s1", "receive_ok", "s3"],
+      ["s2", "receive_bad", "s3"]
+    ],
+    "observable": ["send", "receive_ok", "receive_bad"],
+    "observation": ["send", "receive_bad"]
+  }
+}

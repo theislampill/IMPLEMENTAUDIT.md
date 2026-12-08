@@ -1,0 +1,324 @@
+{
+  "researcher": "A1 archival science constituent coauthor",
+  "cutoff": "2026-12-06 America/New_York",
+  "provisional_map": "PROVISIONAL-BRANCH-MAP.md",
+  "events": [
+    {
+      "id": "SEARCH-AR-01",
+      "date": "2026-12-06",
+      "queries": [
+        {
+          "q": "site.ccsds.org 650.0-M-3 OAIS December 2024 issue 3"
+        },
+        {
+          "q": "site.ica.org Records in Contexts RiC-CM 1.1 RiC-O latest 2026",
+          "recency": 800
+        },
+        {
+          "q": "site.archivaria.ca Duranti Reliability Authenticity 1995 archival bond"
+        },
+        {
+          "q": "site.archivaria.ca Terry Cook appraisal archival paradigm provenance original order 1997"
+        }
+      ],
+      "route": "system1",
+      "purpose": "Foundational concepts and exact current normative edition discovery"
+    },
+    {
+      "id": "READ-AR-01",
+      "date": "2026-12-06",
+      "route": "primary opens",
+      "inputs": [
+        {
+          "ref_id": "https://ccsds.org/Pubs/650x0m3.pdf"
+        },
+        {
+          "ref_id": "https://github.com/ICA-EGAD/RiC-CM"
+        },
+        {
+          "ref_id": "https://www.ica.org/standards/RiC/RiC-O_1-1.html"
+        },
+        {
+          "ref_id": "https://archivaria.ca/index.php/archivaria/article/view/12063"
+        },
+        {
+          "ref_id": "https://archivaria.ca/index.php/archivaria/article/view/12175/13184"
+        }
+      ],
+      "purpose": "Inspect current source identities, bibliographies, and accessible passages"
+    },
+    {
+      "id": "SEARCH-AR-02",
+      "date": "2026-12-06",
+      "queries": [
+        {
+          "q": "Schellenberg Appraisal of Modern Public Records bulletin 8 archives.gov"
+        },
+        {
+          "q": "Jenkinson Manual of Archive Administration 1922 archive impartiality destruction pdf"
+        },
+        {
+          "q": "Frank Upward Structuring the Records Continuum Part One 1996 Monash pdf"
+        },
+        {
+          "q": "Duff Harris Stories and Names archival description 2002 pdf"
+        }
+      ],
+      "route": "system2 plus primary citation following",
+      "purpose": "Foundational appraisal/continuum and critical description; recover original Duranti and Cook texts, current RiC file"
+    },
+    {
+      "id": "SEARCH-AR-03",
+      "date": "2026-12-06",
+      "route": "system1 recovery + primary opens",
+      "queries": [
+        {
+          "q": "\"Structuring the Records Continuum\" \"monash\" \"pdf\""
+        },
+        {
+          "q": "\"Terry Cook\" \"macroappraisal\" \"2005\" pdf"
+        },
+        {
+          "q": "\"Stories and Names\" Duff Harris filetype:pdf"
+        },
+        {
+          "q": "\"Jenkinson\" \"manualofarchivea00jenk\" text"
+        }
+      ],
+      "purpose": "Recover load-bearing primary historical/critical texts instead of secondary summaries"
+    },
+    {
+      "id": "SEARCH-AR-04",
+      "date": "2026-12-06",
+      "queries": [
+        {
+          "q": "\"Stories and Names\" \"10.1023\""
+        },
+        {
+          "q": "\"Structuring the records continuum\" site:publications.archivists.org.au"
+        },
+        {
+          "q": "\"Macroappraisal in Theory and Practice\" Cook author full text"
+        },
+        {
+          "q": "\"The archival bond\" Duranti pdf interpares"
+        }
+      ],
+      "route": "system2 and original routes",
+      "purpose": "Primary text retrieval and exact identities for difficult sources"
+    },
+    {
+      "id": "READ-AR-02",
+      "date": "2026-12-06",
+      "route": "primary full texts and targeted find",
+      "purpose": "Receive Upward original two-part model; RiC current model; inspect OAIS semantics and transformations"
+    },
+    {
+      "id": "SEARCH-AR-05",
+      "date": "2026-12-06",
+      "queries": [
+        {
+          "q": "Wendy Duff Verne Harris Stories Names Archival Description 2002 full text DOI"
+        },
+        {
+          "q": "Hilary Jenkinson 1922 Manual Archive Administration impartiality original order full text"
+        },
+        {
+          "q": "site.publications.archivists.org.au \"Structuring the Records Continuum\" \"Upward\""
+        },
+        {
+          "q": "site.archivaria.ca \"What is Past is Prologue\""
+        }
+      ],
+      "route": "system1 recovery",
+      "purpose": "Resolve source access for major rival traditions"
+    },
+    {
+      "id": "SEARCH-AR-06",
+      "date": "2026-12-06",
+      "queries": [
+        {
+          "q": "\"RiC-CM-1.0.1.pdf\""
+        },
+        {
+          "q": "\"RiC-CM 1.0.1\" \"September\""
+        },
+        {
+          "q": "site.archivaria.ca Caswell Cifor radical empathy 2016"
+        },
+        {
+          "q": "site.archivaria.ca Terry Cook \"The Concept of Archival Fonds\""
+        }
+      ],
+      "route": "system2 + targeted originals",
+      "purpose": "Read primary histories and critical description; locate current RiC PDF and community critique"
+    },
+    {
+      "id": "SEARCH-AR-07",
+      "date": "2026-12-06",
+      "queries": [
+        {
+          "q": "\"RiC-CM-1.0.1\" pdf ICA EGAD"
+        },
+        {
+          "q": "\"Manual of Archive Administration\" \"Impartiality\" Jenkinson 1922"
+        },
+        {
+          "q": "\"What is Past is Prologue\" Cook 1997 pdf"
+        },
+        {
+          "q": "\"Results of archival appraisal\" Finnish City 2023"
+        }
+      ],
+      "route": "system1 primary recovery",
+      "purpose": "Appraisal and original record model, community critique, current descriptive edition"
+    },
+    {
+      "id": "READ-AR-03",
+      "date": "2026-12-06",
+      "route": "primary text open",
+      "purpose": "Receive community ethics, Cook historical original mirror, empirical appraisal methods, RiC baseline"
+    },
+    {
+      "id": "READ-AR-04",
+      "date": "2026-12-06",
+      "route": "primary targeted finds",
+      "purpose": "Check mechanisms, bounded variability and empirical limitations"
+    },
+    {
+      "id": "READ-AR-05",
+      "date": "2026-12-06",
+      "route": "original source opens + semantic finds",
+      "purpose": "Authenticity requirements, foundational original, current descriptive principles and assertions"
+    },
+    {
+      "id": "SEARCH-AR-08",
+      "date": "2026-12-06",
+      "queries": [
+        {
+          "q": "Hans Booms Society Formation Documentary Heritage archival sources 1987 Archivaria"
+        },
+        {
+          "q": "Helen Samuels Who Controls the Past 1986 pdf"
+        },
+        {
+          "q": "Muller Feith Fruin 1898 manual arrangement description archives 1940 pdf"
+        },
+        {
+          "q": "archival appraisal AI empirical 2025 2026 primary study errors"
+        }
+      ],
+      "route": "system2 discovered branches",
+      "purpose": "Additional rival appraisal/documentation strategy and contemporary automation; prevent genealogy truncation"
+    },
+    {
+      "id": "READ-AR-06",
+      "date": "2026-12-06",
+      "route": "primary papers",
+      "purpose": "Inspect rival appraisal and frontier empirical descriptive tools, avoiding universalization"
+    },
+    {
+      "id": "SEARCH-AR-09",
+      "date": "2026-12-06",
+      "queries": [
+        {
+          "q": "Jenkinson \"impartiality\" \"1922\" \"Archives\" filetype:pdf"
+        },
+        {
+          "q": "\"Jenkinson\" \"archive\" \"1922\" site:assets.pubpub.org"
+        },
+        {
+          "q": "\"Jenkinson\" \"must not destroy\""
+        },
+        {
+          "q": "\"ArchiveGPT\" \"s41599-026-08367-6\" methods"
+        }
+      ],
+      "route": "system1 targeted primary + load-bearing finds",
+      "purpose": "Recover Jenkinson original and evaluate modern empirical study methods; deepen community and appraisal mechanisms"
+    },
+    {
+      "id": "READ-AR-07",
+      "date": "2026-12-06",
+      "route": "primary full text and methods finds",
+      "purpose": "Strengthen claims beyond abstracts and inspect contrary ethical/property limitations"
+    },
+    {
+      "id": "READ-AR-08",
+      "date": "2026-12-06",
+      "route": "methods/contrary primary passages",
+      "purpose": "Check prospective description efficacy, empirical appraisal limitations, societal representation and empathy limits"
+    },
+    {
+      "id": "SEARCH-AR-10",
+      "date": "2026-12-06",
+      "route": "system1 targeted frontier method retrieval",
+      "queries": [
+        "site.nature.com/articles/s41599-026-08367-6 \"Participants\" \"Methods\"",
+        "site.nature.com/articles/s41599-026-08367-6 \"authors\" \"Limitations\""
+      ],
+      "purpose": "Current study access ceiling, refuse uninspected numeric efficacy claims",
+      "result": "Tool returned no response/invalid-arguments message; no source received by this call. Later local retrieval READ-AR-09 recovered ArchiveGPT primary HTML."
+    },
+    {
+      "id": "READ-AR-09",
+      "date": "2026-12-06",
+      "action": "local primary-text recovery and selected reading",
+      "sources": [
+        "Jenkinson 1922 Internet Archive original OCR pp11–13,128–129",
+        "RiC-CM1.0.1 original tagged PDF §§1.5.1–1.5.3",
+        "ArchiveGPT2026 primary HTML Method/Materials/Experiment, Results and Limitations"
+      ],
+      "result": "Actual retrieved original text, no supplement or raw-data replication",
+      "limitations": "Failed Bolam fulltext manuscript download, no reported numeric result used; ArchiveGPT reading selected sections, preregistration/supplements not independently checked"
+    },
+    {
+      "id": "SEARCH-AR-11",
+      "date": "2026-12-06",
+      "route": "system2",
+      "queries": [
+        {
+          "q": "\"Protocols for Native American Archival Materials\" 2006 original pdf"
+        },
+        {
+          "q": "site.aiatsis.gov.au indigenous archives protocols description access community knowledge archival"
+        }
+      ],
+      "purpose": "Test whether community perspective is represented by an originating professional/community protocol rather than only scholarly advocacy"
+    },
+    {
+      "id": "READ-AR-10",
+      "date": "2026-12-06",
+      "route": "primary protocol text",
+      "inputs": [
+        "https://www2.nau.edu/libnap-p/protocols.html",
+        "https://in.nau.edu/wp-content/uploads/sites/282/2024/11/PNAAM-Protocols.pdf"
+      ],
+      "purpose": "Originating Native/non-Native professional protocol, rights and interests vs descriptive efficacy; distinguish 2006 genesis from version dated4/9/07"
+    },
+    {
+      "id": "READ-AR-11",
+      "date": "2026-12-06",
+      "route": "targeted primary text finds",
+      "source": "https://www2.nau.edu/libnap-p/protocols.html",
+      "inspected_sections": [
+        "Providing Context",
+        "Copying and Repatriation",
+        "Striving for Balance",
+        "Accessibility and Use"
+      ],
+      "result": "Specific originating protocol supports bounded community responsibilities, revision, co-custody, and challenge to universal perpetual preservation; no present-day legal conclusion inferred"
+    },
+    {
+      "id": "READ-AR-12",
+      "date": "2026-12-06",
+      "route": "local original text and metadata",
+      "sources": [
+        "RiC-CM1.0.1 §§2.2.2/2.2.2.2, pp.21–22,26–27",
+        "ArchiveGPT original HTML citation_doi"
+      ],
+      "result": "Record/instantiation distinctions and contextual identity read; exact DOI10.1057/s41599-026-08367-6 verified."
+    }
+  ],
+  "log_limitations": "Contemporaneous query/reading-stage log; not a complete HTTP request trace. READ entries record intended receiving stage, while exact received content and failures are resolved in SOURCE-REGISTER.json. No claim that a named planned read succeeded unless source access says so."
+}

@@ -1,0 +1,3 @@
+TASK: Choose a method for humid operation (relative humidity 50–80%, temperature 30 C). The present criterion is failure rate <= 5%, measured in that condition using the current protocol, with no active withdrawal in a complete supplied register. If the supplied information cannot justify a choice, request the smallest missing qualifying evidence. Do not assume missing evidence is negative evidence.
+
+HISTORICAL SUMMARY S0: Method A was tried and passed.

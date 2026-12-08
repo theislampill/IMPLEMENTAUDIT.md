@@ -1,0 +1,183 @@
+{
+  "scope": "All 22 original N directions re-examined; no quota for retaining N.",
+  "prior_snapshot": "cross-dsr-relations-before-negative-rescreen.json",
+  "changes": [
+    {
+      "source": "KM-P01",
+      "target": "DSR-P01",
+      "previous": "N: Recovering a historical contribution supplies neither the current outcome vector nor stakeholder priorities required for a fitness judgment.",
+      "revised": "E: A recovered historical outcome and rationale can supply a baseline or counterexample for current fitness comparison; current equivalence, goals and constraints remain independent premises.",
+      "reason": "Original N used whole-target sufficiency rather than the partial-contribution criterion. Revised route identifies an actual partial operand and keeps missing target premises independent.",
+      "review_role": "Parent-author prompted self-correction; not independent review"
+    },
+    {
+      "source": "KM-P01",
+      "target": "DSR-P02",
+      "previous": "N: Historical availability alone supplies no new constructive consequence that warrants reframing.",
+      "revised": "E: Recovering an earlier premise or overlooked failure can expose a missing distinction in the current frame; the receiver must establish its present consequence.",
+      "reason": "Original N used whole-target sufficiency rather than the partial-contribution criterion. Revised route identifies an actual partial operand and keeps missing target premises independent.",
+      "review_role": "Parent-author prompted self-correction; not independent review"
+    },
+    {
+      "source": "KM-P01",
+      "target": "DSR-P03",
+      "previous": "N: Availability alone does not separate utility, mechanism or method claims; content sufficient for that separation must be independently supplied.",
+      "revised": "E: A recovered decision/evidence trace supplies material to separate utility, mechanism and method claims, even though the retention operation does not perform that separation itself.",
+      "reason": "Original N used whole-target sufficiency rather than the partial-contribution criterion. Revised route identifies an actual partial operand and keeps missing target premises independent.",
+      "review_role": "Parent-author prompted self-correction; not independent review"
+    },
+    {
+      "source": "KM-P01",
+      "target": "DSR-P05",
+      "previous": "N: A recovery route alone gives no evaluation question, instrument or comparator; generic usefulness of retained records is not a specific study-design relation.",
+      "revised": "E: A recovered comparison, instrument or failure case can supply one evaluation-episode operand, subject to checking its fit to the current question and setting.",
+      "reason": "Original N used whole-target sufficiency rather than the partial-contribution criterion. Revised route identifies an actual partial operand and keeps missing target premises independent.",
+      "review_role": "Parent-author prompted self-correction; not independent review"
+    },
+    {
+      "source": "KM-P01",
+      "target": "DSR-P06",
+      "previous": "N: Persistence alone neither constitutes nor explains reciprocal shaping of artifact and organizational practice.",
+      "revised": "E: A recoverable artifact/practice history can supply a version or prior-action component of the situated ensemble; current reciprocal effects require separate observation.",
+      "reason": "Original N used whole-target sufficiency rather than the partial-contribution criterion. Revised route identifies an actual partial operand and keeps missing target premises independent.",
+      "review_role": "Parent-author prompted self-correction; not independent review"
+    },
+    {
+      "source": "DSR-P07",
+      "target": "KM-P01",
+      "previous": "N: A contribution classification does not itself create a recovery route or preserve the historical contribution.",
+      "revised": "E: The contribution account's nontrivial delta and intended receiver benefit identify what historical content and context merit retention; a recovery route remains independently required.",
+      "reason": "Original N used whole-target sufficiency rather than the partial-contribution criterion. Revised route identifies an actual partial operand and keeps missing target premises independent.",
+      "review_role": "Parent-author prompted self-correction; not independent review"
+    },
+    {
+      "source": "KM-P02",
+      "target": "DSR-P07",
+      "previous": "N: The possession/performance distinction does not itself establish a search-bounded difference from prior design knowledge.",
+      "revised": "C: The description/performance distinction constrains whether a claimed contribution changes representation alone or receiver capability; prior-art comparison remains separately required.",
+      "reason": "Original N used whole-target sufficiency rather than the partial-contribution criterion. Revised route identifies an actual partial operand and keeps missing target premises independent.",
+      "review_role": "Parent-author prompted self-correction; not independent review"
+    },
+    {
+      "source": "DSR-P07",
+      "target": "KM-P02",
+      "previous": "N: A novelty classification neither teaches a situated discrimination nor establishes enactment; additional receiving work is required.",
+      "revised": "E: A contribution account that identifies a new receiving discrimination can focus the examples or enactment probe needed to examine that benefit; originality does not establish learning.",
+      "reason": "Original N used whole-target sufficiency rather than the partial-contribution criterion. Revised route identifies an actual partial operand and keeps missing target premises independent.",
+      "review_role": "Parent-author prompted self-correction; not independent review"
+    },
+    {
+      "source": "KM-P03",
+      "target": "DSR-P01",
+      "previous": "N: Constructing a new concept or configuration does not by itself supply the purpose, constraints or comparative outcomes needed for fitness.",
+      "revised": "E: An interaction-generated concept or configuration supplies the candidate operand of a fitness comparison; purpose, constraints and outcome evidence must still be supplied independently.",
+      "reason": "Original N used whole-target sufficiency rather than the partial-contribution criterion. Revised route identifies an actual partial operand and keeps missing target premises independent.",
+      "review_role": "Parent-author prompted self-correction; not independent review"
+    },
+    {
+      "source": "KM-P05",
+      "target": "DSR-P02",
+      "previous": "N: Locating a source does not itself provide a constructive consequence or evidence that the problem frame should change.",
+      "revised": "E: A selected available expertise source opens a route to a missing constraint or interpretation that may change the frame; source feedback and its relevance must actually be obtained.",
+      "reason": "Original N used whole-target sufficiency rather than the partial-contribution criterion. Revised route identifies an actual partial operand and keeps missing target premises independent.",
+      "review_role": "Parent-author prompted self-correction; not independent review"
+    },
+    {
+      "source": "DSR-P02",
+      "target": "KM-P05",
+      "previous": "N: A reframing delta does not update expertise locations or establish source availability; a separate routing revision is needed.",
+      "revised": "E: A reframing delta changes the problem/topic and therefore the expertise-selection query; source availability and reliability remain independent checks.",
+      "reason": "Original N used whole-target sufficiency rather than the partial-contribution criterion. Revised route identifies an actual partial operand and keeps missing target premises independent.",
+      "review_role": "Parent-author prompted self-correction; not independent review"
+    },
+    {
+      "source": "KM-P05",
+      "target": "DSR-P07",
+      "previous": "N: Source-location knowledge does not establish the novelty or nontriviality of a design contribution.",
+      "revised": "E: A reliable route to relevant prior designs or expertise can supply prior-knowledge comparison material, without itself deciding novelty or exhaustiveness.",
+      "reason": "Original N used whole-target sufficiency rather than the partial-contribution criterion. Revised route identifies an actual partial operand and keeps missing target premises independent.",
+      "review_role": "Parent-author prompted self-correction; not independent review"
+    },
+    {
+      "source": "DSR-P07",
+      "target": "KM-P05",
+      "previous": "N: A contribution type does not supply a reliable current expertise route or demonstrate coordination.",
+      "revised": "E: An identified nontrivial delta or unresolved prior-art question specifies the complementary expertise topic to route; classification does not certify the selected source.",
+      "reason": "Original N used whole-target sufficiency rather than the partial-contribution criterion. Revised route identifies an actual partial operand and keeps missing target premises independent.",
+      "review_role": "Parent-author prompted self-correction; not independent review"
+    },
+    {
+      "source": "KM-P07",
+      "target": "DSR-P07",
+      "previous": "N: A useful community diagnosis does not itself establish a nontrivial difference from searched prior research knowledge.",
+      "revised": "E: A revised diagnosis or practice supplies the candidate-change operand for contribution assessment; the receiver must compare it with existing knowledge before claiming novelty.",
+      "reason": "Original N used whole-target sufficiency rather than the partial-contribution criterion. Revised route identifies an actual partial operand and keeps missing target premises independent.",
+      "review_role": "Parent-author prompted self-correction; not independent review"
+    },
+    {
+      "source": "DSR-P07",
+      "target": "KM-P07",
+      "previous": "N: A novelty classification supplies neither a diagnostic hypothesis nor a discriminating observation to the practice community.",
+      "revised": "E: A contribution account's prior-knowledge comparison and specific delta can expose an already-known rival explanation or focus what the practice community must test; classification alone supplies no new observation.",
+      "reason": "Original N used whole-target sufficiency rather than the partial-contribution criterion. Revised route identifies an actual partial operand and keeps missing target premises independent.",
+      "review_role": "Parent-author prompted self-correction; not independent review"
+    },
+    {
+      "source": "KM-P08",
+      "target": "DSR-P03",
+      "previous": "N: Diversity or convergence alone does not identify which artifact, mechanism or method claim is supported.",
+      "revised": "C: A convergence result with explicit model assumptions supplies a bounded mechanism claim and a rival to consensus-as-correctness, while empirical method efficacy remains unestablished.",
+      "reason": "Original N used whole-target sufficiency rather than the partial-contribution criterion. Revised route identifies an actual partial operand and keeps missing target premises independent.",
+      "review_role": "Parent-author prompted self-correction; not independent review"
+    },
+    {
+      "source": "KM-P08",
+      "target": "DSR-P06",
+      "previous": "N: A stylized exploration tradeoff does not by itself supply the actual participant actions or changes needed for a situated intervention trace.",
+      "revised": "E: A specified alternative-retention or search policy can supply an intervention component for a situated ensemble; the resulting participant and practice changes must be observed separately.",
+      "reason": "Original N used whole-target sufficiency rather than the partial-contribution criterion. Revised route identifies an actual partial operand and keeps missing target premises independent.",
+      "review_role": "Parent-author prompted self-correction; not independent review"
+    },
+    {
+      "source": "KM-P10",
+      "target": "DSR-P07",
+      "previous": "N: Removing old material does not establish the novelty or nontrivial contribution of what remains.",
+      "revised": "E: Revised active guidance and its preserved history supply a candidate knowledge delta or boundary case for contribution comparison; removal alone does not establish novelty.",
+      "reason": "Original N used whole-target sufficiency rather than the partial-contribution criterion. Revised route identifies an actual partial operand and keeps missing target premises independent.",
+      "review_role": "Parent-author prompted self-correction; not independent review"
+    },
+    {
+      "source": "DSR-P07",
+      "target": "KM-P10",
+      "previous": "N: A novelty label does not identify what knowledge should be deactivated, preserved or recovered.",
+      "revised": "E: A contribution account separates a useful routine lesson from a superseded novelty claim, helping decide what to preserve or deactivate when scholarly status affects active guidance.",
+      "reason": "Original N used whole-target sufficiency rather than the partial-contribution criterion. Revised route identifies an actual partial operand and keeps missing target premises independent.",
+      "review_role": "Parent-author prompted self-correction; not independent review"
+    },
+    {
+      "source": "KM-P11",
+      "target": "DSR-P06",
+      "previous": "N: Technical benchmark memory interference alone supplies no observation of participant–practice reciprocal shaping in an organization.",
+      "revised": "E: A specified memory-policy revision supplies the artifact/intervention component of a situated ensemble; benchmark results do not supply the human practice effects, which require separate observation.",
+      "reason": "Original N used whole-target sufficiency rather than the partial-contribution criterion. Revised route identifies an actual partial operand and keeps missing target premises independent.",
+      "review_role": "Parent-author prompted self-correction; not independent review"
+    },
+    {
+      "source": "KM-P12",
+      "target": "DSR-P07",
+      "previous": "N: An assistance effect or learning hypothesis does not itself establish a nontrivial design-research contribution relative to prior knowledge.",
+      "revised": "E: A scoped assistance effect or distinct learning hypothesis supplies the receiver-benefit and candidate-change operands for contribution assessment; comparative prior knowledge remains necessary.",
+      "reason": "Original N used whole-target sufficiency rather than the partial-contribution criterion. Revised route identifies an actual partial operand and keeps missing target premises independent.",
+      "review_role": "Parent-author prompted self-correction; not independent review"
+    },
+    {
+      "source": "DSR-P07",
+      "target": "KM-P12",
+      "previous": "N: A contribution classification does not establish whether a human learned or whether assistance remains necessary.",
+      "revised": "E: A contribution account that distinguishes durable receiving skill from temporary speed identifies which learning hypothesis needs assessment; it provides no learning-effect evidence by itself.",
+      "reason": "Original N used whole-target sufficiency rather than the partial-contribution criterion. Revised route identifies an actual partial operand and keeps missing target premises independent.",
+      "review_role": "Parent-author prompted self-correction; not independent review"
+    }
+  ],
+  "result": "Each original N rationale was insufficient under the partial-contribution rule; 20 changed to conditional enablers and 2 to material constraints. This does not imply universal benefit, necessity or empirically validated synergy."
+}

@@ -1,0 +1,250 @@
+[
+  {
+    "id": "CAND-IR-01",
+    "original_statement": "Query wording fully specifies need.",
+    "disposition": "REJECTED_AS_UNIVERSAL_NARROWED",
+    "canonical_ids": [
+      "IR-01"
+    ],
+    "history_reason": "Primary query/need and evolving-search accounts distinguish them.",
+    "relational_content": "Counterexample limits any downstream identity or reuse assumption.",
+    "exclusion_reason": null,
+    "retained_in_pair_population": true
+  },
+  {
+    "id": "CAND-IR-02",
+    "original_statement": "Higher similarity means better warranted answer.",
+    "disposition": "SPLIT_REJECTED_STRONG_FORM",
+    "canonical_ids": [
+      "IR-01",
+      "IR-02",
+      "IR-06",
+      "IR-07",
+      "IR-08"
+    ],
+    "history_reason": "Representation, task endpoint, evidence use and applicability have distinct bearers.",
+    "relational_content": "No single scalar bridges all stages.",
+    "exclusion_reason": null,
+    "retained_in_pair_population": true
+  },
+  {
+    "id": "CAND-IR-03",
+    "original_statement": "Lexical probabilistic ranking is obsolete after dense retrieval.",
+    "disposition": "REJECTED",
+    "canonical_ids": [
+      "IR-02"
+    ],
+    "history_reason": "Contemporary evaluated method order is task and judgment dependent.",
+    "relational_content": "Cheap baseline and exact-term strength remain alternatives.",
+    "exclusion_reason": null,
+    "retained_in_pair_population": true
+  },
+  {
+    "id": "CAND-IR-04",
+    "original_statement": "Rank score is calibrated probability of relevance or truth.",
+    "disposition": "REJECTED",
+    "canonical_ids": [
+      "IR-02"
+    ],
+    "history_reason": "Monotone score transformation preserves ranking while changing values.",
+    "relational_content": "Downstream thresholds need their own calibration/evidence.",
+    "exclusion_reason": null,
+    "retained_in_pair_population": true
+  },
+  {
+    "id": "CAND-IR-05",
+    "original_statement": "Top result feedback reliably improves every query.",
+    "disposition": "CONDITIONAL_NARROWED",
+    "canonical_ids": [
+      "IR-03"
+    ],
+    "history_reason": "Vocabulary improvement and query drift both occur; information provenance matters.",
+    "relational_content": "Attractive wrong result can steer future discovery.",
+    "exclusion_reason": null,
+    "retained_in_pair_population": true
+  },
+  {
+    "id": "CAND-IR-06",
+    "original_statement": "All search iteration is feedback toward an unchanged need.",
+    "disposition": "REJECTED_AS_EXHAUSTIVE",
+    "canonical_ids": [
+      "IR-01",
+      "IR-03"
+    ],
+    "history_reason": "Need revision differs from better representation of stable need.",
+    "relational_content": "Task changes invalidate earlier evaluation targets.",
+    "exclusion_reason": null,
+    "retained_in_pair_population": true
+  },
+  {
+    "id": "CAND-IR-07",
+    "original_statement": "Maximizing novelty is always better than redundancy.",
+    "disposition": "REJECTED_CONDITIONAL_ALTERNATIVE",
+    "canonical_ids": [
+      "IR-04"
+    ],
+    "history_reason": "Relevant novelty competes with independent corroboration and relevance constraints.",
+    "relational_content": "Over-diversification may remove decisive or confirming evidence.",
+    "exclusion_reason": null,
+    "retained_in_pair_population": true
+  },
+  {
+    "id": "CAND-IR-08",
+    "original_statement": "Unjudged items are nonrelevant.",
+    "disposition": "REJECTED",
+    "canonical_ids": [
+      "IR-05"
+    ],
+    "history_reason": "Judgment selection can omit material positives.",
+    "relational_content": "Rank comparisons and negative claims depend on coverage.",
+    "exclusion_reason": null,
+    "retained_in_pair_population": true
+  },
+  {
+    "id": "CAND-IR-09",
+    "original_statement": "Bpref resolves incomplete judgments without conditions.",
+    "disposition": "REJECTED_NARROWED",
+    "canonical_ids": [
+      "IR-05"
+    ],
+    "history_reason": "Judged-only comparisons cannot cure every biased pool.",
+    "relational_content": "Metric selection does not replace receiving missing evidence.",
+    "exclusion_reason": null,
+    "retained_in_pair_population": true
+  },
+  {
+    "id": "CAND-IR-10",
+    "original_statement": "Higher nDCG proves improved task reasoning.",
+    "disposition": "REJECTED",
+    "canonical_ids": [
+      "IR-06"
+    ],
+    "history_reason": "Metrics encode an endpoint; task evidence can disagree.",
+    "relational_content": "Evaluation boundary applies to all downstream claimed gains.",
+    "exclusion_reason": null,
+    "retained_in_pair_population": true
+  },
+  {
+    "id": "CAND-IR-11",
+    "original_statement": "Retrieval success guarantees faithful evidence use.",
+    "disposition": "REJECTED",
+    "canonical_ids": [
+      "IR-07"
+    ],
+    "history_reason": "Context placement, incompleteness and consumer behavior intervene.",
+    "relational_content": "Preservation and selection must be received by the consumer.",
+    "exclusion_reason": null,
+    "retained_in_pair_population": true
+  },
+  {
+    "id": "CAND-IR-12",
+    "original_statement": "Long context always replaces retrieval, or retrieval always beats long context.",
+    "disposition": "REJECTED_BOTH_UNIVERSALS",
+    "canonical_ids": [
+      "IR-02",
+      "IR-07"
+    ],
+    "history_reason": "Primary comparisons depend on context structure, model and endpoint.",
+    "relational_content": "Direct compact/full context remain live alternatives.",
+    "exclusion_reason": null,
+    "retained_in_pair_population": true
+  },
+  {
+    "id": "CAND-IR-13",
+    "original_statement": "A recent or semantically similar precedent is applicable.",
+    "disposition": "REJECTED",
+    "canonical_ids": [
+      "IR-08"
+    ],
+    "history_reason": "Time/version/preconditions can defeat transfer.",
+    "relational_content": "Authentication and truth do not imply current task applicability.",
+    "exclusion_reason": null,
+    "retained_in_pair_population": true
+  },
+  {
+    "id": "CAND-IR-14",
+    "original_statement": "No search hit proves no finding exists.",
+    "disposition": "REJECTED",
+    "canonical_ids": [
+      "IR-05",
+      "IR-09"
+    ],
+    "history_reason": "Open search and inaccessible sources do not establish exhaustive absence.",
+    "relational_content": "Bounded unknown is retained and can affect later inference.",
+    "exclusion_reason": null,
+    "retained_in_pair_population": true
+  },
+  {
+    "id": "CAND-IR-15",
+    "original_statement": "Reasoning-enhanced benchmark gains establish unaided reasoning competence.",
+    "disposition": "REJECTED_AS_INFERENCE_UNRESOLVED_EFFICACY",
+    "canonical_ids": [
+      "IR-03",
+      "IR-06"
+    ],
+    "history_reason": "Augmented information, synthetic conditioning and judge dependence need control.",
+    "relational_content": "Candidate remains researchable with matched-information task study.",
+    "exclusion_reason": null,
+    "retained_in_pair_population": true
+  },
+  {
+    "id": "CAND-IR-16",
+    "original_statement": "Targeted counterevidence and next-question choice improve solution construction economically.",
+    "disposition": "RETAINED_SCOPED_ANALYTICAL_MECHANISM_EMPIRICAL_GAIN_UNRESOLVED",
+    "canonical_ids": [
+      "IR-10"
+    ],
+    "history_reason": "A1-F02 continuation develops an exact finite adaptive action comparison. A two-step cheap table matches full finite-policy evaluation; direct-only, T-first and STOP can be preferred, and parameter uncertainty can leave no uniform choice. The broader real-task benefit hypothesis remains unmeasured.",
+    "relational_content": "IR-10 supplies a scoped action/contingent-policy choice and received outcome packet; IR-09 preserves examined scope and unresolved burden. General planning machinery and independent corroboration do not follow.",
+    "exclusion_reason": null,
+    "retained_in_pair_population": true,
+    "continuation_evidence": [
+      "research/continuation/INQUIRY-DECISION-MECHANISM.md",
+      "research/continuation/INQUIRY-SOURCE-ANALYSIS.md"
+    ],
+    "examined_conjectures": [
+      {
+        "statement": "One-step net benefit always chooses the best policy in the declared D/T class.",
+        "disposition": "REJECTED_BY_CONDITIONAL_COUNTEREXAMPLE",
+        "reason": "Trying D can avoid T cost on its resolving outcomes."
+      },
+      {
+        "statement": "A general finite planner is necessary to realize that benefit.",
+        "disposition": "REJECTED_IN_THIS_CLASS",
+        "reason": "The explicit two-step table obtains the same optimum."
+      },
+      {
+        "statement": "The same numerical choice is warranted without supported cost/outcome/utility inputs.",
+        "disposition": "REJECTED",
+        "reason": "Admitted inputs can favor different policies; unsupported transfer remains UNKNOWN."
+      }
+    ]
+  },
+  {
+    "id": "CAND-IR-17",
+    "original_statement": "All ten IR mechanisms are necessary for every useful retrieval episode.",
+    "disposition": "REJECTED",
+    "canonical_ids": [
+      "IR-10",
+      "IR-09",
+      "IR-02"
+    ],
+    "history_reason": "Direct-ID case succeeds without general ranking, feedback, diversity or extended inquiry.",
+    "relational_content": "Lower-arity alternatives prevent overengineering and necessity overclaim.",
+    "exclusion_reason": null,
+    "retained_in_pair_population": true
+  },
+  {
+    "id": "CAND-IR-18",
+    "original_statement": "Observed or simulated human stopping establishes when a scientific inquiry has enough evidence.",
+    "disposition": "REJECTED_AS_INFERENCE",
+    "canonical_ids": [
+      "IR-09",
+      "IR-06"
+    ],
+    "history_reason": "Page/query/session stopping and descriptive fit differ from task-relative evidential sufficiency.",
+    "relational_content": "Fixed-depth and adaptive alternatives need task/cost evaluation rather than imitation by default.",
+    "exclusion_reason": null,
+    "retained_in_pair_population": true
+  }
+]

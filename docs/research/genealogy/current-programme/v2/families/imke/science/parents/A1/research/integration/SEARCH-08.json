@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-06",
+  "purpose": "Prior art for question-relative preservation and contrary curation/retrieval evidence",
+  "request": {
+    "system2_search_query": [
+      {
+        "q": "Nash Segoufin Vianu Views and Queries Determinacy and Rewriting pdf 2010"
+      },
+      {
+        "q": "Updating the DCC Curation Lifecycle Model Choudhury Huang Palmer site:ijdc.net"
+      },
+      {
+        "q": "Accidentally Found on Purpose Duff Johnson full text site:utoronto.ca"
+      }
+    ],
+    "response_length": "long"
+  }
+}

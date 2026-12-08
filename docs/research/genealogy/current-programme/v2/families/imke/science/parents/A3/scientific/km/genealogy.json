@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0",
+  "policy": "Documented citations/development, argued conceptual contrast and A3 reconstructed connections are different edge types. No influence is inferred merely from chronology.",
+  "edges": [
+    {
+      "id": "KM-G01",
+      "from": "KM-S03",
+      "to": "KM-S02",
+      "type": "A3_CONCEPTUAL_ANTECEDENT_WITH_DOCUMENTED_TRADITION",
+      "claim": "Nonaka explicitly invokes Polanyi (1966). KM-S03 is a received earlier primary articulation of tacit knowing, not verified as the exact work Nonaka cited.",
+      "locator": "Nonaka1994§2.2; Tsoukas draft analysis"
+    },
+    {
+      "id": "KM-G02",
+      "from": "KM-S03",
+      "to": "KM-S04",
+      "type": "A3_CONCEPTUAL_ANTECEDENT_WITH_DOCUMENTED_TRADITION",
+      "claim": "Tsoukas explicitly interprets Polanyi, including Personal Knowledge (1962) and The Tacit Dimension (1966). KM-S03 is the distinct 1962 Reviews of Modern Physics article used here to inspect the conceptual antecedent, not the same work as every Polanyi 1962 citation in the draft.",
+      "locator": "Tsoukas draft pp3–5,9–16"
+    },
+    {
+      "id": "KM-G03",
+      "from": "KM-S02",
+      "to": "KM-S05",
+      "type": "DOCUMENTED_RIVAL_REINTERPRETATION",
+      "claim": "Cook–Brown reinterprets the bread-machine account as generating knowledge and knowing through practical interaction.",
+      "locator": "Cook–Brown pp394–395"
+    },
+    {
+      "id": "KM-G04",
+      "from": "KM-S02",
+      "to": "KM-S06",
+      "type": "DOCUMENTED_EVIDENTIAL_CRITIQUE",
+      "claim": "Gourlay challenges uniqueness of conversion explanations and proposes behavior/experience accounts.",
+      "locator": "Gourlay manuscript pp1–6,16–22"
+    },
+    {
+      "id": "KM-G05",
+      "from": "KM-S02",
+      "to": "KM-S07",
+      "type": "DOCUMENTED_THEORY_DEVELOPMENT",
+      "claim": "2009 author response retains conversion while clarifying tacit/explicit continuum and controversy.",
+      "locator": "2009 abstract; detailed response not received"
+    },
+    {
+      "id": "KM-G06",
+      "from": "KM-S04",
+      "to": "KM-S07",
+      "type": "CONCEPTUAL_CONTRAST_NOT_PROVEN_DIRECT_LINEAGE",
+      "claim": "Two-sides account and continuum account conflict at the conceptual level; full response's handling of this particular critique not adjudicated.",
+      "locator": "Tsoukas conclusion;2009abstract"
+    },
+    {
+      "id": "KM-G07",
+      "from": "KM-S01",
+      "to": "KM-S17",
+      "type": "DOCUMENTED_CITATION_AND_EXTENSION",
+      "claim": "Hargadon–Sutton explicitly uses organizational-memory acquisition/storage/retrieval in a cross-domain innovation account and acknowledges stages overlap.",
+      "locator": "Hargadon–Sutton pp724–725"
+    },
+    {
+      "id": "KM-G08",
+      "from": "KM-S01",
+      "to": "KM-S18",
+      "type": "DOCUMENTED_CITATION_AND_EXTENSION",
+      "claim": "de Holan–Phillips locates forgetting in organizational-memory literature and expands treatment of loss.",
+      "locator": "de Holan–Phillips pp1605–1606"
+    },
+    {
+      "id": "KM-G09",
+      "from": "KM-S10",
+      "to": "KM-S11",
+      "type": "DOCUMENTED_EMPIRICAL_DEVELOPMENT",
+      "claim": "The close-relationship experiment tests consequences of an imposed allocation against prior coordination.",
+      "locator": "Wegner et al. p923"
+    },
+    {
+      "id": "KM-G10",
+      "from": "KM-S10",
+      "to": "KM-S23",
+      "type": "EXPLICIT_CITATION_WITH_ANALOGICAL_TRANSFER",
+      "claim": "MATM cites Wegner but constructs technical artifact retrieval across agents; shared terminology does not establish shared mechanism.",
+      "locator": "MATMv3§1, references,§3"
+    },
+    {
+      "id": "KM-G11",
+      "from": "KM-S12",
+      "to": "KM-S13",
+      "type": "DOCUMENTED_CONSTRUCT_USE",
+      "claim": "Recipient absorption is one proposed source of transfer stickiness; survey evidence supplies a bounded empirical relation.",
+      "locator": "Szulanski pp27–29,36–38"
+    },
+    {
+      "id": "KM-G12",
+      "from": "KM-S08",
+      "to": "KM-S24",
+      "type": "RELATED_PRACTICE_TRADITION_AND_A3_COMPARISON",
+      "claim": "Both analyze practice and interpretation; Carlile's consequential boundaries extend the A3 question beyond shared understanding.",
+      "locator": "Primary source frameworks; direct intellectual-parentage not asserted"
+    },
+    {
+      "id": "KM-G13",
+      "from": "KM-S14",
+      "to": "KM-S23",
+      "type": "A3_CONCEPTUAL_RECONSTRUCTION_NOT_DOCUMENTED_INFLUENCE",
+      "claim": "Reuser-specific needs illuminate producer/consumer heterogeneity in trajectory reuse; no claim Kim derives the scheme from Markus.",
+      "locator": "A3 comparison of received interfaces"
+    },
+    {
+      "id": "KM-G14",
+      "from": "KM-S15",
+      "to": "KM-S22",
+      "type": "A3_MECHANISM_COMPARISON_NOT_IDENTITY",
+      "claim": "Human organizational-code convergence and technical retrieval interference both make retention/adaptation tradeoffs intelligible, but have different causal carriers.",
+      "locator": "A3 comparison; no historical influence asserted"
+    },
+    {
+      "id": "KM-G15",
+      "from": "KM-S18",
+      "to": "KM-S21",
+      "type": "A3_COMPARISON_NOT_HUMAN_TO_AGENT_VALIDATION",
+      "claim": "Selective organizational renewal and memory deletion can both help/harm; technical evaluator dependence cannot be inferred from organizational unlearning alone.",
+      "locator": "A3 reconstruction with explicit bearer boundary"
+    },
+    {
+      "id": "KM-G16",
+      "from": "KM-S20",
+      "to": "KM-S25",
+      "type": "CONTEMPORARY_RESEARCH_NEIGHBORHOOD",
+      "claim": "Workplace assistance and generative organizational-learning research motivate questions about transfer and durable learning; neither establishes autonomous agent improvement.",
+      "locator": "QJE full selected sections; Strategic Organization abstract only"
+    }
+  ]
+}

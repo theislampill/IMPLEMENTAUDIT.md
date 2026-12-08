@@ -1,0 +1,192 @@
+{
+  "schema": "IMKE-S-doc-dispositions-v2",
+  "dispositions": [
+    {
+      "id": "DOC-S01",
+      "topic": "Genealogy and eleven traditions",
+      "warranted_change": "Explain11 distinct traditions within3 commissioned composites; retain original disciplinary/source identities and thirteen inherited internal results. S does not invent a new historically unified field.",
+      "support": [
+        "data/CANONICAL-POPULATION.json",
+        "data/CANDIDATE-HISTORY.json",
+        "S-SCIENTIFIC-SYNTHESIS.md#3-eleven-contributions-that-should-remain-distinguishable"
+      ],
+      "status": "PREPARED_FOR_LATER_AUTHORIZED_DELIVERY",
+      "native_file_and_owner": "UNASSIGNED; B1–B3/D resolve",
+      "already_delivered_native": false,
+      "QF02_reconsideration": "Preserve eleven traditions and their source identities. Add no new discipline or historically unified field; source-root, event-predicate, selection, authority and lifecycle contributions remain distinguishable.",
+      "focused_continuation": {
+        "disposition": "All11 traditions and13 inherited internal results retain their source memberships. Additional S receiving is not new historical disciplinary origin.",
+        "status": "PREPARED_UNPUBLISHED_NOT_NATIVE_DELIVERY",
+        "evidence": "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md"
+      },
+      "final_scientific_continuation": {
+        "disposition": "Preserve eleven traditions and three composites. Shared finite evidence may serve several duties; it is not additional novelty or independent evidence.",
+        "delivery_state": "PREPARED_NOT_NATIVE_INCORPORATED",
+        "support": "corrections/v3/SCIENTIFIC-RECONCILIATION.md"
+      }
+    },
+    {
+      "id": "DOC-S02",
+      "topic": "Reading and evidence routes",
+      "warranted_change": "Provide task-first report, exact native locators, full original reopening, actor-specific source scopes and public/private correspondence. Do not imply that source summaries are originals.",
+      "support": [
+        "data/INPUT-LOCK.json",
+        "SOURCES-AND-READING.md",
+        "FUTURE-SYNTHESIS.md"
+      ],
+      "status": "PREPARED_FOR_LATER_AUTHORIZED_DELIVERY",
+      "native_file_and_owner": "UNASSIGNED; B1–B3/D resolve",
+      "already_delivered_native": false,
+      "QF02_reconsideration": "Add corrections/qf02/REPORT.md, member dispositions, actual operands, before-contracts, replacement contracts and affected replay routes. Describe inherited E01 and workplace source receipts as received source records, not fresh primary-paper reads. Preserve complete original parent routes.",
+      "focused_continuation": {
+        "disposition": "Expose corrected live contracts plus recoverable v1 withdrawals, exact final manifests, complete A source routes, public projection and focused source-reading limits.",
+        "status": "PREPARED_UNPUBLISHED_NOT_NATIVE_DELIVERY",
+        "evidence": "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md"
+      },
+      "final_scientific_continuation": {
+        "disposition": "Link the new DB05/GTS03 receiving dossier at both operative endpoints, preserving complete qualified parents, the unchanged currentness results, the actual v3 judgments and exact v4 public correspondence. The private preservation checker route is verification/preservation/check_preservation.py from the author-package root; it is not a public-science dependency.",
+        "delivery_state": "PREPARED_NOT_NATIVE_INCORPORATED",
+        "support": "corrections/v3/SCIENTIFIC-RECONCILIATION.md",
+        "v4_support": "corrections/v4/SCIENTIFIC-RECONCILIATION.md"
+      }
+    },
+    {
+      "id": "DOC-S03",
+      "topic": "Capability statements",
+      "warranted_change": "Describe constructed counterexample inquiry, action coding, source-root diagnosis, selective reopening and continuation conditions with their model limits and direct alternatives. Use proposed/scientific status; no delivered native capability.",
+      "support": [
+        "data/S-CANDIDATES.json",
+        "data/CONFIGURATIONS.json"
+      ],
+      "status": "PREPARED_FOR_LATER_AUTHORIZED_DELIVERY",
+      "native_file_and_owner": "UNASSIGNED; B1–B3/D resolve",
+      "already_delivered_native": false,
+      "QF02_reconsideration": "Explain thirteen actual scoped dependence-receiving operations, three unresolved direct interfaces and S-QF02-X01 with its direct-table alternative. No new deployed capability, calibrated general confidence, native adoption or general format advantage is claimed.",
+      "focused_continuation": {
+        "disposition": "Add task-relative currentness, actual partial decoder availability, statistic-relative dependence and the bounded design-to-model feedback component; keep stronger native/empirical/recursive claims unresolved.",
+        "status": "PREPARED_UNPUBLISHED_NOT_NATIVE_DELIVERY",
+        "evidence": "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md"
+      },
+      "final_scientific_continuation": {
+        "disposition": "Describe the scoped successor-family certainty/possibility contribution: GTS03 supplies endpoints; S supplies the existing interpreted family and fixed questions; DB05 receives FALSE for HostX and UNKNOWN for HostY. Preserve no branch selection, model-relative completeness and direct-table adequacy. No delivered native capability is claimed.",
+        "delivery_state": "PREPARED_NOT_NATIVE_INCORPORATED",
+        "support": "corrections/v3/SCIENTIFIC-RECONCILIATION.md",
+        "v4_support": "corrections/v4/SCIENTIFIC-RECONCILIATION.md"
+      }
+    },
+    {
+      "id": "DOC-S04",
+      "topic": "Architecture and receiving boundaries",
+      "warranted_change": "Show3 RLGWOs and4 accepting scopes with S in L3; all formulators receive same final S science/reviews; no competing writers or invented native ownership.",
+      "support": [
+        "data/NEUTRAL-INTAKE.json",
+        "SCI-DOC-OPERATIVE.md"
+      ],
+      "status": "PREPARED_FOR_LATER_AUTHORIZED_DELIVERY",
+      "native_file_and_owner": "UNASSIGNED; B1–B3/D resolve",
+      "already_delivered_native": false,
+      "QF02_reconsideration": "No receiving-boundary change: B1–B3 receive the same final corrected S with all full linked inputs; three RLGWOs, four accepting scopes and S separately in L3 remain. This author correction is not either terminal S judgment.",
+      "focused_continuation": {
+        "disposition": "Same B1–B3 receive the corrected scientific core plus both later terminal judgments. Preserve3RLGWOs,4scopes,S inL3 and all later C/D responsibilities.",
+        "status": "PREPARED_UNPUBLISHED_NOT_NATIVE_DELIVERY",
+        "evidence": "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md"
+      },
+      "final_scientific_continuation": {
+        "disposition": "Preserve three RLGWOs, four accepting scopes and S carried separately in L3. Same two independent functions receive one final core; no extra gate or authority.",
+        "delivery_state": "PREPARED_NOT_NATIVE_INCORPORATED",
+        "support": "corrections/v3/SCIENTIFIC-RECONCILIATION.md"
+      }
+    },
+    {
+      "id": "DOC-S05",
+      "topic": "Historical evidence and corrections",
+      "warranted_change": "Preserve qualified admission, earlier adverse holds, source access ceilings, correction causes and changed consumers. Historical author-pending labels do not override D admission.",
+      "support": [
+        "data/INPUT-LOCK.json",
+        "AUTHOR-CORRECTIONS.md"
+      ],
+      "status": "PREPARED_FOR_LATER_AUTHORIZED_DELIVERY",
+      "native_file_and_owner": "UNASSIGNED; B1–B3/D resolve",
+      "already_delivered_native": false,
+      "QF02_reconsideration": "Preserve all sixteen v1 products and the causal k/u relabeling defect. Mark three separate-credit withdrawals and explicit branch replacements, including C-P03's rejected lifecycle-as-dependence product versus its retained C-W06 restriction. Preserve six constituent terminal judgments and definitive admission unchanged.",
+      "focused_continuation": {
+        "disposition": "Retain both v1 adverse terminal judgments and every old false product. Distinguish withdrawal of a product from retention of a relationship through a new justified branch.",
+        "status": "PREPARED_UNPUBLISHED_NOT_NATIVE_DELIVERY",
+        "evidence": "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md"
+      },
+      "final_scientific_continuation": {
+        "disposition": "Preserve adverse v1/v2/v3 terminal judgments, original exposure histories and the exact superseded false exclusion. The v4 correction receives an existing result without a new experiment. Author checks and nonauthor preparation criticism remain distinct from both existing terminal functions.",
+        "delivery_state": "PREPARED_NOT_NATIVE_INCORPORATED",
+        "support": "corrections/v3/SCIENTIFIC-RECONCILIATION.md",
+        "v4_support": "corrections/v4/SCIENTIFIC-RECONCILIATION.md"
+      }
+    },
+    {
+      "id": "DOC-S06",
+      "topic": "Resource explanation",
+      "warranted_change": "Distinguish theoretical complexity, finite operation counts, stipulated costs and measured lifecycle burden. A small table can remain sufficient; future empirical comparison is explicit.",
+      "support": [
+        "S-SCIENTIFIC-SYNTHESIS.md#12-resources-recursive-use-and-research-closure",
+        "data/NEUTRAL-INTAKE.json"
+      ],
+      "status": "PREPARED_FOR_LATER_AUTHORIZED_DELIVERY",
+      "native_file_and_owner": "UNASSIGNED; B1–B3/D resolve",
+      "already_delivered_native": false,
+      "QF02_reconsideration": "Keep existing cost science. QF02 uses source inspection and bounded existing-row arithmetic, with zero new participant trials or constituent-suite reruns. Row counts and encoded bytes do not measure preparation, review, inference, owner attention, maintenance or net savings.",
+      "focused_continuation": {
+        "disposition": "Preserve full setup/acquisition/interpretation/maintenance costs, direct-table substitutes and evidence-archive versus runtime-budget distinction.",
+        "status": "PREPARED_UNPUBLISHED_NOT_NATIVE_DELIVERY",
+        "evidence": "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md"
+      },
+      "final_scientific_continuation": {
+        "disposition": "Retain native operation counts, unknown setup/lifecycle/human costs, scientific archive versus operative-package distinction, per-role cap/reserve and owner quota reserve.",
+        "delivery_state": "PREPARED_NOT_NATIVE_INCORPORATED",
+        "support": "corrections/v3/SCIENTIFIC-RECONCILIATION.md"
+      }
+    },
+    {
+      "id": "DOC-A2-ED01",
+      "topic": "Deferred A2 public source-role wording",
+      "warranted_change": "At later authorized publication, change wording that calls public scientific source summaries originals. Frozen A2v4 stays unchanged; derivative gets new identity/correspondence and affected editorial receiving.",
+      "support": [
+        "receiving/EDITORIAL-PUBLICATION-FOLLOWUP.md"
+      ],
+      "status": "PREPARED_FOR_LATER_AUTHORIZED_DELIVERY",
+      "native_file_and_owner": "UNASSIGNED; B1–B3/D resolve",
+      "already_delivered_native": false,
+      "QF02_reconsideration": "Unaffected: deferred later authorized publication correction remains nonblocking; frozen A2 v4 is unchanged and is not reopened by QF02.",
+      "focused_continuation": {
+        "disposition": "Unchanged nonblocking later publication obligation. No A2 source wording edited in this successor.",
+        "status": "PREPARED_UNPUBLISHED_NOT_NATIVE_DELIVERY",
+        "evidence": "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md"
+      },
+      "final_scientific_continuation": {
+        "disposition": "Unchanged nonblocking later authorized publication wording duty; frozen A2 v4 remains exact.",
+        "delivery_state": "PREPARED_NOT_NATIVE_INCORPORATED",
+        "support": "corrections/v3/SCIENTIFIC-RECONCILIATION.md"
+      }
+    },
+    {
+      "id": "DOC-A2-ED02",
+      "topic": "Deferred historical DOC status labels",
+      "warranted_change": "At later authorized publication, distinguish current completion from inherited historical documentation-status labels. Neither residue reopens qualified science; a meaning change would invoke affected scientific review.",
+      "support": [
+        "receiving/EDITORIAL-PUBLICATION-FOLLOWUP.md"
+      ],
+      "status": "PREPARED_FOR_LATER_AUTHORIZED_DELIVERY",
+      "native_file_and_owner": "UNASSIGNED; B1–B3/D resolve",
+      "already_delivered_native": false,
+      "QF02_reconsideration": "Unaffected: deferred historical documentation-status wording remains nonblocking and does not become a scientific admission gate.",
+      "focused_continuation": {
+        "disposition": "Unchanged nonblocking later publication obligation. No historical A2 labels edited or constituent qualification reopened.",
+        "status": "PREPARED_UNPUBLISHED_NOT_NATIVE_DELIVERY",
+        "evidence": "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md"
+      },
+      "final_scientific_continuation": {
+        "disposition": "Unchanged nonblocking later authorized publication history-label duty; no A2 scientific reopening.",
+        "delivery_state": "PREPARED_NOT_NATIVE_INCORPORATED",
+        "support": "corrections/v3/SCIENTIFIC-RECONCILIATION.md"
+      }
+    }
+  ]
+}

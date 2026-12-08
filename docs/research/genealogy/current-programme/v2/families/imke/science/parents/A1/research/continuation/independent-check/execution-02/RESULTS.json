@@ -1,0 +1,102 @@
+{
+  "recorded_utc": "2026-12-06T18:51:42.688277+00:00",
+  "checker_script": {
+    "path": "recheck_inquiry_correction.py",
+    "sha256": "18b437087926e27cf012adab6041b0f4ce56c6b44916de84a881aa98f79591e8",
+    "bytes": 4060
+  },
+  "role": "Bounded nonauthor correction recheck; not D terminal qualification",
+  "receipts": [
+    {
+      "case": "exact",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "run_inquiry.py"
+      ],
+      "cwd": "execution-02/exact",
+      "returncode": 0,
+      "stdout": "{\"cases\": 6, \"exact_table_agreement\": true, \"uncertainty\": \"UNKNOWN_UNIQUE_BEST_FIRST_ACTION\", \"receiving_transitions\": 6}\n",
+      "stderr": "",
+      "inputs": [
+        {
+          "path": "execution-02/exact/run_inquiry.py",
+          "sha256": "b72247d25dc5bdf19e0751123a89bc539966a7554b73dc8695ce7f94171b7385",
+          "bytes": 14060
+        },
+        {
+          "path": "execution-02/exact/inputs.json",
+          "sha256": "a6b4a9c24949852ccfa7063528c962dc4f6679d6a485ae3249c5c79c2be9dc76",
+          "bytes": 2782
+        },
+        {
+          "path": "execution-02/exact/receiving-inputs.json",
+          "sha256": "f19995a0dfaed08fbedbe59e50eb6f1b4615930c34a346e0389b4fb8b83d9101",
+          "bytes": 2663
+        }
+      ],
+      "source_changes_read_before_execution": true,
+      "result_identity": {
+        "path": "execution-02/exact/RESULTS.json",
+        "sha256": "118c4d713ee5c0af7b84e60d4f13ee8f24e8ae2b5ba9819467fde21b7cba30f5",
+        "bytes": 23791
+      },
+      "both_outputs_match_recorded_bytes": true,
+      "receiving_result_identity": {
+        "path": "execution-02/exact/receiving-results.json",
+        "sha256": "97058ccb3bddab7ce04d58c6b720048e19fd044d71e6d892a426f32d622e18d6",
+        "bytes": 3661
+      },
+      "all_six_numerical_case_results_unchanged": true
+    },
+    {
+      "case": "missing-prior",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "run_inquiry.py"
+      ],
+      "cwd": "execution-02/missing-prior",
+      "returncode": 0,
+      "stdout": "{\"investigation_id\": \"A1-W02-FINITE-INQUIRY\", \"evidence_kind\": \"BOUNDED_MODEL_INPUT_VALIDATION_NOT_ESTIMATION\", \"status\": \"UNKNOWN_MODEL_INCOMPLETE\", \"missing_fields\": [\"base.prior_bad\"], \"inputs_sha256\": \"b997b22327a84e1e0e1f3fd2e3d3f570cff758e2a947f0a4620bf57326a3b18a\", \"script_sha256\": \"b72247d25dc5bdf19e0751123a89bc539966a7554b73dc8695ce7f94171b7385\", \"decision_and_receiving_execution\": \"NOT_RUN_WITH_INCOMPLETE_MODEL\", \"scope\": \"Missing required fields do not become zero or calibrated probabilities. Present but invalid values are separately rejected by the declared numeric/domain checks.\"}\n",
+      "stderr": "",
+      "inputs": [
+        {
+          "path": "execution-02/missing-prior/run_inquiry.py",
+          "sha256": "b72247d25dc5bdf19e0751123a89bc539966a7554b73dc8695ce7f94171b7385",
+          "bytes": 14060
+        },
+        {
+          "path": "execution-02/missing-prior/inputs.json",
+          "sha256": "b997b22327a84e1e0e1f3fd2e3d3f570cff758e2a947f0a4620bf57326a3b18a",
+          "bytes": 3164
+        },
+        {
+          "path": "execution-02/missing-prior/receiving-inputs.json",
+          "sha256": "f19995a0dfaed08fbedbe59e50eb6f1b4615930c34a346e0389b4fb8b83d9101",
+          "bytes": 2663
+        }
+      ],
+      "source_changes_read_before_execution": true,
+      "result_identity": {
+        "path": "execution-02/missing-prior/RESULTS.json",
+        "sha256": "0ec5fc4ff0cc1235db385da272180668d55dd68ecf5439a1dbdefd9590cc7873",
+        "bytes": 627
+      },
+      "observed_incomplete_model_result": {
+        "investigation_id": "A1-W02-FINITE-INQUIRY",
+        "evidence_kind": "BOUNDED_MODEL_INPUT_VALIDATION_NOT_ESTIMATION",
+        "status": "UNKNOWN_MODEL_INCOMPLETE",
+        "missing_fields": [
+          "base.prior_bad"
+        ],
+        "inputs_sha256": "b997b22327a84e1e0e1f3fd2e3d3f570cff758e2a947f0a4620bf57326a3b18a",
+        "script_sha256": "b72247d25dc5bdf19e0751123a89bc539966a7554b73dc8695ce7f94171b7385",
+        "decision_and_receiving_execution": "NOT_RUN_WITH_INCOMPLETE_MODEL",
+        "scope": "Missing required fields do not become zero or calibrated probabilities. Present but invalid values are separately rejected by the declared numeric/domain checks."
+      },
+      "policy_and_receiving_not_executed": true
+    }
+  ],
+  "finding_F_IC_01": "RESOLVED within the required-field presence check and exact removed-prior boundary",
+  "finding_F_IC_02": "RESOLVED in reviewed mechanism, source analysis and input case wording: known conditional activation charge; forecast acquisition remains unmodeled",
+  "limits": "No generic schema validation, arbitrary missing-input campaign, forecast calibration or empirical efficacy established. Snapshot-01 failed challenge is preserved."
+}

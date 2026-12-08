@@ -1,0 +1,122 @@
+{
+  "schema": "scientific-json-storage-index/1",
+  "logical_path": "scientific-core/corrections/v3/root/ROOT-DIRECTIONAL-DISPOSITIONS.json",
+  "logical_schema": "IMKE-S-v3-root-native-port-decisions-1",
+  "purpose": "Lossless physical storage index. Decompress payload before applying the original scientific schema or identity checks.",
+  "payload": {
+    "href": "ROOT-DIRECTIONAL-DISPOSITIONS.json.gz",
+    "bytes": 1334224,
+    "sha256": "7c9d298d0da7673b361d6c33fc6025470105bd45d5bcc22128cd01d64971c6e7",
+    "git_blob_sha1": "b77f4570949f5cfaca271ce40538ecc7362cd57c",
+    "uncompressed": {
+      "bytes": 9191424,
+      "sha256": "ac8b182bb671990c91536040ec5cf1879b3aaa1c03f178092a0fc7d46d05290f",
+      "git_blob_sha1": "7535cd36ac3a10c9439f8a4779ac25c59f5a9926"
+    }
+  },
+  "original_metadata": {
+    "schema": "IMKE-S-v3-root-native-port-decisions-1",
+    "role": "Responsible S author; preparation, not qualification",
+    "causal_reason": "The broad missing-query, missing-transformation and missing-decoder fallbacks were compared with the exact actually supplied native tables and available v2 decoder resources. Each member of this finite class has its actual receiving result, independently fixed meanings and source-role limits above. Status is not obtained from absence in a positive dictionary.",
+    "unresolved_special_frontier": [
+      {
+        "source": "A2:CMP-05",
+        "targets": [
+          "A1:DB-04",
+          "A1:AR-07",
+          "A1:AR-06",
+          "A1:CI-02"
+        ],
+        "disposition": "MATERIAL_CURRENT_QUALITATIVE_RECEIVING",
+        "actual_source_product": "OP14 typed premise DAG/root identities/kinds and C03/C07 source/display identities, without OP02 numerical ownership.",
+        "reason": "The earlier numerical-source prerequisite is withdrawn. Native DB04 set/display denotations and the actual qualitative root packet operations supply consequential partial receiving.",
+        "current_receiving_ids": [
+          "V3-F0382",
+          "V3-F0375",
+          "V3-F0374",
+          "V3-F0378"
+        ],
+        "exact_old_boundary_history": "corrections/v3/root/preintegration_history/ROOT-DIRECTIONAL-DISPOSITIONS.json"
+      },
+      {
+        "source": "A2:GTS-07",
+        "targets": [
+          "A1:AR-06",
+          "A1:CI-02"
+        ],
+        "disposition": "EXAMINED_UNRESOLVED",
+        "available": {
+          "native_structure": "z=(S,C,T)",
+          "source_projection": "piS(z)=S",
+          "target_projection": "qT(z)=T",
+          "language": "L: the admitted triple language"
+        },
+        "reason": "The conditional source/target functionality criterion is retained and admitted at DB01/DB04/AR07/AR09. A concrete L, accessible intended decoder or finite ambiguity witness is not supplied for the separate executed/intelligible-packet operation. No claim of accessible recovery follows from mathematical existence alone; no missing complete receiver theorem is demanded."
+      },
+      {
+        "source": "A2:ONT-06",
+        "targets": [
+          "A1:DB-04",
+          "A1:AR-07",
+          "A1:AR-06",
+          "A1:CI-02"
+        ],
+        "disposition": "EXAMINED_UNRESOLVED",
+        "available": {
+          "description": "The preserved ontology-evolution framework names old/new theory, change purpose and protected observables, but this packet does not supply an ONT-06 version transaction with its intended invariant on the selected CMP-01 cases.",
+          "source_native_branch": "The preserved ontology-evolution framework names old/new theory, change purpose and protected observables, but this packet does not supply an ONT-06 version transaction with its intended invariant on the selected CMP-01 cases.",
+          "construction_ids": [],
+          "classification": "MISSING_NATIVE_OPERAND_OR_INTERPRETATION"
+        },
+        "reason": "The explicitly inspected source has no instantiated version transaction/learned interpretation on these carriers. Its conceptual premises and access limits remain. Reassigning another FCA/modeling construction to this source would invent the missing source role."
+      },
+      {
+        "source": "A2:ONT-07",
+        "targets": [
+          "A1:DB-04",
+          "A1:AR-07",
+          "A1:AR-06",
+          "A1:CI-02"
+        ],
+        "disposition": "EXAMINED_UNRESOLVED",
+        "available": {
+          "description": "The learning literature and provenance/correction limits are retained, but no inspected learned candidate in this packet is bound to the actual f/o, attribute-seed, graph-state, or model-row questions used here.",
+          "source_native_branch": "The learning literature and provenance/correction limits are retained, but no inspected learned candidate in this packet is bound to the actual f/o, attribute-seed, graph-state, or model-row questions used here.",
+          "construction_ids": [],
+          "classification": "MISSING_NATIVE_OPERAND_OR_INTERPRETATION"
+        },
+        "reason": "The explicitly inspected source has no instantiated version transaction/learned interpretation on these carriers. Its conceptual premises and access limits remain. Reassigning another FCA/modeling construction to this source would invent the missing source role."
+      }
+    ],
+    "counts": {
+      "assessed_material_dossiers": 180,
+      "new_material": 148,
+      "preserved_material": 32
+    },
+    "not_a_count_target": true,
+    "current_scientific_role": "Actual receiving evidence and author checkpoint history; final active decisions and independent opposites are reconciled in FINAL-DIRECTIONAL-RECEIVING and the complete explicit register.",
+    "exact_incoming_checkpoint": {
+      "path": "corrections/v3/root/preintegration_history/ROOT-DIRECTIONAL-DISPOSITIONS.json",
+      "sha256": "b5bf3bd2f2927fb603f443e63beeca6b11a39a0b93a340dab3bc1002e4696d01",
+      "scope": "Exact incoming source-artifact bytes before active metadata reconciliation. Original lane/audit receipt hashes resolve here."
+    },
+    "unresolved_special_frontier_field_scope": "Historical frontier name; each entry now carries its actual final disposition. The CMP05 former-U entry is explicitly corrected, not active negative science."
+  },
+  "original_metadata_scope": "Exact all top-level non-array values, plus each top-level array whose encoded JSON is at most65536 bytes; every field remains in the exact complete payload.",
+  "records": {
+    "array": "/directions",
+    "count": 180
+  },
+  "record_arrays": [
+    {
+      "array": "/directions",
+      "count": 180
+    },
+    {
+      "array": "/unresolved_special_frontier",
+      "count": 4
+    }
+  ],
+  "relative_reference_base": "Original logical file location: scientific-core/corrections/v3/root/ROOT-DIRECTIONAL-DISPOSITIONS.json",
+  "restoration_guide": "../../../../SCIENTIFIC_DATA.md"
+}

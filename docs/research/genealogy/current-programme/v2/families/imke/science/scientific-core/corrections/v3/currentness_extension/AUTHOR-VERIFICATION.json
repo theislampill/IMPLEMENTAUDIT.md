@@ -1,0 +1,616 @@
+{
+  "role": "Author preparation and affected consistency check, not independent scientific acceptance",
+  "timestamp_utc": "2026-12-07T07:24:52.357729+00:00",
+  "checks": [
+    {
+      "kind": "source_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A1/research/integration/CANONICAL-CLAIMS.json",
+      "pointer": "/claims/6",
+      "pass": true
+    },
+    {
+      "kind": "source_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A1/research/integration/CANONICAL-CLAIMS.json",
+      "pointer": "/claims/11",
+      "pass": true
+    },
+    {
+      "kind": "source_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A1/research/integration/CANONICAL-CLAIMS.json",
+      "pointer": "/claims/40",
+      "pass": true
+    },
+    {
+      "kind": "source_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A1/research/integration/CANONICAL-CLAIMS.json",
+      "pointer": "/claims/37",
+      "pass": true
+    },
+    {
+      "kind": "source_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A1/research/integration/CANONICAL-CLAIMS.json",
+      "pointer": "/claims/23",
+      "pass": true
+    },
+    {
+      "kind": "source_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A1/research/integration/CANONICAL-CLAIMS.json",
+      "pointer": "/claims/27",
+      "pass": true
+    },
+    {
+      "kind": "source_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A1/research/database/probe-results.json",
+      "pointer": "/cases/0",
+      "pass": true
+    },
+    {
+      "kind": "source_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A1/research/database/probe-results.json",
+      "pointer": "/cases/7",
+      "pass": true
+    },
+    {
+      "kind": "source_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A1/research/database/probe-results.json",
+      "pointer": "/cases/8",
+      "pass": true
+    },
+    {
+      "kind": "source_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A1/research/database/probe-results.json",
+      "pointer": "/cases/11",
+      "pass": true
+    },
+    {
+      "kind": "source_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A1/research/archives/CASES-AND-OBSERVATIONS.json",
+      "pointer": "/cases/4",
+      "pass": true
+    },
+    {
+      "kind": "source_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A1/research/archives/CASES-AND-OBSERVATIONS.json",
+      "pointer": "/cases/8",
+      "pass": true
+    },
+    {
+      "kind": "source_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A1/research/probes/inputs.json",
+      "pointer": "",
+      "pass": true
+    },
+    {
+      "kind": "source_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A1/research/probes/RESULTS.json",
+      "pointer": "/refresh",
+      "pass": true
+    },
+    {
+      "kind": "source_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A1/research/probes/RESULTS.json",
+      "pointer": "/refresh_equivalence_scope",
+      "pass": true
+    },
+    {
+      "kind": "source_hash_pointer_value",
+      "path": "scientific-core/studies/information_models/construction-inputs.json",
+      "pointer": "/C05",
+      "pass": true
+    },
+    {
+      "kind": "source_hash_pointer_value",
+      "path": "scientific-core/studies/information_models/construction-results.json",
+      "pointer": "/cases/S12-C05",
+      "pass": true
+    },
+    {
+      "kind": "source_hash_pointer_value",
+      "path": "scientific-core/studies/information_models/construction-results.json",
+      "pointer": "/cases/S12-C02",
+      "pass": true
+    },
+    {
+      "kind": "prior_currentness_manifest_identity",
+      "pass": true
+    },
+    {
+      "kind": "prior_lane_payload_preserved",
+      "path": "AUTHOR-CONSISTENCY-RECEIPT.json",
+      "pass": true
+    },
+    {
+      "kind": "prior_lane_payload_preserved",
+      "path": "REPORT.md",
+      "pass": true
+    },
+    {
+      "kind": "prior_lane_payload_preserved",
+      "path": "causal-population.json",
+      "pass": true
+    },
+    {
+      "kind": "prior_lane_payload_preserved",
+      "path": "currentness_receiving.py",
+      "pass": true
+    },
+    {
+      "kind": "prior_lane_payload_preserved",
+      "path": "directional-deltas.json",
+      "pass": true
+    },
+    {
+      "kind": "prior_lane_payload_preserved",
+      "path": "finish_lane.py",
+      "pass": true
+    },
+    {
+      "kind": "prior_lane_payload_preserved",
+      "path": "integration-overlay.json",
+      "pass": true
+    },
+    {
+      "kind": "prior_lane_payload_preserved",
+      "path": "new-contracts.json",
+      "pass": true
+    },
+    {
+      "kind": "prior_lane_payload_preserved",
+      "path": "new-material-blocks.json",
+      "pass": true
+    },
+    {
+      "kind": "prior_lane_payload_preserved",
+      "path": "prepare_lane.py",
+      "pass": true
+    },
+    {
+      "kind": "prior_lane_payload_preserved",
+      "path": "propagation.json",
+      "pass": true
+    },
+    {
+      "kind": "prior_lane_payload_preserved",
+      "path": "receiving-inputs.json",
+      "pass": true
+    },
+    {
+      "kind": "prior_lane_payload_preserved",
+      "path": "receiving-results.json",
+      "pass": true
+    },
+    {
+      "kind": "prior_lane_payload_preserved",
+      "path": "source-receipts.json",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:CMP-05>A1:DB-07",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A1:DB-07>A2:CMP-05",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:CMP-05>A1:DB-12",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A1:DB-12>A2:CMP-05",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:CMP-05>A1:CI-03",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A1:CI-03>A2:CMP-05",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:CMP-05>A1:AR-12",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A1:AR-12>A2:CMP-05",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:FCA-01>A1:AR-12",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A1:AR-12>A2:FCA-01",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:FCA-05>A1:DB-12",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A1:DB-12>A2:FCA-05",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:FCA-05>A1:CI-03",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A1:CI-03>A2:FCA-05",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:FCA-05>A1:AR-12",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A1:AR-12>A2:FCA-05",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:FCA-06>A1:DB-07",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A1:DB-07>A2:FCA-06",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:FCA-06>A1:DB-12",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A1:DB-12>A2:FCA-06",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:FCA-06>A1:CI-03",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A1:CI-03>A2:FCA-06",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:FCA-06>A1:AR-12",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A1:AR-12>A2:FCA-06",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:GTS-01>A1:DB-07",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:GTS-01>A1:DB-12",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:GTS-01>A1:CI-03",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:GTS-01>A1:AR-12",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:GTS-02>A1:DB-07",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:GTS-02>A1:DB-12",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:GTS-02>A1:CI-03",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:GTS-02>A1:AR-12",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:GTS-03>A1:DB-07",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:GTS-03>A1:DB-12",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:GTS-03>A1:CI-03",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:GTS-03>A1:AR-12",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:GTS-04>A1:DB-07",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:GTS-04>A1:DB-12",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:GTS-04>A1:CI-03",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:GTS-04>A1:AR-12",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:GTS-05>A1:DB-07",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:GTS-05>A1:DB-12",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:GTS-05>A1:CI-03",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:GTS-05>A1:AR-12",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:MDE-01>A1:DB-07",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A1:DB-07>A2:MDE-01",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:MDE-01>A1:DB-12",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A1:DB-12>A2:MDE-01",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:MDE-01>A1:CI-03",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A1:CI-03>A2:MDE-01",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:MDE-01>A1:AR-12",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A1:AR-12>A2:MDE-01",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:MDE-02>A1:AR-12",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A1:AR-12>A2:MDE-02",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:MDE-03>A1:DB-07",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:MDE-03>A1:DB-12",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:MDE-03>A1:CI-03",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:MDE-07>A1:DB-12",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A1:DB-12>A2:MDE-07",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:MDE-07>A1:CI-03",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A1:CI-03>A2:MDE-07",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:MDE-07>A1:AR-12",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A1:AR-12>A2:MDE-07",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:FCA-01>A1:IR-08",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:FCA-02>A1:IR-08",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:FCA-03>A1:IR-08",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A1:IR-08>A2:FCA-03",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:FCA-05>A1:IR-08",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:CMP-06>A1:IR-08",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:MDE-02>A1:AR-02",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:MDE-04>A1:AR-02",
+      "pass": true
+    },
+    {
+      "kind": "exact_before_cell",
+      "direction": "A2:MDE-07>A1:AR-02",
+      "pass": true
+    },
+    {
+      "kind": "all_directed_positions_and_opposites",
+      "pass": true
+    },
+    {
+      "kind": "all_new_have_actual_operation",
+      "pass": true
+    },
+    {
+      "kind": "all_U_explicit_scientific_binding",
+      "pass": true
+    },
+    {
+      "kind": "no_dictionary_absence_disposition",
+      "pass": true
+    },
+    {
+      "kind": "operation_counts_match_install",
+      "pass": true
+    },
+    {
+      "kind": "result_input_instrument_bindings",
+      "pass": true
+    },
+    {
+      "kind": "all_finite_receiving_discriminators",
+      "pass": true
+    },
+    {
+      "kind": "frozen_v2_core_manifest_preserved",
+      "pass": true
+    }
+  ],
+  "finite_discriminators": {
+    "exact_incoming_population": true,
+    "cmp05_lineage_only": true,
+    "gts03_unknown_retained": true,
+    "gts05_unchanged_hard_value": true,
+    "mde01_question_sensitive": true,
+    "db12_independent_support_collision": true,
+    "ci03_scope_view_preserves_declared_boolean": true,
+    "ci03_positive_view_loses_declared_boolean": true,
+    "AR12_native_relation_reverses_bit": true,
+    "C02_unknown_not_promoted": true,
+    "AR02_facets_separated": true,
+    "qualified_join_single_current_A2:CMP-05>A1:DB-07": true,
+    "qualified_identity_distinguishes_A2:CMP-05>A1:AR-12": true,
+    "qualified_identity_distinguishes_A2:FCA-01>A1:AR-12": true,
+    "qualified_identity_distinguishes_A2:FCA-05>A1:AR-12": true,
+    "qualified_join_single_current_A2:FCA-06>A1:DB-07": true,
+    "qualified_identity_distinguishes_A2:FCA-06>A1:AR-12": true,
+    "qualified_join_single_current_A2:GTS-01>A1:DB-07": true,
+    "qualified_identity_distinguishes_A2:GTS-01>A1:AR-12": true,
+    "qualified_join_single_current_A2:GTS-02>A1:DB-07": true,
+    "qualified_identity_distinguishes_A2:GTS-02>A1:AR-12": true,
+    "qualified_join_single_current_A2:GTS-03>A1:DB-07": true,
+    "qualified_identity_distinguishes_A2:GTS-03>A1:AR-12": true,
+    "qualified_join_single_current_A2:GTS-04>A1:DB-07": true,
+    "qualified_identity_distinguishes_A2:GTS-04>A1:AR-12": true,
+    "qualified_join_single_current_A2:GTS-05>A1:DB-07": true,
+    "qualified_identity_distinguishes_A2:GTS-05>A1:AR-12": true,
+    "qualified_join_single_current_A2:MDE-01>A1:DB-07": true,
+    "qualified_identity_distinguishes_A2:MDE-01>A1:AR-12": true,
+    "qualified_identity_distinguishes_A2:MDE-02>A1:AR-12": true,
+    "qualified_join_single_current_A2:MDE-03>A1:DB-07": true,
+    "qualified_identity_distinguishes_A2:MDE-07>A1:AR-12": true
+  },
+  "all_pass": true,
+  "limits": "Receipts and finite operations are verified at their stated source roles. This cannot substitute for the same two independent terminal functions."
+}

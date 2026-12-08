@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-06",
+  "tool": "system1_search_query",
+  "queries": [
+    {
+      "q": "semantic operators optimization LOTUS accuracy guarantees 2026 2025 Palimpzest DocETL query optimization primary paper",
+      "recency": 730
+    },
+    {
+      "q": "site.vldb.org pvldb 2026 semantic query operators LLM accuracy guarantees"
+    },
+    {
+      "q": "Buneman Khanna Tan 2001 why where characterization data provenance pdf"
+    },
+    {
+      "q": "Amsterdamer Deutch Tannen provenance aggregation negation semiring pdf"
+    }
+  ],
+  "branch": "current semantic operators and provenance limits",
+  "purpose": "Check cutoff/version status and positive-algebra limits"
+}

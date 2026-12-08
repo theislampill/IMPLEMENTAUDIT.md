@@ -1,0 +1,187 @@
+{
+  "C04": {
+    "occurrences": {
+      "draft-event": {
+        "content": "same text",
+        "role": "draft"
+      },
+      "approval-event": {
+        "content": "same text",
+        "role": "approved"
+      }
+    }
+  },
+  "C04_results": {
+    "claim": "An exact content projection loses record-role distinctions needed by the declared question. A role-preserving representation restores them on this domain. Lens laws govern information/update behavior but do not create the historical event described by a role value.",
+    "content_only_losses": [
+      [
+        "draft-event",
+        "approval-event"
+      ]
+    ],
+    "content_role_losses": [],
+    "lawful_but_historically_unwarranted_edit": {
+      "before": [
+        "same text",
+        "draft",
+        "note0"
+      ],
+      "formal_after": [
+        "same text",
+        "approved",
+        "note0"
+      ],
+      "new_approval_event_observed": false
+    },
+    "lens_laws": {
+      "get_put": true,
+      "put_get": true,
+      "put_put": true
+    }
+  },
+  "C05_results": {
+    "claim": "Dropping the condition–outcome association creates a spurious model witness. FCA incidence, ontology facts and diagnosis observations derived from that witness inherit the error. Retaining the original two-row relation is a sufficient cheap repair; a dependency theorem needs a warranted dependency, not one favored sample.",
+    "decomposed_mc": [
+      [
+        "method-A",
+        "dry"
+      ],
+      [
+        "method-A",
+        "humid"
+      ]
+    ],
+    "decomposed_mo": [
+      [
+        "method-A",
+        "FAIL"
+      ],
+      [
+        "method-A",
+        "PASS"
+      ]
+    ],
+    "dry_outcome_closure_original": [
+      "PASS"
+    ],
+    "dry_outcome_closure_rejoin": [],
+    "humid_diagnosis_observations_original": [
+      "FAIL"
+    ],
+    "humid_diagnosis_observations_rejoin": [
+      "FAIL",
+      "PASS"
+    ],
+    "humid_pass_original": false,
+    "humid_pass_rejoin": true,
+    "original": [
+      [
+        "method-A",
+        "dry",
+        "PASS"
+      ],
+      [
+        "method-A",
+        "humid",
+        "FAIL"
+      ]
+    ],
+    "rejoin": [
+      [
+        "method-A",
+        "dry",
+        "FAIL"
+      ],
+      [
+        "method-A",
+        "dry",
+        "PASS"
+      ],
+      [
+        "method-A",
+        "humid",
+        "FAIL"
+      ],
+      [
+        "method-A",
+        "humid",
+        "PASS"
+      ]
+    ],
+    "spurious": [
+      [
+        "method-A",
+        "dry",
+        "FAIL"
+      ],
+      [
+        "method-A",
+        "humid",
+        "PASS"
+      ]
+    ]
+  },
+  "C06_results": {
+    "all_local_improvements_strict_at_root": false,
+    "claim": "A cheaper local representation can be either a valid equal-root substitute or an invalid answer-changing substitute. Semantic substitutability is a separate feasibility condition. The max-path plateau remains; no optimizer speed or quality benefit is measured.",
+    "feasible_ids": [
+      "original-tagged",
+      "faster-tagged"
+    ],
+    "plans": [
+      {
+        "id": "original-tagged",
+        "local_latency": 5,
+        "preserves_required_role_answer": true,
+        "root_latency": 11
+      },
+      {
+        "id": "faster-tagged",
+        "local_latency": 4,
+        "preserves_required_role_answer": true,
+        "root_latency": 11
+      },
+      {
+        "id": "faster-untagged",
+        "local_latency": 3,
+        "preserves_required_role_answer": false,
+        "root_latency": 11
+      }
+    ]
+  },
+  "C08_results": {
+    "altered_decoded_approval_answers": {
+      "approval-event": false,
+      "draft-event": true
+    },
+    "altered_decoder": {
+      "0": "approved",
+      "1": "draft"
+    },
+    "claim": "The finite representation still determines the required question mathematically, but a different decoder reverses every approval answer. Determinacy, available interpretation and successful use are separate obligations; no loss theorem follows merely from omitting a field name.",
+    "codes": {
+      "approval-event": 1,
+      "draft-event": 0
+    },
+    "missing_decoder_status": "UNKNOWN; retained codes do not select their historical interpretation",
+    "original_decoded_approval_answers": {
+      "approval-event": true,
+      "draft-event": false
+    },
+    "original_decoder": {
+      "0": "draft",
+      "1": "approved"
+    },
+    "representation_fiber_losses": []
+  },
+  "receipts": [
+    {
+      "path": "studies/information_models/construction-inputs.json",
+      "sha256": "6a5af5dbd583440987f1c7953ace720c2a593c03a4e442b338328523f1e6feec"
+    },
+    {
+      "path": "studies/information_models/construction-results.json",
+      "sha256": "19b6e738500b840c1d12ddd99c5b47cbb50a377a86058e5a68f2608a26e67f50"
+    }
+  ]
+}

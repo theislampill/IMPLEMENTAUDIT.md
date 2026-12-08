@@ -1,0 +1,278 @@
+{
+  "schema": "IMKE-S-root-results-v1",
+  "evidence_class": "AUTHOR_CONSTRUCTED_FINITE_MODELS_NOT_EMPIRICAL_OBSERVATIONS",
+  "withdrawal": {
+    "before": {
+      "active": [
+        "obs_A"
+      ],
+      "compatible": [
+        "A"
+      ],
+      "formal_legal": {
+        "status": "COMPLETE_NONEMPTY",
+        "actions": [
+          "pause",
+          "repair_A"
+        ]
+      },
+      "active_repair": {
+        "status": "COMPLETE_NONEMPTY",
+        "actions": [
+          "repair_A"
+        ]
+      }
+    },
+    "withdrawn": {
+      "active": [],
+      "compatible": [
+        "A",
+        "B"
+      ],
+      "formal_legal": {
+        "status": "COMPLETE_NONEMPTY",
+        "actions": [
+          "pause"
+        ]
+      },
+      "active_repair": {
+        "status": "COMPLETE_EMPTY",
+        "actions": []
+      }
+    },
+    "inconsistent": {
+      "active": [
+        "obs_A",
+        "obs_B"
+      ],
+      "compatible": [],
+      "formal_legal": {
+        "status": "EMPTY_POPULATION_REFUSED",
+        "actions": null
+      },
+      "active_repair": {
+        "status": "EMPTY_POPULATION_REFUSED",
+        "actions": null
+      }
+    },
+    "delete_modeled_B_instead": {
+      "status": "COMPLETE_NONEMPTY",
+      "actions": [
+        "repair_A"
+      ]
+    },
+    "missing_B_menu_control": {
+      "status": "MISSING_MENU",
+      "actions": null,
+      "missing": [
+        "B"
+      ]
+    },
+    "known_empty_B_menu_control": {
+      "status": "COMPLETE_EMPTY",
+      "actions": []
+    }
+  },
+  "inquiry": {
+    "prior_risk": "2",
+    "decision_timing": "Reported risk-plus-query-cost totals use one query followed by a terminal action. They are not optimal adaptive continuation costs. Diagonal then action_class costs2 under these same query costs and remains more expensive than direct action_class1.",
+    "queries": {
+      "action_class": {
+        "cells": {
+          "left": {
+            "worlds": [
+              "w1",
+              "w2"
+            ],
+            "common": {
+              "status": "COMPLETE_NONEMPTY",
+              "actions": [
+                "a"
+              ]
+            }
+          },
+          "right": {
+            "worlds": [
+              "w3",
+              "w4"
+            ],
+            "common": {
+              "status": "COMPLETE_NONEMPTY",
+              "actions": [
+                "b"
+              ]
+            }
+          }
+        },
+        "answer_entropy_bits": 0.4689955935892812,
+        "robust_action_resolved_everywhere": true,
+        "posterior_bayes_risk": "0",
+        "risk_plus_query_cost": "1",
+        "query_cost": "1"
+      },
+      "diagonal": {
+        "cells": {
+          "odd": {
+            "worlds": [
+              "w1",
+              "w3"
+            ],
+            "common": {
+              "status": "COMPLETE_EMPTY",
+              "actions": []
+            }
+          },
+          "even": {
+            "worlds": [
+              "w2",
+              "w4"
+            ],
+            "common": {
+              "status": "COMPLETE_EMPTY",
+              "actions": []
+            }
+          }
+        },
+        "answer_entropy_bits": 1.0,
+        "robust_action_resolved_everywhere": false,
+        "posterior_bayes_risk": "2",
+        "risk_plus_query_cost": "3",
+        "query_cost": "1"
+      },
+      "identity": {
+        "cells": {
+          "w1": {
+            "worlds": [
+              "w1"
+            ],
+            "common": {
+              "status": "COMPLETE_NONEMPTY",
+              "actions": [
+                "a"
+              ]
+            }
+          },
+          "w2": {
+            "worlds": [
+              "w2"
+            ],
+            "common": {
+              "status": "COMPLETE_NONEMPTY",
+              "actions": [
+                "a"
+              ]
+            }
+          },
+          "w3": {
+            "worlds": [
+              "w3"
+            ],
+            "common": {
+              "status": "COMPLETE_NONEMPTY",
+              "actions": [
+                "b"
+              ]
+            }
+          },
+          "w4": {
+            "worlds": [
+              "w4"
+            ],
+            "common": {
+              "status": "COMPLETE_NONEMPTY",
+              "actions": [
+                "b"
+              ]
+            }
+          }
+        },
+        "answer_entropy_bits": 1.4689955935892813,
+        "robust_action_resolved_everywhere": true,
+        "posterior_bayes_risk": "0",
+        "risk_plus_query_cost": "2",
+        "query_cost": "2"
+      }
+    },
+    "direct_table_policy": {
+      "left": "a",
+      "right": "b"
+    },
+    "optimizer_increment_over_table": "NONE_IN_THIS_MODEL"
+  },
+  "continuation": {
+    "current_question_preserved": true,
+    "transitions": {
+      "flip_first": {
+        "successor_representation": {
+          "00": "1",
+          "01": "1",
+          "10": "0",
+          "11": "0"
+        },
+        "decoder_exists": true,
+        "collision_witnesses": []
+      },
+      "copy_second_to_first": {
+        "successor_representation": {
+          "00": "0",
+          "01": "1",
+          "10": "0",
+          "11": "1"
+        },
+        "decoder_exists": false,
+        "collision_witnesses": [
+          [
+            "00",
+            "01"
+          ],
+          [
+            "10",
+            "11"
+          ]
+        ]
+      }
+    },
+    "exhaustive_finite_checks": {
+      "partitions": 15,
+      "question_cases": 240,
+      "factorable_questions": 94,
+      "transition_cases": 3840,
+      "closed_transitions": 1728,
+      "decoder_disagreements": 0,
+      "combined_q_transition_cases": 61440,
+      "closed_and_q_preserving": 11776,
+      "finite_trace_checks": 72960,
+      "finite_trace_disagreements": 0
+    }
+  },
+  "joint_witness": {
+    "pairwise": [
+      [
+        "compact_note"
+      ],
+      [
+        "direct_table"
+      ],
+      [
+        "interactive_view"
+      ]
+    ],
+    "joint": [],
+    "after_supplied_decoder": [
+      "compact_note"
+    ]
+  },
+  "renewal_budget": {
+    "fixed_cost": "28",
+    "per_use_saving": "1",
+    "net_by_horizon": {
+      "1": "-27",
+      "28": "0",
+      "29": "1"
+    },
+    "break_even": "28",
+    "cost_class": "STIPULATED_NOT_MEASURED"
+  },
+  "input_sha256": "b82673d71dfa225a76bec1e86280c1860a772e1be5466a9d9ff6d7652a7c9cab",
+  "script_sha256": "a31839351edd239bece57e153a9d757c3d7240c467df271edd840b3ac1fc140b"
+}

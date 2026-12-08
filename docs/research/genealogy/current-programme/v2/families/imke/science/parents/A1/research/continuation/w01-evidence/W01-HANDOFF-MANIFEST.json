@@ -1,0 +1,96 @@
+{
+  "id": "A1-W01-COAUTHOR-HANDOFF",
+  "date": "2026-12-06",
+  "files": [
+    {
+      "path": "research/integration/DB-CROSS-BLOCKS.json",
+      "bytes": 854933,
+      "sha256": "00a858918e7bfe9b22096ab86688a46c1ee6a69a5d82bb257874d94bbe68989d"
+    },
+    {
+      "path": "research/database/Database-Systems-Research.md",
+      "bytes": 48031,
+      "sha256": "91cd3104ba8bfc6efd469b833495c00c4209cc93d5d7c3afd013932506a4e509"
+    },
+    {
+      "path": "research/database/build_cross_blocks.py",
+      "bytes": 120447,
+      "sha256": "505097d7e12c7ca7569576f800303c53b16bb8bfa028ef7b72438a8aad37186a"
+    },
+    {
+      "path": "research/database/validate_records.py",
+      "bytes": 12449,
+      "sha256": "07fe3eb224a93fa0e7b420630c0f0c626f815d5dc78910a59f57fce780f62f25"
+    },
+    {
+      "path": "research/database/author-corrections.json",
+      "bytes": 11311,
+      "sha256": "b6e78b8ae496b418c0928bbff825f5b268553fbc753face15ccb333a5786d36a"
+    },
+    {
+      "path": "research/database/record-integrity.json",
+      "bytes": 4495,
+      "sha256": "08ef3e3af0282df65ddf93665004b51686662e76560ce1e780084bf7804482f6"
+    },
+    {
+      "path": "research/continuation/build_optimizer_receiving.py",
+      "bytes": 89577,
+      "sha256": "41dcb6561a26200d771971b6482f5cbd66beea4869827d2ef989b154719655d6"
+    },
+    {
+      "path": "research/continuation/OPTIMIZER-RECEIVING.md",
+      "bytes": 58586,
+      "sha256": "59e30acf50c4220182597fc630865d12c8fd027dea8ab82336a5eded3260a5a4"
+    },
+    {
+      "path": "research/continuation/OPTIMIZER-RECEIVING.json",
+      "bytes": 151754,
+      "sha256": "54fbd0f9de1b4cc72930c19c5dcdd407b4cd422e2919f018d0e1640b0413e0fc"
+    },
+    {
+      "path": "research/continuation/W01-RELATION-DISPOSITION.json",
+      "bytes": 578935,
+      "sha256": "ff4999f4e9b7f7236fd9bdee03b54496ffd94e0505a8f15c3268c2f61dbd5bb8"
+    },
+    {
+      "path": "research/continuation/w01-evidence/DB-CROSS-BLOCKS-before-W01.json",
+      "bytes": 767725,
+      "sha256": "c1da5fe7afce56bb1a7f31378321da33886aea4ed4385d1aeed45d628676c78f"
+    },
+    {
+      "path": "research/continuation/w01-evidence/RECEIVED-CLAIM-SNAPSHOTS.json",
+      "bytes": 67965,
+      "sha256": "fc0a4b71ef10a19f2c01d11ecc05778da9ce23b09ff04ebee06077fd90a42dde"
+    },
+    {
+      "path": "research/continuation/w01-evidence/ANALYTICAL-CHECKS.json",
+      "bytes": 813,
+      "sha256": "87322880c2c4aad5e75d50a6a98533544187f63da7f41f11e1d20cfc814b5aa2"
+    },
+    {
+      "path": "research/continuation/w01-evidence/REGENERATION-CHECK.json",
+      "bytes": 3537,
+      "sha256": "e94713d715f9f4662cbbd47c459f5c2597ebe7f8e50256862533ff21a2362f49"
+    },
+    {
+      "path": "research/continuation/w01-evidence/TRACEABILITY-CORRECTION.json",
+      "bytes": 8185,
+      "sha256": "f5bb43bb8c83c456223def73f1f67b6673b1f6992fc5f1f7ec05eb3c70a2b1cd"
+    }
+  ],
+  "validator_status": "PASS",
+  "required_dispositions": 12,
+  "required_material_retained": 12,
+  "w01_semantic_changed_directions": 46,
+  "w02_interface_directions": 64,
+  "actual_union_changed_directions": 106,
+  "changed_storage_blocks": 96,
+  "status_changes": 0,
+  "independent_terminal_judgment": "NOT_SUPPLIED_BY_COAUTHOR",
+  "traceability_correction": {
+    "id": "W01-TRACE-01",
+    "path": "research/continuation/w01-evidence/TRACEABILITY-CORRECTION.json",
+    "status": "PASS",
+    "prior_handoff_manifest_sha256": "ac23d60095475581149568ffae0cbfa8fc075826ab34cd7dbeebd0d7626d8178"
+  }
+}

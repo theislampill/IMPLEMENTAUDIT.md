@@ -1,0 +1,39 @@
+{
+  "evidence_class": "CONSTRUCTED_FINITE_MODEL",
+  "units": "stipulated dimensionless loss units",
+  "worlds": {
+    "W1": {"A": [4,4,4,4,4,4,4,4,4,24], "B": [7,7,7,7,7,7,7,7,7,7]},
+    "W2": {"A": [6,6,6,6,6,6,6,6,6,6], "B": [4,4,4,4,4,4,4,4,4,34]}
+  },
+  "threshold": 12,
+  "penalties": [0,10,20],
+  "reuse": {
+    "fresh_cost": 6,
+    "cache_cost": 1,
+    "version_check_cost": 2,
+    "stale_loss": 50,
+    "check_semantics": "validator_sound=true means an exact iff check with neither false negatives nor false positives, with a stable common snapshot from checking through action; false means the false-negative rate is unspecified",
+    "scenarios": [
+      {"id":"immutable", "change_probability":"0", "validator_sound":true},
+      {"id":"mutable", "change_probability":"1/5", "validator_sound":true},
+      {"id":"frequent_change", "change_probability":"4/5", "validator_sound":true},
+      {"id":"cache_check_tie", "change_probability":"2/45", "validator_sound":true},
+      {"id":"check_fresh_tie", "change_probability":"3/5", "validator_sound":true},
+      {"id":"validator_unsafe", "change_probability":"1/5", "validator_sound":false},
+      {"id":"change_unknown", "change_probability":null, "validator_sound":true}
+    ]
+  },
+  "joint": {
+    "design_suitability":["table","interactive"],
+    "reader_affordance":["table","prose"],
+    "reuse_route":["interactive","prose"],
+    "repaired_reuse_route":["interactive","prose","table"]
+  },
+  "economics": {
+    "creation_cost":40,
+    "maintenance_cost":10,
+    "per_use_saving":2,
+    "uses":[1,10,25,26,100],
+    "saving_sensitivity":[0,1,2,5]
+  }
+}

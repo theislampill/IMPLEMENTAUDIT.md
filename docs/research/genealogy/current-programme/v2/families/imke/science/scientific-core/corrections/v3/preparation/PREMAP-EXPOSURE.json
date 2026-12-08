@@ -1,0 +1,146 @@
+{
+  "agent_role": "fresh NONAUTHOR preparation critic; neither terminal qualification function nor scientific-core author",
+  "started_at_utc": "2026-12-07T06:43:32.331153+00:00",
+  "initial_exposure": "Task instruction and file paths listing only; no current v3 author reasoning read.",
+  "reads": [
+    {
+      "path": "/workspace/scratch/7547a8aa813d/received-qualification-v2/qualification-s-v2/IMKE-S-v2-Focused-Continuation-Order.md",
+      "sha256": "43905b9384def5f7a45c1b8b14c0a0ea22858434cc5fa7dce11709d1f6fdf12f",
+      "read_at_utc": "2026-12-07T06:43:32.331439+00:00",
+      "scope": "entire text"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/received-qualification-v2/qualification-s-v2/first/FIRST-FUNCTION-JUDGMENT.md",
+      "sha256": "a7fda45b59b7e0c7119735e9e003e36175994388695a46d36cbbab26a39389df",
+      "read_at_utc": "2026-12-07T06:43:32.331931+00:00",
+      "scope": "entire text"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/received-qualification-v2/qualification-s-v2/IMKE-S-v2-Focused-Continuation-Order.md",
+      "sha256": "43905b9384def5f7a45c1b8b14c0a0ea22858434cc5fa7dce11709d1f6fdf12f",
+      "read_at_utc": "2026-12-07T06:43:47.475819+00:00",
+      "scope": "entire text; continuation order re-read after previous aggregate output was truncated"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/received-qualification-v2/qualification-s-v2/adversary/IMKE-S-v2-Adversarial-Scientific-Judgment.md",
+      "sha256": "1a3f19b00525a90c90283aa588aa3f49acef755e8ec3b6ba3da37e582d8ce917",
+      "read_at_utc": "2026-12-07T06:43:47.476002+00:00",
+      "scope": "entire text; continuation order re-read after previous aggregate output was truncated"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/received-qualification-v2/qualification-s-v2/first/MATERIAL-FINDING-EVIDENCE.json",
+      "sha256": "7668e43dd5b07933842ad951db14d7aa8ab3eca641ab78d481125d6b5a182bdc",
+      "read_at_utc": "2026-12-07T06:43:53.731012+00:00",
+      "scope": "JSON top-level keys/schema only in this call"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/received-qualification-v2/qualification-s-v2/directional/QF01-RESIDUAL-ASSESSMENT.json",
+      "sha256": "25c3d40d6ebf5f0f681f9e23bd474752edf62a2be74f41e44d8c057e026f76f8",
+      "read_at_utc": "2026-12-07T06:43:53.733065+00:00",
+      "scope": "JSON top-level keys/schema only in this call"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/received-qualification-v2/qualification-s-v2/directional/QF01-AR08-PRODUCER-FRONTIER.json",
+      "sha256": "1c8c1c594d3a07ed5cc03f1afa14565afa9cde769842732b604f372a32848f95",
+      "read_at_utc": "2026-12-07T06:43:53.734700+00:00",
+      "scope": "JSON top-level keys/schema only in this call"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/received-qualification-v2/qualification-s-v2/public-intakes/EDITORIAL-INTAKE-NAVIGATION.json",
+      "sha256": "aa2292f75a2ef9fe839cce511148ca2fd6d055c431be0ef87788568a184e32a1",
+      "read_at_utc": "2026-12-07T06:43:53.734835+00:00",
+      "scope": "JSON top-level keys/schema only in this call"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/received-qualification-v2/qualification-s-v2/first/MATERIAL-FINDING-EVIDENCE.json",
+      "sha256": "7668e43dd5b07933842ad951db14d7aa8ab3eca641ab78d481125d6b5a182bdc",
+      "read_at_utc": "2026-12-07T06:44:01.092783+00:00",
+      "scope": "selected fields: material_cause, native_FCA_partial_discriminator, migration_operand, AR08_source_role_limits, causal_frontier_evidence"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/received-qualification-v2/qualification-s-v2/directional/QF01-RESIDUAL-ASSESSMENT.json",
+      "sha256": "25c3d40d6ebf5f0f681f9e23bd474752edf62a2be74f41e44d8c057e026f76f8",
+      "read_at_utc": "2026-12-07T06:44:01.095402+00:00",
+      "scope": "selected fields: role, central_finding, causal_rule, materiality, nonproducer_boundary, opposite_rule"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/received-qualification-v2/qualification-s-v2/public-intakes/EDITORIAL-INTAKE-NAVIGATION.json",
+      "sha256": "aa2292f75a2ef9fe839cce511148ca2fd6d055c431be0ef87788568a184e32a1",
+      "read_at_utc": "2026-12-07T06:44:01.095574+00:00",
+      "scope": "entire JSON"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/received-qualification-v2/qualification-s-v2/directional/QF01-RESIDUAL-ASSESSMENT.json",
+      "sha256": "25c3d40d6ebf5f0f681f9e23bd474752edf62a2be74f41e44d8c057e026f76f8",
+      "read_at_utc": "2026-12-07T06:44:10.328550+00:00",
+      "scope": "exact_AR08_scope four leads CMP-05,GTS-01,GTS-02,GTS-04 full entries; all six additional_neighbor_checks entries except current_member detail"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v2/proposed-public-edition/parents/A1/research/integration/CANONICAL-CLAIMS.json",
+      "sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "read_at_utc": "2026-12-07T06:44:20.152355+00:00",
+      "scope": "complete selected native records AR-01, AR-06, AR-08, DB-01, DB-07"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v2/proposed-public-edition/parents/A2/data/registry.json",
+      "sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "read_at_utc": "2026-12-07T06:44:20.174778+00:00",
+      "scope": "complete selected native records CMP-05, DIA-P13, FCA-02, GTS-01, GTS-02, GTS-04, MDE-04"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/received-qualification-v2/qualification-s-v2/directional/POST-PRETERMINAL-RECONSIDERATION.md",
+      "sha256": "ccad7f69c74427064ceb73411713b718a64b8889e0a1b432bf0b3d37ef1d5128",
+      "read_at_utc": "2026-12-07T06:44:20.175209+00:00",
+      "scope": "entire text"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v2/proposed-public-edition/parents/A1/research/integration/CANONICAL-CLAIMS.json",
+      "sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "read_at_utc": "2026-12-07T06:44:35.762752+00:00",
+      "scope": "truncation recovery; selected native fields id,title,evolved_statement,constructive_mechanism,mechanism,inputs,outputs,applicability,trigger,nontrigger,cheap_alternative,assumptions,authority_boundary,continuation_receiving,alignment_boundary for AR-08"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v2/proposed-public-edition/parents/A2/data/registry.json",
+      "sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "read_at_utc": "2026-12-07T06:44:35.789701+00:00",
+      "scope": "truncation recovery; selected native fields id,title,evolved_statement,constructive_mechanism,mechanism,inputs,outputs,applicability,trigger,nontrigger,cheap_alternative,assumptions,authority_boundary,continuation_receiving,alignment_boundary for DIA-P13,FCA-02,GTS-01,GTS-02,GTS-04,MDE-04"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v2/proposed-public-edition/parents/A2/experiments/composite_receiving/other_ports/results.json",
+      "sha256": "5c47fd1277f8e9026c75805d595573e64f42ac1c5fc83fd7407a6a507eb862e2",
+      "read_at_utc": "2026-12-07T06:44:46.186879+00:00",
+      "scope": "top-level keys and nested collection schema"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v2/proposed-public-edition/parents/A2/experiments/composite_receiving/graph/results.json",
+      "sha256": "42edae0e0517e6dd527c4bd1dcd46c3ea11ffe24e2a8185a6d1c035bffd991af",
+      "read_at_utc": "2026-12-07T06:44:46.187563+00:00",
+      "scope": "top-level keys and nested collection schema"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v2/scientific-core/corrections/qf01/correct_screening.py",
+      "sha256": "dfc0e62f3f9186eb5d8b4c13e96befb4d7b91d385b294e3fdfb8eb67c8c997dc",
+      "read_at_utc": "2026-12-07T06:44:46.188566+00:00",
+      "scope": "function definitions and target/family/fallback matched code windows"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v2/proposed-public-edition/parents/A2/experiments/composite_receiving/other_ports/results.json",
+      "sha256": "5c47fd1277f8e9026c75805d595573e64f42ac1c5fc83fd7407a6a507eb862e2",
+      "read_at_utc": "2026-12-07T06:44:57.885550+00:00",
+      "scope": "OP01,OP09,OP14 complete; OP02 complete non-table fields, selected table keys/results"
+    }
+  ],
+  "exposure_caveats": [
+    "First aggregate tool output was truncated: underlying complete order/first-judgment files were loaded but visible model exposure was partial; continuation order re-read in full next.",
+    "Path inventories exposed names only, including v3 preparation directory; no v3 author content has been read.",
+    "Implementaudit SKILL.md read for bounded evidence/scope discipline; no child audit skill invoked and no terminal authority assumed.",
+    "Native-record aggregate output was truncated; complete selected fields recovered for AR-08,FCA-02,MDE-04,GTS-01/02/04,DIA-P13. Full DB-01,DB-07,AR-01,AR-06 and CMP-05 records were visible in prior output. POST-PRETERMINAL-RECONSIDERATION.md visible in full."
+  ],
+  "map_fixed_at_utc": "2026-12-07T06:46:00.140587+00:00",
+  "v3_author_reasoning_read_before_fixing": false,
+  "additional_exposure_detail": {
+    "path_inventory_calls": "File names only from rg; some inventories truncated. No content read from work-v3 outside preparation.",
+    "directional_schema_preview": "Initial 1200-character representations of first exact_AR08_scope entry (CMP-02), first additional_neighbor_checks entry and preserved_controls; later relevant lead entries read explicitly.",
+    "non_source_instructions": "Parent role/scope assignment and implementaudit SKILL.md, version 0.4.0; no child auditing skill or lifecycle authority invoked."
+  }
+}

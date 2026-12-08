@@ -1,0 +1,3464 @@
+{
+  "kind": "A1_AUTHOR_SCIENTIFIC_DISPOSITION_NOT_D_QUALIFICATION",
+  "finding": "W01/A1-F01 causal reach",
+  "predecessor_file_sha256": "2981776fedcac212e9987d1fe3d8c45db71336c67084c1e8091dcebb4b167055",
+  "four_promotions": [
+    {
+      "source_id": "CI-01",
+      "target_id": "DB-16",
+      "old_block": {
+        "id": "BLOCK-CI-052",
+        "source_ids": [
+          "CI-01"
+        ],
+        "target_ids": [
+          "DB-15",
+          "DB-16"
+        ],
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+        "relation_type": "BOUNDED_NEGATIVE",
+        "source_contribution": "Source mechanism examined at its stated bearer and output; no direct useful contribution identified for the listed receiver predicates in this declared configuration.",
+        "target_receiving_operation": "Target operations and input ports are as defined in the named canonical records.",
+        "activation": "Current declared finite workflow/profile, not every conceivable extension.",
+        "independent_premises": "No absence claim outside this scope; reconsider if the named missing interface is added.",
+        "failure_or_boundary": "A selected list alone is too generic for these specific predicates; adding ancestry/combination data or an explicit optimizer model would reopen the relevant cell.",
+        "rationale": "The declared selection supplies item IDs and qualitative supportive/adverse candidates, not identified shared event roots or an evidence-combination question. It also supplies no substitutable subplan metrics or dominance definition.",
+        "evidence_refs": [
+          "CI-01",
+          "DB-06",
+          "DB-15",
+          "DB-16"
+        ],
+        "assessment": "Explicit author negative screening; external challenge still pending."
+      },
+      "new_block": {
+        "id": "BLOCK-CI-052-DB16",
+        "source_ids": [
+          "CI-01"
+        ],
+        "target_ids": [
+          "DB-16"
+        ],
+        "status": "MATERIAL_RELATION",
+        "relation_type": "CONCRETE_SEMANTIC_SUBSTITUTION_CONSTRAINT",
+        "source_contribution": "Fixed qualified-output set for the same corpus, order, task and k.",
+        "target_receiving_operation": "Let Pqual return take-k(filter-A(sort-r(C))) and Pcut filter-A(take-k(sort-r(C))). Under the recorded k=2 humid input their outputs are {r3,r4} and empty. DB-16's semantic-substitutability check therefore rejects Pcut as an equivalent replacement for that output obligation. Prefill returns {r3,r4} and remains eligible at this feasibility stage. The corrected k=0 operators both return empty.",
+        "activation": "An actual DB-16 candidate replacement is proposed for exactly this declared CI output obligation, input/version and interpretation. This construction supplies the map; generic mention of cost alone does not activate it.",
+        "independent_premises": "Plan enumeration, costs/quality, aggregation, dominance, external truth and all remaining optimizer premises stay independent. A semantic restriction is a useful partial input without a whole-target proof.",
+        "failure_or_boundary": "Known-item direct read can bypass this portfolio obligation for a different sufficient question; unknown applicability makes equivalence unresolved. No latency/dominance follows.",
+        "rationale": "The source-specific object changes a named substitution assessment; the v1 demand for whole-target metrics was not needed for this partial semantic constraint.",
+        "evidence_refs": [
+          "CI-01",
+          "DB-16"
+        ],
+        "assessment": "A1 v2 author causal-reach correction; bounded conditional construction, not deployment evidence or terminal qualification.",
+        "continuation_evidence": [
+          "research/continuation/CI-FORMAL-RECEIVING.md",
+          "research/continuation/CI-RELATION-CORRECTIONS.json"
+        ]
+      },
+      "old_status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+      "new_status": "MATERIAL_RELATION"
+    },
+    {
+      "source_id": "CI-02",
+      "target_id": "DB-16",
+      "old_block": {
+        "id": "BLOCK-CI-062",
+        "source_ids": [
+          "CI-02"
+        ],
+        "target_ids": [
+          "DB-15",
+          "DB-16"
+        ],
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+        "relation_type": "BOUNDED_NEGATIVE",
+        "source_contribution": "Source mechanism examined at its stated bearer and output; no direct useful contribution identified for the listed receiver predicates in this declared configuration.",
+        "target_receiving_operation": "Target operations and input ports are as defined in the named canonical records.",
+        "activation": "Current declared finite workflow/profile, not every conceivable extension.",
+        "independent_premises": "No absence claim outside this scope; reconsider if the named missing interface is added.",
+        "failure_or_boundary": "Extending the question family to evidence dependence or adding a parallel cost model would reopen the corresponding cell; information determination alone is not that additional object.",
+        "rationale": "The declared method-choice/identity handoff does not supply an event-ancestry/combination question, and payload size/receiving success supplies no max-path aggregation or strict dominance model.",
+        "evidence_refs": [
+          "CI-02",
+          "DB-06",
+          "DB-15",
+          "DB-16"
+        ],
+        "assessment": "Explicit author negative screening; external challenge still pending."
+      },
+      "new_block": {
+        "id": "BLOCK-CI-062-DB16",
+        "source_ids": [
+          "CI-02"
+        ],
+        "target_ids": [
+          "DB-16"
+        ],
+        "status": "MATERIAL_RELATION",
+        "relation_type": "CONCRETE_SEMANTIC_SUBSTITUTION_CONSTRAINT",
+        "source_contribution": "Question-relative collision/determination assessment for named projection and history domain.",
+        "target_receiving_operation": "For Q=humid_outcome and H={h1,h2,h3}, the summary projection has equal retained values but answers UNKNOWN/PASS/FAIL; replacing full preservation plus a decoder with summary-only preservation cannot preserve Q on H. DB-16 rejects that semantic substitution. The scoped test projection is injective on H and preserves all three tested questions; its feasibility still needs an actual decoder/route for receiving. Method identity alone can use the summary.",
+        "activation": "An actual DB-16 candidate replacement is proposed for exactly this declared CI output obligation, input/version and interpretation. This construction supplies the map; generic mention of cost alone does not activate it.",
+        "independent_premises": "Plan enumeration, costs/quality, aggregation, dominance, external truth and all remaining optimizer premises stay independent. A semantic restriction is a useful partial input without a whole-target proof.",
+        "failure_or_boundary": "A full source or a short sufficient projection is an independent cheap alternative. No claim that omitted authorship necessarily loses finite-domain determinacy, no efficient-decoder proof and no optimizer metric is supplied.",
+        "rationale": "The source-specific object changes a named substitution assessment; the v1 demand for whole-target metrics was not needed for this partial semantic constraint.",
+        "evidence_refs": [
+          "CI-02",
+          "DB-16"
+        ],
+        "assessment": "A1 v2 author causal-reach correction; bounded conditional construction, not deployment evidence or terminal qualification.",
+        "continuation_evidence": [
+          "research/continuation/CI-FORMAL-RECEIVING.md",
+          "research/continuation/CI-RELATION-CORRECTIONS.json"
+        ]
+      },
+      "old_status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+      "new_status": "MATERIAL_RELATION"
+    },
+    {
+      "source_id": "CI-03",
+      "target_id": "DB-16",
+      "old_block": {
+        "id": "BLOCK-CI-073",
+        "source_ids": [
+          "CI-03"
+        ],
+        "target_ids": [
+          "DB-16"
+        ],
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+        "relation_type": "BOUNDED_NEGATIVE",
+        "source_contribution": "Source mechanism examined at its stated bearer and output; no direct useful contribution identified for the listed receiver predicates in this declared configuration.",
+        "target_receiving_operation": "Target operations and input ports are as defined in the named canonical records.",
+        "activation": "Current declared finite workflow/profile, not every conceivable extension.",
+        "independent_premises": "No absence claim outside this scope; reconsider if the named missing interface is added.",
+        "failure_or_boundary": "A later explicit critical-path latency model could activate the relation; no end-to-end latency benefit is claimed here.",
+        "rationale": "Selective recomputation decisions and counts specify no substitutable subplans, metric aggregation or dominance comparison for DB-16.",
+        "evidence_refs": [
+          "CI-03",
+          "DB-06",
+          "DB-15",
+          "DB-16"
+        ],
+        "assessment": "Explicit author negative screening; external challenge still pending."
+      },
+      "new_block": {
+        "id": "BLOCK-CI-073",
+        "source_ids": [
+          "CI-03"
+        ],
+        "target_ids": [
+          "DB-16"
+        ],
+        "status": "MATERIAL_RELATION",
+        "relation_type": "CONCRETE_SEMANTIC_SUBSTITUTION_CONSTRAINT",
+        "source_contribution": "The declared answer-value equivalence obligation and observed update-specific result.",
+        "target_receiving_operation": "Use plans Pfresh=full query after edit and Pold=reuse baseline {B}. For recorded edit e2, Pfresh returns {B,C}; for e3 it returns empty. CI-03 supplies these changed-answer operands, so DB-16 rejects Pold as an answer-preserving substitution in those contexts. A query-specific triggered recomputation remains a candidate on the nine tested single edits; this says nothing about support-equivalence or arbitrary sequences.",
+        "activation": "An actual DB-16 candidate replacement is proposed for exactly this declared CI output obligation, input/version and interpretation. This construction supplies the map; generic mention of cost alone does not activate it.",
+        "independent_premises": "Plan enumeration, costs/quality, aggregation, dominance, external truth and all remaining optimizer premises stay independent. A semantic restriction is a useful partial input without a whole-target proof.",
+        "failure_or_boundary": "Full recomputation is already sufficient and may be cheapest. Equal values do not certify equal support, and recomputation counts supply no critical-path speed theorem.",
+        "rationale": "The source-specific object changes a named substitution assessment; the v1 demand for whole-target metrics was not needed for this partial semantic constraint.",
+        "evidence_refs": [
+          "CI-03",
+          "DB-16"
+        ],
+        "assessment": "A1 v2 author causal-reach correction; bounded conditional construction, not deployment evidence or terminal qualification.",
+        "continuation_evidence": [
+          "research/continuation/CI-FORMAL-RECEIVING.md",
+          "research/continuation/CI-RELATION-CORRECTIONS.json"
+        ]
+      },
+      "old_status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+      "new_status": "MATERIAL_RELATION"
+    },
+    {
+      "source_id": "CI-04",
+      "target_id": "DB-16",
+      "old_block": {
+        "id": "BLOCK-CI-083",
+        "source_ids": [
+          "CI-04"
+        ],
+        "target_ids": [
+          "DB-16"
+        ],
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+        "relation_type": "BOUNDED_NEGATIVE",
+        "source_contribution": "Source mechanism examined at its stated bearer and output; no direct useful contribution identified for the listed receiver predicates in this declared configuration.",
+        "target_receiving_operation": "Target operations and input ports are as defined in the named canonical records.",
+        "activation": "Current declared finite workflow/profile, not every conceivable extension.",
+        "independent_premises": "No absence claim outside this scope; reconsider if the named missing interface is added.",
+        "failure_or_boundary": "An explicitly modeled description-pipeline optimizer could supply that additional interface; generic references to cost do not.",
+        "rationale": "Attribution and description feedback contain no declared max/min/saturated metric-composition objective or Pareto plan comparison.",
+        "evidence_refs": [
+          "CI-04",
+          "DB-03",
+          "DB-06",
+          "DB-16"
+        ],
+        "assessment": "Explicit author negative screening; external challenge still pending."
+      },
+      "new_block": {
+        "id": "BLOCK-CI-083",
+        "source_ids": [
+          "CI-04"
+        ],
+        "target_ids": [
+          "DB-16"
+        ],
+        "status": "MATERIAL_RELATION",
+        "relation_type": "CONCRETE_SEMANTIC_SUBSTITUTION_CONSTRAINT",
+        "source_contribution": "Attributed description tuples and their explicit shared derivation root.",
+        "target_receiving_operation": "In the declared analytical description object, d1 and d2 both derive from root r. Let Q return (description_id, root_id, revision_role). Pkeep retains (d1,r,original-description) and (d2,r,revision); Pflat erases root/revision and treats d2 as a separate original source. These outputs differ for Q, so DB-16 rejects Pflat as an attribution-preserving substitution. A pointer-only short note retaining r and the revision relation is a sufficient competing plan.",
+        "activation": "An actual DB-16 candidate replacement is proposed for exactly this declared CI output obligation, input/version and interpretation. This construction supplies the map; generic mention of cost alone does not activate it.",
+        "independent_premises": "Plan enumeration, costs/quality, aggregation, dominance, external truth and all remaining optimizer premises stay independent. A semantic restriction is a useful partial input without a whole-target proof.",
+        "failure_or_boundary": "Attribution is not external truth or a probability model. If the root is unknown, equivalence/independence remains unknown; no statement about description-pipeline runtime or general optimizer correctness follows.",
+        "rationale": "The source-specific object changes a named substitution assessment; the v1 demand for whole-target metrics was not needed for this partial semantic constraint.",
+        "evidence_refs": [
+          "CI-04",
+          "DB-16"
+        ],
+        "assessment": "A1 v2 author causal-reach correction; bounded conditional construction, not deployment evidence or terminal qualification.",
+        "continuation_evidence": [
+          "research/continuation/CI-FORMAL-RECEIVING.md",
+          "research/continuation/CI-RELATION-CORRECTIONS.json"
+        ]
+      },
+      "old_status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+      "new_status": "MATERIAL_RELATION"
+    }
+  ],
+  "eight_operator_qualifications": [
+    {
+      "source_id": "DB-10",
+      "target_id": "CI-01",
+      "old_block": {
+        "id": "BLOCK-CI-004",
+        "source_ids": [
+          "DB-09",
+          "DB-10",
+          "DB-15"
+        ],
+        "target_ids": [
+          "CI-01"
+        ],
+        "status": "MATERIAL_RELATION",
+        "relation_type": "DERIVATION_BOUNDARY",
+        "source_contribution": "Typed provenance, operator-domain limits and shared-root dependence qualify what selected evidence explains and how repeated support is counted.",
+        "target_receiving_operation": "Retain explanation scope and distinguish additional items from independent support.",
+        "activation": "Selection or its downstream evidence portfolio uses derived, aggregated or duplicate material.",
+        "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+        "failure_or_boundary": "Selection does not itself supply complete provenance or probability calibration.",
+        "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+        "evidence_refs": [
+          "CI-01",
+          "DB-09",
+          "DB-10",
+          "DB-15"
+        ],
+        "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+      },
+      "new_block": {
+        "id": "BLOCK-CI-004-DB10",
+        "source_ids": [
+          "DB-10"
+        ],
+        "target_ids": [
+          "CI-01"
+        ],
+        "status": "MATERIAL_RELATION",
+        "relation_type": "DERIVATION_BOUNDARY",
+        "source_contribution": "The CI-01 view contains applicability filtering, order and take-k.",
+        "target_receiving_operation": "The CI-01 view contains applicability filtering, order and take-k. DB-10 classifies top-k/selection-order dependence outside positive unordered relational-algebra provenance alone. A selected r3/r4 list may retain source IDs, but it is not a certificate of all excluded candidates or future rank changes. The receiver limits explanation accordingly; direct display of the full finite list is an adequate alternative.",
+        "activation": "The exact ordered, negative, aggregate or free-text derivation/receiving question named in this contract is present; a merely topically related record is not enough.",
+        "independent_premises": "Source correctness, complete operator semantics, an annotation extension where needed, external truth and measured usefulness remain independent.",
+        "failure_or_boundary": "A value-only or simple identity question can make richer annotation unnecessary. Unsupported operator scope yields a qualified explanation or UNKNOWN, not a fabricated proof.",
+        "rationale": "The exact operator, output object and receiving consequence are specified without requiring DB-10 to prove the entire CI workflow or the CI workflow to supply a new annotation algebra.",
+        "evidence_refs": [
+          "DB-10",
+          "CI-01"
+        ],
+        "assessment": "A1 v2 author causal-reach qualification; original material status retained.",
+        "continuation_evidence": [
+          "research/continuation/CI-FORMAL-RECEIVING.md"
+        ]
+      },
+      "status": "MATERIAL_RELATION_RETAINED_WITH_OPERATOR_MAP"
+    },
+    {
+      "source_id": "DB-10",
+      "target_id": "CI-02",
+      "old_block": {
+        "id": "BLOCK-CI-017",
+        "source_ids": [
+          "DB-09",
+          "DB-10",
+          "DB-15"
+        ],
+        "target_ids": [
+          "CI-02"
+        ],
+        "status": "MATERIAL_RELATION",
+        "relation_type": "EXPLANATION_AND_SHARED_SUPPORT",
+        "source_contribution": "Provenance types, aggregation boundaries and shared derivation distinguish recoverable answer values from recoverable grounds and independent support.",
+        "target_receiving_operation": "Include the source/basis distinctions required by the actual question family.",
+        "activation": "The task asks why, from where, or with what evidence weight an answer follows.",
+        "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+        "failure_or_boundary": "If the task is only which method was tried, these richer distinctions may be unnecessary.",
+        "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+        "evidence_refs": [
+          "CI-02",
+          "DB-09",
+          "DB-10",
+          "DB-15"
+        ],
+        "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+      },
+      "new_block": {
+        "id": "BLOCK-CI-017-DB10",
+        "source_ids": [
+          "DB-10"
+        ],
+        "target_ids": [
+          "CI-02"
+        ],
+        "status": "MATERIAL_RELATION",
+        "relation_type": "EXPLANATION_AND_SHARED_SUPPORT",
+        "source_contribution": "Use the named SUM query on the enlarged illustrative pair of input lists [3,7] and [4,6], each yielding10.",
+        "target_receiving_operation": "Use the named SUM query on the enlarged illustrative pair of input lists [3,7] and [4,6], each yielding10. CI-02 retains only the total10 when its question is the value; the stronger question asks which input values contributed. DB-10 qualifies the SUM annotation: the equal total alone cannot certify those distinct grounds, and positive witness tokens require an explicitly applicable aggregate construction. Retaining the tiny input list is sufficient; method identity or total-only receiving does not need that richer explanation. This analytical pair does not replace the original three-history projection fixture.",
+        "activation": "The exact ordered, negative, aggregate or free-text derivation/receiving question named in this contract is present; a merely topically related record is not enough.",
+        "independent_premises": "Source correctness, complete operator semantics, an annotation extension where needed, external truth and measured usefulness remain independent.",
+        "failure_or_boundary": "A value-only or simple identity question can make richer annotation unnecessary. Unsupported operator scope yields a qualified explanation or UNKNOWN, not a fabricated proof.",
+        "rationale": "The exact operator, output object and receiving consequence are specified without requiring DB-10 to prove the entire CI workflow or the CI workflow to supply a new annotation algebra.",
+        "evidence_refs": [
+          "DB-10",
+          "CI-02"
+        ],
+        "assessment": "A1 v2 author causal-reach qualification; original material status retained.",
+        "continuation_evidence": [
+          "research/continuation/CI-FORMAL-RECEIVING.md"
+        ]
+      },
+      "status": "MATERIAL_RELATION_RETAINED_WITH_OPERATOR_MAP"
+    },
+    {
+      "source_id": "DB-10",
+      "target_id": "CI-03",
+      "old_block": {
+        "id": "BLOCK-CI-029",
+        "source_ids": [
+          "DB-09",
+          "DB-10",
+          "DB-12",
+          "DB-15"
+        ],
+        "target_ids": [
+          "CI-03"
+        ],
+        "status": "MATERIAL_RELATION",
+        "relation_type": "DEPENDENCY_AND_SUPPORT_MODEL",
+        "source_contribution": "Typed provenance, operator extensions, complete maintenance semantics and dependence distinguish output witnesses from update-sensitive grounds.",
+        "target_receiving_operation": "Screen edits, preserve support changes and avoid counting duplicate derived warrants as fresh confirmation.",
+        "activation": "The query uses joins, negation, aggregation or shared source events.",
+        "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+        "failure_or_boundary": "Positive witnesses alone miss future insertions; changing support can matter despite an equal displayed result.",
+        "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+        "evidence_refs": [
+          "CI-03",
+          "DB-09",
+          "DB-10",
+          "DB-12",
+          "DB-15"
+        ],
+        "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+      },
+      "new_block": {
+        "id": "BLOCK-CI-029-DB10",
+        "source_ids": [
+          "DB-10"
+        ],
+        "target_ids": [
+          "CI-03"
+        ],
+        "status": "MATERIAL_RELATION",
+        "relation_type": "DEPENDENCY_AND_SUPPORT_MODEL",
+        "source_contribution": "The actual qualifying-method query includes NOT EXISTS withdrawal.",
+        "target_receiving_operation": "The actual qualifying-method query includes NOT EXISTS withdrawal. DB-10 identifies negation as the reason old positive witnesses omit the possible new blocker e3. CI-03 then treats withdrawal insertion as a dependency rather than accepting positive-witness-only reuse. The existing full-query control remains sufficient; an extended provenance algebra is not implemented.",
+        "activation": "The exact ordered, negative, aggregate or free-text derivation/receiving question named in this contract is present; a merely topically related record is not enough.",
+        "independent_premises": "Source correctness, complete operator semantics, an annotation extension where needed, external truth and measured usefulness remain independent.",
+        "failure_or_boundary": "A value-only or simple identity question can make richer annotation unnecessary. Unsupported operator scope yields a qualified explanation or UNKNOWN, not a fabricated proof.",
+        "rationale": "The exact operator, output object and receiving consequence are specified without requiring DB-10 to prove the entire CI workflow or the CI workflow to supply a new annotation algebra.",
+        "evidence_refs": [
+          "DB-10",
+          "CI-03"
+        ],
+        "assessment": "A1 v2 author causal-reach qualification; original material status retained.",
+        "continuation_evidence": [
+          "research/continuation/CI-FORMAL-RECEIVING.md"
+        ]
+      },
+      "status": "MATERIAL_RELATION_RETAINED_WITH_OPERATOR_MAP"
+    },
+    {
+      "source_id": "DB-10",
+      "target_id": "CI-04",
+      "old_block": {
+        "id": "BLOCK-CI-040",
+        "source_ids": [
+          "DB-09",
+          "DB-10",
+          "DB-15"
+        ],
+        "target_ids": [
+          "CI-04"
+        ],
+        "status": "MATERIAL_RELATION",
+        "relation_type": "DERIVATIONAL_SCOPE_AND_DEPENDENCE",
+        "source_contribution": "Provenance types, aggregation boundaries and shared events identify what a generated/derived description owes to its inputs.",
+        "target_receiving_operation": "Prevent reindexing or summarizing the same assertion from becoming independent confirmation.",
+        "activation": "Generated/aggregated or copied descriptions are reused.",
+        "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+        "failure_or_boundary": "Algebra for numeric aggregates cannot be assumed to describe natural-language summarization.",
+        "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+        "evidence_refs": [
+          "CI-04",
+          "DB-09",
+          "DB-10",
+          "DB-15"
+        ],
+        "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+      },
+      "new_block": {
+        "id": "BLOCK-CI-040-DB10",
+        "source_ids": [
+          "DB-10"
+        ],
+        "target_ids": [
+          "CI-04"
+        ],
+        "status": "MATERIAL_RELATION",
+        "relation_type": "DERIVATIONAL_SCOPE_AND_DEPENDENCE",
+        "source_contribution": "A proposed description produced by free-text summarization is not a positive relational query whose annotation polynomial follows from DB-10's formal domain.",
+        "target_receiving_operation": "A proposed description produced by free-text summarization is not a positive relational query whose annotation polynomial follows from DB-10's formal domain. CI-04 retains declared source roots/process attribution but labels stronger semantic contribution/independence claims unestablished. A verbatim attributed pointer avoids the unsupported algebra transfer; attribution still does not certify truth.",
+        "activation": "The exact ordered, negative, aggregate or free-text derivation/receiving question named in this contract is present; a merely topically related record is not enough.",
+        "independent_premises": "Source correctness, complete operator semantics, an annotation extension where needed, external truth and measured usefulness remain independent.",
+        "failure_or_boundary": "A value-only or simple identity question can make richer annotation unnecessary. Unsupported operator scope yields a qualified explanation or UNKNOWN, not a fabricated proof.",
+        "rationale": "The exact operator, output object and receiving consequence are specified without requiring DB-10 to prove the entire CI workflow or the CI workflow to supply a new annotation algebra.",
+        "evidence_refs": [
+          "DB-10",
+          "CI-04"
+        ],
+        "assessment": "A1 v2 author causal-reach qualification; original material status retained.",
+        "continuation_evidence": [
+          "research/continuation/CI-FORMAL-RECEIVING.md"
+        ]
+      },
+      "status": "MATERIAL_RELATION_RETAINED_WITH_OPERATOR_MAP"
+    },
+    {
+      "source_id": "CI-01",
+      "target_id": "DB-10",
+      "old_block": {
+        "id": "BLOCK-CI-050",
+        "source_ids": [
+          "CI-01"
+        ],
+        "target_ids": [
+          "DB-09",
+          "DB-10",
+          "DB-12"
+        ],
+        "status": "MATERIAL_RELATION",
+        "relation_type": "DERIVED_SELECTION_OBJECT",
+        "source_contribution": "The selection algorithm and resulting qualified set identify a derivation whose operator domain and updates need analysis.",
+        "target_receiving_operation": "Choose explanation scope, nonmonotone/top-k treatment and maintenance dependencies for this view.",
+        "activation": "Selection is stored/explained or reused after changes.",
+        "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+        "failure_or_boundary": "CI-01 does not supply complete annotation algebra or update coverage.",
+        "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+        "evidence_refs": [
+          "CI-01",
+          "DB-09",
+          "DB-10",
+          "DB-12"
+        ],
+        "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+      },
+      "new_block": {
+        "id": "BLOCK-CI-050-DB10",
+        "source_ids": [
+          "CI-01"
+        ],
+        "target_ids": [
+          "DB-10"
+        ],
+        "status": "MATERIAL_RELATION",
+        "relation_type": "DERIVED_SELECTION_OBJECT",
+        "source_contribution": "CI-01 supplies the concrete expression take-k(filter-A(sort-r(C))) and its r3/r4 output.",
+        "target_receiving_operation": "CI-01 supplies the concrete expression take-k(filter-A(sort-r(C))) and its r3/r4 output. DB-10 uses that ordered truncation expression, not just the IDs, to classify which annotation claims positive unordered provenance cannot certify. No full explanation of a ranking score, excluded candidate or unknown applicability is supplied.",
+        "activation": "The exact ordered, negative, aggregate or free-text derivation/receiving question named in this contract is present; a merely topically related record is not enough.",
+        "independent_premises": "Source correctness, complete operator semantics, an annotation extension where needed, external truth and measured usefulness remain independent.",
+        "failure_or_boundary": "A value-only or simple identity question can make richer annotation unnecessary. Unsupported operator scope yields a qualified explanation or UNKNOWN, not a fabricated proof.",
+        "rationale": "The exact operator, output object and receiving consequence are specified without requiring DB-10 to prove the entire CI workflow or the CI workflow to supply a new annotation algebra.",
+        "evidence_refs": [
+          "CI-01",
+          "DB-10"
+        ],
+        "assessment": "A1 v2 author causal-reach qualification; original material status retained.",
+        "continuation_evidence": [
+          "research/continuation/CI-FORMAL-RECEIVING.md"
+        ]
+      },
+      "status": "MATERIAL_RELATION_RETAINED_WITH_OPERATOR_MAP"
+    },
+    {
+      "source_id": "CI-02",
+      "target_id": "DB-10",
+      "old_block": {
+        "id": "BLOCK-CI-060",
+        "source_ids": [
+          "CI-02"
+        ],
+        "target_ids": [
+          "DB-02",
+          "DB-05",
+          "DB-07",
+          "DB-09",
+          "DB-10"
+        ],
+        "status": "MATERIAL_RELATION",
+        "relation_type": "RECEIVING_BOUNDARY_AND_NEEDED_EXPLANATION",
+        "source_contribution": "Correct reconstruction, unresolved histories, contextual scope and source-basis questions are separated.",
+        "target_receiving_operation": "Keep decoded answers distinct from truth, support and appropriately scoped query guarantees.",
+        "activation": "The target answer is interpreted by a later receiver.",
+        "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+        "failure_or_boundary": "Preserving a conclusion alone need not preserve why it followed or which operators were valid.",
+        "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+        "evidence_refs": [
+          "CI-02",
+          "DB-02",
+          "DB-05",
+          "DB-07",
+          "DB-09",
+          "DB-10"
+        ],
+        "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+      },
+      "new_block": {
+        "id": "BLOCK-CI-060-DB10",
+        "source_ids": [
+          "CI-02"
+        ],
+        "target_ids": [
+          "DB-10"
+        ],
+        "status": "MATERIAL_RELATION",
+        "relation_type": "RECEIVING_BOUNDARY_AND_NEEDED_EXPLANATION",
+        "source_contribution": "CI-02 supplies the exact question family {SUM value, input contributions} over the enlarged illustrative pair [3,7] and [4,6].",
+        "target_receiving_operation": "CI-02 supplies the exact question family {SUM value, input contributions} over the enlarged illustrative pair [3,7] and [4,6]. Projection to total10 preserves SUM but loses which contribution list produced it. DB-10 receives that SUM operator and support-preservation target and withholds a grounds-preservation certificate from total-only storage. Keeping the two input values is a sufficient cheap alternative; total-only or method-identity tasks need no extra support representation. The original three-history scoped projection remains injective and is not altered by this separate analytical interface example.",
+        "activation": "The exact ordered, negative, aggregate or free-text derivation/receiving question named in this contract is present; a merely topically related record is not enough.",
+        "independent_premises": "Source correctness, complete operator semantics, an annotation extension where needed, external truth and measured usefulness remain independent.",
+        "failure_or_boundary": "A value-only or simple identity question can make richer annotation unnecessary. Unsupported operator scope yields a qualified explanation or UNKNOWN, not a fabricated proof.",
+        "rationale": "The exact operator, output object and receiving consequence are specified without requiring DB-10 to prove the entire CI workflow or the CI workflow to supply a new annotation algebra.",
+        "evidence_refs": [
+          "CI-02",
+          "DB-10"
+        ],
+        "assessment": "A1 v2 author causal-reach qualification; original material status retained.",
+        "continuation_evidence": [
+          "research/continuation/CI-FORMAL-RECEIVING.md"
+        ]
+      },
+      "status": "MATERIAL_RELATION_RETAINED_WITH_OPERATOR_MAP"
+    },
+    {
+      "source_id": "CI-03",
+      "target_id": "DB-10",
+      "old_block": {
+        "id": "BLOCK-CI-071",
+        "source_ids": [
+          "CI-03"
+        ],
+        "target_ids": [
+          "DB-09",
+          "DB-10",
+          "DB-12"
+        ],
+        "status": "MATERIAL_RELATION",
+        "relation_type": "VALUE_VERSUS_SUPPORT_OBLIGATION",
+        "source_contribution": "The workflow specifies when query value, provenance grounds and nonmonotone dependencies require different checks.",
+        "target_receiving_operation": "Choose the explanation/equivalence target and maintain it under supported operators.",
+        "activation": "The receiver needs value and/or evidential support.",
+        "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+        "failure_or_boundary": "Executed nine-edit oracle agreement concerns answer values only; it does not certify full support equivalence.",
+        "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+        "evidence_refs": [
+          "CI-03",
+          "DB-09",
+          "DB-10",
+          "DB-12"
+        ],
+        "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+      },
+      "new_block": {
+        "id": "BLOCK-CI-071-DB10",
+        "source_ids": [
+          "CI-03"
+        ],
+        "target_ids": [
+          "DB-10"
+        ],
+        "status": "MATERIAL_RELATION",
+        "relation_type": "VALUE_VERSUS_SUPPORT_OBLIGATION",
+        "source_contribution": "CI-03 supplies a declared value-versus-support equivalence target and the withdrawal anti-join query.",
+        "target_receiving_operation": "CI-03 supplies a declared value-versus-support equivalence target and the withdrawal anti-join query. DB-10 restricts a claimed annotation proof to the supported operator class; the nine-edit value match cannot discharge support equality. A separate support-aware recomputation or scoped UNKNOWN is required for that stronger target, while full value recomputation remains a cheap valid control.",
+        "activation": "The exact ordered, negative, aggregate or free-text derivation/receiving question named in this contract is present; a merely topically related record is not enough.",
+        "independent_premises": "Source correctness, complete operator semantics, an annotation extension where needed, external truth and measured usefulness remain independent.",
+        "failure_or_boundary": "A value-only or simple identity question can make richer annotation unnecessary. Unsupported operator scope yields a qualified explanation or UNKNOWN, not a fabricated proof.",
+        "rationale": "The exact operator, output object and receiving consequence are specified without requiring DB-10 to prove the entire CI workflow or the CI workflow to supply a new annotation algebra.",
+        "evidence_refs": [
+          "CI-03",
+          "DB-10"
+        ],
+        "assessment": "A1 v2 author causal-reach qualification; original material status retained.",
+        "continuation_evidence": [
+          "research/continuation/CI-FORMAL-RECEIVING.md"
+        ]
+      },
+      "status": "MATERIAL_RELATION_RETAINED_WITH_OPERATOR_MAP"
+    },
+    {
+      "source_id": "CI-04",
+      "target_id": "DB-10",
+      "old_block": {
+        "id": "BLOCK-CI-081",
+        "source_ids": [
+          "CI-04"
+        ],
+        "target_ids": [
+          "DB-09",
+          "DB-10",
+          "DB-12",
+          "DB-15"
+        ],
+        "status": "MATERIAL_RELATION",
+        "relation_type": "DERIVED_DESCRIPTION_DEPENDENCE",
+        "source_contribution": "Reindexing, summarizing and revising a description creates a dependency path, not independent confirmation.",
+        "target_receiving_operation": "Choose provenance/operator scope and invalidate affected derived access routes.",
+        "activation": "A later answer cites a descendant description.",
+        "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+        "failure_or_boundary": "No probability calibration or general natural-language provenance algebra is supplied.",
+        "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+        "evidence_refs": [
+          "CI-04",
+          "DB-09",
+          "DB-10",
+          "DB-12",
+          "DB-15"
+        ],
+        "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+      },
+      "new_block": {
+        "id": "BLOCK-CI-081-DB10",
+        "source_ids": [
+          "CI-04"
+        ],
+        "target_ids": [
+          "DB-10"
+        ],
+        "status": "MATERIAL_RELATION",
+        "relation_type": "DERIVED_DESCRIPTION_DEPENDENCE",
+        "source_contribution": "CI-04 identifies a specific free-text derived description and links it to original r through a recorded transformation event.",
+        "target_receiving_operation": "CI-04 identifies a specific free-text derived description and links it to original r through a recorded transformation event. DB-10 receives the operator identity and withholds an algebraic provenance claim unavailable for that transformation. Retained provenance is an attributed process route, not a certified summary semantics or independence probability. A short source pointer is sufficient when no derived assertion is needed.",
+        "activation": "The exact ordered, negative, aggregate or free-text derivation/receiving question named in this contract is present; a merely topically related record is not enough.",
+        "independent_premises": "Source correctness, complete operator semantics, an annotation extension where needed, external truth and measured usefulness remain independent.",
+        "failure_or_boundary": "A value-only or simple identity question can make richer annotation unnecessary. Unsupported operator scope yields a qualified explanation or UNKNOWN, not a fabricated proof.",
+        "rationale": "The exact operator, output object and receiving consequence are specified without requiring DB-10 to prove the entire CI workflow or the CI workflow to supply a new annotation algebra.",
+        "evidence_refs": [
+          "CI-04",
+          "DB-10"
+        ],
+        "assessment": "A1 v2 author causal-reach qualification; original material status retained.",
+        "continuation_evidence": [
+          "research/continuation/CI-FORMAL-RECEIVING.md"
+        ]
+      },
+      "status": "MATERIAL_RELATION_RETAINED_WITH_OPERATOR_MAP"
+    }
+  ],
+  "reverse_directions_retained": [
+    "DB-16→CI-01",
+    "DB-16→CI-02",
+    "DB-16→CI-03",
+    "DB-16→CI-04"
+  ],
+  "stop_boundary": "Formal receiver families DB16 semantic substitutability/epistemic scope and DB10 operator-domain qualification were traced because the actual missing-map and whole-target error can act there. No evidence-based cause connects this defect to unrelated logical/query/archival/IR contracts. New specific evidence reopens that boundary; counts/density do not.",
+  "original_blocks": [
+    {
+      "id": "BLOCK-CI-001",
+      "source_ids": [
+        "DB-01",
+        "DB-03",
+        "DB-04",
+        "DB-08"
+      ],
+      "target_ids": [
+        "CI-01"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "REPRESENTATION_AND_OPERATOR_CONDITIONS",
+      "source_contribution": "Identity, declared query semantics, lossless reconstruction conditions and migration limits make the item/context fields interpretable.",
+      "target_receiving_operation": "Evaluate the selection predicate and distinguish filter/truncate orders over the intended items.",
+      "activation": "A stored, decomposed or migrated candidate representation is used.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "These laws do not establish that context was recorded correctly; a direct original may suffice.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-01",
+        "DB-01",
+        "DB-03",
+        "DB-04",
+        "DB-08"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-002",
+      "source_ids": [
+        "DB-02",
+        "DB-05",
+        "DB-11"
+      ],
+      "target_ids": [
+        "CI-01"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "EVIDENCE_AND_UNKNOWN_BOUNDARY",
+      "source_contribution": "Constraint truth limits, incomplete-information semantics and conflict policies separate applicable, inapplicable and unknown candidates.",
+      "target_receiving_operation": "Qualify candidate use without turning structural validity, missing data or merged agreement into truth.",
+      "activation": "Context is missing, disputed or internally validated.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "A complete Boolean applicability predicate remains an independent premise of the equality theorem.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-01",
+        "DB-02",
+        "DB-05",
+        "DB-11"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-003",
+      "source_ids": [
+        "DB-06",
+        "DB-07",
+        "DB-12"
+      ],
+      "target_ids": [
+        "CI-01"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "STATE_CONTEXT_AND_REFRESH",
+      "source_contribution": "Coherent read scope, context joins and change-sensitive dependencies identify which candidate/context state is being selected.",
+      "target_receiving_operation": "Align rank and applicability to one declared state; reopen after material changes.",
+      "activation": "Candidate/context data change or multiple read contexts could be combined.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "A snapshot is not present-world truth; no transaction machinery is required for the immutable toy corpus.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-01",
+        "DB-06",
+        "DB-07",
+        "DB-12"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-004",
+      "source_ids": [
+        "DB-09",
+        "DB-10",
+        "DB-15"
+      ],
+      "target_ids": [
+        "CI-01"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "DERIVATION_BOUNDARY",
+      "source_contribution": "Typed provenance, operator-domain limits and shared-root dependence qualify what selected evidence explains and how repeated support is counted.",
+      "target_receiving_operation": "Retain explanation scope and distinguish additional items from independent support.",
+      "activation": "Selection or its downstream evidence portfolio uses derived, aggregated or duplicate material.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "Selection does not itself supply complete provenance or probability calibration.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-01",
+        "DB-09",
+        "DB-10",
+        "DB-15"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-005",
+      "source_ids": [
+        "DB-13",
+        "DB-14"
+      ],
+      "target_ids": [
+        "CI-01"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "COST_AND_REFERENCE_QUALIFICATION",
+      "source_contribution": "Full-cost comparison and semantic-operator reference limits qualify expensive ranking or automated context extraction.",
+      "target_receiving_operation": "Compare direct lookup/refill with richer selection and assess final-use quality separately.",
+      "activation": "An optimizer or learned/LLM selection component is proposed.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "Finite metadata-check counts and reference accuracy do not prove net task benefit.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-01",
+        "DB-13",
+        "DB-14"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-006",
+      "source_ids": [
+        "DB-16"
+      ],
+      "target_ids": [
+        "CI-01"
+      ],
+      "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+      "relation_type": "BOUNDED_NEGATIVE",
+      "source_contribution": "Source mechanism examined at its stated bearer and output; no direct useful contribution identified for the listed receiver predicates in this declared configuration.",
+      "target_receiving_operation": "Target operations and input ports are as defined in the named canonical records.",
+      "activation": "Current declared finite workflow/profile, not every conceivable extension.",
+      "independent_premises": "No absence claim outside this scope; reconsider if the named missing interface is added.",
+      "failure_or_boundary": "A future parallel plan-cost profile could activate DB-16; ordinary cost uncertainty is already supplied by DB-13 and must not be mislabeled as the specific theorem.",
+      "rationale": "The published max-path strict-Pareto counterexample supplies no ordering, applicability or evidence input for the fixed-ranking selection predicate. No max-path metric aggregation is declared here.",
+      "evidence_refs": [
+        "CI-01",
+        "DB-16"
+      ],
+      "assessment": "Explicit author negative screening; external challenge still pending."
+    },
+    {
+      "id": "BLOCK-CI-007",
+      "source_ids": [
+        "IR-01",
+        "IR-02",
+        "IR-03",
+        "IR-08"
+      ],
+      "target_ids": [
+        "CI-01"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "NEED_AND_CANDIDATE_FORMATION",
+      "source_contribution": "Contextual need, representation/ranking, query revision and temporal applicability supply the question, candidate ordering and condition interpretation.",
+      "target_receiving_operation": "Generate and qualify a candidate sequence before its finite budget is exhausted.",
+      "activation": "Discovery or reformulation is needed.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "Changing the query/need changes the comparison; additional vocabulary is additional information.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-01",
+        "IR-01",
+        "IR-02",
+        "IR-03",
+        "IR-08"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-008",
+      "source_ids": [
+        "IR-04",
+        "IR-05",
+        "IR-10"
+      ],
+      "target_ids": [
+        "CI-01"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "PORTFOLIO_AND_COVERAGE",
+      "source_contribution": "Marginal contribution, judgment/corpus coverage and targeted counterevidence identify what supportive/adverse items matter and what omissions remain.",
+      "target_receiving_operation": "Select useful complementary evidence and label the coverage ceiling.",
+      "activation": "More than a known single item matters.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "Diversification cannot recover an absent candidate; adverse-looking text is not automatically valid evidence.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-01",
+        "IR-04",
+        "IR-05",
+        "IR-10"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-009",
+      "source_ids": [
+        "IR-06",
+        "IR-07",
+        "IR-09"
+      ],
+      "target_ids": [
+        "CI-01"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "RECEIVING_AND_STOPPING",
+      "source_contribution": "Task outcome, actual evidence use and scoped stopping distinguish an available qualified set from a justified action.",
+      "target_receiving_operation": "Assess the consumer and stop/refine after adequate or bounded unknown evidence.",
+      "activation": "A selected set is used to answer a task.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "Formal filter/refill equality can PASS while task sufficiency is UNKNOWN.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-01",
+        "IR-06",
+        "IR-07",
+        "IR-09"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-010",
+      "source_ids": [
+        "AR-01",
+        "AR-02",
+        "AR-04",
+        "AR-08"
+      ],
+      "target_ids": [
+        "CI-01"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "RECORD_CONTEXT_AND_STATUS",
+      "source_contribution": "Record roles, distinct quality assessments, attributed description and historical/current separation provide or qualify the meaning of conditions.",
+      "target_receiving_operation": "Assess whether a precedent bears on the present task.",
+      "activation": "Candidates are records or descriptions of earlier activity.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "Authenticity or a recent description date does not establish present applicability.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "AR-01",
+        "AR-02",
+        "AR-04",
+        "AR-08",
+        "CI-01"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-011",
+      "source_ids": [
+        "AR-03",
+        "AR-11"
+      ],
+      "target_ids": [
+        "CI-01"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "CORPUS_OMISSION_BOUNDARY",
+      "source_contribution": "Appraisal and situated representation make selection/description omissions visible.",
+      "target_receiving_operation": "Bound claims about what the searched candidate corpus covers.",
+      "activation": "The corpus is a selected documentary population.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "The complete finite corpus in the probe does not establish complete external evidence or community representation.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "AR-03",
+        "AR-11",
+        "CI-01"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-012",
+      "source_ids": [
+        "AR-05",
+        "AR-06",
+        "AR-07",
+        "AR-09"
+      ],
+      "target_ids": [
+        "CI-01"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "CONTEXT_AVAILABILITY_AND_FIDELITY",
+      "source_contribution": "Early capture, representation dependencies, transformation fidelity and question-relative compaction can preserve the condition fields needed by selection.",
+      "target_receiving_operation": "Recover applicable context from the actual received form.",
+      "activation": "Context is captured, summarized, transformed or received by a new reader.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "A readable summary may omit the decisive condition; recovery must be assessed for this objective.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "AR-05",
+        "AR-06",
+        "AR-07",
+        "AR-09",
+        "CI-01"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-013",
+      "source_ids": [
+        "AR-10",
+        "AR-12"
+      ],
+      "target_ids": [
+        "CI-01"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "ACCESS_AND_SUBJECT_IDENTIFICATION",
+      "source_contribution": "Stewardship can maintain access to needed context; dynamic-record identity fixes the state and rules of a candidate source.",
+      "target_receiving_operation": "Obtain the declared candidate/context input and distinguish the historical result subject.",
+      "activation": "External references or dynamic sources supply candidate context.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "A responsibility map is not evidence of successful access; repeating query text alone does not fix the source state.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "AR-10",
+        "AR-12",
+        "CI-01"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-014",
+      "source_ids": [
+        "DB-01",
+        "DB-03",
+        "DB-04",
+        "DB-08"
+      ],
+      "target_ids": [
+        "CI-02"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "DISTINCTION_AND_RECONSTRUCTION",
+      "source_contribution": "Representation choices, dependency-based losslessness, query denotation and migration mappings identify which answer distinctions survive.",
+      "target_receiving_operation": "Test the projection against the declared question family and available reconstruction route.",
+      "activation": "A compact, decomposed or transformed representation replaces a fuller source.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "Information determination does not imply an efficient decoder or all-future-question adequacy.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-02",
+        "DB-01",
+        "DB-03",
+        "DB-04",
+        "DB-08"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-015",
+      "source_ids": [
+        "DB-02",
+        "DB-05",
+        "DB-11"
+      ],
+      "target_ids": [
+        "CI-02"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "ADEQUACY_AND_UNCERTAINTY",
+      "source_contribution": "Internal validity limits, possible-world reasoning and mapping/conflict policies separate decoded assertions from justified external facts.",
+      "target_receiving_operation": "Preserve UNKNOWN and distinguish different admissible histories or sources.",
+      "activation": "A package is incomplete, conflicting or only internally checked.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "Correct abstention can be a successful receiver outcome while a substantive choice remains undetermined.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-02",
+        "DB-02",
+        "DB-05",
+        "DB-11"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-016",
+      "source_ids": [
+        "DB-06",
+        "DB-07",
+        "DB-12"
+      ],
+      "target_ids": [
+        "CI-02"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "COHERENT_HANDOFF_AND_REOPENING",
+      "source_contribution": "Snapshot/context distinctions and update dependencies qualify the state represented and when the old packet must be reconsidered.",
+      "target_receiving_operation": "Receive one coherent historical subject and reopen for changed state, scope or need.",
+      "activation": "The underlying source or intended question changes.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "This does not guarantee capture of unobserved changes or future availability.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-02",
+        "DB-06",
+        "DB-07",
+        "DB-12"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-017",
+      "source_ids": [
+        "DB-09",
+        "DB-10",
+        "DB-15"
+      ],
+      "target_ids": [
+        "CI-02"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "EXPLANATION_AND_SHARED_SUPPORT",
+      "source_contribution": "Provenance types, aggregation boundaries and shared derivation distinguish recoverable answer values from recoverable grounds and independent support.",
+      "target_receiving_operation": "Include the source/basis distinctions required by the actual question family.",
+      "activation": "The task asks why, from where, or with what evidence weight an answer follows.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "If the task is only which method was tried, these richer distinctions may be unnecessary.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-02",
+        "DB-09",
+        "DB-10",
+        "DB-15"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-018",
+      "source_ids": [
+        "DB-13",
+        "DB-14"
+      ],
+      "target_ids": [
+        "CI-02"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "RECEIVING_COST_AND_PIPELINE_EVIDENCE",
+      "source_contribution": "Full-cost accounting and end-to-end semantic-pipeline assessment constrain claims that compression or model decoding improves useful action.",
+      "target_receiving_operation": "Evaluate the actual receiver and compare adequate simpler packets.",
+      "activation": "A model or costly transformation supplies the handoff.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "Lower bytes or a good intermediate metric does not establish total savings or population efficacy.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-02",
+        "DB-13",
+        "DB-14"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-019",
+      "source_ids": [
+        "DB-16"
+      ],
+      "target_ids": [
+        "CI-02"
+      ],
+      "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+      "relation_type": "BOUNDED_NEGATIVE",
+      "source_contribution": "Source mechanism examined at its stated bearer and output; no direct useful contribution identified for the listed receiver predicates in this declared configuration.",
+      "target_receiving_operation": "Target operations and input ports are as defined in the named canonical records.",
+      "activation": "Current declared finite workflow/profile, not every conceivable extension.",
+      "independent_premises": "No absence claim outside this scope; reconsider if the named missing interface is added.",
+      "failure_or_boundary": "A later parallel receiving-latency optimizer could create a material relation; do not infer that optimizer from generic references to cost.",
+      "rationale": "No max-path metric composition or strict Pareto predicate occurs in the declared handoff criterion. The theorem does not determine information preservation or decoder success.",
+      "evidence_refs": [
+        "CI-02",
+        "DB-16"
+      ],
+      "assessment": "Explicit author negative screening; external challenge still pending."
+    },
+    {
+      "id": "BLOCK-CI-020",
+      "source_ids": [
+        "IR-01",
+        "IR-03",
+        "IR-08",
+        "IR-10"
+      ],
+      "target_ids": [
+        "CI-02"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "RECEIVING_QUESTION_DEFINITION",
+      "source_contribution": "Need, revision, context and discriminating alternatives identify the questions and conditions a handoff should preserve.",
+      "target_receiving_operation": "Specify or revise F and recognize a newly material missing distinction.",
+      "activation": "The receiving question is exploratory or changes.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "The original query is not automatically a complete future question family.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-02",
+        "IR-01",
+        "IR-03",
+        "IR-08",
+        "IR-10"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-021",
+      "source_ids": [
+        "IR-02",
+        "IR-04",
+        "IR-05"
+      ],
+      "target_ids": [
+        "CI-02"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "ACCESS_ROUTE_AND_SELECTION_LIMITS",
+      "source_contribution": "Candidate access methods, marginal selection and coverage limits qualify which evidence enters or can be reopened from the packet.",
+      "target_receiving_operation": "Select compact evidence and expose inaccessible or unjudged alternatives.",
+      "activation": "The receiver must locate a source or the handoff selects from a corpus.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "A search index and a judgment pool are not proofs that all admissible histories were enumerated.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-02",
+        "IR-02",
+        "IR-04",
+        "IR-05"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-022",
+      "source_ids": [
+        "IR-06",
+        "IR-07",
+        "IR-09"
+      ],
+      "target_ids": [
+        "CI-02"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "ACTUAL_USE_AND_SCOPED_SUCCESS",
+      "source_contribution": "Task-endpoint assessment, faithful use and stopping supply the receiver rubric and distinguish recovery from mere presence.",
+      "target_receiving_operation": "Judge action/abstention and determine whether more information is needed.",
+      "activation": "A cold receiver has the declared package.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "One successful fresh-context response is not a generalized capability or cost claim.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-02",
+        "IR-06",
+        "IR-07",
+        "IR-09"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-023",
+      "source_ids": [
+        "AR-01",
+        "AR-02",
+        "AR-04",
+        "AR-08"
+      ],
+      "target_ids": [
+        "CI-02"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "MEANING_AND_HISTORICAL_STATUS",
+      "source_contribution": "Identity, quality distinctions, description attribution and historical/current status identify which context belongs to the record and which claims it supports.",
+      "target_receiving_operation": "Preserve the appropriate original and later interpretive assertions.",
+      "activation": "A record is repurposed as a handoff.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "Keeping an authentic mistaken observation does not make its content correct.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "AR-01",
+        "AR-02",
+        "AR-04",
+        "AR-08",
+        "CI-02"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-024",
+      "source_ids": [
+        "AR-03",
+        "AR-05",
+        "AR-09",
+        "AR-11"
+      ],
+      "target_ids": [
+        "CI-02"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "APPRAISAL_AND_FUTURE_USE_LIMITS",
+      "source_contribution": "Appraisal, early capture, question-relative compaction and situated perspectives justify choices while exposing omitted possibilities.",
+      "target_receiving_operation": "Choose retained distinctions with an explicit receiving scope and reopening conditions.",
+      "activation": "Context could be irreversibly lost or different receivers ask different questions.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "Unknown future needs prevent a universal smallest sufficient packet; no consultation or deletion is authorized.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "AR-03",
+        "AR-05",
+        "AR-09",
+        "AR-11",
+        "CI-02"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-025",
+      "source_ids": [
+        "AR-06",
+        "AR-07",
+        "AR-10",
+        "AR-12"
+      ],
+      "target_ids": [
+        "CI-02"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "INTERPRETATION_AND_ACCESS_ROUTE",
+      "source_contribution": "Community/objective dependencies, transformation fidelity, stewardship and dynamic-state identity make a reconstruction route assessable.",
+      "target_receiving_operation": "Determine whether this receiver can actually interpret or reopen the relevant subject.",
+      "activation": "New reader, transformed object, external reference or dynamic source.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "An abstract decoder or a stable-looking URL is insufficient without actual accessible dependencies.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "AR-06",
+        "AR-07",
+        "AR-10",
+        "AR-12",
+        "CI-02"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-026",
+      "source_ids": [
+        "DB-01",
+        "DB-03",
+        "DB-04",
+        "DB-08"
+      ],
+      "target_ids": [
+        "CI-03"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "QUERY_AND_INTERPRETATION_IDENTITY",
+      "source_contribution": "Representation, dependency laws, denotation and migration mappings identify the function whose result is maintained.",
+      "target_receiving_operation": "Define what changes can alter value or meaning and which equivalence the receiver needs.",
+      "activation": "The source schema, query or representation can change.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "A mapping that preserves values need not preserve origin or historical query answers.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-03",
+        "DB-01",
+        "DB-03",
+        "DB-04",
+        "DB-08"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-027",
+      "source_ids": [
+        "DB-02",
+        "DB-05",
+        "DB-11"
+      ],
+      "target_ids": [
+        "CI-03"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "NONMONOTONE_AND_CONFLICT_BOUNDARIES",
+      "source_contribution": "Constraint/evidence separation, completeness semantics and integration policies identify withdrawals, missingness and policy changes that matter.",
+      "target_receiving_operation": "Avoid reusing a positive answer after an unobserved blocker or changed mapping/repair policy.",
+      "activation": "The maintained decision uses absence, conflicts or external evidence.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "Internal consistency alone is not current warrant.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-03",
+        "DB-02",
+        "DB-05",
+        "DB-11"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-028",
+      "source_ids": [
+        "DB-06",
+        "DB-07"
+      ],
+      "target_ids": [
+        "CI-03"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "STATE_AND_CONTEXT_ALIGNMENT",
+      "source_contribution": "Read/commit scope and temporal/context joins identify coherent old/new subjects.",
+      "target_receiving_operation": "Align the view, interpretation and base version before comparing.",
+      "activation": "Multiple states or time roles are involved.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "Snapshot correctness does not establish application invariants or factual currency.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-03",
+        "DB-06",
+        "DB-07"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-029",
+      "source_ids": [
+        "DB-09",
+        "DB-10",
+        "DB-12",
+        "DB-15"
+      ],
+      "target_ids": [
+        "CI-03"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "DEPENDENCY_AND_SUPPORT_MODEL",
+      "source_contribution": "Typed provenance, operator extensions, complete maintenance semantics and dependence distinguish output witnesses from update-sensitive grounds.",
+      "target_receiving_operation": "Screen edits, preserve support changes and avoid counting duplicate derived warrants as fresh confirmation.",
+      "activation": "The query uses joins, negation, aggregation or shared source events.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "Positive witnesses alone miss future insertions; changing support can matter despite an equal displayed result.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-03",
+        "DB-09",
+        "DB-10",
+        "DB-12",
+        "DB-15"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-030",
+      "source_ids": [
+        "DB-13",
+        "DB-14"
+      ],
+      "target_ids": [
+        "CI-03"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "COST_AND_REFERENCE_VERSION",
+      "source_contribution": "Full-cost plans and semantic-reference validation identify whether selective reuse is worthwhile and when model/prompt/reference changes require assessment.",
+      "target_receiving_operation": "Compare complete recomputation and renewed pipeline evaluation.",
+      "activation": "Repeated work or learned operators motivate reuse.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "The nine-edit result tests value equality only and does not measure net total cost.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-03",
+        "DB-13",
+        "DB-14"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-031",
+      "source_ids": [
+        "DB-16"
+      ],
+      "target_ids": [
+        "CI-03"
+      ],
+      "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+      "relation_type": "BOUNDED_NEGATIVE",
+      "source_contribution": "Source mechanism examined at its stated bearer and output; no direct useful contribution identified for the listed receiver predicates in this declared configuration.",
+      "target_receiving_operation": "Target operations and input ports are as defined in the named canonical records.",
+      "activation": "Current declared finite workflow/profile, not every conceivable extension.",
+      "independent_premises": "No absence claim outside this scope; reconsider if the named missing interface is added.",
+      "failure_or_boundary": "If a future system claims reduced critical-path latency from fewer local recomputations, DB-16 becomes relevant; that stronger cost model is not present now.",
+      "rationale": "The actual reuse discriminator counts recomputations and declares no max-path objective. Its equality test is unrelated to strict Pareto sensitivity.",
+      "evidence_refs": [
+        "CI-03",
+        "DB-16"
+      ],
+      "assessment": "Explicit author negative screening; external challenge still pending."
+    },
+    {
+      "id": "BLOCK-CI-032",
+      "source_ids": [
+        "IR-01",
+        "IR-02",
+        "IR-03",
+        "IR-08",
+        "IR-10"
+      ],
+      "target_ids": [
+        "CI-03"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "NEW_NEED_AND_DISCOVERY_TRIGGER",
+      "source_contribution": "Changed need, representation, query formulation, applicability or material alternative can make old evidence selection inadequate.",
+      "target_receiving_operation": "Reopen the question or selected evidence even when old source bytes remain unchanged.",
+      "activation": "New inquiry or new material evidence changes the receiving task.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "These triggers do not prove that all changes have been observed.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-03",
+        "IR-01",
+        "IR-02",
+        "IR-03",
+        "IR-08",
+        "IR-10"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-033",
+      "source_ids": [
+        "IR-04",
+        "IR-05",
+        "IR-06",
+        "IR-07",
+        "IR-09"
+      ],
+      "target_ids": [
+        "CI-03"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "PORTFOLIO_EVALUATION_AND_REUSE_LIMIT",
+      "source_contribution": "Portfolio composition, label coverage, task outcome, actual use and scoped stopping define what must be rechecked and when cheap rereading suffices.",
+      "target_receiving_operation": "Reassess value, evidence or outcome at the actual receiver boundary.",
+      "activation": "A changed evidence set or rubric affects the decision.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "Ranking equality and value equality need not preserve support or task success.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-03",
+        "IR-04",
+        "IR-05",
+        "IR-06",
+        "IR-07",
+        "IR-09"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-034",
+      "source_ids": [
+        "AR-01",
+        "AR-02",
+        "AR-04",
+        "AR-08"
+      ],
+      "target_ids": [
+        "CI-03"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "RECORD_AND_ASSESSMENT_REVISION",
+      "source_contribution": "Corrected identity, new authenticity/reliability doubts, revised description and supersession are distinct change events.",
+      "target_receiving_operation": "Reconsider affected interpretations while retaining the earlier historical account.",
+      "activation": "New evidence changes a record assessment or current-use condition.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "A correction need not overwrite or invalidate the historical occurrence of the earlier assertion.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "AR-01",
+        "AR-02",
+        "AR-04",
+        "AR-08",
+        "CI-03"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-035",
+      "source_ids": [
+        "AR-03",
+        "AR-05",
+        "AR-11"
+      ],
+      "target_ids": [
+        "CI-03"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "APPRAISAL_CAPTURE_AND_REPRESENTATION_CHANGE",
+      "source_contribution": "Selection changes, capture failures and newly attributed context can alter the evidential population.",
+      "target_receiving_operation": "Include those change classes in the receiving scope or disclose that they are not observed.",
+      "activation": "The maintained answer depends on the affected collection/context.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "Do not demand universal event logging or infer new community facts from a generic change rule.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "AR-03",
+        "AR-05",
+        "AR-11",
+        "CI-03"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-036",
+      "source_ids": [
+        "AR-06",
+        "AR-07",
+        "AR-09",
+        "AR-10",
+        "AR-12"
+      ],
+      "target_ids": [
+        "CI-03"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "INTERPRETATION_AND_AVAILABILITY_DEPENDENCIES",
+      "source_contribution": "Units/schema/software, transformation effects, question family, external stewardship and dynamic-state rules can change the warranted reuse.",
+      "target_receiving_operation": "Invalidate or reopen the specific dependency whose change matters.",
+      "activation": "A named interpretation or access dependency changes.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "A record’s unchanged bytes do not establish unchanged meaning, access or receiving adequacy.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "AR-06",
+        "AR-07",
+        "AR-09",
+        "AR-10",
+        "AR-12",
+        "CI-03"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-037",
+      "source_ids": [
+        "DB-01",
+        "DB-03",
+        "DB-04",
+        "DB-08"
+      ],
+      "target_ids": [
+        "CI-04"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "LAYER_AND_REPRESENTATION_IDENTITY",
+      "source_contribution": "Keys/roles, reconstruction conditions, query semantics and migration mappings keep original content, descriptions and revisions distinguishable.",
+      "target_receiving_operation": "Represent a corrected term/assertion without silently merging records or losing prior meaning.",
+      "activation": "Description data are reorganized, queried or migrated.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "A valid data model does not decide whether the proposed correction is true.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-04",
+        "DB-01",
+        "DB-03",
+        "DB-04",
+        "DB-08"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-038",
+      "source_ids": [
+        "DB-02",
+        "DB-05",
+        "DB-11"
+      ],
+      "target_ids": [
+        "CI-04"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "VALIDITY_UNKNOWN_AND_CONFLICT",
+      "source_contribution": "Constraint/evidence separation, incomplete-information semantics and explicit conflict policies prevent valid-looking agreement from laundering disputed descriptions.",
+      "target_receiving_operation": "Keep a correction qualified, contested or unknown as its evidence requires.",
+      "activation": "Descriptions conflict or evidence is absent.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "A repair policy is not an archival authority hierarchy.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-04",
+        "DB-02",
+        "DB-05",
+        "DB-11"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-039",
+      "source_ids": [
+        "DB-06",
+        "DB-07",
+        "DB-12"
+      ],
+      "target_ids": [
+        "CI-04"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "REVISION_STATE_AND_PROPAGATION",
+      "source_contribution": "Version/snapshot distinctions, time/context roles and maintenance dependencies identify which description was indexed and what changes next.",
+      "target_receiving_operation": "Publish/receive a coherent revision and refresh affected finding routes.",
+      "activation": "A description/index is updated.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "No specific concurrent storage system or failure-recovery design is required for a brief local note.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-04",
+        "DB-06",
+        "DB-07",
+        "DB-12"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-040",
+      "source_ids": [
+        "DB-09",
+        "DB-10",
+        "DB-15"
+      ],
+      "target_ids": [
+        "CI-04"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "DERIVATIONAL_SCOPE_AND_DEPENDENCE",
+      "source_contribution": "Provenance types, aggregation boundaries and shared events identify what a generated/derived description owes to its inputs.",
+      "target_receiving_operation": "Prevent reindexing or summarizing the same assertion from becoming independent confirmation.",
+      "activation": "Generated/aggregated or copied descriptions are reused.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "Algebra for numeric aggregates cannot be assumed to describe natural-language summarization.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-04",
+        "DB-09",
+        "DB-10",
+        "DB-15"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-041",
+      "source_ids": [
+        "DB-13",
+        "DB-14"
+      ],
+      "target_ids": [
+        "CI-04"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "TOTAL_COST_AND_GENERATION_VALIDATION",
+      "source_contribution": "Full-cost comparison and reference/pipeline limits qualify automated description or feedback mechanisms.",
+      "target_receiving_operation": "Assess whether a small correction or generation pipeline improves a declared task.",
+      "activation": "Automation is proposed or descriptive quality is measured.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "Perceived usefulness, reference agreement and factual reliability remain different endpoints.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-04",
+        "DB-13",
+        "DB-14"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-042",
+      "source_ids": [
+        "DB-16"
+      ],
+      "target_ids": [
+        "CI-04"
+      ],
+      "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+      "relation_type": "BOUNDED_NEGATIVE",
+      "source_contribution": "Source mechanism examined at its stated bearer and output; no direct useful contribution identified for the listed receiver predicates in this declared configuration.",
+      "target_receiving_operation": "Target operations and input ports are as defined in the named canonical records.",
+      "activation": "Current declared finite workflow/profile, not every conceivable extension.",
+      "independent_premises": "No absence claim outside this scope; reconsider if the named missing interface is added.",
+      "failure_or_boundary": "If a parallel description pipeline is later optimized with that model, reassess; generic caution about local scores is not the exact theorem.",
+      "rationale": "Description attribution and shared-source dependence contain no max-path cost model or strict-Pareto claim. No direct contribution of that specific counterexample is established here.",
+      "evidence_refs": [
+        "CI-04",
+        "DB-16"
+      ],
+      "assessment": "Explicit author negative screening; external challenge still pending."
+    },
+    {
+      "id": "BLOCK-CI-043",
+      "source_ids": [
+        "IR-01",
+        "IR-02",
+        "IR-03",
+        "IR-08",
+        "IR-10"
+      ],
+      "target_ids": [
+        "CI-04"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "DISCOVERY_AND_QUESTION_FEEDBACK",
+      "source_contribution": "Need, representational vocabulary, reformulation, context and targeted inquiry can expose a useful new term, relation or condition.",
+      "target_receiving_operation": "Propose an attributed descriptive improvement or revised question.",
+      "activation": "A search reveals a material mismatch or evidence gap.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "Supplied synonyms and new source facts must be counted as added information, not unexplained procedural gain.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-04",
+        "IR-01",
+        "IR-02",
+        "IR-03",
+        "IR-08",
+        "IR-10"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-044",
+      "source_ids": [
+        "IR-04",
+        "IR-05",
+        "IR-06",
+        "IR-07",
+        "IR-09"
+      ],
+      "target_ids": [
+        "CI-04"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "MARGINAL_VALUE_AND_EVALUATION_GUARDS",
+      "source_contribution": "Complementarity, coverage, task effects, faithful use and stopping constrain which feedback is worth retaining and whether it helped.",
+      "target_receiving_operation": "Check evidence basis and avoid endless self-reinforcing revisions.",
+      "activation": "A proposed change is used for later discovery or answer formation.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "A click/rank/positive rating is not independent verification; new labels can make evaluation endogenous.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-04",
+        "IR-04",
+        "IR-05",
+        "IR-06",
+        "IR-07",
+        "IR-09"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-045",
+      "source_ids": [
+        "AR-01",
+        "AR-02",
+        "AR-04",
+        "AR-08"
+      ],
+      "target_ids": [
+        "CI-04"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "ATTRIBUTED_RECORD_DESCRIPTION",
+      "source_contribution": "Record identity, separate quality judgments, description provenance and historical/current distinction retain source versus interpretation.",
+      "target_receiving_operation": "Add an alternate description or correction without rewriting history.",
+      "activation": "A later assertion describes an earlier record.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "Transparent origin alone does not establish correctness or current authority.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "AR-01",
+        "AR-02",
+        "AR-04",
+        "AR-08",
+        "CI-04"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-046",
+      "source_ids": [
+        "AR-03",
+        "AR-05",
+        "AR-11"
+      ],
+      "target_ids": [
+        "CI-04"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "APPRAISAL_AND_CONTEXTUAL_FEEDBACK",
+      "source_contribution": "Selection rationale, early context capture and attributed perspectives identify why a missed or contested context matters.",
+      "target_receiving_operation": "Preserve a material supplement and its uncertainty; reconsider future capture.",
+      "activation": "A known omission or new attributed context changes possible use.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "No universal consultation, complete representation or preserve-everything rule follows.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "AR-03",
+        "AR-05",
+        "AR-11",
+        "CI-04"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-047",
+      "source_ids": [
+        "AR-06",
+        "AR-07",
+        "AR-09",
+        "AR-10",
+        "AR-12"
+      ],
+      "target_ids": [
+        "CI-04"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "RECEIVING_ROUTE_AND_TRANSFORMATION",
+      "source_contribution": "Interpretation dependencies, transformation fidelity, compactness limits, stewardship and dynamic subject identity constrain usable descriptions.",
+      "target_receiving_operation": "Retain the required source/interpretation route and distinguish issued description from generating environment.",
+      "activation": "A description is transformed, compacted, generated or externally maintained.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "A full generator or graph is unnecessary when a fixed issued description plus basis is sufficient.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "AR-06",
+        "AR-07",
+        "AR-09",
+        "AR-10",
+        "AR-12",
+        "CI-04"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-048",
+      "source_ids": [
+        "CI-01"
+      ],
+      "target_ids": [
+        "DB-01",
+        "DB-03",
+        "DB-04",
+        "DB-08"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "CONCRETE_QUERY_AND_PRESERVATION_TARGET",
+      "source_contribution": "The fixed ranking/applicability/truncation query specifies which distinctions and operator order matter.",
+      "target_receiving_operation": "Use this concrete workload when choosing representation, decomposition or migration obligations.",
+      "activation": "The receiver represents this selection workflow.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "It supplies a query/workload, not a functional dependency law or proof of every rewrite.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-01",
+        "DB-01",
+        "DB-03",
+        "DB-04",
+        "DB-08"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-049",
+      "source_ids": [
+        "CI-01"
+      ],
+      "target_ids": [
+        "DB-02",
+        "DB-05",
+        "DB-07",
+        "DB-11"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "APPLICABILITY_AND_UNKNOWN_INSTANCE",
+      "source_contribution": "The dry/humid, adverse/supportive and missing-condition cases distinguish relevant evidence from internal validity and unresolved context.",
+      "target_receiving_operation": "Qualify a current assertion, negative answer, contextual join or integrated result.",
+      "activation": "These evidence records are used for a current claim.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "The selected record may still be erroneous; conflict policy remains explicit.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-01",
+        "DB-02",
+        "DB-05",
+        "DB-07",
+        "DB-11"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-050",
+      "source_ids": [
+        "CI-01"
+      ],
+      "target_ids": [
+        "DB-09",
+        "DB-10",
+        "DB-12"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "DERIVED_SELECTION_OBJECT",
+      "source_contribution": "The selection algorithm and resulting qualified set identify a derivation whose operator domain and updates need analysis.",
+      "target_receiving_operation": "Choose explanation scope, nonmonotone/top-k treatment and maintenance dependencies for this view.",
+      "activation": "Selection is stored/explained or reused after changes.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "CI-01 does not supply complete annotation algebra or update coverage.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-01",
+        "DB-09",
+        "DB-10",
+        "DB-12"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-051",
+      "source_ids": [
+        "CI-01"
+      ],
+      "target_ids": [
+        "DB-13",
+        "DB-14"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "CHEAPER_CONTROL_AND_ENDPOINT",
+      "source_contribution": "Refill and direct lookup provide adequate alternatives; selected evidence versus justified action separates intermediate and final quality.",
+      "target_receiving_operation": "Compare plans or semantic operators on actual task/cost grounds.",
+      "activation": "An expensive selection procedure or automated applicability classifier is proposed.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "Four versus five metadata checks is not a measured system speedup.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-01",
+        "DB-13",
+        "DB-14"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-052",
+      "source_ids": [
+        "CI-01"
+      ],
+      "target_ids": [
+        "DB-15",
+        "DB-16"
+      ],
+      "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+      "relation_type": "BOUNDED_NEGATIVE",
+      "source_contribution": "Source mechanism examined at its stated bearer and output; no direct useful contribution identified for the listed receiver predicates in this declared configuration.",
+      "target_receiving_operation": "Target operations and input ports are as defined in the named canonical records.",
+      "activation": "Current declared finite workflow/profile, not every conceivable extension.",
+      "independent_premises": "No absence claim outside this scope; reconsider if the named missing interface is added.",
+      "failure_or_boundary": "A selected list alone is too generic for these specific predicates; adding ancestry/combination data or an explicit optimizer model would reopen the relevant cell.",
+      "rationale": "The declared selection supplies item IDs and qualitative supportive/adverse candidates, not identified shared event roots or an evidence-combination question. It also supplies no substitutable subplan metrics or dominance definition.",
+      "evidence_refs": [
+        "CI-01",
+        "DB-06",
+        "DB-15",
+        "DB-16"
+      ],
+      "assessment": "Explicit author negative screening; external challenge still pending."
+    },
+    {
+      "id": "BLOCK-CI-053",
+      "source_ids": [
+        "CI-01"
+      ],
+      "target_ids": [
+        "IR-01",
+        "IR-03",
+        "IR-08",
+        "IR-10"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "DISCOVERED_CONTEXT_AND_ALTERNATIVE",
+      "source_contribution": "Recovered adverse A and supportive B expose a condition and a feasible alternative question.",
+      "target_receiving_operation": "Refine the need, formulate a targeted next inquiry and qualify transfer.",
+      "activation": "The finite selection previously hid condition-specific evidence.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "No autonomous vocabulary discovery or broad retrieval gain is established.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-01",
+        "IR-01",
+        "IR-03",
+        "IR-08",
+        "IR-10"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-054",
+      "source_ids": [
+        "CI-01"
+      ],
+      "target_ids": [
+        "IR-02",
+        "IR-04",
+        "IR-05"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "ORDER_AND_SELECTION_INSTANCE",
+      "source_contribution": "The fixed-score case isolates a selection-order effect and retains corpus/unknown-context limits.",
+      "target_receiving_operation": "Choose ranking/selection integration and judge omissions at the correct corpus scope.",
+      "activation": "A finite budget follows ranking.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "It does not evaluate learned ranking quality or estimate unseen relevant items.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-01",
+        "IR-02",
+        "IR-04",
+        "IR-05"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-055",
+      "source_ids": [
+        "CI-01"
+      ],
+      "target_ids": [
+        "IR-06",
+        "IR-07",
+        "IR-09"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "RECEIVING_AND_STOP_TEST",
+      "source_contribution": "The available evidence set is a distinct intermediate endpoint, with an explicit direct-lookup/refill stopping alternative.",
+      "target_receiving_operation": "Assess actual use and stop or seek missing context.",
+      "activation": "The receiver must choose a method or abstain.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "Mathematical equality does not certify task sufficiency; correct abstention remains possible.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-01",
+        "IR-06",
+        "IR-07",
+        "IR-09"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-056",
+      "source_ids": [
+        "CI-01"
+      ],
+      "target_ids": [
+        "AR-01",
+        "AR-04",
+        "AR-05",
+        "AR-06",
+        "AR-08"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "CONTEXT_REQUIREMENT_FROM_USE",
+      "source_contribution": "Selection fails without record condition, role, protocol or historical/current distinction.",
+      "target_receiving_operation": "Identify a material descriptive/capture/interpretation requirement for this receiving question.",
+      "activation": "These records are intended for current comparative reuse.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "This demand is specific to the task; a solely historical lookup can need less.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "AR-01",
+        "AR-04",
+        "AR-05",
+        "AR-06",
+        "AR-08",
+        "CI-01"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-057",
+      "source_ids": [
+        "CI-01"
+      ],
+      "target_ids": [
+        "AR-02",
+        "AR-03",
+        "AR-07",
+        "AR-09",
+        "AR-12"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "REUSE_AND_PRESERVATION_CRITERION",
+      "source_contribution": "The task distinguishes which old claims remain useful, which fields transformation/selection must retain and which generated result is being cited.",
+      "target_receiving_operation": "Qualify quality, appraisal, transformation, compactness and dynamic-result identity for this use.",
+      "activation": "A selected or transformed evidence package is preserved or appraised.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "No universal retention, truth or original-record identity conclusion follows.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "AR-02",
+        "AR-03",
+        "AR-07",
+        "AR-09",
+        "AR-12",
+        "CI-01"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-058",
+      "source_ids": [
+        "CI-01"
+      ],
+      "target_ids": [
+        "AR-10",
+        "AR-11"
+      ],
+      "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+      "relation_type": "BOUNDED_NEGATIVE",
+      "source_contribution": "Source mechanism examined at its stated bearer and output; no direct useful contribution identified for the listed receiver predicates in this declared configuration.",
+      "target_receiving_operation": "Target operations and input ports are as defined in the named canonical records.",
+      "activation": "Current declared finite workflow/profile, not every conceivable extension.",
+      "independent_premises": "No absence claim outside this scope; reconsider if the named missing interface is added.",
+      "failure_or_boundary": "An external reopening dependency or a specific represented-perspective omission would supply a new material interface; these are not established merely by a cutoff omission in this finite corpus.",
+      "rationale": "The finite humid-method selection identifies no maintained external source route/access horizon and no affected-subject or institutional representation issue. Missing a completed stewardship agreement or consultation alone would not justify this negative.",
+      "evidence_refs": [
+        "AR-10",
+        "AR-11",
+        "CI-01"
+      ],
+      "assessment": "Explicit author negative screening; external challenge still pending."
+    },
+    {
+      "id": "BLOCK-CI-059",
+      "source_ids": [
+        "CI-02"
+      ],
+      "target_ids": [
+        "DB-01",
+        "DB-03",
+        "DB-04",
+        "DB-08",
+        "DB-11"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "DECLARED_QUESTION_AND_LOSS_WITNESS",
+      "source_contribution": "Equal retained representation with different receiving answers identifies a lost distinction and a concrete query family.",
+      "target_receiving_operation": "Evaluate model, decomposition, query meaning, migration or integration loss relative to that family.",
+      "activation": "The DB representation supplies a handoff.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "It does not infer a domain dependency from one successful example.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-02",
+        "DB-01",
+        "DB-03",
+        "DB-04",
+        "DB-08",
+        "DB-11"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-060",
+      "source_ids": [
+        "CI-02"
+      ],
+      "target_ids": [
+        "DB-02",
+        "DB-05",
+        "DB-07",
+        "DB-09",
+        "DB-10"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "RECEIVING_BOUNDARY_AND_NEEDED_EXPLANATION",
+      "source_contribution": "Correct reconstruction, unresolved histories, contextual scope and source-basis questions are separated.",
+      "target_receiving_operation": "Keep decoded answers distinct from truth, support and appropriately scoped query guarantees.",
+      "activation": "The target answer is interpreted by a later receiver.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "Preserving a conclusion alone need not preserve why it followed or which operators were valid.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-02",
+        "DB-02",
+        "DB-05",
+        "DB-07",
+        "DB-09",
+        "DB-10"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-061",
+      "source_ids": [
+        "CI-02"
+      ],
+      "target_ids": [
+        "DB-12",
+        "DB-13",
+        "DB-14"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "REOPEN_AND_OUTCOME_CRITERION",
+      "source_contribution": "Changed questions/dependencies reopen adequacy; actual cold receiving and payload size are separate observations.",
+      "target_receiving_operation": "Maintain the needed view, compare simple access, and validate final semantic use.",
+      "activation": "A reused or automated handoff is proposed.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "The three cold observations do not measure general reliability or total cost.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-02",
+        "DB-12",
+        "DB-13",
+        "DB-14"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-062",
+      "source_ids": [
+        "CI-02"
+      ],
+      "target_ids": [
+        "DB-15",
+        "DB-16"
+      ],
+      "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+      "relation_type": "BOUNDED_NEGATIVE",
+      "source_contribution": "Source mechanism examined at its stated bearer and output; no direct useful contribution identified for the listed receiver predicates in this declared configuration.",
+      "target_receiving_operation": "Target operations and input ports are as defined in the named canonical records.",
+      "activation": "Current declared finite workflow/profile, not every conceivable extension.",
+      "independent_premises": "No absence claim outside this scope; reconsider if the named missing interface is added.",
+      "failure_or_boundary": "Extending the question family to evidence dependence or adding a parallel cost model would reopen the corresponding cell; information determination alone is not that additional object.",
+      "rationale": "The declared method-choice/identity handoff does not supply an event-ancestry/combination question, and payload size/receiving success supplies no max-path aggregation or strict dominance model.",
+      "evidence_refs": [
+        "CI-02",
+        "DB-06",
+        "DB-15",
+        "DB-16"
+      ],
+      "assessment": "Explicit author negative screening; external challenge still pending."
+    },
+    {
+      "id": "BLOCK-CI-063",
+      "source_ids": [
+        "CI-02"
+      ],
+      "target_ids": [
+        "IR-01",
+        "IR-03",
+        "IR-08",
+        "IR-10"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "QUESTION_AND_GAP_DISCLOSURE",
+      "source_contribution": "The question family and collision witnesses identify what must be discovered or clarified.",
+      "target_receiving_operation": "Refine need, target a missing condition and qualify contextual reuse.",
+      "activation": "A received package cannot distinguish the alternatives material to the task.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "A successful response that adds outside knowledge is not proof that the package retained it.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-02",
+        "IR-01",
+        "IR-03",
+        "IR-08",
+        "IR-10"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-064",
+      "source_ids": [
+        "CI-02"
+      ],
+      "target_ids": [
+        "IR-02",
+        "IR-04",
+        "IR-05"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "COMPACT_CONTEXT_ALTERNATIVE",
+      "source_contribution": "A sufficient compact representation provides a concrete alternative to broad retrieval/full retention and exposes selected evidence scope.",
+      "target_receiving_operation": "Choose an access/portfolio configuration and state its evaluation population.",
+      "activation": "Relevant material can be included directly or reopened.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "The example does not rank dense versus lexical methods or prove corpus completeness.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-02",
+        "IR-02",
+        "IR-04",
+        "IR-05"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-065",
+      "source_ids": [
+        "CI-02"
+      ],
+      "target_ids": [
+        "IR-06",
+        "IR-07",
+        "IR-09"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "ACTUAL_RECEIVING_AND_ABSTENTION",
+      "source_contribution": "The cold responses distinguish missing information, correct abstention and supported method choice.",
+      "target_receiving_operation": "Judge use and task outcome separately from bytes or mathematical determination, then stop proportionately.",
+      "activation": "A real receiving episode is assessed within the finite task.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "One context per arm and changed information in the under arm prevent an efficacy estimate.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-02",
+        "IR-06",
+        "IR-07",
+        "IR-09"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-066",
+      "source_ids": [
+        "CI-02"
+      ],
+      "target_ids": [
+        "AR-01",
+        "AR-02",
+        "AR-04",
+        "AR-08"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "RECORD_AND_INTERPRETATION_USE_REQUIREMENT",
+      "source_contribution": "The task makes record role, assessment status, descriptive layer and past/current scope consequential.",
+      "target_receiving_operation": "Preserve or describe the relevant meaning and qualify the later use.",
+      "activation": "A record enters a successor handoff.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "No authenticity judgment is inferred just from successful decoding.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "AR-01",
+        "AR-02",
+        "AR-04",
+        "AR-08",
+        "CI-02"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-067",
+      "source_ids": [
+        "CI-02"
+      ],
+      "target_ids": [
+        "AR-03",
+        "AR-05",
+        "AR-06",
+        "AR-07",
+        "AR-09"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "OBJECTIVE_AND_RECEIVER_TEST",
+      "source_contribution": "The declared question and actual receiver expose sufficient, missing and unnecessary retained distinctions.",
+      "target_receiving_operation": "Inform appraisal/capture objectives, interpretation dependencies, transformations and compact preservation.",
+      "activation": "A package is prepared for that specific receiver/task.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "Unknown future tasks and different communities reopen the result; no universal minimal package.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "AR-03",
+        "AR-05",
+        "AR-06",
+        "AR-07",
+        "AR-09",
+        "CI-02"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-068",
+      "source_ids": [
+        "CI-02"
+      ],
+      "target_ids": [
+        "AR-10",
+        "AR-11",
+        "AR-12"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "ACCESS_SCOPE_AND_SUBJECT_CONTRACT",
+      "source_contribution": "The reopening route, declared receiver scope and source/rule versions identify which access and representation assumptions need stewardship.",
+      "target_receiving_operation": "Assess accessibility, state boundaries and explicit limits of represented perspectives.",
+      "activation": "The handoff depends on external/dynamic sources or is generalized to additional receivers.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "This supplies requirements and limits, not executed custody agreements or community consultation.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "AR-10",
+        "AR-11",
+        "AR-12",
+        "CI-02"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-069",
+      "source_ids": [
+        "CI-03"
+      ],
+      "target_ids": [
+        "DB-01",
+        "DB-03",
+        "DB-04",
+        "DB-08"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "MAINTAINED_QUERY_WORKLOAD",
+      "source_contribution": "The exact query, update vocabulary and interpretation-sensitive change cases define a preservation and update workload.",
+      "target_receiving_operation": "Evaluate model/decomposition/migration choices against what the maintained answer must retain.",
+      "activation": "The evidence workflow is represented in DB form.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "No dependency law or migration inverse is inferred merely from these nine edits.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-03",
+        "DB-01",
+        "DB-03",
+        "DB-04",
+        "DB-08"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-070",
+      "source_ids": [
+        "CI-03"
+      ],
+      "target_ids": [
+        "DB-02",
+        "DB-05",
+        "DB-07",
+        "DB-11"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "CURRENT_WARRANT_AND_ABSENCE_CASE",
+      "source_contribution": "Withdrawals, new candidates, changed context and revised policies expose why old positive evidence may cease to qualify.",
+      "target_receiving_operation": "Separate current validity from internal consistency and apply completeness/context/mapping assumptions.",
+      "activation": "A derived assertion is reused after a material change.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "Historical truth of the old record can remain intact.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-03",
+        "DB-02",
+        "DB-05",
+        "DB-07",
+        "DB-11"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-071",
+      "source_ids": [
+        "CI-03"
+      ],
+      "target_ids": [
+        "DB-09",
+        "DB-10",
+        "DB-12"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "VALUE_VERSUS_SUPPORT_OBLIGATION",
+      "source_contribution": "The workflow specifies when query value, provenance grounds and nonmonotone dependencies require different checks.",
+      "target_receiving_operation": "Choose the explanation/equivalence target and maintain it under supported operators.",
+      "activation": "The receiver needs value and/or evidential support.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "Executed nine-edit oracle agreement concerns answer values only; it does not certify full support equivalence.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-03",
+        "DB-09",
+        "DB-10",
+        "DB-12"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-072",
+      "source_ids": [
+        "CI-03"
+      ],
+      "target_ids": [
+        "DB-13",
+        "DB-14"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "RECOMPUTATION_CONTROL_AND_DRIFT",
+      "source_contribution": "Full recomputation is an exact control; interpretation/model changes are explicit reentry events.",
+      "target_receiving_operation": "Compare maintained work with direct computation and renewed end-to-end quality assessment.",
+      "activation": "Reuse is justified by repeated workload or expensive semantic processing.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "Five recomputations versus nine excludes all upkeep; no performance guarantee.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-03",
+        "DB-13",
+        "DB-14"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-073",
+      "source_ids": [
+        "CI-03"
+      ],
+      "target_ids": [
+        "DB-16"
+      ],
+      "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+      "relation_type": "BOUNDED_NEGATIVE",
+      "source_contribution": "Source mechanism examined at its stated bearer and output; no direct useful contribution identified for the listed receiver predicates in this declared configuration.",
+      "target_receiving_operation": "Target operations and input ports are as defined in the named canonical records.",
+      "activation": "Current declared finite workflow/profile, not every conceivable extension.",
+      "independent_premises": "No absence claim outside this scope; reconsider if the named missing interface is added.",
+      "failure_or_boundary": "A later explicit critical-path latency model could activate the relation; no end-to-end latency benefit is claimed here.",
+      "rationale": "Selective recomputation decisions and counts specify no substitutable subplans, metric aggregation or dominance comparison for DB-16.",
+      "evidence_refs": [
+        "CI-03",
+        "DB-06",
+        "DB-15",
+        "DB-16"
+      ],
+      "assessment": "Explicit author negative screening; external challenge still pending."
+    },
+    {
+      "id": "BLOCK-CI-074",
+      "source_ids": [
+        "CI-03"
+      ],
+      "target_ids": [
+        "IR-01",
+        "IR-02",
+        "IR-03",
+        "IR-08",
+        "IR-10"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "NEW_QUESTION_AND_SOURCE_REENTRY",
+      "source_contribution": "Changed need, context, representation or discovered evidence can invalidate an old selection without changing its source bytes.",
+      "target_receiving_operation": "Reformulate, reretrieve or seek the specific new discriminating evidence.",
+      "activation": "The receiving task or relevant source universe changes.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "Requerying alone does not prove complete discovery.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-03",
+        "IR-01",
+        "IR-02",
+        "IR-03",
+        "IR-08",
+        "IR-10"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-075",
+      "source_ids": [
+        "CI-03"
+      ],
+      "target_ids": [
+        "IR-04",
+        "IR-05",
+        "IR-06",
+        "IR-07",
+        "IR-09"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "PORTFOLIO_AND_EVALUATION_CURRENTNESS",
+      "source_contribution": "The scope/equivalence contract distinguishes unchanged result text from changed support or judgment population.",
+      "target_receiving_operation": "Reassess portfolio, labels and actual receiving outcome; choose reread/recompute or bounded stop.",
+      "activation": "Evidence or evaluation conditions have changed.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "The workflow does not dictate an optimal stopping policy or task metric.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-03",
+        "IR-04",
+        "IR-05",
+        "IR-06",
+        "IR-07",
+        "IR-09"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-076",
+      "source_ids": [
+        "CI-03"
+      ],
+      "target_ids": [
+        "AR-01",
+        "AR-02",
+        "AR-04",
+        "AR-08"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "ATTRIBUTED_REVISION_EVENT",
+      "source_contribution": "The versioned change identifies a revised identity, assessment, description or current applicability while retaining the old state.",
+      "target_receiving_operation": "Preserve historical significance and revise only affected current-use claims.",
+      "activation": "New evidence changes a record-related judgment.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "Do not rewrite the original record to conceal the old mistake.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "AR-01",
+        "AR-02",
+        "AR-04",
+        "AR-08",
+        "CI-03"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-077",
+      "source_ids": [
+        "CI-03"
+      ],
+      "target_ids": [
+        "AR-03",
+        "AR-05",
+        "AR-11"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "REAPPRAISAL_AND_CAPTURE_TRIGGER",
+      "source_contribution": "Material newly observed evidence or omission identifies context worth retaining or capturing earlier.",
+      "target_receiving_operation": "Reconsider selection and description scope with attributable changes.",
+      "activation": "The update concerns the documentary population or a represented perspective.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "A generic change detector supplies no new community fact or disposition authority.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "AR-03",
+        "AR-05",
+        "AR-11",
+        "CI-03"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-078",
+      "source_ids": [
+        "CI-03"
+      ],
+      "target_ids": [
+        "AR-06",
+        "AR-07",
+        "AR-09",
+        "AR-10",
+        "AR-12"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "DEPENDENCY_RECHECK_REQUIREMENT",
+      "source_contribution": "Schema/unit/software/question/access/state changes identify the preservation dependency needing renewed receiving.",
+      "target_receiving_operation": "Reassess intelligibility, transformation fidelity, compactness, responsibility or dynamic subject recreation.",
+      "activation": "The named dependency is within the declared preservation objective.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "A complete universal dependency graph is not established; simple current read remains sufficient in small tasks.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "AR-06",
+        "AR-07",
+        "AR-09",
+        "AR-10",
+        "AR-12",
+        "CI-03"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-079",
+      "source_ids": [
+        "CI-04"
+      ],
+      "target_ids": [
+        "DB-01",
+        "DB-04",
+        "DB-08"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "SOURCE_DESCRIPTION_LAYER",
+      "source_contribution": "A distinct original, asserted description and revision expose identity/interpretation distinctions required by later queries.",
+      "target_receiving_operation": "Preserve these layers under representation and migration.",
+      "activation": "Descriptions are stored or queried as data.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "No requirement for a server or ontology follows.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-04",
+        "DB-01",
+        "DB-04",
+        "DB-08"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-080",
+      "source_ids": [
+        "CI-04"
+      ],
+      "target_ids": [
+        "DB-02",
+        "DB-05",
+        "DB-07",
+        "DB-11"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "ASSERTION_AND_CONTEXT_BOUNDARY",
+      "source_contribution": "A correction has an assertor, basis and revision context; it may remain wrong, unknown or contested.",
+      "target_receiving_operation": "Avoid turning internal agreement, missing descriptions or later assertion time into truth/absence/current authority.",
+      "activation": "Description data contribute to an integrated answer.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "A dispute still requires a declared policy or explicit unresolved result.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-04",
+        "DB-02",
+        "DB-05",
+        "DB-07",
+        "DB-11"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-081",
+      "source_ids": [
+        "CI-04"
+      ],
+      "target_ids": [
+        "DB-09",
+        "DB-10",
+        "DB-12",
+        "DB-15"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "DERIVED_DESCRIPTION_DEPENDENCE",
+      "source_contribution": "Reindexing, summarizing and revising a description creates a dependency path, not independent confirmation.",
+      "target_receiving_operation": "Choose provenance/operator scope and invalidate affected derived access routes.",
+      "activation": "A later answer cites a descendant description.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "No probability calibration or general natural-language provenance algebra is supplied.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-04",
+        "DB-09",
+        "DB-10",
+        "DB-12",
+        "DB-15"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-082",
+      "source_ids": [
+        "CI-04"
+      ],
+      "target_ids": [
+        "DB-13",
+        "DB-14"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "TASK_CONTROL_FOR_AUTOMATION",
+      "source_contribution": "A brief attributed correction is a cheaper competitor to an automated descriptive pipeline; source basis and task gain remain distinct.",
+      "target_receiving_operation": "Assess complete cost/reference and final quality for the specific automated process.",
+      "activation": "Automation is proposed to improve discovery.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "The current research did not execute a real description-update intervention.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-04",
+        "DB-13",
+        "DB-14"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-083",
+      "source_ids": [
+        "CI-04"
+      ],
+      "target_ids": [
+        "DB-16"
+      ],
+      "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+      "relation_type": "BOUNDED_NEGATIVE",
+      "source_contribution": "Source mechanism examined at its stated bearer and output; no direct useful contribution identified for the listed receiver predicates in this declared configuration.",
+      "target_receiving_operation": "Target operations and input ports are as defined in the named canonical records.",
+      "activation": "Current declared finite workflow/profile, not every conceivable extension.",
+      "independent_premises": "No absence claim outside this scope; reconsider if the named missing interface is added.",
+      "failure_or_boundary": "An explicitly modeled description-pipeline optimizer could supply that additional interface; generic references to cost do not.",
+      "rationale": "Attribution and description feedback contain no declared max/min/saturated metric-composition objective or Pareto plan comparison.",
+      "evidence_refs": [
+        "CI-04",
+        "DB-03",
+        "DB-06",
+        "DB-16"
+      ],
+      "assessment": "Explicit author negative screening; external challenge still pending."
+    },
+    {
+      "id": "BLOCK-CI-084",
+      "source_ids": [
+        "CI-04"
+      ],
+      "target_ids": [
+        "IR-01",
+        "IR-02",
+        "IR-03",
+        "IR-08",
+        "IR-10"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "NEW_ACCESS_ROUTE_AND_QUESTION",
+      "source_contribution": "Attributed alternate vocabulary or recovered context can change representation, need and targeted inquiry.",
+      "target_receiving_operation": "Use the correction as a qualified access route and preserve its added-information status.",
+      "activation": "An earlier search exposed a material mismatch.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "An improvement is possible, not measured universally; feedback can drift.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-04",
+        "IR-01",
+        "IR-02",
+        "IR-03",
+        "IR-08",
+        "IR-10"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-085",
+      "source_ids": [
+        "CI-04"
+      ],
+      "target_ids": [
+        "IR-04",
+        "IR-05",
+        "IR-06",
+        "IR-07",
+        "IR-09"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "DEPENDENCE_AND_OUTCOME_GUARDS",
+      "source_contribution": "Reindexed assertions retain shared roots and can affect pooling/labels; actual use and gain require their own observation.",
+      "target_receiving_operation": "Judge marginal evidence, evaluation bias, task effect, faithful use and proportionate stopping.",
+      "activation": "Derived descriptions are retrieved or used as judgments.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "Distinct URLs and repeated favorable descriptions are not independent corroboration.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-04",
+        "IR-04",
+        "IR-05",
+        "IR-06",
+        "IR-07",
+        "IR-09"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-086",
+      "source_ids": [
+        "CI-04"
+      ],
+      "target_ids": [
+        "AR-01",
+        "AR-02",
+        "AR-04",
+        "AR-08"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "ATTRIBUTED_DESCRIPTIVE_REVISION",
+      "source_contribution": "A source-preserving correction separates original identity, later interpretation, quality assessment and current-use limits.",
+      "target_receiving_operation": "Revise description without laundering origin or authority.",
+      "activation": "A later assertion about a record is reused.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "Attribution is necessary to this account but not sufficient for correctness.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "AR-01",
+        "AR-02",
+        "AR-04",
+        "AR-08",
+        "CI-04"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-087",
+      "source_ids": [
+        "CI-04"
+      ],
+      "target_ids": [
+        "AR-03",
+        "AR-05",
+        "AR-06",
+        "AR-07",
+        "AR-09",
+        "AR-11",
+        "AR-12"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "DISCOVERY_FEEDBACK_TO_PRESERVATION",
+      "source_contribution": "A material missing term/context supplies an attributed prospective use, required interpretation and possible loss from summarization or dynamic generation.",
+      "target_receiving_operation": "Inform appraisal/capture, preserve relevant transformation/generating context and expose partial perspectives.",
+      "activation": "The feedback has a substantive evidential basis and affects the declared preservation objective.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "No all-events capture, universal full-generator preservation or complete community representation follows.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "AR-03",
+        "AR-05",
+        "AR-06",
+        "AR-07",
+        "AR-09",
+        "AR-11",
+        "AR-12",
+        "CI-04"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-089",
+      "source_ids": [
+        "CI-01"
+      ],
+      "target_ids": [
+        "CI-02"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "WORKFLOW_PARTIAL_INPUT_OR_REENTRY",
+      "source_contribution": "Qualified selected passages and explicit applicability conditions define material handoff content.",
+      "target_receiving_operation": "Preserve the chosen evidence and the context a successor needs.",
+      "activation": "Selection remains faithful when compacted.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "Candidate selection alone does not show the successor understood it.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-01",
+        "CI-02"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-090",
+      "source_ids": [
+        "CI-02"
+      ],
+      "target_ids": [
+        "CI-01"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "WORKFLOW_PARTIAL_INPUT_OR_REENTRY",
+      "source_contribution": "Recovered context and a declared receiving question provide the applicability fields and task interpretation.",
+      "target_receiving_operation": "Qualify candidates using the actual received representation.",
+      "activation": "The handoff contains adequate condition information.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "A collision witness may show that qualification remains UNKNOWN.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-01",
+        "CI-02"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-091",
+      "source_ids": [
+        "CI-01"
+      ],
+      "target_ids": [
+        "CI-03"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "WORKFLOW_PARTIAL_INPUT_OR_REENTRY",
+      "source_contribution": "The actual ordered selection query and selected subject specify a view whose result can change.",
+      "target_receiving_operation": "Identify selection/corpus/context changes needing reconsideration.",
+      "activation": "The selected result will be reused.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "Old selected witnesses do not cover new candidates or withdrawals.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-01",
+        "CI-03"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-092",
+      "source_ids": [
+        "CI-03"
+      ],
+      "target_ids": [
+        "CI-01"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "WORKFLOW_PARTIAL_INPUT_OR_REENTRY",
+      "source_contribution": "Material change or unknown dependency coverage triggers renewed ranking/qualification.",
+      "target_receiving_operation": "Refresh or rerun selection under the new task/state.",
+      "activation": "Candidate context, corpus or need changed.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "No change observed is not proof that no change occurred.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-01",
+        "CI-03"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-093",
+      "source_ids": [
+        "CI-01"
+      ],
+      "target_ids": [
+        "CI-04"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "WORKFLOW_PARTIAL_INPUT_OR_REENTRY",
+      "source_contribution": "A missed or inapplicable result identifies a concrete descriptive condition or alternate access need.",
+      "target_receiving_operation": "Propose a qualified correction or new term.",
+      "activation": "The missing context has recoverable evidence.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "An attractive result alone cannot certify the correction.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-01",
+        "CI-04"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-094",
+      "source_ids": [
+        "CI-04"
+      ],
+      "target_ids": [
+        "CI-01"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "WORKFLOW_PARTIAL_INPUT_OR_REENTRY",
+      "source_contribution": "A traceable revised description can expose a condition or vocabulary needed for candidate discovery.",
+      "target_receiving_operation": "Update a finding route or applicability assessment with source attribution.",
+      "activation": "The revision is actually available and judged adequate.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "Reindexing may amplify the same error and adds no independent witness.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-01",
+        "CI-04"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-095",
+      "source_ids": [
+        "CI-02"
+      ],
+      "target_ids": [
+        "CI-03"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "WORKFLOW_PARTIAL_INPUT_OR_REENTRY",
+      "source_contribution": "Preserved source/query/interpretation identities make the old answer and its equivalence target identifiable.",
+      "target_receiving_operation": "Compare or rederive the intended historical/current result.",
+      "activation": "The handoff retains the relevant versions and context.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "Preservation does not guarantee complete observation of later edits.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-02",
+        "CI-03"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-096",
+      "source_ids": [
+        "CI-03"
+      ],
+      "target_ids": [
+        "CI-02"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "WORKFLOW_PARTIAL_INPUT_OR_REENTRY",
+      "source_contribution": "A changed question, schema or support requirement reopens earlier handoff adequacy.",
+      "target_receiving_operation": "Reevaluate projection and receiving route for the new task.",
+      "activation": "The change affects a retained distinction or dependency.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "Do not invalidate unrelated historical uses automatically.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-02",
+        "CI-03"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-097",
+      "source_ids": [
+        "CI-02"
+      ],
+      "target_ids": [
+        "CI-04"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "WORKFLOW_PARTIAL_INPUT_OR_REENTRY",
+      "source_contribution": "Retained original context and an accessible source route let a successor assess a proposed description correction.",
+      "target_receiving_operation": "Trace the correction to evidence and keep its scope.",
+      "activation": "The relevant source distinction survived or can be reopened.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "Lost information cannot be recovered merely by fluent redescription.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-02",
+        "CI-04"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-098",
+      "source_ids": [
+        "CI-04"
+      ],
+      "target_ids": [
+        "CI-02"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "WORKFLOW_PARTIAL_INPUT_OR_REENTRY",
+      "source_contribution": "A revised attributed description is a new receiving object with dependencies distinct from the original.",
+      "target_receiving_operation": "Decide what description history and basis a compact handoff needs.",
+      "activation": "Future questions depend on the corrected interpretation.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "The full revision history is unnecessary for questions it cannot affect.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-02",
+        "CI-04"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-099",
+      "source_ids": [
+        "CI-03"
+      ],
+      "target_ids": [
+        "CI-04"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "WORKFLOW_PARTIAL_INPUT_OR_REENTRY",
+      "source_contribution": "A source or interpretation change identifies which description and index entries need rechecking.",
+      "target_receiving_operation": "Refresh attributed descriptive assertions and retain prior versions.",
+      "activation": "Dependencies are known enough for the changed assertion.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "A blanket global refresh can cost more than a local correction.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-03",
+        "CI-04"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-100",
+      "source_ids": [
+        "CI-04"
+      ],
+      "target_ids": [
+        "CI-03"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "WORKFLOW_PARTIAL_INPUT_OR_REENTRY",
+      "source_contribution": "A new description or revised need is an explicit change event for derived finding routes and answers.",
+      "target_receiving_operation": "Reopen affected views with attribution and uncertainty intact.",
+      "activation": "The correction affects the target query or interpretation.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "A correction being logged does not establish its truth.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-03",
+        "CI-04"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-101",
+      "source_ids": [
+        "CI-01"
+      ],
+      "target_ids": [
+        "DB-06"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "COHERENT_STATE_OR_CAPTURE_REQUIREMENT",
+      "source_contribution": "The ranking/applicability same-state requirement identifies a candidate/context read footprint and a consistency requirement.",
+      "target_receiving_operation": "Use that requirement to choose an adequate immutable read or assess a concurrent read schedule.",
+      "activation": "The selected information is assembled from separately changing candidate/context sources, or read coherence is expressly assessed.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "The actual five-item fixture is immutable; no concurrent schedule, atomic publication or crash-recovery result was observed.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-01",
+        "DB-06"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-102",
+      "source_ids": [
+        "CI-02"
+      ],
+      "target_ids": [
+        "DB-06"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "COHERENT_STATE_OR_CAPTURE_REQUIREMENT",
+      "source_contribution": "History/projection identity and versioned interpretation dependencies identify what must be captured as one coherent receiving subject.",
+      "target_receiving_operation": "Define the co-capture invariant or adequate fixed snapshot before assessing capture/read behavior.",
+      "activation": "The handoff assembles separately changing source and interpretation objects, or coherent capture is expressly assessed.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "The cold arms are fixed packets; this supplies a conditional capture requirement, not an executed transaction or recovery regime.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-02",
+        "DB-06"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-103",
+      "source_ids": [
+        "CI-03"
+      ],
+      "target_ids": [
+        "DB-06"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "COHERENT_STATE_OR_CAPTURE_REQUIREMENT",
+      "source_contribution": "Aligned base, view, support and interpretation versions specify a concrete multi-object invariant for publishing or reading a maintained evidential answer.",
+      "target_receiving_operation": "Receive that invariant/read footprint before choosing serialization, atomic visibility or another adequate arrangement.",
+      "activation": "The maintained objects can change independently or their coherent publication is assessed.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "Nine single edits test answer-value equality only, not interleavings, durability, recovery or support-equivalence.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-03",
+        "DB-06"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-104",
+      "source_ids": [
+        "CI-04"
+      ],
+      "target_ids": [
+        "DB-06"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "COHERENT_STATE_OR_CAPTURE_REQUIREMENT",
+      "source_contribution": "Original, description, basis, revision link and finding route must refer to the intended descriptive version.",
+      "target_receiving_operation": "Use this cross-object consistency requirement when assessing description/index publication or reading.",
+      "activation": "A separately changing index/description/basis arrangement can expose incompatible versions.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "A short immutable note can satisfy the requirement; no concurrent implementation or durability guarantee is demonstrated.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-04",
+        "DB-06"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-105",
+      "source_ids": [
+        "CI-03"
+      ],
+      "target_ids": [
+        "DB-15"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "DEPENDENCE_ASSESSMENT_REENTRY",
+      "source_contribution": "A changed support basis or query identifies an old evidence-combination assessment whose dependence assumptions may no longer apply.",
+      "target_receiving_operation": "Reopen that specific dependence or unsupported-combination judgment, retaining UNKNOWN where new ancestry/calibration is unavailable.",
+      "activation": "An existing qualitative or quantitative dependence assessment is attached to the changed answer/support/query.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "This supplies reentry, not new probabilities or independence. Support identity was NOT_EVALUATED in the nine-edit oracle and remains so.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-03",
+        "DB-15"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-106",
+      "source_ids": [
+        "CI-04"
+      ],
+      "target_ids": [
+        "DB-03"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "DESCRIPTION_PRESERVATION_AND_UPDATE_WORKLOAD",
+      "source_contribution": "Original/description/revision distinctions, later finding queries and correction propagation define a concrete preservation/update workload.",
+      "target_receiving_operation": "Assess whether a proposed representation/decomposition preserves the required source and revision bindings under that workload.",
+      "activation": "Description data are proposed for structured reorganization or decomposition.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "No functional/multivalued dependency is inferred from shared ancestry, and no lossless decomposition or update-anomaly proof is supplied; one small source plus a note may suffice.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "CI-04",
+        "DB-03"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    {
+      "id": "BLOCK-CI-107",
+      "source_ids": [
+        "CI-04"
+      ],
+      "target_ids": [
+        "AR-10"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "STEWARDSHIP_OBJECT_AND_ACCESS_REQUIREMENT",
+      "source_contribution": "The finding route and source/basis dependencies identify what must remain reachable for the later receiving use.",
+      "target_receiving_operation": "Receive those access objects and dependency requirements when specifying appropriate stewardship.",
+      "activation": "A descriptive route or evidential basis depends on continued external availability.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "Holder, access horizon, agreement and failure contingency remain separately required; no actual long-term access or custody arrangement is demonstrated.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "AR-10",
+        "CI-04"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    }
+  ],
+  "current_census": {
+    "directed_pairs": 316,
+    "blocks": 116,
+    "material": 308,
+    "bounded_negative": 8
+  }
+}

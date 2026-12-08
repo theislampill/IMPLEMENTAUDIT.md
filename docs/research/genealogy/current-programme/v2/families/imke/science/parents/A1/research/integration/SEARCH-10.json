@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-06",
+  "purpose": "Inspect primary curation critique via lawful mirrored primary PDF; exact determinacy definitions and limits; close claim-bearing provenance/citation passages",
+  "request": {
+    "open": [
+      {
+        "ref_id": "https://pdfs.semanticscholar.org/626c/786dfc690e5440ccaaab1888ea0890e28d33.pdf"
+      },
+      {
+        "ref_id": "[ephemeral retrieval handle omitted]",
+        "lineno": 211
+      },
+      {
+        "ref_id": "[ephemeral retrieval handle omitted]",
+        "lineno": 103
+      },
+      {
+        "ref_id": "[ephemeral retrieval handle omitted]",
+        "lineno": 171
+      }
+    ],
+    "response_length": "long"
+  }
+}

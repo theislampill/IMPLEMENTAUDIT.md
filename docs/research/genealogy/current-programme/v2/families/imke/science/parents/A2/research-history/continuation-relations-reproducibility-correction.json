@@ -1,0 +1,47 @@
+{
+  "status": "CORRECTED_AND_VERIFIED",
+  "discovered_by": "Fresh archive extraction reproduction before final delivery",
+  "defect": "Python frozenset iteration changed only the order of the singleton sets in surviving_nonrepairs. It changed neither membership nor any count, rank, lens/graph/alignment result.",
+  "old_code_sha256": "10f172fe89c3e0e856ae9bc157cc4c9e1ed66b2943aa7ac1818ccb0a3c186925",
+  "old_result_sha256": "81c177c381aed2b0f3fd34d77705d1786c2fbf336cc99ce094f1809a0839019d",
+  "new_code_sha256": "e3edf2f4b42ebd37b3ff5248bf4b427898b795d79ede4adce75d2d1a6edb1123",
+  "new_result_sha256": "f18d01e74c5d7f9e808d8cdee1310e741ed060f9e37eaf76c1bb694018af54b1",
+  "change": "Sort the finite component carrier before subset enumeration. Regenerate only this new suite and its embedded case records.",
+  "old_nonrepairs": [
+    [
+      "k2"
+    ],
+    [
+      "k1"
+    ],
+    [
+      "k1",
+      "k2"
+    ]
+  ],
+  "new_nonrepairs": [
+    [
+      "k1"
+    ],
+    [
+      "k2"
+    ],
+    [
+      "k1",
+      "k2"
+    ]
+  ],
+  "all_other_scientific_content_identical": true,
+  "focused_checks": [
+    {
+      "hash_seed": "0",
+      "full_output_byte_identical": true
+    },
+    {
+      "hash_seed": "1",
+      "full_output_byte_identical": true
+    }
+  ],
+  "original_five_suites_touched": false,
+  "scope": "Author deterministic recovery correction, not a scientific qualification or broader campaign."
+}

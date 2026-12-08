@@ -1,0 +1,41 @@
+{
+  "schema": "scientific-json-storage-index/1",
+  "logical_path": "scientific-core/corrections/v3/residual_audit/preparation_history/before-source-product-correction.json",
+  "logical_schema": "IMKE-S-v3-residual-directional-dispositions-v1",
+  "purpose": "Lossless physical storage index. Decompress payload before applying the original scientific schema or identity checks.",
+  "payload": {
+    "href": "before-source-product-correction.json.gz",
+    "bytes": 624169,
+    "sha256": "ff9352ab1b4830ff8a205f0c89be309bae7b728b6066ab8f77fd6821edec81e1",
+    "git_blob_sha1": "1c85a3e131bd4971845246356be5933ccaef2d2e",
+    "uncompressed": {
+      "bytes": 4966231,
+      "sha256": "d999df00f2eac1c54ad30b1180fe68cff139969e76e009aa972d6f6739f60798",
+      "git_blob_sha1": "cc76ca3abc5441f1534f61e56550f6e0cefe15c1"
+    }
+  },
+  "original_metadata": {
+    "schema": "IMKE-S-v3-residual-directional-dispositions-v1",
+    "role": "Author correction and explicit reverse assessment; not terminal scientific qualification",
+    "counts": {
+      "directions": 312,
+      "new_material": 166,
+      "preserved_material": 35,
+      "retained_unresolved": 111
+    },
+    "stopping": "All specifically bound native products in the residual class audit receive explicit operations or explicit source-role boundaries. No unknown pair is silently assigned by the positive specifications."
+  },
+  "original_metadata_scope": "Exact all top-level non-array values, plus each top-level array whose encoded JSON is at most65536 bytes; every field remains in the exact complete payload.",
+  "records": {
+    "array": "/directions",
+    "count": 312
+  },
+  "record_arrays": [
+    {
+      "array": "/directions",
+      "count": 312
+    }
+  ],
+  "relative_reference_base": "Original logical file location: scientific-core/corrections/v3/residual_audit/preparation_history/before-source-product-correction.json",
+  "restoration_guide": "../../../../../SCIENTIFIC_DATA.md"
+}

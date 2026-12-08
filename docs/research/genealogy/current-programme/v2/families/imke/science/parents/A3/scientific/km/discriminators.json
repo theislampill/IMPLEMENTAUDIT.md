@@ -1,0 +1,157 @@
+{
+  "schema_version": "1.0",
+  "execution_status": "Analytical specifications only; no invented human trial or agent experiment. Parent's separately executed finite models have their own evidence identity.",
+  "cases": [
+    {
+      "id": "KM-D01",
+      "kind": "ANALYTICAL_DISCRIMINATOR_NOT_EXECUTED_EMPIRICAL_STUDY",
+      "properties": [
+        "KM-P01",
+        "KM-P04",
+        "KM-P06"
+      ],
+      "task": "A receiver must select an action using a previous technically correct result.",
+      "positive": "The record includes the relevant premise, a source route and one receiving example; the receiver identifies that the premise still holds and uses the result.",
+      "adverse": "The record is recalled exactly, but a changed premise invalidates the action. Recall accuracy stays perfect while decision correctness falls.",
+      "ordinary": "A tiny stable lookup can be recomputed faster than opening a large handoff packet.",
+      "what_distinguishes": "Recovery, interpretation, current applicability and action are separate evaluands.",
+      "unperformed_measurements": [
+        "Receiving task success",
+        "Recovery/adaptation time",
+        "Capture and maintenance burden"
+      ]
+    },
+    {
+      "id": "KM-D02",
+      "kind": "ANALYTICAL_DISCRIMINATOR_NOT_EXECUTED_EMPIRICAL_STUDY",
+      "properties": [
+        "KM-P02",
+        "KM-P03",
+        "KM-P12"
+      ],
+      "task": "A new receiver learns a contextual discrimination used by an experienced practitioner.",
+      "positive": "A description plus a relevant demonstration and feedback permits a new correct distinction on a changed example.",
+      "adverse": "The receiver reproduces the description or succeeds only while receiving suggestions but fails when the relevant cue changes or assistance disappears.",
+      "ordinary": "An already executable deterministic operation needs no apprentice-style learning process.",
+      "what_distinguishes": "Articulation, assistance, enactment and durable transfer are not interchangeable.",
+      "unperformed_measurements": [
+        "Unsupported task performance",
+        "Performance on changed examples",
+        "Observation and practice costs"
+      ]
+    },
+    {
+      "id": "KM-D03",
+      "kind": "ANALYTICAL_DISCRIMINATOR_NOT_EXECUTED_EMPIRICAL_STUDY",
+      "properties": [
+        "KM-P05",
+        "KM-P06"
+      ],
+      "task": "A team must find the missing expertise for a rare problem.",
+      "positive": "An accurate current source map routes the question to an available contributor and the answer fits local resources.",
+      "adverse": "The right expert label is found but the source is unavailable, the tool environment differs, or an imposed allocation disrupts an existing arrangement.",
+      "ordinary": "A small common fact is cheaper to duplicate than coordinate.",
+      "what_distinguishes": "Correct routing metadata is neither availability nor local competence.",
+      "unperformed_measurements": [
+        "Route latency",
+        "Source availability",
+        "Recipient application",
+        "Coordination disruption"
+      ]
+    },
+    {
+      "id": "KM-D04",
+      "kind": "ANALYTICAL_DISCRIMINATOR_NOT_EXECUTED_EMPIRICAL_STUDY",
+      "properties": [
+        "KM-P07",
+        "KM-P14"
+      ],
+      "task": "A repeated anomaly does not fit the documented procedure.",
+      "positive": "Different accounts suggest a test that separates an execution error from a false governing assumption; the resulting account predicts the next observation.",
+      "adverse": "A socially compelling story suppresses a contrary observation or new rhetoric leaves the old action unchanged.",
+      "ordinary": "A transcription error explains the anomaly; local correction suffices.",
+      "what_distinguishes": "Collective coherence and depth of reframing are not evidence of correctness.",
+      "unperformed_measurements": [
+        "Prediction/discrimination quality",
+        "Changed conduct",
+        "Inquiry cost"
+      ]
+    },
+    {
+      "id": "KM-D05",
+      "kind": "ANALYTICAL_DISCRIMINATOR_NOT_EXECUTED_EMPIRICAL_STUDY",
+      "properties": [
+        "KM-P08",
+        "KM-P09"
+      ],
+      "task": "A currently adequate design may improve by combining a mechanism from a distant domain.",
+      "positive": "An explicit relation survives the target mapping and the combined candidate improves the stipulated outcome under the same constraints.",
+      "adverse": "A superficial analogy produces a novel but infeasible combination, or search cost exceeds any plausible gain.",
+      "ordinary": "The baseline already meets the relevant requirement at lower total cost; retaining one alternate is enough.",
+      "what_distinguishes": "Novelty, feasibility, improvement and justified search effort are separate.",
+      "unperformed_measurements": [
+        "Comparable candidate outcome vector",
+        "Interaction failures",
+        "Search/realization cost"
+      ]
+    },
+    {
+      "id": "KM-D06",
+      "kind": "ANALYTICAL_DISCRIMINATOR_NOT_EXECUTED_EMPIRICAL_STUDY",
+      "properties": [
+        "KM-P08",
+        "KM-P10",
+        "KM-P11"
+      ],
+      "task": "A memory grows while task conditions change.",
+      "positive": "A trustworthy bounded assessment identifies misleading influence; deactivation improves the changed task without losing required old-task capability.",
+      "adverse": "A weak evaluator deletes the better traces, or gains on easy/new tasks conceal losses on difficult/earlier tasks.",
+      "ordinary": "A fixed small memory already covers the stable task and adaptive curation adds only cost.",
+      "what_distinguishes": "Past success, recency, quantity and evaluator acceptance are not sufficient selection criteria.",
+      "unperformed_measurements": [
+        "Forward/backward transfer",
+        "Hard-case subgroup effect",
+        "Retained/deleted quality",
+        "Curation cost"
+      ]
+    },
+    {
+      "id": "KM-D07",
+      "kind": "ANALYTICAL_DISCRIMINATOR_NOT_EXECUTED_EMPIRICAL_STUDY",
+      "properties": [
+        "KM-P13",
+        "KM-P09",
+        "KM-P06"
+      ],
+      "task": "Two specialized functions must revise a shared design.",
+      "positive": "A representation exposes both functions' material constraints and allows a candidate change that satisfies their joint dependency.",
+      "adverse": "A familiar or clear representation omits one function's consequence; agreement hides joint infeasibility.",
+      "ordinary": "The only disagreement is an unambiguous unit conversion; a simple table resolves it.",
+      "what_distinguishes": "Shared syntax, mutual interpretation and feasible consequential transformation differ.",
+      "unperformed_measurements": [
+        "Constraint visibility",
+        "Joint feasibility",
+        "Negotiation/representation cost"
+      ]
+    },
+    {
+      "id": "KM-D08",
+      "kind": "ANALYTICAL_DISCRIMINATOR_NOT_EXECUTED_EMPIRICAL_STUDY",
+      "properties": [
+        "KM-P04",
+        "KM-P01",
+        "KM-P10"
+      ],
+      "task": "Decide how much of a one-off result to retain for later reuse.",
+      "positive": "A small record preserves the decisive assumption and source so a later changed-condition question is answerable.",
+      "adverse": "Exhaustive capture consumes more effort than all plausible reuse saves; sanitization removes context needed by the original team.",
+      "ordinary": "No material future reuse or learning question is foreseeable and the result is inexpensive to recreate.",
+      "what_distinguishes": "Useful receiving information and marginal curation value, not documentation volume.",
+      "unperformed_measurements": [
+        "Expected reuse frequency",
+        "Capture/review/retrieval time",
+        "Cost of lost context"
+      ]
+    }
+  ]
+}

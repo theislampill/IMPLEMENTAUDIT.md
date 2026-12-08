@@ -1,0 +1,139 @@
+{
+  "schema": "IMKE-publication-receiving/1",
+  "record_kind": "PRIMARY_PREPARATION",
+  "prepared_date": "2026-12-08",
+  "scientific_judgments": [
+    {
+      "scope": "L1",
+      "function": "first_function",
+      "sha256": "673f9de659f46199edb190c521ef96f3be0379f92973a52d6287781609fee956",
+      "judgment": "PASS_AT_DECLARED_SCIENTIFIC_SCOPE"
+    },
+    {
+      "scope": "L1",
+      "function": "second_function",
+      "sha256": "0812ae5f9a8a715f34203d3b1d7a159150e38e6cd95cef648915a303ceab07f0",
+      "judgment": "QUALIFIED"
+    },
+    {
+      "scope": "L2",
+      "function": "first_function",
+      "sha256": "e179657e89dc7b53fd441c8e96e18132fd747d24e8df919077444f83a98735f7",
+      "judgment": "QUALIFIED_INPUT_RECOMMENDATION_FOR_S_AT_DECLARED_SCIENTIFIC_SCOPE"
+    },
+    {
+      "scope": "L2",
+      "function": "second_function",
+      "sha256": "838cd6636bb8155d9fabc5a633cd33be1ba0e7a40c47e8bfb6ad3496d3f2a6a1",
+      "judgment": "QUALIFIED_INPUT_RECOMMENDATION_FOR_S_AT_DECLARED_SCIENTIFIC_SCOPE"
+    },
+    {
+      "scope": "L3",
+      "function": "first_function",
+      "sha256": "d353eb4bc1596534c358e5791af493d4db06303dd3a03fd1beac800de54734c3",
+      "judgment": "PASS_AT_DECLARED_SCIENTIFIC_SCOPE"
+    },
+    {
+      "scope": "L3",
+      "function": "second_function",
+      "sha256": "1b24f981f526519547692d93507535a9f507a489012fa4c50992813e82f65f5f",
+      "judgment": "PASS_AT_DECLARED_SCIENTIFIC_SCOPE"
+    },
+    {
+      "scope": "S",
+      "function": "first_function",
+      "sha256": "b2ba52cb115e85831673e1fc68269acffbca875e8acc716bca12356fedcb2b12",
+      "judgment": "QUALIFIED"
+    },
+    {
+      "scope": "S",
+      "function": "second_function",
+      "sha256": "59c0c6292426ffb7e6e8b7b65f623fc3b72cdb58b7a906bda1f0eaafa9af5a0b",
+      "judgment": "QUALIFIED / AFFIRMATIVE—SCIENTIFICALLY QUALIFIED"
+    }
+  ],
+  "scientific_judgment_scope": "Original qualified science only; no publication, requirements, native applicability or engineering credit.",
+  "prepared_subject": {
+    "logical_S_manifest_sha256": "c435dc8540fcea8dfbdc5c67358e24cf9978cf369ebe0b886e6bfce87fe45f33",
+    "logical_A2_manifest_sha256": "036745bb62fdced1a30fdb5e9e7cf0dc6a74e7ac6d6c5fac1efc9aa1218dfc79",
+    "physical_manifest_sha256": "442089430dd5dc84c417a23a4dea805919021ad970dcf82082b99aac1dc28aad",
+    "logical_files": 909,
+    "physical_files": 989,
+    "original_public_files_recoverable": 894
+  },
+  "completed_preparation_receiving": [
+    {
+      "kind": "logical edition",
+      "sha256": "9cd10476ebc157041110a2857bc9dbca2f0c7ffbc0742fa6dcb09da9904eeecf",
+      "scope": "Exact909 logical members and bounded editorial correspondence."
+    },
+    {
+      "kind": "public original inverse",
+      "sha256": "50756a3b6bbe48f661b39e9dd923d22ed0d03db6692222e4b28b25c72c3fb26b",
+      "scope": "All894 original members/407651157bytes verified from complete public inverse."
+    },
+    {
+      "kind": "four account/application scopes",
+      "sha256": "d5abf0649128e9dd1ee9a06330b271ae80bfca5a68e87a52916a2d209099c242",
+      "scope": "Prepared L1/L2/L3/S content and6/10/7/6 DOC topics; source/CI/main/served remain distinct."
+    },
+    {
+      "kind": "physical representation",
+      "sha256": "603789344bd863201a50201eeddada512f48c1bdef0e9eeba8666f974d3f7245",
+      "scope": "Previously received exact989-member physical subject44208943, complete909 logical reconstruction and bounded reading-view equivalence; same bytes reproduced for this source preparation. No source/CI/main/served acceptance by this metadata."
+    }
+  ],
+  "source_and_served_delivery": {
+    "state": "NOT_RECORDED_IN_PRIMARY_PREPARATION",
+    "primary_pr": null,
+    "reviewed_source_commit": null,
+    "main_merge_commit": null,
+    "ci": null,
+    "automatic_pages": null,
+    "independent_main_receiving": null,
+    "independent_served_receiving": null
+  },
+  "four_scopes": [
+    {
+      "scope": "L1",
+      "SCI_delivery": "NOT_YET_RECORDED",
+      "DOC_delivery": "NOT_YET_RECORDED",
+      "OPERATIVE": "NOT_PERFORMED_BY_THIS_PUBLICATION"
+    },
+    {
+      "scope": "L2",
+      "SCI_delivery": "NOT_YET_RECORDED",
+      "DOC_delivery": "NOT_YET_RECORDED",
+      "OPERATIVE": "NOT_PERFORMED_BY_THIS_PUBLICATION"
+    },
+    {
+      "scope": "L3",
+      "SCI_delivery": "NOT_YET_RECORDED",
+      "DOC_delivery": "NOT_YET_RECORDED",
+      "OPERATIVE": "NOT_PERFORMED_BY_THIS_PUBLICATION"
+    },
+    {
+      "scope": "S",
+      "SCI_delivery": "NOT_YET_RECORDED",
+      "DOC_delivery": "NOT_YET_RECORDED",
+      "OPERATIVE": "NOT_PERFORMED_BY_THIS_PUBLICATION"
+    }
+  ],
+  "current_status_authorities": [
+    "SOURCE_STATUS.md",
+    "PUBLICATION_REVIEW.json",
+    "../../../implementaudit/imke/v1/RECEIVING.md"
+  ],
+  "operative_or_whole_undertaking_acceptance": false,
+  "new_scientific_experiment_or_qualification": false,
+  "filing_authorized_by_this_record": false,
+  "historical_record_rule": "Dated original and prepared source text retains its bound subject; only actual independent source/served facts may advance these current delivery fields.",
+  "content_edition_date": "2026-12-07",
+  "source_base": "40935d69320e16aa7ec1e487df41bc7e3fdad272",
+  "source_compatibility": {
+    "navigation_expectation": "Four new IMKE entries; existing equality, entries and order preserved.",
+    "reference_index": "Four matching cards and programme label/description; all existing links and ordering preserved.",
+    "capture_profile": "V6 admits the exact revised navigation test; V1–V5, finite event plan, resource ceilings and verification requirements preserved.",
+    "scientific_or_operative_credit": false
+  }
+}

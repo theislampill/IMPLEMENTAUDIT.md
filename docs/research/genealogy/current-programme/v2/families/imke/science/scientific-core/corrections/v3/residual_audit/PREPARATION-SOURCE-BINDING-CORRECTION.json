@@ -1,0 +1,2414 @@
+{
+  "id": "V3A-PREP-SOURCE-BINDING-CORRECTION",
+  "role": "Author response to independent preparation criticism; not terminal acceptance",
+  "critic": "v3_preparation",
+  "critic_exposure_sha256": "d999df00f2eac1c54ad30b1180fe68cff139969e76e009aa972d6f6739f60798",
+  "critic_examples": [
+    "V3A-D020",
+    "V3A-D021",
+    "V3A-D025",
+    "V3A-D026",
+    "V3A-D086",
+    "V3A-D111",
+    "V3A-D112",
+    "V3A-D022"
+  ],
+  "before_file": "preparation_history/before-source-product-correction.json",
+  "before_sha256": "d999df00f2eac1c54ad30b1180fe68cff139969e76e009aa972d6f6739f60798",
+  "after_sha256": "4e071f7ab3651dbb9c98310468a698dbabf94c56d96ddee18bd9e79710f7b9aa",
+  "cause": "The source-only default selected a producer’s OP08/OP09/OP12 (etc.) value and premises even where the dossier actually received that source’s pre-existing S12-C04/C01/C02/C05 construction role. A1 source default could also attribute the receiver-generated envelope to CMP01 rather than its actual C04 source certificate.",
+  "correction": "All positive source/product fields now dispatch by both source and actually received construction through source_binding.py. Exact S source_bindings and constructor guards are attached; independently supplied carrier/reference arguments and newly computed receiver results are separate. Missing binding is an error, never a producer fallback. Native OP branches likewise select their actual case-specific source product and guards.",
+  "status_changes": 0,
+  "scientific_receiving_results_sha256_unchanged": "5df0b434a9dfa0e86589678c5e2843715dc438a80f7ddd8e2ca933ea5711286a",
+  "science_rerun_for_this_metadata_correction": false,
+  "affected_records": [
+    {
+      "id": "V3A-D001",
+      "direction": "A2:DIA-P01>A1:DB-05",
+      "fields": [
+        "actual_source_product",
+        "native_receipts"
+      ],
+      "binding": [
+        "C3-DIA-P01"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D002",
+      "direction": "A2:DIA-P02>A1:DB-05",
+      "fields": [
+        "actual_source_product",
+        "native_receipts"
+      ],
+      "binding": [
+        "C3-DIA-P02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D003",
+      "direction": "A2:DIA-P03>A1:DB-05",
+      "fields": [
+        "actual_source_product",
+        "native_receipts"
+      ],
+      "binding": [
+        "C3-DIA-P03"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D004",
+      "direction": "A2:DIA-P04>A1:DB-05",
+      "fields": [
+        "actual_source_product",
+        "native_receipts"
+      ],
+      "binding": [
+        "C3-DIA-P04"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D005",
+      "direction": "A2:DIA-P05>A1:DB-05",
+      "fields": [
+        "actual_source_product",
+        "native_receipts"
+      ],
+      "binding": [
+        "C3-DIA-P05"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D006",
+      "direction": "A2:DIA-P06>A1:DB-05",
+      "fields": [
+        "actual_source_product",
+        "native_receipts"
+      ],
+      "binding": [
+        "C3-DIA-P06"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D007",
+      "direction": "A2:DIA-P07>A1:DB-05",
+      "fields": [
+        "actual_source_product",
+        "native_receipts"
+      ],
+      "binding": [
+        "C3-DIA-P07"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D008",
+      "direction": "A2:DIA-P08>A1:DB-05",
+      "fields": [
+        "actual_source_product",
+        "native_receipts"
+      ],
+      "binding": [
+        "C3-DIA-P08"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D009",
+      "direction": "A2:DIA-P09>A1:DB-05",
+      "fields": [
+        "actual_source_product",
+        "native_receipts"
+      ],
+      "binding": [
+        "C3-DIA-P09"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D010",
+      "direction": "A2:DIA-P10>A1:DB-05",
+      "fields": [
+        "actual_source_product",
+        "native_receipts"
+      ],
+      "binding": [
+        "C3-DIA-P10"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D011",
+      "direction": "A2:DIA-P11>A1:DB-05",
+      "fields": [
+        "actual_source_product",
+        "native_receipts"
+      ],
+      "binding": [
+        "C3-DIA-P11"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D012",
+      "direction": "A2:DIA-P12>A1:DB-05",
+      "fields": [
+        "actual_source_product",
+        "native_receipts"
+      ],
+      "binding": [
+        "C3-DIA-P12"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D013",
+      "direction": "A2:DIA-P13>A1:DB-05",
+      "fields": [
+        "actual_source_product",
+        "native_receipts"
+      ],
+      "binding": [
+        "C3-DIA-P13"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D014",
+      "direction": "A2:FCA-04>A1:DB-05",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "OP04"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D015",
+      "direction": "A2:FCA-05>A1:DB-05",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "OP04"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D016",
+      "direction": "A2:ONT-01>A1:DB-05",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "OP04"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D017",
+      "direction": "A2:ONT-04>A1:DB-05",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "OP04"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D018",
+      "direction": "A2:ONT-03>A1:DB-05",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "OP07"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D019",
+      "direction": "A2:ONT-05>A1:DB-05",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "OP07"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D020",
+      "direction": "A2:MDE-01>A1:DB-05",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C04"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D021",
+      "direction": "A2:MDE-02>A1:DB-05",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C04"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D022",
+      "direction": "A2:CMP-01>A1:DB-05",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C04"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D023",
+      "direction": "A2:ONT-01>A1:DB-02",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "OP04"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D024",
+      "direction": "A2:ONT-04>A1:DB-02",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "OP04"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D025",
+      "direction": "A2:ONT-02>A1:DB-02",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C05"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D026",
+      "direction": "A2:MDE-03>A1:DB-02",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C04"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D027",
+      "direction": "A2:GTS-05>A1:DB-02",
+      "fields": [
+        "actual_source_product",
+        "native_receipts"
+      ],
+      "binding": [
+        "GR-CMP-V3"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D028",
+      "direction": "A2:GTS-06>A1:DB-02",
+      "fields": [
+        "actual_source_product",
+        "native_receipts"
+      ],
+      "binding": [
+        "GR-CMP-V3"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D029",
+      "direction": "A2:CMP-04>A1:DB-02",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "OP13"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D030",
+      "direction": "A2:DIA-P01>A1:DB-02",
+      "fields": [
+        "actual_source_product",
+        "native_receipts"
+      ],
+      "binding": [
+        "C3-DIA-P01"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D031",
+      "direction": "A2:DIA-P02>A1:DB-02",
+      "fields": [
+        "actual_source_product",
+        "native_receipts"
+      ],
+      "binding": [
+        "C3-DIA-P02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D032",
+      "direction": "A2:DIA-P03>A1:DB-02",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C03"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D033",
+      "direction": "A2:DIA-P10>A1:DB-02",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C03"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D034",
+      "direction": "A2:DIA-P05>A1:DB-02",
+      "fields": [
+        "actual_source_product",
+        "native_receipts"
+      ],
+      "binding": [
+        "C3-DIA-P05"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D035",
+      "direction": "A2:DIA-P08>A1:DB-02",
+      "fields": [
+        "actual_source_product",
+        "native_receipts"
+      ],
+      "binding": [
+        "C3-DIA-P08"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D036",
+      "direction": "A2:FCA-01>A1:DB-02",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D037",
+      "direction": "A2:FCA-02>A1:DB-02",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D038",
+      "direction": "A2:FCA-03>A1:DB-02",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D039",
+      "direction": "A2:FCA-05>A1:DB-02",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D040",
+      "direction": "A2:CMP-06>A1:DB-02",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D041",
+      "direction": "A2:MDE-07>A1:DB-02",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "OP08"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D042",
+      "direction": "A2:MDE-07>A1:DB-08",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "OP09"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D043",
+      "direction": "A2:FCA-04>A1:DB-08",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "OP04"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D044",
+      "direction": "A2:FCA-05>A1:DB-08",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "OP04"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D045",
+      "direction": "A2:ONT-01>A1:DB-08",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "OP04"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D046",
+      "direction": "A2:ONT-04>A1:DB-08",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "OP04"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D047",
+      "direction": "A2:MDE-01>A1:DB-08",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C08"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D048",
+      "direction": "A2:CMP-01>A1:DB-08",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C08"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D049",
+      "direction": "A2:FCA-02>A1:DB-13",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "OP02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D050",
+      "direction": "A2:FCA-05>A1:DB-13",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "OP02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D051",
+      "direction": "A2:FCA-01>A1:DB-13",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "OP01"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D052",
+      "direction": "A2:CMP-06>A1:DB-13",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D053",
+      "direction": "A2:DIA-P06>A1:DB-13",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "EX-V2-Q01"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D054",
+      "direction": "A2:DIA-P07>A1:DB-13",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "EX-V2-Q01"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D055",
+      "direction": "A2:GTS-05>A1:DB-13",
+      "fields": [
+        "actual_source_product",
+        "native_receipts"
+      ],
+      "binding": [
+        "GR-CMP-V3"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D056",
+      "direction": "A2:GTS-06>A1:DB-13",
+      "fields": [
+        "actual_source_product",
+        "native_receipts"
+      ],
+      "binding": [
+        "GR-CMP-V3"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D057",
+      "direction": "A2:FCA-01>A1:IR-05",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D058",
+      "direction": "A2:FCA-01>A1:IR-06",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D059",
+      "direction": "A2:FCA-01>A1:IR-07",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D060",
+      "direction": "A2:FCA-01>A1:CI-01",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D061",
+      "direction": "A2:FCA-02>A1:IR-05",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D062",
+      "direction": "A2:FCA-02>A1:IR-06",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D063",
+      "direction": "A2:FCA-02>A1:IR-07",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D064",
+      "direction": "A2:FCA-02>A1:CI-01",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D065",
+      "direction": "A2:FCA-03>A1:IR-05",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D066",
+      "direction": "A2:FCA-03>A1:IR-06",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D067",
+      "direction": "A2:FCA-03>A1:IR-07",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D068",
+      "direction": "A2:FCA-03>A1:CI-01",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D069",
+      "direction": "A2:FCA-05>A1:IR-05",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D070",
+      "direction": "A2:FCA-05>A1:IR-06",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D071",
+      "direction": "A2:FCA-05>A1:IR-07",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D072",
+      "direction": "A2:FCA-05>A1:CI-01",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D073",
+      "direction": "A2:CMP-06>A1:IR-05",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D074",
+      "direction": "A2:CMP-06>A1:IR-06",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D075",
+      "direction": "A2:CMP-06>A1:IR-07",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D076",
+      "direction": "A2:CMP-06>A1:CI-01",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D077",
+      "direction": "A2:GTS-01>A1:DB-09",
+      "fields": [
+        "actual_source_product",
+        "native_receipts"
+      ],
+      "binding": [
+        "GR-CMP-V3"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D078",
+      "direction": "A2:GTS-02>A1:DB-09",
+      "fields": [
+        "actual_source_product",
+        "native_receipts"
+      ],
+      "binding": [
+        "GR-CMP-V3"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D079",
+      "direction": "A2:GTS-03>A1:DB-09",
+      "fields": [
+        "actual_source_product",
+        "native_receipts"
+      ],
+      "binding": [
+        "GR-CMP-V3"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D080",
+      "direction": "A2:GTS-06>A1:DB-09",
+      "fields": [
+        "actual_source_product",
+        "native_receipts"
+      ],
+      "binding": [
+        "GR-CMP-V3"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D081",
+      "direction": "A2:MDE-02>A1:DB-09",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "OP09"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D082",
+      "direction": "A2:MDE-04>A1:DB-09",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "OP09"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D083",
+      "direction": "A2:MDE-07>A1:DB-09",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "OP09"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D084",
+      "direction": "A2:CMP-05>A1:AR-04",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C03",
+        "S12-C07"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D085",
+      "direction": "A2:ONT-05>A1:AR-04",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C03"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D086",
+      "direction": "A2:MDE-03>A1:AR-04",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C04"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D087",
+      "direction": "A2:FCA-02>A1:AR-05",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "OP02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D088",
+      "direction": "A2:FCA-05>A1:AR-05",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "OP02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D089",
+      "direction": "A2:CMP-06>A1:AR-05",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "OP02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D090",
+      "direction": "A2:DIA-P13>A1:AR-05",
+      "fields": [
+        "actual_source_product",
+        "native_receipts"
+      ],
+      "binding": [
+        "C3-DIA-P13"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D091",
+      "direction": "A2:MDE-01>A1:AR-05",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C08"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D092",
+      "direction": "A2:MDE-02>A1:AR-05",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C08"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D093",
+      "direction": "A2:CMP-01>A1:AR-05",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C08"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D094",
+      "direction": "A1:DB-05>A2:FCA-04",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "V3-DB05-EPISTEMIC-ENVELOPE"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D095",
+      "direction": "A1:DB-05>A2:FCA-05",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "V3-DB05-EPISTEMIC-ENVELOPE"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D096",
+      "direction": "A1:DB-05>A2:MDE-01",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts",
+        "additional_receivings"
+      ],
+      "binding": [
+        "V3-DB05-EPISTEMIC-ENVELOPE"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D097",
+      "direction": "A1:DB-05>A2:MDE-02",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts",
+        "additional_receivings"
+      ],
+      "binding": [
+        "V3-DB05-EPISTEMIC-ENVELOPE"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D098",
+      "direction": "A1:DB-05>A2:CMP-01",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "V3-DB05-EPISTEMIC-ENVELOPE"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D099",
+      "direction": "A1:DB-05>A2:DIA-P03",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "V3-DB05-QUERY-WARRANT"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D100",
+      "direction": "A1:DB-05>A2:DIA-P08",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "V3-DB05-QUERY-WARRANT"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D101",
+      "direction": "A1:DB-05>A2:DIA-P06",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "V3-DB05-QUERY-WARRANT"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D102",
+      "direction": "A2:CMP-05>A1:DB-02",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "OP14"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D103",
+      "direction": "A2:FCA-02>A1:DB-14",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "OP02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D104",
+      "direction": "A2:FCA-05>A1:DB-14",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "OP02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D105",
+      "direction": "A2:CMP-06>A1:DB-14",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "OP02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D106",
+      "direction": "A2:MDE-04>A1:DB-14",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "OP09"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D107",
+      "direction": "A2:MDE-07>A1:DB-14",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "OP09"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D108",
+      "direction": "A2:MDE-03>A1:DB-14",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "OP08"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D109",
+      "direction": "A2:GTS-06>A1:DB-14",
+      "fields": [
+        "actual_source_product",
+        "native_receipts"
+      ],
+      "binding": [
+        "GR-CMP-V3"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D110",
+      "direction": "A2:CMP-04>A1:DB-11",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "OP13"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D111",
+      "direction": "A2:FCA-02>A1:DB-05",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D112",
+      "direction": "A2:CMP-06>A1:DB-05",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D113",
+      "direction": "A2:FCA-04>A1:AR-01",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C04"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D114",
+      "direction": "A2:FCA-05>A1:AR-01",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C04"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D115",
+      "direction": "A2:MDE-01>A1:AR-01",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C04"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D116",
+      "direction": "A2:MDE-02>A1:AR-01",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C04"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D117",
+      "direction": "A2:MDE-03>A1:AR-01",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C04"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D118",
+      "direction": "A2:MDE-05>A1:AR-01",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C06"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D119",
+      "direction": "A2:MDE-06>A1:AR-01",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C06"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D120",
+      "direction": "A2:CMP-01>A1:AR-01",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C04"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D121",
+      "direction": "A2:CMP-03>A1:AR-01",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C06"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D122",
+      "direction": "A2:ONT-03>A1:AR-01",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C04"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D123",
+      "direction": "A2:MDE-01>A1:AR-02",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C08"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D124",
+      "direction": "A2:CMP-01>A1:AR-02",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C08"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D125",
+      "direction": "A1:DB-03>A2:MDE-07",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C05"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D126",
+      "direction": "A1:DB-03>A2:CMP-06",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C05"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D127",
+      "direction": "A1:DB-03>A2:CMP-04",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C05"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D128",
+      "direction": "A1:DB-04>A2:MDE-07",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C05"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D129",
+      "direction": "A1:DB-04>A2:CMP-06",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C05"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D130",
+      "direction": "A1:DB-04>A2:CMP-04",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C05"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D131",
+      "direction": "A1:DB-07>A2:MDE-07",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts",
+        "additional_receivings"
+      ],
+      "binding": [
+        "S12-C05"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D132",
+      "direction": "A1:DB-07>A2:CMP-06",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C05"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D133",
+      "direction": "A1:DB-07>A2:CMP-04",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C05"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D134",
+      "direction": "A1:DB-14>A2:MDE-07",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C05"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D135",
+      "direction": "A1:DB-14>A2:CMP-06",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C05"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D136",
+      "direction": "A1:DB-14>A2:CMP-04",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C05"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D137",
+      "direction": "A1:DB-02>A2:CMP-04",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C03"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D138",
+      "direction": "A1:DB-11>A2:CMP-04",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C03"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D139",
+      "direction": "A1:DB-07>A2:MDE-01",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D140",
+      "direction": "A1:DB-07>A2:MDE-02",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D141",
+      "direction": "A1:IR-02>A2:MDE-01",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D142",
+      "direction": "A1:IR-02>A2:MDE-02",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D143",
+      "direction": "A1:IR-02>A2:MDE-07",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D144",
+      "direction": "A1:IR-05>A2:MDE-01",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D145",
+      "direction": "A1:IR-05>A2:MDE-02",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D146",
+      "direction": "A1:IR-05>A2:MDE-07",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D147",
+      "direction": "A1:IR-07>A2:MDE-01",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D148",
+      "direction": "A1:IR-07>A2:MDE-02",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D149",
+      "direction": "A1:IR-07>A2:MDE-07",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D150",
+      "direction": "A1:IR-08>A2:MDE-01",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D151",
+      "direction": "A1:IR-08>A2:MDE-02",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D152",
+      "direction": "A1:IR-08>A2:MDE-07",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D153",
+      "direction": "A1:AR-08>A2:MDE-01",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D154",
+      "direction": "A1:AR-08>A2:MDE-02",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D155",
+      "direction": "A1:AR-08>A2:MDE-07",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D156",
+      "direction": "A1:CI-01>A2:MDE-01",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D157",
+      "direction": "A1:CI-01>A2:MDE-02",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D158",
+      "direction": "A1:CI-01>A2:MDE-07",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D159",
+      "direction": "A1:DB-05>A2:MDE-07",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D160",
+      "direction": "A1:IR-09>A2:MDE-01",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D161",
+      "direction": "A1:IR-09>A2:MDE-02",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D162",
+      "direction": "A1:IR-09>A2:MDE-07",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D163",
+      "direction": "A1:DB-13>A2:MDE-01",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D164",
+      "direction": "A1:DB-13>A2:MDE-02",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D165",
+      "direction": "A1:DB-13>A2:MDE-07",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D166",
+      "direction": "A1:IR-10>A2:MDE-01",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D167",
+      "direction": "A1:IR-10>A2:MDE-02",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    },
+    {
+      "id": "V3A-D168",
+      "direction": "A1:IR-10>A2:MDE-07",
+      "fields": [
+        "actual_source_product",
+        "source_premises_preserved",
+        "native_receipts"
+      ],
+      "binding": [
+        "S12-C01",
+        "S12-C02"
+      ],
+      "prior_status": "material",
+      "corrected_status": "material"
+    }
+  ],
+  "affected_count": 168,
+  "source_owned_S_bindings": 99,
+  "retained_science": "Legitimate scoped contributions, original raw operands, completed computations and all classifications are preserved; attribution and premise consistency are corrected across the entire default-selection causal population."
+}

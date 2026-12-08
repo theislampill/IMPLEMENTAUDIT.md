@@ -1,0 +1,107 @@
+[
+  {
+    "id": "C-B01",
+    "initial": "C01",
+    "question": "What integration is already prior art?",
+    "sources": [
+      "C-S01",
+      "C-S03",
+      "C-S04",
+      "C-S05"
+    ],
+    "finding": "Explicit bridges pre-exist this packet; wider novelty unestablished",
+    "state": "EXAMINED",
+    "gap": "No claim of exhaustive worldwide originality search"
+  },
+  {
+    "id": "C-B02",
+    "initial": "C02",
+    "question": "Can representation change available inference rather than merely decorate?",
+    "sources": [
+      "C-S01",
+      "C-S04"
+    ],
+    "finding": "Conditional mechanism and finite insufficiency discriminator; format-performance advantage unmeasured",
+    "state": "EXAMINED",
+    "gap": "C-W06 observes three matched model receiving occurrences; no human study, population estimate or generalized format benefit is established"
+  },
+  {
+    "id": "C-B03",
+    "initial": "C03",
+    "question": "Can valid knowledge from a changed context help construct a new solution?",
+    "sources": [
+      "C-S03",
+      "C-S04",
+      "C-S05"
+    ],
+    "finding": "Reliable applicability query enables a cheaper correct finite policy; failure and nontrigger preserved",
+    "state": "EXAMINED",
+    "gap": "General empirical transfer effect unmeasured"
+  },
+  {
+    "id": "C-B04",
+    "initial": "C04",
+    "question": "Does a three-field label establish necessity or emergence?",
+    "sources": [
+      "C-S03",
+      "C-S04"
+    ],
+    "finding": "No; particular derivations can depend on combined operands while substitutions remain sufficient",
+    "state": "EXAMINED",
+    "gap": "No wider necessity theorem claimed"
+  },
+  {
+    "id": "C-B05",
+    "initial": "C05",
+    "question": "When do information loss, uncertainty and cost change the conclusion?",
+    "sources": [
+      "C-S01",
+      "C-S02",
+      "C-S04"
+    ],
+    "finding": "Tail-sensitive choices, joint feasibility and reuse horizon discriminate conditional benefit",
+    "state": "EXAMINED",
+    "gap": "Real cost and horizon estimates need receiving measurements"
+  },
+  {
+    "id": "C-B06",
+    "initial": "C06",
+    "question": "How can all eligible claims receive directional relation analysis?",
+    "sources": [],
+    "finding": "Explicit constituent matrices and composite bindings with separately examined reverse directions; complete joined population and partial-input rescreens retained",
+    "state": "EXAMINED",
+    "gap": "Semantic adequacy requires reading the bindings; a count alone is not proof"
+  },
+  {
+    "id": "C-B07",
+    "initial": "C07",
+    "question": "What can a fair bounded study establish here?",
+    "sources": [
+      "C-S02"
+    ],
+    "finding": "Exact finite-model results, the original loss-event challenge, and C-W06 matched receiving/action and artifact-size observations; general format efficacy and lifecycle effects remain unestablished",
+    "state": "EXAMINED",
+    "gap": "No field or long-term comparative study performed"
+  },
+  {
+    "id": "C-B08",
+    "initial": "C08",
+    "question": "What is passed to S and neutral engineering receiving?",
+    "sources": [],
+    "finding": "Conditional knowledge, operative inputs/outputs, costs, uncertainty and discriminators; no native allocation",
+    "state": "EXAMINED",
+    "gap": "A1/A2 concluded inputs not received; D qualification pending"
+  },
+  {
+    "id": "C-B09",
+    "initial": "added by primary citation discovery",
+    "question": "What recent integration proposals warrant bounded follow-up?",
+    "sources": [
+      "C-S06",
+      "C-S07"
+    ],
+    "finding": "Current knowledge-graph reuse and guideline-transfer records located",
+    "state": "EXAMINED_AT_ABSTRACT_SCOPE",
+    "gap": "Full methods of these two frontier records not received; no instrument efficacy claim depends on them"
+  }
+]

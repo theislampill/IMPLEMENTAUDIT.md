@@ -1,0 +1,44 @@
+{
+  "scope": "Branch structural correspondence and exact locator existence; no semantic or independent qualification",
+  "pair_count": 1680,
+  "direction_count": 3360,
+  "block_count": 133,
+  "status_counts": {
+    "bounded_no_material": 7,
+    "examined_unresolved": 678,
+    "material": 2675,
+    "not_examined": 0
+  },
+  "errors": [],
+  "corrupted_copy_controls": [
+    {
+      "corruption": "missing pair",
+      "rejected": true
+    },
+    {
+      "corruption": "corrupt reverse",
+      "rejected": true
+    },
+    {
+      "corruption": "material without receiving product",
+      "rejected": true
+    },
+    {
+      "corruption": "invalid status",
+      "rejected": true
+    },
+    {
+      "corruption": "missing block member",
+      "rejected": true
+    }
+  ],
+  "finite_program_matches_recorded_result": true,
+  "success": true,
+  "focused_v2_receiving": {
+    "finding": "QF02",
+    "current_science": "corrections/qf02/REPORT.md",
+    "current_counts": "2,672 material /681 unresolved /7 bounded no-material",
+    "original_validation_scope": "Any preceding validation/output fields refer to their original v1 payload and are reusable only for unchanged evidence. Final v2 checks are outside the scientific core in verification/.",
+    "terminal_acceptance": false
+  }
+}

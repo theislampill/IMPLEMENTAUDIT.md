@@ -1,0 +1,238 @@
+{
+  "id": "RECEIVE-ARIR-IRAPPLY-01",
+  "received_date": "2026-12-06",
+  "role": "A1 coauthor bounded receiving correction; not independent review",
+  "input_path": "research/retrieval/predicates.json",
+  "prior_received_file_sha256": "a246f1fcbded24d6dd026da93a200e9de6aecf111ee51a8618b2f41fd27167f6",
+  "received_file_sha256": "a246f1fcbded24d6dd026da93a200e9de6aecf111ee51a8618b2f41fd27167f6",
+  "predicate_id": "PRED-IR-APPLY",
+  "received_signature": "ContextMatch(item,task,valid_time,preconditions)",
+  "received_claim": "All required decisive temporal and other scope conditions are determined and permit the proposed use. Reporting uncertainty is a separate fidelity obligation.",
+  "received_outcomes": {
+    "PASS": "All required decisive conditions are known and match; any residual nondispositive uncertainty is declared",
+    "FAIL": "At least one required decisive condition is known to be incompatible, whether or not that incompatibility is correctly reported",
+    "UNKNOWN": "Applicable but missing/contested decisive evidence prevents judgment",
+    "INAPPLICABLE": "Explicit antecedent does not hold",
+    "NOT_EVALUATED": "Assessment not performed; no implied success"
+  },
+  "scope": "Only the24 AR↔IR-08 directions reconsidered. Other216 interfaces were not reinvestigated and remain byte-equivalent at canonical member-record serialization.",
+  "semantic_receiving_rule": "PASS requires all REQUIRED decisive conditions known and matching. Missing decisive evidence means UNKNOWN even if disclosed. Known incompatibility means FAIL even if correctly reported. Disclosure/reporting fidelity is separate from successful contextual applicability. MATERIAL_RELATION is a relation disposition, never a predicate PASS.",
+  "affected_direction_receipts": [
+    {
+      "source_id": "AR-01",
+      "target_id": "IR-08",
+      "previous_status": "MATERIAL_RELATION",
+      "received_status": "MATERIAL_RELATION",
+      "disposition": "CLASSIFICATION_UNCHANGED",
+      "predicate_result_is_not_relation_status": true
+    },
+    {
+      "source_id": "IR-08",
+      "target_id": "AR-01",
+      "previous_status": "MATERIAL_RELATION",
+      "received_status": "MATERIAL_RELATION",
+      "disposition": "CLASSIFICATION_UNCHANGED",
+      "predicate_result_is_not_relation_status": true
+    },
+    {
+      "source_id": "AR-02",
+      "target_id": "IR-08",
+      "previous_status": "MATERIAL_RELATION",
+      "received_status": "MATERIAL_RELATION",
+      "disposition": "CLASSIFICATION_UNCHANGED",
+      "predicate_result_is_not_relation_status": true
+    },
+    {
+      "source_id": "IR-08",
+      "target_id": "AR-02",
+      "previous_status": "MATERIAL_RELATION",
+      "received_status": "MATERIAL_RELATION",
+      "disposition": "CLASSIFICATION_UNCHANGED",
+      "predicate_result_is_not_relation_status": true
+    },
+    {
+      "source_id": "AR-03",
+      "target_id": "IR-08",
+      "previous_status": "MATERIAL_RELATION",
+      "received_status": "MATERIAL_RELATION",
+      "disposition": "CLASSIFICATION_UNCHANGED",
+      "predicate_result_is_not_relation_status": true
+    },
+    {
+      "source_id": "IR-08",
+      "target_id": "AR-03",
+      "previous_status": "MATERIAL_RELATION",
+      "received_status": "MATERIAL_RELATION",
+      "disposition": "CLASSIFICATION_UNCHANGED",
+      "predicate_result_is_not_relation_status": true
+    },
+    {
+      "source_id": "AR-04",
+      "target_id": "IR-08",
+      "previous_status": "MATERIAL_RELATION",
+      "received_status": "MATERIAL_RELATION",
+      "disposition": "CLASSIFICATION_UNCHANGED",
+      "predicate_result_is_not_relation_status": true
+    },
+    {
+      "source_id": "IR-08",
+      "target_id": "AR-04",
+      "previous_status": "MATERIAL_RELATION",
+      "received_status": "MATERIAL_RELATION",
+      "disposition": "CLASSIFICATION_UNCHANGED",
+      "predicate_result_is_not_relation_status": true
+    },
+    {
+      "source_id": "AR-05",
+      "target_id": "IR-08",
+      "previous_status": "MATERIAL_RELATION",
+      "received_status": "MATERIAL_RELATION",
+      "disposition": "CLASSIFICATION_UNCHANGED",
+      "predicate_result_is_not_relation_status": true
+    },
+    {
+      "source_id": "IR-08",
+      "target_id": "AR-05",
+      "previous_status": "MATERIAL_RELATION",
+      "received_status": "MATERIAL_RELATION",
+      "disposition": "CLASSIFICATION_UNCHANGED",
+      "predicate_result_is_not_relation_status": true
+    },
+    {
+      "source_id": "AR-06",
+      "target_id": "IR-08",
+      "previous_status": "MATERIAL_RELATION",
+      "received_status": "MATERIAL_RELATION",
+      "disposition": "CLASSIFICATION_UNCHANGED",
+      "predicate_result_is_not_relation_status": true
+    },
+    {
+      "source_id": "IR-08",
+      "target_id": "AR-06",
+      "previous_status": "MATERIAL_RELATION",
+      "received_status": "MATERIAL_RELATION",
+      "disposition": "CLASSIFICATION_UNCHANGED",
+      "predicate_result_is_not_relation_status": true
+    },
+    {
+      "source_id": "AR-07",
+      "target_id": "IR-08",
+      "previous_status": "MATERIAL_RELATION",
+      "received_status": "MATERIAL_RELATION",
+      "disposition": "CLASSIFICATION_UNCHANGED",
+      "predicate_result_is_not_relation_status": true
+    },
+    {
+      "source_id": "IR-08",
+      "target_id": "AR-07",
+      "previous_status": "MATERIAL_RELATION",
+      "received_status": "MATERIAL_RELATION",
+      "disposition": "CLASSIFICATION_UNCHANGED",
+      "predicate_result_is_not_relation_status": true
+    },
+    {
+      "source_id": "AR-08",
+      "target_id": "IR-08",
+      "previous_status": "MATERIAL_RELATION",
+      "received_status": "MATERIAL_RELATION",
+      "disposition": "CLASSIFICATION_UNCHANGED",
+      "predicate_result_is_not_relation_status": true
+    },
+    {
+      "source_id": "IR-08",
+      "target_id": "AR-08",
+      "previous_status": "MATERIAL_RELATION",
+      "received_status": "MATERIAL_RELATION",
+      "disposition": "CLASSIFICATION_UNCHANGED",
+      "predicate_result_is_not_relation_status": true
+    },
+    {
+      "source_id": "AR-09",
+      "target_id": "IR-08",
+      "previous_status": "MATERIAL_RELATION",
+      "received_status": "MATERIAL_RELATION",
+      "disposition": "CLASSIFICATION_UNCHANGED",
+      "predicate_result_is_not_relation_status": true
+    },
+    {
+      "source_id": "IR-08",
+      "target_id": "AR-09",
+      "previous_status": "MATERIAL_RELATION",
+      "received_status": "MATERIAL_RELATION",
+      "disposition": "CLASSIFICATION_UNCHANGED",
+      "predicate_result_is_not_relation_status": true
+    },
+    {
+      "source_id": "AR-10",
+      "target_id": "IR-08",
+      "previous_status": "MATERIAL_RELATION",
+      "received_status": "MATERIAL_RELATION",
+      "disposition": "CLASSIFICATION_UNCHANGED",
+      "predicate_result_is_not_relation_status": true
+    },
+    {
+      "source_id": "IR-08",
+      "target_id": "AR-10",
+      "previous_status": "MATERIAL_RELATION",
+      "received_status": "MATERIAL_RELATION",
+      "disposition": "CLASSIFICATION_UNCHANGED",
+      "predicate_result_is_not_relation_status": true
+    },
+    {
+      "source_id": "AR-11",
+      "target_id": "IR-08",
+      "previous_status": "MATERIAL_RELATION",
+      "received_status": "MATERIAL_RELATION",
+      "disposition": "CLASSIFICATION_UNCHANGED",
+      "predicate_result_is_not_relation_status": true
+    },
+    {
+      "source_id": "IR-08",
+      "target_id": "AR-11",
+      "previous_status": "MATERIAL_RELATION",
+      "received_status": "MATERIAL_RELATION",
+      "disposition": "CLASSIFICATION_UNCHANGED",
+      "predicate_result_is_not_relation_status": true
+    },
+    {
+      "source_id": "AR-12",
+      "target_id": "IR-08",
+      "previous_status": "MATERIAL_RELATION",
+      "received_status": "MATERIAL_RELATION",
+      "disposition": "CLASSIFICATION_UNCHANGED",
+      "predicate_result_is_not_relation_status": true
+    },
+    {
+      "source_id": "IR-08",
+      "target_id": "AR-12",
+      "previous_status": "MATERIAL_RELATION",
+      "received_status": "MATERIAL_RELATION",
+      "disposition": "CLASSIFICATION_UNCHANGED",
+      "predicate_result_is_not_relation_status": true
+    }
+  ],
+  "contract_clarifications": [
+    {
+      "source_id": "AR-02",
+      "target_id": "IR-08",
+      "before": "An authentic historical source can remain inapplicable to the present task; original reliability and present relevance must not be conflated.",
+      "after": "An authentic historical source can fail a required decisive condition for the present task. PRED-IR-APPLY returns FAIL for a known incompatibility and UNKNOWN for a missing decisive condition; authenticity or correct disclosure cannot turn either result into PASS.",
+      "change_kind": "RECEIVING_SEMANTIC_CLARIFICATION_NO_RELATION_RECLASSIFICATION"
+    },
+    {
+      "source_id": "IR-08",
+      "target_id": "AR-08",
+      "before": "Temporal context matching directly supplies a receiving criterion for comparing the old record's conditions with the present task, preserving unknown fields.",
+      "after": "Temporal context matching supplies a receiving criterion for comparing the old record with the present task: PASS requires every required decisive condition known and matching; a missing decisive condition is UNKNOWN and a known incompatibility is FAIL. Correctly reporting either limitation is a separate fidelity obligation.",
+      "change_kind": "RECEIVING_SEMANTIC_CLARIFICATION_NO_RELATION_RECLASSIFICATION"
+    }
+  ],
+  "relation_classification_changes": [],
+  "census_change": false,
+  "unaffected_interface_count": 216,
+  "unaffected_interface_digest_before": "3735a032397ab9a954353b92c6755775aa47eade26f0f800996582ab29fa48e5",
+  "unaffected_interface_digest_after": "3735a032397ab9a954353b92c6755775aa47eade26f0f800996582ab29fa48e5",
+  "cross_file_predecessor_sha256": "47d22398e4f73cb0babd28b9338b89bc67319c780347f757defc0fedfff7f131",
+  "result": "RECEIVED_AND_RECHECKED_WITH_TWO_WORDING_CLARIFICATIONS",
+  "cross_file_successor_sha256": "5c455698a553c9b040ba356bab1cb5ee627140bfd7b9fcd22f061b38c7d44854"
+}

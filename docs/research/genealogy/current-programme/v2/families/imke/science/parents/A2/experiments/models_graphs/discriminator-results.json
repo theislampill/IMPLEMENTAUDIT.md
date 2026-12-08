@@ -1,0 +1,214 @@
+[
+  {
+    "id": "CASE-MDE-01",
+    "label": "Lawful projection with preserved complement",
+    "input_domain": "C={0,1,2}^2; A={0,1,2}; get(c)=c[0]; put(a,c)=(a,c[1])",
+    "result": {
+      "GetPut": true,
+      "PutGet": true,
+      "PutPut": true
+    },
+    "adverse_witness": {
+      "input": [
+        1,
+        2
+      ],
+      "bad_put": [
+        1,
+        0
+      ]
+    },
+    "external_limit": "Relabeling the first component from meters to seconds changes intended meaning without changing any checked equation.",
+    "cheap_control": "Direct assignment of the first field gives identical values on this domain; a lens framework earns its cost only through composition, repeated updates, or stronger checked obligations."
+  },
+  {
+    "id": "CASE-MDE-02",
+    "label": "Generate feasible alternatives without an initial defect",
+    "input": {
+      "tasks": [
+        "u",
+        "v",
+        "w"
+      ],
+      "processors": [
+        "A",
+        "B"
+      ],
+      "constraint": "u and v colocated",
+      "objectives": [
+        "cross-processor dependency count",
+        "maximum processor load"
+      ]
+    },
+    "generated_options": 8,
+    "feasible": [
+      {
+        "u": "A",
+        "v": "A",
+        "w": "A"
+      },
+      {
+        "u": "A",
+        "v": "A",
+        "w": "B"
+      },
+      {
+        "u": "B",
+        "v": "B",
+        "w": "A"
+      },
+      {
+        "u": "B",
+        "v": "B",
+        "w": "B"
+      }
+    ],
+    "pareto_scores": [
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "result": "All four feasible solutions are Pareto-optimal because communication and load trade off; no universal best solution follows.",
+    "cheap_control": "Plain relation/table enumeration with identical inputs yields exactly the same feasible set.",
+    "external_limit": "The dependency and load definitions are stipulated. No operational suitability, scalability, or cost advantage is measured."
+  },
+  {
+    "id": "CASE-MDE-03",
+    "label": "Coupled field migration and selective revision",
+    "migration": "name -> display_name preserving IDs and values",
+    "migrated_models": [
+      {
+        "id": "p1",
+        "display_name": "Ada"
+      },
+      {
+        "id": "p2",
+        "display_name": "Lin"
+      }
+    ],
+    "stale_consumer_failure": "'name'",
+    "repaired_output": [
+      "ADA",
+      "LIN"
+    ],
+    "affected": [
+      "models",
+      "renderer",
+      "snapshot"
+    ],
+    "unaffected": [
+      "billing"
+    ],
+    "cheap_control": "A one-off explicit migration and renderer edit is sufficient here. Dependency indexing becomes useful when the map is large or reused.",
+    "external_limit": "Exclusion of billing is conditional on the declared complete dependency map, not a discovered real-system independence fact."
+  },
+  {
+    "id": "CASE-GTS-01",
+    "label": "Deletion context is part of admissibility",
+    "graph": {
+      "nodes": [
+        "a",
+        "b"
+      ],
+      "edges": [
+        [
+          "a",
+          "b"
+        ]
+      ]
+    },
+    "delete_node_only": "FAIL: unmatched incident edge would dangle",
+    "delete_node_and_incident_edge": "PASS for this explicit finite dangling check",
+    "cheap_control": "An explicit referential-integrity check detects exactly this one incident-edge obstruction.",
+    "external_limit": "No DPO engine was implemented; the finite injective node/edge case has no other identification obstruction. No permission to erase the adjacent relation follows."
+  },
+  {
+    "id": "CASE-GTS-02",
+    "label": "Structural disjointness, shared data, and negative guards",
+    "positive": "Independent writes to two coordinates commute.",
+    "shared_attribute": {
+      "double_then_increment": 3,
+      "increment_then_double": 4
+    },
+    "negative_guard": "Both disjoint coordinate updates are initially allowed by 'no occupied slot'; either first step disables the other.",
+    "cheap_control": "A declared read/write/guard set is enough for these tiny updates; graph critical-pair machinery is not shown cheaper.",
+    "external_limit": "The global guard is a finite state analogue of produce-forbid interference, not an executed NAC critical-pair implementation."
+  },
+  {
+    "id": "CASE-GTS-03",
+    "label": "Restricted local checks need domain closure",
+    "positive_diamond": {
+      "s": [
+        "x",
+        "y"
+      ],
+      "x": [
+        "z"
+      ],
+      "y": [
+        "z"
+      ],
+      "z": []
+    },
+    "positive_normal_forms": [
+      "z"
+    ],
+    "adverse_relation": {
+      "s": [
+        "t"
+      ],
+      "t": [
+        "a",
+        "b"
+      ],
+      "a": [],
+      "b": []
+    },
+    "declared_domain": [
+      "s"
+    ],
+    "locally_confluent_on_domain": true,
+    "domain_closed": false,
+    "reachable_normal_forms": [
+      "a",
+      "b"
+    ],
+    "cheap_control": "Complete reachability enumeration decides these finite systems directly.",
+    "external_limit": "This is an abstract reduction counterexample to dropping closure; it does not implement graph critical-pair analysis or refute a theorem with closure."
+  },
+  {
+    "id": "CASE-GTS-04",
+    "label": "Exact local improvement can miss a better reachable repair",
+    "transition": {
+      "start": [
+        "greedy",
+        "detour"
+      ],
+      "greedy": [],
+      "detour": [
+        "best"
+      ],
+      "best": []
+    },
+    "violation_count": {
+      "start": 2,
+      "greedy": 1,
+      "detour": 3,
+      "best": 0
+    },
+    "greedy_terminal": "greedy",
+    "best_reachable": "best",
+    "all_states_hard_valid": true,
+    "no_zero_violation_first_move": {
+      "start": []
+    },
+    "result": "A temporary soft-constraint worsening reaches zero violations; greedy improvement stops at one. Requiring immediate full satisfaction deadlocks this repair path.",
+    "cheap_control": "Enumerating all four states finds the better result; an exact local ranking has no global-optimality implication.",
+    "external_limit": "Scores and transition availability are stipulated; no empirical graph-repair algorithm comparison is claimed."
+  }
+]

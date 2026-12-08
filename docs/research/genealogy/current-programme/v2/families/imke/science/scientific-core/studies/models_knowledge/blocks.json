@@ -1,0 +1,63 @@
+{
+  "schema": "scientific-json-storage-index/1",
+  "logical_path": "scientific-core/studies/models_knowledge/blocks.json",
+  "logical_schema": null,
+  "purpose": "Lossless physical storage index. Decompress payload before applying the original scientific schema or identity checks.",
+  "payload": {
+    "href": "blocks.json.gz",
+    "bytes": 624427,
+    "sha256": "71a30bbcb75c2958e2105c8ad2d014c4f49d3c3ea64628599a3a802ca322c5b0",
+    "git_blob_sha1": "cd1d4c28ee31a7a2d2fdb8d2f81d7660b835fc88",
+    "uncompressed": {
+      "bytes": 4320041,
+      "sha256": "6ab25af3512291774f3365a823a6b5c4c59e84f2474cd752495bb25f3241070c",
+      "git_blob_sha1": "af709c063c1cb7c751384b64440d9408a2bb07f8"
+    }
+  },
+  "original_metadata": {
+    "metadata": {
+      "scope": "A2 46 × A3 40 canonical cross-composite pairs, both directions; no A1 pairs here",
+      "role": "S coauthor scientific research; not independent review/acceptance",
+      "semantics": "Material means a concrete partial analytical receiving contribution, not whole-predicate PASS. Unknown empirical effects and uninstantiated adapters remain explicit. A bounded negative applies only to the named current carrier/task.",
+      "source_subjects": [
+        "IMKE-A2-AUTHOR-20261206-v4",
+        "A3-L3-author-v3"
+      ],
+      "core_manifest_sha256": {
+        "A2": "ef9befa6b741804b173705e4f82720e9eee201d0f8f491a5183d25ba4e5b1e02",
+        "A3": "ed7baeca52fbe6b63431bf7add2a7a24249360234257bc89fa1fd5bf9d430b42"
+      },
+      "pair_count": 1840,
+      "direction_count": 3680,
+      "direction_status_counts": {
+        "material": 919,
+        "examined_unresolved": 2607,
+        "bounded_no_material": 154,
+        "not_examined": 0
+      },
+      "explicit_status_rows": true,
+      "coverage_claim": "Every canonical pair considered through the specific A3 receiver operation and individual A2 semantic binding. No claim to exhaust all possible future adapters, populations or empirical effects.",
+      "review_risk": "General methods have broad partial operand maps. Inspect their member bindings before extending a relation to a stronger current-outcome claim. A source can narrow a claim or supply a task specification while most of the target predicate remains unresolved.",
+      "QF03_correction": {
+        "affected_directions": 19,
+        "withdrawn_old_products": 19,
+        "replacement_material": 11,
+        "examined_unresolved": 8,
+        "evidence": "corrections/qf03/directional-deltas.json"
+      }
+    }
+  },
+  "original_metadata_scope": "Exact all top-level non-array values, plus each top-level array whose encoded JSON is at most65536 bytes; every field remains in the exact complete payload.",
+  "records": {
+    "array": "/blocks",
+    "count": 156
+  },
+  "record_arrays": [
+    {
+      "array": "/blocks",
+      "count": 156
+    }
+  ],
+  "relative_reference_base": "Original logical file location: scientific-core/studies/models_knowledge/blocks.json",
+  "restoration_guide": "../../../SCIENTIFIC_DATA.md"
+}

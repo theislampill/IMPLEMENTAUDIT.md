@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-06",
+  "scope": "JSON parse, unique identities, developed-field presence, reference integrity, candidate retention and canonical agreement, evaluator-state distinction, typed relation endpoints, source-claim agreement and fixture evidence label. No source truth, scholarly adequacy, causal inference or independent review certified.",
+  "errors": [],
+  "passed": true,
+  "corrupted_copy_controls": [
+    {
+      "control": "remove_canonical_claim",
+      "rejected": true,
+      "example_error": "Canonical population differs from claims"
+    },
+    {
+      "control": "remove_required_attribute",
+      "rejected": true,
+      "example_error": "IR-09 has dangling attribute_ids"
+    },
+    {
+      "control": "erase_rejected_candidate_mapping",
+      "rejected": true,
+      "example_error": "CAND-IR-01 lost canonical relational content"
+    },
+    {
+      "control": "conflate_unknown_with_pass",
+      "rejected": true,
+      "example_error": "PRED-IR-NEED conflates or omits evaluator state"
+    },
+    {
+      "control": "promote_fixture_to_empirical_trial",
+      "rejected": true,
+      "example_error": "Probe evidence kind overstated or missing"
+    }
+  ],
+  "controls_passed": true
+}

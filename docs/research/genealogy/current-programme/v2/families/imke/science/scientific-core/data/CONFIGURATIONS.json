@@ -1,0 +1,378 @@
+{
+  "schema": "IMKE-S-configurations-v2",
+  "mandatory_pipeline": false,
+  "configurations": [
+    {
+      "id": "S-CFG01",
+      "title": "Direct sufficient receiving",
+      "parents": [
+        "A1:AR-06",
+        "A1:AR-09",
+        "A3:KM-P04"
+      ],
+      "bridge_ids": [
+        "SB06"
+      ],
+      "candidate_ids": [
+        "S-N14"
+      ],
+      "trigger": "Small stable question; one accessible record and understood interpretation suffice.",
+      "actual_information_order_and_operation": "Read the exact record/codebook and answer the named question; omit ranking, lattice, ontology runtime and general transformation machinery.",
+      "joint_witness_and_independent_premises": "Record identity, availability and current question compatibility; an observed receiver outcome is required only for the asserted use-effect claim.",
+      "omission_alternative_and_reentry": "Reopen source or add a distinction if a changed question creates collisions; reconstruct if source is unavailable.",
+      "burden": "Source/context preparation, interpretation, computation and checking, failed branches, coordination, review, maintenance and owner attention. Use direct table/read if sufficient.",
+      "status": "SCIENTIFIC_CONFIGURATION; no native owner, implementation or effectiveness qualification",
+      "focused_continuation": {
+        "actual_changed_or_preserved_operation": "Receive the actual OP09 or OP05 packet through the stated small decoder; compare direct source reading. A2 supplied values suffice for this partial operation without a general modeling platform.",
+        "evidence": "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md",
+        "claim_limit": "Scoped optional configuration, not a newly qualified native capability or universal necessity."
+      },
+      "final_scientific_continuation": {
+        "assessment": "Direct source reads, known-row scans and literal lookup tables remain adequate; the corrected native contributions do not require additional infrastructure.",
+        "same_task_cheap_alternative_retained": true,
+        "evidence": "corrections/v3/SCIENTIFIC-RECONCILIATION.md"
+      }
+    },
+    {
+      "id": "S-CFG02",
+      "title": "Counterexample-led exploration",
+      "parents": [
+        "A1:CI-01",
+        "A1:IR-03",
+        "A2:FCA-02"
+      ],
+      "bridge_ids": [
+        "SB02",
+        "SB03"
+      ],
+      "candidate_ids": [
+        "S-N01"
+      ],
+      "trigger": "A named implication can change the design/model and a warranted contrary instance can be searched.",
+      "actual_information_order_and_operation": "Implication selects contrary predicate → acquire/interpet row → revise incidence/theory → choose next question; complete table scan is an alternative.",
+      "joint_witness_and_independent_premises": "Same object universe and signed predicates; search failure is not confirmation. Scope/refill do not establish complete oracle.",
+      "omission_alternative_and_reentry": "Unknown cells or missing records preserve unresolved scope; change attributes only with a new measurement interpretation.",
+      "burden": "Source/context preparation, interpretation, computation and checking, failed branches, coordination, review, maintenance and owner attention. Use direct table/read if sufficient.",
+      "status": "SCIENTIFIC_CONFIGURATION; no native owner, implementation or effectiveness qualification",
+      "focused_continuation": {
+        "actual_changed_or_preserved_operation": "The newly available two-occurrence and design-policy contexts are finite receiving cases. They add no exhaustive Web oracle or new observed counterexample. Retain the original counterexample-led route and its corpus limit.",
+        "evidence": "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md",
+        "claim_limit": "Scoped optional configuration, not a newly qualified native capability or universal necessity."
+      },
+      "final_scientific_continuation": {
+        "assessment": "Occurrence and policy contexts follow the same partial-row standard. Known-cell constraints, an unaccepted candidate and an actual refuting row are distinguished from complete exploration/oracle adoption. In C05, all ten target closed extents have closed original preimages, while an added Humid/PASS target witness has no original witness. A scale condition and source-query preservation therefore remain separate; the two-row original table is an adequate protected-query alternative.",
+        "same_task_cheap_alternative_retained": true,
+        "evidence": "corrections/v3/SCIENTIFIC-RECONCILIATION.md"
+      }
+    },
+    {
+      "id": "S-CFG03",
+      "title": "Provenance-aware diagnosis",
+      "parents": [
+        "A1:DB-09",
+        "A1:AR-08",
+        "A2:DIA-P03",
+        "A3:DSR-P03"
+      ],
+      "bridge_ids": [
+        "SB01",
+        "SB04"
+      ],
+      "candidate_ids": [
+        "S-N02",
+        "S-N05",
+        "S-N06"
+      ],
+      "trigger": "A contradiction affects a consequential model/use and assertion roots can be identified.",
+      "actual_information_order_and_operation": "Produce conflicts over actual assumptions → calculate bounded repair alternatives → qualify current use while retaining records → discriminate model/source/world explanations.",
+      "joint_witness_and_independent_premises": "Fixed diagnosis semantics, complete versus partial conflicts, warranted root identity; actual cause and repair authority remain independent.",
+      "omission_alternative_and_reentry": "A new root, changed evidence interpretation or incomplete conflict frontier reopens the affected diagnosis; direct truth table can replace solver.",
+      "burden": "Source/context preparation, interpretation, computation and checking, failed branches, coordination, review, maintenance and owner attention. Use direct table/read if sufficient.",
+      "status": "SCIENTIFIC_CONFIGURATION; no native owner, implementation or effectiveness qualification",
+      "QF02_reconsideration": "Before probabilistic diagnosis, receive the actual shared-root and event/error model, not a purpose/authority label. DSR-W03 model fits share the same two observation rows and one joint intervention contrast; the model alternatives do not identify a true causal effect. A direct table remains sufficient for that restriction.",
+      "focused_continuation": {
+        "actual_changed_or_preserved_operation": "Use actual source roots and logical event constraints from corrected DB-15 members. A purpose/authority/cost distinction cannot instantiate evidence dependence. Preserve the original conflict/repair construction and independently warranted assertion interpretation.",
+        "evidence": "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md",
+        "claim_limit": "Scoped optional configuration, not a newly qualified native capability or universal necessity."
+      },
+      "final_scientific_continuation": {
+        "assessment": "Actual model alternatives, source-root restrictions, output coverage and internal consistency are received at their own meanings; a repair or model-relative answer is not a true physical cause.",
+        "same_task_cheap_alternative_retained": true,
+        "evidence": "corrections/v3/SCIENTIFIC-RECONCILIATION.md"
+      }
+    },
+    {
+      "id": "S-CFG04",
+      "title": "Action-sufficient representation",
+      "parents": [
+        "A1:AR-09",
+        "A2:CMP-02",
+        "A3:C-P02"
+      ],
+      "bridge_ids": [
+        "SB05",
+        "SB06"
+      ],
+      "candidate_ids": [
+        "S-N07",
+        "S-N14"
+      ],
+      "trigger": "The consumer needs an acceptable action and the encoder has declared observation access.",
+      "actual_information_order_and_operation": "Intersect legal/task-acceptable actions over observed cells → construct a cover/codebook → expose the common action and uncertainty; omit exact state recovery when unnecessary.",
+      "joint_witness_and_independent_premises": "Complete menus, shared ground actions, legitimate fixed criterion, actual encoder observability and available decoder.",
+      "omission_alternative_and_reentry": "Changed loss, state population, operations or receiver availability can break a code; query, refine or use direct table.",
+      "burden": "Source/context preparation, interpretation, computation and checking, failed branches, coordination, review, maintenance and owner attention. Use direct table/read if sufficient.",
+      "status": "SCIENTIFIC_CONFIGURATION; no native owner, implementation or effectiveness qualification",
+      "focused_continuation": {
+        "actual_changed_or_preserved_operation": "The A3 policy table yields a common feasible routing action across the two workloads, but no common cheapest displayed feasible policy. The required criterion changes the useful representation; three-row inspection remains sufficient.",
+        "evidence": "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md",
+        "claim_limit": "Scoped optional configuration, not a newly qualified native capability or universal necessity."
+      },
+      "final_scientific_continuation": {
+        "assessment": "Question, legal menu, action acceptability and cost optimum retain their separate native meanings. A valid representation at one duty does not create a new observation or a universal action decoder.",
+        "same_task_cheap_alternative_retained": true,
+        "evidence": "corrections/v3/SCIENTIFIC-RECONCILIATION.md"
+      }
+    },
+    {
+      "id": "S-CFG05",
+      "title": "Decision-directed inquiry",
+      "parents": [
+        "A1:IR-10",
+        "A2:DIA-P07",
+        "A3:DSR-P10"
+      ],
+      "bridge_ids": [
+        "SB05",
+        "SB09"
+      ],
+      "candidate_ids": [
+        "S-N08"
+      ],
+      "trigger": "A prospective observation can change a meaningful action/stop decision.",
+      "actual_information_order_and_operation": "Compare query outcome cells, conditional consequence and full modeled cost; use direct/no-query alternatives. A short posterior-aware policy is sufficient in the fixture.",
+      "joint_witness_and_independent_premises": "Warranted or explicit stipulated forecasts, objective and comparable units; no free metainquiry or promised query completeness.",
+      "omission_alternative_and_reentry": "If forecast elicitation exceeds value or budget, retain qualitative uncertainty and direct/stop alternatives.",
+      "burden": "Source/context preparation, interpretation, computation and checking, failed branches, coordination, review, maintenance and owner attention. Use direct table/read if sufficient.",
+      "status": "SCIENTIFIC_CONFIGURATION; no native owner, implementation or effectiveness qualification",
+      "focused_continuation": {
+        "actual_changed_or_preserved_operation": "Under feasibility alone no workload query is needed for the supplied pair of possibilities. Under cost minimization an independently specified perfect query yields benefit4p-c relative to fixed common-feasible routing on retained H={100,10}. This is an optimal no-query comparison only with0<p<1 and feasibility across retained H; trusted p=1 permits careful without inquiry. Missing prior/query reliability/cost remains unresolved.",
+        "evidence": "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md",
+        "claim_limit": "Scoped optional configuration, not a newly qualified native capability or universal necessity."
+      },
+      "final_scientific_continuation": {
+        "assessment": "Actual source query/evaluator comparisons can restrict the admissible plan space and supply finite costs, while missing human/setup/maintenance quantities preserve the net-benefit boundary.",
+        "same_task_cheap_alternative_retained": true,
+        "evidence": "corrections/v3/SCIENTIFIC-RECONCILIATION.md"
+      }
+    },
+    {
+      "id": "S-CFG06",
+      "title": "Targeted reopening after task change",
+      "parents": [
+        "A1:CI-02",
+        "A2:CMP-01",
+        "A3:KM-P04",
+        "A3:C-P03"
+      ],
+      "bridge_ids": [
+        "SB06",
+        "SB07"
+      ],
+      "candidate_ids": [
+        "S-N10"
+      ],
+      "trigger": "Current question differs from the one for which a compact view was preserved.",
+      "actual_information_order_and_operation": "Detect differing new answers inside a retained fiber → identify a sufficient captured distinction → reopen only affected source field → use the new interpreted answer.",
+      "joint_witness_and_independent_premises": "Accessible original, captured information and available interpretation; exact full-state recovery not required.",
+      "omission_alternative_and_reentry": "If distinction absent, fresh observation or unresolved result; if stable future question known, retain conditional note initially.",
+      "burden": "Source/context preparation, interpretation, computation and checking, failed branches, coordination, review, maintenance and owner attention. Use direct table/read if sufficient.",
+      "status": "SCIENTIFIC_CONFIGURATION; no native owner, implementation or effectiveness qualification",
+      "focused_continuation": {
+        "actual_changed_or_preserved_operation": "Selective reopening now receives actual model-version, field/decoder and criterion changes. Validate the changed predicate and the supplied dependency receipt; do not withdraw unrelated valid science or infer completeness from a short dependency list.",
+        "evidence": "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md",
+        "claim_limit": "Scoped optional configuration, not a newly qualified native capability or universal necessity."
+      },
+      "final_scientific_continuation": {
+        "assessment": "The supplied family receipt supports targeted current receiving: HostX is model-relatively FALSE and HostY UNKNOWN over {GY,GZ}. The DB05 operation now explicitly accompanies the existing currentness route. Keep the scoped table and historical receipt; no branch is selected and no broader dependency completeness is implied.",
+        "same_task_cheap_alternative_retained": true,
+        "evidence": "corrections/v3/SCIENTIFIC-RECONCILIATION.md",
+        "v4_evidence": "corrections/v4/RECEIVING-EVIDENCE.json#/directions/0"
+      }
+    },
+    {
+      "id": "S-CFG07",
+      "title": "Transformation-aware continued reuse",
+      "parents": [
+        "A1:DB-08",
+        "A2:MDE-02",
+        "A3:KM-P04"
+      ],
+      "bridge_ids": [
+        "SB06",
+        "SB07"
+      ],
+      "candidate_ids": [
+        "S-N03",
+        "S-N09"
+      ],
+      "trigger": "A retained representation must support an actual admitted sequence of modeled operations.",
+      "actual_information_order_and_operation": "Establish present-answer factorization and reduced transition closure; otherwise refine or reopen before the failing operation.",
+      "joint_witness_and_independent_premises": "Total deterministic map in proof; partial enabledness, stochastic semantics and external history need separate bridges.",
+      "omission_alternative_and_reentry": "New action or changed transition can break closure; do not rerun unrelated predicates after a local change.",
+      "burden": "Source/context preparation, interpretation, computation and checking, failed branches, coordination, review, maintenance and owner attention. Use direct table/read if sufficient.",
+      "status": "SCIENTIFIC_CONFIGURATION; no native owner, implementation or effectiveness qualification",
+      "focused_continuation": {
+        "actual_changed_or_preserved_operation": "Add the actual partial-decoder availability test on OP09. Preserve the total-map continuation proof and explicit limits for partial operations; a decoder repair is not a proof of every subsequent migration.",
+        "evidence": "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md",
+        "claim_limit": "Scoped optional configuration, not a newly qualified native capability or universal necessity."
+      },
+      "final_scientific_continuation": {
+        "assessment": "The GTS03 successor-family answer is retained at the declared certainty/possibility facet, with no selected branch. This is a useful partial current receiving route, not a total deterministic continuation map. Existing migration, lens, query-preservation and continued-reuse results retain their separate premises and accepted scopes.",
+        "same_task_cheap_alternative_retained": true,
+        "evidence": "corrections/v3/SCIENTIFIC-RECONCILIATION.md",
+        "v4_evidence": "corrections/v4/RECEIVING-EVIDENCE.json#/directions/0"
+      }
+    },
+    {
+      "id": "S-CFG08",
+      "title": "Population-aware artifact evaluation",
+      "parents": [
+        "A1:AR-03",
+        "A1:DB-04",
+        "A3:DSR-P05",
+        "A3:VIS-P07"
+      ],
+      "bridge_ids": [
+        "SB08"
+      ],
+      "candidate_ids": [
+        "S-N11"
+      ],
+      "trigger": "Retained/retrieved evidence is used to compare candidate and baseline outcomes.",
+      "actual_information_order_and_operation": "Bind selected population and episode identities → preserve missingness → compare on same opportunities → report complete rates or admissible bounds.",
+      "joint_witness_and_independent_premises": "Actual unit identity, outcome coverage, valid outcome criterion; no causal claim from stipulated rates.",
+      "omission_alternative_and_reentry": "Changed appraisal or duplicate discovery revises affected denominator; equal values are not sufficient deduplication keys.",
+      "burden": "Source/context preparation, interpretation, computation and checking, failed branches, coordination, review, maintenance and owner attention. Use direct table/read if sufficient.",
+      "status": "SCIENTIFIC_CONFIGURATION; no native owner, implementation or effectiveness qualification",
+      "QF02_reconsideration": "Population-aware evaluation can now explicitly compose a native selected-view row map, a declared population/filter, and source-root grouping. Perform conditional-scope and overlap checks separately. Correct full-source 1/3 is recoverable from VIS-X05; combining view and source as five independent observations falsely gives 1/5. The twelve-episode construction and direct source alternative remain valid. Calibration is only required if a calibrated probability is actually claimed.",
+      "focused_continuation": {
+        "actual_changed_or_preserved_operation": "Bind exact experimental/analytical units and the requested statistic. Retain common-root restrictions and conditional-error relations; expected-count receiving does not demand independence. Joint-event questions need their own sufficient information.",
+        "evidence": "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md",
+        "claim_limit": "Scoped optional configuration, not a newly qualified native capability or universal necessity."
+      },
+      "final_scientific_continuation": {
+        "assessment": "Accepted evaluation and episode accounting are unchanged; no new empirical/participant or target efficacy claim is introduced.",
+        "same_task_cheap_alternative_retained": true,
+        "evidence": "corrections/v3/SCIENTIFIC-RECONCILIATION.md"
+      }
+    },
+    {
+      "id": "S-CFG09",
+      "title": "Recipient-specific explanation",
+      "parents": [
+        "A1:AR-06",
+        "A2:MDE-01",
+        "A3:VIS-P01",
+        "A3:VIS-P09",
+        "A3:VIS-P10"
+      ],
+      "bridge_ids": [
+        "SB06",
+        "SB10"
+      ],
+      "candidate_ids": [
+        "S-N14",
+        "S-N16"
+      ],
+      "trigger": "An actual consumer must inspect or use the derived distinction.",
+      "actual_information_order_and_operation": "Construct equivalent-information text/table/visual candidates with explicit codebooks; select a sufficient accessible form and assess use only at the actual receiver scope.",
+      "joint_witness_and_independent_premises": "Correct semantics, relevant task, receiver capacity and independent outcome criterion; no universal visualization or schema advantage.",
+      "omission_alternative_and_reentry": "Changed receiver or task triggers interpretation inquiry; existing prose can remain adequate.",
+      "burden": "Source/context preparation, interpretation, computation and checking, failed branches, coordination, review, maintenance and owner attention. Use direct table/read if sufficient.",
+      "status": "SCIENTIFIC_CONFIGURATION; no native owner, implementation or effectiveness qualification",
+      "QF02_reconsideration": "An interpretable representation may preserve event predicates, not merely labels. In VIS-X03, any-change is the disjoint union of introduced-error and corrected-error; a wrong-to-right change defeats transport from change probability to harm probability. This exact truth-sensitive scoring candidate is meaningful without a new receiver trial. Actual format/modality performance remains open.",
+      "focused_continuation": {
+        "actual_changed_or_preserved_operation": "Keep real visual/workplace/model response populations separate and preserve the actual supplied observation units. No new visual encoding, field efficacy or human/LLM interchangeability is established by a corrected dependence adapter.",
+        "evidence": "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md",
+        "claim_limit": "Scoped optional configuration, not a newly qualified native capability or universal necessity."
+      },
+      "final_scientific_continuation": {
+        "assessment": "An explicitly supplied finite decoder can support the declared symbolic receiver and its scoped semantic-usability facet. If exact q is lost, a compatible-answer envelope can instead support an explicitly weakened question; original q stays unresolved on nonsingleton fibers. Transfer to a different community, software environment or presentation task requires its own evidence.",
+        "same_task_cheap_alternative_retained": true,
+        "evidence": "corrections/v3/SCIENTIFIC-RECONCILIATION.md"
+      }
+    },
+    {
+      "id": "S-CFG10",
+      "title": "Three-lineage candidate decision",
+      "parents": [
+        "A1:CI-01",
+        "A2:CMP-02",
+        "A3:C-P01"
+      ],
+      "bridge_ids": [
+        "SB02",
+        "SB04",
+        "SB05",
+        "SB06"
+      ],
+      "candidate_ids": [
+        "S-N06",
+        "S-N07",
+        "S-N08",
+        "S-N12"
+      ],
+      "trigger": "Current scoped records, modeled candidates and a named acceptable decision are jointly available.",
+      "actual_information_order_and_operation": "Receive current evidence → retain nonempty H → intersect formal legal and task-acceptable moves → provide a usable action/uncertainty representation. Information acquisition occurs before contingent decisions.",
+      "joint_witness_and_independent_premises": "One common carrier/version/criterion/action identity; pairwise bridge success does not establish joint witness; model result is not permission.",
+      "omission_alternative_and_reentry": "Replace retrieval by direct observation, model machinery by table, or DSR formulation by independently supplied criterion when adequate; no three-lineage necessity.",
+      "burden": "Source/context preparation, interpretation, computation and checking, failed branches, coordination, review, maintenance and owner attention. Use direct table/read if sufficient.",
+      "status": "SCIENTIFIC_CONFIGURATION; no native owner, implementation or effectiveness qualification",
+      "focused_continuation": {
+        "actual_changed_or_preserved_operation": "Optional composition: information retains actual criterion/version/decoder routes; A2 receives the finite context/action question; A3 supplies named policies and constraints. Every interface needs the exact map. Direct tables/notes substitute, so no irreducible three-lineage property is claimed.",
+        "evidence": "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md",
+        "claim_limit": "Scoped optional configuration, not a newly qualified native capability or universal necessity."
+      },
+      "final_scientific_continuation": {
+        "assessment": "The full three-lineage configuration remains conditional. New A1/A2 receiving is compatible with the preserved A3 criteria/evaluation science but does not prove every parent necessary or establish irreducible three-lineage novelty.",
+        "same_task_cheap_alternative_retained": true,
+        "evidence": "corrections/v3/SCIENTIFIC-RECONCILIATION.md"
+      }
+    },
+    {
+      "id": "S-CFG11",
+      "title": "Conditional reuse versus reconstruction",
+      "parents": [
+        "A1:CI-03",
+        "A2:MDE-06",
+        "A3:C-P03"
+      ],
+      "bridge_ids": [
+        "SB07",
+        "SB09"
+      ],
+      "candidate_ids": [
+        "S-N13",
+        "S-N15"
+      ],
+      "trigger": "Repeated future use is plausible and preparation/maintenance costs may matter.",
+      "actual_information_order_and_operation": "Compare capture/index/review/update burdens plus reuse cost against direct reconstruction over a declared horizon; retain rare adverse experience and independent current-use status.",
+      "joint_witness_and_independent_premises": "Same required adequacy and cost units; projected reuse, missed failures and owner effort uncertain.",
+      "omission_alternative_and_reentry": "Low reuse or changing context favors direct reconstruction; historical preservation duties remain a separate constraint.",
+      "burden": "Source/context preparation, interpretation, computation and checking, failed branches, coordination, review, maintenance and owner attention. Use direct table/read if sufficient.",
+      "status": "SCIENTIFIC_CONFIGURATION; no native owner, implementation or effectiveness qualification",
+      "QF02_reconsideration": "Retain horizon, maintenance, capture, error and owner-cost comparisons. Do not interpret the C-P03 lifecycle vector as an evidence-dependence law. Its separate C-W06 branch narrows claims from reused evaluation evidence; it does not establish a real renewal benefit or all-in saving.",
+      "focused_continuation": {
+        "actual_changed_or_preserved_operation": "Recompare the adequate direct method under the changed task. Include A3 routing setup65 and per-item overhead0.2, acquisition cost for new joint information or workload query, and ongoing mapping/maintenance. No pooling of unrelated stipulated resource units.",
+        "evidence": "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md",
+        "claim_limit": "Scoped optional configuration, not a newly qualified native capability or universal necessity."
+      },
+      "final_scientific_continuation": {
+        "assessment": "Known current context and available decoding can permit bounded reuse; exact collision, changed support or an undefined stale consumer can require reconstruction or unknown. Full dependency completeness and lifecycle economy remain separate.",
+        "same_task_cheap_alternative_retained": true,
+        "evidence": "corrections/v3/SCIENTIFIC-RECONCILIATION.md"
+      }
+    }
+  ]
+}

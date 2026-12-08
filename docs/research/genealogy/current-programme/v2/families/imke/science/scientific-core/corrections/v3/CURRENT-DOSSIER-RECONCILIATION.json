@@ -1,0 +1,2129 @@
+{
+  "schema": "IMKE-S-v3-active-dossier-reconciliation",
+  "changed_old_status_records": [
+    {
+      "path": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json",
+      "pointer": "/directions/28",
+      "original": {
+        "source": "A1:DB-01",
+        "target": "A2:CMP-04",
+        "direction": "A1:DB-01>A2:CMP-04",
+        "old_cell": {
+          "pair_id": "A1:DB-01|A2:CMP-04",
+          "orientation": "forward",
+          "status": "examined_unresolved",
+          "block_id": "S12-U-DB-01-CMP-F",
+          "contract_ids": []
+        },
+        "old_status": "examined_unresolved",
+        "new_status": "examined_unresolved",
+        "scientific_disposition_kind": "EXAMINED_NATIVE_ROLE_BOUNDARY",
+        "causal_scope": "All 46 independent DB01 opposites; only actual existing/added receiving is credited.",
+        "source_operation": "Return the actual C04 identity/query criterion and linked C06 feasibility distinction.",
+        "actual_produced_value": {
+          "C04_source_role": "Declare content equality distinct from occurrence/role identity; export the question Approved(occurrence) and the two-occurrence representation choice.",
+          "C06_feasibility": [
+            "original-tagged",
+            "faster-tagged"
+          ]
+        },
+        "carrier": "C04 occurrence and C06 representation-plan IDs.",
+        "interpretation_map": "No cross-domain interpretation inferred from labels or from an opposite-direction success.",
+        "native_receiver_requirement": {
+          "inputs": [
+            "Common variables and meanings",
+            "All requirements",
+            "Admissible configuration space"
+          ],
+          "operation": "Construct a joint assignment, or retain a contradictory subset and revise the objective/assumptions explicitly.",
+          "statement": "A common composed configuration needs a witness satisfying all participating requirements under the same variable meanings and versions. Pairwise witnesses do not imply such a common witness."
+        },
+        "receiving_operation": "The actual C04 semantic predicate and C06 cost table are present, but no separately specified conjunction of multiple constraints and common-assignment witness task on this carrier is performed. The native A2 x/y/z inconsistency witness does not provide that A1 interpretation.",
+        "actual_receiving_result": {
+          "preserved_contract_ids": [],
+          "specific_stopping_ground": "The actual C04 semantic predicate and C06 cost table are present, but no separately specified conjunction of multiple constraints and common-assignment witness task on this carrier is performed. The native A2 x/y/z inconsistency witness does not provide that A1 interpretation."
+        },
+        "changed_consequence": "The actual C04 semantic predicate and C06 cost table are present, but no separately specified conjunction of multiple constraints and common-assignment witness task on this carrier is performed. The native A2 x/y/z inconsistency witness does not provide that A1 interpretation.",
+        "independent_premises": [
+          "Source and receiver interpretations remain independently supplied."
+        ],
+        "cheap_sufficient_alternative": "Read the existing two-row/three-plan source before adding a mapping.",
+        "resource_consequences": [
+          "Read and interpret the exact existing carrier and reference question.",
+          "Retain source IDs, context/semantic versions and the stated decoding dependencies.",
+          "Checking, context upkeep and correction costs remain; no runtime or lifecycle benefit was measured."
+        ],
+        "stronger_unresolved_or_excluded": [
+          "Unprovided domain meanings and unperformed tasks remain unresolved."
+        ],
+        "source_native_receipt": {
+          "claim_id": "A1:DB-01",
+          "path": "proposed-public-edition/parents/A1/research/integration/CANONICAL-CLAIMS.json",
+          "json_pointer": "/claims/0",
+          "sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d"
+        },
+        "receiver_native_receipt": {
+          "claim_id": "A2:CMP-04",
+          "path": "proposed-public-edition/parents/A2/data/registry.json",
+          "json_pointer": "/properties/43",
+          "sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532"
+        },
+        "evidence_receipts": [
+          {
+            "path": "scientific-core/studies/information_models/construction-inputs.json",
+            "json_pointer": "/C04",
+            "sha256": "6a5af5dbd583440987f1c7953ace720c2a593c03a4e442b338328523f1e6feec",
+            "value": {
+              "occurrences": {
+                "draft-event": {
+                  "content": "same text",
+                  "role": "draft"
+                },
+                "approval-event": {
+                  "content": "same text",
+                  "role": "approved"
+                }
+              }
+            }
+          },
+          {
+            "path": "scientific-core/studies/information_models/construction-inputs.json",
+            "json_pointer": "/C05",
+            "sha256": "6a5af5dbd583440987f1c7953ace720c2a593c03a4e442b338328523f1e6feec",
+            "value": {
+              "relation": [
+                [
+                  "method-A",
+                  "dry",
+                  "PASS"
+                ],
+                [
+                  "method-A",
+                  "humid",
+                  "FAIL"
+                ]
+              ]
+            }
+          },
+          {
+            "path": "scientific-core/studies/information_models/construction-inputs.json",
+            "json_pointer": "/C06",
+            "sha256": "6a5af5dbd583440987f1c7953ace720c2a593c03a4e442b338328523f1e6feec",
+            "value": {
+              "plans": [
+                {
+                  "id": "original-tagged",
+                  "local_latency": 5,
+                  "preserves_required_role_answer": true
+                },
+                {
+                  "id": "faster-tagged",
+                  "local_latency": 4,
+                  "preserves_required_role_answer": true
+                },
+                {
+                  "id": "faster-untagged",
+                  "local_latency": 3,
+                  "preserves_required_role_answer": false
+                }
+              ]
+            }
+          },
+          {
+            "path": "scientific-core/studies/information_models/construction-results.json",
+            "json_pointer": "/cases/S12-C04",
+            "sha256": "19b6e738500b840c1d12ddd99c5b47cbb50a377a86058e5a68f2608a26e67f50",
+            "value": {
+              "claim": "An exact content projection loses record-role distinctions needed by the declared question. A role-preserving representation restores them on this domain. Lens laws govern information/update behavior but do not create the historical event described by a role value.",
+              "content_only_losses": [
+                [
+                  "draft-event",
+                  "approval-event"
+                ]
+              ],
+              "content_role_losses": [],
+              "lawful_but_historically_unwarranted_edit": {
+                "before": [
+                  "same text",
+                  "draft",
+                  "note0"
+                ],
+                "formal_after": [
+                  "same text",
+                  "approved",
+                  "note0"
+                ],
+                "new_approval_event_observed": false
+              },
+              "lens_laws": {
+                "get_put": true,
+                "put_get": true,
+                "put_put": true
+              }
+            }
+          },
+          {
+            "path": "scientific-core/studies/information_models/construction-results.json",
+            "json_pointer": "/cases/S12-C05",
+            "sha256": "19b6e738500b840c1d12ddd99c5b47cbb50a377a86058e5a68f2608a26e67f50",
+            "value": {
+              "claim": "Dropping the condition–outcome association creates a spurious model witness. FCA incidence, ontology facts and diagnosis observations derived from that witness inherit the error. Retaining the original two-row relation is a sufficient cheap repair; a dependency theorem needs a warranted dependency, not one favored sample.",
+              "decomposed_mc": [
+                [
+                  "method-A",
+                  "dry"
+                ],
+                [
+                  "method-A",
+                  "humid"
+                ]
+              ],
+              "decomposed_mo": [
+                [
+                  "method-A",
+                  "FAIL"
+                ],
+                [
+                  "method-A",
+                  "PASS"
+                ]
+              ],
+              "dry_outcome_closure_original": [
+                "PASS"
+              ],
+              "dry_outcome_closure_rejoin": [],
+              "humid_diagnosis_observations_original": [
+                "FAIL"
+              ],
+              "humid_diagnosis_observations_rejoin": [
+                "FAIL",
+                "PASS"
+              ],
+              "humid_pass_original": false,
+              "humid_pass_rejoin": true,
+              "original": [
+                [
+                  "method-A",
+                  "dry",
+                  "PASS"
+                ],
+                [
+                  "method-A",
+                  "humid",
+                  "FAIL"
+                ]
+              ],
+              "rejoin": [
+                [
+                  "method-A",
+                  "dry",
+                  "FAIL"
+                ],
+                [
+                  "method-A",
+                  "dry",
+                  "PASS"
+                ],
+                [
+                  "method-A",
+                  "humid",
+                  "FAIL"
+                ],
+                [
+                  "method-A",
+                  "humid",
+                  "PASS"
+                ]
+              ],
+              "spurious": [
+                [
+                  "method-A",
+                  "dry",
+                  "FAIL"
+                ],
+                [
+                  "method-A",
+                  "humid",
+                  "PASS"
+                ]
+              ]
+            }
+          },
+          {
+            "path": "scientific-core/studies/information_models/construction-results.json",
+            "json_pointer": "/cases/S12-C06",
+            "sha256": "19b6e738500b840c1d12ddd99c5b47cbb50a377a86058e5a68f2608a26e67f50",
+            "value": {
+              "all_local_improvements_strict_at_root": false,
+              "claim": "A cheaper local representation can be either a valid equal-root substitute or an invalid answer-changing substitute. Semantic substitutability is a separate feasibility condition. The max-path plateau remains; no optimizer speed or quality benefit is measured.",
+              "feasible_ids": [
+                "original-tagged",
+                "faster-tagged"
+              ],
+              "plans": [
+                {
+                  "id": "original-tagged",
+                  "local_latency": 5,
+                  "preserves_required_role_answer": true,
+                  "root_latency": 11
+                },
+                {
+                  "id": "faster-tagged",
+                  "local_latency": 4,
+                  "preserves_required_role_answer": true,
+                  "root_latency": 11
+                },
+                {
+                  "id": "faster-untagged",
+                  "local_latency": 3,
+                  "preserves_required_role_answer": false,
+                  "root_latency": 11
+                }
+              ]
+            }
+          },
+          {
+            "path": "scientific-core/studies/information_models/construction-results.json",
+            "json_pointer": "/cases/S12-C08",
+            "sha256": "19b6e738500b840c1d12ddd99c5b47cbb50a377a86058e5a68f2608a26e67f50",
+            "value": {
+              "altered_decoded_approval_answers": {
+                "approval-event": false,
+                "draft-event": true
+              },
+              "altered_decoder": {
+                "0": "approved",
+                "1": "draft"
+              },
+              "claim": "The finite representation still determines the required question mathematically, but a different decoder reverses every approval answer. Determinacy, available interpretation and successful use are separate obligations; no loss theorem follows merely from omitting a field name.",
+              "codes": {
+                "approval-event": 1,
+                "draft-event": 0
+              },
+              "missing_decoder_status": "UNKNOWN; retained codes do not select their historical interpretation",
+              "original_decoded_approval_answers": {
+                "approval-event": true,
+                "draft-event": false
+              },
+              "original_decoder": {
+                "0": "draft",
+                "1": "approved"
+              },
+              "representation_fiber_losses": []
+            }
+          },
+          {
+            "path": "scientific-core/corrections/qf01/constructive-receiving-results.json",
+            "json_pointer": "/cases/1",
+            "sha256": "ccbb8038ca984b0d38c6f378faeacf1986015b0ed1acd90497ea24c024a28975",
+            "value": {
+              "id": "QF01_C02",
+              "name": "A codebook is a consequential dependency of the received formal context",
+              "source_occurrences": {
+                "draft-event": {
+                  "content": "same text",
+                  "role": "draft"
+                },
+                "approval-event": {
+                  "content": "same text",
+                  "role": "approved"
+                }
+              },
+              "unchanged_codes": {
+                "approval-event": 1,
+                "draft-event": 0
+              },
+              "original_context": {
+                "objects": [
+                  "draft-event",
+                  "approval-event"
+                ],
+                "attributes": [
+                  "Approved"
+                ],
+                "incidence": [
+                  [
+                    "approval-event",
+                    "Approved"
+                  ]
+                ],
+                "Approved_extent": [
+                  "approval-event"
+                ],
+                "answer_by_object": {
+                  "draft-event": false,
+                  "approval-event": true
+                }
+              },
+              "altered_decoder_context": {
+                "objects": [
+                  "draft-event",
+                  "approval-event"
+                ],
+                "attributes": [
+                  "Approved"
+                ],
+                "incidence": [
+                  [
+                    "draft-event",
+                    "Approved"
+                  ]
+                ],
+                "Approved_extent": [
+                  "draft-event"
+                ],
+                "answer_by_object": {
+                  "draft-event": true,
+                  "approval-event": false
+                }
+              },
+              "content_quotient_control": {
+                "status": "NOT_A_WELL_DEFINED_CRISP_APPROVAL_INCIDENCE",
+                "mixed_attribute_values": {
+                  "same text": [
+                    false,
+                    true
+                  ]
+                }
+              },
+              "missing_decoder_status": "UNKNOWN intended incidence; do not substitute false, and do not claim the two displayed codebooks exhaust all possible community meanings.",
+              "changed_scientific_consequence": "Unchanged source codes and injective representation do not preserve the intended Approved context when the decoder changes. The receiving version/dependency record must bind the intended decoder as well as the object IDs. The earlier omission hid this concrete input to FCA-01, not a new closure theorem.",
+              "independent_premises": [
+                "Occurrence identity and roles are supplied modeled records.",
+                "The original codebook is the intended decoder by independent stipulation.",
+                "No external approval event, discovery of categories or actual community consultation is inferred."
+              ],
+              "cheap_alternative": "Retain the two uncoded role rows or the two-row codebook with its exact version.",
+              "source_receipts": [
+                {
+                  "path": "scientific-core/studies/information_models/construction-inputs.json",
+                  "sha256": "6a5af5dbd583440987f1c7953ace720c2a593c03a4e442b338328523f1e6feec",
+                  "json_pointer": "/C04"
+                },
+                {
+                  "path": "scientific-core/studies/information_models/construction-results.json",
+                  "sha256": "19b6e738500b840c1d12ddd99c5b47cbb50a377a86058e5a68f2608a26e67f50",
+                  "json_pointer": "/cases/S12-C04"
+                },
+                {
+                  "path": "scientific-core/studies/information_models/construction-results.json",
+                  "sha256": "19b6e738500b840c1d12ddd99c5b47cbb50a377a86058e5a68f2608a26e67f50",
+                  "json_pointer": "/cases/S12-C08"
+                }
+              ],
+              "resource_counts": {
+                "objects": 2,
+                "attributes": 1,
+                "supplied_decoders": 2,
+                "decoded_incidence_cells": 4
+              }
+            }
+          }
+        ],
+        "genealogy_rule": "Shared source constructions, answer tables and elementary mathematics retain one genealogy. A distinct receiving duty may use the same evidence without another discovery, empirical observation or novelty credit.",
+        "reentry": "Reopen if this carrier, question, intended semantics, context/decoder, available receiver knowledge or actual alternative changes.",
+        "id": "V3N-D029",
+        "independent_opposite": {
+          "source": "A2:CMP-04",
+          "target": "A1:DB-01",
+          "status": "material",
+          "receiving_id": "V3-F0365",
+          "independent_product": {
+            "description": "The existing shared x,y,z constraints x=y, y=z, x!=z, with witnesses for each pair and no joint witness among the eight assignments.",
+            "source_native_branch": "The existing shared x,y,z constraints x=y, y=z, x!=z, with witnesses for each pair and no joint witness among the eight assignments.",
+            "construction_ids": [
+              "OP13"
+            ],
+            "classification": "ACTUAL_SCOPED_PARTIAL_OPERATION"
+          },
+          "consequential_operation": "For each actual native finite representation, identify equal stored representations using the source identity and schema meanings, compare the named query answers, and reject query-equivalence on an explicit discrepancy. Where equal representations have equal answers, return the scoped decoder relation on that same image. No extra result beyond this native query-relative DB01 requirement is imposed.",
+          "changed_consequence": "Receive the actual joint constraint question and native pair/joint witness boundary. pi cannot answer y=z (for example 000/001), yet it can answer joint satisfaction because the conjunction is false on the exact carrier. DB01 now receives that literal query-relative representation verdict; AR09 use of the same construction is retained without duplicate novelty.",
+          "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/83",
+          "rule": "This opposite is assessed on its own supplied product and receiving operation; no reciprocal credit follows from the forward.",
+          "complete_current_record": "corrections/v3/CAUSAL-RECEIVING-REGISTER.json#/directions/2074",
+          "current_scientific_basis": "ACTUAL_NATIVE_RECEIVING"
+        },
+        "current_integrated_receiving": {
+          "receiving_id": "V3-F0110",
+          "status": "material",
+          "path": "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json",
+          "role": "Final active science; original provisional block/contract IDs are author assembly history."
+        }
+      },
+      "final_receiving_id": "V3-F0110"
+    },
+    {
+      "path": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json",
+      "pointer": "/directions/46",
+      "original": {
+        "source": "A1:DB-01",
+        "target": "A2:FCA-03",
+        "direction": "A1:DB-01>A2:FCA-03",
+        "old_cell": {
+          "pair_id": "A1:DB-01|A2:FCA-03",
+          "orientation": "forward",
+          "status": "examined_unresolved",
+          "block_id": "S12-U-DB-01-FCA-F",
+          "contract_ids": []
+        },
+        "old_status": "examined_unresolved",
+        "new_status": "examined_unresolved",
+        "scientific_disposition_kind": "EXAMINED_NATIVE_ROLE_BOUNDARY",
+        "causal_scope": "All 46 independent DB01 opposites; only actual existing/added receiving is credited.",
+        "source_operation": "Return the actual C04 identity/query criterion and linked C06 feasibility distinction.",
+        "actual_produced_value": {
+          "C04_source_role": "Declare content equality distinct from occurrence/role identity; export the question Approved(occurrence) and the two-occurrence representation choice.",
+          "C06_feasibility": [
+            "original-tagged",
+            "faster-tagged"
+          ]
+        },
+        "carrier": "C04 occurrence and C06 representation-plan IDs.",
+        "interpretation_map": "No cross-domain interpretation inferred from labels or from an opposite-direction success.",
+        "native_receiver_requirement": {
+          "inputs": [
+            "Signed/unknown incidence",
+            "Constraints on admissible completions",
+            "Proposed implication"
+          ],
+          "operation": "Retain partial evidence; construct compatible completions or equivalent symbolic bounds; distinguish all-completion from some-completion claims.",
+          "statement": "Keep known presence, known absence and unknown incidence distinct; label implication validity over admissible completions as necessary, possible or unresolved without assigning unearned probability."
+        },
+        "receiving_operation": "The complete two-row Approved context is available. No unknown-cell completion/background task on those rows is actually supplied or performed; calling the existing complete rows a newly uncertain context would add a different task. Their actual complete-context contribution is retained at FCA01/FCA02.",
+        "actual_receiving_result": {
+          "preserved_contract_ids": [],
+          "specific_stopping_ground": "The complete two-row Approved context is available. No unknown-cell completion/background task on those rows is actually supplied or performed; calling the existing complete rows a newly uncertain context would add a different task. Their actual complete-context contribution is retained at FCA01/FCA02."
+        },
+        "changed_consequence": "The complete two-row Approved context is available. No unknown-cell completion/background task on those rows is actually supplied or performed; calling the existing complete rows a newly uncertain context would add a different task. Their actual complete-context contribution is retained at FCA01/FCA02.",
+        "independent_premises": [
+          "Source and receiver interpretations remain independently supplied."
+        ],
+        "cheap_sufficient_alternative": "Read the existing two-row/three-plan source before adding a mapping.",
+        "resource_consequences": [
+          "Read and interpret the exact existing carrier and reference question.",
+          "Retain source IDs, context/semantic versions and the stated decoding dependencies.",
+          "Checking, context upkeep and correction costs remain; no runtime or lifecycle benefit was measured."
+        ],
+        "stronger_unresolved_or_excluded": [
+          "Unprovided domain meanings and unperformed tasks remain unresolved."
+        ],
+        "source_native_receipt": {
+          "claim_id": "A1:DB-01",
+          "path": "proposed-public-edition/parents/A1/research/integration/CANONICAL-CLAIMS.json",
+          "json_pointer": "/claims/0",
+          "sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d"
+        },
+        "receiver_native_receipt": {
+          "claim_id": "A2:FCA-03",
+          "path": "proposed-public-edition/parents/A2/data/registry.json",
+          "json_pointer": "/properties/2",
+          "sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532"
+        },
+        "evidence_receipts": [
+          {
+            "path": "scientific-core/studies/information_models/construction-inputs.json",
+            "json_pointer": "/C04",
+            "sha256": "6a5af5dbd583440987f1c7953ace720c2a593c03a4e442b338328523f1e6feec",
+            "value": {
+              "occurrences": {
+                "draft-event": {
+                  "content": "same text",
+                  "role": "draft"
+                },
+                "approval-event": {
+                  "content": "same text",
+                  "role": "approved"
+                }
+              }
+            }
+          },
+          {
+            "path": "scientific-core/studies/information_models/construction-inputs.json",
+            "json_pointer": "/C05",
+            "sha256": "6a5af5dbd583440987f1c7953ace720c2a593c03a4e442b338328523f1e6feec",
+            "value": {
+              "relation": [
+                [
+                  "method-A",
+                  "dry",
+                  "PASS"
+                ],
+                [
+                  "method-A",
+                  "humid",
+                  "FAIL"
+                ]
+              ]
+            }
+          },
+          {
+            "path": "scientific-core/studies/information_models/construction-inputs.json",
+            "json_pointer": "/C06",
+            "sha256": "6a5af5dbd583440987f1c7953ace720c2a593c03a4e442b338328523f1e6feec",
+            "value": {
+              "plans": [
+                {
+                  "id": "original-tagged",
+                  "local_latency": 5,
+                  "preserves_required_role_answer": true
+                },
+                {
+                  "id": "faster-tagged",
+                  "local_latency": 4,
+                  "preserves_required_role_answer": true
+                },
+                {
+                  "id": "faster-untagged",
+                  "local_latency": 3,
+                  "preserves_required_role_answer": false
+                }
+              ]
+            }
+          },
+          {
+            "path": "scientific-core/studies/information_models/construction-results.json",
+            "json_pointer": "/cases/S12-C04",
+            "sha256": "19b6e738500b840c1d12ddd99c5b47cbb50a377a86058e5a68f2608a26e67f50",
+            "value": {
+              "claim": "An exact content projection loses record-role distinctions needed by the declared question. A role-preserving representation restores them on this domain. Lens laws govern information/update behavior but do not create the historical event described by a role value.",
+              "content_only_losses": [
+                [
+                  "draft-event",
+                  "approval-event"
+                ]
+              ],
+              "content_role_losses": [],
+              "lawful_but_historically_unwarranted_edit": {
+                "before": [
+                  "same text",
+                  "draft",
+                  "note0"
+                ],
+                "formal_after": [
+                  "same text",
+                  "approved",
+                  "note0"
+                ],
+                "new_approval_event_observed": false
+              },
+              "lens_laws": {
+                "get_put": true,
+                "put_get": true,
+                "put_put": true
+              }
+            }
+          },
+          {
+            "path": "scientific-core/studies/information_models/construction-results.json",
+            "json_pointer": "/cases/S12-C05",
+            "sha256": "19b6e738500b840c1d12ddd99c5b47cbb50a377a86058e5a68f2608a26e67f50",
+            "value": {
+              "claim": "Dropping the condition–outcome association creates a spurious model witness. FCA incidence, ontology facts and diagnosis observations derived from that witness inherit the error. Retaining the original two-row relation is a sufficient cheap repair; a dependency theorem needs a warranted dependency, not one favored sample.",
+              "decomposed_mc": [
+                [
+                  "method-A",
+                  "dry"
+                ],
+                [
+                  "method-A",
+                  "humid"
+                ]
+              ],
+              "decomposed_mo": [
+                [
+                  "method-A",
+                  "FAIL"
+                ],
+                [
+                  "method-A",
+                  "PASS"
+                ]
+              ],
+              "dry_outcome_closure_original": [
+                "PASS"
+              ],
+              "dry_outcome_closure_rejoin": [],
+              "humid_diagnosis_observations_original": [
+                "FAIL"
+              ],
+              "humid_diagnosis_observations_rejoin": [
+                "FAIL",
+                "PASS"
+              ],
+              "humid_pass_original": false,
+              "humid_pass_rejoin": true,
+              "original": [
+                [
+                  "method-A",
+                  "dry",
+                  "PASS"
+                ],
+                [
+                  "method-A",
+                  "humid",
+                  "FAIL"
+                ]
+              ],
+              "rejoin": [
+                [
+                  "method-A",
+                  "dry",
+                  "FAIL"
+                ],
+                [
+                  "method-A",
+                  "dry",
+                  "PASS"
+                ],
+                [
+                  "method-A",
+                  "humid",
+                  "FAIL"
+                ],
+                [
+                  "method-A",
+                  "humid",
+                  "PASS"
+                ]
+              ],
+              "spurious": [
+                [
+                  "method-A",
+                  "dry",
+                  "FAIL"
+                ],
+                [
+                  "method-A",
+                  "humid",
+                  "PASS"
+                ]
+              ]
+            }
+          },
+          {
+            "path": "scientific-core/studies/information_models/construction-results.json",
+            "json_pointer": "/cases/S12-C06",
+            "sha256": "19b6e738500b840c1d12ddd99c5b47cbb50a377a86058e5a68f2608a26e67f50",
+            "value": {
+              "all_local_improvements_strict_at_root": false,
+              "claim": "A cheaper local representation can be either a valid equal-root substitute or an invalid answer-changing substitute. Semantic substitutability is a separate feasibility condition. The max-path plateau remains; no optimizer speed or quality benefit is measured.",
+              "feasible_ids": [
+                "original-tagged",
+                "faster-tagged"
+              ],
+              "plans": [
+                {
+                  "id": "original-tagged",
+                  "local_latency": 5,
+                  "preserves_required_role_answer": true,
+                  "root_latency": 11
+                },
+                {
+                  "id": "faster-tagged",
+                  "local_latency": 4,
+                  "preserves_required_role_answer": true,
+                  "root_latency": 11
+                },
+                {
+                  "id": "faster-untagged",
+                  "local_latency": 3,
+                  "preserves_required_role_answer": false,
+                  "root_latency": 11
+                }
+              ]
+            }
+          },
+          {
+            "path": "scientific-core/studies/information_models/construction-results.json",
+            "json_pointer": "/cases/S12-C08",
+            "sha256": "19b6e738500b840c1d12ddd99c5b47cbb50a377a86058e5a68f2608a26e67f50",
+            "value": {
+              "altered_decoded_approval_answers": {
+                "approval-event": false,
+                "draft-event": true
+              },
+              "altered_decoder": {
+                "0": "approved",
+                "1": "draft"
+              },
+              "claim": "The finite representation still determines the required question mathematically, but a different decoder reverses every approval answer. Determinacy, available interpretation and successful use are separate obligations; no loss theorem follows merely from omitting a field name.",
+              "codes": {
+                "approval-event": 1,
+                "draft-event": 0
+              },
+              "missing_decoder_status": "UNKNOWN; retained codes do not select their historical interpretation",
+              "original_decoded_approval_answers": {
+                "approval-event": true,
+                "draft-event": false
+              },
+              "original_decoder": {
+                "0": "draft",
+                "1": "approved"
+              },
+              "representation_fiber_losses": []
+            }
+          },
+          {
+            "path": "scientific-core/corrections/qf01/constructive-receiving-results.json",
+            "json_pointer": "/cases/1",
+            "sha256": "ccbb8038ca984b0d38c6f378faeacf1986015b0ed1acd90497ea24c024a28975",
+            "value": {
+              "id": "QF01_C02",
+              "name": "A codebook is a consequential dependency of the received formal context",
+              "source_occurrences": {
+                "draft-event": {
+                  "content": "same text",
+                  "role": "draft"
+                },
+                "approval-event": {
+                  "content": "same text",
+                  "role": "approved"
+                }
+              },
+              "unchanged_codes": {
+                "approval-event": 1,
+                "draft-event": 0
+              },
+              "original_context": {
+                "objects": [
+                  "draft-event",
+                  "approval-event"
+                ],
+                "attributes": [
+                  "Approved"
+                ],
+                "incidence": [
+                  [
+                    "approval-event",
+                    "Approved"
+                  ]
+                ],
+                "Approved_extent": [
+                  "approval-event"
+                ],
+                "answer_by_object": {
+                  "draft-event": false,
+                  "approval-event": true
+                }
+              },
+              "altered_decoder_context": {
+                "objects": [
+                  "draft-event",
+                  "approval-event"
+                ],
+                "attributes": [
+                  "Approved"
+                ],
+                "incidence": [
+                  [
+                    "draft-event",
+                    "Approved"
+                  ]
+                ],
+                "Approved_extent": [
+                  "draft-event"
+                ],
+                "answer_by_object": {
+                  "draft-event": true,
+                  "approval-event": false
+                }
+              },
+              "content_quotient_control": {
+                "status": "NOT_A_WELL_DEFINED_CRISP_APPROVAL_INCIDENCE",
+                "mixed_attribute_values": {
+                  "same text": [
+                    false,
+                    true
+                  ]
+                }
+              },
+              "missing_decoder_status": "UNKNOWN intended incidence; do not substitute false, and do not claim the two displayed codebooks exhaust all possible community meanings.",
+              "changed_scientific_consequence": "Unchanged source codes and injective representation do not preserve the intended Approved context when the decoder changes. The receiving version/dependency record must bind the intended decoder as well as the object IDs. The earlier omission hid this concrete input to FCA-01, not a new closure theorem.",
+              "independent_premises": [
+                "Occurrence identity and roles are supplied modeled records.",
+                "The original codebook is the intended decoder by independent stipulation.",
+                "No external approval event, discovery of categories or actual community consultation is inferred."
+              ],
+              "cheap_alternative": "Retain the two uncoded role rows or the two-row codebook with its exact version.",
+              "source_receipts": [
+                {
+                  "path": "scientific-core/studies/information_models/construction-inputs.json",
+                  "sha256": "6a5af5dbd583440987f1c7953ace720c2a593c03a4e442b338328523f1e6feec",
+                  "json_pointer": "/C04"
+                },
+                {
+                  "path": "scientific-core/studies/information_models/construction-results.json",
+                  "sha256": "19b6e738500b840c1d12ddd99c5b47cbb50a377a86058e5a68f2608a26e67f50",
+                  "json_pointer": "/cases/S12-C04"
+                },
+                {
+                  "path": "scientific-core/studies/information_models/construction-results.json",
+                  "sha256": "19b6e738500b840c1d12ddd99c5b47cbb50a377a86058e5a68f2608a26e67f50",
+                  "json_pointer": "/cases/S12-C08"
+                }
+              ],
+              "resource_counts": {
+                "objects": 2,
+                "attributes": 1,
+                "supplied_decoders": 2,
+                "decoded_incidence_cells": 4
+              }
+            }
+          }
+        ],
+        "genealogy_rule": "Shared source constructions, answer tables and elementary mathematics retain one genealogy. A distinct receiving duty may use the same evidence without another discovery, empirical observation or novelty credit.",
+        "reentry": "Reopen if this carrier, question, intended semantics, context/decoder, available receiver knowledge or actual alternative changes.",
+        "id": "V3N-D047",
+        "independent_opposite": {
+          "source": "A2:FCA-03",
+          "target": "A1:DB-01",
+          "status": "material",
+          "receiving_id": "V3-F0569",
+          "independent_product": {
+            "description": "Two compatible completions already returned for the unknown A cell: A=false gives A=>B true; A=true gives A=>B false. The necessary/possible envelope is false/true.",
+            "source_native_branch": "Two compatible completions already returned for the unknown A cell: A=false gives A=>B true; A=true gives A=>B false. The necessary/possible envelope is false/true.",
+            "construction_ids": [
+              "OP03"
+            ],
+            "classification": "ACTUAL_SCOPED_PARTIAL_OPERATION"
+          },
+          "consequential_operation": "For each actual native finite representation, identify equal stored representations using the source identity and schema meanings, compare the named query answers, and reject query-equivalence on an explicit discrepancy. Where equal representations have equal answers, return the scoped decoder relation on that same image. No extra result beyond this native query-relative DB01 requirement is imposed.",
+          "changed_consequence": "Receive the two completion answers as H/q and apply fiber constancy to their shared partial view. It fails; an unknown cell cannot be replaced by false while preserving this answer. DB01 now receives that literal query-relative representation verdict; AR09 use of the same construction is retained without duplicate novelty.",
+          "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/115",
+          "rule": "This opposite is assessed on its own supplied product and receiving operation; no reciprocal credit follows from the forward.",
+          "complete_current_record": "corrections/v3/CAUSAL-RECEIVING-REGISTER.json#/directions/2830",
+          "current_scientific_basis": "ACTUAL_NATIVE_RECEIVING"
+        },
+        "current_integrated_receiving": {
+          "receiving_id": "V3-F0128",
+          "status": "material",
+          "path": "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json",
+          "role": "Final active science; original provisional block/contract IDs are author assembly history."
+        }
+      },
+      "final_receiving_id": "V3-F0128"
+    },
+    {
+      "path": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json",
+      "pointer": "/directions/80",
+      "original": {
+        "source": "A2:CMP-03",
+        "target": "A1:AR-01",
+        "direction": "A2:CMP-03>A1:AR-01",
+        "old_cell": {
+          "pair_id": "A1:AR-01|A2:CMP-03",
+          "orientation": "reverse",
+          "status": "examined_unresolved",
+          "block_id": "S12-U-AR-01-CMP-R",
+          "contract_ids": []
+        },
+        "old_status": "examined_unresolved",
+        "new_status": "examined_unresolved",
+        "scientific_disposition_kind": "EXAMINED_NATIVE_ROLE_BOUNDARY",
+        "causal_scope": "Independent opposite boundary.",
+        "source_operation": "Receive the actual available source product at its inherited scope.",
+        "actual_produced_value": {
+          "available_source": "A2:CMP-03",
+          "related_forward_dossier": "A1:AR-01>A2:CMP-03"
+        },
+        "carrier": "Carrier and interpretation remain those supplied by the source, not the receiver’s labels.",
+        "interpretation_map": "No new map is inferred by symmetry.",
+        "native_receiver_requirement": {
+          "inputs": [
+            "Record content/instantiation",
+            "Creation or receipt activity",
+            "Agent/role evidence",
+            "Aggregation and relation evidence"
+          ],
+          "operation": "Retain stable identity, activity/agent roles and links to related records; permit additional contextual relations with their own evidence.",
+          "statement": "Record identity and evidential interpretation depend on its role in a creating/receiving activity and relevant relations; identical content or storage location alone does not establish the same record. Preserve attributable relations and distinguish record from instantiation, while allowing expanded contexts beyond a single institutional fonds."
+        },
+        "receiving_operation": "The source model/counterexample/validation/cost result is available, but it does not supply additional evidence of the creating/receiving activity, agents or attributable record relations for the two stipulated occurrences. Returning their original names/roles unchanged adds no separate archival-identity product.",
+        "actual_receiving_result": {
+          "specific_unestablished_binding": "The source model/counterexample/validation/cost result is available, but it does not supply additional evidence of the creating/receiving activity, agents or attributable record relations for the two stipulated occurrences. Returning their original names/roles unchanged adds no separate archival-identity product."
+        },
+        "changed_consequence": "The source model/counterexample/validation/cost result is available, but it does not supply additional evidence of the creating/receiving activity, agents or attributable record relations for the two stipulated occurrences. Returning their original names/roles unchanged adds no separate archival-identity product.",
+        "independent_premises": [
+          "A distinct scientific source product and consequential native receiving are required."
+        ],
+        "cheap_sufficient_alternative": "Retain and directly consult the supplied native record.",
+        "resource_consequences": [
+          "Read and interpret the exact existing carrier and reference question.",
+          "Retain source IDs, context/semantic versions and the stated decoding dependencies.",
+          "Checking, context upkeep and correction costs remain; no runtime or lifecycle benefit was measured."
+        ],
+        "stronger_unresolved_or_excluded": [
+          "No absence of all source science is claimed; the specific additional map/product remains unresolved."
+        ],
+        "source_native_receipt": {
+          "claim_id": "A2:CMP-03",
+          "path": "proposed-public-edition/parents/A2/data/registry.json",
+          "json_pointer": "/properties/42",
+          "sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532"
+        },
+        "receiver_native_receipt": {
+          "claim_id": "A1:AR-01",
+          "path": "proposed-public-edition/parents/A1/research/integration/CANONICAL-CLAIMS.json",
+          "json_pointer": "/claims/26",
+          "sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d"
+        },
+        "evidence_receipts": [],
+        "genealogy_rule": "Shared source constructions, answer tables and elementary mathematics retain one genealogy. A distinct receiving duty may use the same evidence without another discovery, empirical observation or novelty credit.",
+        "reentry": "Reopen if this carrier, question, intended semantics, context/decoder, available receiver knowledge or actual alternative changes.",
+        "id": "V3N-D081",
+        "independent_opposite": {
+          "source": "A1:AR-01",
+          "target": "A2:CMP-03",
+          "status": "material",
+          "receiving_id": "V3-F0002",
+          "independent_product": {
+            "source_role": "Export two activity-defined occurrences with equal content and different draft/approval roles.",
+            "occurrence_rows": {
+              "draft-event": {
+                "content": "same text",
+                "role": "draft"
+              },
+              "approval-event": {
+                "content": "same text",
+                "role": "approved"
+              }
+            }
+          },
+          "consequential_operation": "Filter equal-output comparison candidates by the actual Approved criterion before comparing local or root cost. Reject faster-untagged as an adequate comparator; compare original-tagged and faster-tagged on the same root objective.",
+          "changed_consequence": "The local-latency winner faster-untagged cannot serve as an equal-outcome cheap comparator. The two tagged alternatives remain adequate and tie at root latency 11. The source criterion changes comparison admissibility without claiming full lifecycle benefit.",
+          "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/0",
+          "rule": "This opposite is assessed on its own supplied product and receiving operation; no reciprocal credit follows from the forward.",
+          "complete_current_record": "corrections/v3/CAUSAL-RECEIVING-REGISTER.json#/directions/2",
+          "current_scientific_basis": "ACTUAL_NATIVE_RECEIVING"
+        },
+        "current_integrated_receiving": {
+          "receiving_id": "V3-F0351",
+          "status": "material",
+          "path": "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json",
+          "role": "Final active science; original provisional block/contract IDs are author assembly history."
+        }
+      },
+      "final_receiving_id": "V3-F0351"
+    },
+    {
+      "path": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json",
+      "pointer": "/directions/135",
+      "original": {
+        "source": "A2:MDE-06",
+        "target": "A1:AR-01",
+        "direction": "A2:MDE-06>A1:AR-01",
+        "old_cell": {
+          "pair_id": "A1:AR-01|A2:MDE-06",
+          "orientation": "reverse",
+          "status": "examined_unresolved",
+          "block_id": "S12-U-AR-01-MDE-R",
+          "contract_ids": []
+        },
+        "old_status": "examined_unresolved",
+        "new_status": "examined_unresolved",
+        "scientific_disposition_kind": "EXAMINED_NATIVE_ROLE_BOUNDARY",
+        "causal_scope": "Independent opposite boundary.",
+        "source_operation": "Receive the actual available source product at its inherited scope.",
+        "actual_produced_value": {
+          "available_source": "A2:MDE-06",
+          "related_forward_dossier": "A1:AR-01>A2:MDE-06"
+        },
+        "carrier": "Carrier and interpretation remain those supplied by the source, not the receiver’s labels.",
+        "interpretation_map": "No new map is inferred by symmetry.",
+        "native_receiver_requirement": {
+          "inputs": [
+            "Record content/instantiation",
+            "Creation or receipt activity",
+            "Agent/role evidence",
+            "Aggregation and relation evidence"
+          ],
+          "operation": "Retain stable identity, activity/agent roles and links to related records; permit additional contextual relations with their own evidence.",
+          "statement": "Record identity and evidential interpretation depend on its role in a creating/receiving activity and relevant relations; identical content or storage location alone does not establish the same record. Preserve attributable relations and distinguish record from instantiation, while allowing expanded contexts beyond a single institutional fonds."
+        },
+        "receiving_operation": "The source model/counterexample/validation/cost result is available, but it does not supply additional evidence of the creating/receiving activity, agents or attributable record relations for the two stipulated occurrences. Returning their original names/roles unchanged adds no separate archival-identity product.",
+        "actual_receiving_result": {
+          "specific_unestablished_binding": "The source model/counterexample/validation/cost result is available, but it does not supply additional evidence of the creating/receiving activity, agents or attributable record relations for the two stipulated occurrences. Returning their original names/roles unchanged adds no separate archival-identity product."
+        },
+        "changed_consequence": "The source model/counterexample/validation/cost result is available, but it does not supply additional evidence of the creating/receiving activity, agents or attributable record relations for the two stipulated occurrences. Returning their original names/roles unchanged adds no separate archival-identity product.",
+        "independent_premises": [
+          "A distinct scientific source product and consequential native receiving are required."
+        ],
+        "cheap_sufficient_alternative": "Retain and directly consult the supplied native record.",
+        "resource_consequences": [
+          "Read and interpret the exact existing carrier and reference question.",
+          "Retain source IDs, context/semantic versions and the stated decoding dependencies.",
+          "Checking, context upkeep and correction costs remain; no runtime or lifecycle benefit was measured."
+        ],
+        "stronger_unresolved_or_excluded": [
+          "No absence of all source science is claimed; the specific additional map/product remains unresolved."
+        ],
+        "source_native_receipt": {
+          "claim_id": "A2:MDE-06",
+          "path": "proposed-public-edition/parents/A2/data/registry.json",
+          "json_pointer": "/properties/18",
+          "sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532"
+        },
+        "receiver_native_receipt": {
+          "claim_id": "A1:AR-01",
+          "path": "proposed-public-edition/parents/A1/research/integration/CANONICAL-CLAIMS.json",
+          "json_pointer": "/claims/26",
+          "sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d"
+        },
+        "evidence_receipts": [],
+        "genealogy_rule": "Shared source constructions, answer tables and elementary mathematics retain one genealogy. A distinct receiving duty may use the same evidence without another discovery, empirical observation or novelty credit.",
+        "reentry": "Reopen if this carrier, question, intended semantics, context/decoder, available receiver knowledge or actual alternative changes.",
+        "id": "V3N-D136",
+        "independent_opposite": {
+          "source": "A1:AR-01",
+          "target": "A2:MDE-06",
+          "status": "material",
+          "receiving_id": "V3-F0013",
+          "independent_product": {
+            "source_role": "Export two activity-defined occurrences with equal content and different draft/approval roles.",
+            "occurrence_rows": {
+              "draft-event": {
+                "content": "same text",
+                "role": "draft"
+              },
+              "approval-event": {
+                "content": "same text",
+                "role": "approved"
+              }
+            }
+          },
+          "consequential_operation": "Filter equal-output comparison candidates by the actual Approved criterion before comparing local or root cost. Reject faster-untagged as an adequate comparator; compare original-tagged and faster-tagged on the same root objective.",
+          "changed_consequence": "The local-latency winner faster-untagged cannot serve as an equal-outcome cheap comparator. The two tagged alternatives remain adequate and tie at root latency 11. The source criterion changes comparison admissibility without claiming full lifecycle benefit.",
+          "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/3",
+          "rule": "This opposite is assessed on its own supplied product and receiving operation; no reciprocal credit follows from the forward.",
+          "complete_current_record": "corrections/v3/CAUSAL-RECEIVING-REGISTER.json#/directions/37",
+          "current_scientific_basis": "ACTUAL_NATIVE_RECEIVING"
+        },
+        "current_integrated_receiving": {
+          "receiving_id": "V3-F0780",
+          "status": "material",
+          "path": "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json",
+          "role": "Final active science; original provisional block/contract IDs are author assembly history."
+        }
+      },
+      "final_receiving_id": "V3-F0780"
+    },
+    {
+      "path": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json",
+      "pointer": "/directions/278",
+      "original": {
+        "id": "V3A-D279",
+        "finding": "IMKE-S-V2-QF01-R",
+        "source": "A1:AR-01",
+        "target": "A2:MDE-06",
+        "direction": "A1:AR-01>A2:MDE-06",
+        "pair_id": "A1:AR-01|A2:MDE-06",
+        "orientation": "forward",
+        "before_cell": {
+          "pair_id": "A1:AR-01|A2:MDE-06",
+          "orientation": "forward",
+          "status": "examined_unresolved",
+          "block_id": "S12-U-AR-01-MDE-F",
+          "contract_ids": []
+        },
+        "old_status": "examined_unresolved",
+        "new_status": "examined_unresolved",
+        "disposition": "EXAMINED_NO_DISTINCT_ADDITIONAL_REVERSE",
+        "actual_source_product": {
+          "native_source_outputs": [
+            "Attributable record identity and contextual routes"
+          ],
+          "source_mechanism": "Retain stable identity, activity/agent roles and links to related records; permit additional contextual relations with their own evidence."
+        },
+        "source_role": "Record identity and evidential interpretation depend on its role in a creating/receiving activity and relevant relations; identical content or storage location alone does not establish the same record. Preserve attributable relations and distinguish record from instantiation, while allowing expanded contexts beyond a single institutional fonds.",
+        "native_receiving_requirement": {
+          "inputs": [
+            "Workload",
+            "Comparator",
+            "Outcome definitions",
+            "Cost observations"
+          ],
+          "outputs": [
+            "Benefit/cost assessment with uncertainty and scope"
+          ],
+          "mechanism": "Contextual lifecycle evaluation"
+        },
+        "independent_reverse_assessment": "The independently supplied A1 activity/occurrence identity and role criterion is acknowledged. Existing native-lane/material reverse receptions of these actual rows and protected-role questions are preserved. No additional reverse is inferred merely by returning the same occurrence rows or candidate assessment; it needs its own new source criterion or operand.",
+        "explicit_U_ground": "The independently supplied A1 activity/occurrence identity and role criterion is acknowledged. Existing native-lane/material reverse receptions of these actual rows and protected-role questions are preserved. No additional reverse is inferred merely by returning the same occurrence rows or candidate assessment; it needs its own new source criterion or operand.",
+        "preserved_contract_ids": [],
+        "opposite_dossier": "V3A-D119",
+        "independent_premises": [
+          "Reverse credit is not derived from direction symmetry or absence from the positive specifications.",
+          "All native/S products remain available at their own scopes; a shared criterion can be inherited without a separate applied reverse contribution."
+        ],
+        "sufficient_cheap_alternative": "Use the native source/target receipt and its existing admitted control directly; retain any new question for its own explicitly bound operation.",
+        "evidence": [
+          {
+            "path": "corrections/v3/residual_audit/INPUTS.json",
+            "sha256": "0cba44bab5e220f9b8e020e8deda17a3e6ff466a272f4a6379c29222d45bd82f"
+          },
+          {
+            "path": "corrections/v3/residual_audit/RESULTS.json",
+            "sha256": "74fc828deba12b593607fa357ec31fc4bb1d444e34d329d31f40790a948efc9b",
+            "json_pointer": "/AR01"
+          }
+        ],
+        "stronger_unresolved": [
+          "A further independent source criterion or concrete mapped candidate may change this reverse disposition; absence from this file is never an absence proof."
+        ],
+        "current_integrated_receiving": {
+          "receiving_id": "V3-F0013",
+          "status": "material",
+          "path": "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json",
+          "role": "Final active science; original provisional block/contract IDs are author assembly history."
+        }
+      },
+      "final_receiving_id": "V3-F0013"
+    },
+    {
+      "path": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json",
+      "pointer": "/directions/280",
+      "original": {
+        "id": "V3A-D281",
+        "finding": "IMKE-S-V2-QF01-R",
+        "source": "A1:AR-01",
+        "target": "A2:CMP-03",
+        "direction": "A1:AR-01>A2:CMP-03",
+        "pair_id": "A1:AR-01|A2:CMP-03",
+        "orientation": "forward",
+        "before_cell": {
+          "pair_id": "A1:AR-01|A2:CMP-03",
+          "orientation": "forward",
+          "status": "examined_unresolved",
+          "block_id": "S12-U-AR-01-CMP-F",
+          "contract_ids": []
+        },
+        "old_status": "examined_unresolved",
+        "new_status": "examined_unresolved",
+        "disposition": "EXAMINED_NO_DISTINCT_ADDITIONAL_REVERSE",
+        "actual_source_product": {
+          "native_source_outputs": [
+            "Attributable record identity and contextual routes"
+          ],
+          "source_mechanism": "Retain stable identity, activity/agent roles and links to related records; permit additional contextual relations with their own evidence."
+        },
+        "source_role": "Record identity and evidential interpretation depend on its role in a creating/receiving activity and relevant relations; identical content or storage location alone does not establish the same record. Preserve attributable relations and distinguish record from instantiation, while allowing expanded contexts beyond a single institutional fonds.",
+        "native_receiving_requirement": {
+          "inputs": [
+            "Task and fixed evidence",
+            "Candidate mechanisms",
+            "Adequate simpler comparator"
+          ],
+          "outputs": [
+            "Sufficient configuration",
+            "Necessity counterexample",
+            "Unmeasured burden dimensions"
+          ],
+          "mechanism": "Compare output sets under the same information and task; remove machinery while retaining the required semantic inputs; separate representation reduction from information deletion."
+        },
+        "independent_reverse_assessment": "The independently supplied A1 activity/occurrence identity and role criterion is acknowledged. Existing native-lane/material reverse receptions of these actual rows and protected-role questions are preserved. No additional reverse is inferred merely by returning the same occurrence rows or candidate assessment; it needs its own new source criterion or operand.",
+        "explicit_U_ground": "The independently supplied A1 activity/occurrence identity and role criterion is acknowledged. Existing native-lane/material reverse receptions of these actual rows and protected-role questions are preserved. No additional reverse is inferred merely by returning the same occurrence rows or candidate assessment; it needs its own new source criterion or operand.",
+        "preserved_contract_ids": [],
+        "opposite_dossier": "V3A-D121",
+        "independent_premises": [
+          "Reverse credit is not derived from direction symmetry or absence from the positive specifications.",
+          "All native/S products remain available at their own scopes; a shared criterion can be inherited without a separate applied reverse contribution."
+        ],
+        "sufficient_cheap_alternative": "Use the native source/target receipt and its existing admitted control directly; retain any new question for its own explicitly bound operation.",
+        "evidence": [
+          {
+            "path": "corrections/v3/residual_audit/INPUTS.json",
+            "sha256": "0cba44bab5e220f9b8e020e8deda17a3e6ff466a272f4a6379c29222d45bd82f"
+          },
+          {
+            "path": "corrections/v3/residual_audit/RESULTS.json",
+            "sha256": "74fc828deba12b593607fa357ec31fc4bb1d444e34d329d31f40790a948efc9b",
+            "json_pointer": "/AR01"
+          }
+        ],
+        "stronger_unresolved": [
+          "A further independent source criterion or concrete mapped candidate may change this reverse disposition; absence from this file is never an absence proof."
+        ],
+        "current_integrated_receiving": {
+          "receiving_id": "V3-F0002",
+          "status": "material",
+          "path": "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json",
+          "role": "Final active science; original provisional block/contract IDs are author assembly history."
+        }
+      },
+      "final_receiving_id": "V3-F0002"
+    },
+    {
+      "path": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json",
+      "pointer": "/directions/287",
+      "original": {
+        "id": "V3A-D288",
+        "finding": "IMKE-S-V2-QF01-R",
+        "source": "A2:MDE-07",
+        "target": "A1:DB-04",
+        "direction": "A2:MDE-07>A1:DB-04",
+        "pair_id": "A1:DB-04|A2:MDE-07",
+        "orientation": "reverse",
+        "before_cell": {
+          "pair_id": "A1:DB-04|A2:MDE-07",
+          "orientation": "reverse",
+          "status": "examined_unresolved",
+          "block_id": "S12-U-DB-04-MDE-R",
+          "contract_ids": []
+        },
+        "old_status": "examined_unresolved",
+        "new_status": "examined_unresolved",
+        "disposition": "EXAMINED_NO_DISTINCT_ADDITIONAL_REVERSE",
+        "actual_source_product": {
+          "native_source_outputs": [
+            "Counterexample or bounded pass/unknown with excluded features"
+          ],
+          "source_mechanism": "Trace/observation-based independent checks with coverage register"
+        },
+        "source_role": "Independent bounded validation can detect implementation or semantic-bridge faults; passing evidence remains scoped to coverage and oracle dependencies.",
+        "native_receiving_requirement": {
+          "inputs": [
+            "query",
+            "collection/null semantics",
+            "input",
+            "intended result specification"
+          ],
+          "outputs": [
+            "query result",
+            "denotation-alignment qualification"
+          ]
+        },
+        "independent_reverse_assessment": "The A2 source supplies actual bounded validation receipts, including the newly received C03/C05/C01 cases. Returning the original A1 reference/counterexample unchanged does not add an independent decomposition dependency, provenance identity, query meaning or quality reference to that A1 source; separately established native migration/validation receptions remain material.",
+        "explicit_U_ground": "The A2 source supplies actual bounded validation receipts, including the newly received C03/C05/C01 cases. Returning the original A1 reference/counterexample unchanged does not add an independent decomposition dependency, provenance identity, query meaning or quality reference to that A1 source; separately established native migration/validation receptions remain material.",
+        "preserved_contract_ids": [],
+        "opposite_dossier": "V3A-D128",
+        "independent_premises": [
+          "Reverse credit is not derived from direction symmetry or absence from the positive specifications.",
+          "All native/S products remain available at their own scopes; a shared criterion can be inherited without a separate applied reverse contribution."
+        ],
+        "sufficient_cheap_alternative": "Use the native source/target receipt and its existing admitted control directly; retain any new question for its own explicitly bound operation.",
+        "evidence": [
+          {
+            "path": "corrections/v3/residual_audit/INPUTS.json",
+            "sha256": "0cba44bab5e220f9b8e020e8deda17a3e6ff466a272f4a6379c29222d45bd82f"
+          },
+          {
+            "path": "corrections/v3/residual_audit/RESULTS.json",
+            "sha256": "74fc828deba12b593607fa357ec31fc4bb1d444e34d329d31f40790a948efc9b",
+            "json_pointer": "/C05_FAMILY"
+          }
+        ],
+        "stronger_unresolved": [
+          "A further independent source criterion or concrete mapped candidate may change this reverse disposition; absence from this file is never an absence proof."
+        ],
+        "current_integrated_receiving": {
+          "receiving_id": "V3-F0802",
+          "status": "material",
+          "path": "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json",
+          "role": "Final active science; original provisional block/contract IDs are author assembly history."
+        }
+      },
+      "final_receiving_id": "V3-F0802"
+    },
+    {
+      "path": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json",
+      "pointer": "/directions/288",
+      "original": {
+        "id": "V3A-D289",
+        "finding": "IMKE-S-V2-QF01-R",
+        "source": "A2:CMP-06",
+        "target": "A1:DB-04",
+        "direction": "A2:CMP-06>A1:DB-04",
+        "pair_id": "A1:DB-04|A2:CMP-06",
+        "orientation": "reverse",
+        "before_cell": {
+          "pair_id": "A1:DB-04|A2:CMP-06",
+          "orientation": "reverse",
+          "status": "examined_unresolved",
+          "block_id": "S12-U-DB-04-CMP-R",
+          "contract_ids": []
+        },
+        "old_status": "examined_unresolved",
+        "new_status": "examined_unresolved",
+        "disposition": "EXAMINED_NO_DISTINCT_ADDITIONAL_REVERSE",
+        "actual_source_product": {
+          "native_source_outputs": [
+            "Refined candidate abstraction",
+            "Revision trace",
+            "Unresolved net benefit"
+          ],
+          "source_mechanism": "Maintain a warranted theory and observed context; generate a theory-closed unanswered implication; receive an admissible answer/counterexample or preserve unknown; apply a specified versioned edit; re-evaluate affected consequences; compile only supplied predicate meanings into the receiving operation."
+        },
+        "source_role": "A fixed-language exploration operation can learn a complete finite implication theory using scoped answers and actual counterexamples, compile explicitly interpreted predicates into a receiver guard, and revise affected consequences after a versioned context change. These are concrete conditional mechanisms. External conceptual adequacy and net benefit over competent direct methods remain examined-unresolved.",
+        "native_receiving_requirement": {
+          "inputs": [
+            "query",
+            "collection/null semantics",
+            "input",
+            "intended result specification"
+          ],
+          "outputs": [
+            "query result",
+            "denotation-alignment qualification"
+          ]
+        },
+        "independent_reverse_assessment": "The A2 source supplies typed admissible-counterexample receiving and an explicit rejection of the spurious C05 row. That rejection uses the A1 source’s already supplied original-scope relation and loss witness; it adds no new source tuple, dependency, contextual identity or reference beyond the independently retained positive cases.",
+        "explicit_U_ground": "The A2 source supplies typed admissible-counterexample receiving and an explicit rejection of the spurious C05 row. That rejection uses the A1 source’s already supplied original-scope relation and loss witness; it adds no new source tuple, dependency, contextual identity or reference beyond the independently retained positive cases.",
+        "preserved_contract_ids": [],
+        "opposite_dossier": "V3A-D129",
+        "independent_premises": [
+          "Reverse credit is not derived from direction symmetry or absence from the positive specifications.",
+          "All native/S products remain available at their own scopes; a shared criterion can be inherited without a separate applied reverse contribution."
+        ],
+        "sufficient_cheap_alternative": "Use the native source/target receipt and its existing admitted control directly; retain any new question for its own explicitly bound operation.",
+        "evidence": [
+          {
+            "path": "corrections/v3/residual_audit/INPUTS.json",
+            "sha256": "0cba44bab5e220f9b8e020e8deda17a3e6ff466a272f4a6379c29222d45bd82f"
+          },
+          {
+            "path": "corrections/v3/residual_audit/RESULTS.json",
+            "sha256": "74fc828deba12b593607fa357ec31fc4bb1d444e34d329d31f40790a948efc9b",
+            "json_pointer": "/C05_FAMILY"
+          }
+        ],
+        "stronger_unresolved": [
+          "A further independent source criterion or concrete mapped candidate may change this reverse disposition; absence from this file is never an absence proof."
+        ],
+        "current_integrated_receiving": {
+          "receiving_id": "V3-F0399",
+          "status": "material",
+          "path": "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json",
+          "role": "Final active science; original provisional block/contract IDs are author assembly history."
+        }
+      },
+      "final_receiving_id": "V3-F0399"
+    },
+    {
+      "path": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json",
+      "pointer": "/directions/289",
+      "original": {
+        "id": "V3A-D290",
+        "finding": "IMKE-S-V2-QF01-R",
+        "source": "A2:CMP-04",
+        "target": "A1:DB-04",
+        "direction": "A2:CMP-04>A1:DB-04",
+        "pair_id": "A1:DB-04|A2:CMP-04",
+        "orientation": "reverse",
+        "before_cell": {
+          "pair_id": "A1:DB-04|A2:CMP-04",
+          "orientation": "reverse",
+          "status": "examined_unresolved",
+          "block_id": "S12-U-DB-04-CMP-R",
+          "contract_ids": []
+        },
+        "old_status": "examined_unresolved",
+        "new_status": "examined_unresolved",
+        "disposition": "EXAMINED_NO_DISTINCT_ADDITIONAL_REVERSE",
+        "actual_source_product": {
+          "native_source_outputs": [
+            "Joint witness or bounded inconsistency",
+            "Alternative revisions"
+          ],
+          "source_mechanism": "Construct a joint assignment, or retain a contradictory subset and revise the objective/assumptions explicitly."
+        },
+        "source_role": "A common composed configuration needs a witness satisfying all participating requirements under the same variable meanings and versions. Pairwise witnesses do not imply such a common witness.",
+        "native_receiving_requirement": {
+          "inputs": [
+            "query",
+            "collection/null semantics",
+            "input",
+            "intended result specification"
+          ],
+          "outputs": [
+            "query result",
+            "denotation-alignment qualification"
+          ]
+        },
+        "independent_reverse_assessment": "The A2 source supplies the common-witness criterion and actual C03/C05 conjunction results. A distinct reverse requires an additional independently supplied constraint, candidate or witness map; merely returning the A1 source’s original empty join/consistency or repaired-theory result is not separate reverse credit. The native x,y,z conflict→DB11 reception remains material.",
+        "explicit_U_ground": "The A2 source supplies the common-witness criterion and actual C03/C05 conjunction results. A distinct reverse requires an additional independently supplied constraint, candidate or witness map; merely returning the A1 source’s original empty join/consistency or repaired-theory result is not separate reverse credit. The native x,y,z conflict→DB11 reception remains material.",
+        "preserved_contract_ids": [],
+        "opposite_dossier": "V3A-D130",
+        "independent_premises": [
+          "Reverse credit is not derived from direction symmetry or absence from the positive specifications.",
+          "All native/S products remain available at their own scopes; a shared criterion can be inherited without a separate applied reverse contribution."
+        ],
+        "sufficient_cheap_alternative": "Use the native source/target receipt and its existing admitted control directly; retain any new question for its own explicitly bound operation.",
+        "evidence": [
+          {
+            "path": "corrections/v3/residual_audit/INPUTS.json",
+            "sha256": "0cba44bab5e220f9b8e020e8deda17a3e6ff466a272f4a6379c29222d45bd82f"
+          },
+          {
+            "path": "corrections/v3/residual_audit/RESULTS.json",
+            "sha256": "74fc828deba12b593607fa357ec31fc4bb1d444e34d329d31f40790a948efc9b",
+            "json_pointer": "/C05_FAMILY"
+          }
+        ],
+        "stronger_unresolved": [
+          "A further independent source criterion or concrete mapped candidate may change this reverse disposition; absence from this file is never an absence proof."
+        ],
+        "current_integrated_receiving": {
+          "receiving_id": "V3-F0368",
+          "status": "material",
+          "path": "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json",
+          "role": "Final active science; original provisional block/contract IDs are author assembly history."
+        }
+      },
+      "final_receiving_id": "V3-F0368"
+    },
+    {
+      "path": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json",
+      "pointer": "/directions/290",
+      "original": {
+        "id": "V3A-D291",
+        "finding": "IMKE-S-V2-QF01-R",
+        "source": "A2:MDE-07",
+        "target": "A1:DB-07",
+        "direction": "A2:MDE-07>A1:DB-07",
+        "pair_id": "A1:DB-07|A2:MDE-07",
+        "orientation": "reverse",
+        "before_cell": {
+          "pair_id": "A1:DB-07|A2:MDE-07",
+          "orientation": "reverse",
+          "status": "examined_unresolved",
+          "block_id": "S12-U-DB-07-MDE-R",
+          "contract_ids": []
+        },
+        "old_status": "examined_unresolved",
+        "new_status": "examined_unresolved",
+        "disposition": "EXAMINED_NO_DISTINCT_ADDITIONAL_REVERSE",
+        "actual_source_product": {
+          "native_source_outputs": [
+            "Counterexample or bounded pass/unknown with excluded features"
+          ],
+          "source_mechanism": "Trace/observation-based independent checks with coverage register"
+        },
+        "source_role": "Independent bounded validation can detect implementation or semantic-bridge faults; passing evidence remains scoped to coverage and oracle dependencies.",
+        "native_receiving_requirement": {
+          "inputs": [
+            "entity/role key",
+            "valid interval",
+            "recorded time",
+            "context/version",
+            "join predicate"
+          ],
+          "outputs": [
+            "applicable joined evidence or absence of applicable evidence"
+          ]
+        },
+        "independent_reverse_assessment": "The A2 source supplies actual bounded validation receipts, including the newly received C03/C05/C01 cases. Returning the original A1 reference/counterexample unchanged does not add an independent decomposition dependency, provenance identity, query meaning or quality reference to that A1 source; separately established native migration/validation receptions remain material.",
+        "explicit_U_ground": "The A2 source supplies actual bounded validation receipts, including the newly received C03/C05/C01 cases. Returning the original A1 reference/counterexample unchanged does not add an independent decomposition dependency, provenance identity, query meaning or quality reference to that A1 source; separately established native migration/validation receptions remain material.",
+        "preserved_contract_ids": [],
+        "opposite_dossier": "V3A-D131",
+        "independent_premises": [
+          "Reverse credit is not derived from direction symmetry or absence from the positive specifications.",
+          "All native/S products remain available at their own scopes; a shared criterion can be inherited without a separate applied reverse contribution."
+        ],
+        "sufficient_cheap_alternative": "Use the native source/target receipt and its existing admitted control directly; retain any new question for its own explicitly bound operation.",
+        "evidence": [
+          {
+            "path": "corrections/v3/residual_audit/INPUTS.json",
+            "sha256": "0cba44bab5e220f9b8e020e8deda17a3e6ff466a272f4a6379c29222d45bd82f"
+          },
+          {
+            "path": "corrections/v3/residual_audit/RESULTS.json",
+            "sha256": "74fc828deba12b593607fa357ec31fc4bb1d444e34d329d31f40790a948efc9b",
+            "json_pointer": "/C05_FAMILY"
+          }
+        ],
+        "stronger_unresolved": [
+          "A further independent source criterion or concrete mapped candidate may change this reverse disposition; absence from this file is never an absence proof."
+        ],
+        "current_integrated_receiving": {
+          "receiving_id": "V3-F0804",
+          "status": "material",
+          "path": "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json",
+          "role": "Final active science; original provisional block/contract IDs are author assembly history."
+        }
+      },
+      "final_receiving_id": "V3-F0804"
+    },
+    {
+      "path": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json",
+      "pointer": "/directions/291",
+      "original": {
+        "id": "V3A-D292",
+        "finding": "IMKE-S-V2-QF01-R",
+        "source": "A2:CMP-06",
+        "target": "A1:DB-07",
+        "direction": "A2:CMP-06>A1:DB-07",
+        "pair_id": "A1:DB-07|A2:CMP-06",
+        "orientation": "reverse",
+        "before_cell": {
+          "pair_id": "A1:DB-07|A2:CMP-06",
+          "orientation": "reverse",
+          "status": "examined_unresolved",
+          "block_id": "S12-U-DB-07-CMP-R",
+          "contract_ids": []
+        },
+        "old_status": "examined_unresolved",
+        "new_status": "examined_unresolved",
+        "disposition": "EXAMINED_NO_DISTINCT_ADDITIONAL_REVERSE",
+        "actual_source_product": {
+          "native_source_outputs": [
+            "Refined candidate abstraction",
+            "Revision trace",
+            "Unresolved net benefit"
+          ],
+          "source_mechanism": "Maintain a warranted theory and observed context; generate a theory-closed unanswered implication; receive an admissible answer/counterexample or preserve unknown; apply a specified versioned edit; re-evaluate affected consequences; compile only supplied predicate meanings into the receiving operation."
+        },
+        "source_role": "A fixed-language exploration operation can learn a complete finite implication theory using scoped answers and actual counterexamples, compile explicitly interpreted predicates into a receiver guard, and revise affected consequences after a versioned context change. These are concrete conditional mechanisms. External conceptual adequacy and net benefit over competent direct methods remain examined-unresolved.",
+        "native_receiving_requirement": {
+          "inputs": [
+            "entity/role key",
+            "valid interval",
+            "recorded time",
+            "context/version",
+            "join predicate"
+          ],
+          "outputs": [
+            "applicable joined evidence or absence of applicable evidence"
+          ]
+        },
+        "independent_reverse_assessment": "The A2 source supplies typed admissible-counterexample receiving and an explicit rejection of the spurious C05 row. That rejection uses the A1 source’s already supplied original-scope relation and loss witness; it adds no new source tuple, dependency, contextual identity or reference beyond the independently retained positive cases.",
+        "explicit_U_ground": "The A2 source supplies typed admissible-counterexample receiving and an explicit rejection of the spurious C05 row. That rejection uses the A1 source’s already supplied original-scope relation and loss witness; it adds no new source tuple, dependency, contextual identity or reference beyond the independently retained positive cases.",
+        "preserved_contract_ids": [],
+        "opposite_dossier": "V3A-D132",
+        "independent_premises": [
+          "Reverse credit is not derived from direction symmetry or absence from the positive specifications.",
+          "All native/S products remain available at their own scopes; a shared criterion can be inherited without a separate applied reverse contribution."
+        ],
+        "sufficient_cheap_alternative": "Use the native source/target receipt and its existing admitted control directly; retain any new question for its own explicitly bound operation.",
+        "evidence": [
+          {
+            "path": "corrections/v3/residual_audit/INPUTS.json",
+            "sha256": "0cba44bab5e220f9b8e020e8deda17a3e6ff466a272f4a6379c29222d45bd82f"
+          },
+          {
+            "path": "corrections/v3/residual_audit/RESULTS.json",
+            "sha256": "74fc828deba12b593607fa357ec31fc4bb1d444e34d329d31f40790a948efc9b",
+            "json_pointer": "/C05_FAMILY"
+          }
+        ],
+        "stronger_unresolved": [
+          "A further independent source criterion or concrete mapped candidate may change this reverse disposition; absence from this file is never an absence proof."
+        ],
+        "current_integrated_receiving": {
+          "receiving_id": "V3-F0401",
+          "status": "material",
+          "path": "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json",
+          "role": "Final active science; original provisional block/contract IDs are author assembly history."
+        }
+      },
+      "final_receiving_id": "V3-F0401"
+    },
+    {
+      "path": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json",
+      "pointer": "/directions/294",
+      "original": {
+        "id": "V3A-D295",
+        "finding": "IMKE-S-V2-QF01-R",
+        "source": "A2:MDE-01",
+        "target": "A1:DB-07",
+        "direction": "A2:MDE-01>A1:DB-07",
+        "pair_id": "A1:DB-07|A2:MDE-01",
+        "orientation": "reverse",
+        "before_cell": {
+          "pair_id": "A1:DB-07|A2:MDE-01",
+          "orientation": "reverse",
+          "status": "examined_unresolved",
+          "block_id": "S12-U-DB-07-MDE-R",
+          "contract_ids": []
+        },
+        "old_status": "examined_unresolved",
+        "new_status": "examined_unresolved",
+        "disposition": "EXAMINED_NO_DISTINCT_ADDITIONAL_REVERSE",
+        "actual_source_product": {
+          "native_source_outputs": [
+            "Preserved/collapsed/unknown distinction map",
+            "Scoped adequacy judgment"
+          ],
+          "source_mechanism": "Purpose-indexed abstraction and explicit preservation observations"
+        },
+        "source_role": "A representation is reliable only for stated questions and interpretations; language conformance is a distinct structural judgment.",
+        "native_receiving_requirement": {
+          "inputs": [
+            "entity/role key",
+            "valid interval",
+            "recorded time",
+            "context/version",
+            "join predicate"
+          ],
+          "outputs": [
+            "applicable joined evidence or absence of applicable evidence"
+          ]
+        },
+        "independent_reverse_assessment": "The A2 source supplies the purpose-sensitive representation criterion and the performed selected-view failure. Where this returns the A1 source’s own already fixed need/scope/view result without an additional independently supplied purpose or representation, no separate reverse credit is added. All source values and the shared model-purpose foundation remain available.",
+        "explicit_U_ground": "The A2 source supplies the purpose-sensitive representation criterion and the performed selected-view failure. Where this returns the A1 source’s own already fixed need/scope/view result without an additional independently supplied purpose or representation, no separate reverse credit is added. All source values and the shared model-purpose foundation remain available.",
+        "preserved_contract_ids": [],
+        "opposite_dossier": "V3A-D139",
+        "independent_premises": [
+          "Reverse credit is not derived from direction symmetry or absence from the positive specifications.",
+          "All native/S products remain available at their own scopes; a shared criterion can be inherited without a separate applied reverse contribution."
+        ],
+        "sufficient_cheap_alternative": "Use the native source/target receipt and its existing admitted control directly; retain any new question for its own explicitly bound operation.",
+        "evidence": [
+          {
+            "path": "corrections/v3/residual_audit/INPUTS.json",
+            "sha256": "0cba44bab5e220f9b8e020e8deda17a3e6ff466a272f4a6379c29222d45bd82f"
+          },
+          {
+            "path": "corrections/v3/residual_audit/RESULTS.json",
+            "sha256": "74fc828deba12b593607fa357ec31fc4bb1d444e34d329d31f40790a948efc9b",
+            "json_pointer": "/C01_MODEL_VIEW"
+          }
+        ],
+        "stronger_unresolved": [
+          "A further independent source criterion or concrete mapped candidate may change this reverse disposition; absence from this file is never an absence proof."
+        ],
+        "current_integrated_receiving": {
+          "receiving_id": "V3-F0714",
+          "status": "material",
+          "path": "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json",
+          "role": "Final active science; original provisional block/contract IDs are author assembly history."
+        }
+      },
+      "final_receiving_id": "V3-F0714"
+    },
+    {
+      "path": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json",
+      "pointer": "/directions/295",
+      "original": {
+        "id": "V3A-D296",
+        "finding": "IMKE-S-V2-QF01-R",
+        "source": "A2:MDE-02",
+        "target": "A1:DB-07",
+        "direction": "A2:MDE-02>A1:DB-07",
+        "pair_id": "A1:DB-07|A2:MDE-02",
+        "orientation": "reverse",
+        "before_cell": {
+          "pair_id": "A1:DB-07|A2:MDE-02",
+          "orientation": "reverse",
+          "status": "examined_unresolved",
+          "block_id": "S12-U-DB-07-MDE-R",
+          "contract_ids": []
+        },
+        "old_status": "examined_unresolved",
+        "new_status": "examined_unresolved",
+        "disposition": "EXAMINED_NO_DISTINCT_ADDITIONAL_REVERSE",
+        "actual_source_product": {
+          "native_source_outputs": [
+            "Artifact and scoped semantic obligation result"
+          ],
+          "source_mechanism": "State and discharge receiver-specific semantic obligations"
+        },
+        "source_role": "A versioned transformation can preserve a specified observational relation or refinement direction on a declared input class.",
+        "native_receiving_requirement": {
+          "inputs": [
+            "entity/role key",
+            "valid interval",
+            "recorded time",
+            "context/version",
+            "join predicate"
+          ],
+          "outputs": [
+            "applicable joined evidence or absence of applicable evidence"
+          ]
+        },
+        "independent_reverse_assessment": "The A2 source supplies the actual preservation failure/qualification on the received A1 context. Returning that A1 input’s same FALSE/UNKNOWN or known loss result is not an independently additional source record, constraint, mapping or reference. Native independent transformation and decoder ports remain separately material.",
+        "explicit_U_ground": "The A2 source supplies the actual preservation failure/qualification on the received A1 context. Returning that A1 input’s same FALSE/UNKNOWN or known loss result is not an independently additional source record, constraint, mapping or reference. Native independent transformation and decoder ports remain separately material.",
+        "preserved_contract_ids": [],
+        "opposite_dossier": "V3A-D140",
+        "independent_premises": [
+          "Reverse credit is not derived from direction symmetry or absence from the positive specifications.",
+          "All native/S products remain available at their own scopes; a shared criterion can be inherited without a separate applied reverse contribution."
+        ],
+        "sufficient_cheap_alternative": "Use the native source/target receipt and its existing admitted control directly; retain any new question for its own explicitly bound operation.",
+        "evidence": [
+          {
+            "path": "corrections/v3/residual_audit/INPUTS.json",
+            "sha256": "0cba44bab5e220f9b8e020e8deda17a3e6ff466a272f4a6379c29222d45bd82f"
+          },
+          {
+            "path": "corrections/v3/residual_audit/RESULTS.json",
+            "sha256": "74fc828deba12b593607fa357ec31fc4bb1d444e34d329d31f40790a948efc9b",
+            "json_pointer": "/C01_MODEL_VIEW"
+          }
+        ],
+        "stronger_unresolved": [
+          "A further independent source criterion or concrete mapped candidate may change this reverse disposition; absence from this file is never an absence proof."
+        ],
+        "current_integrated_receiving": {
+          "receiving_id": "V3-F0737",
+          "status": "material",
+          "path": "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json",
+          "role": "Final active science; original provisional block/contract IDs are author assembly history."
+        }
+      },
+      "final_receiving_id": "V3-F0737"
+    },
+    {
+      "path": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json",
+      "pointer": "/directions/308",
+      "original": {
+        "id": "V3A-D309",
+        "finding": "IMKE-S-V2-QF01-R",
+        "source": "A2:MDE-01",
+        "target": "A1:AR-08",
+        "direction": "A2:MDE-01>A1:AR-08",
+        "pair_id": "A1:AR-08|A2:MDE-01",
+        "orientation": "reverse",
+        "before_cell": {
+          "pair_id": "A1:AR-08|A2:MDE-01",
+          "orientation": "reverse",
+          "status": "examined_unresolved",
+          "block_id": "S12-U-AR-08-MDE-R",
+          "contract_ids": []
+        },
+        "old_status": "examined_unresolved",
+        "new_status": "examined_unresolved",
+        "disposition": "EXAMINED_NO_DISTINCT_ADDITIONAL_REVERSE",
+        "actual_source_product": {
+          "native_source_outputs": [
+            "Preserved/collapsed/unknown distinction map",
+            "Scoped adequacy judgment"
+          ],
+          "source_mechanism": "Purpose-indexed abstraction and explicit preservation observations"
+        },
+        "source_role": "A representation is reliable only for stated questions and interpretations; language conformance is a distinct structural judgment.",
+        "native_receiving_requirement": {
+          "inputs": [
+            "Original record/status",
+            "Original conditions",
+            "Later changes",
+            "Present task and authority basis"
+          ],
+          "outputs": [
+            "Preserved historical account plus distinct current-use assessment"
+          ]
+        },
+        "independent_reverse_assessment": "The A2 source supplies the purpose-sensitive representation criterion and the performed selected-view failure. Where this returns the A1 source’s own already fixed need/scope/view result without an additional independently supplied purpose or representation, no separate reverse credit is added. All source values and the shared model-purpose foundation remain available.",
+        "explicit_U_ground": "The A2 source supplies the purpose-sensitive representation criterion and the performed selected-view failure. Where this returns the A1 source’s own already fixed need/scope/view result without an additional independently supplied purpose or representation, no separate reverse credit is added. All source values and the shared model-purpose foundation remain available.",
+        "preserved_contract_ids": [],
+        "opposite_dossier": "V3A-D153",
+        "independent_premises": [
+          "Reverse credit is not derived from direction symmetry or absence from the positive specifications.",
+          "All native/S products remain available at their own scopes; a shared criterion can be inherited without a separate applied reverse contribution."
+        ],
+        "sufficient_cheap_alternative": "Use the native source/target receipt and its existing admitted control directly; retain any new question for its own explicitly bound operation.",
+        "evidence": [
+          {
+            "path": "corrections/v3/residual_audit/INPUTS.json",
+            "sha256": "0cba44bab5e220f9b8e020e8deda17a3e6ff466a272f4a6379c29222d45bd82f"
+          },
+          {
+            "path": "corrections/v3/residual_audit/RESULTS.json",
+            "sha256": "74fc828deba12b593607fa357ec31fc4bb1d444e34d329d31f40790a948efc9b",
+            "json_pointer": "/C01_MODEL_VIEW"
+          }
+        ],
+        "stronger_unresolved": [
+          "A further independent source criterion or concrete mapped candidate may change this reverse disposition; absence from this file is never an absence proof."
+        ],
+        "current_integrated_receiving": {
+          "receiving_id": "V3-F0706",
+          "status": "material",
+          "path": "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json",
+          "role": "Final active science; original provisional block/contract IDs are author assembly history."
+        }
+      },
+      "final_receiving_id": "V3-F0706"
+    },
+    {
+      "path": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json",
+      "pointer": "/directions/309",
+      "original": {
+        "id": "V3A-D310",
+        "finding": "IMKE-S-V2-QF01-R",
+        "source": "A2:MDE-02",
+        "target": "A1:AR-08",
+        "direction": "A2:MDE-02>A1:AR-08",
+        "pair_id": "A1:AR-08|A2:MDE-02",
+        "orientation": "reverse",
+        "before_cell": {
+          "pair_id": "A1:AR-08|A2:MDE-02",
+          "orientation": "reverse",
+          "status": "examined_unresolved",
+          "block_id": "S12-U-AR-08-MDE-R",
+          "contract_ids": []
+        },
+        "old_status": "examined_unresolved",
+        "new_status": "examined_unresolved",
+        "disposition": "EXAMINED_NO_DISTINCT_ADDITIONAL_REVERSE",
+        "actual_source_product": {
+          "native_source_outputs": [
+            "Artifact and scoped semantic obligation result"
+          ],
+          "source_mechanism": "State and discharge receiver-specific semantic obligations"
+        },
+        "source_role": "A versioned transformation can preserve a specified observational relation or refinement direction on a declared input class.",
+        "native_receiving_requirement": {
+          "inputs": [
+            "Original record/status",
+            "Original conditions",
+            "Later changes",
+            "Present task and authority basis"
+          ],
+          "outputs": [
+            "Preserved historical account plus distinct current-use assessment"
+          ]
+        },
+        "independent_reverse_assessment": "The A2 source supplies the actual preservation failure/qualification on the received A1 context. Returning that A1 input’s same FALSE/UNKNOWN or known loss result is not an independently additional source record, constraint, mapping or reference. Native independent transformation and decoder ports remain separately material.",
+        "explicit_U_ground": "The A2 source supplies the actual preservation failure/qualification on the received A1 context. Returning that A1 input’s same FALSE/UNKNOWN or known loss result is not an independently additional source record, constraint, mapping or reference. Native independent transformation and decoder ports remain separately material.",
+        "preserved_contract_ids": [],
+        "opposite_dossier": "V3A-D154",
+        "independent_premises": [
+          "Reverse credit is not derived from direction symmetry or absence from the positive specifications.",
+          "All native/S products remain available at their own scopes; a shared criterion can be inherited without a separate applied reverse contribution."
+        ],
+        "sufficient_cheap_alternative": "Use the native source/target receipt and its existing admitted control directly; retain any new question for its own explicitly bound operation.",
+        "evidence": [
+          {
+            "path": "corrections/v3/residual_audit/INPUTS.json",
+            "sha256": "0cba44bab5e220f9b8e020e8deda17a3e6ff466a272f4a6379c29222d45bd82f"
+          },
+          {
+            "path": "corrections/v3/residual_audit/RESULTS.json",
+            "sha256": "74fc828deba12b593607fa357ec31fc4bb1d444e34d329d31f40790a948efc9b",
+            "json_pointer": "/C01_MODEL_VIEW"
+          }
+        ],
+        "stronger_unresolved": [
+          "A further independent source criterion or concrete mapped candidate may change this reverse disposition; absence from this file is never an absence proof."
+        ],
+        "current_integrated_receiving": {
+          "receiving_id": "V3-F0729",
+          "status": "material",
+          "path": "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json",
+          "role": "Final active science; original provisional block/contract IDs are author assembly history."
+        }
+      },
+      "final_receiving_id": "V3-F0729"
+    },
+    {
+      "path": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json",
+      "pointer": "/directions/310",
+      "original": {
+        "id": "V3A-D311",
+        "finding": "IMKE-S-V2-QF01-R",
+        "source": "A2:MDE-07",
+        "target": "A1:AR-08",
+        "direction": "A2:MDE-07>A1:AR-08",
+        "pair_id": "A1:AR-08|A2:MDE-07",
+        "orientation": "reverse",
+        "before_cell": {
+          "pair_id": "A1:AR-08|A2:MDE-07",
+          "orientation": "reverse",
+          "status": "examined_unresolved",
+          "block_id": "S12-U-AR-08-MDE-R",
+          "contract_ids": []
+        },
+        "old_status": "examined_unresolved",
+        "new_status": "examined_unresolved",
+        "disposition": "EXAMINED_NO_DISTINCT_ADDITIONAL_REVERSE",
+        "actual_source_product": {
+          "native_source_outputs": [
+            "Counterexample or bounded pass/unknown with excluded features"
+          ],
+          "source_mechanism": "Trace/observation-based independent checks with coverage register"
+        },
+        "source_role": "Independent bounded validation can detect implementation or semantic-bridge faults; passing evidence remains scoped to coverage and oracle dependencies.",
+        "native_receiving_requirement": {
+          "inputs": [
+            "Original record/status",
+            "Original conditions",
+            "Later changes",
+            "Present task and authority basis"
+          ],
+          "outputs": [
+            "Preserved historical account plus distinct current-use assessment"
+          ]
+        },
+        "independent_reverse_assessment": "The A2 source supplies actual bounded validation receipts, including the newly received C03/C05/C01 cases. Returning the original A1 reference/counterexample unchanged does not add an independent decomposition dependency, provenance identity, query meaning or quality reference to that A1 source; separately established native migration/validation receptions remain material.",
+        "explicit_U_ground": "The A2 source supplies actual bounded validation receipts, including the newly received C03/C05/C01 cases. Returning the original A1 reference/counterexample unchanged does not add an independent decomposition dependency, provenance identity, query meaning or quality reference to that A1 source; separately established native migration/validation receptions remain material.",
+        "preserved_contract_ids": [],
+        "opposite_dossier": "V3A-D155",
+        "independent_premises": [
+          "Reverse credit is not derived from direction symmetry or absence from the positive specifications.",
+          "All native/S products remain available at their own scopes; a shared criterion can be inherited without a separate applied reverse contribution."
+        ],
+        "sufficient_cheap_alternative": "Use the native source/target receipt and its existing admitted control directly; retain any new question for its own explicitly bound operation.",
+        "evidence": [
+          {
+            "path": "corrections/v3/residual_audit/INPUTS.json",
+            "sha256": "0cba44bab5e220f9b8e020e8deda17a3e6ff466a272f4a6379c29222d45bd82f"
+          },
+          {
+            "path": "corrections/v3/residual_audit/RESULTS.json",
+            "sha256": "74fc828deba12b593607fa357ec31fc4bb1d444e34d329d31f40790a948efc9b",
+            "json_pointer": "/C01_MODEL_VIEW"
+          }
+        ],
+        "stronger_unresolved": [
+          "A further independent source criterion or concrete mapped candidate may change this reverse disposition; absence from this file is never an absence proof."
+        ],
+        "current_integrated_receiving": {
+          "receiving_id": "V3-F0793",
+          "status": "material",
+          "path": "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json",
+          "role": "Final active science; original provisional block/contract IDs are author assembly history."
+        }
+      },
+      "final_receiving_id": "V3-F0793"
+    },
+    {
+      "path": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json",
+      "pointer": "/directions/325",
+      "original": {
+        "id": "V3A-D326",
+        "finding": "IMKE-S-V2-QF01-R",
+        "source": "A2:FCA-05",
+        "target": "A1:DB-04",
+        "direction": "A2:FCA-05>A1:DB-04",
+        "pair_id": "A1:DB-04|A2:FCA-05",
+        "orientation": "reverse",
+        "before_cell": {
+          "pair_id": "A1:DB-04|A2:FCA-05",
+          "orientation": "reverse",
+          "status": "examined_unresolved",
+          "block_id": "S12-U-DB-04-FCA-R",
+          "contract_ids": []
+        },
+        "old_status": "examined_unresolved",
+        "new_status": "examined_unresolved",
+        "disposition": "EXAMINED_NO_DISTINCT_ADDITIONAL_REVERSE",
+        "actual_source_product": {
+          "native_source_outputs": [
+            "Selected view",
+            "Omitted-case ledger",
+            "Cost comparison"
+          ],
+          "source_mechanism": "Start from required questions and protected distinctions; compare direct rows and adequate small tables with basis/evaluator alternatives on equal incidence and output. Account separately for extraction, ordering/index setup, query work, storage and context changes; use support/stability only for its declared selection objective."
+        },
+        "source_role": "Select a concept view, implication basis and evaluator, or direct table according to the required answers and setup/query/update workload. Support and subset stability remain representation-specific statistics; neither certifies future validity or protects rare critical cases. A minimum-rule basis, a direct basis and an indexed evaluator solve distinct cost questions.",
+        "native_receiving_requirement": {
+          "inputs": [
+            "query",
+            "collection/null semantics",
+            "input",
+            "intended result specification"
+          ],
+          "outputs": [
+            "query result",
+            "denotation-alignment qualification"
+          ]
+        },
+        "independent_reverse_assessment": "The relevant source product and target operation are acknowledged; no independent additional product is supplied by reversing the forward receipt.",
+        "explicit_U_ground": null,
+        "preserved_contract_ids": [],
+        "opposite_dossier": "V3A-D171",
+        "independent_premises": [
+          "Reverse credit is not derived from direction symmetry or absence from the positive specifications.",
+          "All native/S products remain available at their own scopes; a shared criterion can be inherited without a separate applied reverse contribution."
+        ],
+        "sufficient_cheap_alternative": "Use the native source/target receipt and its existing admitted control directly; retain any new question for its own explicitly bound operation.",
+        "evidence": [
+          {
+            "path": "corrections/v3/residual_audit/INPUTS.json",
+            "sha256": "0cba44bab5e220f9b8e020e8deda17a3e6ff466a272f4a6379c29222d45bd82f"
+          },
+          {
+            "path": "corrections/v3/residual_audit/RESULTS.json",
+            "sha256": "74fc828deba12b593607fa357ec31fc4bb1d444e34d329d31f40790a948efc9b",
+            "json_pointer": "/C05_FCA_SCALE"
+          }
+        ],
+        "stronger_unresolved": [
+          "A further independent source criterion or concrete mapped candidate may change this reverse disposition; absence from this file is never an absence proof."
+        ],
+        "current_integrated_receiving": {
+          "receiving_id": "V3-F0602",
+          "status": "material",
+          "path": "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json",
+          "role": "Final active science; original provisional block/contract IDs are author assembly history."
+        }
+      },
+      "final_receiving_id": "V3-F0602"
+    },
+    {
+      "path": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json",
+      "pointer": "/directions/326",
+      "original": {
+        "id": "V3A-D327",
+        "finding": "IMKE-S-V2-QF01-R",
+        "source": "A2:FCA-05",
+        "target": "A1:DB-07",
+        "direction": "A2:FCA-05>A1:DB-07",
+        "pair_id": "A1:DB-07|A2:FCA-05",
+        "orientation": "reverse",
+        "before_cell": {
+          "pair_id": "A1:DB-07|A2:FCA-05",
+          "orientation": "reverse",
+          "status": "examined_unresolved",
+          "block_id": "S12-U-DB-07-FCA-R",
+          "contract_ids": []
+        },
+        "old_status": "examined_unresolved",
+        "new_status": "examined_unresolved",
+        "disposition": "EXAMINED_NO_DISTINCT_ADDITIONAL_REVERSE",
+        "actual_source_product": {
+          "native_source_outputs": [
+            "Selected view",
+            "Omitted-case ledger",
+            "Cost comparison"
+          ],
+          "source_mechanism": "Start from required questions and protected distinctions; compare direct rows and adequate small tables with basis/evaluator alternatives on equal incidence and output. Account separately for extraction, ordering/index setup, query work, storage and context changes; use support/stability only for its declared selection objective."
+        },
+        "source_role": "Select a concept view, implication basis and evaluator, or direct table according to the required answers and setup/query/update workload. Support and subset stability remain representation-specific statistics; neither certifies future validity or protects rare critical cases. A minimum-rule basis, a direct basis and an indexed evaluator solve distinct cost questions.",
+        "native_receiving_requirement": {
+          "inputs": [
+            "entity/role key",
+            "valid interval",
+            "recorded time",
+            "context/version",
+            "join predicate"
+          ],
+          "outputs": [
+            "applicable joined evidence or absence of applicable evidence"
+          ]
+        },
+        "independent_reverse_assessment": "The relevant source product and target operation are acknowledged; no independent additional product is supplied by reversing the forward receipt.",
+        "explicit_U_ground": null,
+        "preserved_contract_ids": [],
+        "opposite_dossier": "V3A-D173",
+        "independent_premises": [
+          "Reverse credit is not derived from direction symmetry or absence from the positive specifications.",
+          "All native/S products remain available at their own scopes; a shared criterion can be inherited without a separate applied reverse contribution."
+        ],
+        "sufficient_cheap_alternative": "Use the native source/target receipt and its existing admitted control directly; retain any new question for its own explicitly bound operation.",
+        "evidence": [
+          {
+            "path": "corrections/v3/residual_audit/INPUTS.json",
+            "sha256": "0cba44bab5e220f9b8e020e8deda17a3e6ff466a272f4a6379c29222d45bd82f"
+          },
+          {
+            "path": "corrections/v3/residual_audit/RESULTS.json",
+            "sha256": "74fc828deba12b593607fa357ec31fc4bb1d444e34d329d31f40790a948efc9b",
+            "json_pointer": "/C05_FCA_SCALE"
+          }
+        ],
+        "stronger_unresolved": [
+          "A further independent source criterion or concrete mapped candidate may change this reverse disposition; absence from this file is never an absence proof."
+        ],
+        "current_integrated_receiving": {
+          "receiving_id": "V3-F0604",
+          "status": "material",
+          "path": "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json",
+          "role": "Final active science; original provisional block/contract IDs are author assembly history."
+        }
+      },
+      "final_receiving_id": "V3-F0604"
+    }
+  ],
+  "rule": "Superseded global U claims and opposite-status metadata are reconciled. Construction-specific unsuccessful additional reverses remain explicit scoped non-credit even when a distinct independently supplied operation makes the overall source-pair direction material. All actual scientific values, cases and independently supported outcomes remain available. Exact incoming author files remain in preintegration_history and full reconciliations in AUTHOR-DRAFT-RECONCILIATION."
+}

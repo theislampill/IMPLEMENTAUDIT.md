@@ -1,0 +1,102 @@
+[
+  {
+    "id": "C-N01",
+    "candidate": "Conditional design reuse generates a better new procedure",
+    "property": "C-P01",
+    "level": "Specified construction",
+    "closest_prior_art": [
+      "DSR-P04",
+      "DSR-P08",
+      "KM-P04",
+      "KM-P09",
+      "C-S03",
+      "C-S04"
+    ],
+    "composition_adds": "A checked branch can be cheaper than the sufficient fresh procedure while remaining correct under exact version checking.",
+    "witness": "C-W02",
+    "contrary": "Unknown detector/error semantics and high change probability alter the conclusion.",
+    "subsumption": "Established conditional adaptation and recombination; caching method not new.",
+    "disposition": "USEFUL_COMPOSITE_CONFIGURATION; ORIGINAL_WIDER_NOVELTY_NOT_ESTABLISHED"
+  },
+  {
+    "id": "C-N02",
+    "candidate": "Representation exposes a new useful problem distinction",
+    "property": "C-P02",
+    "level": "Available inference and candidate construction",
+    "closest_prior_art": [
+      "VIS-P04",
+      "VIS-P11",
+      "C-S01",
+      "C-S04",
+      "VIS-S05"
+    ],
+    "composition_adds": "Objective plus preserved distinction permits a decision or dependency inference unavailable from the restricted abstraction.",
+    "witness": "C-W01; VIS-X04",
+    "contrary": "A faithful bad abstraction still fails; graphic can be replaced by an adequate table.",
+    "subsumption": "Mackinlay composition and external-cognition/statistical-diagnostic traditions already supply the substantive mechanism.",
+    "disposition": "KNOWN_MECHANISMS_IN_A_USEFUL_CONFIGURATION"
+  },
+  {
+    "id": "C-N03",
+    "candidate": "Selective renewal preserves useful history economically",
+    "property": "C-P03",
+    "level": "Knowledge maintenance over a horizon",
+    "closest_prior_art": [
+      "KM-P10",
+      "KM-P11",
+      "DSR-P10",
+      "C-S04"
+    ],
+    "composition_adds": "Current recommendation can change while source-valid experience remains available; explicit burden can reverse capture decisions.",
+    "witness": "C-W04; source-specific agent selection evidence",
+    "contrary": "Evaluator error, small horizon or zero saving defeats the benefit.",
+    "subsumption": "Known renewal and economic reasoning; no universal retention policy.",
+    "disposition": "CONDITIONAL_COMPOSITE_PROPERTY_WITH_UNMEASURED_TARGET_VALUE"
+  },
+  {
+    "id": "C-N04",
+    "candidate": "All three constituent disciplines are always necessary",
+    "property": "C-P02",
+    "level": "Necessity claim",
+    "closest_prior_art": [
+      "C-S03",
+      "C-S04"
+    ],
+    "composition_adds": "No universal necessity established.",
+    "witness": "Table substitution and direct fresh computation",
+    "contrary": "Pairwise configurations and cheap direct routes meet some objectives.",
+    "subsumption": "A three-field label or conjunction is not an irreducibility argument.",
+    "disposition": "REJECTED_UNIVERSAL; SCOPED_CONTRIBUTIONS_RETAINED"
+  },
+  {
+    "id": "C-N05",
+    "candidate": "Finite representation-fiber optimality criterion is a new theorem",
+    "property": "C-P02",
+    "level": "Originality of analytical argument",
+    "closest_prior_art": [
+      "VIS-P06",
+      "VIS-P07"
+    ],
+    "composition_adds": "Clear finite discriminator and proof in this packet.",
+    "witness": "C-W01",
+    "contrary": "Elementary common-action argument reconstructs established decision sufficiency.",
+    "subsumption": "Original example does not imply original scientific principle.",
+    "disposition": "NOVELTY_ASSERTION_REJECTED; ANALYTICAL_WITNESS_RETAINED"
+  },
+  {
+    "id": "C-N06",
+    "candidate": "One cold response establishes economical autonomous improvement",
+    "property": "DSR-P11",
+    "level": "General empirical efficacy",
+    "closest_prior_art": [
+      "KM-P11",
+      "KM-P12",
+      "DSR-P11"
+    ],
+    "composition_adds": "One receiver produced a useful loss-semantics challenge, now incorporated as author input.",
+    "witness": "C-W05",
+    "contrary": "No matched control, replication, runtime model pin, field task or longitudinal cost measurement.",
+    "subsumption": "Bounded reasoning occurrence; source evidence already separates assistance and generalized capability.",
+    "disposition": "BROAD_EFFECT_UNRESOLVED; SUFFICIENCY_INFERENCE_REJECTED"
+  }
+]

@@ -1,0 +1,614 @@
+{
+  "schema": "IMKE.A2.v4.FCA-action-receiving-inputs.v1",
+  "role": "Substantive author continuation, not independent review",
+  "predecessor_subject": "IMKE-A2-AUTHOR-20261206-v3",
+  "predecessor_core_manifest_sha256": "ae47dc821450da36516f8d1ca5d249e3666cfaccdfa1c1000906c62ff46d2e9a",
+  "source_receipts": [
+    {
+      "path": "A2-Conceptual-Models-Author-v3/CORE-MANIFEST.json",
+      "relative_path": "CORE-MANIFEST.json",
+      "sha256": "ae47dc821450da36516f8d1ca5d249e3666cfaccdfa1c1000906c62ff46d2e9a",
+      "bytes": 58152
+    },
+    {
+      "path": "A2-Conceptual-Models-Author-v3/data/registry.json",
+      "relative_path": "data/registry.json",
+      "sha256": "a66afb5642634beb50d4c9c6e04791f7b9562eb21d3d64352f33c542c047efbf",
+      "bytes": 869332
+    },
+    {
+      "path": "A2-Conceptual-Models-Author-v3/data/relations.json",
+      "relative_path": "data/relations.json",
+      "sha256": "bdea6d42b8abe13fe5bca9761ff91e587c12bed5355a59c82126aa4c1e8d7755",
+      "bytes": 9141311
+    },
+    {
+      "path": "A2-Conceptual-Models-Author-v3/data/receiving-contracts.json",
+      "relative_path": "data/receiving-contracts.json",
+      "sha256": "543200fdae7c9c4b8a2b6b7732475f1343e28bd2c11641e2352644cfc24869ba",
+      "bytes": 681999
+    },
+    {
+      "path": "A2-Conceptual-Models-Author-v3/data/composite-dependency-screen.json",
+      "relative_path": "data/composite-dependency-screen.json",
+      "sha256": "55519eb33c720cccf90b07a003fd6825a9fe0e5da2987663877a153761ecbac7",
+      "bytes": 33201
+    },
+    {
+      "path": "A2-Conceptual-Models-Author-v3/experiments/fca_basis/results.json",
+      "relative_path": "experiments/fca_basis/results.json",
+      "sha256": "7354057767ac0480ab2474c10aba4d7557c3ffd2a48eb7bf638c18df1bec5dae",
+      "bytes": 44608
+    },
+    {
+      "path": "A2-Conceptual-Models-Author-v3/experiments/receiving_operations/results.json",
+      "relative_path": "experiments/receiving_operations/results.json",
+      "sha256": "f18d01e74c5d7f9e808d8cdee1310e741ed060f9e37eaf76c1bb694018af54b1",
+      "bytes": 11076
+    },
+    {
+      "path": "A2-Conceptual-Models-Author-v3/experiments/composite_receiving/graph/inputs.json",
+      "relative_path": "experiments/composite_receiving/graph/inputs.json",
+      "sha256": "3cb0ffb1f3468d2a9f82ffbdf661667bff3e22afe174a7c83bb63d36181dfde7",
+      "bytes": 22998
+    },
+    {
+      "path": "A2-Conceptual-Models-Author-v3/experiments/composite_receiving/graph/results.json",
+      "relative_path": "experiments/composite_receiving/graph/results.json",
+      "sha256": "42edae0e0517e6dd527c4bd1dcd46c3ea11ffe24e2a8185a6d1c035bffd991af",
+      "bytes": 17578
+    },
+    {
+      "path": "A2-Conceptual-Models-Author-v3/experiments/composite_receiving/other_ports/results.json",
+      "relative_path": "experiments/composite_receiving/other_ports/results.json",
+      "sha256": "5c47fd1277f8e9026c75805d595573e64f42ac1c5fc83fd7407a6a507eb862e2",
+      "bytes": 62091
+    },
+    {
+      "path": "A2-Conceptual-Models-Author-v3/experiments/composite/probe_inputs.json",
+      "relative_path": "experiments/composite/probe_inputs.json",
+      "sha256": "5099581e63727f9811fcff0ec87a46f30cea5354696cee4e1280dcd1d6dfee65",
+      "bytes": 2328
+    },
+    {
+      "path": "A2-Conceptual-Models-Author-v3/reports/12-Receiving-Operations.md",
+      "relative_path": "reports/12-Receiving-Operations.md",
+      "sha256": "b17b582c4409ea95d39de146c02a3f837f5f7f4672e257fc15b2ac972202c4dd",
+      "bytes": 34228
+    }
+  ],
+  "preservation": "Copied existing native values only; no accepted suite or v3 receiving runner is invoked.",
+  "carrier_separation": {
+    "repair": [
+      "XX",
+      "XY",
+      "YX",
+      "YY"
+    ],
+    "fork": [
+      "GX",
+      "GY",
+      "GZ"
+    ],
+    "rule": "Literal identity is used only within each typed carrier; no graph-to-fault identity is introduced."
+  },
+  "repair_fca_output": {
+    "case_id": "CASE-FCA-V2-04",
+    "input_graph_case": "CASE-GTS-V2-01",
+    "attribute_meanings": {
+      "Host_a_X": "host(a)=X",
+      "Host_a_Y": "host(a)=Y",
+      "Host_b_X": "host(b)=X",
+      "Host_b_Y": "host(b)=Y",
+      "ScoreZero": "The named graph version's supplied violation score equals zero."
+    },
+    "G1_rows": [
+      {
+        "id": "XX",
+        "attributes": [
+          "Host_a_X",
+          "Host_b_X"
+        ]
+      },
+      {
+        "id": "YX",
+        "attributes": [
+          "Host_a_Y",
+          "Host_b_X"
+        ]
+      },
+      {
+        "id": "XY",
+        "attributes": [
+          "Host_a_X",
+          "Host_b_Y"
+        ]
+      },
+      {
+        "id": "YY",
+        "attributes": [
+          "Host_a_Y",
+          "Host_b_Y",
+          "ScoreZero"
+        ]
+      }
+    ],
+    "G2_rows": [
+      {
+        "id": "XX",
+        "attributes": [
+          "Host_a_X",
+          "Host_b_X"
+        ]
+      },
+      {
+        "id": "YX",
+        "attributes": [
+          "Host_a_Y",
+          "Host_b_X"
+        ]
+      },
+      {
+        "id": "XY",
+        "attributes": [
+          "Host_a_X",
+          "Host_b_Y"
+        ]
+      },
+      {
+        "id": "YY",
+        "attributes": [
+          "Host_a_Y",
+          "Host_b_Y"
+        ]
+      }
+    ],
+    "compiled_host_guard": "host(a)=Y AND host(b)=Y",
+    "guard_extent_G1": [
+      "YY"
+    ],
+    "guard_extent_G2": [
+      "YY"
+    ],
+    "host_intent_closure_G1": [
+      "Host_a_Y",
+      "Host_b_Y",
+      "ScoreZero"
+    ],
+    "host_intent_closure_G2": [
+      "Host_a_Y",
+      "Host_b_Y"
+    ],
+    "host_intent_implies_zero_G1": true,
+    "host_intent_implies_zero_G2": false,
+    "zero_extent_G1": [
+      "YY"
+    ],
+    "zero_extent_G2": [],
+    "zero_closure_G2": [
+      "Host_a_X",
+      "Host_a_Y",
+      "Host_b_X",
+      "Host_b_Y",
+      "ScoreZero"
+    ],
+    "zero_closure_G2_is_vacuous": true,
+    "move_a_from_X_guard": "host(a)=X",
+    "move_a_from_X_admitted_states": [
+      "XX",
+      "XY"
+    ],
+    "path_with_goal_only": [
+      "XX",
+      "YX",
+      "YY"
+    ],
+    "path_with_zero_as_every_state_invariant": null,
+    "partial_YY_zero_completion_count": 2,
+    "partial_context_scope": "A separate partial receiving input with host cells and the three negative score cells, but no received score/background fact already settling YY. If the full graph/evaluator is received, retain only its compatible completion.",
+    "partial_YY_zero_possible_host_intent_implies_zero": true,
+    "partial_YY_zero_necessary_host_intent_implies_zero": false,
+    "boundary": "The FCA port compiles supplied state predicates and finite extents; it proves no graph rewrite confluence, universal repair or new predicate discovery."
+  },
+  "fork_fca_output": {
+    "case_id": "CASE-REL-V2-03",
+    "graph_profile": "finite typed directed multigraphs, injective matches, node-preserving DPO host-edge replacement",
+    "complete_hosts": {
+      "x": {
+        "nodes": {
+          "m": "Method",
+          "x": "ClassX",
+          "y": "ClassY",
+          "z": "ClassZ",
+          "w": "Aux"
+        },
+        "edges": [
+          [
+            "m",
+            "host",
+            "x"
+          ]
+        ]
+      },
+      "y": {
+        "nodes": {
+          "m": "Method",
+          "x": "ClassX",
+          "y": "ClassY",
+          "z": "ClassZ",
+          "w": "Aux"
+        },
+        "edges": [
+          [
+            "m",
+            "host",
+            "y"
+          ]
+        ]
+      },
+      "z": {
+        "nodes": {
+          "m": "Method",
+          "x": "ClassX",
+          "y": "ClassY",
+          "z": "ClassZ",
+          "w": "Aux"
+        },
+        "edges": [
+          [
+            "m",
+            "host",
+            "z"
+          ]
+        ]
+      }
+    },
+    "predicate_dictionary": {
+      "HostX": "host(m,x) exists",
+      "HostY": "host(m,y) exists",
+      "HostZ": "host(m,z) exists"
+    },
+    "context_rows": {
+      "GX": [
+        "HostX"
+      ],
+      "GY": [
+        "HostY"
+      ],
+      "GZ": [
+        "HostZ"
+      ]
+    },
+    "rules": {
+      "rY": {
+        "L_nodes": [
+          "m",
+          "x",
+          "y",
+          "z"
+        ],
+        "L_edges": [
+          [
+            "m",
+            "host",
+            "x"
+          ]
+        ],
+        "K_edges": [],
+        "R_edges": [
+          [
+            "m",
+            "host",
+            "y"
+          ]
+        ]
+      },
+      "rZ": {
+        "L_nodes": [
+          "m",
+          "x",
+          "y",
+          "z"
+        ],
+        "L_edges": [
+          [
+            "m",
+            "host",
+            "x"
+          ]
+        ],
+        "K_edges": [],
+        "R_edges": [
+          [
+            "m",
+            "host",
+            "z"
+          ]
+        ]
+      }
+    },
+    "intent_to_host_guard": {
+      "intent": [
+        "HostX"
+      ],
+      "guard": "host(m,x) exists",
+      "finite_admitted_domain": [
+        "GX"
+      ],
+      "actual_applicable_rules": [
+        "rY",
+        "rZ"
+      ]
+    },
+    "overlap": {
+      "nodes": {
+        "m": "Method",
+        "x": "ClassX",
+        "y": "ClassY",
+        "z": "ClassZ"
+      },
+      "edges": [
+        [
+          "m",
+          "host",
+          "x"
+        ]
+      ]
+    },
+    "subgraph_relevance_control": {
+      "overlap_is_literal_complete_context_row": false,
+      "overlap_embeds_in_admitted_GX": true,
+      "overlap_embeds_in_GY": false,
+      "consequence": "Complete-row membership would discard a relevant overlap; retain a subgraph-closure/embedding obligation."
+    },
+    "fork": {
+      "source": "GX",
+      "left": "GY",
+      "right": "GZ",
+      "left_reachable": [
+        "y"
+      ],
+      "right_reachable": [
+        "z"
+      ],
+      "common_reducts": [],
+      "reason": "Both targets are irreducible and their host endpoints have different node types."
+    },
+    "selected_domain_closed": false,
+    "partial_input": {
+      "HostX": null,
+      "HostY": null,
+      "HostZ": false,
+      "background": "exactly one host among x,y,z",
+      "admitted_completions": [
+        "GX",
+        "GY"
+      ],
+      "fork_possible": true,
+      "fork_necessary": false
+    },
+    "scope": "The input genuinely lacks host evidence. If its host is already available, use it and remove incompatible completions. This is an exact two-rule construction, not a general critical-pair implementation or a theorem that FCA computes confluence.",
+    "reverse": "The rewrite fork can be projected to modeled rows by this dictionary. Its existence alone neither resolves an unknown actual host nor supplies an expert's universal FCA answer."
+  },
+  "existing_relational_output": {
+    "witnessedStep": [
+      [
+        "GX",
+        "GY"
+      ],
+      [
+        "GX",
+        "GZ"
+      ]
+    ],
+    "exists_witnessedStep_HostY": {
+      "GX": true,
+      "GY": false,
+      "GZ": false
+    },
+    "meaning_limit": "witnessedStep is exactly the two supplied edges. It is not all rewrite reachability, a learned relation, an RCA iteration, or a convergence proof."
+  },
+  "formal_action_profile": {
+    "meaning": "FORMAL_LEGAL_STEP: acceptable means a supplied ground rule/match preserves the declared hard conditions and is an allowed one-step application on this exact modeled state.",
+    "identity": "rule ID, persistent method ID, old host ID, target host ID; no merging by scalar score or by action label alone"
+  },
+  "existing_action_outputs": {
+    "fork_menus": {
+      "GX": [
+        [
+          "rY",
+          "m",
+          "x",
+          "y"
+        ],
+        [
+          "rZ",
+          "m",
+          "x",
+          "z"
+        ]
+      ],
+      "GY": [],
+      "GZ": []
+    },
+    "repair_domain_common": {
+      "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+      "H": [
+        "XX",
+        "XY"
+      ],
+      "menus": {
+        "XX": [
+          [
+            "moveMethod",
+            "a",
+            "X",
+            "Y"
+          ],
+          [
+            "moveMethod",
+            "b",
+            "X",
+            "Y"
+          ]
+        ],
+        "XY": [
+          [
+            "moveMethod",
+            "a",
+            "X",
+            "Y"
+          ],
+          [
+            "moveMethod",
+            "b",
+            "Y",
+            "X"
+          ]
+        ]
+      },
+      "common": [
+        [
+          "moveMethod",
+          "a",
+          "X",
+          "Y"
+        ]
+      ]
+    },
+    "repair_selected_action_receiving": [
+      {
+        "from": "XX",
+        "action": [
+          "moveMethod",
+          "a",
+          "X",
+          "Y"
+        ],
+        "to": "YX",
+        "hard_valid_before": true,
+        "hard_valid_after": true,
+        "delta": 1,
+        "leaves_selected_D": true
+      },
+      {
+        "from": "XY",
+        "action": [
+          "moveMethod",
+          "a",
+          "X",
+          "Y"
+        ],
+        "to": "YY",
+        "hard_valid_before": true,
+        "hard_valid_after": true,
+        "delta": -3,
+        "leaves_selected_D": true
+      }
+    ],
+    "fork_source_result_common": {
+      "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+      "H": [
+        "GX",
+        "GY"
+      ],
+      "menus": {
+        "GX": [
+          [
+            "rY",
+            "m",
+            "x",
+            "y"
+          ],
+          [
+            "rZ",
+            "m",
+            "x",
+            "z"
+          ]
+        ],
+        "GY": []
+      },
+      "common": []
+    },
+    "fork_endpoint_common": {
+      "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+      "H": [
+        "GY",
+        "GZ"
+      ],
+      "menus": {
+        "GY": [],
+        "GZ": []
+      },
+      "common": []
+    }
+  },
+  "existing_has_host_scale": {
+    "GX": true,
+    "GY": true,
+    "GZ": true
+  },
+  "existing_checked_implication_question": {
+    "premise": [],
+    "conclusion": [
+      "HostX"
+    ],
+    "named_counterexample": "GY",
+    "source": "reports/12-Receiving-Operations.md section 3.6; REL-V2-GRAPH-WITNESS-FCA",
+    "role": "Existing candidate question and modeled counterexample, not a new empirical oracle answer or an a/b/c/d exploration transcript."
+  },
+  "existing_selected_view_names": {
+    "domain_selection": "HostX",
+    "endpoint_selection": "HostY",
+    "source": "reports/12-Receiving-Operations.md section 3.6; REL-V2-GRAPH-WITNESS-FCA"
+  },
+  "native_branch_contract": {
+    "id": "REL-V2-GRAPH-WITNESS-FCA",
+    "title": "Witnessed modeled graph rows and distinctions",
+    "warrant_class": "AUTHOR_ANALYTICAL_CONSTRUCTION",
+    "common_context": "CASE-REL-V2-03 gives actual typed witness graphs GX,GY,GZ and the fixed HostX/HostY/HostZ dictionary. A GTS-03 receipt contains GX=>GY,GX=>GZ; a GTS-04 closure-failure receipt contains GX=>GY with D={GX}. Witnessed graph-state IDs are separate from an unknown actual-world host object u.",
+    "receiving_operation": "FCA01: project the actual witness graph into its predicate row. FCA02: a witnessed GY refutes the candidate empty-premise=>HostX in the declared modeled graph universe. FCA03: resolve cells only for that separately identified witnessed modeled graph, or append it as a known derived row; do not resolve u. FCA04: the HasHost scale merges GY/GZ despite different endpoint-host answers, or GX/GY despite different D-membership. FCA05: choose HostY to separate GY/GZ or HostX to separate GX/GY. FCA06: set R to the explicitly witnessed transitions and evaluate exists-R.HostY over these state IDs.",
+    "material_consequence": "Supplies actual context data, a scoped counterexample, a lost distinction or a finite relation-attribute input. The finite witnessedStep relation is not the full rewrite reachability relation and not an encoding or convergence analysis of RCA iteration.",
+    "remaining_independent_premises": [
+      "Actual witness graphs/steps, not a bare certificate label",
+      "Explicit fixed predicate dictionary and modeled-population scope",
+      "Modeled row evidence cannot settle unknown empirical incidence",
+      "RCA iteration-state/rule encoding and convergence transfer remain separately unreceived"
+    ],
+    "evidence": [
+      "CASE-REL-V2-03",
+      "reports/12-Receiving-Operations.md §3.6"
+    ],
+    "no_automatic_symmetry": true,
+    "covered_direction_ids": [
+      "GTS-03=>FCA-01",
+      "GTS-03=>FCA-02",
+      "GTS-03=>FCA-03",
+      "GTS-03=>FCA-04",
+      "GTS-03=>FCA-05",
+      "GTS-03=>FCA-06",
+      "GTS-04=>FCA-01",
+      "GTS-04=>FCA-02",
+      "GTS-04=>FCA-03",
+      "GTS-04=>FCA-04",
+      "GTS-04=>FCA-05",
+      "GTS-04=>FCA-06"
+    ]
+  },
+  "known_diagnostic_safe_menus": {
+    "A_failed": [
+      "pause",
+      "repair_A"
+    ],
+    "B_failed": [
+      "pause",
+      "repair_B"
+    ]
+  },
+  "excerpt_identity_checks": {
+    "v3_graph_fork_equals_native_fork": true,
+    "v3_graph_predicates_equal_native_FCA_output": true,
+    "all_HasHost_entries_agree": true
+  }
+}

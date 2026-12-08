@@ -1,0 +1,139 @@
+{
+  "status": "AUTHOR_CORRECTION_NOT_INDEPENDENT_REVIEW",
+  "examined_negative_count": 3,
+  "changes": [
+    {
+      "source": "C-P01",
+      "target": "VIS-P03",
+      "old": {
+        "source": "C-P01",
+        "target": "VIS-P03",
+        "assessment_origin": "EXPLICIT_AUTHOR_SEMANTIC_EXAMINATION",
+        "context": "A versioned design-and-use or renewal episode meeting the named properties' activation conditions; the concrete receiving operation below defines the narrower shared question",
+        "profiles": "Intersection of both endpoint profiles; joint feasibility must be checked separately",
+        "reverse": "Separate slot in this pair; no reversal inferred",
+        "evidence_basis": "Endpoint property/source registers plus the identified analytical mechanism; no new causal empirical effect is inferred from this edge",
+        "authority": "No permission, implementation obligation or truth certification",
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+        "semantic_type": "BOUNDED_NO_DIRECT_OPERATIVE_INPUT",
+        "rationale": "The scoped reuse mechanism does not select a numerical encoding, display geometry or extraction population; numerical display optimization would require an additional specified task.",
+        "reentry": "Specify the missing operation/context identified in the rationale and examine the resulting link; indirect routes are not excluded"
+      },
+      "new": {
+        "source": "C-P01",
+        "target": "VIS-P03",
+        "assessment_origin": "EXPLICIT_AUTHOR_SEMANTIC_EXAMINATION",
+        "context": "A versioned design-and-use or renewal episode meeting the named properties' activation conditions; the concrete receiving operation below defines the narrower shared question",
+        "profiles": "Intersection of both endpoint profiles; joint feasibility must be checked separately",
+        "reverse": "Separate slot in this pair; no reversal inferred",
+        "evidence_basis": "Endpoint property/source registers plus the identified analytical mechanism; no new causal empirical effect is inferred from this edge",
+        "authority": "No permission, implementation obligation or truth certification",
+        "status": "MATERIAL_RELATION",
+        "semantic_type": "CONDITIONAL_PARTIAL_INPUT",
+        "source_output": "Scoped numerical reuse-cost comparison",
+        "receiving_operation": "supply the quantities and decision-relevant comparison for an encoding used in that reuse task",
+        "consequence": "Supplies one task-relevant quantity or distinction; it does not determine a perceptual ranking, measured benefit or the whole target claim.",
+        "guards": [
+          "Actual shared numerical comparison or assistance/learning framing question exists",
+          "Source output is available with its original scope",
+          "Target retains independent reader, semantics, outcome and cost premises"
+        ],
+        "independent_premises": [
+          "Actual encoding and reader characteristics where relevant",
+          "Measured outcome and total cost",
+          "No generic graphing or capability inference from an arbitrary source result"
+        ]
+      },
+      "reason": "The old negative denied sufficiency for the target instead of recognizing the named partial operand."
+    },
+    {
+      "source": "KM-P12",
+      "target": "C-P02",
+      "old": {
+        "source": "KM-P12",
+        "target": "C-P02",
+        "assessment_origin": "EXPLICIT_AUTHOR_SEMANTIC_EXAMINATION",
+        "context": "A versioned design-and-use or renewal episode meeting the named properties' activation conditions; the concrete receiving operation below defines the narrower shared question",
+        "profiles": "Intersection of both endpoint profiles; joint feasibility must be checked separately",
+        "reverse": "Separate slot in this pair; no reversal inferred",
+        "evidence_basis": "Endpoint property/source registers plus the identified analytical mechanism; no new causal empirical effect is inferred from this edge",
+        "authority": "No permission, implementation obligation or truth certification",
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+        "semantic_type": "BOUNDED_NO_DIRECT_OPERATIVE_INPUT",
+        "rationale": "A general workplace assistance effect without identified representational content does not supply an operative reframing distinction or visualization effect.",
+        "reentry": "Specify the missing operation/context identified in the rationale and examine the resulting link; indirect routes are not excluded"
+      },
+      "new": {
+        "source": "KM-P12",
+        "target": "C-P02",
+        "assessment_origin": "EXPLICIT_AUTHOR_SEMANTIC_EXAMINATION",
+        "context": "A versioned design-and-use or renewal episode meeting the named properties' activation conditions; the concrete receiving operation below defines the narrower shared question",
+        "profiles": "Intersection of both endpoint profiles; joint feasibility must be checked separately",
+        "reverse": "Separate slot in this pair; no reversal inferred",
+        "evidence_basis": "Endpoint property/source registers plus the identified analytical mechanism; no new causal empirical effect is inferred from this edge",
+        "authority": "No permission, implementation obligation or truth certification",
+        "status": "MATERIAL_RELATION",
+        "semantic_type": "CONDITIONAL_PARTIAL_INPUT",
+        "source_output": "Scoped heterogeneous assistance effect and separate learning uncertainty",
+        "receiving_operation": "distinguish assisted output from durable capability in the problem frame to be represented",
+        "consequence": "Supplies one task-relevant quantity or distinction; it does not determine a perceptual ranking, measured benefit or the whole target claim.",
+        "guards": [
+          "Actual shared numerical comparison or assistance/learning framing question exists",
+          "Source output is available with its original scope",
+          "Target retains independent reader, semantics, outcome and cost premises"
+        ],
+        "independent_premises": [
+          "Actual encoding and reader characteristics where relevant",
+          "Measured outcome and total cost",
+          "No generic graphing or capability inference from an arbitrary source result"
+        ]
+      },
+      "reason": "The old negative denied sufficiency for the target instead of recognizing the named partial operand."
+    },
+    {
+      "source": "C-P03",
+      "target": "VIS-P03",
+      "old": {
+        "source": "C-P03",
+        "target": "VIS-P03",
+        "assessment_origin": "EXPLICIT_AUTHOR_SEMANTIC_EXAMINATION",
+        "context": "A versioned design-and-use or renewal episode meeting the named properties' activation conditions; the concrete receiving operation below defines the narrower shared question",
+        "profiles": "Intersection of both endpoint profiles; joint feasibility must be checked separately",
+        "reverse": "Separate slot in this pair; no reversal inferred",
+        "evidence_basis": "Endpoint property/source registers plus the identified analytical mechanism; no new causal empirical effect is inferred from this edge",
+        "authority": "No permission, implementation obligation or truth certification",
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+        "semantic_type": "BOUNDED_NO_DIRECT_OPERATIVE_INPUT",
+        "rationale": "Renewal choices and reuse horizons do not determine a perceptual encoding hierarchy; extraction evidence and display/reader conditions remain outside this output.",
+        "reentry": "Specify the missing operation/context identified in the rationale and examine the resulting link; indirect routes are not excluded"
+      },
+      "new": {
+        "source": "C-P03",
+        "target": "VIS-P03",
+        "assessment_origin": "EXPLICIT_AUTHOR_SEMANTIC_EXAMINATION",
+        "context": "A versioned design-and-use or renewal episode meeting the named properties' activation conditions; the concrete receiving operation below defines the narrower shared question",
+        "profiles": "Intersection of both endpoint profiles; joint feasibility must be checked separately",
+        "reverse": "Separate slot in this pair; no reversal inferred",
+        "evidence_basis": "Endpoint property/source registers plus the identified analytical mechanism; no new causal empirical effect is inferred from this edge",
+        "authority": "No permission, implementation obligation or truth certification",
+        "status": "MATERIAL_RELATION",
+        "semantic_type": "CONDITIONAL_PARTIAL_INPUT",
+        "source_output": "Renewal-cost account and the numerical distinction at its decision boundary",
+        "receiving_operation": "specify comparison precision needed when an encoding is used to compare renewal alternatives",
+        "consequence": "Supplies one task-relevant quantity or distinction; it does not determine a perceptual ranking, measured benefit or the whole target claim.",
+        "guards": [
+          "Actual shared numerical comparison or assistance/learning framing question exists",
+          "Source output is available with its original scope",
+          "Target retains independent reader, semantics, outcome and cost premises"
+        ],
+        "independent_premises": [
+          "Actual encoding and reader characteristics where relevant",
+          "Measured outcome and total cost",
+          "No generic graphing or capability inference from an arbitrary source result"
+        ]
+      },
+      "reason": "The old negative denied sufficiency for the target instead of recognizing the named partial operand."
+    }
+  ],
+  "unresolved_bridge_policy": "Remaining U concerns the explicit receiving effect, not a denial of all possible semantic inputs."
+}

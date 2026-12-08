@@ -1,0 +1,16 @@
+{
+  "pairs": 1680,
+  "directions": 3360,
+  "blocks": 133,
+  "statuses": {
+    "material": 2672,
+    "examined_unresolved": 681,
+    "bounded_no_material": 7
+  },
+  "same_status_both_directions": 1217,
+  "different_status_both_directions": 463,
+  "selection_is_author_judgment_not_mechanical_discovery": true,
+  "all_inputs_retained": true,
+  "terminal_independent_review": false,
+  "QF02_correction": "corrections/qf02/QF02-REPLAY-RECONCILIATION.json"
+}

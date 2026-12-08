@@ -1,0 +1,110 @@
+{
+  "class": "Finite carrier sizes, one actual row-visit count and unmeasured full-burden dimensions; not empirical timings.",
+  "cases": {
+    "S12-C01": {
+      "finite_sizes": {
+        "ranked_records": 5,
+        "current_rows": 4,
+        "refill_rows": 2
+      },
+      "reported_operation_count": {
+        "direct_scan_row_visits": 4
+      },
+      "other_burdens": [
+        "Attribute interpretation and signed evidence validation",
+        "Scope/version acquisition",
+        "Rank construction and retrieval may be unnecessary for the direct known store",
+        "No external-corpus coverage or acquisition cost measured"
+      ]
+    },
+    "S12-C02": {
+      "finite_sizes": {
+        "unknown_binary_cells": 1,
+        "admissible_completions": 2
+      },
+      "other_burdens": [
+        "Obtain missing primary observation if required",
+        "Completion constraints must incorporate all known background",
+        "No probability or expert cost is inferred"
+      ]
+    },
+    "S12-C03": {
+      "finite_sizes": {
+        "roots": 3,
+        "valuations": 4,
+        "root_subsets": 8,
+        "record_occurrences": 4,
+        "minimal_conflicts": 2,
+        "minimal_repairs": 2
+      },
+      "other_burdens": [
+        "Maintain assertion-to-record roots and derivative attribution",
+        "Full conflict acquisition can dominate enumeration",
+        "Retaining original records costs storage and maintenance",
+        "These sizes are not timings or primitive-operation counts"
+      ]
+    },
+    "S12-C04": {
+      "finite_sizes": {
+        "occurrences": 2,
+        "lens_source_states": 4,
+        "lens_view_states": 2
+      },
+      "other_burdens": [
+        "Capture activity/role evidence",
+        "Maintain complement and update policy",
+        "Validate intended meaning separately from equations",
+        "One-direction export may suffice"
+      ]
+    },
+    "S12-C05": {
+      "finite_sizes": {
+        "original_tuples": 2,
+        "rejoined_tuples": 4,
+        "spurious_tuples": 2
+      },
+      "other_burdens": [
+        "Preserve condition/observation key",
+        "Validate mapping/constraints",
+        "Original relation is an adequate cheap control"
+      ]
+    },
+    "S12-C06": {
+      "finite_sizes": {
+        "plans": 3,
+        "semantically_feasible_plans": 2
+      },
+      "other_burdens": [
+        "Costs and max-path aggregator stipulated",
+        "Measure preparation, upkeep, correction and actual outcomes before economic adoption",
+        "No optimization implementation was run"
+      ]
+    },
+    "S12-C07": {
+      "finite_sizes": {
+        "hypotheses": 2,
+        "display_routes_for_shared_event": 2
+      },
+      "other_burdens": [
+        "Acquire/calibrate likelihoods and prior",
+        "Warrant conditional independence for distinct events",
+        "Maintain shared-source identity; different root IDs do not prove independence"
+      ]
+    },
+    "S12-C08": {
+      "finite_sizes": {
+        "codes": 2,
+        "explicit_decoders": 2
+      },
+      "other_burdens": [
+        "Retain codebook/version and interpretation continuity",
+        "Missing decoder is an unresolved interpretation problem",
+        "No reconstruction or inference cost is measured"
+      ]
+    }
+  },
+  "inherited_continuation_controls": {
+    "FCA": "A2 supplies exact operation vectors including extraction/index/order-certification costs; counts do not create a wall-clock break-even.",
+    "graph": "A2 four-endpoint control shares allowed moves and information; published large solver resource failures are not impossibility theorems."
+  }
+}

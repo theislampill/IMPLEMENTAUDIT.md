@@ -1,0 +1,470 @@
+{
+  "metadata": {
+    "scope": "A2 46 × A3 40 canonical cross-composite pairs, both directions; no A1 pairs here",
+    "role": "S coauthor scientific research; not independent review/acceptance",
+    "semantics": "Material means a concrete partial analytical receiving contribution, not whole-predicate PASS. Unknown empirical effects and uninstantiated adapters remain explicit. A bounded negative applies only to the named current carrier/task.",
+    "source_subjects": [
+      "IMKE-A2-AUTHOR-20261206-v4",
+      "A3-L3-author-v3"
+    ],
+    "core_manifest_sha256": {
+      "A2": "ef9befa6b741804b173705e4f82720e9eee201d0f8f491a5183d25ba4e5b1e02",
+      "A3": "ed7baeca52fbe6b63431bf7add2a7a24249360234257bc89fa1fd5bf9d430b42"
+    },
+    "pair_count": 1840,
+    "direction_count": 3680,
+    "direction_status_counts": {
+      "material": 919,
+      "examined_unresolved": 2607,
+      "bounded_no_material": 154,
+      "not_examined": 0
+    },
+    "explicit_status_rows": true,
+    "coverage_claim": "Every canonical pair considered through the specific A3 receiver operation and individual A2 semantic binding. No claim to exhaust all possible future adapters, populations or empirical effects.",
+    "review_risk": "General methods have broad partial operand maps. Inspect their member bindings before extending a relation to a stronger current-outcome claim. A source can narrow a claim or supply a task specification while most of the target predicate remains unresolved.",
+    "QF03_correction": {
+      "affected_directions": 19,
+      "withdrawn_old_products": 19,
+      "replacement_material": 11,
+      "examined_unresolved": 8,
+      "evidence": "corrections/qf03/directional-deltas.json"
+    }
+  },
+  "rows": [
+    {
+      "a3_id": "A3:DSR-P01",
+      "forward": {
+        "material": 13,
+        "examined_unresolved": 33
+      },
+      "reverse": {
+        "material": 13,
+        "examined_unresolved": 33
+      }
+    },
+    {
+      "a3_id": "A3:DSR-P02",
+      "forward": {
+        "material": 12,
+        "examined_unresolved": 34
+      },
+      "reverse": {
+        "material": 12,
+        "examined_unresolved": 34
+      }
+    },
+    {
+      "a3_id": "A3:DSR-P03",
+      "forward": {
+        "material": 15,
+        "examined_unresolved": 31
+      },
+      "reverse": {
+        "material": 15,
+        "examined_unresolved": 31
+      }
+    },
+    {
+      "a3_id": "A3:DSR-P04",
+      "forward": {
+        "material": 12,
+        "examined_unresolved": 34
+      },
+      "reverse": {
+        "material": 12,
+        "examined_unresolved": 34
+      }
+    },
+    {
+      "a3_id": "A3:DSR-P05",
+      "forward": {
+        "material": 16,
+        "examined_unresolved": 30
+      },
+      "reverse": {
+        "material": 16,
+        "examined_unresolved": 30
+      }
+    },
+    {
+      "a3_id": "A3:DSR-P06",
+      "forward": {
+        "examined_unresolved": 46
+      },
+      "reverse": {
+        "examined_unresolved": 46
+      }
+    },
+    {
+      "a3_id": "A3:DSR-P07",
+      "forward": {
+        "material": 6,
+        "examined_unresolved": 40
+      },
+      "reverse": {
+        "material": 6,
+        "examined_unresolved": 40
+      }
+    },
+    {
+      "a3_id": "A3:DSR-P08",
+      "forward": {
+        "material": 19,
+        "examined_unresolved": 27
+      },
+      "reverse": {
+        "material": 11,
+        "examined_unresolved": 35
+      }
+    },
+    {
+      "a3_id": "A3:DSR-P09",
+      "forward": {
+        "material": 11,
+        "examined_unresolved": 35
+      },
+      "reverse": {
+        "material": 11,
+        "examined_unresolved": 35
+      }
+    },
+    {
+      "a3_id": "A3:DSR-P10",
+      "forward": {
+        "material": 12,
+        "examined_unresolved": 34
+      },
+      "reverse": {
+        "material": 12,
+        "examined_unresolved": 34
+      }
+    },
+    {
+      "a3_id": "A3:DSR-P11",
+      "forward": {
+        "examined_unresolved": 5,
+        "bounded_no_material": 41
+      },
+      "reverse": {
+        "examined_unresolved": 5,
+        "bounded_no_material": 41
+      }
+    },
+    {
+      "a3_id": "A3:KM-P01",
+      "forward": {
+        "material": 9,
+        "examined_unresolved": 37
+      },
+      "reverse": {
+        "material": 9,
+        "examined_unresolved": 37
+      }
+    },
+    {
+      "a3_id": "A3:KM-P02",
+      "forward": {
+        "material": 11,
+        "examined_unresolved": 35
+      },
+      "reverse": {
+        "material": 11,
+        "examined_unresolved": 35
+      }
+    },
+    {
+      "a3_id": "A3:KM-P03",
+      "forward": {
+        "material": 10,
+        "examined_unresolved": 36
+      },
+      "reverse": {
+        "material": 10,
+        "examined_unresolved": 36
+      }
+    },
+    {
+      "a3_id": "A3:KM-P04",
+      "forward": {
+        "material": 11,
+        "examined_unresolved": 35
+      },
+      "reverse": {
+        "material": 11,
+        "examined_unresolved": 35
+      }
+    },
+    {
+      "a3_id": "A3:KM-P05",
+      "forward": {
+        "examined_unresolved": 46
+      },
+      "reverse": {
+        "examined_unresolved": 46
+      }
+    },
+    {
+      "a3_id": "A3:KM-P06",
+      "forward": {
+        "material": 11,
+        "examined_unresolved": 35
+      },
+      "reverse": {
+        "material": 11,
+        "examined_unresolved": 35
+      }
+    },
+    {
+      "a3_id": "A3:KM-P07",
+      "forward": {
+        "material": 10,
+        "examined_unresolved": 36
+      },
+      "reverse": {
+        "material": 8,
+        "examined_unresolved": 38
+      }
+    },
+    {
+      "a3_id": "A3:KM-P08",
+      "forward": {
+        "material": 11,
+        "examined_unresolved": 35
+      },
+      "reverse": {
+        "material": 11,
+        "examined_unresolved": 35
+      }
+    },
+    {
+      "a3_id": "A3:KM-P09",
+      "forward": {
+        "material": 15,
+        "examined_unresolved": 31
+      },
+      "reverse": {
+        "material": 15,
+        "examined_unresolved": 31
+      }
+    },
+    {
+      "a3_id": "A3:KM-P10",
+      "forward": {
+        "material": 10,
+        "examined_unresolved": 36
+      },
+      "reverse": {
+        "material": 10,
+        "examined_unresolved": 36
+      }
+    },
+    {
+      "a3_id": "A3:KM-P11",
+      "forward": {
+        "material": 8,
+        "examined_unresolved": 38
+      },
+      "reverse": {
+        "material": 8,
+        "examined_unresolved": 38
+      }
+    },
+    {
+      "a3_id": "A3:KM-P12",
+      "forward": {
+        "examined_unresolved": 46
+      },
+      "reverse": {
+        "examined_unresolved": 46
+      }
+    },
+    {
+      "a3_id": "A3:KM-P13",
+      "forward": {
+        "material": 17,
+        "examined_unresolved": 29
+      },
+      "reverse": {
+        "material": 17,
+        "examined_unresolved": 29
+      }
+    },
+    {
+      "a3_id": "A3:KM-P14",
+      "forward": {
+        "material": 16,
+        "examined_unresolved": 30
+      },
+      "reverse": {
+        "material": 16,
+        "examined_unresolved": 30
+      }
+    },
+    {
+      "a3_id": "A3:VIS-P01",
+      "forward": {
+        "material": 17,
+        "examined_unresolved": 29
+      },
+      "reverse": {
+        "material": 17,
+        "examined_unresolved": 29
+      }
+    },
+    {
+      "a3_id": "A3:VIS-P02",
+      "forward": {
+        "material": 18,
+        "examined_unresolved": 28
+      },
+      "reverse": {
+        "material": 18,
+        "examined_unresolved": 28
+      }
+    },
+    {
+      "a3_id": "A3:VIS-P03",
+      "forward": {
+        "material": 5,
+        "examined_unresolved": 5,
+        "bounded_no_material": 36
+      },
+      "reverse": {
+        "examined_unresolved": 10,
+        "bounded_no_material": 36
+      }
+    },
+    {
+      "a3_id": "A3:VIS-P04",
+      "forward": {
+        "material": 17,
+        "examined_unresolved": 29
+      },
+      "reverse": {
+        "material": 17,
+        "examined_unresolved": 29
+      }
+    },
+    {
+      "a3_id": "A3:VIS-P05",
+      "forward": {
+        "material": 12,
+        "examined_unresolved": 34
+      },
+      "reverse": {
+        "material": 12,
+        "examined_unresolved": 34
+      }
+    },
+    {
+      "a3_id": "A3:VIS-P06",
+      "forward": {
+        "material": 13,
+        "examined_unresolved": 33
+      },
+      "reverse": {
+        "material": 13,
+        "examined_unresolved": 33
+      }
+    },
+    {
+      "a3_id": "A3:VIS-P07",
+      "forward": {
+        "material": 12,
+        "examined_unresolved": 34
+      },
+      "reverse": {
+        "material": 12,
+        "examined_unresolved": 34
+      }
+    },
+    {
+      "a3_id": "A3:VIS-P08",
+      "forward": {
+        "material": 20,
+        "examined_unresolved": 26
+      },
+      "reverse": {
+        "material": 20,
+        "examined_unresolved": 26
+      }
+    },
+    {
+      "a3_id": "A3:VIS-P09",
+      "forward": {
+        "material": 11,
+        "examined_unresolved": 35
+      },
+      "reverse": {
+        "material": 7,
+        "examined_unresolved": 39
+      }
+    },
+    {
+      "a3_id": "A3:VIS-P10",
+      "forward": {
+        "material": 12,
+        "examined_unresolved": 34
+      },
+      "reverse": {
+        "material": 6,
+        "examined_unresolved": 40
+      }
+    },
+    {
+      "a3_id": "A3:VIS-P11",
+      "forward": {
+        "material": 22,
+        "examined_unresolved": 24
+      },
+      "reverse": {
+        "material": 22,
+        "examined_unresolved": 24
+      }
+    },
+    {
+      "a3_id": "A3:VIS-P12",
+      "forward": {
+        "material": 13,
+        "examined_unresolved": 33
+      },
+      "reverse": {
+        "material": 13,
+        "examined_unresolved": 33
+      }
+    },
+    {
+      "a3_id": "A3:C-P01",
+      "forward": {
+        "material": 14,
+        "examined_unresolved": 32
+      },
+      "reverse": {
+        "material": 14,
+        "examined_unresolved": 32
+      }
+    },
+    {
+      "a3_id": "A3:C-P02",
+      "forward": {
+        "material": 19,
+        "examined_unresolved": 27
+      },
+      "reverse": {
+        "material": 19,
+        "examined_unresolved": 27
+      }
+    },
+    {
+      "a3_id": "A3:C-P03",
+      "forward": {
+        "material": 12,
+        "examined_unresolved": 34
+      },
+      "reverse": {
+        "material": 12,
+        "examined_unresolved": 34
+      }
+    }
+  ]
+}

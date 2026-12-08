@@ -1,0 +1,15 @@
+{
+  "subject_id": "A1-L1-AUTHOR-20261206-v2",
+  "date": "2026-12-06",
+  "edition_kind": "PROPOSED_PUBLIC_SCIENTIFIC_EDITION",
+  "author_state": "COMPLETE_AT_DECLARED_SCOPES; EXACT_FREEZE_BOUND_BY_MANIFEST",
+  "independent_scientific_review": "PENDING_TWO_DISTINCT_NONAUTHOR_FUNCTIONS",
+  "publication_state": "UNPUBLISHED",
+  "public_fidelity_source_safety": "PENDING",
+  "operative_incorporation": "NOT_PERFORMED_BY_A1",
+  "L2_L3_inputs": "COMPLETE_QUALIFIED_AUTHOR_SUBJECTS_NOT_RECEIVED; D_REVIEW_CONTEXT_RECEIVED",
+  "S_authorship": "NOT_PERFORMED_BY_A1",
+  "acceptance_or_closure": "NOT_PERFORMED",
+  "historical_review_rule": "Bounded diagnostics identify only their exact earlier inputs and cannot qualify later bytes.",
+  "projection_status": "PROPOSED; FIDELITY_SOURCE_SAFETY_RECEIVING_PENDING"
+}

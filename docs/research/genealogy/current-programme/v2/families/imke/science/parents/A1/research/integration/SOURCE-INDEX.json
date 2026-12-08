@@ -1,0 +1,2200 @@
+{
+  "source_count": 97,
+  "count_interpretation": "Work/version/access records, not independent studies or whole works read. Overlap and shared ancestry remain in each record and dependence notes.",
+  "sources": [
+    {
+      "id": "SRC-DB-01",
+      "authors": [
+        "E. F. Codd"
+      ],
+      "title": "A Relational Model of Data for Large Shared Data Banks",
+      "date_version": "1970-06; CACM 13(6), 377–387",
+      "url": "https://course.ccs.neu.edu/cs3200sp18s3/ssl/readings/codd.pdf",
+      "doi": "10.1145/362384.362685",
+      "inspected_sections": [
+        "§1.1–1.3: independence, relational representation",
+        "connection-trap discussion near pp.385–386"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "foundational model and formal analysis",
+      "claims_supported": [
+        "DB-01",
+        "DB-04",
+        "DB-07"
+      ],
+      "claims_limited": "Set relations and model-level arguments; not a proof of today's SQL implementations or of real-world factual correctness.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration.",
+      "record_path": "research/database/sources.json"
+    },
+    {
+      "id": "SRC-DB-02",
+      "authors": [
+        "Charles W. Bachman"
+      ],
+      "title": "The Programmer as Navigator",
+      "date_version": "1973-11; CACM 16(11), 653–658; Turing lecture 1973-08-28",
+      "url": "https://people.csail.mit.edu/tdanford/6830papers/bachman-programmer-as-navigator.pdf",
+      "doi": null,
+      "inspected_sections": [
+        "opening and historical/model discussion, first 119 extracted lines"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "primary historical and design argument",
+      "claims_supported": [
+        "DB-01"
+      ],
+      "claims_limited": "Navigation is a rival design emphasis, not an empirical demonstration that relational access is inferior.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration.",
+      "record_path": "research/database/sources.json"
+    },
+    {
+      "id": "SRC-DB-03",
+      "authors": [
+        "Peter Pin-Shan Chen"
+      ],
+      "title": "The Entity-Relationship Model—Toward a Unified View of Data",
+      "date_version": "1976-03; TODS 1(1), 9–36; inspected author excerpt has first five pages",
+      "url": "https://csc.lsu.edu/~chen/pdf/erd-5-pages.pdf",
+      "doi": "10.1145/320434.320440",
+      "inspected_sections": [
+        "abstract, §1, beginning of §2; author-hosted five-page excerpt"
+      ],
+      "access_status": "PARTIAL_PRIMARY_EXCERPT",
+      "access_date": "2026-12-06",
+      "evidence_kind": "original conceptual-model proposal",
+      "claims_supported": [
+        "DB-01",
+        "DB-02"
+      ],
+      "claims_limited": "Full 28-page paper not received. MIT record is a 1977 reprint and its download failed; later conversions/proofs not claimed inspected.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration.",
+      "record_path": "research/database/sources.json"
+    },
+    {
+      "id": "SRC-DB-04",
+      "authors": [
+        "Ronald Fagin"
+      ],
+      "title": "Multivalued Dependencies and a New Normal Form for Relational Databases",
+      "date_version": "1977-09; TODS 2(3), 262–278",
+      "url": "https://www.comp.nus.edu.sg/~lingtw/papers/fagin.pdf",
+      "doi": "10.1145/320557.320571",
+      "inspected_sections": [
+        "§§1–2 dependency definitions",
+        "Theorem1 and lossless-join equivalence"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "formal theorem and proof",
+      "claims_supported": [
+        "DB-03"
+      ],
+      "claims_limited": "Dependencies constrain admissible instances. One observed instance does not establish the law; losslessness is not workload optimality.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration.",
+      "record_path": "research/database/sources.json"
+    },
+    {
+      "id": "SRC-DB-05",
+      "authors": [
+        "Tomasz Imieliński",
+        "Witold Lipski Jr."
+      ],
+      "title": "Incomplete Information in Relational Databases",
+      "date_version": "1984-10; JACM 31(4), 761–791",
+      "url": "https://www.inf.unibz.it/~nutt/Teaching/FDBs1718/FDBsPapers/imielinskiLipski-JACM-84.pdf",
+      "doi": "10.1145/1634.1886",
+      "inspected_sections": [
+        "introduction and model setup; representation-systems routing"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "formal representation-systems research",
+      "claims_supported": [
+        "DB-04",
+        "DB-05",
+        "DB-15"
+      ],
+      "claims_limited": "Unknown-but-applicable values and correlations in specified operator languages; not a universal interpretation of SQL NULL or every missing record.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration.",
+      "record_path": "research/database/sources.json"
+    },
+    {
+      "id": "SRC-DB-06",
+      "authors": [
+        "Raymond Reiter"
+      ],
+      "title": "On Closed World Data Bases",
+      "date_version": "1977-10; UBC TR-77-16; later 1978 chapter not received",
+      "url": "https://www.cs.ubc.ca/tr/1977/tr-77-16",
+      "doi": null,
+      "inspected_sections": [
+        "official report abstract"
+      ],
+      "access_status": "ABSTRACT_ONLY",
+      "access_date": "2026-12-06",
+      "evidence_kind": "primary formal-paper abstract",
+      "claims_supported": [
+        "DB-05"
+      ],
+      "claims_limited": "Report PDF failed twice. The abstract supports the proposed negative-inference rule and Horn/non-Horn contrast, not an inspected proof.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration.",
+      "record_path": "research/database/sources.json"
+    },
+    {
+      "id": "SRC-DB-07",
+      "authors": [
+        "Hal Berenson",
+        "Phil Bernstein",
+        "Jim Gray",
+        "Jim Melton",
+        "Elizabeth O'Neil",
+        "Patrick O'Neil"
+      ],
+      "title": "A Critique of ANSI SQL Isolation Levels",
+      "date_version": "1995-06; SIGMOD1995, 1–10; MSR-TR-95-51",
+      "url": "https://web.stanford.edu/class/cs345d-01/rl/SQL-isolation-critique.pdf",
+      "doi": null,
+      "inspected_sections": [
+        "§§1–2 isolation definitions",
+        "A5B/write-skew and snapshot discussion"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "formal/analytical critique with schedules",
+      "claims_supported": [
+        "DB-06"
+      ],
+      "claims_limited": "Terminology criticism is specific to the examined definitions; no claim that every contemporary product's named level has the same behavior.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration.",
+      "record_path": "research/database/sources.json"
+    },
+    {
+      "id": "SRC-DB-08",
+      "authors": [
+        "Jim Gray"
+      ],
+      "title": "The Transaction Concept: Virtues and Limitations",
+      "date_version": "1981; VLDB, 144–154",
+      "url": "https://web.stanford.edu/class/archive/cs/cs240/cs240.1236/old/sp2014/readings/Gray81.pdf",
+      "doi": null,
+      "inspected_sections": [
+        "abstract, introduction, beginning of general state-transition model"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "primary conceptual and systems analysis",
+      "claims_supported": [
+        "DB-06"
+      ],
+      "claims_limited": "Transactions are constrained state transformations. Long-lived/nested transaction issues are identified, not resolved for IMKE.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration.",
+      "record_path": "research/database/sources.json"
+    },
+    {
+      "id": "SRC-DB-09",
+      "authors": [
+        "C. Mohan",
+        "Don Haderle",
+        "Bruce Lindsay",
+        "Hamid Pirahesh",
+        "Peter Schwarz"
+      ],
+      "title": "ARIES: A Transaction Recovery Method Supporting Fine-Granularity Locking and Partial Rollbacks Using Write-Ahead Logging",
+      "date_version": "1992-03; TODS 17(1), 94–162",
+      "url": "https://www.cs.cmu.edu/~15849g/readings/mohan92.pdf",
+      "doi": null,
+      "inspected_sections": [
+        "abstract and opening systems scope"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "original systems/recovery-method paper",
+      "claims_supported": [
+        "DB-06"
+      ],
+      "claims_limited": "Only opening received; repeating-history/undo and logged-page mechanisms can be identified, but detailed correctness proof and crash experiments were not inspected or reproduced.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration.",
+      "record_path": "research/database/sources.json"
+    },
+    {
+      "id": "SRC-DB-10",
+      "authors": [
+        "Richard Snodgrass",
+        "Ilsoo Ahn"
+      ],
+      "title": "Temporal Databases",
+      "date_version": "1986-09; IEEE Computer 19(9), 35–42",
+      "url": "https://www2.cs.arizona.edu/~rts/pubs/Computer.pdf",
+      "doi": null,
+      "inspected_sections": [
+        "opening and taxonomy pp.35–37: snapshot, rollback, historical and temporal models"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "primary conceptual taxonomy and query examples",
+      "claims_supported": [
+        "DB-07"
+      ],
+      "claims_limited": "Historical terminology is used as defined in this paper. Transaction-time storage does not establish valid-time truth.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration.",
+      "record_path": "research/database/sources.json"
+    },
+    {
+      "id": "SRC-DB-11",
+      "authors": [
+        "Carlo A. Curino",
+        "Hyun J. Moon",
+        "Carlo Zaniolo"
+      ],
+      "title": "Graceful Database Schema Evolution: the PRISM Workbench",
+      "date_version": "2008; PVLDB",
+      "url": "https://web.cs.ucla.edu/~zaniolo/papers/prism-vldb2008-cameraready.pdf",
+      "doi": null,
+      "inspected_sections": [
+        "abstract and introduction",
+        "§4.2.2 non-invertible merge and provenance-tag workaround"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "original schema-evolution systems paper",
+      "claims_supported": [
+        "DB-08"
+      ],
+      "claims_limited": "Controlled schema modification operators and explicitly constructed inverses; not arbitrary semantic preservation or a universal migration benefit.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration.",
+      "record_path": "research/database/sources.json"
+    },
+    {
+      "id": "SRC-DB-12",
+      "authors": [
+        "Peter Buneman",
+        "Sanjeev Khanna",
+        "Wang-Chiew Tan"
+      ],
+      "title": "Why and Where: A Characterization of Data Provenance",
+      "date_version": "2001; ICDT LNCS1973, 316–330",
+      "url": "https://www.pure.ed.ac.uk/ws/files/16509989/Why_and_Where_A_Characterization_of_Data_Provenance.pdf",
+      "doi": "10.1007/3-540-44503-X_20",
+      "inspected_sections": [
+        "opening pp.1–3; why/where examples, rewrite issue and view-maintenance distinction"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "original formal provenance characterization",
+      "claims_supported": [
+        "DB-09",
+        "DB-12"
+      ],
+      "claims_limited": "Witness provenance is not automatically the full future maintenance dependency set; no complete proof reading claimed.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration.",
+      "record_path": "research/database/sources.json"
+    },
+    {
+      "id": "SRC-DB-13",
+      "authors": [
+        "Todd J. Green",
+        "Grigoris Karvounarakis",
+        "Val Tannen"
+      ],
+      "title": "Provenance Semirings",
+      "date_version": "2007; PODS, 31–40",
+      "url": "https://web.cs.ucdavis.edu/~green/papers/pods07.pdf",
+      "doi": "10.1145/1265530.1265535",
+      "inspected_sections": [
+        "opening annotation framework",
+        "Theorem4.3 valuation/evaluation commutation"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "formal semiring construction and theorem",
+      "claims_supported": [
+        "DB-04",
+        "DB-09",
+        "DB-10",
+        "DB-15"
+      ],
+      "claims_limited": "Positive relational algebra over stated commutative semirings; extensions to negation, aggregates or probabilistic independence cannot be presumed.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration.",
+      "record_path": "research/database/sources.json"
+    },
+    {
+      "id": "SRC-DB-14",
+      "authors": [
+        "Yael Amsterdamer",
+        "Daniel Deutch",
+        "Val Tannen"
+      ],
+      "title": "On the Limitations of Provenance for Queries With Difference",
+      "date_version": "2011; TaPP",
+      "url": "https://www.usenix.org/legacy/event/tapp11/tech/final_files/Amsterdamer.pdf",
+      "doi": null,
+      "inspected_sections": [
+        "§§1–3, identities A9–A13, Proposition3.2, Corollary3.3, Proposition3.4 and counterexamples"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "formal axiomatic incompatibility analysis",
+      "claims_supported": [
+        "DB-10"
+      ],
+      "claims_limited": "Some desired axioms conflict for particular useful annotation domains. This does not prove all provenance with negation impossible.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration.",
+      "record_path": "research/database/sources.json"
+    },
+    {
+      "id": "SRC-DB-15",
+      "authors": [
+        "Yael Amsterdamer",
+        "Daniel Deutch",
+        "Val Tannen"
+      ],
+      "title": "Provenance for Aggregate Queries",
+      "date_version": "2011-01-05 arXiv1101.1110v1; conference version PODS2011",
+      "url": "https://arxiv.org/html/1101.1110v1",
+      "doi": "10.48550/arXiv.1101.1110",
+      "inspected_sections": [
+        "abstract/introduction",
+        "aggregate-value construction and commutative-monoid/semimodule assumptions, lines99–112"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "formal aggregate-annotation construction",
+      "claims_supported": [
+        "DB-10"
+      ],
+      "claims_limited": "Inspected version is the January preprint. Commutative associative aggregates are an explicit restriction; natural-language summary composition is not thereby covered.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration.",
+      "record_path": "research/database/sources.json"
+    },
+    {
+      "id": "SRC-DB-16",
+      "authors": [
+        "Maurizio Lenzerini"
+      ],
+      "title": "Data Integration: A Theoretical Perspective",
+      "date_version": "2002; PODS, 233–246",
+      "url": "https://www.cin.ufpe.br/~if696/referencias/integracao/DI%20A%20Theoretical%20Perspective-Lenzerini-survey-pods2002.pdf",
+      "doi": "10.1145/543613.543644",
+      "inspected_sections": [
+        "§§1–2 global/source/mapping framework",
+        "LAV/GAV sound, complete and exact view semantics"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "authoritative theoretical synthesis by a field contributor",
+      "claims_supported": [
+        "DB-05",
+        "DB-11"
+      ],
+      "claims_limited": "Formal soundness/completeness is relative to the mapping and modeled database, not an independently verified source authority or worldly accuracy.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration.",
+      "record_path": "research/database/sources.json"
+    },
+    {
+      "id": "SRC-DB-17",
+      "authors": [
+        "Ronald Fagin",
+        "Phokion G. Kolaitis",
+        "Renée J. Miller",
+        "Lucian Popa"
+      ],
+      "title": "Data exchange: semantics and query answering",
+      "date_version": "2005; TCS336(1), 89–124; preliminary ICDT2003",
+      "url": "https://s3.us.cloud-object-storage.appdomain.cloud/res-files/500-tcs05.pdf",
+      "doi": "10.1016/j.tcs.2004.10.033",
+      "inspected_sections": [
+        "abstract/introduction",
+        "Proposition4.2 and proof; Corollary4.3; Proposition4.4 inequality boundary"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "formal semantics, algorithms and complexity",
+      "claims_supported": [
+        "DB-05",
+        "DB-11"
+      ],
+      "claims_limited": "Universal solutions yield certain constant answers for UCQ; arbitrary query extensions do not inherit this. Dependency assumptions govern polynomial construction.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration.",
+      "record_path": "research/database/sources.json"
+    },
+    {
+      "id": "SRC-DB-18",
+      "authors": [
+        "Marcelo Arenas",
+        "Leopoldo Bertossi",
+        "Jan Chomicki"
+      ],
+      "title": "Consistent Query Answers in Inconsistent Databases",
+      "date_version": "1999; PODS, 68–79",
+      "url": "https://marceloarenas.cl/publications/pods99.pdf",
+      "doi": "10.1145/303976.303983",
+      "inspected_sections": [
+        "abstract/introduction and §2 repair definitions"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "formal query-answering semantics",
+      "claims_supported": [
+        "DB-02",
+        "DB-11"
+      ],
+      "claims_limited": "Consistency is relative to supplied constraints and the selected minimal-repair policy, not a discovery of which contradictory statement is true.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration.",
+      "record_path": "research/database/sources.json"
+    },
+    {
+      "id": "SRC-DB-19",
+      "authors": [
+        "Yanif Ahmad",
+        "Oliver Kennedy",
+        "Christoph Koch",
+        "Milos Nikolic"
+      ],
+      "title": "DBToaster: Higher-order Delta Processing for Dynamic, Frequently Fresh Views",
+      "date_version": "2012; PVLDB5(10), starting968",
+      "url": "https://www.vldb.org/pvldb/vol5/p968_yanifahmad_vldb2012.pdf",
+      "doi": null,
+      "inspected_sections": [
+        "§1 examples and recursive delta mechanism",
+        "materialization cost/search discussion"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "original algebraic and systems method with experiments",
+      "claims_supported": [
+        "DB-12",
+        "DB-13"
+      ],
+      "claims_limited": "Workload and SQL-fragment dependent, auxiliary state and update costs matter; published experiments not reproduced.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration.",
+      "record_path": "research/database/sources.json"
+    },
+    {
+      "id": "SRC-DB-20",
+      "authors": [
+        "P. Griffiths Selinger",
+        "M. M. Astrahan",
+        "D. D. Chamberlin",
+        "R. A. Lorie",
+        "T. G. Price"
+      ],
+      "title": "Access Path Selection in a Relational Database Management System",
+      "date_version": "1979; SIGMOD, 23–34; inspected digital recreation dated2002",
+      "url": "https://web.eecs.umich.edu/~michjc/eecs584/Papers/selinger_1979.pdf",
+      "doi": "10.1145/582095.582099",
+      "inspected_sections": [
+        "opening and access-path selection architecture"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "original optimizer systems paper",
+      "claims_supported": [
+        "DB-01",
+        "DB-13"
+      ],
+      "claims_limited": "Optimization minimizes a cost estimate over considered valid plans; semantic equivalence and accurate estimates remain prerequisites.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration.",
+      "record_path": "research/database/sources.json"
+    },
+    {
+      "id": "SRC-DB-21",
+      "authors": [
+        "Viktor Leis",
+        "Andrey Gubichev",
+        "Atanas Mirchev",
+        "Peter Boncz",
+        "Alfons Kemper",
+        "Thomas Neumann"
+      ],
+      "title": "How Good Are Query Optimizers, Really?",
+      "date_version": "2015-11; PVLDB9(3), 204–215",
+      "url": "https://ir.cwi.nl/pub/24379/24379D.pdf",
+      "doi": null,
+      "inspected_sections": [
+        "abstract and §1 methodology/workload scope; publication record"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "original experimental optimizer analysis",
+      "claims_supported": [
+        "DB-13"
+      ],
+      "claims_limited": "JOB/IMDB, tested estimators and main-memory setting. No full result-table audit or independent replication; cannot rank 2026 products.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration.",
+      "record_path": "research/database/sources.json"
+    },
+    {
+      "id": "SRC-DB-22",
+      "authors": [
+        "Malcolm Atkinson",
+        "François Bancilhon",
+        "David DeWitt",
+        "Klaus Dittrich",
+        "David Maier",
+        "Stanley Zdonik"
+      ],
+      "title": "The Object-Oriented Database System Manifesto",
+      "date_version": "1989 DOOD; inspected HTML transcription stamped1995",
+      "url": "https://www.cs.cmu.edu/afs/cs/user/clamen/OODBMS/Manifesto/htManifesto/Manifesto.html",
+      "doi": null,
+      "inspected_sections": [
+        "abstract/table of contents",
+        "Object identity section in node4.html"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "primary design manifesto",
+      "claims_supported": [
+        "DB-01"
+      ],
+      "claims_limited": "A positioned design definition, not a neutral superiority result. Its distinction between value equality and identity is the received mechanism.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration.",
+      "record_path": "research/database/sources.json"
+    },
+    {
+      "id": "SRC-DB-23",
+      "authors": [
+        "Serge Abiteboul"
+      ],
+      "title": "Querying Semi-Structured Data",
+      "date_version": "1997; ICDT; NASA record acquired2013",
+      "url": "https://ntrs.nasa.gov/citations/20050061322",
+      "doi": null,
+      "inspected_sections": [
+        "official repository abstract/introduction excerpt"
+      ],
+      "access_status": "ABSTRACT_AND_INTRODUCTION_EXCERPT",
+      "access_date": "2026-12-06",
+      "evidence_kind": "primary theoretical survey abstract",
+      "claims_supported": [
+        "DB-01"
+      ],
+      "claims_limited": "LMU PDF text was garbled; screenshot calls returned only placeholders. Detailed models and query semantics not claimed read. Readable NASA excerpt supports irregular/implicit structure and integration motivation only.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration.",
+      "record_path": "research/database/sources.json"
+    },
+    {
+      "id": "SRC-DB-24",
+      "authors": [
+        "Nadime Francis",
+        "Alastair Green",
+        "Paolo Guagliardo",
+        "Leonid Libkin",
+        "Tobias Lindaaker",
+        "Victor Marsault",
+        "Stefan Plantikow",
+        "Mats Rydberg",
+        "Petra Selmer",
+        "Andrés Taylor"
+      ],
+      "title": "Cypher: An Evolving Query Language for Property Graphs",
+      "date_version": "2018-06; SIGMOD",
+      "url": "https://homepages.inf.ed.ac.uk/libkin/papers/sigmod18.pdf",
+      "doi": "10.1145/3183713.3190657",
+      "inspected_sections": [
+        "abstract/introduction",
+        "formal property-graph definition in §4"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "original language semantics and systems paper",
+      "claims_supported": [
+        "DB-01",
+        "DB-04"
+      ],
+      "claims_limited": "Cypher9 core read-query semantics is the scope; not a claim about current Cypher/GQL standards or native implementations.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration.",
+      "record_path": "research/database/sources.json"
+    },
+    {
+      "id": "SRC-DB-25",
+      "authors": [
+        "Nilesh Dalvi",
+        "Dan Suciu"
+      ],
+      "title": "Efficient Query Evaluation on Probabilistic Databases",
+      "date_version": "2004-04-04 author technical-report version; later VLDB2004",
+      "url": "https://homes.cs.washington.edu/~suciu/tech-report-vldb2004.pdf",
+      "doi": null,
+      "inspected_sections": [
+        "§§1–2 introduction, example and set-semantics scope"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "formal probabilistic-query research",
+      "claims_supported": [
+        "DB-15"
+      ],
+      "claims_limited": "Base tuple independence does not make derived tuples independent. Detailed dichotomy proof not received; all-operator safe evaluation not claimed.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration.",
+      "record_path": "research/database/sources.json"
+    },
+    {
+      "id": "SRC-DB-26",
+      "authors": [
+        "Tim Kraska",
+        "Alex Beutel",
+        "Ed H. Chi",
+        "Jeffrey Dean",
+        "Neoklis Polyzotis"
+      ],
+      "title": "The Case for Learned Index Structures",
+      "date_version": "2018-04-30 arXiv1712.01208v3; SIGMOD2018",
+      "url": "https://arxiv.org/html/1712.01208v3",
+      "doi": "10.48550/arXiv.1712.01208",
+      "inspected_sections": [
+        "§§1–2 access-model framing",
+        "§3.4 search correction",
+        "§5.1 overflow Bloom filter mechanism"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "original exploratory systems method",
+      "claims_supported": [
+        "DB-01",
+        "DB-13"
+      ],
+      "claims_limited": "Learned position/existence prediction can be combined with exact correction. This differs from using an LLM as the semantic answer authority; workload gains not transferred.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration.",
+      "record_path": "research/database/sources.json"
+    },
+    {
+      "id": "SRC-DB-27",
+      "authors": [
+        "Liana Patel",
+        "Siddharth Jha",
+        "Melissa Pan",
+        "Harshit Gupta",
+        "Parth Asawa",
+        "Carlos Guestrin",
+        "Matei Zaharia"
+      ],
+      "title": "Semantic Operators and Their Optimization: Enabling LLM-Based Data Processing with Accuracy Guarantees in LOTUS",
+      "date_version": "2025; PVLDB18(11), 4171–4184",
+      "url": "https://www.vldb.org/pvldb/vol18/p4171-patel.pdf",
+      "doi": "10.14778/3749646.3749685",
+      "inspected_sections": [
+        "abstract/introduction",
+        "§§2.2–2.4 reference algorithms, statistical guarantees, ordering and aggregation assumptions"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "original operator framework, formal definitions and benchmark experiments",
+      "claims_supported": [
+        "DB-10",
+        "DB-14"
+      ],
+      "claims_limited": "Accuracy guarantees are reference-algorithm relative. Actual LLMs are not proved associative aggregators; no native benefit or reference truth demonstrated.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration.",
+      "record_path": "research/database/sources.json"
+    },
+    {
+      "id": "SRC-DB-28",
+      "authors": [
+        "Matthew Russo",
+        "Chunwei Liu",
+        "Sivaprasad Sudhir",
+        "Gerardo Vitagliano",
+        "Michael Cafarella",
+        "Tim Kraska",
+        "Samuel Madden"
+      ],
+      "title": "Abacus: A Cost-Based Optimizer for Semantic Operator Systems",
+      "date_version": "2026; PVLDB19(5), 1060–1073",
+      "url": "https://www.vldb.org/pvldb/vol19/p1060-russo.pdf",
+      "doi": "10.14778/3796195.3796215",
+      "inspected_sections": [
+        "§§1–2 system/operator sampling",
+        "§2.3 Eq.(1) independence and metric composition",
+        "§3.2 Theorem3.1 and proof",
+        "selected evaluation and limitations passages"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "original optimizer algorithms and experiments; author-team analytical challenge to one theorem",
+      "claims_supported": [
+        "DB-13",
+        "DB-14",
+        "DB-16"
+      ],
+      "claims_limited": "Predicted metric optimum is not observed truth/benefit. Theorem3.1 strictness is challenged in DB-CASE-10 under ordinary Pareto and branching; algorithm performance is not thereby disproved.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration.",
+      "record_path": "research/database/sources.json"
+    },
+    {
+      "id": "SRC-DB-29",
+      "authors": [
+        "Jiale Lao",
+        "Andreas Zimmerer",
+        "Olga Ovcharenko",
+        "Tianji Cong",
+        "Matthew Russo",
+        "Gerardo Vitagliano",
+        "Michael Cochez",
+        "Fatma Özcan",
+        "Gautam Gupta",
+        "Thibaud Hottelier",
+        "H. V. Jagadish",
+        "Kris Kissel",
+        "Sebastian Schelter",
+        "Andreas Kipf",
+        "Immanuel Trummer"
+      ],
+      "title": "SemBench: A Benchmark for Semantic Query Processing Engines",
+      "date_version": "2026-03-16 arXiv2511.01716v2; initially2025-11-03",
+      "url": "https://arxiv.org/html/2511.01716v2",
+      "doi": "10.48550/arXiv.2511.01716",
+      "inspected_sections": [
+        "abstract/version metadata",
+        "§4 scenarios",
+        "§§5.1–5.2 evaluation protocol and selected variability limitations"
+      ],
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "original benchmark and experimental analysis",
+      "claims_supported": [
+        "DB-13",
+        "DB-14"
+      ],
+      "claims_limited": "System/model/workload snapshot, not exhaustive ranking. Some controls unavailable across engines; workload/author overlap with Abacus limits independent corroboration.",
+      "source_dependence": "Shares authors Russo/Vitagliano and some MMQA workload ancestry with Abacus; multiple systems evaluated, but not entirely independent author/data evidence.",
+      "record_path": "research/database/sources.json"
+    },
+    {
+      "id": "SRC-DB-30",
+      "authors": [
+        "Kangkang Qi",
+        "Dongyang Xie",
+        "Wenbo Li",
+        "Hao Zhang",
+        "Yuanyuan Zhu",
+        "Jeffrey Xu Yu",
+        "Kangfei Zhao"
+      ],
+      "title": "Sema: A High-performance System for LLM-based Semantic Query Processing",
+      "date_version": "2026-03-12 arXiv2603.11622v1",
+      "url": "https://arxiv.org/abs/2603.11622",
+      "doi": "10.48550/arXiv.2603.11622",
+      "inspected_sections": [
+        "primary abstract and version metadata"
+      ],
+      "access_status": "ABSTRACT_ONLY",
+      "access_date": "2026-12-06",
+      "evidence_kind": "original systems-paper abstract",
+      "claims_supported": [
+        "DB-14"
+      ],
+      "claims_limited": "Only abstract received: establishes a contemporary SQL-engine/AQE route. Comparative speed/quality claims not adopted or audited.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration.",
+      "record_path": "research/database/sources.json"
+    },
+    {
+      "id": "SRC-DB-31",
+      "authors": [
+        "Oktie Hassanzadeh (discovery lead)",
+        "Dharmashankar Subramanian (discovery lead)"
+      ],
+      "title": "Same Query, Different Answer: Run-to-Run Variance in Semantic Query Processing",
+      "date_version": "2026-10 discovery lead; arXiv2610.13823 not primary-verified",
+      "url": "https://arxiv.org/abs/2610.13823",
+      "doi": null,
+      "inspected_sections": [],
+      "access_status": "PRIMARY_ACCESS_FAILED",
+      "access_date": "2026-12-06",
+      "evidence_kind": "unreceived contemporary research lead",
+      "claims_supported": [],
+      "claims_limited": "Primary abstract and PDF routes failed; secondary mirrors not used for conclusions, metadata not fully verified. Repeated-run issue is separately supported by received SemBench methods.",
+      "source_dependence": "Discovered via benchmark catalog/secondary search; no independence or content claim.",
+      "record_path": "research/database/sources.json"
+    },
+    {
+      "id": "SRC-DB-32",
+      "authors": [
+        "E. F. Codd"
+      ],
+      "title": "Further Normalization of the Data Base Relational Model",
+      "date_version": "1971 report/1972 volume route not independently resolved in this inquiry",
+      "url": "https://thaumatorium.com/articles/the-papers-of-ef-the-coddfather-codd/1971b-further-normalization-of-the-data-base-relational-model/",
+      "doi": null,
+      "inspected_sections": [],
+      "access_status": "DISCOVERED_NOT_READ",
+      "access_date": "2026-12-06",
+      "evidence_kind": "historical primary-text mirror lead",
+      "claims_supported": [],
+      "claims_limited": "Search lead only; not opened. Specific 2NF/3NF historical priority or theorem claims are not based on it.",
+      "source_dependence": "Original work; an academic mirror is the same work, not independent corroboration.",
+      "record_path": "research/database/sources.json"
+    },
+    {
+      "id": "SRC-IR-01",
+      "authors": "Stephen Robertson; Hugo Zaragoza",
+      "title": "The Probabilistic Relevance Framework: BM25 and Beyond",
+      "date_version": "Foundations and Trends in Information Retrieval 3(4),333–389 (2009); author-hosted original",
+      "url": "https://www.staff.city.ac.uk/~sbrp622/papers/foundations_bm25_review.pdf",
+      "doi": "10.1561/1500000019",
+      "access_date": "2026-12-06",
+      "access_status": "SELECTED_FULL_TEXT",
+      "inspected_sections": "§§1,2.1–2.5,3.1–3.4; selected paragraphs and equations, pp333–359",
+      "evidence_kind": "Primary theoretical exposition and synthesis by model originator; query/need distinction, conditional independence, term weighting, feedback, score versus probability.",
+      "claims_supported": "Primary theoretical exposition and synthesis by model originator; query/need distinction, conditional independence, term weighting, feedback, score versus probability.",
+      "limitations": "Not an exhaustive empirical survey; no universal corpus claim. Publisher landing volume conflict resolved from original PDF header as 3(4).",
+      "source_dependence": "Synthesizes Robertson/Spärck Jones/Okapi line; not independent replication of it.",
+      "record_path": "research/retrieval/sources.json"
+    },
+    {
+      "id": "SRC-IR-02",
+      "authors": "Gerard Salton; A. Wong; C. S. Yang",
+      "title": "A Vector Space Model for Automatic Indexing",
+      "date_version": "Communications of the ACM 18(11),613–620 (1975)",
+      "url": "https://openlib.org/home/krichel/courses/lis618/readings/salton75.pdf",
+      "doi": "10.1145/361219.361220",
+      "access_date": "2026-12-06",
+      "access_status": "SELECTED_FULL_TEXT",
+      "inspected_sections": "§§1–3, pp613–617; original article reproduction",
+      "evidence_kind": "Primary vector representation and indexing experiment; representation geometry as an explicit assumption.",
+      "claims_supported": "Primary vector representation and indexing experiment; representation geometry as an explicit assumption.",
+      "limitations": "Small historical aerodynamics corpus; not modern embeddings. Cornell TR74-218 (1974) is an earlier variant, not identical edition.",
+      "source_dependence": "SMART/vector-space lineage; later dense work shares representation idea but is not identical model.",
+      "record_path": "research/retrieval/sources.json"
+    },
+    {
+      "id": "SRC-IR-03",
+      "authors": "Marcia J. Bates",
+      "title": "The Design of Browsing and Berrypicking Techniques for the Online Search Interface",
+      "date_version": "Online Review 13(5),407–424 (1989)",
+      "url": "https://pages.gseis.ucla.edu/faculty/bates/berrypicking.html",
+      "doi": "10.1108/eb024320",
+      "access_date": "2026-12-06",
+      "access_status": "SELECTED_FULL_TEXT",
+      "inspected_sections": "Introduction, §II and §III opening including backward/forward chaining",
+      "evidence_kind": "Primary conceptual account of evolving need, information assembled through interaction and source navigation.",
+      "claims_supported": "Primary conceptual account of evolving need, information assembled through interaction and source navigation.",
+      "limitations": "Design synthesis of human search studies; not a randomized test of agents or a universal stage theory.",
+      "source_dependence": "Explicitly contrasts static-need Salton feedback; imports human information behavior literature.",
+      "record_path": "research/retrieval/sources.json"
+    },
+    {
+      "id": "SRC-IR-04",
+      "authors": "Chris Buckley; Ellen M. Voorhees",
+      "title": "Retrieval Evaluation with Incomplete Information",
+      "date_version": "SIGIR 2004,25–32",
+      "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=150469",
+      "doi": "10.1145/1008992.1009000",
+      "access_date": "2026-12-06",
+      "access_status": "SELECTED_FULL_TEXT",
+      "inspected_sections": "§§1–2 and4–6; bpref definition, downsampling design, limitations",
+      "evidence_kind": "Primary incomplete-judgment experiment and metric proposal.",
+      "claims_supported": "Primary incomplete-judgment experiment and metric proposal.",
+      "limitations": "Random downsampling of fair pools does not establish immunity to systematically biased pooling; few judged positives increase uncertainty.",
+      "source_dependence": "TREC test-collection tradition; related qrels reused by later evaluation studies.",
+      "record_path": "research/retrieval/sources.json"
+    },
+    {
+      "id": "SRC-IR-05",
+      "authors": "Jaime Carbonell; Jade Goldstein",
+      "title": "The Use of MMR, Diversity-Based Reranking for Reordering Documents and Producing Summaries",
+      "date_version": "SIGIR 1998,335–336",
+      "url": "https://www.cs.cmu.edu/afs/cs/Web/People/jgc/publication/MMR_DiversityBased_Reranking_SIGIR_1998.pdf",
+      "doi": "10.1145/290941.291025",
+      "access_date": "2026-12-06",
+      "access_status": "FULL_SHORT_ARTICLE_TEXT",
+      "inspected_sections": "Two-page paper, formula, pilot and summary evaluation; references not independently followed",
+      "evidence_kind": "Primary marginal-relevance method trading query relevance against redundancy.",
+      "claims_supported": "Primary marginal-relevance method trading query relevance against redundancy.",
+      "limitations": "Five-user pilot; summary-length confounding acknowledged; relevance threshold and candidate availability matter.",
+      "source_dependence": "Uses existing similarity/retrieval machinery; not evidence that novelty implies truth.",
+      "record_path": "research/retrieval/sources.json"
+    },
+    {
+      "id": "SRC-IR-06",
+      "authors": "Kalervo Järvelin; Jaana Kekäläinen",
+      "title": "Cumulated Gain-Based Evaluation of IR Techniques",
+      "date_version": "ACM Transactions on Information Systems 20(4),422–446 (2002)",
+      "url": "https://www.fi.muni.cz/~xkohout7/Research/clanky_cizi/evaluation/p422-jarvelin.pdf",
+      "doi": "10.1145/582415.582418",
+      "access_date": "2026-12-06",
+      "access_status": "SELECTED_FULL_TEXT",
+      "inspected_sections": "Introduction and §§2.1–2.2, pp422–425",
+      "evidence_kind": "Primary graded relevance/gain-discount evaluation framework.",
+      "claims_supported": "Primary graded relevance/gain-discount evaluation framework.",
+      "limitations": "Metric encodes grades and discount assumptions; this report's probe explicitly uses linear gain, not a claim every nDCG implementation is identical.",
+      "source_dependence": "Extends test-collection evaluation; labels remain external judgments.",
+      "record_path": "research/retrieval/sources.json"
+    },
+    {
+      "id": "SRC-IR-07",
+      "authors": "William Hersh; Andrew Turpin; Susan Price; Dale Kraemer; Daniel Olson; Benjamin Chan; Lynetta Sacherek",
+      "title": "Challenging conventional assumptions of automated information retrieval with real users: Boolean searching and batch retrieval evaluations",
+      "date_version": "Information Processing & Management 37,383–402 (2001)",
+      "url": "https://dmice.ohsu.edu/hersh/ipm-01-trecint.pdf",
+      "doi": "10.1016/S0306-4573(00)00054-6",
+      "access_date": "2026-12-06",
+      "access_status": "SELECTED_FULL_TEXT",
+      "inspected_sections": "Introduction, instance recall distinction, §§4.1–4.4, pp391–399",
+      "evidence_kind": "Primary user experiment comparing batch rankings and interactive instance finding.",
+      "claims_supported": "Primary user experiment comparing batch rankings and interactive instance finding.",
+      "limitations": "24 experienced users and six interactive topics; nonsignificant system effect is not proof of equivalence. Same-topic batch gain smaller than initial training-topic gain.",
+      "source_dependence": "TREC interactive protocol; not independent evidence about current language models.",
+      "record_path": "research/retrieval/sources.json"
+    },
+    {
+      "id": "SRC-IR-08",
+      "authors": "Gordon V. Cormack; Charles L. A. Clarke; Stefan Büttcher",
+      "title": "Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods",
+      "date_version": "SIGIR 2009,758–759",
+      "url": "https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf",
+      "doi": "10.1145/1571941.1572114",
+      "access_date": "2026-12-06",
+      "access_status": "SELECTED_FULL_TEXT",
+      "inspected_sections": "§1, formula, TREC/LETOR experiment tables and exceptions",
+      "evidence_kind": "Primary rank-fusion method; avoids direct comparison of heterogeneous raw scores.",
+      "claims_supported": "Primary rank-fusion method; avoids direct comparison of heterogeneous raw scores.",
+      "limitations": "Pilot-chosen k=60; historical experiments, not a universal superiority theorem; constituent rank errors may be correlated.",
+      "source_dependence": "Combines existing ranked lists; cannot add a document missing from all inputs.",
+      "record_path": "research/retrieval/sources.json"
+    },
+    {
+      "id": "SRC-IR-09",
+      "authors": "Vladimir Karpukhin; Barlas Oğuz; Sewon Min; Patrick Lewis; Ledell Wu; Sergey Edunov; Danqi Chen; Wen-tau Yih",
+      "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+      "date_version": "EMNLP 2020,6769–6781",
+      "url": "https://aclanthology.org/2020.emnlp-main.550.pdf",
+      "doi": "10.18653/v1/2020.emnlp-main.550",
+      "access_date": "2026-12-06",
+      "access_status": "SELECTED_FULL_TEXT",
+      "inspected_sections": "§§1,3.1–3.2,5.1–5.4,6; Tables2–3",
+      "evidence_kind": "Primary dual-encoder retrieval and QA experiments; training negatives and retrieval/QA endpoints distinguished.",
+      "claims_supported": "Primary dual-encoder retrieval and QA experiments; training negatives and retrieval/QA endpoints distinguished.",
+      "limitations": "Wikipedia and selected QA datasets; SQuAD counterexample to uniform dense dominance; indexing/training costs differ from query costs.",
+      "source_dependence": "DPR reused in RAG; shared Wikipedia/QA data means these are not independent domain tests.",
+      "record_path": "research/retrieval/sources.json"
+    },
+    {
+      "id": "SRC-IR-10",
+      "authors": "Patrick Lewis and coauthors",
+      "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+      "date_version": "NeurIPS 33,9459–9474 (2020)",
+      "url": "https://papers.neurips.cc/paper_files/paper/2020/file/6b493230205f780e1bc26945df7481e5-Paper.pdf",
+      "doi": null,
+      "access_date": "2026-12-06",
+      "access_status": "SELECTED_FULL_TEXT",
+      "inspected_sections": "Introduction and §2 opening; sequence/token latent retrieval distinction",
+      "evidence_kind": "Primary architecture combining parametric generation and nonparametric retrieved text.",
+      "claims_supported": "Primary architecture combining parametric generation and nonparametric retrieved text.",
+      "limitations": "Top-k approximation, trained components and Wikipedia scope; retrieval does not confer truth or faithful use automatically.",
+      "source_dependence": "Shares authors, DPR retriever and Wikipedia with SRC-IR-09.",
+      "record_path": "research/retrieval/sources.json"
+    },
+    {
+      "id": "SRC-IR-11",
+      "authors": "Nandan Thakur; Nils Reimers; Andreas Rücklé; Abhishek Srivastava; Iryna Gurevych",
+      "title": "BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models",
+      "date_version": "NeurIPS Datasets and Benchmarks 2021",
+      "url": "https://datasets-benchmarks-proceedings.neurips.cc/paper_files/paper/2021/file/65b9eea6e1cc6bb9f0cd2a47751a186f-Paper-round2.pdf",
+      "doi": null,
+      "access_date": "2026-12-06",
+      "access_status": "SELECTED_FULL_TEXT",
+      "inspected_sections": "Introduction, result table2, §6 pooling bias, conclusion",
+      "evidence_kind": "Primary cross-domain benchmark and direct rejudgment of pool holes.",
+      "claims_supported": "Primary cross-domain benchmark and direct rejudgment of pool holes.",
+      "limitations": "Historical systems and collection mix; rejudging TREC-COVID changed a dense-versus-BM25 comparison. Does not establish a permanent ranking.",
+      "source_dependence": "Aggregates existing corpora; shared platforms and training sets reduce independence.",
+      "record_path": "research/retrieval/sources.json"
+    },
+    {
+      "id": "SRC-IR-12",
+      "authors": "Nelson F. Liu; Kevin Lin; John Hewitt; Ashwin Paranjape; Michele Bevilacqua; Fabio Petroni; Percy Liang",
+      "title": "Lost in the Middle: How Language Models Use Long Contexts",
+      "date_version": "TACL 12,157–173 (2024), final journal version",
+      "url": "https://aclanthology.org/2024.tacl-1.9.pdf",
+      "doi": "10.1162/tacl_a_00638",
+      "access_date": "2026-12-06",
+      "access_status": "SELECTED_FULL_TEXT",
+      "inspected_sections": "Introduction, §2.1–2.2, task construction, Figures3–5; selected contextual results",
+      "evidence_kind": "Primary controlled position/length experiment for evidence use.",
+      "claims_supported": "Primary controlled position/length experiment for evidence use.",
+      "limitations": "Older named models, NaturalQuestions-derived QA and key-value tasks; position sensitivity is not a universal present-model law.",
+      "source_dependence": "2023 preprint and 2024 final are the same research line, not replications.",
+      "record_path": "research/retrieval/sources.json"
+    },
+    {
+      "id": "SRC-IR-13",
+      "authors": "Zhuowan Li; Cheng Li; Mingyang Zhang; Qiaozhu Mei; Michael Bendersky",
+      "title": "Retrieval Augmented Generation or Long-Context LLMs? A Comprehensive Study and Hybrid Approach",
+      "date_version": "EMNLP Industry 2024,881–893",
+      "url": "https://aclanthology.org/2024.emnlp-industry.66.pdf",
+      "doi": "10.18653/v1/2024.emnlp-industry.66",
+      "access_date": "2026-12-06",
+      "access_status": "SELECTED_FULL_TEXT",
+      "inspected_sections": "Introduction, §§3.1–3.3,4.3; dataset/model/retrieval settings and leakage discussion",
+      "evidence_kind": "Primary RAG/long-context comparison and conditional routing method.",
+      "claims_supported": "Primary RAG/long-context comparison and conditional routing method.",
+      "limitations": "Full-context and selected-context arms intentionally differ in information. Token cost is not full maintenance cost. Prompting 'context only' cannot guarantee no pretraining contribution.",
+      "source_dependence": "Reuses LongBench and ∞Bench; related contextual studies share tasks/models.",
+      "record_path": "research/retrieval/sources.json"
+    },
+    {
+      "id": "SRC-IR-14",
+      "authors": "Hongjin Su and coauthors",
+      "title": "BRIGHT: A Realistic and Challenging Benchmark for Reasoning-Intensive Retrieval",
+      "date_version": "ICLR 2025 proceedings PDF; frozen received edition",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/7a0f8055c838df8e62329a76c7c6403d-Paper-Conference.pdf",
+      "doi": null,
+      "access_date": "2026-12-06",
+      "access_status": "SELECTED_FULL_TEXT",
+      "inspected_sections": "Introduction, reasoning experiments, selected query-construction appendix",
+      "evidence_kind": "Primary reasoning-intensive retrieval benchmark; query reasoning/rewriting interventions.",
+      "claims_supported": "Primary reasoning-intensive retrieval benchmark; query reasoning/rewriting interventions.",
+      "limitations": "PDF states1384 queries while landing abstract states1398; fixed PDF chosen, no silent merge. Generated reasoning and synthetic subsets require leakage/information-access checking.",
+      "source_dependence": "Mixed source domains; later RECOR/TEMPO explicitly extend this problem framing.",
+      "record_path": "research/retrieval/sources.json"
+    },
+    {
+      "id": "SRC-IR-15",
+      "authors": "Mohammed Ali; Abdelrahman Abdallah; Amit Agarwal; Hitesh Laxmichand Patel; Adam Jatowt",
+      "title": "RECOR: Reasoning-focused Multi-turn Conversational Retrieval Benchmark",
+      "date_version": "Findings of ACL 2026,2688–2723 (July2026)",
+      "url": "https://aclanthology.org/2026.findings-acl.129.pdf",
+      "doi": "10.18653/v1/2026.findings-acl.129",
+      "access_date": "2026-12-06",
+      "access_status": "SELECTED_FULL_TEXT",
+      "inspected_sections": "Introduction, §3.4, §§4.1.1–4.1.3, selected§4.2, limitations",
+      "evidence_kind": "Primary 2026 conversational retrieval benchmark; history/reasoning variants and downstream answer endpoints.",
+      "claims_supported": "Primary 2026 conversational retrieval benchmark; history/reasoning variants and downstream answer endpoints.",
+      "limitations": "Gold-conditioned synthetic conversation construction, correlated turns, LLM-assisted validation; augmented inputs differ. No confirmed deployment-label leakage allegation; evaluation reasoning independence remains a receiving question.",
+      "source_dependence": "Overlapping authors/domain platforms with TEMPO; BRIGHT ancestry; do not count as independent replications.",
+      "record_path": "research/retrieval/sources.json"
+    },
+    {
+      "id": "SRC-IR-16",
+      "authors": "Abdelrahman Abdallah; Mohammed Ali; Muhammad Abdul-Mageed; Adam Jatowt",
+      "title": "TEMPO: Realistic Multi-Domain Benchmark for Temporal Reasoning-Intensive Retrieval",
+      "date_version": "EMNLP 2026,6657–6709 (October2026)",
+      "url": "https://aclanthology.org/2026.emnlp-main.291.pdf",
+      "doi": "10.18653/2026.emnlp-main.291",
+      "access_date": "2026-12-06",
+      "access_status": "SELECTED_FULL_TEXT",
+      "inspected_sections": "Introduction, Table1, Table7, conclusion and §7 limitations; selected metric appendix",
+      "evidence_kind": "Primary temporal retrieval benchmark, retrieval/generation comparison and no-retrieval/oracle baselines.",
+      "claims_supported": "Primary temporal retrieval benchmark, retrieval/generation comparison and no-retrieval/oracle baselines.",
+      "limitations": "English StackExchange, sparse and LLM-assisted relevance labels/judging, no train/dev; temporal mechanism explanation is a hypothesis. DOI transcribed exactly from landing (without v1), stable PDF URL preferred.",
+      "source_dependence": "Shared authors/StackExchange and generated-data methods with RECOR; not statistically independent confirmation.",
+      "record_path": "research/retrieval/sources.json"
+    },
+    {
+      "id": "SRC-IR-17",
+      "authors": "Xinze Li; Yixin Cao; Yubo Ma; Aixin Sun",
+      "title": "Long Context vs. RAG for LLMs: An Evaluation and Revisits",
+      "date_version": "arXiv:2501.01880v1,27December2024; version explicitly inspected",
+      "url": "https://arxiv.org/html/2501.01880v1",
+      "doi": "10.48550/arXiv.2501.01880",
+      "access_date": "2026-12-06",
+      "access_status": "SELECTED_FULL_TEXT",
+      "inspected_sections": "§§1,3,4.3,5.1–5.3; Tables2,4,5; selected discussion",
+      "evidence_kind": "Primary comparative experiment revisiting benchmark selection and retrieval strategy.",
+      "claims_supported": "Primary comparative experiment revisiting benchmark selection and retrieval strategy.",
+      "limitations": "No-context exact-match filtering does not prove later success causally depends on evidence; version says further model experiments in progress. Own model-spec prose is not relied on.",
+      "source_dependence": "Reuses LongBench-family datasets and 2024 model family; shares comparison setting with SRC-IR-13.",
+      "record_path": "research/retrieval/sources.json"
+    },
+    {
+      "id": "SRC-IR-18",
+      "authors": "Chengxiang Zhai; John Lafferty",
+      "title": "A Study of Smoothing Methods for Language Models Applied to Ad Hoc Information Retrieval",
+      "date_version": "SIGIR2001,334–342; do not conflate with expanded TOIS2004 version",
+      "url": "https://www.cs.cmu.edu/~czhai/paper/sigir2001-smooth.pdf",
+      "doi": "10.1145/383952.384019",
+      "access_date": "2026-12-06",
+      "access_status": "PRIMARY_INDEXED_PASSAGES_PDF_EXTRACTION_CORRUPTED",
+      "inspected_sections": "Readable search-index rendering of original pp1 and3: abstract,introduction,smoothing definition and Jelinek–Mercer formula; direct PDF text corrupted",
+      "evidence_kind": "Primary query-likelihood mechanism and smoothing rationale; author institutional bibliography verifies edition.",
+      "claims_supported": "Primary query-likelihood mechanism and smoothing rationale; author institutional bibliography verifies edition.",
+      "limitations": "No claim of full methods/results read or replication; only accessible passages support mechanism-level conclusion.",
+      "source_dependence": "Explicit import from speech/language modeling; continues Ponte/Croft rather than replacing all other IR models.",
+      "record_path": "research/retrieval/sources.json"
+    },
+    {
+      "id": "SRC-IR-19",
+      "authors": "Cyril W. Cleverdon; Jack Mills; E. Michael Keen",
+      "title": "Factors determining the performance of indexing systems, Volume1: Design",
+      "date_version": "Cranfield1966",
+      "url": "https://www-nlpir.nist.gov/projects/irlib/pubs/cranv1p1/cranv1p1_index/cranv1p1_toc.html",
+      "doi": null,
+      "access_date": "2026-12-06",
+      "access_status": "METADATA_TOC_ONLY_SCANNED_PAGES_UNREADABLE",
+      "inspected_sections": "NIST original scan TOC; Chapter2/3 navigation; SIGIR museum links failed",
+      "evidence_kind": "Primary historical identification only; no detailed causal claims about original Cranfield experiment.",
+      "claims_supported": "Primary historical identification only; no detailed causal claims about original Cranfield experiment.",
+      "limitations": "Scanned chapter pages yielded no readable body; later primary test-collection experiments support operational evaluation claims.",
+      "source_dependence": "Historical ancestor of test-collection tradition; influence not a new replication.",
+      "record_path": "research/retrieval/sources.json"
+    },
+    {
+      "id": "SRC-IR-20",
+      "authors": "Stephen Robertson",
+      "title": "The probability ranking principle in IR",
+      "date_version": "Journal of Documentation33,294–304 (1977)",
+      "url": "https://www.staff.city.ac.uk/~sbrp622/papers/ProbabilityRankingPrinciple.pdf",
+      "doi": null,
+      "access_date": "2026-12-06",
+      "access_status": "METADATA_SCANNED_ORIGINAL_UNREADABLE",
+      "inspected_sections": "Author bibliography and original12-page PDF identified; screenshot returned text placeholders",
+      "evidence_kind": "Genealogy identification only; primary author's2009 exposition carries mechanism claims.",
+      "claims_supported": "Genealogy identification only; primary author's2009 exposition carries mechanism claims.",
+      "limitations": "No original-page reading claimed; do not supply an unverified verbatim theorem.",
+      "source_dependence": "Same author and theoretical line as SRC-IR-01.",
+      "record_path": "research/retrieval/sources.json"
+    },
+    {
+      "id": "SRC-IR-21",
+      "authors": "Jay M. Ponte; W. Bruce Croft",
+      "title": "A Language Modeling Approach to Information Retrieval",
+      "date_version": "SIGIR1998,275–281",
+      "url": "https://ciir.cs.umass.edu/pubfiles/ir-120.pdf",
+      "doi": "10.1145/290941.291008",
+      "access_date": "2026-12-06",
+      "access_status": "METADATA_AND_CORRUPTED_ORIGINAL",
+      "inspected_sections": "CIIR publication index, original7-page PDF corrupted; publisher metadata; alternate Montreal host access denied",
+      "evidence_kind": "Genealogy identification; received original indexed Zhai/Lafferty source supports later language-model mechanism.",
+      "claims_supported": "Genealogy identification; received original indexed Zhai/Lafferty source supports later language-model mechanism.",
+      "limitations": "Ponte dissertation IR-148 is a different document and also unreadable here; no silently substituted original reading.",
+      "source_dependence": "Document language-model line; distinct from probability-of-relevance ranking.",
+      "record_path": "research/retrieval/sources.json"
+    },
+    {
+      "id": "SRC-IR-22",
+      "authors": "Nicholas J. Belkin; Robert N. Oddy; Helen M. Brooks",
+      "title": "ASK for Information Retrieval: Part I. Background and Theory",
+      "date_version": "Journal of Documentation38(2),61–71 (1982)",
+      "url": "https://surface.syr.edu/istpub/150/",
+      "doi": "10.1108/eb026722",
+      "access_date": "2026-12-06",
+      "access_status": "PRIMARY_ABSTRACT_ONLY",
+      "inspected_sections": "Institutional indexed abstract; landing open failed",
+      "evidence_kind": "Primary abstract supports user inability to fully specify need as a historical research question.",
+      "claims_supported": "Primary abstract supports user inability to fully specify need as a historical research question.",
+      "limitations": "No detailed ASK design efficacy or experiment findings inferred; 1980 scanned ASK antecedent unreadable.",
+      "source_dependence": "Human-centered challenge to fully specified query assumptions; conceptual relation to Bates, not proof of direct influence from this access.",
+      "record_path": "research/retrieval/sources.json"
+    },
+    {
+      "id": "SRC-IR-23",
+      "authors": "Tefko Saracevic",
+      "title": "Relevance: A review of the literature and a framework for thinking on the notion in information science. PartII: Nature and manifestations of relevance",
+      "date_version": "JASIST58(13),1915–1933 (2007)",
+      "url": "https://asistdl.onlinelibrary.wiley.com/doi/abs/10.1002/asi.20682",
+      "doi": "10.1002/asi.20682",
+      "access_date": "2026-12-06",
+      "access_status": "PRIMARY_ABSTRACT_ONLY",
+      "inspected_sections": "Publisher indexed abstract; full-text route failed",
+      "evidence_kind": "Historical framework identification; relevance has multiple manifestations.",
+      "claims_supported": "Historical framework identification; relevance has multiple manifestations.",
+      "limitations": "Exact stratified taxonomy is not claimed read. This report's contextual dimensions are an explicitly analytical decomposition.",
+      "source_dependence": "Review/framework, not independent experiment; relations to earlier relevance debates not exhaustively reconstructed.",
+      "record_path": "research/retrieval/sources.json"
+    },
+    {
+      "id": "SRC-IR-24",
+      "authors": "Carol C. Kuhlthau",
+      "title": "Inside the Search Process: Information Seeking from the User's Perspective",
+      "date_version": "JASIS42(5),361–371 (1991)",
+      "url": "https://ils.unc.edu/courses/2014_fall/inls151_003/Readings/Kuhlthau_Inside_Search_Process_1991.pdf",
+      "doi": null,
+      "access_date": "2026-12-06",
+      "access_status": "PRIMARY_INDEXED_FIRST_PAGE_ONLY",
+      "inspected_sections": "Original first-page indexed text; direct PDF route failed; author bibliography checked",
+      "evidence_kind": "Primary first-page account of cognitive/affective uncertainty and five human studies underlying model.",
+      "claims_supported": "Primary first-page account of cognitive/affective uncertainty and five human studies underlying model.",
+      "limitations": "No full-method reading or universal six-stage process claimed; human affect is not an attributed agent mental state.",
+      "source_dependence": "Human information behavior tradition; conceptual rather than numerical transfer here.",
+      "record_path": "research/retrieval/sources.json"
+    },
+    {
+      "id": "SRC-IR-25",
+      "authors": "George W. Furnas; Thomas K. Landauer; Louis M. Gomez; Susan T. Dumais",
+      "title": "The Vocabulary Problem in Human-System Communication",
+      "date_version": "Communications of the ACM30(11),964–971 (1987)",
+      "url": "https://www.si.umich.edu/~furnas/Papers/vocab.paper.pdf",
+      "doi": "10.1145/32206.32212",
+      "access_date": "2026-12-06",
+      "access_status": "METADATA_FAILED_AUTHOR_COPY",
+      "inspected_sections": "Author-copy URL discovered but unavailable; alternate routes searched without verified received text",
+      "evidence_kind": "Historical lead for vocabulary problem; no numerical word-agreement claim used.",
+      "claims_supported": "Historical lead for vocabulary problem; no numerical word-agreement claim used.",
+      "limitations": "Constructed mismatch probe independently exhibits possibility only, not original empirical findings.",
+      "source_dependence": "Vocabulary mismatch lineage; do not count rediscovery as novel.",
+      "record_path": "research/retrieval/sources.json"
+    },
+    {
+      "id": "SRC-IR-26",
+      "authors": "David Maxwell; Leif Azzopardi; Kalervo Järvelin; Heikki Keskustalo",
+      "title": "Searching and Stopping: An Analysis of Stopping Rules and Strategies",
+      "date_version": "CIKM2015,313–322; accepted version",
+      "url": "https://eprints.gla.ac.uk/112731/1/112731.pdf",
+      "doi": "10.1145/2806416.2806476",
+      "access_date": "2026-12-06",
+      "access_status": "SELECTED_FULL_TEXT",
+      "inspected_sections": "Introduction, §3 strategy operationalization, §§4.1–4.2, Tables5–6 and §6 discussion",
+      "evidence_kind": "Primary simulated stopping-strategy analysis grounded in a prior48-user/two-topic study; query-level versus session stopping.",
+      "claims_supported": "Primary simulated stopping-strategy analysis grounded in a prior48-user/two-topic study; query-level versus session stopping.",
+      "limitations": "Fitted fixed-depth comparator competitive; same data inform calibration and replay. Limited tasks/interaction parameters; descriptive fit does not establish normative optimality.",
+      "source_dependence": "User logs ground simulation and comparison; these are not independent randomized intervention effects.",
+      "record_path": "research/retrieval/sources.json"
+    },
+    {
+      "id": "SRC-IR-27",
+      "authors": "David Maxwell; Leif Azzopardi",
+      "title": "Information Scent, Searching and Stopping: Modelling SERP Level Stopping Behaviour",
+      "date_version": "ECIR2018; author institutional PDF",
+      "url": "https://pureportal.strath.ac.uk/files-asset/71992307/Maxwell_Azzopardi_ECIR_2018_Information_scent_searching_and_stopping_modelling_SERP_level_stopping_behaviour.pdf",
+      "doi": null,
+      "access_date": "2026-12-06",
+      "access_status": "SELECTED_FULL_TEXT",
+      "inspected_sections": "Introduction, §§2–4.3; source of user probabilities, simulation setup and exclusions",
+      "evidence_kind": "Primary model distinguishes page abandonment from examining individual results.",
+      "claims_supported": "Primary model distinguishes page abandonment from examining individual results.",
+      "limitations": "Simulation grounded in a prior53-user study, selected interface and six-minute window; good abandonment excluded. Corpus relevance used to operationalize scent, not direct cognition measurement.",
+      "source_dependence": "Continues same authors' simulation line; prior human logs supply costs and probabilities.",
+      "record_path": "research/retrieval/sources.json"
+    },
+    {
+      "id": "SRC-IR-28",
+      "authors": "Leif Azzopardi; Guido Zuccon",
+      "title": "An Analysis of the Cost and Benefit of Search Interactions",
+      "date_version": "ICTIR 2016; repository PDF with proceedings DOI/front matter",
+      "url": "https://strathprints.strath.ac.uk/58952/1/Azzopardi_Zuccon_ICTIR2016_An_analysis_of_the_cost_and_benefit_of_search_interactions.pdf",
+      "doi": "10.1145/2970398.2970412",
+      "access_date": "2026-12-06",
+      "access_status": "SELECTED_FULL_TEXT",
+      "inspected_sections": "Introduction/ancestry; complete §§3.2–3.3,4.3,5.1–5.3,6; selected surrounding passages; page7 screenshot checked equation16 typography. Not a complete-paper reading.",
+      "evidence_kind": "Primary theoretical action-cost models",
+      "claims_supported": "Conditional action comparison and explicit parameter burden; see INQUIRY-SOURCE-ANALYSIS.md.",
+      "limitations": "No IMKE parameter estimates or measured efficacy imported.",
+      "source_dependence": "Related search-economic line with shared authors; not independent empirical replication.",
+      "record_path": "research/retrieval/sources.json"
+    },
+    {
+      "id": "SRC-IR-29",
+      "authors": "Vu Tran; David Maxwell; Norbert Fuhr; Leif Azzopardi",
+      "title": "Personalised Search Time Prediction using Markov Chains",
+      "date_version": "ICTIR 2017 author manuscript; Glasgow repository deposit24 October2017, distinct from publisher version",
+      "url": "https://eprints.gla.ac.uk/149219/1/149219.pdf",
+      "doi": "10.1145/3121050.3121085",
+      "access_date": "2026-12-06",
+      "access_status": "SELECTED_FULL_TEXT",
+      "inspected_sections": "Abstract/introduction; model/data and §§3–6 including estimation, validation, limitations; no empirical reproduction or full bibliography receiving.",
+      "evidence_kind": "Primary estimation study",
+      "claims_supported": "Concrete estimation-data burden and transfer limits; not a current action policy.",
+      "limitations": "No task-benefit or action-specific forecasts for this inquiry.",
+      "source_dependence": "Shared search-economic ancestry and author overlap with SRC-IR-28.",
+      "record_path": "research/retrieval/sources.json"
+    },
+    {
+      "id": "SRC-IR-30",
+      "authors": "Norbert Fuhr",
+      "title": "A probability ranking principle for interactive information retrieval",
+      "date_version": "Information Retrieval11,251–265 (2008); discovered publication identity only",
+      "url": "https://doi.org/10.1007/s10791-008-9045-0",
+      "doi": "10.1007/s10791-008-9045-0",
+      "access_date": "2026-12-06",
+      "access_status": "DISCOVERED_PRIMARY_SEARCH_EXCERPT_FULL_TEXT_BLOCKED",
+      "inspected_sections": "Primary-paper indexed abstract/first-page excerpt; institutional PDF open failed.",
+      "evidence_kind": "Discovery lead only",
+      "claims_supported": "No theorem or proof used.",
+      "limitations": "Original full-text model/proof remains unreceived through attempted route.",
+      "source_dependence": "Named ancestry in received later works; not independent support for their theorem claims.",
+      "record_path": "research/retrieval/sources.json"
+    },
+    {
+      "id": "SRC-IR-31",
+      "authors": "Leif Azzopardi; Guido Zuccon",
+      "title": "An Analysis of Theories of Search and Search Behavior",
+      "date_version": "ICTIR2015,81–90; publisher/repository metadata and abstract only",
+      "url": "https://eprints.gla.ac.uk/110908/",
+      "doi": "10.1145/2808194.2809447",
+      "access_date": "2026-12-06",
+      "access_status": "ABSTRACT_AND_METADATA_ONLY",
+      "inspected_sections": "Publisher search result and complete Glasgow landing page; repository says full text not currently available.",
+      "evidence_kind": "Competing-theory discovery lead only",
+      "claims_supported": "No equivalence theorem imported.",
+      "limitations": "Full original models and conditions not received.",
+      "source_dependence": "Same authors as SRC-IR-28; not independent replication.",
+      "record_path": "research/retrieval/sources.json"
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-01",
+      "authors": [
+        "Hilary Jenkinson"
+      ],
+      "title": "A Manual of Archive Administration Including the Problems of War Archives and Archive Making",
+      "date": "1922",
+      "version": "First edition; Clarendon Press",
+      "url": "https://archive.org/download/manualofarchivea00jenk/manualofarchivea00jenk_djvu.txt",
+      "inspected_sections": [
+        "Preface references to Dutch manual (bounded passages)",
+        "Part I §§3–4, printed pp.11–13: definition, impartiality, custody, contrary footnote",
+        "Part III §7, printed pp.128–129: selection and competence"
+      ],
+      "access_status": "SELECTED_PRIMARY_TEXT_ORIGINAL_OCR",
+      "evidence_kind": "Historical primary theoretical/professional text",
+      "claims_supported": [
+        "AR-01",
+        "AR-02",
+        "AR-03",
+        "AR-08"
+      ],
+      "claims_limited": "OCR received, not whole-book close reading. His impartiality claim is conditional on administrative interpretation; the p.12 footnote explicitly identifies incomplete/inaccurate receipt rolls. Do not infer factual truth or endorse all of his exclusionary custody doctrine.",
+      "source_dependence": [
+        "DEP-AR-HISTORICAL-ARCHIVES"
+      ],
+      "retrieval_notes": "Wikimedia PDF route403; actual Internet Archive original OCR recovered locally. Modern legal rules not inferred.",
+      "received_working_copy_sha256": "e047927b1d7f49f38e344ff00d91fa62113e1be1ae9c549a01864999834c7918",
+      "received_working_copy_bytes": 719057,
+      "record_path": "research/archives/SOURCE-REGISTER.json"
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-02",
+      "authors": [
+        "T. R. Schellenberg"
+      ],
+      "title": "The Appraisal of Modern Public Records",
+      "date": "1956-10",
+      "version": "Bulletins of the National Archives No.8; NARA official web republication",
+      "url": "https://www.archives.gov/research/alic/reference/archives-resources/appraisal-intro.html",
+      "related_urls": [
+        "https://www.archives.gov/research/alic/reference/archives-resources/appraisal-informational-values.html",
+        "https://www.archives.gov/research/alic/reference/archives-resources/appraisal-evidential-values.html",
+        "https://www.archives.gov/research/alic/reference/archives-resources/appraisal-conclusions.html"
+      ],
+      "inspected_sections": [
+        "Introduction: costs, primary/secondary and evidential/informational values",
+        "Informational values opening: uniqueness, form, importance",
+        "Indexed evidential/conclusion passages"
+      ],
+      "access_status": "SELECTED_PRIMARY_TEXT",
+      "evidence_kind": "Historical primary appraisal theory and professional analysis",
+      "claims_supported": [
+        "AR-03",
+        "AR-09"
+      ],
+      "claims_limited": "No empirical universal optimum or modern cost estimate. Evidential/informational are analytical perspectives, not mutually exclusive physical record classes.",
+      "source_dependence": [
+        "DEP-AR-HISTORICAL-ARCHIVES"
+      ],
+      "record_path": "research/archives/SOURCE-REGISTER.json"
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-03",
+      "authors": [
+        "Luciana Duranti"
+      ],
+      "title": "Reliability and Authenticity: The Concepts and Their Implications",
+      "date": "1995",
+      "version": "Archivaria39, pp.5–10",
+      "url": "https://archivaria.ca/index.php/archivaria/article/download/12063/13035/13740",
+      "inspected_sections": [
+        "pp.5–9, especially creation form/procedure, transmission and preservation distinction"
+      ],
+      "access_status": "SELECTED_PRIMARY_TEXT",
+      "evidence_kind": "Diplomatic/archival theoretical argument",
+      "claims_supported": [
+        "AR-01",
+        "AR-02",
+        "AR-08"
+      ],
+      "claims_limited": "Reliability is a trustworthiness assessment tied to creation, not proof of external truth. Universal dismissal of authentic but unreliable records is rejected here for uses studying error/belief. Medieval history is author's reconstruction, not independently verified here.",
+      "source_dependence": [
+        "DEP-AR-DURANTI-INTERPARES"
+      ],
+      "record_path": "research/archives/SOURCE-REGISTER.json"
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-04",
+      "authors": [
+        "Luciana Duranti"
+      ],
+      "title": "The Archival Bond",
+      "date": "1997",
+      "version": "Archives and Museum Informatics11, pp.213–218",
+      "doi": "10.1023/A:1009025127463",
+      "url": "https://doi.org/10.1023/A:1009025127463",
+      "related_urls": [
+        "https://interparestrust.org/terminology/citations/758"
+      ],
+      "inspected_sections": [
+        "Primary publisher abstract",
+        "Author project terminology quotation attributed to p.215"
+      ],
+      "access_status": "PRIMARY_ABSTRACT_AND_AUTHOR_QUOTATION_ONLY",
+      "evidence_kind": "Theoretical primary paper; limited access",
+      "claims_supported": [
+        "AR-01"
+      ],
+      "claims_limited": "Original whole article not received. Precise scope of all original argument not assumed; fuller later primary articulation comes from SRC-AR-05/16.",
+      "source_dependence": [
+        "DEP-AR-DURANTI-INTERPARES"
+      ],
+      "record_path": "research/archives/SOURCE-REGISTER.json"
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-05",
+      "authors": [
+        "InterPARES Authenticity Task Force"
+      ],
+      "title": "Requirements for Assessing and Maintaining the Authenticity of Electronic Records",
+      "date": "2002-03",
+      "version": "InterPARES1 book Appendix2",
+      "url": "https://www.interpares.org/book/interpares_book_k_app02.pdf",
+      "inspected_sections": [
+        "pp.1–11: identity/integrity; presumption and verification",
+        "Benchmark Requirements A",
+        "Baseline Requirements B1–B3",
+        "Context version example on p.9"
+      ],
+      "access_status": "SELECTED_PRIMARY_TEXT",
+      "evidence_kind": "Research-derived professional framework and normative requirements",
+      "claims_supported": [
+        "AR-01",
+        "AR-02",
+        "AR-05",
+        "AR-07",
+        "AR-08",
+        "AR-10",
+        "AR-06",
+        "AR-09"
+      ],
+      "claims_limited": "The proposed controls are defeasible assessment grounds. They neither guarantee external factual truth nor establish a universal effect size. Benchmark and baseline address different transfer situations.",
+      "source_dependence": [
+        "DEP-AR-DURANTI-INTERPARES"
+      ],
+      "record_path": "research/archives/SOURCE-REGISTER.json"
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-06",
+      "authors": [
+        "Frank Upward"
+      ],
+      "title": "Structuring the Records Continuum Part One: Post-custodial Principles and Properties",
+      "date": "1996",
+      "version": "Archives and Manuscripts24(2), pp.268–285",
+      "url": "https://publications.archivists.org.au/index.php/asa/article/download/8583/8577",
+      "inspected_sections": [
+        "pp.268–269 introduction",
+        "pp.274–278 model, dimensions and principles"
+      ],
+      "access_status": "SELECTED_PRIMARY_TEXT",
+      "evidence_kind": "Original conceptual model and theoretical argument",
+      "claims_supported": [
+        "AR-01",
+        "AR-05",
+        "AR-10"
+      ],
+      "claims_limited": "No controlled superiority comparison with lifecycle; author's tentative model and specified theoretical imports, not universal historical progression.",
+      "source_dependence": [
+        "DEP-AR-UPWARD-CONTINUUM"
+      ],
+      "record_path": "research/archives/SOURCE-REGISTER.json"
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-07",
+      "authors": [
+        "Frank Upward"
+      ],
+      "title": "Structuring the Records Continuum Part Two: Structuration Theory and Recordkeeping",
+      "date": "1997",
+      "version": "Archives and Manuscripts25(1), pp.10–35",
+      "url": "https://publications.archivists.org.au/index.php/asa/article/download/8613/8607",
+      "inspected_sections": [
+        "pp.10–12: structuration, conceptual framework and recursive routines"
+      ],
+      "access_status": "SELECTED_PRIMARY_TEXT",
+      "evidence_kind": "Original conceptual development",
+      "claims_supported": [
+        "AR-05",
+        "AR-10"
+      ],
+      "claims_limited": "Selected opening only. Does not independently replicate Part One or prove that physical lifecycle stages are impossible.",
+      "source_dependence": [
+        "DEP-AR-UPWARD-CONTINUUM"
+      ],
+      "record_path": "research/archives/SOURCE-REGISTER.json"
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-08",
+      "authors": [
+        "Library and Archives Canada"
+      ],
+      "title": "A Brief History of LAC Macroappraisal Methodology for Government Records",
+      "date": "web page inspected 2026-12-06",
+      "version": "Current official institutional account",
+      "url": "https://www.canada.ca/en/library-archives/services/government/information-disposition/records/methodology.html",
+      "inspected_sections": [
+        "Complete relevant methodology history and principles on short page"
+      ],
+      "access_status": "PRIMARY_INSTITUTIONAL_TEXT",
+      "evidence_kind": "Institution's own account of methodology and historical practice",
+      "claims_supported": [
+        "AR-03",
+        "AR-11"
+      ],
+      "claims_limited": "Authoritative for LAC practice and dates, not an independent controlled efficacy study or a replacement for Cook's full theoretical history.",
+      "source_dependence": [
+        "DEP-AR-COOK-LAC"
+      ],
+      "record_path": "research/archives/SOURCE-REGISTER.json"
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-09",
+      "authors": [
+        "Hans Booms"
+      ],
+      "title": "Society and the Formation of a Documentary Heritage: Issues in the Appraisal of Archival Sources",
+      "date": "1987 English translation; German original1972; expanded1971 address",
+      "version": "Archivaria24, pp.69–107; translators Hermina Joldersma and Richard Klumpenhouwer",
+      "url": "https://assets.pubpub.org/863ssxg1/21_Booms-1987-11706214050021.pdf",
+      "inspected_sections": [
+        "Translators' introduction pp.69–71",
+        "Societal values, public opinion assumptions and provisional retrospective model pp.103–105"
+      ],
+      "access_status": "SELECTED_PRIMARY_AUTHORIZED_TRANSLATION",
+      "evidence_kind": "Appraisal theory, historical-political methodological critique",
+      "claims_supported": [
+        "AR-03",
+        "AR-11"
+      ],
+      "claims_limited": "Original German not read. Freely developed public opinion is a premise, not a universal observation; public dominance can omit marginalized positions. Translation and original count as one lineage.",
+      "source_dependence": [
+        "DEP-AR-BOOMS-TRANSLATION"
+      ],
+      "record_path": "research/archives/SOURCE-REGISTER.json"
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-10",
+      "authors": [
+        "Helen Willa Samuels"
+      ],
+      "title": "Who Controls the Past",
+      "date": "1986",
+      "version": "The American Archivist49(2), pp.109–124",
+      "url": "https://assets.pubpub.org/q202uo8u/24_Samuels-1986-01706214077140.pdf",
+      "inspected_sections": [
+        "pp.109–112 problem and institutional boundaries",
+        "pp.115–118 documentation strategy, scope and staff costs",
+        "pp.120–124 responsibilities and limits"
+      ],
+      "access_status": "SELECTED_PRIMARY_TEXT",
+      "evidence_kind": "Original theoretical/practice-informed documentation strategy",
+      "claims_supported": [
+        "AR-03",
+        "AR-05",
+        "AR-09",
+        "AR-10",
+        "AR-11"
+      ],
+      "claims_limited": "No controlled efficiency gain. Shared strategy need not centralize all holdings or predict all future use. Cover metadata includes epigraph writers; sole article author is Samuels.",
+      "source_dependence": [
+        "DEP-AR-DOCUMENTATION-STRATEGY"
+      ],
+      "record_path": "research/archives/SOURCE-REGISTER.json"
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-11",
+      "authors": [
+        "Wendy M. Duff",
+        "Verne Harris"
+      ],
+      "title": "Stories and Names: Archival Description as Narrating Records and Constructing Meanings",
+      "date": "2002",
+      "version": "Archival Science2, pp.263–285",
+      "doi": "10.1007/BF02435625",
+      "url": "https://www.researchgate.net/publication/225333993_Stories_and_Names_Archival_Description_as_Narrating_Records_and_Constructing_Meanings",
+      "inspected_sections": [
+        "pp.263–264 opening",
+        "pp.283–285 accountable description, naming and plurality"
+      ],
+      "access_status": "SELECTED_PRIMARY_AUTHOR_UPLOADED_TEXT",
+      "evidence_kind": "Critical archival theoretical analysis",
+      "claims_supported": [
+        "AR-04",
+        "AR-11"
+      ],
+      "claims_limited": "Author upload by Duff2019; platform journal metadata erroneous, original header used. Standards not simply rejected; no experimental effect size for participatory description.",
+      "source_dependence": [
+        "DEP-AR-CRITICAL-DESCRIPTION"
+      ],
+      "record_path": "research/archives/SOURCE-REGISTER.json"
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-12",
+      "authors": [
+        "Michelle Caswell",
+        "Marika Cifor"
+      ],
+      "title": "From Human Rights to Feminist Ethics: Radical Empathy in the Archives",
+      "date": "2016",
+      "version": "Archivaria81, pp.23–43",
+      "url": "https://archivaria.ca/index.php/archivaria/article/download/13557/14916",
+      "inspected_sections": [
+        "Abstract",
+        "pp.31–33: limits of empathy and shifting affective responsibilities",
+        "Four relationships: creators, subjects, users and communities"
+      ],
+      "access_status": "SELECTED_PRIMARY_TEXT",
+      "evidence_kind": "Normative feminist archival ethics and theoretical critique",
+      "claims_supported": [
+        "AR-11"
+      ],
+      "claims_limited": "Ethical reasoning, not empirical theorem; selfprojection, paternalism and power differences are explicit limits. No single expert may speak for all represented people.",
+      "source_dependence": [
+        "DEP-AR-COMMUNITY-ETHICS"
+      ],
+      "record_path": "research/archives/SOURCE-REGISTER.json"
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-13",
+      "authors": [
+        "Consultative Committee for Space Data Systems"
+      ],
+      "title": "Reference Model for an Open Archival Information System (OAIS)",
+      "date": "2024-12",
+      "version": "CCSDS650.0-M-3, Magenta Book, Issue3",
+      "url": "https://ccsds.org/Pubs/650x0m3.pdf",
+      "related_urls": [
+        "https://ccsds.org/publications/magentabooks/",
+        "https://ccsds.org/publications/newbooks/"
+      ],
+      "inspected_sections": [
+        "Cover, foreword, §§1.1–1.4",
+        "§§2.3–2.4 information packages and Preservation Objectives",
+        "§§3.2–3.3.5 responsibilities/understandability",
+        "§4.3.2.3 Representation Information and networks",
+        "§5 migration/transformations overview and software preservation table5-1"
+      ],
+      "access_status": "SELECTED_PRIMARY_CURRENT_STANDARD",
+      "evidence_kind": "Normative reference model; current edition verified in official register",
+      "claims_supported": [
+        "AR-02",
+        "AR-06",
+        "AR-07",
+        "AR-09",
+        "AR-10",
+        "AR-12",
+        "AR-08"
+      ],
+      "claims_limited": "Not a certification or implementation mandate. No new archival service inferred. Objective/community-relative testability differs from proof of all future understanding. Illustrative software strategies not experimental guarantees.",
+      "source_dependence": [
+        "DEP-AR-OAIS-STANDARD"
+      ],
+      "record_path": "research/archives/SOURCE-REGISTER.json"
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-14",
+      "authors": [
+        "International Council on Archives, Expert Group on Archival Description"
+      ],
+      "title": "Records in Contexts—Conceptual Model",
+      "date": "2026-08 on PDF; official release2026-09-30",
+      "version": "RiC-CM1.0.1; tag1.0.1, commit5374d2f",
+      "url": "https://raw.githubusercontent.com/ICA-EGAD/RiC-CM/1.0.1/current-version/RiC-CM-1.0.1.pdf",
+      "related_urls": [
+        "https://github.com/ICA-EGAD/RiC-CM/releases/tag/1.0.1",
+        "https://github.com/ICA-EGAD/RiC-CM"
+      ],
+      "inspected_sections": [
+        "§§1.5.1–1.5.3, pp.5–7",
+        "§1.9, p.16 changes from1.0",
+        "§6.5, p.134 statement verification",
+        "§2.2.2 pp.21–22 and §2.2.2.2 pp.26–27: record/instantiation and contextual identity"
+      ],
+      "access_status": "SELECTED_PRIMARY_CURRENT_STANDARD_LOCAL_PDF",
+      "evidence_kind": "Normative descriptive conceptual model",
+      "sha256": "1eaefced74ad4d5601340cfcaade041588c4594cc6bc44b2c2e82552139f0771",
+      "bytes": 1971647,
+      "claims_supported": [
+        "AR-01",
+        "AR-04",
+        "AR-05",
+        "AR-11",
+        "AR-12"
+      ],
+      "claims_limited": "Current 1.0.1 supplants seed1.0; source is model proposal not measured gain. Expanded provenance remains incomplete. OWL implementation alignment not independently verified.",
+      "source_dependence": [
+        "DEP-AR-RIC-EGAD"
+      ],
+      "record_path": "research/archives/SOURCE-REGISTER.json"
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-15",
+      "authors": [
+        "International Council on Archives, Expert Group on Archival Description"
+      ],
+      "title": "Records in Contexts Ontology",
+      "date": "2025-05-22",
+      "version": "RiC-O1.1",
+      "url": "https://www.ica.org/standards/RiC/RiC-O_1-1.html",
+      "inspected_sections": [
+        "Version metadata and introductory relationship to RiC-CM"
+      ],
+      "access_status": "SELECTED_PRIMARY_CURRENT_ONTOLOGY_DOCUMENTATION",
+      "evidence_kind": "Normative formal vocabulary/implementation documentation",
+      "claims_supported": [
+        "AR-04"
+      ],
+      "claims_limited": "Documentation states compatibility with RiC-CM1.0, not silently1.0.1. Full ontology and reasoner behavior not tested. A model/ontology pair is not two efficacy replications.",
+      "source_dependence": [
+        "DEP-AR-RIC-EGAD"
+      ],
+      "record_path": "research/archives/SOURCE-REGISTER.json"
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-16",
+      "authors": [
+        "Luciana Duranti",
+        "Kenneth Thibodeau"
+      ],
+      "title": "The Concept of Record in Interactive, Experiential and Dynamic Environments: The View of InterPARES",
+      "date": "2006; reprinted2008",
+      "version": "Archival Science6(1), pp.13–68; InterPARES2 book Appendix2",
+      "doi": "10.1007/s10502-006-9021-7",
+      "url": "https://www.interpares.org/display_file/ip2_book_appendix_02.pdf",
+      "inspected_sections": [
+        "Original pp.13–14 problem and study limits",
+        "Original pp.47–49 bounded variability/data/rules",
+        "Original pp.62–63 case-study limitations and recordkeeping systems"
+      ],
+      "access_status": "SELECTED_PRIMARY_TEXT_REPRINT",
+      "evidence_kind": "Conceptual analysis informed by InterPARES exploratory cases",
+      "claims_supported": [
+        "AR-01",
+        "AR-05",
+        "AR-07",
+        "AR-12"
+      ],
+      "claims_limited": "Cases do not establish every dynamic system has separate recordkeeping mechanisms; recommendations not validated as general implemented efficacy. This reprint is not another independent study.",
+      "source_dependence": [
+        "DEP-AR-DURANTI-INTERPARES"
+      ],
+      "record_path": "research/archives/SOURCE-REGISTER.json"
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-17",
+      "authors": [
+        "Pekka Henttonen",
+        "Saara Packalén"
+      ],
+      "title": "Results of Archival Appraisal: A Study of a Finnish City",
+      "date": "online2023-12-09; volume2024",
+      "version": "Archival Science24, pp.21–39",
+      "doi": "10.1007/s10502-023-09426-6",
+      "url": "https://link.springer.com/article/10.1007/s10502-023-09426-6",
+      "inspected_sections": [
+        "Abstract/introduction/setting",
+        "Methods, findings and limitations",
+        "Conclusion"
+      ],
+      "access_status": "SELECTED_PRIMARY_FULLTEXT_PAGE",
+      "evidence_kind": "Empirical descriptive single-city records-schedule study",
+      "claims_supported": [
+        "AR-03",
+        "AR-11"
+      ],
+      "claims_limited": "16,003 retained rows concern record-type/process associations, not item volume. Does not observe disposed items or validate retention decisions. Residual duplicates and contextual generalizability limits; not causal comparison of theories.",
+      "source_dependence": [
+        "DEP-AR-FINNISH-SINGLE-CITY"
+      ],
+      "record_path": "research/archives/SOURCE-REGISTER.json"
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-18",
+      "authors": [
+        "Line Abele",
+        "Gerrit Anders",
+        "Tolgahan Aydın",
+        "Jürgen Buder",
+        "Helen Fischer",
+        "Dominik Kimmel",
+        "Markus Huff"
+      ],
+      "title": "ArchiveGPT: A Human-Centered Evaluation of Using a Vision Language Model for Image Cataloguing",
+      "date": "2026-07-30",
+      "version": "Humanities and Social Sciences Communications13, article1241",
+      "doi": "10.1057/s41599-026-08367-6",
+      "url": "https://www.nature.com/articles/s41599-026-08367-6",
+      "inspected_sections": [
+        "Primary HTML abstract",
+        "Method: materials, template, generation, experiment",
+        "Results: participants/classification; discussion quality ratings",
+        "Limitations"
+      ],
+      "access_status": "SELECTED_PRIMARY_HTML_RECOVERED_LOCALLY",
+      "evidence_kind": "Controlled within-subject description comparison with measured expertise grouping",
+      "claims_supported": [
+        "AR-04"
+      ],
+      "claims_limited": "Forty selected photo cards, 139 participants,29 classified experts of whom23 students; one older model plus human selection/translation pipeline. Perceived quality/detectability are not factual-reuse correctness or deployment cost. Supplements/preregistration/raw data not independently checked; no general statement about all2026 models.",
+      "source_dependence": [
+        "DEP-AR-ARCHIVEGPT-PHOTOCARDS"
+      ],
+      "retrieval_notes": "Web open and targeted search failed; original HTML recovered via local HTTP. DOI verified from original citation_doi HTML metadata.",
+      "received_working_copy_sha256": "6b6c7005df5dae2d1f5e4ad8f210a512fac095420b280f48b3a583e0cb50af7a",
+      "received_working_copy_bytes": 408126,
+      "record_path": "research/archives/SOURCE-REGISTER.json"
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-19",
+      "authors": [
+        "First Archivists Circle"
+      ],
+      "title": "Protocols for Native American Archival Materials",
+      "date": "version dated2007-04-09; originating meeting2006-04",
+      "version": "4/9/07 text at NAU; current hosted copy retrieved2026-12-06",
+      "url": "https://www2.nau.edu/libnap-p/protocols.html",
+      "related_urls": [
+        "https://in.nau.edu/wp-content/uploads/sites/282/2024/11/PNAAM-Protocols.pdf"
+      ],
+      "inspected_sections": [
+        "Introduction, acknowledgements, preamble",
+        "Striving for Balance in Content and Perspectives",
+        "Accessibility and Use",
+        "Providing Context",
+        "Copying and Repatriation of Records to Native American Communities"
+      ],
+      "access_status": "SELECTED_PRIMARY_COMMUNITY_PROFESSIONAL_PROTOCOL",
+      "evidence_kind": "Originating Native/non-Native professional and community normative protocol",
+      "claims_supported": [
+        "AR-03",
+        "AR-04",
+        "AR-10",
+        "AR-11",
+        "AR-06"
+      ],
+      "claims_limited": "Recommendations are local-community-sensitive; not all Indigenous perspectives or a current legal statement. Explicitly permits reconsidering perpetual preservation and discusses co-custody. We do not infer legal authorization, contact communities, or change holdings.",
+      "source_dependence": [
+        "DEP-AR-PNAAM-ATSILIRN"
+      ],
+      "record_path": "research/archives/SOURCE-REGISTER.json"
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-20",
+      "authors": [
+        "Michael R. Bolam"
+      ],
+      "title": "AI-Assisted Metadata Enhancement for Digital Image Collections: A Pilot Study of Vision-Enabled Language Models in Cultural Heritage Description",
+      "date": "2026-10-13",
+      "version": "Journal of Library Metadata, online article",
+      "doi": "10.1080/19386389.2026.2743999",
+      "url": "https://d-scholarship.pitt.edu/concern/generic_works/d3fed140-0720-4975-8aa6-cf5ab2d484d4",
+      "related_urls": [
+        "https://d-scholarship.pitt.edu/downloads/af148ef7-ff28-481c-862c-c8e446a03561?locale=en"
+      ],
+      "inspected_sections": [
+        "Primary institutional abstract"
+      ],
+      "access_status": "PRIMARY_ABSTRACT_ONLY_FULLTEXT_ROUTE_FAILED",
+      "evidence_kind": "Reported empirical pilot, methods not received",
+      "claims_supported": [],
+      "claims_limited": "Discovery and frontier access gap only. Abstract numeric error comparisons and stopping decision not used to establish a comparative property; exact methods/raw outcomes required.",
+      "source_dependence": [
+        "DEP-AR-BOLAM-PILOT"
+      ],
+      "record_path": "research/archives/SOURCE-REGISTER.json"
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-21",
+      "authors": [
+        "Terry Cook"
+      ],
+      "title": "What Is Past Is Prologue: A History of Archival Ideas Since1898, and the Future Paradigm Shift",
+      "date": "1997",
+      "version": "Archivaria43, pp.17–63",
+      "url": "https://archivaria.ca/index.php/archivaria/article/view/12175",
+      "related_urls": [
+        "https://archivaria.ca/index.php/archivaria/article/download/12175/13184",
+        "https://www.mybestdocs.com/cook-t-pastprologue-ar43fnl.htm",
+        "https://perma.cc/2DS9-Y9LT"
+      ],
+      "inspected_sections": [
+        "Bibliographic metadata only; full-text recovery attempts failed"
+      ],
+      "access_status": "METADATA_ONLY_FULLTEXT_UNAVAILABLE",
+      "evidence_kind": "Historical/theoretical primary paper not substantively received",
+      "claims_supported": [],
+      "claims_limited": "No whole-field historical claim attributed to unreceived text. Reacquisition can deepen archival fonds genealogy; source-specific gap does not erase directly read Jenkinson/Upward/Booms/Samuels originals.",
+      "source_dependence": [
+        "DEP-AR-COOK-LAC"
+      ],
+      "record_path": "research/archives/SOURCE-REGISTER.json"
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-22",
+      "authors": [
+        "Samuel Muller",
+        "Johan A. Feith",
+        "Robert Fruin"
+      ],
+      "title": "Handleiding voor het ordenen en beschrijven van archieven / Manual for the Arrangement and Description of Archives",
+      "date": "1898 Dutch original;1940 Arthur H. Leavitt English translation",
+      "version": "Original/translation bibliographic identification",
+      "url": "https://www.nationalarchives.gov.za/node/3782251",
+      "inspected_sections": [
+        "Authoritative bibliographic metadata; original not received",
+        "Jenkinson1922 direct references establish reception, not original propositions"
+      ],
+      "access_status": "METADATA_ONLY_PRIMARY_TEXT_UNAVAILABLE",
+      "evidence_kind": "Foundational source discovery; historical influence received indirectly through explicit citing original",
+      "claims_supported": [],
+      "claims_limited": "Do not attribute exact propositions/pages to original. No claim of independent reading or full nineteenth-century genealogy. Reacquire original scan/authorized translation for deeper textual comparison.",
+      "source_dependence": [
+        "DEP-AR-HISTORICAL-ARCHIVES"
+      ],
+      "record_path": "research/archives/SOURCE-REGISTER.json"
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-23",
+      "authors": [
+        "Terry Cook"
+      ],
+      "title": "Macroappraisal in Theory and Practice: Origins, Characteristics, and Implementation in Canada,1950–2000",
+      "date": "volume2005; publisher copyright2006",
+      "version": "Archival Science5, pp.101–161",
+      "doi": "10.1007/s10502-005-9010-2",
+      "url": "https://doi.org/10.1007/s10502-005-9010-2",
+      "inspected_sections": [
+        "Primary abstract and official LAC citation; selected indexed excerpts only"
+      ],
+      "access_status": "PRIMARY_ABSTRACT_AND_INSTITUTIONAL_RECEPTION",
+      "evidence_kind": "Primary retrospective theory/practice paper, bounded access",
+      "claims_supported": [
+        "AR-03"
+      ],
+      "claims_limited": "LAC official text supports institutional methodology; exact full Cook argument and full microappraisal treatment not independently received. No controlled gain asserted.",
+      "source_dependence": [
+        "DEP-AR-COOK-LAC"
+      ],
+      "record_path": "research/archives/SOURCE-REGISTER.json"
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-24",
+      "authors": [
+        "International Council on Archives, Expert Group on Archival Description"
+      ],
+      "title": "Records in Contexts—Conceptual Model",
+      "date": "2023-11",
+      "version": "RiC-CM1.0 superseded baseline",
+      "url": "https://www.ica.org/app/uploads/2023/12/RiC-CM-1.0.pdf",
+      "inspected_sections": [
+        "Selected contextual introduction and entity/description passages during edition discovery"
+      ],
+      "access_status": "SELECTED_PRIMARY_SUPERSEDED_STANDARD",
+      "evidence_kind": "Normative conceptual model predecessor",
+      "claims_supported": [
+        "AR-01",
+        "AR-04"
+      ],
+      "claims_limited": "Historical seed version retained. Current claims qualified by SRC-AR-14. Neither silence in an older ICA page nor ontology compatibility establishes current CM version.",
+      "source_dependence": [
+        "DEP-AR-RIC-EGAD"
+      ],
+      "record_path": "research/archives/SOURCE-REGISTER.json"
+    },
+    {
+      "id": "SRC-INT-01",
+      "authors": "Digital Curation Centre",
+      "title": "DCC Curation Lifecycle Model (official explanatory page)",
+      "date_version": "Undated current page; accessed 2026-12-06",
+      "url": "https://www.dcc.ac.uk/node/64613",
+      "doi": null,
+      "inspected_sections": "Explanatory body: creators, archivists, reuse, full lifecycle actions and representation information",
+      "access_status": "FULL_BODY",
+      "access_date": "2026-12-06",
+      "evidence_kind": "PROFESSIONAL_GUIDANCE",
+      "claim_support": "Iterative curation includes description and receiving-community knowledge; reuse can create new records.",
+      "claim_limit": "A planning model does not establish comparative efficacy.",
+      "dependence": [
+        "Higgins 2008/2009; not an independent study"
+      ],
+      "record_path": "research/integration/SOURCES.json"
+    },
+    {
+      "id": "SRC-INT-02",
+      "authors": "Sarah Higgins",
+      "title": "The DCC Curation Lifecycle Model",
+      "date_version": "Spring 2009; TCDL Bulletin 5(1)",
+      "url": "https://bulletin.jcdl.org/Bulletin/v5n1/Higgins/higgins.html",
+      "doi": null,
+      "inspected_sections": "Complete short article body and reference list",
+      "access_status": "FULL_TEXT",
+      "access_date": "2026-12-06",
+      "evidence_kind": "AUTHOR_METHODOLOGICAL_ACCOUNT",
+      "claim_support": "The model is intentionally nonexhaustive and adaptable; author reports uses in planning and education.",
+      "claim_limit": "Examples of use are not controlled effectiveness comparisons; underlying 2008 article not fully recovered by root.",
+      "dependence": [
+        "SRC-INT-01; same DCC model"
+      ],
+      "record_path": "research/integration/SOURCES.json"
+    },
+    {
+      "id": "SRC-INT-03",
+      "authors": "W3C; editors Luc Moreau and Paolo Missier",
+      "title": "PROV-DM: The PROV Data Model",
+      "date_version": "W3C Recommendation 30 April 2013; latest route checked same edition",
+      "url": "https://www.w3.org/TR/2013/REC-prov-dm-20130430/",
+      "doi": null,
+      "inspected_sections": "Abstract; §§1,2.1,2.2; 5.2.1–5.2.4 bounded primary passages",
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "NORMATIVE_AND_INFORMATIVE_SPECIFICATION",
+      "claim_support": "Entity/activity/derivation/responsibility are distinct; bundles can describe provenance of provenance; derivation is not inferred from every usage/generation co-occurrence.",
+      "claim_limit": "No automatic determination of actual influence or truth; report does not claim full PROV conformance.",
+      "dependence": [],
+      "record_path": "research/integration/SOURCES.json"
+    },
+    {
+      "id": "SRC-INT-04",
+      "authors": "W3C; editors James Cheney, Paolo Missier and Luc Moreau; author Tom De Nies",
+      "title": "Constraints of the PROV Data Model",
+      "date_version": "W3C Recommendation 30 April 2013",
+      "url": "https://www.w3.org/TR/2013/REC-prov-constraints-20130430/",
+      "doi": null,
+      "inspected_sections": "Abstract; §§1.2–1.3",
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "NORMATIVE_SPECIFICATION",
+      "claim_support": "PROV validity describes logical consistency of a represented history, with explicit constraint categories.",
+      "claim_limit": "Consistency of representation does not establish that the recorded events occurred or the proposition is externally true. No full algorithm proof read or implemented.",
+      "dependence": [
+        "SRC-INT-03; one standards family"
+      ],
+      "record_path": "research/integration/SOURCES.json"
+    },
+    {
+      "id": "SRC-INT-05",
+      "authors": "Data Citation Synthesis Group; Maryann Martone (editor)",
+      "title": "Joint Declaration of Data Citation Principles",
+      "date_version": "2014 final declaration; web update metadata is not a new scientific edition",
+      "url": "https://force11.org/group/joint-declaration-of-data-citation-principles-final/",
+      "doi": "10.25490/a97f-egyk",
+      "inspected_sections": "Preamble and principles 1–8, especially 5–7",
+      "access_status": "FULL_PRINCIPLES",
+      "access_date": "2026-12-06",
+      "evidence_kind": "NORMATIVE_GUIDANCE",
+      "claim_support": "Identifiers, access/context, persistence and exact subset/version verification are distinct citation duties.",
+      "claim_limit": "Does not provide comprehensive stewardship, optimal curation, truth certification or mandatory implementation.",
+      "dependence": [],
+      "record_path": "research/integration/SOURCES.json"
+    },
+    {
+      "id": "SRC-INT-06",
+      "authors": "Andreas Rauber, Mark A. Parsons and RDA Working Group on Data Citation",
+      "title": "Precise, Actionable Reference to Dynamic Data: Recommendations of the WGDC",
+      "date_version": "Version 2025-04-04T08:30Z; official prepublication eight-page text with DOI/published TBD; accompanying official two-page April 4 flyer",
+      "url": "https://www.rd-alliance.org/wp-content/uploads/2025/04/20250404_0830Z_Dynamic_data_citation.pdf",
+      "doi": null,
+      "inspected_sections": "Eight-page §§I–III selected passages; §V and §VII; entire two-page official flyer at https://www.rd-alliance.org/wp-content/uploads/2025/04/RDA-DC-Recommendations_250404_2p.pdf",
+      "access_status": "SELECTED_PRIMARY_SECTIONS_WITH_EDITION_LIMIT",
+      "access_date": "2026-12-06",
+      "evidence_kind": "NORMATIVE_RECOMMENDATION_DRAFT",
+      "claim_support": "Query plus time plus retained data state is an established reconstruction route; question semantics and deterministic behavior matter; only selected queries need persistence.",
+      "claim_limit": "Final Version 2 identity is separately confirmed (SRC-INT-07), but final PDFs failed retrieval; no final-byte equivalence asserted. Cannot promote its preference against export/log approaches into a universal impossibility or a mandate here.",
+      "dependence": [
+        "SRC-INT-05; explicitly addresses subset of FORCE11 principles",
+        "RDA 2015 recommendation 10.15497/RDA00016; revision not independent empirical replication"
+      ],
+      "record_path": "research/integration/SOURCES.json"
+    },
+    {
+      "id": "SRC-INT-07",
+      "authors": "Andreas Rauber, Mark Parsons, RDA Data Citation WG",
+      "title": "Precise, Actionable Reference to Dynamic Data: Recommendations of the WGDC",
+      "date_version": "Version 2; published 31 July 2025; document date 4 April 2025",
+      "url": "https://zenodo.org/records/16635573",
+      "doi": "10.15497/RDA00132",
+      "inspected_sections": "Official deposited metadata, date, DOI, files and licence; final PDFs inaccessible through browser tool after bounded alternate attempts",
+      "access_status": "PRIMARY_METADATA_ONLY",
+      "access_date": "2026-12-06",
+      "evidence_kind": "EDITION_IDENTITY",
+      "claim_support": "Verifies current deposited Version 2 and supersession route from 2015.",
+      "claim_limit": "Cannot certify final internal wording from metadata; SRC-INT-06 remains an explicitly different received carrier.",
+      "dependence": [
+        "SRC-INT-06; same recommendation development"
+      ],
+      "record_path": "research/integration/SOURCES.json"
+    },
+    {
+      "id": "SRC-INT-08",
+      "authors": "Alan Nash, Luc Segoufin and Victor Vianu",
+      "title": "Views and Queries: Determinacy and Rewriting",
+      "date_version": "July 2010; ACM TODS 35(3), article 21, 41 pp.",
+      "url": "https://dbucsd.github.io/paperpdfs/2010_3.pdf",
+      "doi": "10.1145/1806907.1806913",
+      "inspected_sections": "§1 pp.21:2–21:6: determinacy vs rewriting, exact/sound views, certain answers and related work",
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "FORMAL_RESEARCH",
+      "claim_support": "A view can determine an answer without an effective rewrite in a chosen language; equal-view/equal-answer criterion supplies exact prior art for question-relative preservation.",
+      "claim_limit": "No whole proof reception or claim about the current frontier of decidability; historical open problems are not repeated as current open problems.",
+      "dependence": [],
+      "record_path": "research/integration/SOURCES.json"
+    },
+    {
+      "id": "SRC-INT-09",
+      "authors": "Sayeed Choudhury, Caihong Huang and Carole L. Palmer",
+      "title": "Updating the DCC Curation Lifecycle Model",
+      "date_version": "PDF identifies 2021, IJDC 15(1), 12 pp.; submitted 2019, accepted/presented 2020; marked Conference Pre-print",
+      "url": "https://pdfs.semanticscholar.org/626c/786dfc690e5440ccaaab1888ea0890e28d33.pdf",
+      "doi": "10.2218/ijdc.v15i1.721",
+      "inspected_sections": "Abstract/Introduction pp.1–2, approach outline p.3, recommendations/conclusion pp.8–10 (primary text mirrored; publisher retrieval failed)",
+      "access_status": "SELECTED_PRIMARY_SECTIONS",
+      "access_date": "2026-12-06",
+      "evidence_kind": "METHODOLOGICAL_STUDY_LITERATURE_AND_EXPERT_CONSULTATION",
+      "claim_support": "Criticism and proposed process-oriented, modular and cost-aware changes to object-centric curation; not every curation component applies everywhere.",
+      "claim_limit": "Proposed method, not a controlled demonstration of better engineering decisions; PDF/landing date discrepancies retained.",
+      "dependence": [
+        "SRC-INT-01/02; critical follow-up of same model"
+      ],
+      "record_path": "research/integration/SOURCES.json"
+    },
+    {
+      "id": "SRC-INT-10",
+      "authors": "Wendy M. Duff and Catherine A. Johnson",
+      "title": "Accidentally Found on Purpose: Information-Seeking Behavior of Historians in Archives",
+      "date_version": "1 October 2002; Library Quarterly 72(4),472–496",
+      "url": "https://www.journals.uchicago.edu/doi/abs/10.1086/lq.72.4.40039793",
+      "doi": "10.1086/lq.72.4.40039793",
+      "inspected_sections": "Publisher abstract and bibliographic record; full text behind access wall",
+      "access_status": "PRIMARY_ABSTRACT_ONLY",
+      "access_date": "2026-12-06",
+      "evidence_kind": "QUALITATIVE_EMPIRICAL_ABSTRACT",
+      "claim_support": "Abstract reports ten midcareer historians and multiple information-seeking activities including contextual knowledge building.",
+      "claim_limit": "Methods, coding and detailed observations not received; no effect size, general population inference or agent-transfer claim is based on this source.",
+      "dependence": [],
+      "record_path": "research/integration/SOURCES.json"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-06",
+  "tool": "system1_search_query",
+  "queries": [
+    {
+      "q": "site:research.ibm.com/publications \"Same Query\" \"Different Answer\""
+    },
+    {
+      "q": "site:arxiv.org \"2610.13823\""
+    },
+    {
+      "q": "site:arxiv.org \"Provenance for Aggregate Queries\""
+    },
+    {
+      "q": "site:cs.arizona.edu Snodgrass Ahn \"Temporal Databases\" \"Computer86\""
+    }
+  ],
+  "branch": "access recovery",
+  "purpose": "Verify current variance-study original and missing temporal/aggregate originals; failed discovery is not absence"
+}

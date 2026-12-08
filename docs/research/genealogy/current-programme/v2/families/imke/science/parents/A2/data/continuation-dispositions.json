@@ -1,0 +1,290 @@
+{
+  "schema": "A2-author-continuation-dispositions-2",
+  "metadata": {
+    "date": "2026-12-06",
+    "author_role": "A2 root author integration; continuation contributors are coauthors, not independent reviewers",
+    "subject_id": "IMKE-A2-AUTHOR-20261206-v2",
+    "public_edition_id": "IMKE-A2-PUBLIC-CANDIDATE-20261206-v2",
+    "identity_source": {
+      "reference_type": "HISTORICAL_PRIVATE_MEMBER",
+      "subject_id": "IMKE-A2-AUTHOR-20261206-v2",
+      "member": "FREEZE.json",
+      "json_pointer": null,
+      "availability": "WITHHELD_FROM_THIS_PUBLIC_EDITION",
+      "local_member": false,
+      "public_access_note": "ACCESS-LIMITS.md#prior-subject-and-review-evidence"
+    },
+    "core_digest_source": {
+      "reference_type": "HISTORICAL_PRIVATE_MEMBER",
+      "subject_id": "IMKE-A2-AUTHOR-20261206-v2",
+      "member": "FREEZE.json",
+      "json_pointer": "/core_manifest_sha256",
+      "availability": "WITHHELD_FROM_THIS_PUBLIC_EDITION",
+      "local_member": false,
+      "public_access_note": "ACCESS-LIMITS.md#prior-subject-and-review-evidence"
+    },
+    "public_digest_source": {
+      "reference_type": "HISTORICAL_PRIVATE_MEMBER",
+      "subject_id": "IMKE-A2-AUTHOR-20261206-v2",
+      "member": "FREEZE.json",
+      "json_pointer": "/public_edition/manifest_sha256",
+      "availability": "WITHHELD_FROM_THIS_PUBLIC_EDITION",
+      "local_member": false,
+      "public_access_note": "ACCESS-LIMITS.md#prior-subject-and-review-evidence"
+    }
+  },
+  "predecessor": {
+    "subject_id": "IMKE-A2-AUTHOR-20261206-v1",
+    "core_manifest_sha256": "f46387511b0b546c3c221545f05dad98b0956cd6c6d13f2485814664b2ae799c",
+    "preservation": "Retain frozen predecessor, D review archive and adverse/source-access histories; do not retrospectively overwrite their conclusions or exposure."
+  },
+  "review_state": {
+    "D_first_function_v1": {
+      "state": "COMPLETED_SCOPED_MATERIAL_FINDINGS_CORRECTION_REQUIRED",
+      "terminal_positive_qualification": false,
+      "scope": "Principal and supporting examination at recorded narrative, source, population and semantic-sample limits."
+    },
+    "D_public_v1": {
+      "state": "COMPLETED_BOUNDED_FIDELITY_AND_SOURCE_SAFETY_RECEIVING",
+      "result": "No material scientific loss or tested source-safety blocker in the inspected v1 projection; underlying scientific deficiencies remain.",
+      "exhaustive_assurance": false,
+      "publication_authority": false
+    },
+    "D_affected_first_function_v2": {
+      "state": "PENDING",
+      "same_final_core_required": true
+    },
+    "fresh_adversarial_function_v2": {
+      "state": "PENDING_DISTINCT_FRESH_NONAUTHOR_CONTEXT",
+      "challenge_map_before_prior_reasoning": true,
+      "exposure_must_be_recorded": true,
+      "same_final_core_required": true
+    },
+    "author_checks_are_independent_qualification": false,
+    "S": {
+      "state": "HELD",
+      "condition": "All three complete lineage inputs must satisfy both required scientific functions and receiving; publication execution is not an additional input gate."
+    }
+  },
+  "dispositions": [
+    {
+      "work_id": "A2-W01",
+      "finding_ids": [
+        "D-A2-FCA-01"
+      ],
+      "author_disposition": "ACCEPTED_SUBSTANTIVE_FINITE_DEVELOPMENT_COMPLETE",
+      "result": "Actual incidence-derived basis/evaluator/workload alternatives, seven-question exploration with equally informed unit control, unknown/resume and changed-context update supplied.",
+      "qualification": "D's simultaneous-round failures survive; two of six DG sequential orders work on all sixteen seeds. No universal DG ordering, automatic attribute invention or measured human-cost claim.",
+      "evidence": [
+        "reports/10-FCA-Bases-and-Exploration.md",
+        "experiments/fca_basis/",
+        "data/fca-receiving-contracts.json"
+      ]
+    },
+    {
+      "work_id": "A2-W02",
+      "finding_ids": [
+        "D-A2-02"
+      ],
+      "author_disposition": "ACCEPTED_SOURCE_RECEIVING_AND_CONSTRUCTIVE_REPAIR_COMPLETE",
+      "result": "Stronger published strategy/global comparator/evaluator boundaries received; an actual typed graph admits 2→3→0 under the same rule as complete finite search. Dependency/anchor variants tested.",
+      "qualification": "Old abstract trap preserved. Exact local deltas do not establish global strategy optimum. Unequal published budgets remain. Finite-selector encoding qualifies only an overbroad ILP representability prohibition.",
+      "evidence": [
+        "reports/11-Graph-Repair-Continuation.md",
+        "experiments/graph_repair/"
+      ]
+    },
+    {
+      "work_id": "A2-W03",
+      "finding_ids": [
+        "D-A2-01"
+      ],
+      "author_disposition": "ACCEPTED_ACTUAL_RECEIVING_CONSTRUCTIONS_AND_COMPLETE_POPULATION_AUDIT",
+      "result": "Actual FCA graph predicates, versioned context updates and sound partial conflicts supplied. The complete 1,770-direction population is covered by family arguments, unresolved hypotheses and exceptions with separate reverse judgments; final statuses/counts bind to the integrated audit.",
+      "qualification": "A partial conflict need not preserve complete repair/ranking. Group membership/exceptions and final counts bind to integrated receiving audit; mechanical coverage does not qualify semantics.",
+      "evidence": [
+        "reports/12-Receiving-Operations.md",
+        "data/receiving-audit.json",
+        "experiments/receiving_operations/"
+      ]
+    },
+    {
+      "work_id": "A2-W04",
+      "finding_ids": [
+        "D-A2-03",
+        "D-A2-FCA-01",
+        "D-A2-01",
+        "D-A2-02"
+      ],
+      "author_disposition": "ACCEPTED_FAIR_COMPARATOR_AND_SYNTHESIS_CORRECTION",
+      "result": "Adaptive information gain per cost and exact expected-cost search tie at 2.25 mean/3 worst with original costs and mean 2 under unit costs. Cost-blind adverse result survives; constructive FCA/graph operations enter synthesis.",
+      "qualification": "No incremental exact-optimization benefit, universal ratio optimality, provider/time savings or wider novelty claimed.",
+      "evidence": [
+        "reports/13-Cost-Aware-Query-Control.md",
+        "experiments/query_cost/",
+        "reports/05-Composite-Synthesis.md",
+        "data/novelty-ledger.json"
+      ]
+    },
+    {
+      "work_id": "A2-W05",
+      "finding_ids": [
+        "ALL_AFFECTED_D_A2_FINDINGS"
+      ],
+      "author_disposition": "ROOT_INTEGRATION_FREEZE_AND_FINAL_RECEIPT_BINDING",
+      "result": "Propagate affected mechanisms, relations, source/evidence limits and comparator conclusions through complete science, public candidate, ten documentation dispositions, nine operative intakes and S handoff.",
+      "qualification": "No author self-qualification. Final freeze, public identity and actual check/count outcomes must be bound by root.",
+      "evidence": [
+        {
+          "reference_type": "HISTORICAL_PRIVATE_MEMBER",
+          "subject_id": "IMKE-A2-AUTHOR-20261206-v2",
+          "member": "FREEZE.json",
+          "json_pointer": null,
+          "availability": "WITHHELD_FROM_THIS_PUBLIC_EDITION",
+          "local_member": false,
+          "public_access_note": "ACCESS-LIMITS.md#prior-subject-and-review-evidence"
+        },
+        {
+          "reference_type": "HISTORICAL_PRIVATE_MEMBER",
+          "subject_id": "IMKE-A2-AUTHOR-20261206-v2",
+          "member": "CORE-MANIFEST.json",
+          "json_pointer": null,
+          "availability": "WITHHELD_FROM_THIS_PUBLIC_EDITION",
+          "local_member": false,
+          "public_access_note": "ACCESS-LIMITS.md#prior-subject-and-review-evidence"
+        },
+        {
+          "reference_type": "HISTORICAL_PRIVATE_MEMBER",
+          "subject_id": "IMKE-A2-AUTHOR-20261206-v2",
+          "member": "MANIFEST.json",
+          "json_pointer": null,
+          "availability": "WITHHELD_FROM_THIS_PUBLIC_EDITION",
+          "local_member": false,
+          "public_access_note": "ACCESS-LIMITS.md#prior-subject-and-review-evidence"
+        },
+        {
+          "reference_type": "HISTORICAL_PUBLIC_MEMBER",
+          "subject_id": "IMKE-A2-AUTHOR-20261206-v2",
+          "member": "public-edition/PUBLIC-MANIFEST.json",
+          "json_pointer": null,
+          "availability": "NOT_INCLUDED_IN_THIS_PUBLIC_EDITION",
+          "local_member": false,
+          "public_access_note": "ACCESS-LIMITS.md#prior-subject-and-review-evidence"
+        },
+        "data/continuation-change-map.json"
+      ]
+    }
+  ],
+  "preservation": [
+    "All original five suites and exact finite results at their original scope",
+    "Valid formal theorems and source-specific profiles",
+    "FCA incomplete-context/scaling/RCA boundaries and ontology commitments/query-class limits",
+    "Lens, identity, coevolution, graph-rule, strong-joinability and TGG boundaries",
+    "Diagnosis semantics, resource assumptions, source-access ceilings and research-only frontier status",
+    "Factorization, common actions, direct-table adequacy, joint inconsistency, observation illustration and evidence dependence",
+    "D counterevidence and favorable scoped public projection receiving"
+  ],
+  "optional_work_stopping": {
+    "judgment": "No surviving claim requires a broader campaign; adequate cheap controls and negative economic results are completed scientific findings.",
+    "not_required_now": [
+      "Specific PAC/OMQA route",
+      "General noisy-expert FCA",
+      "Large RCA or arbitrary full TGG study",
+      "GIPS/commercial solver installation or global graph benchmark",
+      "Complete modern diagnosis method replication",
+      "Human usability or general efficiency experiment",
+      "Native implementation"
+    ],
+    "reopen": "A specific stronger scientific claim or materially changed workload requires its evidence."
+  },
+  "root_binding_required": [],
+  "root_binding": {
+    "subject_id": "IMKE-A2-AUTHOR-20261206-v2",
+    "core_identity": {
+      "reference_type": "HISTORICAL_PRIVATE_MEMBER",
+      "subject_id": "IMKE-A2-AUTHOR-20261206-v2",
+      "member": "FREEZE.json",
+      "json_pointer": null,
+      "availability": "WITHHELD_FROM_THIS_PUBLIC_EDITION",
+      "local_member": false,
+      "public_access_note": "ACCESS-LIMITS.md#prior-subject-and-review-evidence"
+    },
+    "public_identity": {
+      "reference_type": "HISTORICAL_PRIVATE_MEMBER",
+      "subject_id": "IMKE-A2-AUTHOR-20261206-v2",
+      "member": "FREEZE.json",
+      "json_pointer": "/public_edition",
+      "availability": "WITHHELD_FROM_THIS_PUBLIC_EDITION",
+      "local_member": false,
+      "public_access_note": "ACCESS-LIMITS.md#prior-subject-and-review-evidence"
+    },
+    "relation_population": "data/receiving-audit.json",
+    "actual_counts": {
+      "sources": 78,
+      "candidates": 84,
+      "properties": 46,
+      "attributes": 58,
+      "predicates": 51,
+      "profiles": 47,
+      "branches": 45,
+      "cases": 41,
+      "open_questions": 35,
+      "historical_relations": 34,
+      "within_discipline_relations": 104,
+      "canonical_population": 46,
+      "eligible_pairs": 885,
+      "directions": 1770,
+      "blocks": 41
+    },
+    "direction_status_counts": {
+      "MATERIAL_RELATION": 899,
+      "UNRESOLVED_AFTER_EXAMINATION": 691,
+      "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE": 180
+    },
+    "checks": {
+      "reference_type": "HISTORICAL_PRIVATE_MEMBER",
+      "subject_id": "IMKE-A2-AUTHOR-20261206-v2",
+      "member": "validation/",
+      "json_pointer": null,
+      "availability": "WITHHELD_FROM_THIS_PUBLIC_EDITION",
+      "local_member": false,
+      "public_access_note": "ACCESS-LIMITS.md#prior-subject-and-review-evidence"
+    },
+    "preservation": {
+      "reference_type": "HISTORICAL_PRIVATE_MEMBER",
+      "subject_id": "IMKE-A2-AUTHOR-20261206-v2",
+      "member": "reviews/PRESERVATION-RECEIPT.json",
+      "json_pointer": null,
+      "availability": "WITHHELD_FROM_THIS_PUBLIC_EDITION",
+      "local_member": false,
+      "public_access_note": "ACCESS-LIMITS.md#prior-subject-and-review-evidence"
+    },
+    "received_D": {
+      "reference_type": "HISTORICAL_PRIVATE_MEMBER",
+      "subject_id": "IMKE-A2-AUTHOR-20261206-v2",
+      "member": "reviews/D-RECEIVING.json",
+      "json_pointer": null,
+      "availability": "WITHHELD_FROM_THIS_PUBLIC_EDITION",
+      "local_member": false,
+      "public_access_note": "ACCESS-LIMITS.md#prior-subject-and-review-evidence"
+    },
+    "review_archive": {
+      "reference_type": "HISTORICAL_PRIVATE_MEMBER",
+      "subject_id": "IMKE-A2-AUTHOR-20261206-v2",
+      "member": "inputs/IMKE-D-Review-Evidence-20261206.zip",
+      "json_pointer": null,
+      "availability": "WITHHELD_FROM_THIS_PUBLIC_EDITION",
+      "local_member": false,
+      "public_access_note": "ACCESS-LIMITS.md#prior-subject-and-review-evidence"
+    }
+  },
+  "historical_scope": "Historical v2 author continuation and its then-current counts/review state. Its private freeze, core/full manifests, validation and review originals are not local public members. Historical reference objects preserve their original subject/member/field identities; no current public status file replaces them. Current public finding dispositions are in data/convergence-dispositions.json; current delivery status is in data/three-delivery-handback.json and REVIEW-STATUS.md.",
+  "current_public_navigation": {
+    "edition_status": "EDITION-STATUS.json",
+    "public_inventory": "PUBLIC-MANIFEST.json",
+    "three_deliveries": "data/three-delivery-handback.json",
+    "review_status": "REVIEW-STATUS.md",
+    "finding_dispositions": "data/convergence-dispositions.json",
+    "historical_access": "ACCESS-LIMITS.md#prior-subject-and-review-evidence"
+  }
+}

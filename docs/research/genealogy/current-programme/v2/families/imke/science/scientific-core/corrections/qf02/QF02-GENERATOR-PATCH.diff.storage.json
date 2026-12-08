@@ -1,0 +1,32 @@
+{
+  "schema": "scientific-text-storage-view/1",
+  "prepared_date": "2026-12-07",
+  "logical_path": "scientific-core/corrections/qf02/QF02-GENERATOR-PATCH.diff",
+  "logical": {
+    "bytes": 5802,
+    "sha256": "edaafb4fdccc738121c2470e84378565344b42b4142fb7836df1745f9fcfa66f",
+    "git_blob_sha1": "5ca64a33072ba156885a2f4306eec223a3e48386"
+  },
+  "payload": {
+    "href": "QF02-GENERATOR-PATCH.diff.gz",
+    "encoding": "gzip",
+    "uncompressed": {
+      "bytes": 5802,
+      "sha256": "edaafb4fdccc738121c2470e84378565344b42b4142fb7836df1745f9fcfa66f",
+      "git_blob_sha1": "5ca64a33072ba156885a2f4306eec223a3e48386"
+    },
+    "bytes": 2730,
+    "sha256": "38801c6cbe8a2e543a8e594d4540e1be428202bf574bfdd97938495017570258",
+    "git_blob_sha1": "b5755bdbb94fd6f3043ac5cd9f1e414593ebe86f"
+  },
+  "restoration_guide": "../../../SCIENTIFIC_DATA.md",
+  "use_boundary": "Reading presentation only. Restore the complete logical tree before applying a patch, executing an instrument, using original schemas, or checking historical byte identities.",
+  "representation": "escaped-line-reading-view",
+  "lines": 62,
+  "proof": "Joining every ordered JSON string and encoding UTF-8 equals the complete logical member, including patch whitespace and line endings.",
+  "reading_view": {
+    "bytes": 7084,
+    "sha256": "4b66110bb90d6055e76a80300c805e331137cea4a828e6d5669fbfcdb30407af",
+    "git_blob_sha1": "8aefe5dfabf4c5fbbf688af9823ef8008cca2f46"
+  }
+}

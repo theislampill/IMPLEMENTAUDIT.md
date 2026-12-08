@@ -1,0 +1,2141 @@
+{
+  "schema": "scientific-json-storage-index/1",
+  "logical_path": "parents/A2/data/relations.json",
+  "logical_schema": "A2-directed-relations-4",
+  "purpose": "Lossless physical storage index. Decompress payload before applying the original scientific schema or identity checks.",
+  "payload": {
+    "href": "relations.json.gz",
+    "bytes": 685050,
+    "sha256": "61cdce2018d76a04bb51aaa711621335e9126b0b1831da5f85d03fdf827135fd",
+    "git_blob_sha1": "fb6ac4595ad9df17c6497a5ff2f0ccc52e31e663",
+    "uncompressed": {
+      "bytes": 9396774,
+      "sha256": "0f675b4fd7c1f781723a2aa69b62abc66b456bb3fb936ddb190a05c70a2d4b44",
+      "git_blob_sha1": "03d70c1c8417bde0b84ece60cf63bfa20e318593"
+    }
+  },
+  "original_metadata": {
+    "schema_version": "A2-directed-relations-4",
+    "assessment_method": "Preserve the accepted v3 population; integrate only twelve separately argued FCA/CMP-02 positions and the independent-move fork-key precision edit. No classifier, symmetry, transitivity or count target supplies a status.",
+    "ports": {
+      "FCA-01": {
+        "output": {
+          "id": "OUT-FCA-01",
+          "type": "ContextConcept",
+          "value": "closed extent/intent, local implication and population scope"
+        },
+        "input": {
+          "id": "IN-FCA-01",
+          "type": "ContextDefinition",
+          "argument": "object/attribute incidence and task distinctions"
+        },
+        "bounded_fca_action_receiving": {
+          "profile": "FORMAL_LEGAL_STEP",
+          "direction_ids": [
+            "CMP-02=>FCA-01",
+            "FCA-01=>CMP-02"
+          ],
+          "audit": "data/fca-action-receiving-audit.json"
+        }
+      },
+      "FCA-02": {
+        "output": {
+          "id": "OUT-FCA-02",
+          "type": "ExplorationResponse",
+          "value": "Versioned implication basis, certified evaluator and its actual closure answers; scoped accepted implications, actual counterexamples or unresolved exploration questions in the fixed supplied attribute language."
+        },
+        "input": {
+          "id": "IN-FCA-02",
+          "type": "ExplorationQuestion",
+          "argument": "fixed vocabulary/universe, valid background, example context, requested theory/query output, scoped oracle and basis/evaluator/workload"
+        },
+        "bounded_fca_action_receiving": {
+          "profile": "FORMAL_LEGAL_STEP",
+          "direction_ids": [
+            "CMP-02=>FCA-02",
+            "FCA-02=>CMP-02"
+          ],
+          "audit": "data/fca-action-receiving-audit.json"
+        }
+      },
+      "FCA-03": {
+        "output": {
+          "id": "OUT-FCA-03",
+          "type": "CompletionEnvelope",
+          "value": "admissible completions and possible/necessary result"
+        },
+        "input": {
+          "id": "IN-FCA-03",
+          "type": "PartialContext",
+          "argument": "known/unknown incidence and completion constraints"
+        },
+        "bounded_fca_action_receiving": {
+          "profile": "FORMAL_LEGAL_STEP",
+          "direction_ids": [
+            "CMP-02=>FCA-03",
+            "FCA-03=>CMP-02"
+          ],
+          "audit": "data/fca-action-receiving-audit.json"
+        }
+      },
+      "FCA-04": {
+        "output": {
+          "id": "OUT-FCA-04",
+          "type": "ScaleContract",
+          "value": "retained/collapsed distinctions and grade interpretation"
+        },
+        "input": {
+          "id": "IN-FCA-04",
+          "type": "ScalingTask",
+          "argument": "source/target attribute meanings and protected question"
+        },
+        "bounded_fca_action_receiving": {
+          "profile": "FORMAL_LEGAL_STEP",
+          "direction_ids": [
+            "CMP-02=>FCA-04",
+            "FCA-04=>CMP-02"
+          ],
+          "audit": "data/fca-action-receiving-audit.json"
+        }
+      },
+      "FCA-05": {
+        "output": {
+          "id": "OUT-FCA-05",
+          "type": "SelectedConceptView",
+          "value": "protected distinctions, selected queries and omitted-case ledger"
+        },
+        "input": {
+          "id": "IN-FCA-05",
+          "type": "SelectionObjective",
+          "argument": "task-required concepts/questions and selection cost"
+        },
+        "bounded_fca_action_receiving": {
+          "profile": "FORMAL_LEGAL_STEP",
+          "direction_ids": [
+            "CMP-02=>FCA-05",
+            "FCA-05=>CMP-02"
+          ],
+          "audit": "data/fca-action-receiving-audit.json"
+        }
+      },
+      "FCA-06": {
+        "output": {
+          "id": "OUT-FCA-06",
+          "type": "RelationalContext",
+          "value": "relation-defined attributes and convergence/interpretation limits"
+        },
+        "input": {
+          "id": "IN-FCA-06",
+          "type": "RelationalConstruction",
+          "argument": "relation identities, scaling semantics, iteration and retained-history policy"
+        },
+        "bounded_fca_action_receiving": {
+          "profile": "FORMAL_LEGAL_STEP",
+          "direction_ids": [
+            "CMP-02=>FCA-06",
+            "FCA-06=>CMP-02"
+          ],
+          "audit": "data/fca-action-receiving-audit.json"
+        }
+      },
+      "ONT-01": {
+        "output": {
+          "id": "OUT-ONT-01",
+          "type": "CommitmentContract",
+          "value": "categories, identity commitments and excluded interpretations"
+        },
+        "input": {
+          "id": "IN-ONT-01",
+          "type": "ConceptualizationTask",
+          "argument": "intended distinctions, identity and domain examples"
+        }
+      },
+      "ONT-02": {
+        "output": {
+          "id": "OUT-ONT-02",
+          "type": "LogicalAssessment",
+          "value": "entailment/validation/unknown outcome with logic and identity scope"
+        },
+        "input": {
+          "id": "IN-ONT-02",
+          "type": "LogicalProblem",
+          "argument": "axioms/data, query, interpretation and evidence class"
+        }
+      },
+      "ONT-03": {
+        "output": {
+          "id": "OUT-ONT-03",
+          "type": "CompetencyContract",
+          "value": "positive, negative and unknown expected question outcomes"
+        },
+        "input": {
+          "id": "IN-ONT-03",
+          "type": "CompetencyTask",
+          "argument": "scenario, necessary distinctions and justified expected answers"
+        }
+      },
+      "ONT-04": {
+        "output": {
+          "id": "OUT-ONT-04",
+          "type": "AlignmentContract",
+          "value": "directed equivalence/inclusion/translation and declared loss"
+        },
+        "input": {
+          "id": "IN-ONT-04",
+          "type": "AlignmentProblem",
+          "argument": "paired meanings, identity map and questions to preserve"
+        }
+      },
+      "ONT-05": {
+        "output": {
+          "id": "OUT-ONT-05",
+          "type": "ModuleContract",
+          "value": "protected signature/query class and scoped retained consequences"
+        },
+        "input": {
+          "id": "IN-ONT-05",
+          "type": "ModuleRequest",
+          "argument": "signature, logical query class and consistency assumptions"
+        }
+      },
+      "ONT-06": {
+        "output": {
+          "id": "OUT-ONT-06",
+          "type": "EvolutionContract",
+          "value": "changed/preserved observable requirements and affected dependencies"
+        },
+        "input": {
+          "id": "IN-ONT-06",
+          "type": "OntologyChange",
+          "argument": "old/new commitments, desired consequence changes and consumers"
+        }
+      },
+      "ONT-07": {
+        "output": {
+          "id": "OUT-ONT-07",
+          "type": "LearnedOntologyProposal",
+          "value": "candidate terms/relations with source and correction uncertainty"
+        },
+        "input": {
+          "id": "IN-ONT-07",
+          "type": "LearningAssessment",
+          "argument": "task examples, reference meaning, proposal validation and total burden"
+        }
+      },
+      "MDE-01": {
+        "output": {
+          "id": "OUT-MDE-01",
+          "type": "PurposeContract",
+          "value": "question class and preserved/collapsed/unknown distinctions"
+        },
+        "input": {
+          "id": "IN-MDE-01",
+          "type": "ModelPurpose",
+          "argument": "intended query, admissible population and observation map"
+        }
+      },
+      "MDE-02": {
+        "output": {
+          "id": "OUT-MDE-02",
+          "type": "TransformContract",
+          "value": "directed preservation/refinement relation and mapped observations"
+        },
+        "input": {
+          "id": "IN-MDE-02",
+          "type": "TransformationTask",
+          "argument": "source/target semantics and required observation relation"
+        }
+      },
+      "MDE-03": {
+        "output": {
+          "id": "OUT-MDE-03",
+          "type": "ViewUpdateContract",
+          "value": "identity, complement, consistency relation and update policy"
+        },
+        "input": {
+          "id": "IN-MDE-03",
+          "type": "SynchronizationTask",
+          "argument": "source/view domains, identity and permitted update relation"
+        }
+      },
+      "MDE-04": {
+        "output": {
+          "id": "OUT-MDE-04",
+          "type": "MigrationContract",
+          "value": "affected dependencies, preserved observables and migration options"
+        },
+        "input": {
+          "id": "IN-MDE-04",
+          "type": "EvolutionTask",
+          "argument": "changed meanings/artifacts and relevant consumers"
+        }
+      },
+      "MDE-05": {
+        "output": {
+          "id": "OUT-MDE-05",
+          "type": "AlternativeSet",
+          "value": "candidate designs and explicit task/constraint tradeoffs"
+        },
+        "input": {
+          "id": "IN-MDE-05",
+          "type": "ConstructionTask",
+          "argument": "admissible choices, constraints and objective"
+        }
+      },
+      "MDE-06": {
+        "output": {
+          "id": "OUT-MDE-06",
+          "type": "LifecycleAssessment",
+          "value": "task-controlled benefit/cost dimensions and cheaper comparator"
+        },
+        "input": {
+          "id": "IN-MDE-06",
+          "type": "EfficacyComparison",
+          "argument": "equal information/task, observed outcomes and total burden"
+        }
+      },
+      "MDE-07": {
+        "output": {
+          "id": "OUT-MDE-07",
+          "type": "ValidationReceipt",
+          "value": "bounded construct/trace coverage and counterexamples"
+        },
+        "input": {
+          "id": "IN-MDE-07",
+          "type": "ValidationTask",
+          "argument": "implementation, semantic oracle and covered observations"
+        }
+      },
+      "GTS-01": {
+        "output": {
+          "id": "OUT-GTS-01",
+          "type": "RuleApplicationProfile",
+          "value": "graph/category, match, deletion and condition applicability"
+        },
+        "input": {
+          "id": "IN-GTS-01",
+          "type": "RewriteInput",
+          "argument": "typed structure, rules, attributes and matches"
+        }
+      },
+      "GTS-02": {
+        "output": {
+          "id": "OUT-GTS-02",
+          "type": "InterferenceWitness",
+          "value": "read/write/guard conflicts or scoped residual independence"
+        },
+        "input": {
+          "id": "IN-GTS-02",
+          "type": "ConcurrencyProblem",
+          "argument": "rule matches, attributes, forbidden contexts and result equivalence"
+        }
+      },
+      "GTS-03": {
+        "output": {
+          "id": "OUT-GTS-03",
+          "type": "JoinCertificate",
+          "value": "strong-joinability or inconclusive result with persistent identities"
+        },
+        "input": {
+          "id": "IN-GTS-03",
+          "type": "CriticalPairProblem",
+          "argument": "rules/matching, relevant domain and exact joinability condition"
+        }
+      },
+      "GTS-04": {
+        "output": {
+          "id": "OUT-GTS-04",
+          "type": "ReductionCertificate",
+          "value": "domain/closure/termination/confluence result and its limits"
+        },
+        "input": {
+          "id": "IN-GTS-04",
+          "type": "ConvergenceProblem",
+          "argument": "admissible D, relation, observation/equivalence and progress criterion"
+        }
+      },
+      "GTS-05": {
+        "output": {
+          "id": "OUT-GTS-05",
+          "type": "ConstraintRule",
+          "value": "candidate preconditions/rules preserving or guaranteeing constraints"
+        },
+        "input": {
+          "id": "IN-GTS-05",
+          "type": "ConstrainedChange",
+          "argument": "hard constraint, application profile and required progress"
+        }
+      },
+      "GTS-06": {
+        "output": {
+          "id": "OUT-GTS-06",
+          "type": "RepairScore",
+          "value": "exact scoped local deltas, specified strategy path and endpoint, with optimum certificate only from complete coverage or an applicable solver proof"
+        },
+        "input": {
+          "id": "IN-GTS-06",
+          "type": "RepairChoice",
+          "argument": "hard constraints, soft metric, candidate moves and search strategy"
+        }
+      },
+      "GTS-07": {
+        "output": {
+          "id": "OUT-GTS-07",
+          "type": "TripleCorrespondence",
+          "value": "typed source/correspondence/target and scoped synchronization laws"
+        },
+        "input": {
+          "id": "IN-GTS-07",
+          "type": "TGGTask",
+          "argument": "source/target identities, shared/exclusive information, rules and policy"
+        }
+      },
+      "DIA-P01": {
+        "output": {
+          "id": "OUT-DIA-P01",
+          "type": "DiagnosticProblemScope",
+          "value": "versioned hypotheses and unrepresented possibilities"
+        },
+        "input": {
+          "id": "IN-DIA-P01",
+          "type": "DiagnosisInterpretation",
+          "argument": "model, fault vocabulary, observations and inference contract"
+        }
+      },
+      "DIA-P02": {
+        "output": {
+          "id": "OUT-DIA-P02",
+          "type": "FaultSemantics",
+          "value": "consistency/abduction and weak/strong/mode admission criterion"
+        },
+        "input": {
+          "id": "IN-DIA-P02",
+          "type": "ExplanationProblem",
+          "argument": "SD, observation and normal/abnormal behavior meanings"
+        }
+      },
+      "DIA-P03": {
+        "output": {
+          "id": "OUT-DIA-P03",
+          "type": "ConflictExplanation",
+          "value": "conflicts and qualified minimal hitting-set diagnoses"
+        },
+        "input": {
+          "id": "IN-DIA-P03",
+          "type": "EnumerationProblem",
+          "argument": "component identities, conflict family and requested minimality"
+        }
+      },
+      "DIA-P04": {
+        "output": {
+          "id": "OUT-DIA-P04",
+          "type": "RankingContract",
+          "value": "cardinality/posterior/loss objective and normalization population"
+        },
+        "input": {
+          "id": "IN-DIA-P04",
+          "type": "PreferenceProblem",
+          "argument": "candidate hypotheses, priors/likelihoods and decision objective"
+        }
+      },
+      "DIA-P05": {
+        "output": {
+          "id": "OUT-DIA-P05",
+          "type": "ObservationEnvelope",
+          "value": "uncertainty, model-error alternatives and evidence dependence"
+        },
+        "input": {
+          "id": "IN-DIA-P05",
+          "type": "EvidenceProblem",
+          "argument": "model versus measurement assumptions, source/time/error semantics"
+        }
+      },
+      "DIA-P06": {
+        "output": {
+          "id": "OUT-DIA-P06",
+          "type": "QueryPartition",
+          "value": "answer-specific candidate partition and oracle/coverage scope"
+        },
+        "input": {
+          "id": "IN-DIA-P06",
+          "type": "InquiryProblem",
+          "argument": "live candidates, query meanings, oracle and no-prediction cases"
+        }
+      },
+      "DIA-P07": {
+        "output": {
+          "id": "OUT-DIA-P07",
+          "type": "DecisionInquiryContract",
+          "value": "required action/question, stopping rule and total query burden"
+        },
+        "input": {
+          "id": "IN-DIA-P07",
+          "type": "InquiryObjective",
+          "argument": "decision loss, information need, available questions and costs"
+        }
+      },
+      "DIA-P08": {
+        "output": {
+          "id": "OUT-DIA-P08",
+          "type": "SearchReceipt",
+          "value": "requested output population, partial/complete status and cache/resource scope"
+        },
+        "input": {
+          "id": "IN-DIA-P08",
+          "type": "ResourceCompletenessTask",
+          "argument": "algorithm, input/output population, caches, reasoner and resource limits"
+        }
+      },
+      "DIA-P09": {
+        "output": {
+          "id": "OUT-DIA-P09",
+          "type": "TemporalFaultContract",
+          "value": "persistent condition, event manifestation and observation time"
+        },
+        "input": {
+          "id": "IN-DIA-P09",
+          "type": "TemporalDiagnosis",
+          "argument": "activation/mode assumptions and time-indexed observations"
+        }
+      },
+      "DIA-P10": {
+        "output": {
+          "id": "OUT-DIA-P10",
+          "type": "RepairProposal",
+          "value": "candidate corrective moves and intended-outcome questions"
+        },
+        "input": {
+          "id": "IN-DIA-P10",
+          "type": "RepairAssessment",
+          "argument": "diagnoses, action menu, formal changes and external effect evidence"
+        }
+      },
+      "DIA-P11": {
+        "output": {
+          "id": "OUT-DIA-P11",
+          "type": "ApproximateComponentRank",
+          "value": "component scores with unresolved estimator/calibration guarantees"
+        },
+        "input": {
+          "id": "IN-DIA-P11",
+          "type": "ComponentRankingTask",
+          "argument": "conflicts, probabilistic profile and requested ranking fidelity"
+        }
+      },
+      "DIA-P12": {
+        "output": {
+          "id": "OUT-DIA-P12",
+          "type": "VirtualSuspectAnalysis",
+          "value": "model-derived exclusions and separate traversal status"
+        },
+        "input": {
+          "id": "IN-DIA-P12",
+          "type": "PseudoNormalTask",
+          "argument": "normal-looking cases, fault/activation model, key nodes and worklist"
+        },
+        "scientific_output_branches": [
+          {
+            "branch": "ADVERSE_NORMALITY_BOUNDARY_WITNESS",
+            "case": "DIA-CASE-STRONG-0",
+            "output": "The accepted healthy/AB collision under final-output agreement, already cited as contrary evidence in this property.",
+            "receiving": "The exact collision supplies a CMP-01 carrier/view/question test and a separate reverse exclusion-boundary check.",
+            "not_established": "No DKIPNO suspect-set output, activation/key-node semantics, pruning algorithm, traversal completeness or resource bound."
+          }
+        ]
+      },
+      "DIA-P13": {
+        "output": {
+          "id": "OUT-DIA-P13",
+          "type": "LearnedDiagnosticView",
+          "value": "learned observation mapping and context-qualified cached/new result"
+        },
+        "input": {
+          "id": "IN-DIA-P13",
+          "type": "RepresentationReuseTask",
+          "argument": "data generator, diagnostic context, held-out task and cache key/invalidation"
+        }
+      },
+      "CMP-01": {
+        "output": {
+          "id": "OUT-CMP-01",
+          "type": "QuestionFactorization",
+          "value": "fiber constancy and explicit lost distinctions"
+        },
+        "input": {
+          "id": "IN-CMP-01",
+          "type": "ReducedAnswerTask",
+          "argument": "nonempty H, representation π and required question q"
+        },
+        "receiving_branches": {
+          "diagnosis": "Weak H={A,B,AB} versus strong H={A,B} changes the is_both result under the same alarm. The separate reverse tests admission membership on the full four-state carrier. Exact-identification q is received from the existing query task.",
+          "graph": "Receive actual rule source/result pairs, fork endpoints, closure counterexamples, hard-valid states, score values and the exact typed-triple projections. Keep the two finite graph carriers separate.",
+          "context_and_model": "Receive the certified closure outputs, compatible completions, explicit scale/ontology meanings, finite relation attribute, lawful view, migration decoder, generated candidates and declared output/cost objectives.",
+          "changed_context_construction": "Old closure C_K1(X) loses the changed closure question. For the supplied added row r, (C_K1(X),[X subset r]) suffices via d(B,t)=B intersect r if t else B.",
+          "limits": "No ontology-evolution transaction or learned-proposal interpretation is invented. Particular TGG functionality, whole-system coverage, source-algorithm internals, external adequacy and net benefit remain independent."
+        }
+      },
+      "CMP-02": {
+        "output": {
+          "id": "OUT-CMP-02",
+          "type": "CommonActionSet",
+          "value": "intersection over nonempty modeled candidates"
+        },
+        "input": {
+          "id": "IN-CMP-02",
+          "type": "CommonDecisionTask",
+          "argument": "live candidate denominator and acceptable action menu"
+        },
+        "receiving_branches": {
+          "strong_diagnosis": "The admitted A/B population and supplied menus yield {pause}; forbidding pause yields an empty intersection.",
+          "weak_diagnosis": {
+            "H": [
+              "A_failed",
+              "B_failed",
+              "both_failed"
+            ],
+            "status": "INCOMPLETE",
+            "missing_menu": "Safe(both_failed)",
+            "common_actions": null,
+            "rule": "Do not drop AB, infer its menu, or call the missing value an empty set."
+          },
+          "minimal_output": "A complete minimal answer class {A,B} supports only that class-specific common-action claim, not a claim over all compatible weak hypotheses.",
+          "graph_profile": "FORMAL_LEGAL_STEP: the existing hard-valid ground application relation supplies complete menus. {XX,XY} admits common move(a,X,Y); equal-score {XY,YX} has no common immediate ground step but separate steps join at YY.",
+          "graph_reverse": "The actual selected move supplies application, residual/commutation, join-leg, domain-closure and score arguments. On XX/XY its score deltas are +1/-3 and both successors leave the selected Host_a_X domain.",
+          "limits": "Modeled formal legality is not physical safety, an authorized intervention, uniform improvement, optimality or a source of the missing fault menu."
+        },
+        "bounded_fca_action_receiving": {
+          "profile": "FORMAL_LEGAL_STEP",
+          "direction_ids": [
+            "CMP-02=>FCA-01",
+            "CMP-02=>FCA-02",
+            "CMP-02=>FCA-03",
+            "CMP-02=>FCA-04",
+            "CMP-02=>FCA-05",
+            "CMP-02=>FCA-06",
+            "FCA-01=>CMP-02",
+            "FCA-02=>CMP-02",
+            "FCA-03=>CMP-02",
+            "FCA-04=>CMP-02",
+            "FCA-05=>CMP-02",
+            "FCA-06=>CMP-02"
+          ],
+          "audit": "data/fca-action-receiving-audit.json"
+        }
+      },
+      "CMP-03": {
+        "output": {
+          "id": "OUT-CMP-03",
+          "type": "SufficientConfiguration",
+          "value": "same-information alternative and necessity counterexample"
+        },
+        "input": {
+          "id": "IN-CMP-03",
+          "type": "ProportionalityTask",
+          "argument": "required output, comparable information and alternative machinery"
+        }
+      },
+      "CMP-04": {
+        "output": {
+          "id": "OUT-CMP-04",
+          "type": "JointWitness",
+          "value": "common assignment or bounded contradiction"
+        },
+        "input": {
+          "id": "IN-CMP-04",
+          "type": "CompositionTask",
+          "argument": "same variables/meanings and all selected requirements"
+        }
+      },
+      "CMP-05": {
+        "output": {
+          "id": "OUT-CMP-05",
+          "type": "EvidenceDependence",
+          "value": "shared premise identities and unconfirmed observations"
+        },
+        "input": {
+          "id": "IN-CMP-05",
+          "type": "ConfirmationClaim",
+          "argument": "source/derivation links and claimed added evidence"
+        }
+      },
+      "CMP-06": {
+        "output": {
+          "id": "OUT-CMP-06",
+          "type": "RefinementLoop",
+          "value": "candidate distinction, typed question and bounded revision trace"
+        },
+        "input": {
+          "id": "IN-CMP-06",
+          "type": "RefinementTask",
+          "argument": "context/commitment/hypotheses, reliable response and equal-information comparison"
+        },
+        "receiving_branches": {
+          "admission_question_dependency": "is_both splits weak H into AB versus A/B and is constant false on the nonempty strong H; it adds no separation there.",
+          "actual_reverse_response": "The existing modeled is_A=true answer is interpreted on the same Boolean identities and restricts both received domains to A_failed. No physical answer or new fault law is invented.",
+          "context_refinement": "The already established row-addition rule gives a sufficient old-closure-plus-membership-bit decoder for the received changed closure question.",
+          "limit": "These concrete partial operations do not establish a complete feedback-loop benefit, new attribute semantics, automatic ontology evolution or general cache minimality."
+        }
+      }
+    },
+    "author_reassessments": [
+      {
+        "source": "FCA-01",
+        "target": "ONT-05",
+        "before": "N",
+        "after": "C",
+        "reason": "Context concepts, protected distinctions or selected questions can supply a module/alignment/query input. The logical preservation proof remains independent."
+      },
+      {
+        "source": "FCA-02",
+        "target": "ONT-05",
+        "before": "N",
+        "after": "Q",
+        "reason": "Context concepts, protected distinctions or selected questions can supply a module/alignment/query input. The logical preservation proof remains independent."
+      },
+      {
+        "source": "FCA-05",
+        "target": "ONT-02",
+        "before": "N",
+        "after": "Q",
+        "reason": "Context concepts, protected distinctions or selected questions can supply a module/alignment/query input. The logical preservation proof remains independent."
+      },
+      {
+        "source": "FCA-05",
+        "target": "ONT-04",
+        "before": "N",
+        "after": "C",
+        "reason": "Context concepts, protected distinctions or selected questions can supply a module/alignment/query input. The logical preservation proof remains independent."
+      },
+      {
+        "source": "FCA-05",
+        "target": "ONT-05",
+        "before": "N",
+        "after": "C",
+        "reason": "Context concepts, protected distinctions or selected questions can supply a module/alignment/query input. The logical preservation proof remains independent."
+      },
+      {
+        "source": "ONT-02",
+        "target": "FCA-05",
+        "before": "N",
+        "after": "S",
+        "reason": "A protected query/meaning contract constrains selected or relational attributes; its exact interpretation and oracle remain independently required."
+      },
+      {
+        "source": "ONT-03",
+        "target": "FCA-03",
+        "before": "N",
+        "after": "Q",
+        "reason": "A protected query/meaning contract constrains selected or relational attributes; its exact interpretation and oracle remain independently required."
+      },
+      {
+        "source": "ONT-04",
+        "target": "FCA-05",
+        "before": "N",
+        "after": "S",
+        "reason": "A protected query/meaning contract constrains selected or relational attributes; its exact interpretation and oracle remain independently required."
+      },
+      {
+        "source": "ONT-05",
+        "target": "FCA-06",
+        "before": "N",
+        "after": "S",
+        "reason": "A protected query/meaning contract constrains selected or relational attributes; its exact interpretation and oracle remain independently required."
+      },
+      {
+        "source": "FCA-01",
+        "target": "MDE-03",
+        "before": "N",
+        "after": "C",
+        "reason": "Selected features and relation identities can define a view or its retained complement; no lens law or transformation correctness is inferred."
+      },
+      {
+        "source": "FCA-05",
+        "target": "MDE-02",
+        "before": "N",
+        "after": "S",
+        "reason": "Selected features and relation identities can define a view or its retained complement; no lens law or transformation correctness is inferred."
+      },
+      {
+        "source": "FCA-05",
+        "target": "MDE-03",
+        "before": "N",
+        "after": "C",
+        "reason": "Selected features and relation identities can define a view or its retained complement; no lens law or transformation correctness is inferred."
+      },
+      {
+        "source": "FCA-06",
+        "target": "MDE-03",
+        "before": "N",
+        "after": "I",
+        "reason": "Selected features and relation identities can define a view or its retained complement; no lens law or transformation correctness is inferred."
+      },
+      {
+        "source": "MDE-03",
+        "target": "FCA-02",
+        "before": "N",
+        "after": "I",
+        "reason": "In the explicitly versioned context-view configuration, update identity/complement supplies consistent case/attribute bookkeeping; it supplies neither oracle truth nor RCA convergence."
+      },
+      {
+        "source": "MDE-03",
+        "target": "FCA-03",
+        "before": "N",
+        "after": "I",
+        "reason": "In the explicitly versioned context-view configuration, update identity/complement supplies consistent case/attribute bookkeeping; it supplies neither oracle truth nor RCA convergence."
+      },
+      {
+        "source": "MDE-03",
+        "target": "FCA-05",
+        "before": "N",
+        "after": "S",
+        "reason": "In the explicitly versioned context-view configuration, update identity/complement supplies consistent case/attribute bookkeeping; it supplies neither oracle truth nor RCA convergence."
+      },
+      {
+        "source": "MDE-03",
+        "target": "FCA-06",
+        "before": "N",
+        "after": "I",
+        "reason": "In the explicitly versioned context-view configuration, update identity/complement supplies consistent case/attribute bookkeeping; it supplies neither oracle truth nor RCA convergence."
+      },
+      {
+        "source": "FCA-01",
+        "target": "GTS-03",
+        "before": "N",
+        "after": "C",
+        "reason": "A graph-interpreted attribute/context supplies candidate rule/domain constraints, protected observations or cases. It does not provide joinability, closure or termination; those remain graph-profile obligations."
+      },
+      {
+        "source": "FCA-01",
+        "target": "GTS-04",
+        "before": "N",
+        "after": "S",
+        "reason": "A graph-interpreted attribute/context supplies candidate rule/domain constraints, protected observations or cases. It does not provide joinability, closure or termination; those remain graph-profile obligations."
+      },
+      {
+        "source": "FCA-02",
+        "target": "GTS-03",
+        "before": "N",
+        "after": "Q",
+        "reason": "A graph-interpreted attribute/context supplies candidate rule/domain constraints, protected observations or cases. It does not provide joinability, closure or termination; those remain graph-profile obligations."
+      },
+      {
+        "source": "FCA-02",
+        "target": "GTS-04",
+        "before": "N",
+        "after": "Q",
+        "reason": "A graph-interpreted attribute/context supplies candidate rule/domain constraints, protected observations or cases. It does not provide joinability, closure or termination; those remain graph-profile obligations."
+      },
+      {
+        "source": "FCA-03",
+        "target": "GTS-03",
+        "before": "N",
+        "after": "U",
+        "reason": "A graph-interpreted attribute/context supplies candidate rule/domain constraints, protected observations or cases. It does not provide joinability, closure or termination; those remain graph-profile obligations."
+      },
+      {
+        "source": "FCA-03",
+        "target": "GTS-04",
+        "before": "N",
+        "after": "U",
+        "reason": "A graph-interpreted attribute/context supplies candidate rule/domain constraints, protected observations or cases. It does not provide joinability, closure or termination; those remain graph-profile obligations."
+      },
+      {
+        "source": "FCA-04",
+        "target": "GTS-03",
+        "before": "N",
+        "after": "S",
+        "reason": "A graph-interpreted attribute/context supplies candidate rule/domain constraints, protected observations or cases. It does not provide joinability, closure or termination; those remain graph-profile obligations."
+      },
+      {
+        "source": "FCA-04",
+        "target": "GTS-04",
+        "before": "N",
+        "after": "S",
+        "reason": "A graph-interpreted attribute/context supplies candidate rule/domain constraints, protected observations or cases. It does not provide joinability, closure or termination; those remain graph-profile obligations."
+      },
+      {
+        "source": "FCA-05",
+        "target": "GTS-02",
+        "before": "N",
+        "after": "C",
+        "reason": "A graph-interpreted attribute/context supplies candidate rule/domain constraints, protected observations or cases. It does not provide joinability, closure or termination; those remain graph-profile obligations."
+      },
+      {
+        "source": "FCA-05",
+        "target": "GTS-03",
+        "before": "N",
+        "after": "S",
+        "reason": "A graph-interpreted attribute/context supplies candidate rule/domain constraints, protected observations or cases. It does not provide joinability, closure or termination; those remain graph-profile obligations."
+      },
+      {
+        "source": "FCA-05",
+        "target": "GTS-04",
+        "before": "N",
+        "after": "S",
+        "reason": "A graph-interpreted attribute/context supplies candidate rule/domain constraints, protected observations or cases. It does not provide joinability, closure or termination; those remain graph-profile obligations."
+      },
+      {
+        "source": "FCA-05",
+        "target": "GTS-07",
+        "before": "N",
+        "after": "C",
+        "reason": "A graph-interpreted attribute/context supplies candidate rule/domain constraints, protected observations or cases. It does not provide joinability, closure or termination; those remain graph-profile obligations."
+      },
+      {
+        "source": "FCA-01",
+        "target": "DIA-P04",
+        "before": "N",
+        "after": "C",
+        "reason": "A declared hypothesis/symptom context can constrain candidate/evidence selection or ranking inputs; probability and temporal assumptions are still independently required."
+      },
+      {
+        "source": "FCA-02",
+        "target": "DIA-P04",
+        "before": "N",
+        "after": "Q",
+        "reason": "A declared hypothesis/symptom context can constrain candidate/evidence selection or ranking inputs; probability and temporal assumptions are still independently required."
+      },
+      {
+        "source": "FCA-05",
+        "target": "DIA-P05",
+        "before": "N",
+        "after": "C",
+        "reason": "A declared hypothesis/symptom context can constrain candidate/evidence selection or ranking inputs; probability and temporal assumptions are still independently required."
+      },
+      {
+        "source": "FCA-05",
+        "target": "DIA-P09",
+        "before": "N",
+        "after": "S",
+        "reason": "A declared hypothesis/symptom context can constrain candidate/evidence selection or ranking inputs; probability and temporal assumptions are still independently required."
+      },
+      {
+        "source": "FCA-06",
+        "target": "DIA-P04",
+        "before": "N",
+        "after": "C",
+        "reason": "A declared hypothesis/symptom context can constrain candidate/evidence selection or ranking inputs; probability and temporal assumptions are still independently required."
+      },
+      {
+        "source": "DIA-P04",
+        "target": "FCA-01",
+        "before": "N",
+        "after": "C",
+        "reason": "The required ranking question determines useful distinctions and prevents confusing probability with closure/completion or grades; it does not calibrate an FCA statistic."
+      },
+      {
+        "source": "DIA-P04",
+        "target": "FCA-02",
+        "before": "N",
+        "after": "Q",
+        "reason": "The required ranking question determines useful distinctions and prevents confusing probability with closure/completion or grades; it does not calibrate an FCA statistic."
+      },
+      {
+        "source": "DIA-P04",
+        "target": "FCA-03",
+        "before": "N",
+        "after": "S",
+        "reason": "The required ranking question determines useful distinctions and prevents confusing probability with closure/completion or grades; it does not calibrate an FCA statistic."
+      },
+      {
+        "source": "DIA-P04",
+        "target": "FCA-04",
+        "before": "N",
+        "after": "S",
+        "reason": "The required ranking question determines useful distinctions and prevents confusing probability with closure/completion or grades; it does not calibrate an FCA statistic."
+      },
+      {
+        "source": "DIA-P08",
+        "target": "FCA-01",
+        "before": "N",
+        "after": "U",
+        "reason": "P08 exports partial/complete status and cache/output scope, not only an asymptotic theorem. A target consuming a generated diagnosis population must retain that denominator and its changes."
+      },
+      {
+        "source": "DIA-P08",
+        "target": "FCA-02",
+        "before": "N",
+        "after": "U",
+        "reason": "P08 exports partial/complete status and cache/output scope, not only an asymptotic theorem. A target consuming a generated diagnosis population must retain that denominator and its changes."
+      },
+      {
+        "source": "DIA-P08",
+        "target": "FCA-03",
+        "before": "N",
+        "after": "U",
+        "reason": "P08 exports partial/complete status and cache/output scope, not only an asymptotic theorem. A target consuming a generated diagnosis population must retain that denominator and its changes."
+      },
+      {
+        "source": "DIA-P08",
+        "target": "FCA-04",
+        "before": "N",
+        "after": "S",
+        "reason": "P08 exports partial/complete status and cache/output scope, not only an asymptotic theorem. A target consuming a generated diagnosis population must retain that denominator and its changes."
+      },
+      {
+        "source": "DIA-P08",
+        "target": "FCA-06",
+        "before": "N",
+        "after": "U",
+        "reason": "P08 exports partial/complete status and cache/output scope, not only an asymptotic theorem. A target consuming a generated diagnosis population must retain that denominator and its changes."
+      },
+      {
+        "source": "DIA-P08",
+        "target": "ONT-01",
+        "before": "N",
+        "after": "U",
+        "reason": "P08 exports partial/complete status and cache/output scope, not only an asymptotic theorem. A target consuming a generated diagnosis population must retain that denominator and its changes."
+      },
+      {
+        "source": "DIA-P08",
+        "target": "ONT-02",
+        "before": "N",
+        "after": "U",
+        "reason": "P08 exports partial/complete status and cache/output scope, not only an asymptotic theorem. A target consuming a generated diagnosis population must retain that denominator and its changes."
+      },
+      {
+        "source": "DIA-P08",
+        "target": "ONT-03",
+        "before": "N",
+        "after": "U",
+        "reason": "P08 exports partial/complete status and cache/output scope, not only an asymptotic theorem. A target consuming a generated diagnosis population must retain that denominator and its changes."
+      },
+      {
+        "source": "DIA-P08",
+        "target": "ONT-04",
+        "before": "N",
+        "after": "U",
+        "reason": "P08 exports partial/complete status and cache/output scope, not only an asymptotic theorem. A target consuming a generated diagnosis population must retain that denominator and its changes."
+      },
+      {
+        "source": "DIA-P08",
+        "target": "ONT-06",
+        "before": "N",
+        "after": "R",
+        "reason": "P08 exports partial/complete status and cache/output scope, not only an asymptotic theorem. A target consuming a generated diagnosis population must retain that denominator and its changes."
+      },
+      {
+        "source": "DIA-P08",
+        "target": "ONT-07",
+        "before": "N",
+        "after": "U",
+        "reason": "P08 exports partial/complete status and cache/output scope, not only an asymptotic theorem. A target consuming a generated diagnosis population must retain that denominator and its changes."
+      },
+      {
+        "source": "DIA-P08",
+        "target": "MDE-01",
+        "before": "N",
+        "after": "U",
+        "reason": "P08 exports partial/complete status and cache/output scope, not only an asymptotic theorem. A target consuming a generated diagnosis population must retain that denominator and its changes."
+      },
+      {
+        "source": "DIA-P08",
+        "target": "MDE-02",
+        "before": "N",
+        "after": "U",
+        "reason": "P08 exports partial/complete status and cache/output scope, not only an asymptotic theorem. A target consuming a generated diagnosis population must retain that denominator and its changes."
+      },
+      {
+        "source": "DIA-P08",
+        "target": "MDE-04",
+        "before": "N",
+        "after": "R",
+        "reason": "P08 exports partial/complete status and cache/output scope, not only an asymptotic theorem. A target consuming a generated diagnosis population must retain that denominator and its changes."
+      },
+      {
+        "source": "DIA-P08",
+        "target": "MDE-05",
+        "before": "N",
+        "after": "U",
+        "reason": "P08 exports partial/complete status and cache/output scope, not only an asymptotic theorem. A target consuming a generated diagnosis population must retain that denominator and its changes."
+      },
+      {
+        "source": "DIA-P08",
+        "target": "MDE-07",
+        "before": "N",
+        "after": "U",
+        "reason": "P08 exports partial/complete status and cache/output scope, not only an asymptotic theorem. A target consuming a generated diagnosis population must retain that denominator and its changes."
+      },
+      {
+        "source": "ONT-01",
+        "target": "GTS-03",
+        "before": "N",
+        "after": "S",
+        "reason": "In the explicit ontology-update graph encoding, commitments and protected queries can define the admissible domain or typing/identity conditions. They do not establish a graph certificate."
+      },
+      {
+        "source": "ONT-01",
+        "target": "GTS-04",
+        "before": "N",
+        "after": "S",
+        "reason": "In the explicit ontology-update graph encoding, commitments and protected queries can define the admissible domain or typing/identity conditions. They do not establish a graph certificate."
+      },
+      {
+        "source": "ONT-02",
+        "target": "GTS-03",
+        "before": "N",
+        "after": "S",
+        "reason": "In the explicit ontology-update graph encoding, commitments and protected queries can define the admissible domain or typing/identity conditions. They do not establish a graph certificate."
+      },
+      {
+        "source": "ONT-02",
+        "target": "GTS-04",
+        "before": "N",
+        "after": "S",
+        "reason": "In the explicit ontology-update graph encoding, commitments and protected queries can define the admissible domain or typing/identity conditions. They do not establish a graph certificate."
+      },
+      {
+        "source": "ONT-03",
+        "target": "GTS-04",
+        "before": "N",
+        "after": "Q",
+        "reason": "In the explicit ontology-update graph encoding, commitments and protected queries can define the admissible domain or typing/identity conditions. They do not establish a graph certificate."
+      },
+      {
+        "source": "ONT-04",
+        "target": "GTS-03",
+        "before": "N",
+        "after": "S",
+        "reason": "In the explicit ontology-update graph encoding, commitments and protected queries can define the admissible domain or typing/identity conditions. They do not establish a graph certificate."
+      },
+      {
+        "source": "ONT-04",
+        "target": "GTS-04",
+        "before": "N",
+        "after": "S",
+        "reason": "In the explicit ontology-update graph encoding, commitments and protected queries can define the admissible domain or typing/identity conditions. They do not establish a graph certificate."
+      },
+      {
+        "source": "ONT-05",
+        "target": "GTS-04",
+        "before": "N",
+        "after": "S",
+        "reason": "In the explicit ontology-update graph encoding, commitments and protected queries can define the admissible domain or typing/identity conditions. They do not establish a graph certificate."
+      },
+      {
+        "source": "MDE-01",
+        "target": "GTS-03",
+        "before": "N",
+        "after": "S",
+        "reason": "Purpose, identity/update policy and a selected alternative space supply domain, rule or observation inputs to graph analysis; convergence proof remains separate."
+      },
+      {
+        "source": "MDE-01",
+        "target": "GTS-04",
+        "before": "N",
+        "after": "S",
+        "reason": "Purpose, identity/update policy and a selected alternative space supply domain, rule or observation inputs to graph analysis; convergence proof remains separate."
+      },
+      {
+        "source": "MDE-03",
+        "target": "GTS-03",
+        "before": "N",
+        "after": "I",
+        "reason": "Purpose, identity/update policy and a selected alternative space supply domain, rule or observation inputs to graph analysis; convergence proof remains separate."
+      },
+      {
+        "source": "MDE-03",
+        "target": "GTS-04",
+        "before": "N",
+        "after": "I",
+        "reason": "Purpose, identity/update policy and a selected alternative space supply domain, rule or observation inputs to graph analysis; convergence proof remains separate."
+      },
+      {
+        "source": "MDE-05",
+        "target": "GTS-03",
+        "before": "N",
+        "after": "C",
+        "reason": "Purpose, identity/update policy and a selected alternative space supply domain, rule or observation inputs to graph analysis; convergence proof remains separate."
+      },
+      {
+        "source": "MDE-05",
+        "target": "GTS-04",
+        "before": "N",
+        "after": "C",
+        "reason": "Purpose, identity/update policy and a selected alternative space supply domain, rule or observation inputs to graph analysis; convergence proof remains separate."
+      },
+      {
+        "source": "GTS-03",
+        "target": "MDE-04",
+        "before": "N",
+        "after": "Q",
+        "reason": "For an explicitly graph-encoded migration, ordering/join/normal-form evidence can qualify the migration result; semantic preservation and dependency completeness remain required."
+      },
+      {
+        "source": "GTS-04",
+        "target": "MDE-04",
+        "before": "N",
+        "after": "Q",
+        "reason": "For an explicitly graph-encoded migration, ordering/join/normal-form evidence can qualify the migration result; semantic preservation and dependency completeness remain required."
+      },
+      {
+        "source": "DIA-P04",
+        "target": "MDE-01",
+        "before": "N",
+        "after": "S",
+        "reason": "The selected ranking or decision question and its changed normalization/context define what a model/transformation/test must retain; source diagnosis does not itself implement the transformation."
+      },
+      {
+        "source": "DIA-P04",
+        "target": "MDE-02",
+        "before": "N",
+        "after": "S",
+        "reason": "The selected ranking or decision question and its changed normalization/context define what a model/transformation/test must retain; source diagnosis does not itself implement the transformation."
+      },
+      {
+        "source": "DIA-P04",
+        "target": "MDE-04",
+        "before": "N",
+        "after": "R",
+        "reason": "The selected ranking or decision question and its changed normalization/context define what a model/transformation/test must retain; source diagnosis does not itself implement the transformation."
+      },
+      {
+        "source": "DIA-P04",
+        "target": "MDE-07",
+        "before": "N",
+        "after": "Q",
+        "reason": "The selected ranking or decision question and its changed normalization/context define what a model/transformation/test must retain; source diagnosis does not itself implement the transformation."
+      },
+      {
+        "source": "DIA-P07",
+        "target": "MDE-02",
+        "before": "N",
+        "after": "S",
+        "reason": "The selected ranking or decision question and its changed normalization/context define what a model/transformation/test must retain; source diagnosis does not itself implement the transformation."
+      },
+      {
+        "source": "MDE-01",
+        "target": "DIA-P08",
+        "before": "N",
+        "after": "S",
+        "reason": "The purpose/representation contract states the required answer class and preservation direction: one/leading/all diagnoses, component ranking or a decision-sufficient answer. This is a native input to P08’s resource/completeness contract, not a proof of a memory bound."
+      },
+      {
+        "source": "MDE-02",
+        "target": "DIA-P08",
+        "before": "N",
+        "after": "S",
+        "reason": "The purpose/representation contract states the required answer class and preservation direction: one/leading/all diagnoses, component ranking or a decision-sufficient answer. This is a native input to P08’s resource/completeness contract, not a proof of a memory bound."
+      },
+      {
+        "source": "DIA-P10",
+        "target": "GTS-03",
+        "before": "N",
+        "after": "C",
+        "reason": "A graph-expressed candidate repair rule is a native input to subsequent ordering/convergence analysis, without providing that analysis’s answer."
+      },
+      {
+        "source": "DIA-P10",
+        "target": "GTS-04",
+        "before": "N",
+        "after": "C",
+        "reason": "A graph-expressed candidate repair rule is a native input to subsequent ordering/convergence analysis, without providing that analysis’s answer."
+      },
+      {
+        "source": "MDE-06",
+        "target": "ONT-07",
+        "before": "?",
+        "after": "E",
+        "reason": "A cost/evidence/comparison input is identifiable even though the resulting net benefit is scientifically unresolved. Relation status and efficacy status are separate."
+      },
+      {
+        "source": "ONT-07",
+        "target": "MDE-06",
+        "before": "?",
+        "after": "E",
+        "reason": "A cost/evidence/comparison input is identifiable even though the resulting net benefit is scientifically unresolved. Relation status and efficacy status are separate."
+      },
+      {
+        "source": "ONT-07",
+        "target": "DIA-P07",
+        "before": "?",
+        "after": "E",
+        "reason": "A cost/evidence/comparison input is identifiable even though the resulting net benefit is scientifically unresolved. Relation status and efficacy status are separate."
+      },
+      {
+        "source": "GTS-07",
+        "target": "DIA-P09",
+        "before": "S",
+        "after": "?",
+        "reason": "Specific proposed TGG time-indexed condition/manifestation synchronization has no received encoding or law proof; established SPO unfolding is not evidence for this TGG bridge."
+      },
+      {
+        "source": "DIA-P09",
+        "target": "GTS-07",
+        "before": "S",
+        "after": "?",
+        "reason": "Specific proposed TGG time-indexed condition/manifestation synchronization has no received encoding or law proof; established SPO unfolding is not evidence for this TGG bridge."
+      },
+      {
+        "source": "CMP-01",
+        "target": "DIA-P08",
+        "before": "N",
+        "after": "S",
+        "reason": "Requested answer and partial/complete output status constrain the denominator of a downstream universal or search conclusion; no asymptotic theorem transfer is claimed."
+      },
+      {
+        "source": "DIA-P08",
+        "target": "CMP-01",
+        "before": "N",
+        "after": "U",
+        "reason": "Requested answer and partial/complete output status constrain the denominator of a downstream universal or search conclusion; no asymptotic theorem transfer is claimed."
+      },
+      {
+        "source": "CMP-02",
+        "target": "DIA-P08",
+        "before": "N",
+        "after": "S",
+        "reason": "Requested answer and partial/complete output status constrain the denominator of a downstream universal or search conclusion; no asymptotic theorem transfer is claimed."
+      },
+      {
+        "source": "DIA-P08",
+        "target": "CMP-02",
+        "before": "N",
+        "after": "U",
+        "reason": "Requested answer and partial/complete output status constrain the denominator of a downstream universal or search conclusion; no asymptotic theorem transfer is claimed."
+      },
+      {
+        "source": "CMP-04",
+        "target": "DIA-P08",
+        "before": "N",
+        "after": "S",
+        "reason": "Requested answer and partial/complete output status constrain the denominator of a downstream universal or search conclusion; no asymptotic theorem transfer is claimed."
+      },
+      {
+        "source": "DIA-P08",
+        "target": "CMP-04",
+        "before": "N",
+        "after": "U",
+        "reason": "Requested answer and partial/complete output status constrain the denominator of a downstream universal or search conclusion; no asymptotic theorem transfer is claimed."
+      },
+      {
+        "source": "CMP-05",
+        "target": "DIA-P08",
+        "before": "N",
+        "after": "S",
+        "reason": "Requested answer and partial/complete output status constrain the denominator of a downstream universal or search conclusion; no asymptotic theorem transfer is claimed."
+      },
+      {
+        "source": "DIA-P08",
+        "target": "CMP-05",
+        "before": "N",
+        "after": "U",
+        "reason": "Requested answer and partial/complete output status constrain the denominator of a downstream universal or search conclusion; no asymptotic theorem transfer is claimed."
+      },
+      {
+        "source": "CMP-06",
+        "target": "DIA-P08",
+        "before": "N",
+        "after": "E",
+        "reason": "Requested answer and partial/complete output status constrain the denominator of a downstream universal or search conclusion; no asymptotic theorem transfer is claimed."
+      },
+      {
+        "source": "CMP-06",
+        "target": "DIA-P07",
+        "before": "?",
+        "after": "E",
+        "reason": "Inquiry cost/stopping is an identifiable partial interface; net refinement-loop benefit remains UNKNOWN separately."
+      },
+      {
+        "source": "DIA-P08",
+        "target": "CMP-06",
+        "before": "N",
+        "after": "U",
+        "reason": "Requested answer and partial/complete output status constrain the denominator of a downstream universal or search conclusion; no asymptotic theorem transfer is claimed."
+      },
+      {
+        "source": "DIA-P07",
+        "target": "CMP-06",
+        "before": "?",
+        "after": "E",
+        "reason": "Inquiry cost/stopping is an identifiable partial interface; net refinement-loop benefit remains UNKNOWN separately."
+      }
+    ],
+    "canonical_population": [
+      "CMP-01",
+      "CMP-02",
+      "CMP-03",
+      "CMP-04",
+      "CMP-05",
+      "CMP-06",
+      "DIA-P01",
+      "DIA-P02",
+      "DIA-P03",
+      "DIA-P04",
+      "DIA-P05",
+      "DIA-P06",
+      "DIA-P07",
+      "DIA-P08",
+      "DIA-P09",
+      "DIA-P10",
+      "DIA-P11",
+      "DIA-P12",
+      "DIA-P13",
+      "FCA-01",
+      "FCA-02",
+      "FCA-03",
+      "FCA-04",
+      "FCA-05",
+      "FCA-06",
+      "GTS-01",
+      "GTS-02",
+      "GTS-03",
+      "GTS-04",
+      "GTS-05",
+      "GTS-06",
+      "GTS-07",
+      "MDE-01",
+      "MDE-02",
+      "MDE-03",
+      "MDE-04",
+      "MDE-05",
+      "MDE-06",
+      "MDE-07",
+      "ONT-01",
+      "ONT-02",
+      "ONT-03",
+      "ONT-04",
+      "ONT-05",
+      "ONT-06",
+      "ONT-07"
+    ],
+    "membership_rule": "Distinct c,d eligible iff some substantive discipline of c differs from some substantive discipline of d. No self-copy. Relevant routes preserved.",
+    "disciplines": {
+      "FCA-01": [
+        "Formal Concept Analysis"
+      ],
+      "FCA-02": [
+        "Formal Concept Analysis"
+      ],
+      "FCA-03": [
+        "Formal Concept Analysis"
+      ],
+      "FCA-04": [
+        "Formal Concept Analysis"
+      ],
+      "FCA-05": [
+        "Formal Concept Analysis"
+      ],
+      "FCA-06": [
+        "Formal Concept Analysis"
+      ],
+      "ONT-01": [
+        "Ontology Engineering"
+      ],
+      "ONT-02": [
+        "Ontology Engineering"
+      ],
+      "ONT-03": [
+        "Ontology Engineering"
+      ],
+      "ONT-04": [
+        "Ontology Engineering"
+      ],
+      "ONT-05": [
+        "Ontology Engineering"
+      ],
+      "ONT-06": [
+        "Ontology Engineering"
+      ],
+      "ONT-07": [
+        "Ontology Engineering"
+      ],
+      "MDE-01": [
+        "Model-Driven Engineering"
+      ],
+      "MDE-02": [
+        "Model-Driven Engineering"
+      ],
+      "MDE-03": [
+        "Model-Driven Engineering"
+      ],
+      "MDE-04": [
+        "Model-Driven Engineering"
+      ],
+      "MDE-05": [
+        "Model-Driven Engineering"
+      ],
+      "MDE-06": [
+        "Model-Driven Engineering"
+      ],
+      "MDE-07": [
+        "Model-Driven Engineering"
+      ],
+      "GTS-01": [
+        "Graph Transformation Systems"
+      ],
+      "GTS-02": [
+        "Graph Transformation Systems"
+      ],
+      "GTS-03": [
+        "Graph Transformation Systems"
+      ],
+      "GTS-04": [
+        "Graph Transformation Systems"
+      ],
+      "GTS-05": [
+        "Graph Transformation Systems"
+      ],
+      "GTS-06": [
+        "Graph Transformation Systems"
+      ],
+      "GTS-07": [
+        "Graph Transformation Systems",
+        "Model-Driven Engineering"
+      ],
+      "DIA-P01": [
+        "Model-Based Diagnosis"
+      ],
+      "DIA-P02": [
+        "Model-Based Diagnosis"
+      ],
+      "DIA-P03": [
+        "Model-Based Diagnosis"
+      ],
+      "DIA-P04": [
+        "Model-Based Diagnosis"
+      ],
+      "DIA-P05": [
+        "Model-Based Diagnosis"
+      ],
+      "DIA-P06": [
+        "Model-Based Diagnosis"
+      ],
+      "DIA-P07": [
+        "Model-Based Diagnosis"
+      ],
+      "DIA-P08": [
+        "Model-Based Diagnosis"
+      ],
+      "DIA-P09": [
+        "Model-Based Diagnosis"
+      ],
+      "DIA-P10": [
+        "Model-Based Diagnosis"
+      ],
+      "DIA-P11": [
+        "Model-Based Diagnosis"
+      ],
+      "DIA-P12": [
+        "Model-Based Diagnosis"
+      ],
+      "DIA-P13": [
+        "Model-Based Diagnosis"
+      ],
+      "CMP-01": [
+        "Model-Driven Engineering",
+        "Model-Based Diagnosis"
+      ],
+      "CMP-02": [
+        "Model-Driven Engineering",
+        "Model-Based Diagnosis"
+      ],
+      "CMP-03": [
+        "Formal Concept Analysis",
+        "Ontology Engineering",
+        "Model-Driven Engineering",
+        "Graph Transformation Systems",
+        "Model-Based Diagnosis"
+      ],
+      "CMP-04": [
+        "Formal Concept Analysis",
+        "Ontology Engineering",
+        "Model-Driven Engineering",
+        "Graph Transformation Systems",
+        "Model-Based Diagnosis"
+      ],
+      "CMP-05": [
+        "Formal Concept Analysis",
+        "Ontology Engineering",
+        "Model-Based Diagnosis"
+      ],
+      "CMP-06": [
+        "Formal Concept Analysis",
+        "Ontology Engineering",
+        "Model-Based Diagnosis"
+      ]
+    },
+    "status_counts": {
+      "MATERIAL_RELATION": 967,
+      "UNRESOLVED_AFTER_EXAMINATION": 633,
+      "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE": 170
+    },
+    "author_status": "BOUNDED_V4_AUTHOR_SCIENCE_COMPLETE_EXISTING_FUNCTIONS_AFFECTED_TERMINAL_RECEIVING_PENDING",
+    "excluded_from_claim": "No assertion that this pair enumeration discovers all higher-order relations or every conceivable future application.",
+    "admission_rule": {
+      "id": "A2-ACTUAL-PARTIAL-RECEIVING-v4",
+      "rule": "Receive an actual source output or required-output condition, its identity/interpretation into a target argument, the consequential receiving operation, and remaining independent premises. One operand or adverse witness may be materially useful without proving the whole receiver. Native positional parametric maps support a conditional result without a fabricated finite instance.",
+      "exceptions_and_limits": [
+        "An absent interpretation/action menu stays unresolved; independent premises are not invented.",
+        "An established bounded negative is retained where the actual source result does not supply the named native target evidence.",
+        "A scientific adverse-evidence branch is not silently retyped as an unreceived algorithm output.",
+        "No direction is inferred by symmetry, transitivity or a target positive count."
+      ],
+      "review_findings": [
+        "A2-QF01",
+        "ADV-A2-01",
+        "A2-V3-QF01",
+        "ADV-A2-V3-01"
+      ],
+      "profile_interpretation": "Test every actually supplied native branch before stopping for a missing interpretation. Literal graph-state identity plus a complete FORMAL_LEGAL_STEP menu suffices for graph common-action receiving; absence of a physical fault adapter is irrelevant to that branch."
+    },
+    "continuation_audit": {
+      "path": "data/receiving-audit.json",
+      "contracts": "data/receiving-contracts.json",
+      "review_finding": "D-A2-01",
+      "old_subject_preserved": "ACCESS-LIMITS.md#prior-subject-and-review-evidence",
+      "all_directions_received": 1770,
+      "independent_review": "PENDING",
+      "historical_scope": "V2 full-population author continuation, retained as history; current affected receiving is convergence_audit. Both v2 independent judgments are now completed."
+    },
+    "continuation_status_transitions": [
+      {
+        "from": "MATERIAL_RELATION",
+        "to": "MATERIAL_RELATION",
+        "count": 863
+      },
+      {
+        "from": "MATERIAL_RELATION",
+        "to": "UNRESOLVED_AFTER_EXAMINATION",
+        "count": 681
+      },
+      {
+        "from": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+        "to": "MATERIAL_RELATION",
+        "count": 34
+      },
+      {
+        "from": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+        "to": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+        "count": 180
+      },
+      {
+        "from": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+        "to": "UNRESOLVED_AFTER_EXAMINATION",
+        "count": 2
+      },
+      {
+        "from": "UNRESOLVED_AFTER_EXAMINATION",
+        "to": "MATERIAL_RELATION",
+        "count": 2
+      },
+      {
+        "from": "UNRESOLVED_AFTER_EXAMINATION",
+        "to": "UNRESOLVED_AFTER_EXAMINATION",
+        "count": 8
+      }
+    ],
+    "continuation_author_reassessments": {
+      "finding": "D-A2-01",
+      "scope": "All 1770 directions, including every old generic analytical positive, reverses, source-established exceptions and negative controls.",
+      "population_record": "data/receiving-audit.json",
+      "rule": "A material direction has an established source operation and operand, an actual interpretation into the receiving argument, and a consequential receiving use. Independent target premises remain open without erasing a sound partial contribution. A promised future mapping is an examined hypothesis, not a present operation.",
+      "status_transitions": [
+        {
+          "from": "MATERIAL_RELATION",
+          "to": "MATERIAL_RELATION",
+          "count": 863
+        },
+        {
+          "from": "MATERIAL_RELATION",
+          "to": "UNRESOLVED_AFTER_EXAMINATION",
+          "count": 681
+        },
+        {
+          "from": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+          "to": "MATERIAL_RELATION",
+          "count": 34
+        },
+        {
+          "from": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+          "to": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+          "count": 180
+        },
+        {
+          "from": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+          "to": "UNRESOLVED_AFTER_EXAMINATION",
+          "count": 2
+        },
+        {
+          "from": "UNRESOLVED_AFTER_EXAMINATION",
+          "to": "MATERIAL_RELATION",
+          "count": 2
+        },
+        {
+          "from": "UNRESOLVED_AFTER_EXAMINATION",
+          "to": "UNRESOLVED_AFTER_EXAMINATION",
+          "count": 8
+        }
+      ],
+      "counts_are_not_evidence": true,
+      "historical_scope": "V2 full-population author continuation, retained as history; current affected receiving is convergence_audit. Both v2 independent judgments are now completed."
+    },
+    "convergence_audit": {
+      "path": "data/composite-receiving-audit.json",
+      "scope": {
+        "mandatory_operations": [
+          "DIA-P02=>CMP-01",
+          "CMP-01=>DIA-P02",
+          "DIA-P02=>CMP-02",
+          "DIA-P07=>CMP-01",
+          "GTS-01=>CMP-01",
+          "GTS-03=>CMP-01",
+          "GTS-04=>CMP-01"
+        ],
+        "CMP01_incident_directions": [
+          "CMP-01=>CMP-02",
+          "CMP-01=>CMP-03",
+          "CMP-01=>CMP-04",
+          "CMP-01=>CMP-05",
+          "CMP-01=>CMP-06",
+          "CMP-01=>DIA-P01",
+          "CMP-01=>DIA-P02",
+          "CMP-01=>DIA-P03",
+          "CMP-01=>DIA-P04",
+          "CMP-01=>DIA-P05",
+          "CMP-01=>DIA-P06",
+          "CMP-01=>DIA-P07",
+          "CMP-01=>DIA-P08",
+          "CMP-01=>DIA-P09",
+          "CMP-01=>DIA-P10",
+          "CMP-01=>DIA-P11",
+          "CMP-01=>DIA-P12",
+          "CMP-01=>DIA-P13",
+          "CMP-01=>FCA-01",
+          "CMP-01=>FCA-02",
+          "CMP-01=>FCA-03",
+          "CMP-01=>FCA-04",
+          "CMP-01=>FCA-05",
+          "CMP-01=>FCA-06",
+          "CMP-01=>GTS-01",
+          "CMP-01=>GTS-02",
+          "CMP-01=>GTS-03",
+          "CMP-01=>GTS-04",
+          "CMP-01=>GTS-05",
+          "CMP-01=>GTS-06",
+          "CMP-01=>GTS-07",
+          "CMP-01=>MDE-01",
+          "CMP-01=>MDE-02",
+          "CMP-01=>MDE-03",
+          "CMP-01=>MDE-04",
+          "CMP-01=>MDE-05",
+          "CMP-01=>MDE-06",
+          "CMP-01=>MDE-07",
+          "CMP-01=>ONT-01",
+          "CMP-01=>ONT-02",
+          "CMP-01=>ONT-03",
+          "CMP-01=>ONT-04",
+          "CMP-01=>ONT-05",
+          "CMP-01=>ONT-06",
+          "CMP-01=>ONT-07",
+          "CMP-02=>CMP-01",
+          "CMP-03=>CMP-01",
+          "CMP-04=>CMP-01",
+          "CMP-05=>CMP-01",
+          "CMP-06=>CMP-01",
+          "DIA-P01=>CMP-01",
+          "DIA-P02=>CMP-01",
+          "DIA-P03=>CMP-01",
+          "DIA-P04=>CMP-01",
+          "DIA-P05=>CMP-01",
+          "DIA-P06=>CMP-01",
+          "DIA-P07=>CMP-01",
+          "DIA-P08=>CMP-01",
+          "DIA-P09=>CMP-01",
+          "DIA-P10=>CMP-01",
+          "DIA-P11=>CMP-01",
+          "DIA-P12=>CMP-01",
+          "DIA-P13=>CMP-01",
+          "FCA-01=>CMP-01",
+          "FCA-02=>CMP-01",
+          "FCA-03=>CMP-01",
+          "FCA-04=>CMP-01",
+          "FCA-05=>CMP-01",
+          "FCA-06=>CMP-01",
+          "GTS-01=>CMP-01",
+          "GTS-02=>CMP-01",
+          "GTS-03=>CMP-01",
+          "GTS-04=>CMP-01",
+          "GTS-05=>CMP-01",
+          "GTS-06=>CMP-01",
+          "GTS-07=>CMP-01",
+          "MDE-01=>CMP-01",
+          "MDE-02=>CMP-01",
+          "MDE-03=>CMP-01",
+          "MDE-04=>CMP-01",
+          "MDE-05=>CMP-01",
+          "MDE-06=>CMP-01",
+          "MDE-07=>CMP-01",
+          "ONT-01=>CMP-01",
+          "ONT-02=>CMP-01",
+          "ONT-03=>CMP-01",
+          "ONT-04=>CMP-01",
+          "ONT-05=>CMP-01",
+          "ONT-06=>CMP-01",
+          "ONT-07=>CMP-01"
+        ],
+        "initial_existing_operand_family": [
+          "CMP-01=>CMP-02",
+          "CMP-01=>CMP-03",
+          "CMP-01=>CMP-04",
+          "CMP-01=>CMP-05",
+          "CMP-01=>CMP-06",
+          "CMP-01=>DIA-P01",
+          "CMP-01=>DIA-P02",
+          "CMP-01=>DIA-P03",
+          "CMP-01=>DIA-P04",
+          "CMP-01=>DIA-P05",
+          "CMP-01=>DIA-P06",
+          "CMP-01=>DIA-P07",
+          "CMP-01=>DIA-P08",
+          "CMP-01=>DIA-P09",
+          "CMP-01=>DIA-P10",
+          "CMP-01=>DIA-P11",
+          "CMP-01=>DIA-P12",
+          "CMP-01=>DIA-P13",
+          "CMP-01=>FCA-01",
+          "CMP-01=>FCA-02",
+          "CMP-01=>FCA-03",
+          "CMP-01=>FCA-04",
+          "CMP-01=>FCA-05",
+          "CMP-01=>FCA-06",
+          "CMP-01=>GTS-01",
+          "CMP-01=>GTS-02",
+          "CMP-01=>GTS-03",
+          "CMP-01=>GTS-04",
+          "CMP-01=>GTS-05",
+          "CMP-01=>GTS-06",
+          "CMP-01=>GTS-07",
+          "CMP-01=>MDE-01",
+          "CMP-01=>MDE-02",
+          "CMP-01=>MDE-03",
+          "CMP-01=>MDE-04",
+          "CMP-01=>MDE-05",
+          "CMP-01=>MDE-06",
+          "CMP-01=>MDE-07",
+          "CMP-01=>ONT-01",
+          "CMP-01=>ONT-02",
+          "CMP-01=>ONT-03",
+          "CMP-01=>ONT-04",
+          "CMP-01=>ONT-05",
+          "CMP-01=>ONT-06",
+          "CMP-01=>ONT-07",
+          "CMP-02=>CMP-01",
+          "CMP-02=>DIA-P02",
+          "CMP-03=>CMP-01",
+          "CMP-03=>DIA-P02",
+          "CMP-04=>CMP-01",
+          "CMP-04=>DIA-P02",
+          "CMP-05=>CMP-01",
+          "CMP-05=>DIA-P02",
+          "CMP-06=>CMP-01",
+          "CMP-06=>DIA-P02",
+          "DIA-P01=>CMP-01",
+          "DIA-P02=>CMP-01",
+          "DIA-P02=>CMP-02",
+          "DIA-P02=>CMP-03",
+          "DIA-P02=>CMP-04",
+          "DIA-P02=>CMP-05",
+          "DIA-P02=>CMP-06",
+          "DIA-P03=>CMP-01",
+          "DIA-P04=>CMP-01",
+          "DIA-P05=>CMP-01",
+          "DIA-P06=>CMP-01",
+          "DIA-P07=>CMP-01",
+          "DIA-P08=>CMP-01",
+          "DIA-P09=>CMP-01",
+          "DIA-P10=>CMP-01",
+          "DIA-P11=>CMP-01",
+          "DIA-P12=>CMP-01",
+          "DIA-P13=>CMP-01",
+          "FCA-01=>CMP-01",
+          "FCA-02=>CMP-01",
+          "FCA-03=>CMP-01",
+          "FCA-04=>CMP-01",
+          "FCA-05=>CMP-01",
+          "FCA-06=>CMP-01",
+          "GTS-01=>CMP-01",
+          "GTS-02=>CMP-01",
+          "GTS-03=>CMP-01",
+          "GTS-04=>CMP-01",
+          "GTS-05=>CMP-01",
+          "GTS-06=>CMP-01",
+          "GTS-07=>CMP-01",
+          "MDE-01=>CMP-01",
+          "MDE-02=>CMP-01",
+          "MDE-03=>CMP-01",
+          "MDE-04=>CMP-01",
+          "MDE-05=>CMP-01",
+          "MDE-06=>CMP-01",
+          "MDE-07=>CMP-01",
+          "ONT-01=>CMP-01",
+          "ONT-02=>CMP-01",
+          "ONT-03=>CMP-01",
+          "ONT-04=>CMP-01",
+          "ONT-05=>CMP-01",
+          "ONT-06=>CMP-01",
+          "ONT-07=>CMP-01"
+        ],
+        "dependent_directions": [
+          "CMP-02=>DIA-P03",
+          "CMP-02=>DIA-P08",
+          "CMP-02=>GTS-01",
+          "CMP-02=>GTS-02",
+          "CMP-02=>GTS-03",
+          "CMP-02=>GTS-04",
+          "CMP-02=>GTS-05",
+          "CMP-02=>GTS-06",
+          "CMP-02=>GTS-07",
+          "DIA-P03=>CMP-02",
+          "DIA-P08=>CMP-02",
+          "GTS-01=>CMP-02",
+          "GTS-02=>CMP-02",
+          "GTS-03=>CMP-02",
+          "GTS-04=>CMP-02",
+          "GTS-05=>CMP-02",
+          "GTS-06=>CMP-02",
+          "GTS-07=>CMP-02"
+        ],
+        "examined_direction_ids": [
+          "CMP-01=>CMP-02",
+          "CMP-01=>CMP-03",
+          "CMP-01=>CMP-04",
+          "CMP-01=>CMP-05",
+          "CMP-01=>CMP-06",
+          "CMP-01=>DIA-P01",
+          "CMP-01=>DIA-P02",
+          "CMP-01=>DIA-P03",
+          "CMP-01=>DIA-P04",
+          "CMP-01=>DIA-P05",
+          "CMP-01=>DIA-P06",
+          "CMP-01=>DIA-P07",
+          "CMP-01=>DIA-P08",
+          "CMP-01=>DIA-P09",
+          "CMP-01=>DIA-P10",
+          "CMP-01=>DIA-P11",
+          "CMP-01=>DIA-P12",
+          "CMP-01=>DIA-P13",
+          "CMP-01=>FCA-01",
+          "CMP-01=>FCA-02",
+          "CMP-01=>FCA-03",
+          "CMP-01=>FCA-04",
+          "CMP-01=>FCA-05",
+          "CMP-01=>FCA-06",
+          "CMP-01=>GTS-01",
+          "CMP-01=>GTS-02",
+          "CMP-01=>GTS-03",
+          "CMP-01=>GTS-04",
+          "CMP-01=>GTS-05",
+          "CMP-01=>GTS-06",
+          "CMP-01=>GTS-07",
+          "CMP-01=>MDE-01",
+          "CMP-01=>MDE-02",
+          "CMP-01=>MDE-03",
+          "CMP-01=>MDE-04",
+          "CMP-01=>MDE-05",
+          "CMP-01=>MDE-06",
+          "CMP-01=>MDE-07",
+          "CMP-01=>ONT-01",
+          "CMP-01=>ONT-02",
+          "CMP-01=>ONT-03",
+          "CMP-01=>ONT-04",
+          "CMP-01=>ONT-05",
+          "CMP-01=>ONT-06",
+          "CMP-01=>ONT-07",
+          "CMP-02=>CMP-01",
+          "CMP-02=>DIA-P02",
+          "CMP-02=>DIA-P03",
+          "CMP-02=>DIA-P08",
+          "CMP-02=>GTS-01",
+          "CMP-02=>GTS-02",
+          "CMP-02=>GTS-03",
+          "CMP-02=>GTS-04",
+          "CMP-02=>GTS-05",
+          "CMP-02=>GTS-06",
+          "CMP-02=>GTS-07",
+          "CMP-03=>CMP-01",
+          "CMP-03=>DIA-P02",
+          "CMP-04=>CMP-01",
+          "CMP-04=>DIA-P02",
+          "CMP-05=>CMP-01",
+          "CMP-05=>DIA-P02",
+          "CMP-06=>CMP-01",
+          "CMP-06=>DIA-P02",
+          "DIA-P01=>CMP-01",
+          "DIA-P02=>CMP-01",
+          "DIA-P02=>CMP-02",
+          "DIA-P02=>CMP-03",
+          "DIA-P02=>CMP-04",
+          "DIA-P02=>CMP-05",
+          "DIA-P02=>CMP-06",
+          "DIA-P03=>CMP-01",
+          "DIA-P03=>CMP-02",
+          "DIA-P04=>CMP-01",
+          "DIA-P05=>CMP-01",
+          "DIA-P06=>CMP-01",
+          "DIA-P07=>CMP-01",
+          "DIA-P08=>CMP-01",
+          "DIA-P08=>CMP-02",
+          "DIA-P09=>CMP-01",
+          "DIA-P10=>CMP-01",
+          "DIA-P11=>CMP-01",
+          "DIA-P12=>CMP-01",
+          "DIA-P13=>CMP-01",
+          "FCA-01=>CMP-01",
+          "FCA-02=>CMP-01",
+          "FCA-03=>CMP-01",
+          "FCA-04=>CMP-01",
+          "FCA-05=>CMP-01",
+          "FCA-06=>CMP-01",
+          "GTS-01=>CMP-01",
+          "GTS-01=>CMP-02",
+          "GTS-02=>CMP-01",
+          "GTS-02=>CMP-02",
+          "GTS-03=>CMP-01",
+          "GTS-03=>CMP-02",
+          "GTS-04=>CMP-01",
+          "GTS-04=>CMP-02",
+          "GTS-05=>CMP-01",
+          "GTS-05=>CMP-02",
+          "GTS-06=>CMP-01",
+          "GTS-06=>CMP-02",
+          "GTS-07=>CMP-01",
+          "GTS-07=>CMP-02",
+          "MDE-01=>CMP-01",
+          "MDE-02=>CMP-01",
+          "MDE-03=>CMP-01",
+          "MDE-04=>CMP-01",
+          "MDE-05=>CMP-01",
+          "MDE-06=>CMP-01",
+          "MDE-07=>CMP-01",
+          "ONT-01=>CMP-01",
+          "ONT-02=>CMP-01",
+          "ONT-03=>CMP-01",
+          "ONT-04=>CMP-01",
+          "ONT-05=>CMP-01",
+          "ONT-06=>CMP-01",
+          "ONT-07=>CMP-01"
+        ],
+        "unchanged_outside_scope": 1652,
+        "no_blanket_reassessment_of_691": true,
+        "count_target": null,
+        "causal_rule": "Follow actual domain, representation and question dependencies, with source identity and target argument. Stop at an absent semantic/action mapping; do not infer unrelated edges by transitivity.",
+        "supplementary_dependency_screen": {
+          "path": "data/composite-dependency-screen.json",
+          "complete_lane_audit": "data/composite-receiving-other_ports.json",
+          "CMP02_endpoint_screen_groups": 24,
+          "direct_same_carrier_groups": 4,
+          "scope_rule": "Dependency stopping screens, not additional direction adjudications; do not add these groups to the 118 fully assessed directions."
+        }
+      },
+      "counts": {
+        "examined": 118,
+        "status_changes": 58
+      },
+      "transitions": [
+        {
+          "from": "MATERIAL_RELATION",
+          "to": "MATERIAL_RELATION",
+          "count": 52
+        },
+        {
+          "from": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+          "to": "MATERIAL_RELATION",
+          "count": 8
+        },
+        {
+          "from": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+          "to": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+          "count": 1
+        },
+        {
+          "from": "UNRESOLVED_AFTER_EXAMINATION",
+          "to": "MATERIAL_RELATION",
+          "count": 50
+        },
+        {
+          "from": "UNRESOLVED_AFTER_EXAMINATION",
+          "to": "UNRESOLVED_AFTER_EXAMINATION",
+          "count": 7
+        }
+      ],
+      "both_terminal_functions": "V3_COMPLETED_WITH_NARROWER_FCA_ACTION_FINDING",
+      "outside_scope_rule": "Exact v2 direction payload retained.",
+      "historical_scope": "Accepted v3 118-direction audit. Both v3 functions completed; the supplementary FCA/action stopping screen is superseded by bounded_receiving_audit. Its 118 scoped conclusions remain; one independent-fork key is clarified."
+    },
+    "bounded_receiving_audit": {
+      "path": "data/fca-action-receiving-audit.json",
+      "scope": [
+        "CMP-02=>FCA-01",
+        "CMP-02=>FCA-02",
+        "CMP-02=>FCA-03",
+        "CMP-02=>FCA-04",
+        "CMP-02=>FCA-05",
+        "CMP-02=>FCA-06",
+        "FCA-01=>CMP-02",
+        "FCA-02=>CMP-02",
+        "FCA-03=>CMP-02",
+        "FCA-04=>CMP-02",
+        "FCA-05=>CMP-02",
+        "FCA-06=>CMP-02"
+      ],
+      "counts": {
+        "examined": 12,
+        "status_changes": 10,
+        "precision_only_directions": 1
+      },
+      "transitions": [
+        {
+          "from": "MATERIAL_RELATION",
+          "to": "MATERIAL_RELATION",
+          "count": 2
+        },
+        {
+          "from": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+          "to": "MATERIAL_RELATION",
+          "count": 2
+        },
+        {
+          "from": "UNRESOLVED_AFTER_EXAMINATION",
+          "to": "MATERIAL_RELATION",
+          "count": 8
+        }
+      ],
+      "same_stopping_assumption": "Actual native interpreted branch and total menu, without whole-target or physical-fault requirements.",
+      "both_terminal_functions": "AFFECTED_V4_RECEIVING_PENDING"
+    }
+  },
+  "original_metadata_scope": "Exact all top-level non-array values, plus each top-level array whose encoded JSON is at most65536 bytes; every field remains in the exact complete payload.",
+  "records": {
+    "array": "/directions",
+    "count": 1770
+  },
+  "record_arrays": [
+    {
+      "array": "/author_reassessments",
+      "count": 96
+    },
+    {
+      "array": "/canonical_population",
+      "count": 46
+    },
+    {
+      "array": "/eligible_pairs",
+      "count": 885
+    },
+    {
+      "array": "/directions",
+      "count": 1770
+    },
+    {
+      "array": "/blocks",
+      "count": 169
+    },
+    {
+      "array": "/continuation_status_transitions",
+      "count": 7
+    }
+  ],
+  "relative_reference_base": "Original logical file location: parents/A2/data/relations.json",
+  "restoration_guide": "../../../SCIENTIFIC_DATA.md"
+}

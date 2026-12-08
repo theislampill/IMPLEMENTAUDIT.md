@@ -1,0 +1,181 @@
+{
+  "schema": "IMKE-S-final-defect-dispositions-v3",
+  "subject": "IMKE-S-AUTHOR-20261207-v3",
+  "status": "AUTHOR_CORRECTED_PENDING_SAME_EXISTING_FUNCTIONS_TERMINALS",
+  "independent_terminal_acceptance": false,
+  "findings": [
+    {
+      "id": "QF01",
+      "cause": "An absent hand-selected positive membership was treated as evidence that a concrete source operand/map was missing; it failed to receive actual admitted continuation and S occurrence/context outputs.",
+      "complete_causal_population": {
+        "old_information_model_U_blocks": 504,
+        "old_active_U_directions": 3533,
+        "all_demonstrated_directions": 15
+      },
+      "correction": "Inventory actual produced values, bind carrier/interpretation/operation/consequence and retain receiver-independent premises. Apply exact positive deltas and member-specific residual stops; current generator no longer invokes the absent-membership classifier.",
+      "result": {
+        "new_material_directions": 74,
+        "additional_beyond_demonstrated": 59,
+        "existing_material_evidence_supplements": 9,
+        "remaining_U_directions": 3459,
+        "preserved_existing_M": 331,
+        "preserved_ROOT_promotions": 31,
+        "retired_empty_U_blocks": 5
+      },
+      "opposites": {
+        "individually_assessed": 74,
+        "material": 7,
+        "unresolved": 67,
+        "old_M_preserved_among_opposites": 5,
+        "new_M_opposite_directions_already_in_74": 2
+      },
+      "development": "Exact-menu success versus host loss; joint-task refinement; decoder-dependent formal incidence; actual version/decoder/closure maintenance and independent dependence restrictions.",
+      "evidence": [
+        "corrections/qf01/REPORT.md",
+        "corrections/qf01/causal-screening.json",
+        "corrections/qf01/directional-deltas.json",
+        "corrections/qf01/constructive-receiving-results.json"
+      ],
+      "remaining_limit": "No uninspected future adapter, external calibration, empirical usefulness, complete dependency discovery or universal representation sufficiency is asserted."
+    },
+    {
+      "id": "QF02",
+      "cause": "The DB-15 adapter substituted generic distinction text into source/event/dependence fields without an actual receiving relation.",
+      "complete_causal_population": {
+        "old_block": "IK-A3-DB-15-material",
+        "members": 16
+      },
+      "correction": "Separate purpose, authority, lifecycle cost, event identity, shared roots, statistical dependence and conditional independence. Use actual native/shared-witness/logical-event operands or withdraw separate credit; preserve evaluation/authority/cost science at its real destinations.",
+      "result": {
+        "material": 13,
+        "examined_unresolved": 3,
+        "retained_positive_controls": [
+          "A3:VIS-P06",
+          "A3:KM-P07",
+          "A3:C-P01"
+        ],
+        "newly_bound_replacement_branches": 10,
+        "unresolved_sources": [
+          "A3:DSR-P05",
+          "A3:KM-P10",
+          "A3:KM-P14"
+        ],
+        "revised_contracts": 16
+      },
+      "opposites": {
+        "individually_assessed": 16,
+        "material_unchanged": 14,
+        "unresolved_unchanged": 2,
+        "preserved_control": "A1:DB-15>A3:DSR-P05: same event .8 versus invalid independent .96"
+      },
+      "development": "Selected-view/source overlap gives0,1/5,1/3 at distinct count populations. Root S-V2-R01 distinguishes marginal-based expected count from a changed joint-event criterion.",
+      "evidence": [
+        "corrections/qf02/REPORT.md",
+        "corrections/qf02/QF02-MEMBER-DISPOSITIONS.json",
+        "corrections/qf02/QF02-CONSTRUCTION.json",
+        "corrections/root/dependence-question-results.json"
+      ],
+      "remaining_limit": "Qualitative common-root or event restrictions need no unclaimed numerical calibration. The three missing actual dependence bindings remain unresolved; authority or cost does not fill them."
+    },
+    {
+      "id": "QF03",
+      "cause": "The nineteen-member DSR-P08 reverse renderer returned the A2 source result unchanged, supplying no distinct A3 product.",
+      "complete_causal_population": {
+        "old_block": "MK-B-DSR-P08-R-M",
+        "reverse_members": 19
+      },
+      "correction": "Withdraw all nineteen copied-product claims. Receive independently supplied A3 DSR-W01/W05 policy products through explicit new S operations where the carrier/criterion is available; retain exact missing-map stops elsewhere.",
+      "result": {
+        "old_products_withdrawn": 19,
+        "new_scoped_material_branches": 11,
+        "examined_unresolved": 8,
+        "material_targets": [
+          "FCA-01",
+          "FCA-02",
+          "FCA-04",
+          "FCA-05",
+          "MDE-05",
+          "DIA-P07",
+          "CMP-01",
+          "CMP-02",
+          "CMP-03",
+          "CMP-04",
+          "CMP-06"
+        ],
+        "unresolved_targets": [
+          "ONT-05",
+          "MDE-03",
+          "GTS-01",
+          "GTS-02",
+          "GTS-05",
+          "GTS-06",
+          "DIA-P03",
+          "DIA-P10"
+        ]
+      },
+      "opposites": {
+        "individually_assessed": 19,
+        "all_preserved": true,
+        "named_forward_preserved": "A2:GTS-01>A3:DSR-P08"
+      },
+      "development": "Interpreted policy context, actual counterexample, feasible/optimal choice, direct-table comparison, changed incidence/closure and criterion-relative workload inquiry; one feasible label versus two cost-optimal labels under observation premises.",
+      "evidence": [
+        "corrections/qf03/REPORT.md",
+        "corrections/qf03/directional-deltas.json",
+        "corrections/qf03/policy-results.json",
+        "corrections/root/currentness-results.json"
+      ],
+      "remaining_limit": "No unprovided policy-to-graph, ontology-conflict, intervention or lens map. No empirical policy effectiveness, global optimum or general self-improving capability."
+    },
+    {
+      "id": "IMKE-S-V2-QF01-R",
+      "cause": "Inventoried operands were still screened by a selected positive dictionary and broad receiver-family fallback. The resulting false-absence statements contradicted existing native products and performed operations.",
+      "demonstrated_frontier": [
+        "A1:DB-01>A2:FCA-02",
+        "A1:AR-01>A2:FCA-02",
+        "A2:MDE-04>A1:DB-01",
+        "A2:FCA-02>A1:AR-08",
+        "A2:FCA-05>A1:AR-08",
+        "A2:CMP-06>A1:AR-08",
+        "A2:FCA-01>A1:AR-08",
+        "A2:MDE-02>A1:AR-08",
+        "A2:MDE-07>A1:AR-08"
+      ],
+      "correction": "Actual native partial duties and source-owned products determine explicit receiving decisions. Complete membership and source binding are mandatory generator inputs; missing registry or dossier entries fail rather than infer U.",
+      "causal_population": {
+        "historical_unresolved_blocks": 504,
+        "historical_v1_unresolved_directions": 3533,
+        "accepted_v2_material_gains": 74,
+        "v2_remaining_unresolved": 3459,
+        "v3_new_material": 545,
+        "v3_remaining_unresolved": 2914,
+        "complete_A1_A2_decisions": 3864,
+        "classes": 48
+      },
+      "new_material_directions": 545,
+      "preserved_all_prior_material": true,
+      "substantive_development": [
+        "Occurrence/policy partial-row parity",
+        "Query-relative migration plus actual decoder",
+        "Currentness-qualified joins/reuse/manifestations",
+        "Possible-answer envelopes after exact-answer loss",
+        "Internal-constraint versus external-truth receiving",
+        "Finite comparator/cost contributions",
+        "Typed derivation and conditional capture requirements"
+      ],
+      "opposites": "Independent source products and consequences or explicit source-aware stopping grounds in the complete register; no symmetric or return-of-unchanged-result credit.",
+      "evidence": [
+        "corrections/v3/SCIENTIFIC-RECONCILIATION.md",
+        "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json",
+        "corrections/v3/CAUSAL-RECEIVING-REGISTER.json",
+        "corrections/v3/BEFORE-AFTER.json"
+      ],
+      "status": "AUTHOR_CORRECTED_NOT_INDEPENDENTLY_ACCEPTED",
+      "nonblocking_navigation": "All nine accepted supplements linked at both endpoints; MDE01/ONT03 overbroad no-affected-receiving labels corrected."
+    }
+  ],
+  "before_after": "corrections/v3/BEFORE-AFTER.json",
+  "developmental_reconsideration": "corrections/v3/SCIENTIFIC-RECONCILIATION.md",
+  "preservation": "A1v2,A2v4,A3v3 and six terminal constituent judgments unchanged. Existing S constructions retain their proof/observation scopes and exact finite bytes; all changes are author-owned.",
+  "earlier_finding_body_scope": "QF01/QF02/QF03 bodies describe the exact v2 correction. QF02/QF03 and all74 QF01 gains/nine supplements are accepted and preserved; the residual QF01 causal claim is superseded only by the explicit v3 finding below."
+}

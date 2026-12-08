@@ -1,0 +1,64 @@
+{
+  "scope": "AR/IR directional census and exact member contracts; structural only",
+  "errors": [],
+  "counts": {
+    "MATERIAL_RELATION": 233,
+    "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE": 7
+  },
+  "corrupted_copy_controls": [
+    {
+      "mutation": "removed_block",
+      "detected": true,
+      "errors": [
+        "population mismatch",
+        "reported census mismatch"
+      ]
+    },
+    {
+      "mutation": "duplicated_block",
+      "detected": true,
+      "errors": [
+        "duplicate directed slot",
+        "reported census mismatch"
+      ]
+    },
+    {
+      "mutation": "removed_member_interface",
+      "detected": true,
+      "errors": [
+        "X-ARIR-AR-01-FORWARD: member/Cartesian mismatch"
+      ]
+    },
+    {
+      "mutation": "false_reported_material_count",
+      "detected": true,
+      "errors": [
+        "reported status count mismatch: material"
+      ]
+    }
+  ],
+  "input_subject_checks": [
+    {
+      "path": "research/archives/PROPERTY-REGISTER.json",
+      "matches_received_subject": true
+    },
+    {
+      "path": "research/archives/TYPED-SEMANTICS.json",
+      "matches_received_subject": true
+    },
+    {
+      "path": "research/retrieval/properties.json",
+      "matches_received_subject": true
+    },
+    {
+      "path": "research/retrieval/predicates.json",
+      "matches_received_subject": true
+    },
+    {
+      "path": "research/retrieval/profiles.json",
+      "matches_received_subject": true
+    }
+  ],
+  "result": "PASS",
+  "independent_scientific_review": false
+}
