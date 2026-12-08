@@ -1408,7 +1408,7 @@ fi
 if [ "$schema_required" -eq 1 ]; then
   ensure_python
   schema_error=""
-  if ! schema_error="$("${py_cmd[@]}" - "$file" <<'PY'
+  if ! schema_error="$("${py_cmd[@]}" - "$file" "$(dirname "${BASH_SOURCE[0]}")/check-authorization-binding.sh" <<'PY'
 import ast
 import datetime as dt
 import hashlib
@@ -1416,9 +1416,13 @@ import json
 import os
 import re
 import shlex
+import subprocess
 import sys
+import tempfile
+import urllib.parse
 
 
+authorization_helper = os.path.abspath(sys.argv[2])
 path = os.path.abspath(sys.argv[1])
 with open(path, "r", encoding="utf-8") as handle:
     lines = handle.read().splitlines()
@@ -1518,153 +1522,611 @@ def reject_constant(value):
     raise NonStandardConstant(value)
 
 
-def readback_argv(command, runner):
+DIRECT_ACTIONS = {
+    "issue": {"close", "reopen", "edit", "comment", "delete"},
+    "pr": {"merge", "close", "reopen", "edit", "comment", "review"},
+    "label": {"create", "edit", "delete"},
+    "release": {"create", "edit", "delete"},
+}
+
+
+def literal_shell_text(text, runner):
+    """Accept literal arguments without confusing quoted prose with execution."""
+    quote = None
+    escaped = False
+    for character in text:
+        if character in "\r\n":
+            return False
+        if escaped:
+            escaped = False
+            continue
+        if quote == "'":
+            if character == "'":
+                quote = None
+            continue
+        if character == "\\" and runner == "bash":
+            escaped = True
+            continue
+        if quote == '"':
+            if character == '"':
+                quote = None
+            elif character in "$`":
+                return False
+            continue
+        if character in "'\"":
+            quote = character
+        elif character in ";&|`<>$(){}" or (runner == "powershell" and character in "@[]"):
+            return False
+    return quote is None and not escaped
+
+
+def command_context(command, runner):
+    """Read literal execution context; never borrow this checker's environment."""
+    context = {}
     if runner == "python":
         try:
             expression = ast.parse(command, mode="eval").body
-            if not isinstance(expression, ast.Call):
+            if not isinstance(expression, ast.Call) or not isinstance(expression.func, ast.Attribute):
                 return None
-            function = expression.func
-            if not (
-                isinstance(function, ast.Attribute)
-                and function.attr == "run"
-                and isinstance(function.value, ast.Name)
-                and function.value.id == "subprocess"
-            ):
+            if not (isinstance(expression.func.value, ast.Name) and expression.func.value.id == "subprocess" and expression.func.attr == "run"):
                 return None
             if len(expression.args) != 1:
                 return None
             argv = ast.literal_eval(expression.args[0])
             if not isinstance(argv, (list, tuple)) or not argv or not all(isinstance(item, str) for item in argv):
                 return None
-            keywords = {item.arg: ast.literal_eval(item.value) for item in expression.keywords if item.arg}
-            if len(keywords) != len(expression.keywords):
+            keywords = {}
+            for item in expression.keywords:
+                if item.arg is None or item.arg in keywords:
+                    return None
+                keywords[item.arg] = ast.literal_eval(item.value)
+            if set(keywords) - {"capture_output", "text", "check", "env"} or keywords.get("capture_output") is not True:
                 return None
-            if set(keywords) - {"capture_output", "text", "check"}:
+            if any(type(keywords[key]) is not bool for key in ("text", "check") if key in keywords):
                 return None
-            if keywords.get("capture_output") is not True:
+            context = keywords.get("env", {})
+            if not isinstance(context, dict) or set(context) - {"GH_HOST", "GH_REPO"} or not all(isinstance(v, str) and v for v in context.values()):
                 return None
-            return list(argv)
-        except (SyntaxError, ValueError):
+            return list(argv), context
+        except (SyntaxError, ValueError, TypeError):
             return None
 
-    shell_command = command.strip()
-    if runner == "powershell" and shell_command.startswith("& "):
-        shell_command = shell_command[2:].lstrip()
-    if runner == "powershell" and re.search(r"[@$(){}\[\]]", shell_command):
-        return None
-    if re.search(r"[;&|`<>\r\n]|\$\(", shell_command):
+    text = command.strip()
+    if runner == "powershell":
+        while text.startswith("$env:"):
+            match = re.match(r'''^\$env:(GH_HOST|GH_REPO)\s*=\s*(['"])([A-Za-z0-9._/-]+)\2\s*;\s*''', text)
+            if not match or match[1] in context:
+                return None
+            context[match[1]] = match[3]
+            text = text[match.end():]
+        if text.startswith("& "):
+            text = text[2:].lstrip()
+    if not literal_shell_text(text, runner):
         return None
     try:
-        return shlex.split(shell_command, posix=True)
+        argv = shlex.split(text, posix=True)
     except ValueError:
         return None
+    if runner == "bash":
+        while argv and re.match(r"^[A-Za-z_][A-Za-z0-9_]*=", argv[0]):
+            key, value = argv.pop(0).split("=", 1)
+            if key not in {"GH_HOST", "GH_REPO"} or key in context or not value:
+                return None
+            context[key] = value
+    return argv, context
 
 
-def api_endpoint_matches(endpoint, target_kind, target_id):
-    escaped_id = re.escape(target_id)
-    patterns = {
-        "issue": rf"(?:^|/)issues/{escaped_id}(?:$|[/?])",
-        "pr": rf"(?:^|/)pulls/{escaped_id}(?:$|[/?])",
-        "milestone": rf"(?:^|/)milestones/{escaped_id}(?:$|[/?])",
-        "label": rf"(?:^|/)labels/{escaped_id}(?:$|[/?])",
-        "release": rf"(?:^|/)releases/(?:tags/)?{escaped_id}(?:$|[/?])",
-        "release-asset": rf"(?:^|/)releases/assets/{escaped_id}(?:$|[/?])",
-    }
-    return re.search(patterns[target_kind], endpoint) is not None
+def readback_argv(command, runner):
+    parsed = command_context(command, runner)
+    return parsed[0] if parsed else None
 
 
-def parse_readonly_options(arguments, value_flags, switch_flags):
+def normalized_host(host):
+    if not isinstance(host, str) or len(host) > 253 or not re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?", host):
+        raise ValueError("unresolved or unsupported host")
+    if any(not part or part.startswith("-") or part.endswith("-") for part in host.split(".")):
+        raise ValueError("invalid host")
+    return host.lower()
+
+
+def normalized_repository(repository):
+    if not isinstance(repository, str) or not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository):
+        raise ValueError("unresolved or unsupported repository")
+    if any(part in {".", ".."} for part in repository.split("/")):
+        raise ValueError("invalid repository")
+    return repository.lower()
+
+
+def repository_selector(selector, context):
+    parts = selector.split("/")
+    if len(parts) == 3:
+        host, repository = parts[0], "/".join(parts[1:])
+    elif len(parts) == 2:
+        host, repository = context.get("GH_HOST"), selector
+    else:
+        raise ValueError("repository selector must resolve HOST/OWNER/REPO")
+    return normalized_host(host), normalized_repository(repository)
+
+
+def endpoint_parts(path, host):
+    """Exact REST repository-object path, without suffix or descendant matches."""
+    parts = path.removeprefix("/").split("/")
+    if len(parts) < 3 or parts[0] != "repos":
+        raise ValueError("readback endpoint is not a repository object")
+    repository = normalized_repository("/".join(parts[1:3]))
+    tail = parts[3:]
+    if not tail:
+        return host, repository, "repository", "", "repository"
+    resources = {"issues": "issue", "pulls": "pr", "milestones": "milestone", "labels": "label"}
+    if len(tail) == 2 and tail[0] in resources:
+        identity = urllib.parse.unquote(tail[1], errors="strict")
+        if not identity or identity in {".", ".."} or (tail[0] != "labels" and not re.fullmatch(r"[0-9]+", identity)):
+            raise ValueError("invalid object identifier")
+        return host, repository, resources[tail[0]], identity, "id"
+    if len(tail) == 2 and tail[0] == "releases" and re.fullmatch(r"[0-9]+", tail[1]):
+        return host, repository, "release", tail[1], "id"
+    if len(tail) == 3 and tail[:2] == ["releases", "tags"] and tail[2]:
+        return host, repository, "release", urllib.parse.unquote(tail[2], errors="strict"), "tag"
+    if len(tail) == 3 and tail[:2] == ["releases", "assets"] and re.fullmatch(r"[0-9]+", tail[2]):
+        return host, repository, "release-asset", tail[2], "id"
+    raise ValueError("unsupported or descendant object endpoint")
+
+
+def object_url(value):
+    if not isinstance(value, str) or re.search(r"[\s\x00-\x1f\x7f]|%(?![0-9A-Fa-f]{2})", value):
+        raise ValueError("malformed object URL")
+    parsed = urllib.parse.urlsplit(value)
+    if parsed.scheme != "https" or not parsed.hostname or parsed.netloc.lower() != parsed.hostname.lower() or parsed.query or parsed.fragment:
+        raise ValueError("unsupported object URL")
+    host = normalized_host(parsed.hostname)
+    if host == "api.github.com":
+        return endpoint_parts(parsed.path, "github.com")
+    if parsed.path.startswith("/api/v3/"):
+        if host == "github.com":
+            raise ValueError("public GitHub does not use a GHES API path")
+        return endpoint_parts(parsed.path[len("/api/v3/" ):], host)
+    parts = parsed.path.removeprefix("/").split("/")
+    if len(parts) < 2:
+        raise ValueError("object URL omits repository")
+    repository = normalized_repository("/".join(parts[:2]))
+    tail = parts[2:]
+    if not tail:
+        return host, repository, "repository", "", "repository"
+    if len(tail) == 2 and tail[0] in {"issues", "pull", "milestone"} and re.fullmatch(r"[0-9]+", tail[1]):
+        return host, repository, {"issues": "issue", "pull": "pr", "milestone": "milestone"}[tail[0]], tail[1], "id"
+    if len(tail) >= 3 and tail[:2] == ["releases", "tag"]:
+        return host, repository, "release", urllib.parse.unquote("/".join(tail[2:]), errors="strict"), "tag"
+    if len(tail) == 2 and tail[0] == "labels" and tail[1]:
+        return host, repository, "label", urllib.parse.unquote(tail[1], errors="strict"), "id"
+    raise ValueError("unsupported object URL path")
+
+
+def parse_readonly_options(arguments, value_flags, switch_flags, boolean_flags=()):
     parsed = []
+    seen = set()
     index = 0
     while index < len(arguments):
         argument = arguments[index]
-        if argument in switch_flags:
-            parsed.append((argument, None))
-            index += 1
-            continue
-        if argument in value_flags:
-            if index + 1 >= len(arguments):
+        flag, equals, value = argument.partition("=")
+        if flag in boolean_flags:
+            if equals and value not in {"true", "false"}:
                 return None
-            parsed.append((argument, arguments[index + 1]))
-            index += 2
-            continue
-        equal_flag = next((
-            flag for flag in value_flags
-            if flag.startswith("--")
-            and argument.startswith(flag + "=")
-            and argument != flag + "="
-        ), None)
-        if equal_flag is not None:
-            parsed.append((equal_flag, argument[len(equal_flag) + 1:]))
-            index += 1
-            continue
-        return None
+            value = value if equals else "true"
+        elif flag in value_flags:
+            if not equals:
+                index += 1
+                if index >= len(arguments):
+                    return None
+                value = arguments[index]
+            if not value:
+                return None
+        elif argument in switch_flags:
+            flag, value = argument, None
+        else:
+            return None
+        canonical = "--repo" if flag == "-R" else flag
+        if canonical in seen:
+            return None
+        seen.add(canonical)
+        parsed.append((canonical, value))
+        index += 1
     return parsed
 
 
+def target_token(token, kind):
+    if token.startswith("https://"):
+        destination = object_url(token)
+        if destination[2] != kind:
+            raise ValueError("target URL kind conflicts")
+        return destination[3], destination[:2]
+    if not token or token.startswith("-"):
+        raise ValueError("invalid target token")
+    return token, None
+
+
+def api_query_identity(endpoint, options, context):
+    hostname = dict(options).get("--hostname")
+    if endpoint.startswith("https://"):
+        identity = object_url(endpoint)
+        if not (endpoint.lower().startswith("https://api.github.com/") or "/api/v3/" in endpoint):
+            raise ValueError("API query requires an API URL")
+        if hostname and normalized_host(hostname) != identity[0]:
+            raise ValueError("API hostname conflicts with endpoint")
+        return identity
+    if "?" in endpoint or "#" in endpoint or re.search(r"%(?![0-9A-Fa-f]{2})", endpoint):
+        raise ValueError("unsupported API endpoint")
+    return endpoint_parts(endpoint, normalized_host(hostname or context.get("GH_HOST")))
+
+
+def readback_projection(options, kind, expected_field, payload, api=False):
+    selected = dict(options)
+    if any(flag in selected for flag in {"--template", "--web", "--paginate", "--slurp", "--include", "--verbose"}):
+        raise ValueError("readback changes the object representation")
+    if "--jq" in selected and selected["--jq"] != ".":
+        raise ValueError("readback projection may not fabricate or reshape an object")
+    if api:
+        return
+    fields = selected.get("--json", "").split(",")
+    if not fields or any(not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", field) for field in fields) or len(set(fields)) != len(fields):
+        raise ValueError("readback requires an explicit unique JSON field projection")
+    requested = set(fields)
+    identifiers = {"issue": "number", "pr": "number", "release": "tagName"}
+    if kind not in identifiers or identifiers[kind] not in requested:
+        raise ValueError("readback projection omits the object identifier")
+    if "url" not in requested and not (kind == "release" and {"apiUrl", "databaseId"}.issubset(requested)):
+        raise ValueError("readback projection omits the destination identity")
+    if expected_field is not None and expected_field not in requested:
+        raise ValueError("readback projection omits the checked field")
+    if payload is not None and not set(payload).issubset(requested):
+        raise ValueError("captured object contains fields the query did not request")
+
+
+def readback_query(command, runner, kind, target_id, require_destination=False, expected_field=None, payload=None):
+    parsed = command_context(command, runner)
+    if not parsed:
+        raise ValueError("unsupported readback command")
+    argv, context = parsed
+    if len(argv) >= 4 and argv[:3] in [["gh", "issue", "view"], ["gh", "pr", "view"], ["gh", "release", "view"]]:
+        actual_id, url_destination = target_token(argv[3], argv[1])
+        if argv[1] != kind or actual_id != target_id:
+            raise ValueError("readback target conflicts")
+        options = parse_readonly_options(argv[4:], {"--json", "--jq", "--template", "--repo", "-R"}, {"--comments", "--web"})
+    elif kind == "label" and argv[:3] == ["gh", "label", "list"]:
+        options = parse_readonly_options(argv[3:], {"--search", "--json", "--jq", "--template", "--limit", "--order", "--sort", "--repo", "-R"}, {"--web"})
+        if options is None or [v for k, v in options if k == "--search"] != [target_id]:
+            raise ValueError("label search is not exact")
+        url_destination = None
+    elif len(argv) >= 3 and argv[:2] == ["gh", "api"]:
+        options = parse_readonly_options(argv[3:], {"--jq", "--template", "--hostname", "--cache"}, {"--paginate", "--slurp", "--include", "--verbose"})
+        if options is None:
+            raise ValueError("unsupported API readback options")
+        if require_destination:
+            readback_projection(options, kind, expected_field, payload, api=True)
+        # Shape checking precedes evidence diagnostics; no hostname is inferred
+        # for the later destination join from this non-evidentiary placeholder.
+        query_context = context if require_destination else {**context, "GH_HOST": context.get("GH_HOST", "shape.invalid")}
+        identity = api_query_identity(argv[2], options, query_context)
+        if identity[2:4] != (kind, target_id):
+            raise ValueError("API readback target conflicts")
+        return identity[:2]
+    else:
+        raise ValueError("unsupported readback query")
+    if options is None:
+        raise ValueError("unsupported readback options")
+    if require_destination:
+        readback_projection(options, kind, expected_field, payload)
+    return command_destination(options, context, url_destination) if require_destination else None
+
+
 def approved_readback_query(command, runner, target_kind, target_id):
-    argv = readback_argv(command, runner)
-    if not argv:
+    try:
+        readback_query(command, runner, target_kind, target_id)
+        return True
+    except (ValueError, UnicodeError):
         return False
-    write_flags = {"--method", "-X", "--input", "--field", "-f", "--raw-field", "-F"}
-    for argument in argv:
-        if argument in write_flags:
-            return False
-        if any(argument.startswith(flag + "=") for flag in {"--method", "--input", "--field", "--raw-field"}):
-            return False
-        if any(argument.startswith(flag) and argument != flag for flag in {"-X", "-f", "-F"}):
-            return False
-    direct_forms = {
-        "issue": ["gh", "issue", "view", target_id],
-        "pr": ["gh", "pr", "view", target_id],
-        "release": ["gh", "release", "view", target_id],
-    }
-    if target_kind in direct_forms and argv[:4] == direct_forms[target_kind]:
-        return parse_readonly_options(
-            argv[4:],
-            {"--json", "--jq", "--template"},
-            {"--comments", "--web"},
-        ) is not None
-    if target_kind == "label" and argv[:3] == ["gh", "label", "list"]:
-        label_args = argv[3:]
-        label_options = parse_readonly_options(
-            label_args,
-            {"--search", "--json", "--jq", "--template", "--limit", "--order", "--sort"},
-            {"--web"},
-        )
-        if label_options is None:
-            return False
-        search_values = [value for flag, value in label_options if flag == "--search"]
-        return search_values == [target_id]
-    if len(argv) >= 3 and argv[:2] == ["gh", "api"]:
-        endpoint = argv[2]
-        if endpoint.startswith("-"):
-            return False
-        return api_endpoint_matches(endpoint, target_kind, target_id) and parse_readonly_options(
-            argv[3:],
-            {"--jq", "--template", "--hostname", "--cache"},
-            {"--paginate", "--slurp", "--include", "--verbose"},
-        ) is not None
-    return False
 
 
 def effective_mutation(command, runner):
     argv = readback_argv(command, runner)
-    if not argv or len(argv) < 4 or argv[0] != "gh":
+    if not argv or len(argv) < 4 or argv[0] != "gh" or argv[1] not in DIRECT_ACTIONS or argv[2] not in DIRECT_ACTIONS[argv[1]]:
         return None
-    direct_actions = {
-        "issue": {"close", "reopen", "edit", "comment", "delete"},
-        "pr": {"merge", "close", "reopen", "edit", "comment", "review"},
-        "label": {"create", "edit", "delete"},
-        "release": {"create", "edit", "delete"},
-    }
-    target_kind = argv[1]
-    action = argv[2]
-    target_id = argv[3]
-    if target_kind not in direct_actions or action not in direct_actions[target_kind] or target_id.startswith("-"):
+    try:
+        target_id, _ = target_token(argv[3], argv[1])
+    except (ValueError, UnicodeError):
         return None
-    return action, target_kind, target_id
+    return argv[2], argv[1], target_id
+
+
+def command_destination(options, context, url_destination=None):
+    selector = dict(options).get("--repo")
+    selected = repository_selector(selector, context) if selector else None
+    if url_destination:
+        if selected and selected != url_destination:
+            raise ValueError("target URL conflicts with repository selector")
+        return url_destination
+    if selected:
+        return selected
+    if "GH_REPO" not in context:
+        raise ValueError("execution repository is unresolved")
+    return repository_selector(context["GH_REPO"], context)
+
+
+def mutation_destination(command, runner):
+    argv, context = command_context(command, runner)
+    kind, action = argv[1:3]
+    _, url_destination = target_token(argv[3], kind)
+    # Exact option arities prevent a body/comment containing --repo from being
+    # mistaken for an effective selector. Unsupported forms are not guessed.
+    values = {"--repo", "-R"}
+    switches = set()
+    if action in {"close", "reopen"}:
+        values |= {"--comment", "-c", "--reason", "-r"}
+        switches |= {"--delete-branch", "-d"}
+    elif action == "delete":
+        switches |= {"--yes", "-y", "--cleanup-tag"}
+    elif action in {"edit", "create"}:
+        values |= {"--title", "-t", "--body", "-b", "--body-file", "-F", "--add-assignee", "--remove-assignee", "--add-label", "--remove-label", "--add-project", "--remove-project", "--milestone", "-m", "--base", "-B", "--color", "-c", "--description", "-d", "--name", "-n", "--notes", "--notes-file", "--notes-start-tag", "--target", "--discussion-category", "--latest", "--draft", "--prerelease"}
+        switches |= {"--remove-milestone", "--force", "-f", "--generate-notes", "--verify-tag", "--fail-on-no-commits"}
+    elif action == "comment":
+        values |= {"--body", "-b", "--body-file", "-F"}
+        switches |= {"--edit-last", "--create-if-none", "--delete-last", "--yes"}
+    elif action == "review":
+        values |= {"--body", "-b", "--body-file", "-F"}
+        switches |= {"--approve", "-a", "--comment", "-c", "--request-changes", "-r"}
+    elif action == "merge":
+        values |= {"--author-email", "--body", "-b", "--body-file", "-F", "--match-head-commit", "--subject", "-t"}
+        switches |= {"--admin", "--auto", "--delete-branch", "--disable-auto", "--merge", "-m", "--rebase", "-r", "--squash", "-s"}
+    booleans = {"--latest", "--draft", "--prerelease"} if kind == "release" and action in {"edit", "create"} else set()
+    values -= booleans
+    options = parse_readonly_options(argv[4:], values, switches, booleans)
+    if options is None:
+        raise ValueError("unsupported or conflicting mutation options")
+    return command_destination(options, context, url_destination)
+
+
+def received_object_destination(payload, kind, target_id, expected_destination):
+    identifiers = {"issue": ["number"], "pr": ["number"], "milestone": ["number"], "label": ["name"], "release": ["tag_name", "tagName"], "release-asset": ["id"]}[kind]
+    supplied = [payload[key] for key in identifiers if key in payload]
+    if not supplied or any(isinstance(value, (dict, list, bool)) or str(value) != target_id for value in supplied):
+        raise ValueError("returned object identifier is absent or conflicting")
+    object_seen = False
+    for key in ("url", "html_url", "apiUrl", "repository_url"):
+        if key not in payload:
+            continue
+        identity = object_url(payload[key])
+        if identity[:2] != expected_destination:
+            raise ValueError(f"returned {key} destination conflicts")
+        if key == "repository_url":
+            if identity[2] != "repository":
+                raise ValueError("returned repository_url is not a repository")
+            continue
+        if identity[2] != kind:
+            raise ValueError(f"returned {key} kind conflicts")
+        expected_id = target_id
+        if kind == "release" and identity[4] == "id":
+            numeric_ids = []
+            for identifier in ("databaseId", "id"):
+                if identifier not in payload:
+                    continue
+                value = payload[identifier]
+                if type(value) in {int, str} and re.fullmatch(r"[0-9]+", str(value)):
+                    numeric_ids.append(str(value))
+                elif identifier == "databaseId" or not isinstance(value, str):
+                    raise ValueError("returned release numeric identifier is invalid")
+            if not numeric_ids or len(set(numeric_ids)) != 1:
+                raise ValueError("returned release URL lacks its numeric id")
+            expected_id = numeric_ids[0]
+        if identity[3] != expected_id:
+            raise ValueError(f"returned {key} object identity conflicts")
+        object_seen = True
+    if not object_seen:
+        raise ValueError("returned object URL is absent")
+
+
+def authorization_destination(grant_id, grant, destination, kind, target_id):
+    keys = {key.strip() for key in grant["binds"].split(",")}
+    if not {"host", "repository", "target_kind", "target_id"}.issubset(keys):
+        raise ValueError("grant must bind host,repository,target_kind,target_id")
+    normalized = dict(grant)
+    # Preserve existing literal alternatives; the generic owner decides
+    # membership against the one actual destination, not the joined spelling.
+    normalized["host"] = "|".join(normalized_host(value) for value in grant.get("host", "").split("|"))
+    normalized["repository"] = "|".join(normalized_repository(value) for value in grant.get("repository", "").split("|"))
+    # Existing generic authority owner remains the only range/default-deny
+    # implementation. This derivative keeps original metadata and other binds.
+    invocation = {"host": destination[0], "repository": destination[1], "target_kind": kind, "target_id": target_id}
+    if "action" in keys:
+        invocation["action"] = grant["action"]
+    with tempfile.TemporaryDirectory(prefix="implementaudit-external-binding-") as temporary:
+        auth_path = os.path.join(temporary, "authorization.txt")
+        invocation_path = os.path.join(temporary, "invocation.txt")
+        with open(auth_path, "w", encoding="utf-8") as handle:
+            handle.write("".join(f"{key}: {value}\n" for key, value in normalized.items()))
+        with open(invocation_path, "w", encoding="utf-8") as handle:
+            handle.write("".join(f"param.{key}: {value}\n" for key, value in invocation.items()))
+        result = subprocess.run(["bash", authorization_helper, "--auth", auth_path, "--invocation", invocation_path], capture_output=True, text=True)
+        if result.returncode:
+            raise ValueError(f"authorization grant {grant_id}: effective destination is not authorized")
+
+
+def captured_python_mutation(node):
+    if not isinstance(node, ast.Call) or not isinstance(node.func, ast.Attribute):
+        return False
+    if not (isinstance(node.func.value, ast.Name) and node.func.value.id == "subprocess" and node.func.attr == "run"):
+        return False
+    if not node.args or not isinstance(node.args[0], (ast.List, ast.Tuple)):
+        return False
+    prefix = node.args[0].elts[:3]
+    if len(prefix) != 3 or not all(isinstance(item, ast.Constant) and isinstance(item.value, str) for item in prefix):
+        return False
+    executable, kind, action = [item.value for item in prefix]
+    if executable != "gh" or kind not in DIRECT_ACTIONS or action not in DIRECT_ACTIONS[kind]:
+        return False
+    return any(item.arg is None or item.arg in {"stdout", "stderr"} or (item.arg == "capture_output" and not (isinstance(item.value, ast.Constant) and item.value.value is False)) for item in node.keywords)
+
+
+def checked_python_result(statement, variable, in_loop):
+    def actual_return(node):
+        return isinstance(node, ast.Attribute) and node.attr == "returncode" and isinstance(node.value, ast.Name) and node.value.id == variable
+    if isinstance(statement, ast.Expr) and isinstance(statement.value, ast.Call):
+        call = statement.value
+        return isinstance(call.func, ast.Attribute) and call.func.attr == "check_returncode" and isinstance(call.func.value, ast.Name) and call.func.value.id == variable and not call.args and not call.keywords
+    if not isinstance(statement, ast.If) or statement.orelse:
+        return False
+    condition = statement.test
+    nonzero = actual_return(condition)
+    if isinstance(condition, ast.Compare) and len(condition.ops) == 1 and len(condition.comparators) == 1:
+        nonzero = actual_return(condition.left) and isinstance(condition.ops[0], ast.NotEq) and isinstance(condition.comparators[0], ast.Constant) and condition.comparators[0].value == 0
+    if not nonzero or not statement.body:
+        return False
+    last = statement.body[-1]
+    # Exact original O4 print(...); break remains admitted. A nested/dead
+    # condition or a merely printed token does not create a failure guard.
+    return isinstance(last, ast.Raise) or (in_loop and isinstance(last, ast.Break)) or (
+        isinstance(last, ast.Expr) and isinstance(last.value, ast.Call)
+        and isinstance(last.value.func, ast.Attribute)
+        and isinstance(last.value.func.value, ast.Name)
+        and last.value.func.value.id == "sys" and last.value.func.attr == "exit"
+        and len(last.value.args) == 1 and isinstance(last.value.args[0], ast.Constant)
+        and type(last.value.args[0].value) is int and last.value.args[0].value != 0
+    )
+
+
+def check_python_block(code):
+    try:
+        tree = ast.parse(code)
+    except SyntaxError:
+        raise ValueError("unsupported Python mutation block syntax")
+
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call):
+            continue
+        captured = any(item.arg is None or item.arg in {"stdout", "stderr"} or (item.arg == "capture_output" and not (isinstance(item.value, ast.Constant) and item.value.value is False)) for item in node.keywords)
+        if not captured:
+            continue
+        if not (isinstance(node.func, ast.Attribute) and isinstance(node.func.value, ast.Name) and node.func.value.id == "subprocess" and node.func.attr == "run" and node.args and isinstance(node.args[0], (ast.List, ast.Tuple))):
+            raise ValueError("unsupported captured Python invocation")
+        prefix = node.args[0].elts[:3]
+        if len(prefix) != 3 or not all(isinstance(item, ast.Constant) and isinstance(item.value, str) for item in prefix):
+            raise ValueError("unresolved captured Python operation prefix")
+        executable, kind, action = [item.value for item in prefix]
+        if executable != "gh":
+            raise ValueError("unsupported captured Python executable")
+        if kind not in DIRECT_ACTIONS or action not in DIRECT_ACTIONS[kind]:
+            # Only known read-only gh forms may be outside the mutation check.
+            if (kind, action) not in {("issue", "view"), ("pr", "view"), ("release", "view"), ("label", "list")}:
+                if kind != "api":
+                    raise ValueError("unsupported captured Python operation")
+                try:
+                    argv = ast.literal_eval(node.args[0])
+                except (ValueError, TypeError):
+                    raise ValueError("unresolved captured Python API operation")
+                if parse_readonly_options(argv[3:], {"--jq", "--template", "--hostname", "--cache"}, {"--paginate", "--slurp", "--include", "--verbose"}) is None:
+                    raise ValueError("unsupported captured Python API mutation")
+        if any(item.arg == "shell" and not (isinstance(item.value, ast.Constant) and item.value.value is False) for item in node.keywords):
+            raise ValueError("unsupported captured Python shell invocation")
+
+
+    parents = {child: parent for parent in ast.walk(tree) for child in ast.iter_child_nodes(parent)}
+    for node in ast.walk(tree):
+        if not isinstance(node, (ast.List, ast.Tuple)) or len(node.elts) < 3:
+            continue
+        prefix = node.elts[:3]
+        if not all(isinstance(item, ast.Constant) and isinstance(item.value, str) for item in prefix):
+            continue
+        executable, kind, action = [item.value for item in prefix]
+        if executable != "gh" or kind not in DIRECT_ACTIONS or action not in DIRECT_ACTIONS[kind]:
+            continue
+        parent = parents.get(node)
+        if not (isinstance(parent, ast.Call) and parent.args and parent.args[0] is node and isinstance(parent.func, ast.Attribute) and isinstance(parent.func.value, ast.Name) and parent.func.value.id == "subprocess" and parent.func.attr == "run"):
+            raise ValueError("unsupported Python mutation invocation")
+
+    def statements(body, in_loop=False):
+        for index, statement in enumerate(body):
+            calls = [node for node in ast.walk(statement) if captured_python_mutation(node)]
+            if not calls:
+                continue
+            if isinstance(statement, ast.For):
+                try:
+                    values = ast.literal_eval(statement.iter)
+                except (ValueError, TypeError):
+                    raise ValueError("unsupported captured mutation loop")
+                if not isinstance(values, (list, tuple)) or statement.orelse:
+                    raise ValueError("unsupported captured mutation loop")
+                statements(statement.body, in_loop=True)
+                continue
+            if len(calls) != 1 or not isinstance(statement, (ast.Assign, ast.Expr)) or statement.value is not calls[0]:
+                raise ValueError("unsupported captured mutation control flow")
+            call = calls[0]
+            keyword_names = [item.arg for item in call.keywords]
+            if None in keyword_names or len(keyword_names) != len(set(keyword_names)):
+                raise ValueError("ambiguous captured mutation options")
+            if any(item.arg == "check" and isinstance(item.value, ast.Constant) and item.value.value is True for item in call.keywords):
+                continue
+            variable = None
+            if isinstance(statement, ast.Assign) and len(statement.targets) == 1 and isinstance(statement.targets[0], ast.Name):
+                variable = statement.targets[0].id
+            following = body[index + 1] if index + 1 < len(body) else None
+            if not variable or not checked_python_result(following, variable, in_loop):
+                raise ValueError("captured Python mutation lacks its actual same-block returncode check")
+    statements(tree.body)
+
+
+def check_operation_blocks():
+    if not mutation_records:
+        return
+    blocks = []
+    fence = None
+    language = ""
+    content = []
+    for line in lines:
+        match = re.match(r"^\s*(`{3,}|~{3,})(.*)$", line)
+        if match and fence is None:
+            fence, language, content = match[1], match[2].strip().lower(), []
+        elif match and fence and match[1][0] == fence[0] and len(match[1]) >= len(fence) and not match[2].strip():
+            blocks.append((language, "\n".join(content)))
+            fence = None
+        elif fence:
+            content.append(line)
+    if fence:
+        blocks.append((language, "\n".join(content)))
+    for language, code in blocks:
+        if language in {"python", "py", "python3"}:
+            check_python_block(code)
+            continue
+        executable_lines = [line.strip() for line in code.splitlines() if line.strip() and not line.lstrip().startswith("#")]
+        if language not in {"powershell", "pwsh", "ps1"}:
+            if re.search(r"\bgh\b", code) and re.search(r"\b(?:close|reopen|edit|comment|delete|merge|review|create)\b", code):
+                raise ValueError("supplied mutation block has an unsupported checked-return grammar")
+            continue
+        index = 0
+        while index < len(executable_lines):
+            line = executable_lines[index]
+            invocation = re.sub(r"^\$[A-Za-z_][A-Za-z0-9_]*\s*=\s*", "", line)
+            invocation = re.sub(r"\s+(?:\*>|[12]?>)\s*\$null\s*$", "", invocation)
+            parsed = command_context(invocation, "powershell")
+            if not parsed:
+                raise ValueError("unsupported compound PowerShell operation statement")
+            argv, _ = parsed
+            if not argv:
+                index += 1
+                continue
+            effect = effective_mutation(invocation, "powershell")
+            if effect:
+                following = executable_lines[index + 1] if index + 1 < len(executable_lines) else ""
+                if not re.fullmatch(r'''(?i)if\s*\(\s*\$LASTEXITCODE\s+-ne\s+0\s*\)\s*\{\s*(?:throw\s+[^{};]+|exit\s+[1-9][0-9]*)\s*;?\s*\}''', following):
+                    raise ValueError("PowerShell mutation lacks its actual same-block LASTEXITCODE check")
+                index += 2
+                continue
+            if argv[0].lower() not in {"write-output", "write-host"}:
+                # Unknown captured/suppressed operations are not nonmutating
+                # merely because a textual gh prefix failed to match.
+                readonly = len(argv) >= 3 and argv[:3] in [["gh", "issue", "view"], ["gh", "pr", "view"], ["gh", "release", "view"], ["gh", "label", "list"]]
+                if argv[:2] == ["gh", "api"] and len(argv) >= 3:
+                    readonly = parse_readonly_options(argv[3:], {"--jq", "--template", "--hostname", "--cache"}, {"--paginate", "--slurp", "--include", "--verbose"}) is not None
+                if not readonly:
+                    raise ValueError("unsupported PowerShell operation")
+            index += 1
 
 
 prefix_labels = {
@@ -1709,6 +2171,7 @@ mutation_fields = [
 ]
 mutation_records = {}
 mutation_effects = {}
+mutation_payloads = {}
 record_dir = os.path.realpath(os.path.dirname(path))
 target_kinds = {"issue", "pr", "milestone", "label", "release", "release-asset"}
 
@@ -1865,6 +2328,7 @@ for line in lines:
         die(f"external mutation {record_id}: parsed readback field '{readback_field}' value '{parsed}' does not match observed '{observed}'")
     if observed != expected:
         die(f"external mutation {record_id}: observed value '{observed}' does not match expected '{expected}'")
+    mutation_payloads[record_id] = payload
 
 
 referenced_grants = set()
@@ -1908,6 +2372,30 @@ for claim_id in claim_order:
                 f"authorization grant {grant_id}: target_id '{grant['target_id']}' "
                 f"does not bind mutation target '{target_id}'"
             )
+
+# Join only after the original structural/integrity/authority diagnostics.
+for claim_id in claim_order:
+    claim = claims[claim_id]
+    if claim.get("external-kind") != "mutation":
+        continue
+    record_id = claim["external-mutation-record"]
+    fields = mutation_records[record_id]
+    grant_id = claim["external-authorization-grant"]
+    _, kind, target_id = mutation_effects[record_id]
+    try:
+        destination = mutation_destination(fields["mutation-command"], fields["runner"])
+        readback_destination = readback_query(fields["readback-command"], fields["runner"], kind, target_id, require_destination=True, expected_field=fields["readback-field"], payload=mutation_payloads[record_id])
+        if destination != readback_destination:
+            raise ValueError("mutation and readback destinations conflict")
+        received_object_destination(mutation_payloads[record_id], kind, target_id, destination)
+        authorization_destination(grant_id, authorization_grants[grant_id], destination, kind, target_id)
+    except (ValueError, UnicodeError, OSError) as error:
+        die(f"external mutation {record_id}: destination binding rejected ({error})")
+try:
+    check_operation_blocks()
+except ValueError as error:
+    die(f"external mutation block: {error}")
+
 
 unused_grants = sorted(set(authorization_grants) - referenced_grants)
 if unused_grants:

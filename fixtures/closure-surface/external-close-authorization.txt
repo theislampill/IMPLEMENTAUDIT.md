@@ -4,6 +4,8 @@ grant_quote: Close issue 207 and read it back independently.
 scope: issue-207
 lifecycle: standing-authorization
 action: close
-binds: target_kind,target_id
+binds: host,repository,target_kind,target_id
+host: github.com
+repository: example/project
 target_kind: issue
 target_id: 207

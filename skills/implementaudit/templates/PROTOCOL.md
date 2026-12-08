@@ -1201,6 +1201,21 @@ closure claim beyond source, record one row per claim:
   `readback-sha256`, one top-level `readback-field`, and equal scalar
   `expected-value` / `observed-value` / parsed value. The mutator's output is
   not read-back evidence. Legacy rows without the new prefixes remain valid.
+  Bind the normalized actual host/repository as well as kind/ID through the
+  selected grant, supported mutation and original literal execution context,
+  independent read-only query and returned JSON object. Use the existing generic
+  authorization owner; grant values and the checker's later environment do not
+  fill missing invocation context. Direct JSON projections must contain the
+  checked scalar and the requested object identity, with no invented extra
+  fields. Conflicting or unresolved destinations refuse. The complete supported
+  forms and evidence ceilings are owned by External identity in
+  `references/repo-state-comparison.md`.
+  Available captured Python/suppressed PowerShell mutation blocks must check
+  their own actual return in the same block; unrelated status, result resets,
+  swallowed failures or unsupported forms cannot provide that evidence. Keep
+  the original checked edit-loop and ordinary paths. A record without a block
+  retains its reported-exit ceiling and needs separate receiving of the
+  authentic operation/result; it does not require a new universal wrapper.
 - The fenced block under `## Suggested Commit Message When No Commit Authorized`
   is a claim carrier. A digit or verdict token (`pass`, `fail`, `fixed`,
   `verified`, `closed`, `refuted`, or `machine-checked`) in that block requires
