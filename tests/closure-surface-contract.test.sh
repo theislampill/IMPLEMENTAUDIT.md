@@ -1502,13 +1502,11 @@ publication_identity_controls "$tmp"
 python3 tests/closure-external-identity-cases.py
 
 python3 -B tests/closure-deferral-resolution-cases.py
-# Temporary diagnostic order: observe the existing mutation controls before
-# the known-failing deferral canonical control; retain every invocation.
-# Keep each optional evidence leaf exclusive even when its parent exists.
 canonical_evidence_args=()
 if [ -n "${IMPLEMENTAUDIT_CLOSURE_CANONICAL_EVIDENCE_DIR:-}" ]; then
-  canonical_evidence_args=(--evidence-dir "$IMPLEMENTAUDIT_CLOSURE_CANONICAL_EVIDENCE_DIR/deferral-canonical")
+  canonical_evidence_args=(--evidence-dir "$IMPLEMENTAUDIT_CLOSURE_CANONICAL_EVIDENCE_DIR")
 fi
+python3 -B tests/closure-deferral-canonical-cases.py "${canonical_evidence_args[@]}"
 mutation_evidence_args=()
 mutation_canonical_evidence_args=()
 if [ -n "${IMPLEMENTAUDIT_CLOSURE_CANONICAL_EVIDENCE_DIR:-}" ]; then
@@ -1517,5 +1515,4 @@ if [ -n "${IMPLEMENTAUDIT_CLOSURE_CANONICAL_EVIDENCE_DIR:-}" ]; then
 fi
 python3 -B tests/closure-mutation-residue-cases.py "${mutation_evidence_args[@]}"
 python3 -B tests/closure-mutation-canonical-cases.py "${mutation_canonical_evidence_args[@]}"
-python3 -B tests/closure-deferral-canonical-cases.py "${canonical_evidence_args[@]}"
 printf 'closure-surface-contract: ok (contract + quota, kill-authority, #88 external-state, #78 deferral, and #138 automatic-effect controls)\n'

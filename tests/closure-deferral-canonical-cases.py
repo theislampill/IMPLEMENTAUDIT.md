@@ -12,13 +12,9 @@ import hashlib
 import importlib.util
 import io
 import json
-import os
 from pathlib import Path
 import shutil
-import subprocess
 import sys
-import threading
-import time
 import unittest
 import zipfile
 
@@ -46,217 +42,6 @@ def sha(raw):
 def inventory(root):
     return {path.relative_to(root).as_posix(): sha(path.read_bytes())
             for path in sorted(root.rglob('*')) if path.is_file() and not path.is_symlink()}
-
-
-class OwnedProcessObserver:
-    """Linux diagnostics for only the child and descendants we just launched.
-
-    This is an external observer. It does not alter production source, child
-    arguments/environment, pipes, signals, or the owner's limits. Its CPU/load
-    can perturb timing; this observation is not a repair for a past timeout.
-    Sampling can miss a short-lived process; its timings are observed intervals,
-    not exact exec/exit timestamps or a replacement for owner qualification.
-    """
-    interval = 0.05
-    max_processes = 2048
-    max_threads_per_process = 256
-    max_cmdline_bytes = 65536
-    max_total_cmdline_bytes = 2_000_000
-
-    def __init__(self, pid):
-        self.pid = pid
-        self.started = time.monotonic()
-        # The Popen child has not been reaped. Bind its start identity before
-        # the observation thread can run beside communicate().
-        self.root_start_ticks = self.identity(pid)['start_ticks']
-        self.stop = threading.Event()
-        self.thread = threading.Thread(target=self.watch, daemon=True)
-        self.processes = {}
-        self.total_cmdline_bytes = 0
-        self.errors = []
-        self.samples = 0
-        self.cpu_seconds = 0
-
-    @staticmethod
-    def read(pid, member, limit):
-        # Every PID comes from our Popen handle or a verified owned parent's
-        # children file. No /proc census, environment, file descriptors, or
-        # unrelated process data are read.
-        with (Path('/proc') / str(pid) / member).open('rb') as handle:
-            raw = handle.read(limit + 1)
-        if len(raw) > limit:
-            raise ValueError('owned process ' + member + ' exceeded diagnostic byte bound')
-        return raw
-
-    @classmethod
-    def identity(cls, pid):
-        raw = cls.read(pid, 'stat', 4096)
-        head, separator, tail = raw.rpartition(b') ')
-        fields = tail.split()
-        if not separator or int(head.split(b' ', 1)[0]) != pid or len(fields) < 20:
-            raise ValueError('malformed owned process identity')
-        return {'pid': pid, 'start_ticks': int(fields[19]), 'ppid': int(fields[1]),
-                'process_group': int(fields[2]), 'session': int(fields[3]),
-                'state': fields[0].decode('ascii'),
-                'user_ticks': int(fields[11]), 'system_ticks': int(fields[12])}
-
-    def sample(self):
-        queue = [(self.pid, None)]
-        visited = set()
-        while queue and not self.stop.is_set():
-            pid, parent = queue.pop()
-            if pid in visited:
-                continue
-            visited.add(pid)
-            try:
-                before = self.identity(pid)
-                if parent is None and before['start_ticks'] != self.root_start_ticks:
-                    raise ValueError('owned command PID no longer has its original start identity')
-                if parent is not None:
-                    actual_parent = self.identity(parent['pid'])
-                    if (actual_parent['start_ticks'] != parent['start_ticks']
-                            or before['ppid'] != parent['pid']):
-                        continue  # Process exit/reparenting is an observation gap.
-                raw = self.read(pid, 'cmdline', self.max_cmdline_bytes)
-                # Children may be spawned by a nonleader thread. Enumerate
-                # only tasks within this already-verified owned process,
-                # never a census of /proc or unrelated process identities.
-                children = []
-                with os.scandir(Path('/proc') / str(pid) / 'task') as tasks:
-                    for count, task in enumerate(tasks, 1):
-                        if self.stop.is_set():
-                            break
-                        if count > self.max_threads_per_process or not task.name.isdigit():
-                            raise ValueError('owned thread population exceeded diagnostic bound')
-                        try:
-                            raw_children = self.read(pid, 'task/' + task.name + '/children', 8192)
-                        except FileNotFoundError:
-                            # A thread may have exited. Only a still-identical
-                            # leader lacking children is a capability failure.
-                            if task.name != str(pid):
-                                continue
-                            retained = self.identity(pid)
-                            if retained['start_ticks'] == before['start_ticks']:
-                                raise ValueError('owned /proc children surface unavailable for live PID ' + str(pid))
-                            continue
-                        children.extend(raw_children.split())
-                        if len(children) > self.max_processes:
-                            raise ValueError('owned child population exceeded diagnostic bound')
-                after = self.identity(pid)
-                keys = ('pid', 'start_ticks', 'ppid', 'process_group', 'session')
-                if any(before[key] != after[key] for key in keys):
-                    continue
-            except (FileNotFoundError, ProcessLookupError):
-                continue  # Expected when a short-lived owned process exits.
-            key = (pid, after['start_ticks'])
-            if key not in self.processes:
-                if len(self.processes) >= self.max_processes:
-                    raise ValueError('owned process population exceeded diagnostic bound')
-                self.processes[key] = {'identity': {name: after[name] for name in keys},
-                                       'images': {}, 'samples': 0}
-            row = self.processes[key]
-            digest = sha(raw)
-            stamp = round(time.monotonic() - self.started, 6)
-            if digest not in row['images']:
-                if self.total_cmdline_bytes + len(raw) > self.max_total_cmdline_bytes:
-                    raise ValueError('owned command population exceeded diagnostic byte bound')
-                self.total_cmdline_bytes += len(raw)
-                row['images'][digest] = {
-                    'argv': [item.decode('utf-8', 'backslashreplace') for item in raw.rstrip(b'\0').split(b'\0')],
-                    'cmdline_base64': base64.b64encode(raw).decode('ascii'),
-                    'cmdline_sha256': digest, 'cmdline_bytes': len(raw),
-                    'first_seen_seconds': stamp, 'samples': 0}
-            row['images'][digest].update(last_seen_seconds=stamp)
-            row['images'][digest]['samples'] += 1
-            row.setdefault('first_seen_seconds', stamp)
-            row.update(last_seen_seconds=stamp, last_state=after['state'],
-                       user_ticks=after['user_ticks'], system_ticks=after['system_ticks'])
-            row['samples'] += 1
-            for child in children:
-                if not child.isdigit() or int(child) <= 0:
-                    raise ValueError('malformed owned child PID')
-                queue.append((int(child), after))
-        self.samples += 1
-
-    def watch(self):
-        started_cpu = time.thread_time()
-        try:
-            while not self.stop.is_set():
-                self.sample()
-                self.stop.wait(self.interval)
-        except Exception as error:
-            self.errors.append(type(error).__name__ + ': ' + str(error))
-        finally:
-            self.cpu_seconds = time.thread_time() - started_cpu
-
-    def finish(self):
-        self.stop.set()
-        self.thread.join(timeout=2)
-        alive = self.thread.is_alive()
-        errors = list(self.errors)
-        if alive:
-            errors.append('owned process observer did not stop within its diagnostic cleanup bound')
-        elif not self.processes:
-            errors.append('no owned process identity was observed')
-        # Never traverse a dictionary which an unfinished sampler can mutate.
-        # This is an explicit incomplete capture, not an empty successful tree.
-        processes = [] if alive else [dict(row, images=list(row['images'].values()))
-                                      for row in self.processes.values()]
-        return {'schema': 'implementaudit.owned-process-observation.v1',
-                'scope': 'external samples of this owned command child and its descendants; no owner authority',
-                'platform': sys.platform, 'root_pid': self.pid,
-                'root_start_ticks': self.root_start_ticks,
-                'clock_ticks_per_second': os.sysconf('SC_CLK_TCK'),
-                'sample_interval_seconds': self.interval, 'sample_count': self.samples,
-                'observer_cpu_seconds': round(self.cpu_seconds, 6),
-                'complete': not errors, 'errors': errors, 'snapshot_unavailable': alive,
-                'limits': {'processes': self.max_processes, 'cmdline_bytes': self.max_cmdline_bytes,
-                           'threads_per_process': self.max_threads_per_process,
-                           'total_cmdline_bytes': self.max_total_cmdline_bytes},
-                'processes': processes}
-
-
-def observed_command(argv, cwd):
-    # The qualified CI route is Linux. Other platforms still execute every
-    # original assertion with the original command helper; no observation is
-    # claimed when this Linux-only diagnostic surface is unavailable.
-    if not sys.platform.startswith('linux'):
-        return reader.command(argv, cwd), {'schema': 'implementaudit.owned-process-observation.v1',
-            'platform': sys.platform, 'complete': False, 'unavailable': 'Linux /proc required'}
-    # Match canonical_reader_test.command's invocation and environment exactly.
-    # Only the selected actual command uses Popen so its PID can be observed.
-    env = {key: value for key, value in os.environ.items()
-           if not key.startswith(('GIT_', 'IMPLEMENTAUDIT_'))}
-    env.update(PYTHONDONTWRITEBYTECODE='1', LC_ALL='C')
-    command = [str(value) for value in argv]
-    started = time.monotonic()
-    with subprocess.Popen(command, cwd=cwd, stdout=subprocess.PIPE,
-                          stderr=subprocess.PIPE, env=env) as process:
-        observer = None
-        try:
-            observer = OwnedProcessObserver(process.pid)
-            observer.thread.start()
-        except Exception as error:
-            observer = None
-            trace = {'schema': 'implementaudit.owned-process-observation.v1',
-                     'platform': sys.platform, 'root_pid': process.pid, 'complete': False,
-                     'errors': ['observer setup: ' + type(error).__name__ + ': ' + str(error)],
-                     'processes': []}
-        try:
-            try:
-                stdout, stderr = process.communicate()
-            except BaseException:
-                process.kill()
-                raise
-            result = subprocess.CompletedProcess(command, process.poll(), stdout, stderr)
-            command_elapsed = time.monotonic() - started
-        finally:
-            if observer is not None:
-                trace = observer.finish()
-    trace.update(elapsed_seconds=round(time.monotonic() - started, 6), exit=result.returncode,
-                 command_elapsed_seconds=round(command_elapsed, 6),
-                 command=command, cwd=str(cwd))
-    return result, trace
 
 
 def author_inputs(root, head):
@@ -320,7 +105,6 @@ def emit_bundle(fixture, entries, complete=True):
 class DeferralCanonicalTests(reader.CanonicalReaderTests):
     def setUp(self):
         self.observations = []
-        self.owner_observations = []
         self.initial_inputs = {}
         self.setup_error = None
         try:
@@ -366,7 +150,6 @@ class DeferralCanonicalTests(reader.CanonicalReaderTests):
         if hasattr(self, 'output'):
             collect(self.output, 'selected')
         entries['results.json'] = (json.dumps(self.observations, indent=2) + '\n').encode()
-        entries['owner-process-observations.json'] = (json.dumps(self.owner_observations, indent=2) + '\n').encode()
         entries['setup.json'] = (json.dumps({'setup_error': self.setup_error, 'consumer_observations': len(self.observations),
                                            'resolution': getattr(self, 'resolution', None)}, indent=2) + '\n').encode()
         sources = {name: {'bytes': (self.repo / 'skills/implementaudit' / name).stat().st_size,
@@ -445,16 +228,7 @@ class DeferralCanonicalTests(reader.CanonicalReaderTests):
         before = {name_root: inventory(path) for name_root, path in
                   [('inputs', self.run), ('selected', self.output), ('source', self.scripts.parent)]}
         before['authority_refs'] = self.git('for-each-ref', '--format=%(refname) %(objectname)', 'refs/implementaudit')
-        if terminal:
-            result, owner_observation = observed_command(command, self.repo)
-            self.owner_observations.append({'case': name, 'trace': owner_observation})
-            print('closure-deferral-owner-observation: ' + json.dumps({
-                'case': name, 'complete': owner_observation['complete'],
-                'command_elapsed_seconds': owner_observation.get('command_elapsed_seconds'),
-                'process_count': len(owner_observation.get('processes', [])),
-                'errors': owner_observation.get('errors', [])}, sort_keys=True), flush=True)
-        else:
-            result = reader.command(command, self.repo)
+        result = reader.command(command, self.repo)
         after = {name_root: inventory(path) for name_root, path in
                  [('inputs', self.run), ('selected', self.output), ('source', self.scripts.parent)]}
         after['authority_refs'] = self.git('for-each-ref', '--format=%(refname) %(objectname)', 'refs/implementaudit')
@@ -467,8 +241,6 @@ class DeferralCanonicalTests(reader.CanonicalReaderTests):
               ('case', 'expected_admission', 'exit', 'stdout', 'stderr', 'unchanged')}, sort_keys=True), flush=True)
         self.assertEqual(before, after, name + ': consumed source/input mutation')
         self.assertEqual(result.returncode == 0, want, name + '\n' + record['stdout'] + record['stderr'])
-        if terminal and sys.platform.startswith('linux'):
-            self.assertTrue(owner_observation['complete'], name + ': incomplete owner diagnostic capture')
         if diagnostic:
             self.assertIn(diagnostic, record['stderr'], name + ': wrong refusing owner')
         if terminal and want:

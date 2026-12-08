@@ -70,14 +70,10 @@ def emit_bundle(fixture, entries, complete=True):
 
 reader = load('mutation_canonical_reader_fixture', 'fixtures/canonical-state-rotation/canonical_reader_test.py')
 records = load('mutation_canonical_record_fixture', 'tests/closure-mutation-residue-cases.py')
-# Temporary diagnostic reuse: importing this module defines its test/observer
-# helpers; it does not execute its suite or create another native fixture.
-command_observer = load('mutation_canonical_owned_command_observer', 'tests/closure-deferral-canonical-cases.py')
 
 class MutationCanonicalTests(reader.CanonicalReaderTests):
     def setUp(self):
         self.observations = []
-        self.owner_observations = []
         self.initial_inputs = {}
         self.setup_error = None
         try:
@@ -123,7 +119,6 @@ class MutationCanonicalTests(reader.CanonicalReaderTests):
         if hasattr(self, 'output'):
             collect(self.output, 'selected')
         entries['results.json'] = (json.dumps(self.observations, indent=2) + '\n').encode()
-        entries['owner-process-observations.json'] = (json.dumps(self.owner_observations, indent=2) + '\n').encode()
         entries['setup.json'] = (json.dumps({'setup_error': self.setup_error, 'consumer_observations': len(self.observations),
                                            'resolution': getattr(self, 'resolution', None)}, indent=2) + '\n').encode()
         sources = {name: {'bytes': (self.repo / 'skills/implementaudit' / name).stat().st_size,
@@ -132,7 +127,6 @@ class MutationCanonicalTests(reader.CanonicalReaderTests):
         entries['source-manifest.json'] = (json.dumps(sources, sort_keys=True, indent=2) + '\n').encode()
         producers = {}
         for name in ('tests/closure-mutation-canonical-cases.py', 'tests/closure-mutation-residue-cases.py',
-                     'tests/closure-deferral-canonical-cases.py', 'tests/closure-deferral-resolution-cases.py',
                      'tests/nonterminal-yield-cases.py', 'fixtures/canonical-state-rotation/canonical_reader_test.py',
                      'fixtures/canonical-state-rotation/protected_projection_v2_test.py',
                      'fixtures/canonical-state-rotation/v2/source.json',
@@ -190,13 +184,7 @@ class MutationCanonicalTests(reader.CanonicalReaderTests):
                             'byte_length': len(target_before_bytes), 'sha256': sha(target_before_bytes),
                             'bytes_hex': target_before_bytes.hex()}
         before['authority_refs'] = self.git('for-each-ref', '--format=%(refname) %(objectname)', 'refs/implementaudit')
-        result, owner_observation = command_observer.observed_command(command, self.repo)
-        self.owner_observations.append({'case': name, 'trace': owner_observation})
-        print('closure-mutation-owner-observation: ' + json.dumps({
-            'case': name, 'complete': owner_observation['complete'],
-            'command_elapsed_seconds': owner_observation.get('command_elapsed_seconds'),
-            'process_count': len(owner_observation.get('processes', [])),
-            'errors': owner_observation.get('errors', [])}, sort_keys=True), flush=True)
+        result = reader.command(command, self.repo)
         after = {name_root: inventory(path) for name_root, path in
                  [('inputs', self.run), ('selected', self.output), ('source', self.scripts.parent)]}
         target_after_identity = records.producer_identity(target)
@@ -218,8 +206,6 @@ class MutationCanonicalTests(reader.CanonicalReaderTests):
         self.assertEqual(target_before_bytes, target_after_bytes, name + ': target bytes changed')
         self.assertEqual(before, after, name + ': consumed source/input mutation')
         self.assertEqual(result.returncode == 0, want, name + '\n' + record['stdout'] + record['stderr'])
-        if sys.platform.startswith('linux'):
-            self.assertTrue(owner_observation['complete'], name + ': incomplete owner diagnostic capture')
         if diagnostic:
             self.assertIn(diagnostic, record['stderr'], name + ': wrong refusing owner')
         if terminal and want:

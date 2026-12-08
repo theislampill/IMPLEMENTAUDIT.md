@@ -508,7 +508,7 @@ helper-mode: apply-observed-mutation.sh|--batch-apply|<batch.json> --repo-root <
 
 helper-route: scripts/check-authorization-binding.sh|R|auth|P|-|--auth <a> --invocation <i> --state <s>|no-param
 helper-route: scripts/apply-observed-mutation.sh|R|destructive-mutation|R|-|--repo-root <r> --run-root <rr> --phase <n> --step <n> <evidence>|governed-writer
-helper-route: scripts/check-closure-surface.sh|R|final|P|-|<closure-record> --superseded-plan <each-replaced-plan> --steer-dir <run-root> --plan-cycle-record <each-cycle-accounted-plan>|inputs
+helper-route: scripts/check-closure-surface.sh|R|final|P|-|<closure-record> --state-file <selected-STATE> --superseded-plan <each-replaced-plan> --steer-dir <run-root> --plan-cycle-record <each-cycle-accounted-plan> --closure-evidence <each-declared-evidence>|inputs
 helper-route: scripts/check-duplication-parity.sh|R|duplication-set|R|-|<manifest>|no-set
 helper-route: scripts/check-evidence-anchor.sh|R|scope|P|-|--artifact ... --tree ...|disjoint
 helper-route: scripts/check-handoff-packet.sh|R|handoff-packet|P|-|<p> --repo-root <r>|same-session
