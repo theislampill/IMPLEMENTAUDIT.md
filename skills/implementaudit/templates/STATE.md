@@ -130,8 +130,10 @@ disposition, and completion language claims audit-completion only.
 Decision-time deferrals are appended immediately to sibling
 `deferrals.jsonl` using the canonical PROTOCOL order. Print that file verbatim
 at phase end. Its rows point into this table, which remains the single closure
-surface; a `pending` or `unresolved` row blocks closure, and only owner or
-policy authority assigns a terminal disposition.
+surface; a `pending` or `unresolved` row blocks closure until the existing
+closure record binds its exact later resolving append as specified in PROTOCOL.
+Only actual owner or policy authority assigns a terminal disposition; retained
+history is never rewritten or resolved by a last-row-wins rule.
 
 Cross-run routing: a stable repo-defect residual identity first seen here adds
 no ceremony. On its second independent run/PR occurrence, Owner/policy ref
@@ -141,6 +143,7 @@ Final closure checker inputs:
 
 - Superseded plans: none
 - Cycle-accounted plans: none
+- Closure evidence: none
 - Steer directory: `<run-root>`
 
 Replace `none` with every applicable path and pass the same paths through the

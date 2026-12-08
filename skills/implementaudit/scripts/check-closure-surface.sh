@@ -425,7 +425,8 @@ file="${1:-}"
 [ -f "$file" ] || fail "record file not found: ${file:-<none>}"
 shift
 impact_set=""
-closure_evidence=""
+closure_evidence=()
+selected_state=""
 superseded_plans=()
 steer_dir=""
 plan_cycle_records=()
@@ -436,7 +437,10 @@ while [ "$#" -gt 0 ]; do
       impact_set="$2"; shift 2 ;;
     --closure-evidence)
       [ "$#" -ge 2 ] || fail "--closure-evidence requires a file"
-      closure_evidence="$2"; shift 2 ;;
+      closure_evidence+=("$2"); shift 2 ;;
+    --state-file)
+      [ "$#" -ge 2 ] && [ -z "$selected_state" ] || fail "--state-file requires one selected STATE"
+      selected_state="$2"; shift 2 ;;
     --superseded-plan)
       [ "$#" -ge 2 ] || fail "--superseded-plan requires a file"
       superseded_plans+=("$2"); shift 2 ;;
@@ -2533,32 +2537,718 @@ PY
   fi
 fi
 
-# #78 decision-time ledger. Absence means no decision was declared. When the
-# sibling ledger exists, validate each append-only JSONL row strictly and
-# refuse terminal closure while a row remains pending or unresolved.
+# Known mutation residue constrains this same closure owner. This read-only
+# join does not establish durable completion or perform a recovery effect.
+mutation_run="${steer_dir:-$(dirname "$file")}"
+if [ -e "$mutation_run/mutation-transactions" ] || [ -L "$mutation_run/mutation-transactions" ] || grep -Eqi '^[[:space:]]*mutation-return\b' "$file"; then
+  ensure_python
+  mutation_owner="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+  if ! mutation_receiving="$("${py_cmd[@]}" - "$mutation_run" "$file" "$selected_state" "$mutation_owner" <<'PYMUTATION'
+import datetime as dt
+import hashlib
+import json
+import math
+import os
+from pathlib import Path, PurePosixPath
+import re
+import stat
+import subprocess
+import sys
+import tempfile
+
+root, closure, selected_state, owner = (Path(os.path.abspath(p)) if p else None for p in sys.argv[1:])
+snapshots = {}
+directories = {}
+proof_evidence = set()
+held = {"RECOVERY_REQUIRED", "ROLLBACK_CONFLICT", "ROLLBACK_FAILED_WITH_RESIDUE", "POST_COMMIT_DRIFT", "UNKNOWN"}
+exits = {"COMMITTED": 0, "NO_CHANGE": 0, "REJECTED_NO_MUTATION": 64, "CONFLICT_REBASE": 65,
+         "MUTATION_FAILED_NO_STATE_CHANGE": 70, "MUTATION_FAILED_ROLLED_BACK": 71,
+         "POST_STATE_MISMATCH_ROLLED_BACK": 72, "RECOVERY_REQUIRED": 73, "ROLLBACK_CONFLICT": 74,
+         "ROLLBACK_FAILED_WITH_RESIDUE": 75, "POST_COMMIT_DRIFT": 76, "UNSUPPORTED_OWNER_DECISION": 77, "UNKNOWN": 78}
+terminal = {"deferred", "transferred", "owner-assigned", "risk-accepted", "validated-resolved"}
+
+
+def refuse(message):
+    raise ValueError(message)
+
+
+def canonical(value):
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
+
+
+def digest(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def signature(info):
+    return (info.st_dev, info.st_ino, info.st_mode, info.st_nlink, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
+
+
+def no_alias(path):
+    for node in (path, *path.parents):
+        info = node.lstat()
+        if stat.S_ISLNK(info.st_mode) or getattr(info, "st_file_attributes", 0) & 0x400:
+            refuse("aliased mutation receiving input: " + str(path))
+
+
+def read(path, optional=False):
+    path = Path(os.path.abspath(path))
+    if optional and not os.path.lexists(path):
+        if path in snapshots and snapshots[path] is not None:
+            refuse("mutation receiving input disappeared")
+        snapshots[path] = None
+        return None
+    no_alias(path)
+    before = path.lstat()
+    if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1:
+        refuse("nonregular mutation receiving input: " + str(path))
+    fd = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0))
+    with os.fdopen(fd, "rb") as handle:
+        opened = os.fstat(handle.fileno())
+        if not stat.S_ISREG(opened.st_mode):
+            refuse("nonregular opened mutation input")
+        raw = handle.read()
+        after = os.fstat(handle.fileno())
+    if not signature(before) == signature(opened) == signature(after) == signature(path.lstat()):
+        refuse("mutation input changed during read")
+    value = (raw, signature(after))
+    if path in snapshots and snapshots[path] != value:
+        refuse("mutation input changed during receiving")
+    snapshots[path] = value
+    return raw
+
+
+def children(path, optional=False):
+    if optional and not os.path.lexists(path):
+        value = None
+    else:
+        no_alias(path)
+        info = path.lstat()
+        if not stat.S_ISDIR(info.st_mode):
+            refuse("mutation namespace is not a directory")
+        value = (signature(info), tuple(sorted(p.name for p in path.iterdir())))
+    if path in directories and directories[path] != value:
+        refuse("mutation namespace changed during receiving")
+    directories[path] = value
+    return [] if value is None else [path / name for name in value[1]]
+
+
+def relative(name):
+    if not isinstance(name, str) or not name or "\\" in name or any(c in name for c in "\x00\r\n") or Path(name).is_absolute() or any(x in {"", ".", ".."} for x in name.split("/")):
+        refuse("mutation dependency requires a literal run-relative path")
+    return root / name
+
+
+def exact_file(name, expected):
+    raw = read(relative(name))
+    if not isinstance(expected, str) or not re.fullmatch(r"[0-9a-f]{64}", expected) or digest(raw) != expected or not raw.strip():
+        refuse("mutation dependency digest differs or evidence is empty")
+    return raw
+
+
+def transaction_custody(tx):
+    # Bind the actual retained auxiliary population, excluding only the selected
+    # disposition itself so its creation has no self-referential digest.
+    identities = {}
+    todo = [tx]
+    while todo:
+        directory = todo.pop()
+        for path in children(directory):
+            if path == tx / "disposition.json":
+                continue
+            no_alias(path)
+            info = path.lstat()
+            name = path.relative_to(tx).as_posix()
+            if stat.S_ISDIR(info.st_mode):
+                identities[name] = {"kind": "directory", "device": info.st_dev, "inode": info.st_ino}
+                todo.append(path)
+            else:
+                raw = read(path)
+                identities[name] = {"kind": "regular", "device": info.st_dev, "inode": info.st_ino,
+                    "link_count": info.st_nlink, "byte_length": len(raw), "sha256": digest(raw)}
+    return digest(canonical(identities))
+
+
+def unique(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            refuse("duplicate mutation JSON key: " + key)
+        result[key] = value
+    return result
+
+
+def decode(raw):
+    def finite(value):
+        number = float(value)
+        if not math.isfinite(number):
+            refuse("nonfinite mutation JSON number")
+        return number
+    return json.loads(raw.decode("utf-8"), object_pairs_hook=unique,
+                      parse_float=finite,
+                      parse_constant=lambda value: refuse("nonfinite mutation JSON"))
+
+
+def run(command):
+    if os.name == "nt" and str(command[0]) == "bash":
+        command = [str(Path(r"C:\Program Files\Git") / "bin/bash.exe"),
+                   *(str(value).replace("\\", "/") for value in command[1:])]
+    result = subprocess.run(list(map(str, command)), text=True, capture_output=True, timeout=10)
+    if result.returncode:
+        refuse("mutation receiving owner refused: " + result.stdout.strip() + " " + result.stderr.strip())
+    return result.stdout
+
+
+result_keys = set("schema transaction_id claim_id phase step authority_binding_sha256 coordination_scope operation status reason_code source_path destination_path pre_identities candidate_identities post_identities planned_effect_set planned_effect_set_sha256 actual_effect_set residue".split())
+authority_keys = set("schema transaction_id created_at_utc claim phase operation source destination observations planned_effect_set planned_effect_set_sha256".split())
+journal_keys = set("schema transaction_id authority_sha256 status pre_identities candidate_identities current_identities planned_effect_set_sha256 actual_effect_set residue updated_at_utc".split())
+
+
+def shape(record, family, keys, result=False):
+    if not isinstance(record, dict) or record.get("schema") not in {family + ".v2", family + ".v3"}:
+        refuse("unsupported mutation record schema")
+    extra = set()
+    if record["schema"].endswith(".v3"):
+        extra = {"identity_bindings", "authority_publication_guard", "generation_fence_disposition"}
+        if result:
+            extra |= {"retry_permitted", "terminal_closure_claim"}
+            if record.get("retry_permitted") is not False or record.get("terminal_closure_claim") != ("PROHIBITED" if record.get("status") == "UNKNOWN" else "NOT_ASSERTED"):
+                refuse("protected mutation retry/closure constraint differs")
+        if not isinstance(record.get("identity_bindings"), dict) or not isinstance(record.get("generation_fence_disposition"), str):
+            refuse("malformed protected mutation identity")
+        bindings = record["identity_bindings"]
+        if set(bindings) != {"operation", "attempt", "effect", "controller", "generation", "target"}:
+            refuse("protected mutation identity namespaces differ")
+        if record["generation_fence_disposition"] not in {"NOT_EVALUATED", "NOT_APPLICABLE", "UNKNOWN", "REJECTED", "VERIFIED"}:
+            refuse("unknown protected mutation fence disposition")
+        guard = record["authority_publication_guard"]
+        if guard is not None:
+            if not isinstance(guard, dict) or set(guard) != {"state", "method", "git_common_dir", "expected_refs", "head_symbolic_ref", "scope", "remaining_lock_paths"} or guard["state"] not in {"NOT_APPLICABLE", "PLANNED", "HELD", "RELEASED", "RELEASE_UNCERTAIN"} or guard["method"] != "GIT_VERIFY_ONLY_PREPARED_TRANSACTION" or guard["scope"] != "GOVERNED_HELPER_ROUTED_WRITERS_ONLY" or not isinstance(guard["expected_refs"], dict) or not isinstance(guard["remaining_lock_paths"], list):
+                refuse("malformed protected mutation guard evidence")
+    if set(record) != keys | extra:
+        refuse("mutation record fields differ from its version")
+
+
+def plan(record):
+    rows = record["planned_effect_set"]
+    if not isinstance(rows, list) or digest(canonical(rows)) != record["planned_effect_set_sha256"]:
+        refuse("mutation effect-plan digest differs")
+    allowed = {}
+    for row in rows:
+        if not isinstance(row, dict) or set(row) != {"scope", "path", "roles", "allowed_effects", "retention"}:
+            refuse("malformed mutation planned effect")
+        scopes = {"repo", "git-common"} if record["schema"].endswith(".v3") else {"repo"}
+        if row["scope"] not in scopes or not isinstance(row["path"], str) or not row["path"]:
+            refuse("mutation planned effect scope differs")
+        key = (row["scope"], row["path"])
+        if key in allowed or not all(isinstance(row[k], list) and all(isinstance(v, str) for v in row[k]) and row[k] == sorted(set(row[k])) for k in ("roles", "allowed_effects")):
+            refuse("ambiguous mutation planned effect")
+        allowed[key] = set(row["allowed_effects"])
+        if row["scope"] == "git-common":
+            expected = ({"create", "unlink", "lock-attempt"}, "transient") if row["roles"] == ["authority-ref-lock"] else ({"mkdir"}, "durable") if row["roles"] == ["authority-ref-directory"] else None
+            if expected is None or (allowed[key], row["retention"]) != expected:
+                refuse("protected mutation auxiliary plan differs")
+    if rows != sorted(rows, key=lambda row: (row["scope"], row["path"])):
+        refuse("mutation plan order differs from its producer")
+    return allowed
+
+
+def identity(value, nullable=False):
+    if value is None and nullable:
+        return
+    if not isinstance(value, dict) or value.get("kind") not in {"absent", "regular", "directory", "symlink", "other"}:
+        refuse("malformed mutation physical identity")
+    keys = {"kind"} if value["kind"] == "absent" else {"kind", "device", "inode", "link_count"}
+    if value["kind"] == "regular":
+        keys |= {"sha256", "byte_length"}
+        if not isinstance(value.get("sha256"), str) or not re.fullmatch(r"[0-9a-f]{64}", value["sha256"]):
+            refuse("mutation identity digest differs")
+    if set(value) != keys or any(type(value[key]) is not int or value[key] < 0 for key in keys & {"device", "inode", "link_count", "byte_length"}):
+        refuse("mutation physical identity fields differ")
+
+
+def effects(record, allowed):
+    if not isinstance(record["actual_effect_set"], list) or not isinstance(record["residue"], list):
+        refuse("mutation effect/residue population is not a list")
+    for index, row in enumerate(record["actual_effect_set"], 1):
+        if not isinstance(row, dict) or set(row) != {"sequence", "scope", "path", "effect", "before", "after", "outcome"}:
+            refuse("malformed mutation observed effect")
+        outcomes = {"applied", "not-applied"}
+        if record["schema"].endswith(".v3") and row["scope"] == "git-common" and row["effect"] == "lock-attempt":
+            outcomes.add("unknown")
+        if type(row["sequence"]) is not int or row["sequence"] != index or row["outcome"] not in outcomes or row["effect"] not in allowed.get((row["scope"], row["path"]), ()):
+            refuse("mutation observed effect differs from its plan")
+        identity(row["before"], True)
+        identity(row["after"], True)
+    seen = set()
+    for row in record["residue"]:
+        if not isinstance(row, dict) or set(row) != {"scope", "path", "identity", "custody"} or row["scope"] != "repo" or row["custody"] != "run-owner-required" or not isinstance(row["identity"], dict):
+            refuse("malformed mutation residue identity/custody")
+        key = (row["scope"], row["path"])
+        if key not in allowed or key in seen:
+            refuse("mutation residue escapes or duplicates its plan")
+        seen.add(key)
+        identity(row["identity"])
+
+
+def unsettled_auxiliary(record):
+    # A saved result excludes its own later publication. Inspect other
+    # source-defined cleanup duties without requiring that impossible suffix.
+    by_path = {}
+    for row in record["actual_effect_set"]:
+        if row["outcome"] == "unknown":
+            return True
+        if row["outcome"] == "applied":
+            by_path.setdefault((row["scope"], row["path"]), []).append(row)
+    cleanup_roles = {"path-lock", "journal", "backup", "stage", "journal-temp", "result-temp", "authority-ref-lock"}
+    for row in record["planned_effect_set"]:
+        if not cleanup_roles.intersection(row["roles"]):
+            continue
+        occupied = False
+        for event in by_path.get((row["scope"], row["path"]), []):
+            # replace can either remove or restore this path. Receive its
+            # observation, including coalesced roles, instead of its verb.
+            if isinstance(event["after"], dict):
+                occupied = event["after"]["kind"] != "absent"
+            elif event["effect"] != "fsync":
+                occupied = True
+        if occupied:
+            return True
+    return False
+
+
+def protected_hold(record):
+    if not record or not record["schema"].endswith(".v3"):
+        return False
+    guard = record["authority_publication_guard"]
+    return record["generation_fence_disposition"] in {"UNKNOWN", "REJECTED"} or bool(guard and
+        (guard["state"] in {"PLANNED", "HELD", "RELEASE_UNCERTAIN"} or guard["remaining_lock_paths"]))
+
+
+def required_repo_plan(run_relative, transaction_id, source, destination, supplied):
+    lock_root = '.IMPLEMENTAUDIT/.r36-locks'
+    tx_parent = run_relative + '/mutation-transactions'
+    tx = tx_parent + '/' + transaction_id
+    expected = {}
+    ranks = {'input': 0, 'transient': 1, 'durable': 2, 'conditional-residue': 3}
+
+    def add(path, roles, effects, retention):
+        row = expected.setdefault(path, {'roles': set(), 'allowed_effects': set(), 'retention': retention})
+        row['roles'].update(roles); row['allowed_effects'].update(effects)
+        if ranks[retention] > ranks[row['retention']]:
+            row['retention'] = retention
+
+    add(source, ['source'], ['link', 'replace', 'unlink', 'fsync'], 'input')
+    add(str(PurePosixPath(source).parent), ['source-parent'], ['fsync'], 'durable')
+    if destination is not None:
+        add(destination, ['destination', 'residue'], ['link', 'unlink', 'fsync'], 'conditional-residue')
+        add(str(PurePosixPath(destination).parent), ['destination-parent'], ['fsync'], 'durable')
+    add(run_relative, ['transaction-parent'], ['fsync'], 'durable')
+    add(tx_parent, ['transaction-dir'], ['mkdir', 'rmdir', 'fsync'], 'durable')
+    add(tx, ['transaction-dir'], ['mkdir', 'rmdir', 'fsync'], 'durable')
+    add(tx + '/authority.json', ['authority'], ['create', 'write', 'unlink', 'fsync'], 'durable')
+    add(tx + '/journal.json', ['journal', 'residue'], ['create', 'write', 'replace', 'unlink', 'fsync'], 'conditional-residue')
+    add(tx + '/journal.tmp', ['journal-temp'], ['create', 'write', 'replace', 'unlink', 'fsync'], 'transient')
+    add(tx + '/result.json', ['result'], ['create', 'write', 'replace', 'fsync'], 'durable')
+    add(tx + '/result.tmp', ['result-temp'], ['create', 'write', 'replace', 'fsync'], 'transient')
+    add(tx + '/disposition.json', ['disposition'], [], 'durable')
+    add(tx + '/backup.bin', ['backup', 'residue'], ['link', 'replace', 'unlink', 'fsync'], 'conditional-residue')
+    add(tx + '/stage.bin', ['stage', 'residue'], ['create', 'write', 'link', 'unlink', 'fsync'], 'conditional-residue')
+    add(tx + '/released-locks', ['released-lock-root'], ['mkdir', 'fsync'], 'durable')
+    add(lock_root, ['lock-root'], ['mkdir', 'fsync'], 'durable')
+    add(lock_root + '/namespace.gate', ['lock-namespace-gate'], ['create', 'write', 'fsync'], 'durable')
+    add('.IMPLEMENTAUDIT', ['lock-parent'], ['fsync'], 'durable')
+    names = [source] + ([destination] if destination is not None else [])
+    named = {lock_root + '/' + hashlib.sha256(name.encode('utf-8')).hexdigest() + '.lock' for name in names}
+    declared = {row['path'] for row in supplied if row['scope'] == 'repo' and 'path-lock' in row['roles']}
+    if not named <= declared or any(not re.fullmatch(re.escape(lock_root) + r'/[0-9a-f]{64}\.lock', path) for path in declared):
+        raise ValueError('source/destination lock families are missing or malformed')
+    opaque = declared - named
+    if len(opaque) > 1:
+        raise ValueError('unexpected additional object-lock families')
+    if not opaque:
+        # The original planner coalesces equal path strings. A permitted literal
+        # filename can itself equal an object:<device>:<inode> key; do not make
+        # this legal overlap impossible. This is shape, not runtime identity.
+        aliases = {lock_root + '/' + hashlib.sha256(name.encode('utf-8')).hexdigest() + '.lock'
+                   for name in names if re.fullmatch(r'object:[0-9]+:[0-9]+', name)}
+        if not aliases:
+            raise ValueError('required opaque object-lock family is missing')
+    for lock in sorted(declared):
+        released = tx + '/released-locks/' + PurePosixPath(lock).name
+        add(lock, ['path-lock', 'residue'], ['mkdir', 'replace', 'fsync'], 'transient')
+        add(lock + '/owner', ['lock-owner', 'residue'], ['create', 'write', 'fsync'], 'transient')
+        add(released, ['released-lock-record'], ['replace', 'fsync'], 'durable')
+        add(released + '/owner', ['released-lock-owner'], [], 'durable')
+    rows = [{'scope': 'repo', 'path': path, 'roles': sorted(row['roles']),
+             'allowed_effects': sorted(row['allowed_effects']), 'retention': row['retention']}
+            for path, row in sorted(expected.items())]
+    actual = [row for row in supplied if row['scope'] == 'repo']
+    if rows != actual:
+        raise ValueError('required current-producer repo plan differs')
+    return rows
+
+def required_protected_plan(authority):
+    rows = [row for row in authority["planned_effect_set"] if row["scope"] == "git-common"]
+    if not authority["schema"].endswith(".v3"):
+        return
+    guard = authority["authority_publication_guard"]
+    if guard is None:
+        if rows:
+            refuse("protected auxiliary plan lacks its recorded guard")
+        return
+    if guard["git_common_dir"] is None:
+        if rows or guard["expected_refs"]:
+            refuse("protected auxiliary plan lacks its bound common directory")
+        return
+    common = Path(os.path.abspath(guard["git_common_dir"]))
+    if os.path.normcase(str(common)) != os.path.normcase(os.path.abspath(claim["git_common_dir"])):
+        refuse("protected auxiliary common directory differs from claim")
+    expected = {}
+    for ref in guard["expected_refs"]:
+        if not isinstance(ref, str) or not (ref == "HEAD" or ref.startswith("refs/")) or any(c in ref for c in "\x00\r\n"):
+            refuse("unsupported protected reference name")
+        raw = run(["git", "-C", repo, "rev-parse", "--path-format=absolute", "--git-path", ref + ".lock"]).strip()
+        lock = Path(os.path.abspath(raw))
+        try:
+            relative_lock = lock.relative_to(common)
+        except ValueError:
+            refuse("protected reference lock escapes its common directory")
+        expected[relative_lock.as_posix()] = (["authority-ref-lock"], ["create", "lock-attempt", "unlink"], "transient")
+        parent = relative_lock.parent
+        while str(parent) != ".":
+            expected[parent.as_posix()] = (["authority-ref-directory"], ["mkdir"], "durable")
+            parent = parent.parent
+    wanted = [{"scope": "git-common", "path": path, "roles": value[0], "allowed_effects": value[1], "retention": value[2]}
+              for path, value in sorted(expected.items())]
+    if rows != wanted:
+        refuse("protected auxiliary population differs from its recorded refs")
+
+
+phases = {}
+def phase_projection(phase, step):
+    if type(phase) is not int or phase < 1 or type(step) is not int or step < 1:
+        refuse("mutation phase/step is invalid")
+    key = (phase, step)
+    if key not in phases:
+        path = root / "phases" / ("phase-" + str(phase) + ".md")
+        read(path)
+        phases[key] = decode(run(["bash", owner / "validate-phase.sh", "--mutation-authority", path,
+            "--phase", phase, "--step", step, "--repo-root", repo, "--run-root", root]).encode())
+    return phases[key]
+
+
+def result_binding(record):
+    shape(record, "implementaudit.observation_bound_mutation", result_keys, True)
+    projection = phase_projection(record["phase"], record["step"])
+    if record["claim_id"] != claim["claim_id"] or record["coordination_scope"] != "GOVERNED_HELPER_ROUTED_WRITERS_ONLY" or record["status"] not in exits or not isinstance(record["reason_code"], str) or not record["reason_code"]:
+        refuse("mutation claim/scope/status differs")
+    for source, target in (("authority_binding_sha256", "authority_binding_sha256"), ("operation", "operation"), ("source_path", "source"), ("destination_path", "destination")):
+        if record[source] != projection[target]:
+            refuse("mutation result differs from the exact phase grant")
+    if record["schema"].endswith(".v3"):
+        bindings = record["identity_bindings"]
+        if bindings["operation"] != {"kind": "operation", **{key: record[key] for key in ("operation", "source_path", "destination_path")}} or bindings["attempt"] != {"kind": "attempt", **{key: record[key] for key in ("transaction_id", "claim_id", "phase", "step", "authority_binding_sha256")}} or bindings["effect"] != {"kind": "effect-plan", "planned_effect_set_sha256": record["planned_effect_set_sha256"]}:
+            refuse("protected mutation namespaces disagree with actual record")
+    effects(record, plan(record))
+    for key in ("pre_identities", "candidate_identities", "post_identities"):
+        rows = record[key]
+        if not isinstance(rows, list) or any(not isinstance(row, dict) or set(row) != {"path", "identity"} or not isinstance(row["path"], str) or not isinstance(row["identity"], dict) for row in rows) or len({row["path"] for row in rows}) != len(rows):
+            refuse("malformed mutation target identity population")
+        for row in rows:
+            identity(row["identity"])
+    if [row["path"] for row in record["pre_identities"]] not in ([], [record["source_path"]]) or [row["path"] for row in record["candidate_identities"]] not in ([], [record["source_path"]]):
+        refuse("mutation target preimage/candidate scope differs")
+    expected_post = [record["source_path"]] + ([record["destination_path"]] if record["destination_path"] is not None else [])
+    actual_post = [row["path"] for row in record["post_identities"]]
+    # An early refusal can observe an unsafe move destination as unresolved.
+    # Its phase grant still names that destination; it settles no old duty.
+    no_effect_refusal = not record["actual_effect_set"] and not record["residue"] and record["status"] in {
+        "REJECTED_NO_MUTATION", "CONFLICT_REBASE", "UNSUPPORTED_OWNER_DECISION", "MUTATION_FAILED_NO_STATE_CHANGE"}
+    replay_refusal = record["status"] == "CONFLICT_REBASE" and record["reason_code"] == "PHASE_AUTHORITY_IN_PROGRESS_OR_REPLAY"
+    omitted_unsafe_destination = record["operation"] == "move" and actual_post == [record["source_path"]] and no_effect_refusal and (record["transaction_id"] is None or replay_refusal)
+    if actual_post != expected_post and not omitted_unsafe_destination:
+        refuse("mutation post-target population differs")
+    return projection
+
+
+def state_residual(transaction):
+    if selected_state is None:
+        refuse("mutation disposition requires the already selected STATE")
+    text = read(selected_state).decode("utf-8")
+    sections = re.findall(r"(?ms)^## Occurrence resolution and residuals\s*\n(.*?)(?=^## |\Z)", text)
+    if len(sections) != 1:
+        refuse("expected one selected STATE residual section")
+    header = ["Residual", "Consequential", "Disposition", "Owner / policy ref", "Evidence"]
+    found, rows = False, []
+    for line in sections[0].splitlines():
+        if not line.startswith("|"):
+            continue
+        cells = [v.strip() for v in line.strip().strip("|").split("|")]
+        if cells == header:
+            if found:
+                refuse("duplicate selected STATE residual table")
+            found = True
+        elif found and not all(re.fullmatch(r":?-+:?", v) for v in cells):
+            if len(cells) != len(header):
+                refuse("ambiguous selected STATE residual row")
+            rows.append(dict(zip(header, cells)))
+    matches = [row for row in rows if row["Residual"] == transaction]
+    if len(matches) != 1:
+        refuse("mutation disposition requires one exact selected STATE residual")
+    return matches[0]
+
+
+try:
+    population = children(root / "mutation-transactions", optional=True)
+    closure_text = read(closure).decode("utf-8")
+    declarations = []
+    names = set()
+    for line in closure_text.splitlines():
+        if not re.match(r"(?i)^\s*mutation-return\b", line):
+            continue
+        fields = {}
+        for part in line.split("|"):
+            key, separator, value = part.strip().partition(":")
+            if not separator or key in fields or not value.strip():
+                refuse("malformed mutation-return declaration")
+            fields[key] = value.strip()
+        if not line.startswith("mutation-return:") or set(fields) != {"mutation-return", "evidence-file", "evidence-sha256", "exit"} or not re.fullmatch(r"[A-Za-z0-9._-]+", fields["mutation-return"]) or fields["mutation-return"] in names:
+            refuse("ambiguous mutation-return declaration")
+        names.add(fields["mutation-return"])
+        declarations.append(fields)
+    if not population and not declarations:
+        raise SystemExit(0)
+    repo = Path(run(["git", "-C", root, "rev-parse", "--show-toplevel"]).strip())
+    run(["bash", owner / "validate-run-root.sh", "--claim-only", root, "--repo-root", repo])
+    claim_bytes = read(root / ".claimed")
+    claim = {}
+    for line in claim_bytes.decode("utf-8").splitlines():
+        key, separator, value = line.partition("=")
+        if not separator or key in claim:
+            refuse("ambiguous mutation run claim")
+        claim[key] = value
+    returns, null_returns, null_steps = {}, [], set()
+    for fields in declarations:
+        raw = exact_file(fields["evidence-file"], fields["evidence-sha256"])
+        record = decode(raw)
+        result_binding(record)
+        if not re.fullmatch(r"[0-9]+", fields["exit"]) or int(fields["exit"]) != exits[record["status"]]:
+            refuse("mutation returned exit/status differs")
+        binding = {"sha256": digest(raw), "exit": int(fields["exit"])}
+        if record["transaction_id"] is None:
+            key = (record["phase"], record["step"])
+            if key in null_steps:
+                refuse("duplicate selected no-transaction return")
+            null_steps.add(key)
+            null_returns.append(record)
+        elif record["transaction_id"] in returns:
+            refuse("duplicate selected mutation return for transaction")
+        else:
+            returns[record["transaction_id"]] = (record, binding)
+    tx_names = {path.name for path in population}
+    for record in null_returns:
+        transaction = claim["claim_id"] + "-p" + str(record["phase"]) + "-s" + str(record["step"])
+        if record["planned_effect_set"] or record["actual_effect_set"] or record["residue"] or transaction in tx_names:
+            refuse("null mutation return cannot discharge an existing transaction")
+        if record["status"] in held or protected_hold(record) or record["status"] not in {"NO_CHANGE", "REJECTED_NO_MUTATION", "CONFLICT_REBASE", "UNSUPPORTED_OWNER_DECISION", "MUTATION_FAILED_NO_STATE_CHANGE"}:
+            refuse("selected no-transaction return retains an unresolved mutation duty")
+    for tx in population:
+        members = children(tx)
+        custody_hash = transaction_custody(tx)
+        authority_raw = read(tx / "authority.json")
+        saved_raw = read(tx / "result.json")
+        journal_raw = read(tx / "journal.json", optional=True)
+        authority, saved = decode(authority_raw), decode(saved_raw)
+        shape(authority, "implementaudit.observation-bound-mutation.authority", authority_keys)
+        projection = result_binding(saved)
+        transaction = claim["claim_id"] + "-p" + str(saved["phase"]) + "-s" + str(saved["step"])
+        if tx.name != transaction or saved["transaction_id"] != transaction or authority["transaction_id"] != transaction:
+            refuse("mutation transaction identity differs")
+        expected_claim = {key: claim[key] for key in ("claim_id", "repo_root", "git_common_dir", "run_root")}
+        expected_claim["claim_sha256"] = digest(claim_bytes)
+        if authority["claim"] != expected_claim or authority["phase"] != {key: projection[key] for key in ("phase", "step", "authority_binding_sha256")}:
+            refuse("mutation authority differs from genuine claim/phase")
+        if any(authority[key] != projection[key] for key in ("operation", "source", "destination")) or authority["planned_effect_set"] != saved["planned_effect_set"] or authority["planned_effect_set_sha256"] != saved["planned_effect_set_sha256"]:
+            refuse("mutation authority operation/targets/effect plan differs")
+        allowed = plan(authority)
+        required_repo_plan(claim["run_root"], transaction, authority["source"], authority["destination"], authority["planned_effect_set"])
+        required_protected_plan(authority)
+        if [row["path"] for row in saved["pre_identities"]] != [saved["source_path"]] or [row["path"] for row in saved["candidate_identities"]] != ([] if saved["operation"] == "delete" else [saved["source_path"]]):
+            refuse("retained mutation transaction lacks its complete target inputs")
+        if [row["path"] for row in saved["post_identities"]] != [saved["source_path"]] + ([saved["destination_path"]] if saved["destination_path"] is not None else []):
+            refuse("retained mutation transaction lacks its complete post-target population")
+        journal = decode(journal_raw) if journal_raw is not None else None
+        if journal is not None:
+            shape(journal, "implementaudit.observation-bound-mutation.journal", journal_keys)
+            if journal["transaction_id"] != transaction or journal["authority_sha256"] != digest(authority_raw) or journal["planned_effect_set_sha256"] != saved["planned_effect_set_sha256"] or any(journal[key] != saved[key] for key in ("pre_identities", "candidate_identities")):
+                refuse("mutation journal identity differs")
+            effects(journal, allowed)
+        live = returns.pop(transaction, None)
+        if live:
+            live_record = live[0]
+            replay = live_record["status"] == "CONFLICT_REBASE" and live_record["reason_code"] == "PHASE_AUTHORITY_IN_PROGRESS_OR_REPLAY" and not live_record["actual_effect_set"] and not live_record["residue"]
+            keys = ("transaction_id", "claim_id", "phase", "step", "authority_binding_sha256", "operation", "source_path", "destination_path")
+            if not replay:
+                keys += ("planned_effect_set", "planned_effect_set_sha256", "pre_identities", "candidate_identities")
+            for key in keys:
+                if live_record[key] != saved[key]:
+                    refuse("mutation returned identity differs from saved transaction")
+            if not replay and live_record["actual_effect_set"][:len(saved["actual_effect_set"])] != saved["actual_effect_set"]:
+                refuse("mutation saved effects are not the returned prefix")
+        reasons = saved["status"] in held or bool(saved["residue"]) or journal is not None or unsettled_auxiliary(saved)
+        reasons |= any(path.name in {"journal.tmp", "result.tmp", "backup.bin", "stage.bin"} for path in members)
+        reasons |= bool(live and (live[0]["status"] in held or live[0]["residue"] or unsettled_auxiliary(live[0])))
+        reasons |= protected_hold(saved) or protected_hold(journal) or bool(live and protected_hold(live[0]))
+        disposition_raw = read(tx / "disposition.json", optional=True)
+        if not reasons and disposition_raw is None:
+            continue # No known hold; this is not durable-publication proof.
+        if not reasons:
+            refuse("mutation disposition names no identified pending/residue duty")
+        if saved["schema"].endswith(".v3") or authority["schema"].endswith(".v3") or (journal and journal["schema"].endswith(".v3")) or (live and live[0]["schema"].endswith(".v3")):
+            refuse("protected mutation duty requires its actual protected reconciliation owner")
+        if disposition_raw is None:
+            refuse("unresolved mutation residue: " + transaction)
+        subject = {"schema": "implementaudit.observation-bound-mutation.closure-subject.v1", "run_root": str(root),
+            "claim_sha256": digest(claim_bytes), "transaction_id": transaction, "phase_authority": projection,
+            "transaction_authority_sha256": digest(authority_raw), "saved_result_sha256": digest(saved_raw),
+            "journal_sha256": digest(journal_raw) if journal_raw is not None else None,
+            "transaction_custody_sha256": custody_hash,
+            "selected_live_return": live[1] if live else None}
+        disposition = decode(disposition_raw)
+        if not isinstance(disposition, dict) or set(disposition) != {"schema", "transaction_id", "subject_sha256", "disposition", "unblock", "authority_file", "authority_sha256", "evidence_file", "evidence_sha256"} or disposition["schema"] != "implementaudit.observation-bound-mutation.disposition.v1":
+            refuse("malformed mutation disposition")
+        if disposition["transaction_id"] != transaction or disposition["subject_sha256"] != digest(canonical(subject)) or disposition["disposition"] not in terminal or not isinstance(disposition["unblock"], str) or not disposition["unblock"].strip():
+            refuse("mutation disposition does not bind the complete current subject")
+        if relative(disposition["authority_file"]).is_relative_to(tx):
+            refuse("mutation source grant must be outside its own transaction custody digest")
+        evidence = exact_file(disposition["evidence_file"], disposition["evidence_sha256"])
+        proof_evidence.add(relative(disposition["evidence_file"]))
+        grant = exact_file(disposition["authority_file"], disposition["authority_sha256"])
+        metadata = {}
+        for line in grant.decode("utf-8").splitlines():
+            key, separator, value = line.partition(":")
+            key = key.casefold()
+            if key in {"source", "issued_at", "grant_quote", "scope", "action"}:
+                if not separator or key in metadata or not value.strip():
+                    refuse("mutation resolving source metadata is ambiguous")
+                metadata[key] = value.strip()
+        if set(metadata) != {"source", "issued_at", "grant_quote", "scope", "action"} or metadata["action"] != "dispose-mutation-residue" or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", metadata["issued_at"]):
+            refuse("mutation resolving source metadata is incomplete")
+        dt.date.fromisoformat(metadata["issued_at"])
+        residual = state_residual(transaction)
+        if residual["Disposition"] != disposition["disposition"] or residual["Evidence"] != disposition["evidence_file"] or residual["Owner / policy ref"] != metadata["source"] or residual["Consequential"] not in {"yes", "no"}:
+            refuse("mutation disposition differs from selected STATE owner/evidence")
+        values = {"claim_id": claim["claim_id"], "transaction_id": transaction, "subject_sha256": digest(canonical(subject)),
+            "disposition": disposition["disposition"], "unblock_sha256": digest(disposition["unblock"].encode("utf-8")),
+            "evidence_sha256": digest(evidence)}
+        with tempfile.TemporaryDirectory(prefix="mutation-disposition-") as temporary:
+            invocation = Path(temporary) / "invocation.txt"
+            invocation.write_text("".join("param." + key + ": " + value + "\n" for key, value in values.items()), encoding="utf-8")
+            run(["bash", owner / "check-authorization-binding.sh", "--auth", relative(disposition["authority_file"]), "--invocation", invocation])
+        # Actual entitlement and unblock meaning require independent receiving.
+        # This record join never performs recovery or establishes an effect.
+    if returns:
+        refuse("selected mutation return lacks its original retained transaction")
+    for path, value in list(snapshots.items()):
+        read(path, optional=value is None)
+    for path, value in list(directories.items()):
+        children(path, optional=value is None)
+    for path in sorted(proof_evidence):
+        # The Bash relay requires literal LF and accepts forward-slash Windows
+        # paths; text stdout can otherwise translate its delimiter to CRLF.
+        sys.stdout.buffer.write((path.as_posix() + "\n").encode("utf-8"))
+except (OSError, ValueError, TypeError, KeyError, UnicodeError, subprocess.TimeoutExpired) as error:
+    print(str(error))
+    raise SystemExit(1)
+PYMUTATION
+)"; then
+    fail "mutation residue receiving: ${mutation_receiving:-owner returned no diagnostic}"
+  fi
+  while IFS= read -r mutation_evidence; do
+    [ -z "$mutation_evidence" ] || closure_evidence+=("$mutation_evidence")
+  done <<< "$mutation_receiving"
+fi
+
+# #78 retains every decision and receives only an explicit, entitled resolving
+# append through the existing STATE residual and authorization owners.
 deferrals_file="$(dirname "$file")/deferrals.jsonl"
-if [ -e "$deferrals_file" ]; then
-  [ -f "$deferrals_file" ] && [ ! -L "$deferrals_file" ] \
-    || fail "deferrals ledger must be a regular non-symlink file: $deferrals_file"
+if [ -e "$deferrals_file" ] || [ -L "$deferrals_file" ] || [ "${#closure_evidence[@]}" -gt 0 ] || grep -Eqi '^[[:space:]]*(deferral-resolution|resolved-history)\b' "$file"; then
+  if [ -e "$deferrals_file" ] || [ -L "$deferrals_file" ]; then
+    [ -f "$deferrals_file" ] && [ ! -L "$deferrals_file" ] \
+      || fail "deferrals ledger must be a regular non-symlink file: $deferrals_file"
+  fi
+  for closure_evidence_file in "${closure_evidence[@]}"; do
+    [ -f "$closure_evidence_file" ] || fail "closure evidence not found: $closure_evidence_file"
+  done
   ensure_python
   deferral_error=""
-  if ! deferral_error="$("${py_cmd[@]}" - "$deferrals_file" <<'PY'
+  authority_helper="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/check-authorization-binding.sh"
+  if ! deferral_error="$("${py_cmd[@]}" - "$deferrals_file" "$file" "$selected_state" "$authority_helper" "${closure_evidence[@]}" <<'PY'
 import datetime as dt
+import hashlib
 import json
+import os
+from pathlib import Path
+import re
+import stat
+import subprocess
 import sys
+import tempfile
 
-path = sys.argv[1]
+path, closure, selected_state, authority_helper, *evidence_paths = sys.argv[1:]
+root = Path(os.path.abspath(closure)).parent
 keys = ["ts", "phase", "what", "why", "owner", "unblock", "disposition"]
-allowed = {
-    "pending", "unresolved", "deferred", "transferred", "owner-assigned",
-    "risk-accepted", "validated-resolved",
-}
+allowed = {"pending", "unresolved", "deferred", "transferred", "owner-assigned", "risk-accepted", "validated-resolved"}
 owners = {"this-run", "executor", "owner", "other"}
+held = {"pending", "unresolved"}
+snapshots = {}
 
 
 def die(message):
     print(message)
     raise SystemExit(1)
+
+
+def read_file(filename):
+    filename = Path(os.path.abspath(filename))
+    for part in (filename, *filename.parents):
+        info = part.lstat()
+        if stat.S_ISLNK(info.st_mode) or getattr(info, "st_file_attributes", 0) & 0x400:
+            die("aliased deferral input: " + str(filename))
+    info = filename.lstat()
+    if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+        die("nonregular deferral input: " + str(filename))
+    signature = lambda item: (item.st_dev, item.st_ino, item.st_size, item.st_mtime_ns, item.st_ctime_ns)
+    fd = os.open(filename, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0))
+    with os.fdopen(fd, "rb") as handle:
+        opened = os.fstat(handle.fileno())
+        if not stat.S_ISREG(opened.st_mode):
+            die("nonregular opened deferral input")
+        raw = handle.read()
+        after = os.fstat(handle.fileno())
+    if not signature(info) == signature(opened) == signature(after) == signature(filename.lstat()):
+        die("deferral input changed during read")
+    value = (raw, signature(after))
+    if filename in snapshots and snapshots[filename] != value:
+        die("deferral input changed during receiving")
+    snapshots[filename] = value
+    return raw
+
+
+def contained(name):
+    if not name or "\\" in name or "\x00" in name or Path(name).is_absolute() or any(p in {"", ".", ".."} for p in name.split("/")):
+        die("deferral dependency must be a literal run-relative path")
+    return root / name
+
+
+def bound_file(name, digest):
+    if not re.fullmatch(r"[0-9a-f]{64}", digest):
+        die("deferral input requires an exact SHA-256")
+    raw = read_file(contained(name))
+    if hashlib.sha256(raw).hexdigest() != digest or not raw.strip():
+        die("deferral input digest differs or evidence is empty: " + name)
+    return raw
 
 
 def unique_object(pairs):
@@ -2570,41 +3260,239 @@ def unique_object(pairs):
     return result
 
 
-with open(path, "r", encoding="utf-8") as handle:
-    for line_number, raw in enumerate(handle, 1):
-        if not raw.strip():
+records = {}
+ledger = Path(path).read_bytes() if os.path.lexists(path) else b""
+for number, raw in enumerate(ledger.split(b"\n"), 1):
+    if not raw.strip():
+        continue
+    try:
+        row = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_object,
+                         parse_constant=lambda value: die(f"non-standard constant '{value}'"))
+    except (UnicodeError, json.JSONDecodeError) as error:
+        die(f"row {number}: invalid UTF-8 JSON: {error}")
+    if not isinstance(row, dict) or list(row) != keys:
+        die(f"row {number}: keys must use the canonical order")
+    if not all(isinstance(row[key], str) and row[key].strip() for key in keys):
+        die(f"row {number}: every field must be a nonempty string")
+    if not row["phase"].isdigit():
+        die(f"row {number}: phase must be a nonnegative integer string")
+    try:
+        dt.datetime.strptime(row["ts"], "%Y-%m-%dT%H:%M:%SZ")
+    except ValueError:
+        die(f"row {number}: ts must be RFC3339 UTC whole seconds")
+    if row["owner"] not in owners:
+        die(f"row {number}: invalid owner '{row['owner']}'")
+    if row["disposition"] not in allowed:
+        die(f"row {number}: invalid disposition '{row['disposition']}'")
+    if row["disposition"] == "risk-accepted" and not row["unblock"].startswith("policy:"):
+        die(f"row {number}: risk-accepted requires a policy: reference")
+    if row["disposition"] == "transferred" and row["owner"] == "this-run":
+        die(f"row {number}: transferred disposition must name a receiving owner")
+    # Physical line number plus exact payload bytes, removing only the LF.
+    # A later LF appended to an unterminated final row changes no old payload.
+    records[number] = (row, hashlib.sha256(raw).hexdigest())
+
+declarations = []
+names = set()
+wanted = {"deferral-resolution", "decision-line", "decision-sha256", "resolution-line",
+          "resolution-sha256", "authority-file", "authority-sha256", "evidence-file", "evidence-sha256"}
+closure_text = Path(closure).read_bytes().decode("utf-8")
+for line in closure_text.splitlines():
+    if not re.match(r"(?i)^\s*deferral-resolution\b", line):
+        continue
+    if not line.startswith("deferral-resolution:"):
+        die("deferral-resolution must use its exact unindented key")
+    fields = {}
+    for part in line.split("|"):
+        key, separator, value = part.strip().partition(":")
+        if not separator or key in fields or not value.strip():
+            die("malformed or duplicate deferral-resolution field")
+        fields[key] = value.strip()
+    if set(fields) != wanted or not re.fullmatch(r"[A-Za-z0-9._-]+", fields.get("deferral-resolution", "")):
+        die("deferral-resolution requires the exact binding fields")
+    if fields["deferral-resolution"] in names:
+        die("duplicate deferral-resolution identity")
+    names.add(fields["deferral-resolution"])
+    declarations.append(fields)
+
+def selected_residuals():
+    if not selected_state:
+        die("resolution requires the already selected --state-file")
+    text = read_file(selected_state).decode("utf-8")
+    sections = re.findall(r"(?ms)^## Occurrence resolution and residuals\s*\n(.*?)(?=^## |\Z)", text)
+    if len(sections) != 1:
+        die("deferral resolution requires one selected STATE residual section")
+    header = ["Residual", "Consequential", "Disposition", "Owner / policy ref", "Evidence"]
+    residuals = []
+    in_table = False
+    table_count = 0
+    for line in sections[0].splitlines():
+        if not line.startswith("|"):
             continue
-        try:
-            row = json.loads(
-                raw,
-                object_pairs_hook=unique_object,
-                parse_constant=lambda value: die(f"non-standard constant '{value}'"),
-            )
-        except (UnicodeError, json.JSONDecodeError) as error:
-            die(f"row {line_number}: invalid UTF-8 JSON: {error}")
-        if not isinstance(row, dict):
-            die(f"row {line_number}: expected one JSON object")
-        if list(row) != keys:
-            die(f"row {line_number}: keys must use the canonical order")
-        if not all(isinstance(row[key], str) and row[key].strip() for key in keys):
-            die(f"row {line_number}: every field must be a nonempty string")
-        if not row["phase"].isdigit():
-            die(f"row {line_number}: phase must be a nonnegative integer string")
-        try:
-            dt.datetime.strptime(row["ts"], "%Y-%m-%dT%H:%M:%SZ")
-        except ValueError:
-            die(f"row {line_number}: ts must be RFC3339 UTC whole seconds")
-        if row["owner"] not in owners:
-            die(f"row {line_number}: invalid owner '{row['owner']}'")
-        disposition = row["disposition"]
-        if disposition not in allowed:
-            die(f"row {line_number}: invalid disposition '{disposition}'")
-        if disposition == "risk-accepted" and not row["unblock"].startswith("policy:"):
-            die(f"row {line_number}: risk-accepted requires a policy: reference")
-        if disposition == "transferred" and row["owner"] == "this-run":
-            die(f"row {line_number}: transferred disposition must name a receiving owner")
-        if disposition in {"pending", "unresolved"}:
-            die(f"row {line_number}: nonterminal disposition '{disposition}' blocks closure")
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if cells == header:
+            table_count += 1
+            if table_count > 1:
+                die("duplicate STATE residual table")
+            in_table = True
+            continue
+        if in_table and all(re.fullmatch(r":?-+:?", cell) for cell in cells):
+            continue
+        if in_table:
+            if len(cells) != len(header):
+                die("ambiguous selected STATE residual row")
+            residuals.append(dict(zip(header, cells)))
+    return residuals
+
+residuals = selected_residuals() if declarations else []
+if declarations:
+    if read_file(path) != ledger or read_file(closure).decode("utf-8") != closure_text:
+        die("deferral input changed before resolution receiving")
+
+resolved, used = set(), set()
+deciding_evidence = set()
+for fields in declarations:
+    if not all(re.fullmatch(r"[1-9][0-9]*", fields[key]) for key in ("decision-line", "resolution-line")):
+        die("deferral line identities must be positive physical line numbers")
+    old_number, new_number = int(fields["decision-line"]), int(fields["resolution-line"])
+    if old_number not in records or new_number not in records or new_number <= old_number:
+        die("deferral resolution must name an existing later append")
+    old, old_hash = records[old_number]
+    new, new_hash = records[new_number]
+    if old_hash != fields["decision-sha256"] or new_hash != fields["resolution-sha256"]:
+        die("deferral exact row identity differs")
+    if old["disposition"] not in held or new["disposition"] in held:
+        die("deferral pair must join one held decision to a terminal assignment")
+    if old_number in resolved or new_number in used:
+        die("ambiguous reused deferral decision or resolving append")
+    if old["phase"] != new["phase"] or old["what"] != new["what"] or dt.datetime.strptime(new["ts"], "%Y-%m-%dT%H:%M:%SZ") < dt.datetime.strptime(old["ts"], "%Y-%m-%dT%H:%M:%SZ"):
+        die("deferral resolution changed its phase/item or predates the decision")
+    matches = [row for row in residuals if row["Residual"] == old["what"]]
+    if len(matches) != 1 or matches[0]["Disposition"] != new["disposition"]:
+        die("deferral resolution differs from the unique selected STATE residual")
+    residual = matches[0]
+    if residual["Consequential"] not in {"yes", "no"} or residual["Evidence"] != fields["evidence-file"]:
+        die("deferral resolution evidence differs from selected STATE")
+    evidence = bound_file(fields["evidence-file"], fields["evidence-sha256"])
+    deciding_evidence.add(contained(fields["evidence-file"]))
+    authority = bound_file(fields["authority-file"], fields["authority-sha256"])
+    metadata = {}
+    for line in authority.decode("utf-8").splitlines():
+        key, separator, value = line.partition(":")
+        key = key.casefold()
+        if key in {"source", "issued_at", "grant_quote", "scope", "action"}:
+            if not separator or key in metadata or not value.strip():
+                die("deferral authority has absent or duplicate source metadata")
+            metadata[key] = value.strip()
+    if set(metadata) != {"source", "issued_at", "grant_quote", "scope", "action"}:
+        die("deferral authority requires source/date/quote/scope/action")
+    try:
+        if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", metadata["issued_at"]):
+            raise ValueError
+        dt.date.fromisoformat(metadata["issued_at"])
+    except ValueError:
+        die("deferral authority date is invalid")
+    if metadata["source"] != residual["Owner / policy ref"] or metadata["action"] != "dispose-deferral":
+        die("deferral authority differs from selected STATE owner/policy")
+    # This receives the existing owner's assignment; it does not mint authority.
+    # Actual actor/policy applicability and the evidence's meaning need receiving.
+    values = {
+        "run": str(root), "phase": old["phase"], "decision_line": str(old_number),
+        "decision_sha256": old_hash, "resolution_line": str(new_number),
+        "resolution_sha256": new_hash, "disposition": new["disposition"],
+        "owner": new["owner"], "unblock": new["unblock"],
+        "evidence_sha256": hashlib.sha256(evidence).hexdigest(),
+    }
+    if any(any(char in value for char in "\r\n\x00") for value in values.values()):
+        die("multiline deferral binding is outside the supported profile")
+    with tempfile.TemporaryDirectory(prefix="deferral-binding-") as directory:
+        invocation = Path(directory) / "invocation.txt"
+        invocation.write_text("".join(f"param.{key}: {value}\n" for key, value in values.items()), encoding="utf-8")
+        command = ["bash", authority_helper, "--auth", str(contained(fields["authority-file"])), "--invocation", str(invocation)]
+        if os.name == "nt":
+            # Same explicit Git Bash owner as the terminal composer.
+            command = [str(Path(r"C:\Program Files\Git") / "bin/bash.exe"), *(value.replace("\\", "/") for value in command[1:])]
+        result = subprocess.run(command, capture_output=True, timeout=10)
+        if result.returncode:
+            die("deferral resolving authority does not bind the actual assignment: " +
+                result.stderr.decode("utf-8", errors="replace").strip())
+    resolved.add(old_number)
+    used.add(new_number)
+
+for number, (row, digest) in records.items():
+    if row["disposition"] in held and number not in resolved:
+        die(f"row {number}: nonterminal disposition '{row['disposition']}' blocks closure")
+
+# Only an exact declared historical quotation is exempt. Every other byte in
+# every supplied evidence file retains the ordinary current-pending predicate.
+histories = []
+history_names = set()
+history_keys = {"resolved-history", "evidence-file", "evidence-sha256", "first-line",
+                "last-line", "resolution-file", "resolution-sha256", "residual"}
+for line in closure_text.splitlines():
+    if not re.match(r"(?i)^\s*resolved-history\b", line):
+        continue
+    if not line.startswith("resolved-history:"):
+        die("resolved-history must use its exact unindented key")
+    fields = {}
+    for part in line.split("|"):
+        key, separator, value = part.strip().partition(":")
+        if not separator or key in fields or not value.strip():
+            die("malformed or duplicate resolved-history field")
+        fields[key] = value.strip()
+    if set(fields) != history_keys or not re.fullmatch(r"[A-Za-z0-9._-]+", fields.get("resolved-history", "")):
+        die("resolved-history requires the exact binding fields")
+    if fields["resolved-history"] in history_names:
+        die("duplicate resolved-history identity")
+    history_names.add(fields["resolved-history"])
+    histories.append(fields)
+
+deciding_evidence.update(contained(fields["resolution-file"]) for fields in histories)
+declared = {Path(os.path.abspath(name)) for name in evidence_paths} | deciding_evidence
+omitted = {}
+if histories and read_file(closure).decode("utf-8") != closure_text:
+    die("closure input changed before history receiving")
+for fields in histories:
+    evidence_path = contained(fields["evidence-file"])
+    if evidence_path not in declared:
+        die("resolved-history evidence is not explicitly declared")
+    if fields["evidence-file"] == fields["resolution-file"]:
+        die("resolved-history requires separate resolution evidence")
+    raw = bound_file(fields["evidence-file"], fields["evidence-sha256"])
+    bound_file(fields["resolution-file"], fields["resolution-sha256"])
+    lines = raw.split(b"\n")
+    if lines[-1] == b"":
+        lines.pop()
+    if not all(re.fullmatch(r"[1-9][0-9]*", fields[key]) for key in ("first-line", "last-line")):
+        die("resolved-history requires positive physical line bounds")
+    first, last = int(fields["first-line"]), int(fields["last-line"])
+    if not 1 <= first <= last <= len(lines):
+        die("resolved-history line bounds are outside the evidence")
+    covered = omitted.setdefault(evidence_path, set())
+    for number in range(first, last + 1):
+        if number in covered or not re.match(rb"^ {0,3}>", lines[number - 1]):
+            die("resolved-history must bind distinct Markdown quotation lines only")
+        covered.add(number)
+    if fields["residual"] != "none":
+        if not residuals:
+            residuals = selected_residuals()
+        matches = [row for row in residuals if row["Residual"] == fields["residual"]]
+        if len(matches) != 1 or matches[0]["Disposition"] not in allowed - held:
+            die("resolved-history differs from the unique terminal selected STATE residual")
+        if matches[0]["Evidence"] != fields["resolution-file"] or not matches[0]["Owner / policy ref"]:
+            die("resolved-history resolution evidence differs from selected STATE")
+
+pending = re.compile(rb"(^|[|:\s])(Pending\.|remains pending|IN PROGRESS|TBD)([|\s]|$)", re.I | re.M)
+for evidence_path in sorted(declared):
+    # Existing ordinary declarations need no hash-bound history profile.
+    # The composer independently protects its complete run-root read set.
+    raw = read_file(evidence_path) if evidence_path in omitted or evidence_path in deciding_evidence else evidence_path.read_bytes()
+    current = b"\n".join(line for number, line in enumerate(raw.split(b"\n"), 1)
+                         if number not in omitted.get(evidence_path, ()))
+    if pending.search(current):
+        die("closure evidence retains a pending or in-progress marker: " + str(evidence_path))
+for filename in list(snapshots):
+    read_file(filename)
 PY
 )"; then
     [ -n "$deferral_error" ] || deferral_error="deferrals ledger validation failed without a diagnostic"
@@ -2622,12 +3510,6 @@ if [ -n "$impact_set" ]; then
   checker="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/check-respec-impact-set.sh"
   bash "$checker" "$impact_set" >/dev/null \
     || fail "impact set is not terminal"
-fi
-if [ -n "$closure_evidence" ]; then
-  [ -f "$closure_evidence" ] || fail "closure evidence not found: $closure_evidence"
-  if grep -Eqi '(^|[|:[:space:]])(Pending\.|remains pending|IN PROGRESS|TBD)([|[:space:]]|$)' "$closure_evidence"; then
-    fail "closure evidence retains a pending or in-progress marker: $closure_evidence"
-  fi
 fi
 
 for plan in "${superseded_plans[@]}"; do

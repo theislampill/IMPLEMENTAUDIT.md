@@ -227,7 +227,7 @@ try:
     parser.add_argument('disposition',choices=['TERMINAL_CLOSURE','AUDITED_HANDOFF','NONTERMINAL_YIELD'])
     parser.add_argument('run_root')
     for name in ('closure-record','handoff-packet','response-record'):parser.add_argument('--'+name)
-    for name in ('superseded-plan','plan-cycle-record'):parser.add_argument('--'+name,action='append',default=[])
+    for name in ('superseded-plan','plan-cycle-record','closure-evidence'):parser.add_argument('--'+name,action='append',default=[])
     helper=Path(os.path.abspath(sys.argv[1]));args=parser.parse_args(sys.argv[2:]);owner=helper.parent
     root=Path(os.path.abspath(args.run_root))
     for node in (root,*root.parents):
@@ -248,9 +248,10 @@ try:
     response=contained(args.response_record) if args.response_record else None
     if args.disposition=='TERMINAL_CLOSURE' and (not closure or packet):refuse('closure requires only --closure-record')
     if args.disposition=='AUDITED_HANDOFF' and (not packet or closure):refuse('handoff requires only --handoff-packet')
-    if args.disposition=='NONTERMINAL_YIELD' and (closure or packet or args.superseded_plan or args.plan_cycle_record):refuse('yield cannot consume closure/handoff inputs')
-    if args.disposition!='TERMINAL_CLOSURE' and (args.superseded_plan or args.plan_cycle_record):refuse('plan inputs apply only to closure')
+    if args.disposition=='NONTERMINAL_YIELD' and (closure or packet or args.superseded_plan or args.plan_cycle_record or args.closure_evidence):refuse('yield cannot consume closure/handoff inputs')
+    if args.disposition!='TERMINAL_CLOSURE' and (args.superseded_plan or args.plan_cycle_record or args.closure_evidence):refuse('plan and evidence inputs apply only to closure')
     plans=[contained(p) for p in args.superseded_plan];cycles=[contained(p) for p in args.plan_cycle_record]
+    evidence=[contained(p) for p in args.closure_evidence]
     # Capture siblings and their template dependencies only for a claimed root.
     read_root=root.parent if (root/'.claimed').exists() else root
     def source_identity():
@@ -286,7 +287,7 @@ try:
         record_root=pair/'native-records' if selected.returncode==0 else root
         if selected.returncode==0:
             bound_members={p.relative_to(record_root).as_posix() for p in record_root.rglob('*') if p.is_file()}
-            for path in [p for p in (closure,packet,response) if p]+plans+cycles:contained(path)
+            for path in [p for p in (closure,packet,response) if p]+plans+cycles+evidence:contained(path)
             if closure and (root/'deferrals.jsonl').exists():contained('deferrals.jsonl')
             for path in root.glob('*'):
                 if path.suffix.lower()=='.md' and ('steer' in path.name.lower() or 'advisory' in path.name.lower()):contained(path)
@@ -332,6 +333,26 @@ try:
             # Dynamic publication retrieval needs its own authorized receiver.
             if re.search(r'(?m)^publication-identity:|^claim:.*\|\s*surface:\s*publication\b',text):refuse('unsupported dynamic publication dependency')
             for rel in re.findall(r'(?:evidence-file|record-file|readback-file):\s*([^|\n]+)',text):contained(rel.strip())
+            for line in text.splitlines():
+                if re.match(r'(?i)^(deferral-resolution|resolved-history)\b',line):
+                    for rel in re.findall(r'(?:authority-file|resolution-file):\s*([^|\n]+)',line):contained(rel.strip())
+            # Discover the actual transaction namespace before map admission;
+            # an omitted canonical JSON member must not erase a known duty.
+            transaction_root=root/'mutation-transactions'
+            if os.path.lexists(transaction_root):
+                if not transaction_root.is_dir():refuse('mutation transaction namespace is not a directory')
+                for transaction in transaction_root.iterdir():
+                    if not transaction.is_dir():refuse('mutation transaction entry is not a directory')
+                    for member in transaction.rglob('*'):
+                        if member.is_file():contained(member)
+                    for name in ('authority.json','result.json'):contained(transaction/name)
+                    disposition=transaction/'disposition.json'
+                    if disposition.exists():
+                        assignment=json.loads(safe_read(disposition)[0])
+                        if not isinstance(assignment,dict):refuse('malformed mutation disposition')
+                        for key in ('authority_file','evidence_file'):
+                            if not isinstance(assignment.get(key),str):refuse('missing mutation disposition dependency')
+                            contained(assignment[key])
             inventory_sections=re.findall(r'(?ms)^(?:## Final closure checker inputs|Final closure checker inputs:)\s*\n(.*?)(?=^## |\Z)',state)
             if len(inventory_sections)!=1:refuse('expected one Final closure checker inputs inventory')
             inventory_fields=fields(inventory_sections[0])
@@ -340,6 +361,9 @@ try:
                 if raw is None:refuse('missing Final closure checker inputs: '+key)
                 declared=[] if raw=='none' else [contained(p.strip(' `')) for p in raw.split(',')]
                 if sorted(map(str,provided))!=sorted(map(str,declared)) or len(set(provided))!=len(provided):refuse('applicable plan inventory differs from supplied inputs')
+            raw=inventory_fields.get('Closure evidence','none') # Existing zero-input records stay valid.
+            declared=[] if raw=='none' else [contained(p.strip(' `')) for p in raw.split(',')]
+            if sorted(map(str,evidence))!=sorted(map(str,declared)) or len(set(evidence))!=len(evidence):refuse('applicable closure evidence inventory differs from supplied inputs')
             if inventory_fields.get('Steer directory') not in {str(root),'<run-root>'}:refuse('closure steer inventory does not select this run root')
             phases=[row for row in table_rows(roadmap, decision_columns=(('Status','Phase'),('Status','#'))) if 'Status' in row and ('Phase' in row or '#' in row)]
             if not phases:refuse('no declared phase population')
@@ -377,8 +401,8 @@ try:
                     if not safe_read(contained(match[1]))[0].strip():refuse('empty declared deliverable')
             if re.search(r'environment-quirk',state,re.I) or re.search(r'environment-quirk|destination:\s*(?:checker|deterministic test)',text,re.I):refuse('unsupported external lesson-lift dependency')
             run(['bash',str(owner/'check-lesson-lift.sh'),str(closure),'--repo-root',repo,'--state-file',str(state_path)])
-            command=['bash',str(owner/'check-closure-surface.sh'),str(closure),'--steer-dir',str(root)]
-            for flag,paths in (('--superseded-plan',plans),('--plan-cycle-record',cycles)):
+            command=['bash',str(owner/'check-closure-surface.sh'),str(closure),'--steer-dir',str(root),'--state-file',str(state_path)]
+            for flag,paths in (('--superseded-plan',plans),('--plan-cycle-record',cycles),('--closure-evidence',evidence)):
                 for path in paths:command.extend([flag,str(path)])
             run(command)
         if packet:
