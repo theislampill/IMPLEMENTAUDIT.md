@@ -111,7 +111,7 @@ class OwnedProcessObserver:
             try:
                 before = self.identity(pid)
                 if parent is None and before['start_ticks'] != self.root_start_ticks:
-                    raise ValueError('actual terminal PID no longer has its original start identity')
+                    raise ValueError('owned command PID no longer has its original start identity')
                 if parent is not None:
                     actual_parent = self.identity(parent['pid'])
                     if (actual_parent['start_ticks'] != parent['start_ticks']
@@ -203,7 +203,7 @@ class OwnedProcessObserver:
         processes = [] if alive else [dict(row, images=list(row['images'].values()))
                                       for row in self.processes.values()]
         return {'schema': 'implementaudit.owned-process-observation.v1',
-                'scope': 'external samples of this actual terminal child and its descendants; no owner authority',
+                'scope': 'external samples of this owned command child and its descendants; no owner authority',
                 'platform': sys.platform, 'root_pid': self.pid,
                 'root_start_ticks': self.root_start_ticks,
                 'clock_ticks_per_second': os.sysconf('SC_CLK_TCK'),
@@ -216,7 +216,7 @@ class OwnedProcessObserver:
                 'processes': processes}
 
 
-def observed_terminal_command(argv, cwd):
+def observed_command(argv, cwd):
     # The qualified CI route is Linux. Other platforms still execute every
     # original assertion with the original command helper; no observation is
     # claimed when this Linux-only diagnostic surface is unavailable.
@@ -224,7 +224,7 @@ def observed_terminal_command(argv, cwd):
         return reader.command(argv, cwd), {'schema': 'implementaudit.owned-process-observation.v1',
             'platform': sys.platform, 'complete': False, 'unavailable': 'Linux /proc required'}
     # Match canonical_reader_test.command's invocation and environment exactly.
-    # Only this actual terminal command uses Popen so its PID can be observed.
+    # Only the selected actual command uses Popen so its PID can be observed.
     env = {key: value for key, value in os.environ.items()
            if not key.startswith(('GIT_', 'IMPLEMENTAUDIT_'))}
     env.update(PYTHONDONTWRITEBYTECODE='1', LC_ALL='C')
@@ -446,7 +446,7 @@ class DeferralCanonicalTests(reader.CanonicalReaderTests):
                   [('inputs', self.run), ('selected', self.output), ('source', self.scripts.parent)]}
         before['authority_refs'] = self.git('for-each-ref', '--format=%(refname) %(objectname)', 'refs/implementaudit')
         if terminal:
-            result, owner_observation = observed_terminal_command(command, self.repo)
+            result, owner_observation = observed_command(command, self.repo)
             self.owner_observations.append({'case': name, 'trace': owner_observation})
             print('closure-deferral-owner-observation: ' + json.dumps({
                 'case': name, 'complete': owner_observation['complete'],
@@ -510,7 +510,7 @@ def main():
     runner_output = io.StringIO()
     result = unittest.TextTestRunner(stream=runner_output, verbosity=2, failfast=True).run(
         unittest.TestSuite(DeferralCanonicalTests(name) for name in names))
-    print(runner_output.getvalue(), end='', file=sys.stderr, flush=True)
+    print(runner_output.getvalue(), end='', file=sys.stdout, flush=True)
     if not result.wasSuccessful() or len(CONTROLS) != 10:
         raise SystemExit(1)
     print('closure-deferral-canonical-cases: ok (10 actual selected-canonical source-property controls; no real native occurrence claim)')
