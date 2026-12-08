@@ -28,10 +28,13 @@ SOURCE = None  # Set once from the explicit hosted --source argument.
 PROPOSAL = Path(__file__).absolute().parent
 BASE_HEAD = "e412a60b59ce3d1ebdece4c59c7fba9d8f0e4490"
 BASE_TREE = "2a07d6563ce9b436860ddba9bd3684cafb95d439"
-PARENT_HEAD = "7b06a06f501fd8eaddb7653f504e2c5a7e0e36e8"
-PARENT_TREE = "41b309872c407f4d79773fba0120f1132f659dc9"
-PREVIOUS_HEAD = "c9ff2aad66a82373a84207ac811c4be64fb853ac"
-PREVIOUS_TREE = "c9e1fe540ca18eb24b0fd61862e4c4c9ef0d52d0"
+PARENT_HEAD = "d0255a3ec57d56edc94ed5b9194000f5320c356b"
+PARENT_TREE = "a2d2b0e1f7ee75e5ad0d986e2533497a0091bde9"
+PREVIOUS_HEAD = "7b06a06f501fd8eaddb7653f504e2c5a7e0e36e8"
+PREVIOUS_TREE = "41b309872c407f4d79773fba0120f1132f659dc9"
+EARLIER_HEAD = "c9ff2aad66a82373a84207ac811c4be64fb853ac"
+EARLIER_TREE = "c9e1fe540ca18eb24b0fd61862e4c4c9ef0d52d0"
+PUBLIC_LAUNCHER_SHA256 = "bd4e6a9c5f2eda56e970406de1cf8afadd54e1604fa486aeef749783d3084042"
 OWNER_SHA256 = "04185eafee254da62cf4372b2d29420ec2dfa29374c5301ef6dd4c49031442fd"
 READER_SHA256 = "733964e51ed4d65ebf8bdfba0e63cae1942e3697cab6a5cb95825d1a62f97b8c"
 PINS_SHA256 = "7223ca655b4713715d427d1a8c394cda51b2ca549c587c72e37f2a862cca3c33"
@@ -44,7 +47,7 @@ EXPECTED_CASES = [
 ]
 FIXTURE_MODULE = "tests/closure-deferral-canonical-cases.py"
 RUNTIME_PREFIX = "skills/implementaudit/"
-SCOPE = ("Disposable first-three-control diagnostic with three explicitly modified copied source files. "
+SCOPE = ("Disposable first-three-control diagnostic with four explicitly modified copied source files. "
          "Not an unchanged-source qualification, an uninstrumented historical reproduction, an authentic native occurrence, "
          "an authority grant, or an acceptance/closure act.")
 
@@ -126,12 +129,14 @@ def source_cut(pins):
     require(git("rev-parse", BASE_HEAD + "^{tree}").decode().strip() == BASE_TREE,
             "received e412 baseline object is unavailable or differs")
     require(git("show", "-s", "--format=%P", head).decode().strip() == PARENT_HEAD,
-            "diagnostic03 HEAD must have the received diagnostic02 commit as its sole parent")
+            "diagnostic04 HEAD must have the received diagnostic03 commit as its sole parent")
     require(git("rev-parse", PARENT_HEAD + "^{tree}").decode().strip() == PARENT_TREE
             and git("show", "-s", "--format=%P", PARENT_HEAD).decode().strip() == PREVIOUS_HEAD
             and git("rev-parse", PREVIOUS_HEAD + "^{tree}").decode().strip() == PREVIOUS_TREE
-            and git("show", "-s", "--format=%P", PREVIOUS_HEAD).decode().strip() == BASE_HEAD,
-            "received diagnostic02/diagnostic01/base chain is unavailable or differs")
+            and git("show", "-s", "--format=%P", PREVIOUS_HEAD).decode().strip() == EARLIER_HEAD
+            and git("rev-parse", EARLIER_HEAD + "^{tree}").decode().strip() == EARLIER_TREE
+            and git("show", "-s", "--format=%P", EARLIER_HEAD).decode().strip() == BASE_HEAD,
+            "received diagnostic03/diagnostic02/diagnostic01/base chain is unavailable or differs")
     relative_proposal = PROPOSAL.relative_to(SOURCE)
     require(relative_proposal.parts and str(relative_proposal) != ".",
             "diagnostic tooling must have its own repository directory")
@@ -173,6 +178,7 @@ def source_cut(pins):
     return {"head": head, "tree": tree, "base_head": BASE_HEAD, "base_tree": BASE_TREE,
             "parent_head": PARENT_HEAD, "parent_tree": PARENT_TREE,
             "previous_head": PREVIOUS_HEAD, "previous_tree": PREVIOUS_TREE,
+            "earlier_head": EARLIER_HEAD, "earlier_tree": EARLIER_TREE,
             "diagnostic_diff": changes, "status_porcelain": "", "selected_inputs": selected}
 
 
@@ -326,16 +332,36 @@ def instrument(case, output, pins):
     equivalent_owner(owner_text, owner_after_text)
     owner_after = owner_after_text.encode("utf-8")
     require(len(owner_after)<=512*1024, "diagnostic owner exceeds its unchanged original physical-load bound")
-    # Exactly three copied source writes; custody/projection and all product bytes stay original.
+    public_launcher_path = case.scripts / "claim-run.sh"
+    public_launcher_before = public_launcher_path.read_bytes()
+    require(sha(public_launcher_before)==PUBLIC_LAUNCHER_SHA256,
+            "copied public launcher is not the exact baseline")
+    require(len(owner_before)==292218, "baseline companion byte count differs")
+    old_size_pin = b"\nexpected_bytes = 292218\n"
+    old_hash_pin = b'\nexpected_sha256 = "' + OWNER_SHA256.encode("ascii") + b'"\n'
+    new_size_pin = ("\nexpected_bytes = " + str(len(owner_after)) + "\n").encode("ascii")
+    new_hash_pin = b'\nexpected_sha256 = "' + sha(owner_after).encode("ascii") + b'"\n'
+    require(public_launcher_before.count(old_size_pin)==1
+            and public_launcher_before.count(old_hash_pin)==1,
+            "original public companion pin literals are not unique")
+    public_launcher_after = public_launcher_before.replace(old_size_pin, new_size_pin, 1).replace(
+        old_hash_pin, new_hash_pin, 1)
+    require(public_launcher_after.count(new_size_pin)==1
+            and public_launcher_after.count(new_hash_pin)==1
+            and public_launcher_after.replace(new_size_pin, old_size_pin, 1).replace(
+                new_hash_pin, old_hash_pin, 1)==public_launcher_before,
+            "public launcher differs beyond the two derived companion pin literals")
+    # Exactly four copied source writes; all public-loader guards remain original.
     path.write_bytes(after)
     reader_path.write_bytes(reader_after)
     owner_path.write_bytes(owner_after)
+    public_launcher_path.write_bytes(public_launcher_after)
     copied_after = population(copied)
     differences = [name for name in copied_before
                    if copied_before[name] != copied_after.get(name)]
     require(set(copied_before) == set(copied_after), "instrumentation changed source population")
-    require(differences == ["scripts/claim-run-rotation.py", "scripts/read-canonical-pair.py", "scripts/validate-run-root.sh"],
-            "instrumentation must change exactly the three declared copied files")
+    require(differences == ["scripts/claim-run-rotation.py", "scripts/claim-run.sh", "scripts/read-canonical-pair.py", "scripts/validate-run-root.sh"],
+            "instrumentation must change exactly the four declared copied files")
     derivation = output / "source-derivation"
     derivation.mkdir()
     (derivation / "validate-run-root.original.sh").write_bytes(before)
@@ -344,6 +370,12 @@ def instrument(case, output, pins):
     (derivation / "read-canonical-pair.diagnostic.py").write_bytes(reader_after)
     (derivation / "claim-run-rotation.original.py").write_bytes(owner_before)
     (derivation / "claim-run-rotation.diagnostic.py").write_bytes(owner_after)
+    (derivation / "claim-run.original.sh").write_bytes(public_launcher_before)
+    (derivation / "claim-run.diagnostic.sh").write_bytes(public_launcher_after)
+    (derivation / "public-launcher-pin-binding.diff").write_text("".join(difflib.unified_diff(
+        public_launcher_before.decode("utf-8").splitlines(True),
+        public_launcher_after.decode("utf-8").splitlines(True),
+        fromfile="exact public launcher copy", tofile="diagnostic companion pin binding only")))
     (derivation / "owner-instrumentation.diff").write_text("".join(difflib.unified_diff(
         owner_text.splitlines(True), owner_after_text.splitlines(True),
         fromfile="exact owner copy before instrumentation", tofile="diagnostic selected standalone owner copy")))
@@ -355,7 +387,14 @@ def instrument(case, output, pins):
         fromfile="exact fixture copy before instrumentation", tofile="diagnostic fixture copy")))
     value = {"at": now(), "scope": SCOPE, "fixture_repository": str(case.repo),
              "instrumented_before_prepare": True,
-             "runtime_relative_paths": ["scripts/claim-run-rotation.py", "scripts/read-canonical-pair.py", "scripts/validate-run-root.sh"],
+             "runtime_relative_paths": ["scripts/claim-run-rotation.py", "scripts/claim-run.sh", "scripts/read-canonical-pair.py", "scripts/validate-run-root.sh"],
+             "public_launcher": {
+                 "original":{"bytes":len(public_launcher_before), "sha256":sha(public_launcher_before)},
+                 "diagnostic":{"bytes":len(public_launcher_after), "sha256":sha(public_launcher_after)},
+                 "original_expected_companion":{"bytes":292218, "sha256":OWNER_SHA256},
+                 "derived_expected_companion":{"bytes":len(owner_after), "sha256":sha(owner_after)},
+                 "two_unique_pin_literals_only":True, "reverse_pin_replacement_byte_identical":True,
+                 "all_other_public_loader_bytes_and_guards_unchanged":True},
              "owner": {"original":{"bytes":len(owner_before), "sha256":sha(owner_before)},
                        "diagnostic":{"bytes":len(owner_after), "sha256":sha(owner_after)},
                        "observer_block_sha256":sha(owner_block.encode()),
@@ -627,7 +666,7 @@ def execute(source, output):
                     "platform": sys.platform, "os_name": os.name, "cpu_count": os.cpu_count()},
         "selected_controls": [{"case": name, "expected_admission": want} for name, want in EXPECTED_CASES],
         "maximum_fixture_setups": 1, "maximum_terminal_control_calls": 1,
-        "changes": "Fixture placement plus three copied files: retained outer/reader observers and selected standalone owner process-work observers; no product source write.",
+        "changes": "Fixture placement plus four copied files: retained outer/reader/selected owner observers and public launcher pins bound to the derived companion; no product source write.",
     })
     os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
     for name in ("TMPDIR", "TMP", "TEMP"):

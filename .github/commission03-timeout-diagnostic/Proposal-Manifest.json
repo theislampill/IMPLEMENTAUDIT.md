@@ -1,20 +1,21 @@
 {
   "schema": "commission03.hosted-diagnostic-proposal.v1",
-  "frozen_at": "2026-12-08T23:34:49.704952+00:00",
+  "frozen_at": "2026-12-08T23:49:09.136922+00:00",
   "status": "PROPOSED_NOT_EXECUTED",
-  "parent_commit": "7b06a06f501fd8eaddb7653f504e2c5a7e0e36e8",
-  "parent_tree": "41b309872c407f4d79773fba0120f1132f659dc9",
-  "previous_commit": "c9ff2aad66a82373a84207ac811c4be64fb853ac",
-  "previous_tree": "c9e1fe540ca18eb24b0fd61862e4c4c9ef0d52d0",
+  "parent_commit": "d0255a3ec57d56edc94ed5b9194000f5320c356b",
+  "parent_tree": "a2d2b0e1f7ee75e5ad0d986e2533497a0091bde9",
+  "previous_commit": "7b06a06f501fd8eaddb7653f504e2c5a7e0e36e8",
+  "previous_tree": "41b309872c407f4d79773fba0120f1132f659dc9",
+  "earlier_commit": "c9ff2aad66a82373a84207ac811c4be64fb853ac",
+  "earlier_tree": "c9e1fe540ca18eb24b0fd61862e4c4c9ef0d52d0",
   "base_commit": "e412a60b59ce3d1ebdece4c59c7fba9d8f0e4490",
   "base_tree": "2a07d6563ce9b436860ddba9bd3684cafb95d439",
-  "supersedes_proposal_sha256": "1b76bb6009d610aaa5d168b6f0c7a171894001fda31526cd210d41bc3b5ba329",
-  "prior_proposal_sha256": "252b7221d01db6d40801a51a34ddea4389cae6a36c68eec5e94edeef70dd929a",
+  "prior_proposal_sha256": "647cdb3454f13f965d77320ccd32d6c33132aebcaae3777d6289c1f49d7b9bd2",
   "files": [
     {
       "path": "PLAN.md",
-      "bytes": 5616,
-      "sha256": "e87d4a8c08542864c4db2407aad2ce2d4af4f87fcd41452a571a12cde1f7f3c0"
+      "bytes": 3860,
+      "sha256": "69355bffd11d2c01f5ad1714f85f9e0819e7f0666b2c976090bfc4b01750acdb"
     },
     {
       "path": "Source-Pins.json",
@@ -23,13 +24,13 @@
     },
     {
       "path": "diagnose_first_three.py",
-      "bytes": 47112,
-      "sha256": "691434776f8b4a380c44fc8b9decb85235ca3cf0a35384e835479f5ef5a13197"
+      "bytes": 50122,
+      "sha256": "3c2e94039c99f3a05accc246924238c5d3e80266d5012c4758afab58c46740bc"
     },
     {
       "path": "launch.py",
-      "bytes": 11024,
-      "sha256": "e6c92c0dae23bafb53ae5e839c36b0763f949013755c073af16b5522306cfe1c"
+      "bytes": 11050,
+      "sha256": "bf8d0a6786e75cf751d58d4566f9d18f67ecc036c4c34831fd1b9bcb6ab546d6"
     },
     {
       "path": "owner-boundary-template.txt",
