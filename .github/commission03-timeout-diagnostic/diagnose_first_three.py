@@ -28,6 +28,9 @@ SOURCE = None  # Set once from the explicit hosted --source argument.
 PROPOSAL = Path(__file__).absolute().parent
 BASE_HEAD = "e412a60b59ce3d1ebdece4c59c7fba9d8f0e4490"
 BASE_TREE = "2a07d6563ce9b436860ddba9bd3684cafb95d439"
+PARENT_HEAD = "c9ff2aad66a82373a84207ac811c4be64fb853ac"
+PARENT_TREE = "c9e1fe540ca18eb24b0fd61862e4c4c9ef0d52d0"
+READER_SHA256 = "733964e51ed4d65ebf8bdfba0e63cae1942e3697cab6a5cb95825d1a62f97b8c"
 PINS_SHA256 = "7223ca655b4713715d427d1a8c394cda51b2ca549c587c72e37f2a862cca3c33"
 VALIDATOR_SHA256 = "fffefcbdea963b5f7d057748247344085b8cef23d8e200322c9eb7dd9cdb049f"
 ORIGINAL_RUN_SHA256 = "26c434a50f2cfd2c42c7a8b2b464efbf0bede308b063eb4ad8744f8db4e04c32"
@@ -38,8 +41,8 @@ EXPECTED_CASES = [
 ]
 FIXTURE_MODULE = "tests/closure-deferral-canonical-cases.py"
 RUNTIME_PREFIX = "skills/implementaudit/"
-SCOPE = ("Disposable first-three-control diagnostic with one explicitly modified copied validator. "
-         "Not an unchanged-source qualification, a hosted reproduction, an authentic native occurrence, "
+SCOPE = ("Disposable first-three-control diagnostic with two explicitly modified copied source files. "
+         "Not an unchanged-source qualification, an uninstrumented historical reproduction, an authentic native occurrence, "
          "an authority grant, or an acceptance/closure act.")
 
 
@@ -119,6 +122,11 @@ def source_cut(pins):
             "checkout HEAD is not the selected hosted diagnostic commit")
     require(git("rev-parse", BASE_HEAD + "^{tree}").decode().strip() == BASE_TREE,
             "received e412 baseline object is unavailable or differs")
+    require(git("show", "-s", "--format=%P", head).decode().strip() == PARENT_HEAD,
+            "diagnostic02 HEAD must have the received diagnostic01 commit as its sole parent")
+    require(git("rev-parse", PARENT_HEAD + "^{tree}").decode().strip() == PARENT_TREE
+            and git("show", "-s", "--format=%P", PARENT_HEAD).decode().strip() == BASE_HEAD,
+            "received diagnostic01 parent/tree/base chain is unavailable or differs")
     relative_proposal = PROPOSAL.relative_to(SOURCE)
     require(relative_proposal.parts and str(relative_proposal) != ".",
             "diagnostic tooling must have its own repository directory")
@@ -158,6 +166,7 @@ def source_cut(pins):
                 "selected source differs from frozen pin: " + rel)
         selected[rel] = current
     return {"head": head, "tree": tree, "base_head": BASE_HEAD, "base_tree": BASE_TREE,
+            "parent_head": PARENT_HEAD, "parent_tree": PARENT_TREE,
             "diagnostic_diff": changes, "status_porcelain": "", "selected_inputs": selected}
 
 
@@ -205,6 +214,38 @@ def equivalent_run(original, replacement):
     return True
 
 
+
+def equivalent_reader(original, replacement):
+    """Original reader AST after removing only the named added observers."""
+    old = ast.parse(original)
+    new = ast.parse(replacement)
+    kept = []
+    decorated = []
+    for node in new.body:
+        if isinstance(node, ast.Import) and all(
+                item.asname in {"_diag_reader_resource", "_diag_reader_time"} for item in node.names):
+            continue
+        if isinstance(node, ast.Assign) and all(
+                isinstance(target, ast.Name) and target.id.startswith("_diag_reader_") for target in node.targets):
+            continue
+        if isinstance(node, ast.FunctionDef) and node.name.startswith("_diag_reader_"):
+            continue
+        if isinstance(node, ast.FunctionDef) and node.name in {"call", "materialize_pair"}:
+            require(len(node.decorator_list) == 1
+                    and isinstance(node.decorator_list[0], ast.Name)
+                    and node.decorator_list[0].id == "_diag_reader_boundary",
+                    "reader boundary decorator differs")
+            node.decorator_list = []
+            decorated.append(node.name)
+        kept.append(node)
+    new.body = kept
+    require(decorated == ["call", "materialize_pair"],
+            "reader observation must wrap exactly call and materialize_pair")
+    require(ast.dump(old, include_attributes=False) == ast.dump(new, include_attributes=False),
+            "reader instrumentation changed original non-observer source")
+    return True
+
+
 def instrument(case, output, pins):
     copied = case.repo / RUNTIME_PREFIX
     copied_before = population(copied)
@@ -229,23 +270,51 @@ def instrument(case, output, pins):
     replacement = template.replace("@@TRACE_ROOT@@", repr(str(output / "trace")))
     equivalent_run(old, replacement)
     after = text.replace(old, replacement, 1).encode("utf-8")
-    # The only runtime source write occurs here, inside this owned fixture.
+    reader_path = case.scripts / "read-canonical-pair.py"
+    reader_before = reader_path.read_bytes()
+    require(sha(reader_before) == READER_SHA256, "copied reader is not the exact baseline")
+    reader_text = reader_before.decode("utf-8")
+    reader_template = (PROPOSAL / "reader-boundary-template.txt").read_text()
+    require(reader_template.count("@@TRACE_ROOT@@") == 1, "reader trace marker is not unique")
+    reader_block = reader_template.replace("@@TRACE_ROOT@@", repr(str(output / "trace")))
+    call_signature = "def call(cwd, argv):\n"
+    pair_signature = "def materialize_pair(run_arg, output_arg, *, native_guards=False, verify_current=False):\n"
+    require(reader_text.count(call_signature) == reader_text.count(pair_signature) == 1,
+            "original reader boundaries are not uniquely present")
+    reader_after_text = reader_text.replace(call_signature,
+        reader_block + "\n@_diag_reader_boundary\n" + call_signature, 1).replace(
+        pair_signature, "@_diag_reader_boundary\n" + pair_signature, 1)
+    equivalent_reader(reader_text, reader_after_text)
+    reader_after = reader_after_text.encode("utf-8")
+    # These are the only two runtime source writes, both inside this owned fixture.
     path.write_bytes(after)
+    reader_path.write_bytes(reader_after)
     copied_after = population(copied)
     differences = [name for name in copied_before
                    if copied_before[name] != copied_after.get(name)]
     require(set(copied_before) == set(copied_after), "instrumentation changed source population")
-    require(differences == ["scripts/validate-run-root.sh"],
-            "instrumentation changed more than the copied validator")
+    require(differences == ["scripts/read-canonical-pair.py", "scripts/validate-run-root.sh"],
+            "instrumentation must change exactly the two declared copied files")
     derivation = output / "source-derivation"
     derivation.mkdir()
     (derivation / "validate-run-root.original.sh").write_bytes(before)
     (derivation / "validate-run-root.diagnostic.sh").write_bytes(after)
+    (derivation / "read-canonical-pair.original.py").write_bytes(reader_before)
+    (derivation / "read-canonical-pair.diagnostic.py").write_bytes(reader_after)
+    (derivation / "reader-instrumentation.diff").write_text("".join(difflib.unified_diff(
+        reader_text.splitlines(True), reader_after_text.splitlines(True),
+        fromfile="exact reader copy before instrumentation", tofile="diagnostic reader copy")))
     (derivation / "instrumentation.diff").write_text("".join(difflib.unified_diff(
         text.splitlines(True), after.decode().splitlines(True),
         fromfile="exact fixture copy before instrumentation", tofile="diagnostic fixture copy")))
     value = {"at": now(), "scope": SCOPE, "fixture_repository": str(case.repo),
-             "instrumented_before_prepare": True, "runtime_relative_path": "scripts/validate-run-root.sh",
+             "instrumented_before_prepare": True,
+             "runtime_relative_paths": ["scripts/read-canonical-pair.py", "scripts/validate-run-root.sh"],
+             "reader": {"original": {"bytes":len(reader_before), "sha256":sha(reader_before)},
+                        "diagnostic": {"bytes":len(reader_after), "sha256":sha(reader_after)},
+                        "observer_block_sha256":sha(reader_block.encode()),
+                        "original_function_bodies_unchanged":True,
+                        "non_observer_full_reader_AST_identical":True},
              "original": {"bytes": len(before), "sha256": sha(before)},
              "diagnostic": {"bytes": len(after), "sha256": sha(after)},
              "original_run_block_sha256": sha(original),
@@ -313,6 +382,80 @@ def receive_trace(output):
             "stream_scope": "Independent API snapshots. Text-mode output is labelled and never claimed as untouched pipe bytes."}
 
 
+
+def receive_reader_trace(output, outer):
+    """Retain incomplete killed-reader stages without completing or inventing them."""
+    files = sorted((output / "trace").glob("reader-*.jsonl"))
+    require(files, "no reader boundary trace was produced")
+    events, raw_files, errors = [], [], []
+    for path in files:
+        raw = path.read_bytes()
+        raw_files.append({"path":str(path), "bytes":len(raw), "sha256":sha(raw),
+                          "complete_final_line":raw.endswith(b"\n")})
+        lines = raw.splitlines(keepends=True)
+        if lines and not lines[-1].endswith(b"\n"):
+            errors.append({"path":str(path), "kind":"partial-final-row", "bytes":len(lines[-1])})
+            lines = lines[:-1]
+        local = []
+        for number, line in enumerate(lines, 1):
+            try:
+                row = json.loads(line)
+                require(row.get("event") in {"reader-start", "reader-finished"},
+                        "unknown reader event")
+                local.append(row)
+                events.append(row)
+            except Exception as exc:
+                errors.append({"path":str(path), "line":number,
+                               "kind":type(exc).__name__, "message":str(exc)})
+        indices = [row["index"] for row in local if row["event"]=="reader-start"]
+        if indices != list(range(1, len(indices)+1)):
+            errors.append({"path":str(path), "kind":"nonconsecutive-reader-starts", "indices":indices})
+    starts, finishes = {}, {}
+    for row in events:
+        target = starts if row["event"]=="reader-start" else finishes
+        if row["id"] in target:
+            errors.append({"kind":"duplicate-reader-event", "id":row["id"], "event":row["event"]})
+        target[row["id"]] = row
+        if row.get("observer_errors"):
+            errors.append({"kind":"reader-observer-error", "id":row["id"],
+                           "errors":row["observer_errors"]})
+    for identifier in sorted(set(finishes)-set(starts)):
+        errors.append({"kind":"finish-without-start", "id":identifier})
+    measurements = outer["measurements"] if outer else []
+    timeouts = [row for row in measurements if row["status"]=="owner-timeout"]
+    boundaries, unpaired = [], []
+    for beginning in sorted(starts.values(), key=lambda row:row["started_monotonic"]):
+        ending = finishes.get(beginning["id"])
+        matches = [row for row in measurements if row["child_pid"]==beginning["pgid"]
+                   and row["call_started_monotonic"] <= beginning["started_monotonic"]
+                   <= row["call_finished_monotonic"]]
+        if len(matches)>1:
+            errors.append({"kind":"ambiguous-outer-group-time-join", "id":beginning["id"]})
+        joined = matches[0] if len(matches)==1 else None
+        boundary = {"start":beginning, "finish":ending, "outer_call":joined,
+                    "join_scope":"Observed process-group equality and actual monotonic interval; no unobserved child PID or finish inferred."}
+        if ending is not None:
+            stable = ("id", "index", "function", "pid", "ppid", "pgid", "parent_id",
+                      "argv", "cwd", "output", "verify_current", "native_guards", "started_monotonic")
+            if (any(beginning.get(key)!=ending.get(key) for key in stable)
+                    or ending["finished_monotonic"] < beginning["started_monotonic"]):
+                errors.append({"kind":"inconsistent-reader-boundary", "id":beginning["id"]})
+        else:
+            boundary["partial_stage"] = True
+            boundary["actual_outer_kill_join"] = bool(joined and joined["status"]=="owner-timeout"
+                and joined.get("killpg_outcome")=="signal sent to original owned process group"
+                and joined["timeout_observed_monotonic"]>=beginning["started_monotonic"])
+            unpaired.append(boundary)
+        boundaries.append(boundary)
+    return {"files":raw_files, "event_count":len(events), "boundaries":boundaries,
+            "unpaired_starts":unpaired, "errors":errors, "outer_timeouts":timeouts,
+            "complete":not errors and not unpaired and not timeouts,
+            "capture_status":"PARTIAL_AT_OWNER_TIMEOUT" if timeouts else
+                             ("INCOMPLETE_READER_CAPTURE" if errors or unpaired else "COMPLETE_RECORDED_BOUNDARIES"),
+            "scope":"Preparation readers may be outside run() groups. Every raw record is retained. An unpaired start has no duration, result, after-usage or invented completion.",
+            "rusage_scope":"Actual per-reader-process RUSAGE_CHILDREN deltas for reaped children. Materialize spans contain call spans; do not add them together. ru_maxrss is intentionally not differenced."}
+
+
 def execute(source, output):
     global SOURCE
     SOURCE = source
@@ -356,7 +499,7 @@ def execute(source, output):
                     "platform": sys.platform, "os_name": os.name, "cpu_count": os.cpu_count()},
         "selected_controls": [{"case": name, "expected_admission": want} for name, want in EXPECTED_CASES],
         "maximum_fixture_setups": 1, "maximum_terminal_control_calls": 1,
-        "changes": "Fixture destination configuration plus instrumentation of one copied run() boundary; no product source write.",
+        "changes": "Fixture destination configuration plus two copied files: existing run() observer and reader call/materialize observers; no product source write.",
     })
     os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
     for name in ("TMPDIR", "TMP", "TEMP"):
@@ -372,6 +515,7 @@ def execute(source, output):
     setup_exception = None
     source_after = None
     trace_receipt = None
+    reader_trace_receipt = None
     receiving_errors = []
     started_monotonic = time.monotonic()
 
@@ -450,6 +594,11 @@ def execute(source, output):
         put_json(output / "Child-Trace-Receiving.json", trace_receipt)
     except BaseException as exc:
         receiving_errors.append({"check": "trace-completeness", "type": type(exc).__name__, "message": str(exc)})
+    try:
+        reader_trace_receipt = receive_reader_trace(output, trace_receipt)
+        put_json(output / "Reader-Trace-Receiving.json", reader_trace_receipt)
+    except BaseException as exc:
+        receiving_errors.append({"check":"reader-trace", "type":type(exc).__name__, "message":str(exc)})
     observations = list(getattr(test_case, "observations", [])) if test_case is not None else []
     expected_prefix = EXPECTED_CASES[:len(observations)]
     if [(row["case"], row["expected_admission"]) for row in observations] != expected_prefix or len(observations) > 3:
@@ -487,10 +636,12 @@ def execute(source, output):
         "actual_controls": [{key: row[key] for key in ("case", "expected_admission", "exit", "stdout", "stderr", "unchanged")}
                             for row in observations],
         "original_successful_control_names": list(module.CONTROLS) if loaded else [],
-        "child_trace": trace_receipt, "source_after": source_after,
+        "child_trace": trace_receipt, "reader_trace": reader_trace_receipt, "source_after": source_after,
         "source_unchanged": source_after == before, "cleanup": cleanup,
         "receiving_errors": receiving_errors, "captured_files": captured_files,
-        "diagnostic_capture_complete": not receiving_errors and setup_exception is None,
+        "diagnostic_capture_complete": bool(not receiving_errors and setup_exception is None
+                                            and reader_trace_receipt and reader_trace_receipt["complete"]),
+        "reader_capture_status": reader_trace_receipt["capture_status"] if reader_trace_receipt else "UNAVAILABLE",
         "qualification_claim": False, "historical_timed_child_identified": False,
         "next_step": "Independently receive this actual diagnostic; no automatic retry or correction is selected.",
     }

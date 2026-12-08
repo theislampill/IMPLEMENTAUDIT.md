@@ -1,0 +1,56 @@
+# DIAGNOSTIC02 OBSERVERS ONLY: inserted in the owned reader copy before prepare.
+# Bodies, subprocess.run, arguments, results and exception propagation stay original.
+import resource as _diag_reader_resource
+import time as _diag_reader_time
+_diag_reader_root = Path(@@TRACE_ROOT@@)
+_diag_reader_nonce = _diag_reader_time.monotonic_ns()
+_diag_reader_sequence = 0
+_diag_reader_stack = []
+_diag_reader_errors = []
+_diag_reader_usage_fields = ("ru_utime", "ru_stime", "ru_minflt", "ru_majflt", "ru_nvcsw", "ru_nivcsw")
+
+def _diag_reader_emit(context, event, result=None, error=None):
+    try:
+        stamp = _diag_reader_time.monotonic()
+        usage = _diag_reader_resource.getrusage(_diag_reader_resource.RUSAGE_CHILDREN)
+        usage = {key: getattr(usage, key) for key in _diag_reader_usage_fields}
+        if event == "reader-start":
+            context.update(started_monotonic=stamp, rusage_children_before=usage)
+        row = dict(context, event=event, observed_monotonic=stamp, observer_errors=list(_diag_reader_errors))
+        if event == "reader-finished":
+            row.update(finished_monotonic=stamp, elapsed_seconds=stamp-context["started_monotonic"],
+                       returncode=getattr(result, "returncode", result), exception=error,
+                       rusage_children_after=usage,
+                       rusage_children_delta={key:usage[key]-context["rusage_children_before"][key] for key in usage})
+        with (_diag_reader_root / ("reader-" + str(os.getpid()) + "-" + str(_diag_reader_nonce) + ".jsonl")).open("ab") as handle:
+            handle.write((json.dumps(row, sort_keys=True, ensure_ascii=True) + "\n").encode("ascii"))
+    except BaseException as exc:
+        _diag_reader_errors.append({"type":type(exc).__name__, "message":str(exc), "event":event})
+
+def _diag_reader_boundary(function):
+    def observed(*args, **kwargs):
+        global _diag_reader_sequence
+        _diag_reader_sequence += 1
+        parent = _diag_reader_stack[-1] if _diag_reader_stack else {}
+        context = dict(id=str(os.getpid())+"-"+str(_diag_reader_nonce)+"-"+str(_diag_reader_sequence),
+                       index=_diag_reader_sequence, function=function.__name__, pid=os.getpid(),
+                       ppid=os.getppid(), pgid=os.getpgrp(), parent_id=parent.get("id"),
+                       verify_current=kwargs.get("verify_current", parent.get("verify_current", False)),
+                       native_guards=kwargs.get("native_guards", parent.get("native_guards", False)),
+                       argv=list(map(str, args[1])) if function.__name__=="call" else list(sys.argv),
+                       cwd=str(args[0]), output=str(args[1]) if function.__name__=="materialize_pair" else None)
+        result = None
+        error = None
+        _diag_reader_emit(context, "reader-start")
+        _diag_reader_stack.append(context)
+        try:
+            result = function(*args, **kwargs)
+            return result
+        except BaseException as exc:
+            error = {"type":type(exc).__name__, "message":str(exc)}
+            raise
+        finally:
+            _diag_reader_emit(context, "reader-finished", result, error)
+            _diag_reader_stack.pop()
+    return observed
+

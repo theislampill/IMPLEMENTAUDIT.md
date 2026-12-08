@@ -1,12 +1,18 @@
 {
   "schema": "commission03.hosted-diagnostic-proposal.v1",
-  "frozen_at": "2026-12-08T22:48:16.251771+00:00",
-  "prior_hosted_proposal_sha256": "f89ebfdfeb2ec83cf9e5a30ec457ba4acdb181971a16fe6ab83e5a2a64ffe6b5",
+  "status": "PROPOSED_NOT_EXECUTED",
+  "parent_commit": "c9ff2aad66a82373a84207ac811c4be64fb853ac",
+  "parent_tree": "c9e1fe540ca18eb24b0fd61862e4c4c9ef0d52d0",
+  "base_commit": "e412a60b59ce3d1ebdece4c59c7fba9d8f0e4490",
+  "base_tree": "2a07d6563ce9b436860ddba9bd3684cafb95d439",
+  "frozen_at": "2026-12-08T23:11:58.552418+00:00",
+  "prior_proposal_sha256": "1a1b89ec1b5f62df48b214dffc933756bcbffa44897fd0444eceef497685a73b",
+  "correction": "Exact sent-signal outcome only for actual_outer_kill_join; absent group remains timeout boundary.",
   "files": [
     {
       "path": "PLAN.md",
-      "bytes": 9000,
-      "sha256": "fbccb883c8f9fefdfc0b854d22c34dee351beaf518b924e23cc1767d9816f654"
+      "bytes": 13232,
+      "sha256": "226bc85ce983cb48359b7074c4736ae23c280aedb9e89e2ac92fc49af7f1dc4f"
     },
     {
       "path": "Source-Pins.json",
@@ -15,13 +21,18 @@
     },
     {
       "path": "diagnose_first_three.py",
-      "bytes": 28295,
-      "sha256": "676e1f8d09f9b16faf24dd844b21dbe0db2f3ca611df6ecc0d250a7df3c73efd"
+      "bytes": 37977,
+      "sha256": "1eab152d5096010de53d8c1f044c0eb0e6a3922f19d816fea364c9207149dd06"
     },
     {
       "path": "launch.py",
-      "bytes": 10860,
-      "sha256": "ef189c9f2595945c7f19930509ff347e0d3a03fc661340ee70739370fc086635"
+      "bytes": 10997,
+      "sha256": "0633823559566994bb1a4e860c303f7e8731ff19f9e11ce01f906c66eda445d9"
+    },
+    {
+      "path": "reader-boundary-template.txt",
+      "bytes": 3216,
+      "sha256": "586e51961ccafc948761dc1c416a32cdbeb193ded836b6e742a2f14193aa2821"
     },
     {
       "path": "run-diagnostic-template.txt",

@@ -5,7 +5,7 @@ from pathlib import Path
 
 SOURCE=Path.cwd().resolve()
 OUTPUT=Path(os.environ['RUNNER_TEMP']).resolve()/'commission03-timeout-diagnostic'
-CONTROLLER='commission03-diagnostic01'
+CONTROLLER='commission03-diagnostic02'
 HEAD=os.environ['GITHUB_SHA']
 HELPER=SOURCE/'skills/implementaudit/scripts/claim-run.sh'
 STAGE=sys.argv[1]
@@ -54,24 +54,24 @@ try:
                   'claim_population_before':[] if admitted else 'not empty or not ordinary; claim will not execute'}
         metadata_path.write_text(json.dumps(metadata,indent=2)+'\n')
         assert admitted, 'fresh owned claim namespace is not available'
-        _,claimed=capture('01-claim',['bash',HELPER,'--controller',CONTROLLER,'commission03 diagnostic01'])
+        _,claimed=capture('01-claim',['bash',HELPER,'--controller',CONTROLLER,'commission03 diagnostic02'])
         relative=claimed.decode().strip()
         assert relative.startswith('.IMPLEMENTAUDIT/runs/') and '\n' not in relative
         run_root=SOURCE/relative
         assert run_root.resolve().is_relative_to(SOURCE/'.IMPLEMENTAUDIT/runs')
         metadata['run_relative']=relative
         metadata_path.write_text(json.dumps(metadata,indent=2)+'\n')
-        purpose=('Identify the actual child timed by the existing ten-second owner boundary in the exact first three '
-                 'closure-deferral canonical controls, using reviewed diagnostic observers in one disposable fixture. '
+        purpose=('Measure the original ordered reader calls inside the identified recursive structural validator in the exact first three '
+                 'closure-deferral canonical controls, using reviewed call/materialize observers and the retained outer observer in one disposable fixture. '
                  'This is the owner-authorized Commission03 PR349 bounded diagnostic; C3 publication payload, '
                  'acceptance predicates, time bounds and product source remain unchanged.')
-        next_action='Execute the exact reviewed first-three diagnostic once and retain its actual child trace and failed or successful result'
+        next_action='Execute the exact reviewed reader-boundary diagnostic once and retain its actual complete or partial reader stages, outer trace and failed or successful result'
         capture('02-author',[sys.executable,'-B',SOURCE/'fixtures/controller-initialization/author_checkpoint.py',
             '--repo',SOURCE,'--run-root',relative,'--source',SOURCE,'--purpose',purpose,'--next-action',next_action])
         _,inspected=capture('03-inspect',['bash',HELPER,'--inspect-controller-initialization',CONTROLLER,'--run-root',relative])
         token=json.loads(inspected)['initialization_token']
         capture('04-activate',['bash',HELPER,'--activate-controller',CONTROLLER,'--run-root',relative,'--expected-initialization',token])
-        event='github-'+os.environ['GITHUB_RUN_ID']+'-attempt-'+os.environ['GITHUB_RUN_ATTEMPT']+'-fresh-diagnostic01'
+        event='github-'+os.environ['GITHUB_RUN_ID']+'-attempt-'+os.environ['GITHUB_RUN_ATTEMPT']+'-fresh-diagnostic02'
         capture('05-invalidate',['bash',HELPER,'--invalidate-continuity',CONTROLLER,'--boundary','new-session','--event',event])
         status=0
     elif STAGE in ('read-state','read-roadmap'):
@@ -95,7 +95,7 @@ try:
         print('VERIFIED_CONTINUITY_RECEIPT '+receipt+'; fresh controller '+CONTROLLER+'; G0001; one reviewed diagnostic is next.',flush=True)
         _,phase=capture('11-phase-read',['cat',run_root/'phases/phase-1.md'])
         capture('12-phase-validation',['bash',SOURCE/'skills/implementaudit/scripts/validate-phase.sh',run_root/'phases/phase-1.md'])
-        print('IMPLEMENTAUDIT_PHASE_START\nPhase: 1 — bounded hosted diagnostic01',flush=True)
+        print('IMPLEMENTAUDIT_PHASE_START\nPhase: 1 — bounded hosted diagnostic02',flush=True)
         for field in ('Task:','Type:','Run root:','Baseline ref:','Owner/source:','Audit object:'):
             lines=[line for line in phase.decode().splitlines() if line.startswith(field)]
             assert len(lines)==1, 'phase header is ambiguous: '+field
@@ -106,7 +106,7 @@ try:
         result=OUTPUT/'occurrence01/RESULT.json'
         if result.is_file():
             data=json.loads(result.read_text())
-            print(json.dumps({k:data.get(k) for k in ('actual_control_count','unittest_success','diagnostic_capture_complete','child_trace','receiving_errors')},indent=2),flush=True)
+            print(json.dumps({k:data.get(k) for k in ('actual_control_count','unittest_success','diagnostic_capture_complete','reader_capture_status','child_trace','reader_trace','receiving_errors')},indent=2),flush=True)
         else:
             status=1;failure='No diagnostic RESULT.json; reached evidence retained.'
     else:

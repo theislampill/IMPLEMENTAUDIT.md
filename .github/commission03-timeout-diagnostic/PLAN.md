@@ -1,77 +1,91 @@
-# PR349 — proposed hosted first-three-control diagnostic
+# PR349 — diagnostic02 proposed canonical-reader boundaries
 
-Status: PROPOSED / NOT EXECUTED. This is a portable-path adaptation of the separately preserved local proposal01. The local route is blocked because the actual current host does not satisfy the original claim owner's interpreter selector. This adaptation changes no selector and supplies no fabricated interpreter/native identity.
+**Status: PROPOSED / NOT EXECUTED.** This is a bounded second diagnostic proposal, pending the separate nonauthor delta review and root's actual execution decision. It is an actual hosted diagnostic if executed; it is not an uninstrumented historical reproduction, a product correction, unchanged-source qualification, an authentic native-occurrence claim, or an acceptance/closure act.
 
-## Exact execution and source boundary
+Owner/source: the existing supplemental owner commission for the PR349 publication CI timeout, as narrowed by root to the canonical reader's `call()` and `materialize_pair()` boundaries. Root remains sole source/external writer and execution decision-maker. This author writes only proposal files here. Root owns the unchanged qualified launcher, workflow purpose/depth adjustment, final publication manifest, external branch effects, and any execution.
 
-Root will use one push-triggered Ubuntu diagnostic job on the separately authorized diagnostic branch. Root authors the workflow; this proposal authors only the harness and its exact source/observer inputs. The job executes its actual diagnostic commit, not e412 or the PR349 synthetic merge by assertion.
+## 1. Concrete question
 
-The harness takes explicit absolute --source and --output paths. It requires:
+The independently received actual diagnostic01 occurrence identifies outer child 6, the recursive ordinary `bash validate-run-root.sh <run-root>`, as the timed helper. It was still running at the actual pre-kill poll; the original ten-second communicate bound expired at 10.009619002 seconds, with 10.023918947 seconds total call/cleanup. The original after-kill drain completed with return code -9 and empty stdout/stderr. The first outer canonical-pair reader took 6.388476719 seconds in communicate, 6.399607240 seconds total. These actual measurements identify the recursive-child boundary; they do not identify its inner stage or explain either original PR349 failure by themselves.
 
-- The source HEAD equals the hosted GITHUB_SHA and the checkout is clean.
-- The received e412 base commit/tree object is available.
-- Every one of the 59 actual runtime/producer/fixture/template input files retains its exact received e412 bytes, Git blob and materialized mode. Source-Pins.json is unchanged; its old source_root is provenance of the baseline receiving, not a requested host path.
-- The complete e412→diagnostic-HEAD diff consists of exactly the frozen proposal files, their manifest and one newly added workflow. No existing product/workflow path may change. The proposal must occupy its own repository directory.
-- Output is a new exclusive directory under the actual RUNNER_TEMP, outside the source checkout. All fixture, stream, trace, capsule, copied-source and temporary outputs remain there.
+Selection evidence: `supplemental349/ci-comparison/diagnostic01-receiving/FINAL-REPORT.md`, 15,730 bytes, SHA256 `b23917234e17679e08c9e392c2dac3603afebc8faec0ca981e5f17e547d8970f`; actual run [48180854391](https://github.com/theislampill/IMPLEMENTAUDIT.md/actions/runs/48180854391), job `147883094512`. This proposal uses that separate receiving result; it does not repeat diagnostic01.
 
-The baseline source is e412a60b59ce3d1ebdece4c59c7fba9d8f0e4490 / tree2a07d6563ce9b436860ddba9bd3684cafb95d439. Source-Pins.json binds 59 files / 2,051,595 bytes, including the 44 copied runtime files. This is a source denominator, not an expanded test campaign.
+The new observation asks which part of the recursive child's existing ordered work consumes the interval: its initial canonical-pair materialization, intervening structural work, or final currentness materialization. Within each materialization, it records the cost and outcome of the existing ordered owner calls. It does not add instrumentation to Git custody, `subprocess` internals or individual Git-object exchanges. A slower call or resource-usage delta is evidence for subsequent causal analysis, not a selected performance fix.
 
-Root must make the e412 object available for the diff check. A two-commit checkout suffices when the diagnostic commit directly parents e412; otherwise fetch the exact base. Host interpreter selection must be genuinely supported by the unmodified owner. The harness neither installs a runtime nor changes ownership, permissions or the selector to create that result.
+## 2. Exact source and occurrence boundaries
 
-## Single selected sequence
+The future diagnostic02 commit must have sole parent `c9ff2aad66a82373a84207ac811c4be64fb853ac` (tree `c9e1fe540ca18eb24b0fd61862e4c4c9ef0d52d0`). That received parent must itself retain sole parent `e412a60b59ce3d1ebdece4c59c7fba9d8f0e4490` and base tree `2a07d6563ce9b436860ddba9bd3684cafb95d439`. Root's workflow checkout depth must make all three commits available. This author does not edit the launcher or workflow.
 
-Load the exact existing closure-deferral-canonical-cases module from --source. Its source HEAD correctly becomes the diagnostic checkout. Configure only that fixture module's TemporaryDirectory factory to put its disposable repository under the owned output; module ROOTs and producer source remain unchanged.
+The harness preserves the existing full source gate: actual HEAD equals `GITHUB_SHA`; the complete e412-to-HEAD diff consists only of the manifest-listed added diagnostic tooling plus one added workflow; the source checkout is clean; all 59 existing frozen source/producer byte, Git-blob and materialized-mode pins match. The parent-chain checks are added before fixture setup. The original source-pins file remains byte-identical.
 
-Run the original fixture setUp once. After it completes, instrument only the fixture-copied validate-run-root.sh run() block, before prepare. Assert the exact original validator/block bytes, preserve the full old/new script and diff, and require that only this copied runtime member changed. The copied-source manifest expressly carries its diagnostic identity.
+One original disposable fixture is set up, instrumented before `prepare()`, then the exact existing three-control sequence runs once:
 
-Invoke the original prepare and then exactly these original control() calls:
+1. `selected-matching-direct`, expected admission.
+2. `wrong-shadow-direct`, expected refusal containing the existing `owner/policy` diagnostic.
+3. `selected-matching-actual-terminal`, expected admission.
 
-1. selected-matching-direct — expected admission true.
-2. wrong-shadow-direct — expected admission false; shadow true; owner/policy diagnostic.
-3. selected-matching-actual-terminal — expected admission true; terminal true.
+The original test class's selected sequence is AST-identical to diagnostic01. No other canonical cases, full suite, retry loop, timeout increase, parallel read, cache, acceptance change, or correction is selected. Original input/source/ref guards, assertions, capsule capture, process-group containment, and cleanup remain in place. The existing ten-second helper wait and two-second post-kill drain are unchanged.
 
-All original consumed-input, selected-source, copied-source and authority-ref before/after guards remain enabled. The original cleanup/capsule functions run. No later seven controls, second setup, retry or altered expected result is selected.
+The public harness interface remains:
 
-## Command and frozen files
+```bash
+python -B .github/commission03-timeout-diagnostic/diagnose_first_three.py \
+  --execute --source "$GITHUB_WORKSPACE" --output "$DIAGNOSTIC_OUTPUT"
+```
 
-The workflow substitutes the real checkout tooling path. For example, with the proposal installed at a dedicated repository tooling directory:
+`DIAGNOSTIC_OUTPUT` denotes the fresh exclusive absolute output path selected by root's existing launcher under the actual `RUNNER_TEMP`, outside source. It is not an existing directory to overwrite. The root-owned launcher/currentness route is the planned execution path; this displayed interface grants no independent execution authority.
 
-~~~bash
-python3 -B "$GITHUB_WORKSPACE/<tooling-directory>/diagnose_first_three.py" \
-  --execute \
-  --source "$GITHUB_WORKSPACE" \
-  --output "$RUNNER_TEMP/commission03-imke-timeout-occurrence01"
-~~~
+## 3. Exactly two copied source changes
 
-Ship exactly seven tooling files: diagnose_first_three.py, run-original.txt, run-diagnostic-template.txt, Source-Pins.json, PLAN.md, launch.py and Proposal-Manifest.json. Root's one added workflow is the eighth and only other diagnostic-tree addition. The manifest binds the six payload files; root's commit and independent receiving bind the manifest/workflow.
+| Copied runtime member | Exact baseline SHA256 | Proposed observation |
+|---|---|---|
+| `scripts/validate-run-root.sh` | `fffefcbdea963b5f7d057748247344085b8cef23d8e200322c9eb7dd9cdb049f` | Retain diagnostic01's exact existing `run()` observer template. |
+| `scripts/read-canonical-pair.py` | `733964e51ed4d65ebf8bdfba0e63cae1942e3697cab6a5cb95825d1a62f97b8c` | Add the small reader boundary observer and apply it only to `call()` and `materialize_pair()`. |
 
-The runtime instrumentation template, exact original run block and source pins are byte-identical to local proposal01. This adaptation changes only path/source-cut handling and explicitly located temporary-output receiving. The prior non-author static design PASS does not itself receive this hosted delta.
+The new reader template is 56 lines including comments and spacing. It wraps each original function exactly once; the original function bodies, original `subprocess.run` call, ordered STATE/ROADMAP reads, all predicates, source/pointer checks, returned objects and exception propagation remain intact. The original call's arguments and environment construction are not replaced. The new wrappers add observer work and traceback frames if an otherwise unhandled exception occurs; this is why the instrumented occurrence is not an unchanged-source qualification.
 
-## Unchanged observer and owner semantics
+The harness asserts the exact complete baseline hashes and unique function signatures before deriving the copied files. It strips only the specifically named observer additions/decorators for the static AST comparison; the complete remaining reader AST must equal the original. The existing validator's non-observer `run()` comparison remains unchanged. Before and after inventories must differ in exactly those two copied files, with no population change.
 
-The exact ten-second child communicate bound, original process-session/kill containment, two-second post-kill drain, pipe-close fallback, original temporary cleanup, exception classification, stdout/stderr verdict and ordered owner checks remain unchanged.
+Both actual originals, both actual instrumented files, both diffs, original/replacement hashes and full before/after copied-source identities are retained under `source-derivation/` and `Instrumentation.json`. This is a declared two-file diagnostic source delta. Capsule source manifests must be read with those two differences; no wholly-unchanged fixture-source claim is permitted.
 
-Record child index/argv, monotonic start/end, exit/timeout, poll immediately before the original kill, kill/drain outcome and actual original cleanup outcome. A pre-kill poll is only an observation at that instant; it is not by itself proof of descendant or pipe ownership.
+## 4. Reader observation fields
 
-Retain each complete available API stream value independently. Initial TimeoutExpired bytes and final/partial after-kill snapshots are never concatenated. Baseline text=True remains: text values are explicitly labelled as encoded text; byte values are exact API bytes. No normalized text is presented as untouched pipe bytes.
+Every reader boundary start/finish records its function, stable per-process call index, unique process/call ID, original command argv (or reader argv for the materialization), working/run path, output path where applicable, parent boundary ID, `native_guards`, and `verify_current`.
 
-The instrumented run AST, after removing only observer statements and exception aliases, must equal the original executable control flow. Capturing the original discarded communicate result normalizes back to the same original call. The author has parsed and compared source only, without importing the behavior module or running the harness.
+It also records actual reader-process PID, PPID and process-group ID. **The existing `subprocess.run` interface does not expose its child PID.** The observer does not replace it with Popen and does not invent an owner-child PID. The existing outer `run()` trace continues to record its actual child PID and kill/drain observations.
 
-Diagnostic observers write outside the fixture repository and consumed populations. Their write failures invalidate diagnostic completeness rather than alter the original owner verdict. TMPDIR/TMP/TEMP point to an owned output subdirectory before fixture import; the existing owner chooses and cleans its private temporary directories there. Source Git observations disable optional locks and remain read-only.
+Monotonic start/end values and elapsed time show the complete observed boundary interval. Actual per-reader-process `RUSAGE_CHILDREN` before/after/delta fields are:
 
-## Complete retention and honest results
+- user and system CPU time;
+- minor and major faults;
+- voluntary and involuntary context switches.
 
-The existing original fixture emits and saves its full capsule before its registered TemporaryDirectory cleanup. The diagnostic case name identifies the three-control selection; no ten-control suite PASS is claimed. The harness saves exact source inputs/pins, derivation/diff, physical prepared/after-control identities, full fixture stdout/stderr, all child stream snapshots, trace summary, original cleanup outcomes and RESULT.json. Any remaining owned temporary entries are recorded and preserved; no new cleanup policy deletes them.
+These are cumulative reaped-child statistics across the observed boundary. Materialization spans contain call spans, so the two levels must not be added together. They do not report CPU already used by an unfinished child that has not been reaped. `ru_maxrss` is deliberately not differenced because it is a cumulative maximum.
 
-A timeout remains an expected-positive failure and returns nonzero. Early setup or control failure retains the actual reached prefix. No missing control or partial capture is promoted into success, and there is no automatic retry. Root's workflow must preserve/upload the complete output directory and logs even when the harness returns nonzero.
+The observer logs return code or original exception type/message only after the original operation actually returns or raises. It neither constructs a successful result nor changes the original exception. Reader observations do not capture new environments, Git configuration, credentials or arbitrary file content.
 
-A local/hosted diagnostic identifies only its actual child and costs. Relating it to the two original PR349 failures remains an explicit evidence-based inference. It is not a canonical qualification rerun, a product correction, an authentic native occurrence, a claim of effect authority or an accepting act.
+## 5. Trace retention and interrupted-stage meaning
 
-The original local proposal remains immutable and unexecuted. Root is the sole prospective execution writer; receive_313 supplies the separate non-author delta review. No workflow, branch, publication or other external effect was authored or performed by this lane.
+Each reader process writes its own `reader-<pid>-<nonce>.jsonl` under the already owned `trace/` directory, outside the fixture repository, run inputs, selected snapshots and source inventories. The existing outer observer file and complete available stream snapshots remain unchanged. No inherited environment override is used to route the new trace.
 
+The harness receives every complete reader record, retaining original raw file bytes, lengths and hashes. It keeps an incomplete final JSONL fragment in the original file and records that condition; it does not invent the missing suffix. It joins a boundary to an actual outer call only when the observed reader process-group ID equals that outer call's actual child PID and the start lies within that call's actual monotonic interval. This is an observed group/time join, not a fabricated process ancestry or child-stream claim.
 
-## Root-selected hosted bootstrap and workflow
+Preparation legitimately invokes a reader before the terminal's observed `run()` groups. Those records remain available as preparation activity and are not silently discarded or assigned to a later outer child.
 
-The final reviewed bundle adds root-authored launch.py. It reuses the unchanged source author_checkpoint.py to author the actual fresh task and captures public inspect, activate and invalidate separately. STATE and ROADMAP are read in distinct completed workflow actions. Actual resume, verify and require must succeed before one diagnostic invocation. No local partial claim or original Commission03 custody is copied. The selected output is RUNNER_TEMP/commission03-timeout-diagnostic/occurrence01, outside the source. Bootstrap receipts, full outputs, the actual claim/refs/objects and diagnostic evidence are retained by the final always-run receiving/upload steps. The generated phase remains open; no audit completion is asserted.
+SIGKILL may prevent the reader from logging its finish. An unpaired start is retained with no duration, after-usage, return value, or inferred completion. If its group/time join selects the actual timed outer call, the record points to that exact outer timeout/kill/drain receipt. The actual_outer_kill_join flag is true only for the exact sent-signal outcome, "signal sent to original owned process group". A "process group already absent at kill" outcome remains a received outer timeout boundary with that flag false. No exact kill timestamp is invented beyond the existing trace's observed interval.
 
-The one new workflow responds only to push on diagnostic/commission03-imke-timeout-20261208, grants contents:read, uses ubuntu-24.04, checks out its exact GitHub SHA with depth2 and no persisted credential, serializes its job, and uploads the owned diagnostic directory even on failure. Existing workflows are unchanged and their push filters do not match this branch. No PR is opened by this diagnostic. Product repair and canonical qualification remain subsequent distinct work.
+Any actual outer owner timeout, unpaired reader stage, malformed record, missing boundary, or observer error prevents a `diagnostic_capture_complete: true` claim. A valid prefix interrupted at the original owner bound is reported as `PARTIAL_AT_OWNER_TIMEOUT`; the boundary evidence remains usable. The original expected-positive control failure and exit status remain intact. This status distinguishes honest partial inner observations from completion of all reader stages; it does not turn timeout into product success.
+
+## 6. Controls, limits and receiving
+
+The source checkout is read-only. Only the owned copied validator/reader are changed, before preparation; all later original subject-preservation checks remain. Original temporary cleanup and evidence-capsule capture still run. Any residue is retained as an observed cleanup condition; no new broad cleanup policy is added. The actual received output and artifacts are preserved regardless of outcome through the root-owned launcher/workflow route.
+
+Observer file writes, clocks and resource samples add overhead. The diagnostic can change the exact timing relative to diagnostic01; its data must be interpreted within this instrumented occurrence. The unchanged owner deadline is not raised to compensate. A small reader-body interval or one expensive owner call does not alone establish the underlying resource/mechanism cause. Deeper instrumentation or any product correction requires root's next concrete adjudication under the existing commission.
+
+Only static file derivation and AST/source comparisons were performed by this author. No product module or diagnostic harness was imported or executed. `Static-Derivation.json`, `Harness-Delta.diff`, and `Reader-Delta-Preview.diff` expose the changes for nonauthor review. `read-canonical-pair.diagnostic-preview.py` uses an explicitly nonactual trace-path placeholder and is not execution evidence.
+
+The separately reviewed root launcher and its workflow are not part of this author's delta. Root may combine these six listed tooling members plus the manifest with its launcher and workflow into the final published nine-path population, preserving the exact bundle identities through independent receiving. The proposal is ready for the assigned nonauthor delta review; no automatic rerun or external effect follows from its creation.
+
+## Root-selected diagnostic02 hosted adaptation
+
+The received diagnostic01 bootstrap, currentness and retention procedure is reused with the actual fresh diagnostic02 controller/purpose labels. STATE and ROADMAP remain separate workflow actions; actual resume/verify/require precede one diagnostic invocation. The first and only occurrence in this new hosted job retains the existing occurrence01 output directory name. The display additionally prints the reader trace and its honest complete/partial status. No bootstrap, acceptance, time bound or cleanup mechanism is changed. The sole workflow change is checkout fetch-depth 3, providing diagnostic02, c9ff and e412 for the exact parent/base checks. The previous run is terminal; the same exclusively owned diagnostic branch is advanced only under its expected c9ff head. No product correction, main incorporation or publication payload change is selected.
