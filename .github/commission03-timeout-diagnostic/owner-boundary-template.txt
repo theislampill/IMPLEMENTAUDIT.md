@@ -1,0 +1,126 @@
+# DIAGNOSTIC03 OBSERVER: standalone selected owner commands only.
+def _diag_owner_install():
+    global main
+    if (__name__ != "__main__" or len(sys.argv) < 2
+            or sys.argv[1] not in {"resolve", "read-role"}
+            or getattr(_diag_owner_install, "installed", False)):
+        return
+    _diag_owner_install.installed = True
+    import resource as _diag_resource
+    root = Path(@@TRACE_ROOT@@)
+    nonce = time.monotonic_ns()
+    sequence = 0
+    stack = []
+    errors = []
+    saved_run = subprocess.run
+    process = {"pid":os.getpid(), "ppid":os.getppid(), "pgid":os.getpgrp(),
+               "owner_argv":list(sys.argv), "selected_command":sys.argv[1],
+               "python_executable":sys.executable, "python_version":sys.version,
+               "subprocess_source":getattr(subprocess, "__file__", None)}
+    path = root / ("owner-" + str(process["pid"]) + "-" + str(nonce) + ".jsonl")
+
+    def usage():
+        own = _diag_resource.getrusage(_diag_resource.RUSAGE_SELF)
+        child = _diag_resource.getrusage(_diag_resource.RUSAGE_CHILDREN)
+        return {"self_user":own.ru_utime, "self_system":own.ru_stime,
+                "child_user":child.ru_utime, "child_system":child.ru_stime}
+
+    def scalar(value):
+        if type(value) in (str, int, float, bool) or value is None:
+            return value
+        if type(value) is bytes:
+            return {"bytes_hex":value.hex()}
+        if isinstance(value, Path):
+            return str(value)
+        return {"unobserved_type":type(value).__name__}
+
+    def argv(value):
+        return [scalar(item) for item in value] if type(value) in (list, tuple) else scalar(value)
+
+    def held_process(value):
+        return None if value is None else {"pid":value.pid, "returncode":value.returncode}
+
+    def emit(context, event, result=None, exception=None, instance=None, held=None):
+        try:
+            stamp = time.monotonic()
+            row = dict(process, **context, event=event, observed_monotonic=stamp,
+                       observer_errors=list(errors))
+            if event == "owner-start":
+                context["started_monotonic"] = stamp
+                if context["cpu_measured"]:
+                    context["usage_before"] = usage()
+                row.update(context)
+            elif event == "owner-finished":
+                row.update(finished_monotonic=stamp,
+                           elapsed_seconds=stamp-context["started_monotonic"],
+                           result_type=type(result).__name__, exception_type=exception,
+                           returncode=(result if type(result) is int else
+                                       result.returncode if isinstance(result, subprocess.CompletedProcess) else None))
+                if context["cpu_measured"]:
+                    after = usage()
+                    row.update(usage_after=after,
+                               usage_delta={key:after[key]-context["usage_before"][key] for key in after})
+                if instance is not None:
+                    after_process = instance.process
+                    row.update(process_after=held_process(after_process),
+                               held_before_returncode=held.returncode if held is not None else None,
+                               start_created_process=(held is None and after_process is not None)
+                                   if context["operation"]=="GitReadScope.start" else None)
+            with path.open("ab") as handle:
+                handle.write((json.dumps(row, sort_keys=True, ensure_ascii=True)+"\n").encode("ascii"))
+        except BaseException as exc:
+            errors.append({"event":event, "type":type(exc).__name__})
+
+    def wrap(function, operation, cpu):
+        @functools.wraps(function)
+        def observed(*args, **kwargs):
+            nonlocal sequence
+            sequence += 1
+            frame = sys._getframe(1)
+            context = {"id":str(process["pid"])+"-"+str(nonce)+"-"+str(sequence),
+                       "index":sequence, "operation":operation, "cpu_measured":cpu,
+                       "caller_filename":frame.f_code.co_filename,
+                       "caller_function":frame.f_code.co_name,
+                       "parent_id":stack[-1]["id"] if stack else None}
+            del frame
+            instance = args[0] if operation.startswith("GitReadScope.") else None
+            held = instance.process if instance is not None else None
+            if instance is not None:
+                context.update(scope_instance=id(instance), process_before=held_process(held),
+                               had_process_reference=held is not None)
+                if operation=="GitReadScope.object":
+                    context.update(oid=scalar(args[1]), maximum=scalar(args[2]))
+                elif operation=="GitReadScope.exchange":
+                    context.update(exchange_command=scalar(args[1]), oid=scalar(args[2]),
+                                   maximum=scalar(args[3]), contents=kwargs.get("contents", False),
+                                   blob_only=kwargs.get("blob_only", True))
+            elif operation=="subprocess.run":
+                context["argv"] = argv(args[0] if args else kwargs.get("args"))
+            emit(context, "owner-start")
+            stack.append(context)
+            result = None
+            exception = None
+            try:
+                result = function(*args, **kwargs)
+                return result
+            except BaseException as exc:
+                exception = type(exc).__name__
+                raise
+            finally:
+                emit(context, "owner-finished", result, exception, instance, held)
+                stack.pop()
+        return observed
+
+    subprocess.run = wrap(saved_run, "subprocess.run", True)
+    main = wrap(main, "main", True)
+    for name in ("object", "start", "exchange", "close_process"):
+        original = getattr(_CUSTODY.GitReadScope, name)
+        setattr(_CUSTODY.GitReadScope, name,
+                wrap(original, "GitReadScope."+name, name=="object"))
+    emit({"saved_run_module":saved_run.__module__, "saved_run_name":saved_run.__name__,
+          "installed_once":True, "scope":"main/object/run CPU; start/exchange/close wall only; no output/input/env bodies"},
+         "owner-installed")
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] in {"resolve", "read-role"}:
+    _diag_owner_install()
+

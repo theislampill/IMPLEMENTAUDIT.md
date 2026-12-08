@@ -1,18 +1,20 @@
 {
   "schema": "commission03.hosted-diagnostic-proposal.v1",
+  "frozen_at": "2026-12-08T23:34:49.704952+00:00",
   "status": "PROPOSED_NOT_EXECUTED",
-  "parent_commit": "c9ff2aad66a82373a84207ac811c4be64fb853ac",
-  "parent_tree": "c9e1fe540ca18eb24b0fd61862e4c4c9ef0d52d0",
+  "parent_commit": "7b06a06f501fd8eaddb7653f504e2c5a7e0e36e8",
+  "parent_tree": "41b309872c407f4d79773fba0120f1132f659dc9",
+  "previous_commit": "c9ff2aad66a82373a84207ac811c4be64fb853ac",
+  "previous_tree": "c9e1fe540ca18eb24b0fd61862e4c4c9ef0d52d0",
   "base_commit": "e412a60b59ce3d1ebdece4c59c7fba9d8f0e4490",
   "base_tree": "2a07d6563ce9b436860ddba9bd3684cafb95d439",
-  "frozen_at": "2026-12-08T23:11:58.552418+00:00",
-  "prior_proposal_sha256": "1a1b89ec1b5f62df48b214dffc933756bcbffa44897fd0444eceef497685a73b",
-  "correction": "Exact sent-signal outcome only for actual_outer_kill_join; absent group remains timeout boundary.",
+  "supersedes_proposal_sha256": "1b76bb6009d610aaa5d168b6f0c7a171894001fda31526cd210d41bc3b5ba329",
+  "prior_proposal_sha256": "252b7221d01db6d40801a51a34ddea4389cae6a36c68eec5e94edeef70dd929a",
   "files": [
     {
       "path": "PLAN.md",
-      "bytes": 13232,
-      "sha256": "226bc85ce983cb48359b7074c4736ae23c280aedb9e89e2ac92fc49af7f1dc4f"
+      "bytes": 5616,
+      "sha256": "e87d4a8c08542864c4db2407aad2ce2d4af4f87fcd41452a571a12cde1f7f3c0"
     },
     {
       "path": "Source-Pins.json",
@@ -21,13 +23,18 @@
     },
     {
       "path": "diagnose_first_three.py",
-      "bytes": 37977,
-      "sha256": "1eab152d5096010de53d8c1f044c0eb0e6a3922f19d816fea364c9207149dd06"
+      "bytes": 47112,
+      "sha256": "691434776f8b4a380c44fc8b9decb85235ca3cf0a35384e835479f5ef5a13197"
     },
     {
       "path": "launch.py",
-      "bytes": 10997,
-      "sha256": "0633823559566994bb1a4e860c303f7e8731ff19f9e11ce01f906c66eda445d9"
+      "bytes": 11024,
+      "sha256": "e6c92c0dae23bafb53ae5e839c36b0763f949013755c073af16b5522306cfe1c"
+    },
+    {
+      "path": "owner-boundary-template.txt",
+      "bytes": 6406,
+      "sha256": "135de7e2a4e0e4fb68b0a1ec54370755cdf5e926284286c061cf3785e517de79"
     },
     {
       "path": "reader-boundary-template.txt",

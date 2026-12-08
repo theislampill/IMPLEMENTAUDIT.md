@@ -28,8 +28,11 @@ SOURCE = None  # Set once from the explicit hosted --source argument.
 PROPOSAL = Path(__file__).absolute().parent
 BASE_HEAD = "e412a60b59ce3d1ebdece4c59c7fba9d8f0e4490"
 BASE_TREE = "2a07d6563ce9b436860ddba9bd3684cafb95d439"
-PARENT_HEAD = "c9ff2aad66a82373a84207ac811c4be64fb853ac"
-PARENT_TREE = "c9e1fe540ca18eb24b0fd61862e4c4c9ef0d52d0"
+PARENT_HEAD = "7b06a06f501fd8eaddb7653f504e2c5a7e0e36e8"
+PARENT_TREE = "41b309872c407f4d79773fba0120f1132f659dc9"
+PREVIOUS_HEAD = "c9ff2aad66a82373a84207ac811c4be64fb853ac"
+PREVIOUS_TREE = "c9e1fe540ca18eb24b0fd61862e4c4c9ef0d52d0"
+OWNER_SHA256 = "04185eafee254da62cf4372b2d29420ec2dfa29374c5301ef6dd4c49031442fd"
 READER_SHA256 = "733964e51ed4d65ebf8bdfba0e63cae1942e3697cab6a5cb95825d1a62f97b8c"
 PINS_SHA256 = "7223ca655b4713715d427d1a8c394cda51b2ca549c587c72e37f2a862cca3c33"
 VALIDATOR_SHA256 = "fffefcbdea963b5f7d057748247344085b8cef23d8e200322c9eb7dd9cdb049f"
@@ -41,7 +44,7 @@ EXPECTED_CASES = [
 ]
 FIXTURE_MODULE = "tests/closure-deferral-canonical-cases.py"
 RUNTIME_PREFIX = "skills/implementaudit/"
-SCOPE = ("Disposable first-three-control diagnostic with two explicitly modified copied source files. "
+SCOPE = ("Disposable first-three-control diagnostic with three explicitly modified copied source files. "
          "Not an unchanged-source qualification, an uninstrumented historical reproduction, an authentic native occurrence, "
          "an authority grant, or an acceptance/closure act.")
 
@@ -123,10 +126,12 @@ def source_cut(pins):
     require(git("rev-parse", BASE_HEAD + "^{tree}").decode().strip() == BASE_TREE,
             "received e412 baseline object is unavailable or differs")
     require(git("show", "-s", "--format=%P", head).decode().strip() == PARENT_HEAD,
-            "diagnostic02 HEAD must have the received diagnostic01 commit as its sole parent")
+            "diagnostic03 HEAD must have the received diagnostic02 commit as its sole parent")
     require(git("rev-parse", PARENT_HEAD + "^{tree}").decode().strip() == PARENT_TREE
-            and git("show", "-s", "--format=%P", PARENT_HEAD).decode().strip() == BASE_HEAD,
-            "received diagnostic01 parent/tree/base chain is unavailable or differs")
+            and git("show", "-s", "--format=%P", PARENT_HEAD).decode().strip() == PREVIOUS_HEAD
+            and git("rev-parse", PREVIOUS_HEAD + "^{tree}").decode().strip() == PREVIOUS_TREE
+            and git("show", "-s", "--format=%P", PREVIOUS_HEAD).decode().strip() == BASE_HEAD,
+            "received diagnostic02/diagnostic01/base chain is unavailable or differs")
     relative_proposal = PROPOSAL.relative_to(SOURCE)
     require(relative_proposal.parts and str(relative_proposal) != ".",
             "diagnostic tooling must have its own repository directory")
@@ -167,6 +172,7 @@ def source_cut(pins):
         selected[rel] = current
     return {"head": head, "tree": tree, "base_head": BASE_HEAD, "base_tree": BASE_TREE,
             "parent_head": PARENT_HEAD, "parent_tree": PARENT_TREE,
+            "previous_head": PREVIOUS_HEAD, "previous_tree": PREVIOUS_TREE,
             "diagnostic_diff": changes, "status_porcelain": "", "selected_inputs": selected}
 
 
@@ -246,6 +252,27 @@ def equivalent_reader(original, replacement):
     return True
 
 
+
+def equivalent_owner(original, replacement):
+    """Remove only the new installer definition/call; all original owner AST stays exact."""
+    old, new = ast.parse(original), ast.parse(replacement)
+    kept, removed = [], 0
+    for node in new.body:
+        installer = isinstance(node, ast.FunctionDef) and node.name == "_diag_owner_install"
+        invocation = (isinstance(node, ast.If) and len(node.body)==1
+            and isinstance(node.body[0], ast.Expr) and isinstance(node.body[0].value, ast.Call)
+            and isinstance(node.body[0].value.func, ast.Name)
+            and node.body[0].value.func.id=="_diag_owner_install")
+        if installer or invocation:
+            removed += 1
+        else:
+            kept.append(node)
+    new.body = kept
+    require(removed==2 and ast.dump(old, include_attributes=False)==ast.dump(new, include_attributes=False),
+            "owner observer changed original non-observer source")
+    return True
+
+
 def instrument(case, output, pins):
     copied = case.repo / RUNTIME_PREFIX
     copied_before = population(copied)
@@ -286,21 +313,40 @@ def instrument(case, output, pins):
         pair_signature, "@_diag_reader_boundary\n" + pair_signature, 1)
     equivalent_reader(reader_text, reader_after_text)
     reader_after = reader_after_text.encode("utf-8")
-    # These are the only two runtime source writes, both inside this owned fixture.
+    owner_path = case.scripts / "claim-run-rotation.py"
+    owner_before = owner_path.read_bytes()
+    require(sha(owner_before)==OWNER_SHA256, "copied owner is not the exact baseline")
+    owner_text = owner_before.decode("utf-8")
+    owner_template = (PROPOSAL / "owner-boundary-template.txt").read_text()
+    require(owner_template.count("@@TRACE_ROOT@@")==1, "owner trace marker is not unique")
+    owner_block = owner_template.replace("@@TRACE_ROOT@@", repr(str(output / "trace")))
+    owner_guard = '\nif __name__ == "__main__":\n'
+    require(owner_text.count(owner_guard)==1, "original owner main guard is not unique")
+    owner_after_text = owner_text.replace(owner_guard, "\n"+owner_block+owner_guard, 1)
+    equivalent_owner(owner_text, owner_after_text)
+    owner_after = owner_after_text.encode("utf-8")
+    require(len(owner_after)<=512*1024, "diagnostic owner exceeds its unchanged original physical-load bound")
+    # Exactly three copied source writes; custody/projection and all product bytes stay original.
     path.write_bytes(after)
     reader_path.write_bytes(reader_after)
+    owner_path.write_bytes(owner_after)
     copied_after = population(copied)
     differences = [name for name in copied_before
                    if copied_before[name] != copied_after.get(name)]
     require(set(copied_before) == set(copied_after), "instrumentation changed source population")
-    require(differences == ["scripts/read-canonical-pair.py", "scripts/validate-run-root.sh"],
-            "instrumentation must change exactly the two declared copied files")
+    require(differences == ["scripts/claim-run-rotation.py", "scripts/read-canonical-pair.py", "scripts/validate-run-root.sh"],
+            "instrumentation must change exactly the three declared copied files")
     derivation = output / "source-derivation"
     derivation.mkdir()
     (derivation / "validate-run-root.original.sh").write_bytes(before)
     (derivation / "validate-run-root.diagnostic.sh").write_bytes(after)
     (derivation / "read-canonical-pair.original.py").write_bytes(reader_before)
     (derivation / "read-canonical-pair.diagnostic.py").write_bytes(reader_after)
+    (derivation / "claim-run-rotation.original.py").write_bytes(owner_before)
+    (derivation / "claim-run-rotation.diagnostic.py").write_bytes(owner_after)
+    (derivation / "owner-instrumentation.diff").write_text("".join(difflib.unified_diff(
+        owner_text.splitlines(True), owner_after_text.splitlines(True),
+        fromfile="exact owner copy before instrumentation", tofile="diagnostic selected standalone owner copy")))
     (derivation / "reader-instrumentation.diff").write_text("".join(difflib.unified_diff(
         reader_text.splitlines(True), reader_after_text.splitlines(True),
         fromfile="exact reader copy before instrumentation", tofile="diagnostic reader copy")))
@@ -309,7 +355,14 @@ def instrument(case, output, pins):
         fromfile="exact fixture copy before instrumentation", tofile="diagnostic fixture copy")))
     value = {"at": now(), "scope": SCOPE, "fixture_repository": str(case.repo),
              "instrumented_before_prepare": True,
-             "runtime_relative_paths": ["scripts/read-canonical-pair.py", "scripts/validate-run-root.sh"],
+             "runtime_relative_paths": ["scripts/claim-run-rotation.py", "scripts/read-canonical-pair.py", "scripts/validate-run-root.sh"],
+             "owner": {"original":{"bytes":len(owner_before), "sha256":sha(owner_before)},
+                       "diagnostic":{"bytes":len(owner_after), "sha256":sha(owner_after)},
+                       "observer_block_sha256":sha(owner_block.encode()),
+                       "non_observer_full_owner_AST_identical":True,
+                       "selected_standalone_commands":["resolve", "read-role"],
+                       "original_physical_load_bound_bytes":512*1024,
+                       "packaged_or_source_budget_qualification":False},
              "reader": {"original": {"bytes":len(reader_before), "sha256":sha(reader_before)},
                         "diagnostic": {"bytes":len(reader_after), "sha256":sha(reader_after)},
                         "observer_block_sha256":sha(reader_block.encode()),
@@ -456,6 +509,81 @@ def receive_reader_trace(output, outer):
             "rusage_scope":"Actual per-reader-process RUSAGE_CHILDREN deltas for reaped children. Materialize spans contain call spans; do not add them together. ru_maxrss is intentionally not differenced."}
 
 
+
+def receive_owner_trace(output):
+    """Compact accounting only; causal joins are derived independently from retained raw records."""
+    files = sorted((output / "trace").glob("owner-*.jsonl"))
+    require(files, "no selected standalone owner trace was produced")
+    identities, errors, unpaired, groups, totals = [], [], [], {}, {}
+    event_count = 0
+    commands = set()
+    for path in files:
+        raw = path.read_bytes()
+        starts, ends, installs = {}, {}, []
+        lines = raw.splitlines(keepends=True)
+        if lines and not lines[-1].endswith(b"\n"):
+            errors.append({"file":path.name, "kind":"partial-final-row", "bytes":len(lines[-1])})
+            lines = lines[:-1]
+        for number, line in enumerate(lines, 1):
+            try:
+                row = json.loads(line)
+                require(row["selected_command"] in {"resolve", "read-role"}, "unselected owner command")
+                commands.add(row["selected_command"])
+                event_count += 1
+                if row.get("observer_errors"):
+                    errors.append({"file":path.name, "kind":"observer-errors", "errors":row["observer_errors"]})
+                if row["event"]=="owner-installed":
+                    installs.append(row)
+                    continue
+                require(row["event"] in {"owner-start", "owner-finished"}, "unknown owner event")
+                target = starts if row["event"]=="owner-start" else ends
+                require(row["id"] not in target, "duplicate owner boundary ID")
+                target[row["id"]] = row
+            except Exception as exc:
+                errors.append({"file":path.name, "line":number, "kind":type(exc).__name__, "message":str(exc)})
+        if len(installs)!=1:
+            errors.append({"file":path.name, "kind":"installation-count", "count":len(installs)})
+        main_starts = sum(row["operation"]=="main" for row in starts.values())
+        if main_starts!=1:
+            errors.append({"file":path.name, "kind":"main-start-count", "count":main_starts})
+        for identifier in sorted(set(ends)-set(starts)):
+            errors.append({"file":path.name, "kind":"finish-without-start", "id":identifier})
+        for identifier, beginning in starts.items():
+            ending = ends.get(identifier)
+            if ending is None:
+                unpaired.append({"file":path.name, "id":identifier, "parent_id":beginning.get("parent_id"),
+                                 "operation":beginning["operation"]})
+                continue
+            if (any(beginning.get(key)!=ending.get(key) for key in
+                    ("pid","pgid","id","parent_id","operation","argv","started_monotonic","cpu_measured"))
+                    or ending["finished_monotonic"]<beginning["started_monotonic"]):
+                errors.append({"file":path.name, "kind":"inconsistent-boundary", "id":identifier})
+                continue
+            key = json.dumps({name:beginning.get(name) for name in
+                ("pid","selected_command","owner_argv","operation","caller_filename","caller_function","argv","exchange_command")}, sort_keys=True)
+            for target, group_key in ((groups,key), (totals,beginning["operation"])):
+                bucket = target.setdefault(group_key, {"count":0,"wall_seconds":0.0,
+                    "cpu_measured":beginning["cpu_measured"]})
+                bucket["count"] += 1
+                bucket["wall_seconds"] += ending["elapsed_seconds"]
+                if beginning["cpu_measured"]:
+                    for field in ("self_user","self_system","child_user","child_system"):
+                        bucket[field+"_seconds"] = bucket.get(field+"_seconds", 0.0) + ending["usage_delta"][field]
+        identities.append({"path":str(path), "bytes":len(raw), "sha256":sha(raw),
+                           "start_count":len(starts), "finish_count":len(ends),
+                           "complete_final_line":raw.endswith(b"\n")})
+    aggregates = put_json(output / "Owner-Trace-Aggregates.json", {
+        "groups":[dict(json.loads(key), **value) for key,value in sorted(groups.items())],
+        "scope":"Per-process/method/caller/argv totals over paired spans only; nested CPU/wall levels are not additive."})
+    return {"files":identities, "observed_process_count":len(files), "event_count":event_count,
+            "selected_commands_observed":sorted(commands), "method_totals":totals,
+            "aggregate_receipt":aggregates, "unpaired":unpaired, "errors":errors,
+            "complete":not errors and not unpaired,
+            "capture_status":"INCOMPLETE_OWNER_PREFIX" if errors or unpaired else "COMPLETE_RECORDED_OWNER_BOUNDARIES",
+            "scope":"Only observed standalone resolve/read-role processes. Raw records retain exact caller, argv, parent IDs and process/time data for independent joins. Unpaired spans have no invented finish or CPU total. id(instance) is a transient diagnostic hint, never persistent identity.",
+            "cpu_scope":"Main/run/object lifetime CPU; start/exchange/close_process have wall times only. Reaped Git CPU belongs to object lifetime, not a claim that close/reaping consumed that CPU. Main and nested totals must not be summed."}
+
+
 def execute(source, output):
     global SOURCE
     SOURCE = source
@@ -499,7 +627,7 @@ def execute(source, output):
                     "platform": sys.platform, "os_name": os.name, "cpu_count": os.cpu_count()},
         "selected_controls": [{"case": name, "expected_admission": want} for name, want in EXPECTED_CASES],
         "maximum_fixture_setups": 1, "maximum_terminal_control_calls": 1,
-        "changes": "Fixture destination configuration plus two copied files: existing run() observer and reader call/materialize observers; no product source write.",
+        "changes": "Fixture placement plus three copied files: retained outer/reader observers and selected standalone owner process-work observers; no product source write.",
     })
     os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
     for name in ("TMPDIR", "TMP", "TEMP"):
@@ -516,6 +644,7 @@ def execute(source, output):
     source_after = None
     trace_receipt = None
     reader_trace_receipt = None
+    owner_trace_receipt = None
     receiving_errors = []
     started_monotonic = time.monotonic()
 
@@ -599,6 +728,11 @@ def execute(source, output):
         put_json(output / "Reader-Trace-Receiving.json", reader_trace_receipt)
     except BaseException as exc:
         receiving_errors.append({"check":"reader-trace", "type":type(exc).__name__, "message":str(exc)})
+    try:
+        owner_trace_receipt = receive_owner_trace(output)
+        put_json(output / "Owner-Trace-Receiving.json", owner_trace_receipt)
+    except BaseException as exc:
+        receiving_errors.append({"check":"owner-trace", "type":type(exc).__name__, "message":str(exc)})
     observations = list(getattr(test_case, "observations", [])) if test_case is not None else []
     expected_prefix = EXPECTED_CASES[:len(observations)]
     if [(row["case"], row["expected_admission"]) for row in observations] != expected_prefix or len(observations) > 3:
@@ -636,11 +770,13 @@ def execute(source, output):
         "actual_controls": [{key: row[key] for key in ("case", "expected_admission", "exit", "stdout", "stderr", "unchanged")}
                             for row in observations],
         "original_successful_control_names": list(module.CONTROLS) if loaded else [],
-        "child_trace": trace_receipt, "reader_trace": reader_trace_receipt, "source_after": source_after,
+        "child_trace": trace_receipt, "reader_trace": reader_trace_receipt,
+        "owner_trace": owner_trace_receipt, "source_after": source_after,
         "source_unchanged": source_after == before, "cleanup": cleanup,
         "receiving_errors": receiving_errors, "captured_files": captured_files,
         "diagnostic_capture_complete": bool(not receiving_errors and setup_exception is None
-                                            and reader_trace_receipt and reader_trace_receipt["complete"]),
+                                            and reader_trace_receipt and reader_trace_receipt["complete"]
+                                            and owner_trace_receipt and owner_trace_receipt["complete"]),
         "reader_capture_status": reader_trace_receipt["capture_status"] if reader_trace_receipt else "UNAVAILABLE",
         "qualification_claim": False, "historical_timed_child_identified": False,
         "next_step": "Independently receive this actual diagnostic; no automatic retry or correction is selected.",
