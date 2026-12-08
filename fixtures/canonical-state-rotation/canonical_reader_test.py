@@ -146,7 +146,7 @@ class CanonicalReaderTests(unittest.TestCase):
         self.put_ref("current-generation-migrations")
         self.assertNotEqual(self.phase_authority().returncode, 0, "phase authority used a retired ROADMAP")
 
-    def make_real_generation(self, *, native=False, state_edit=None, roadmap_edit=None, extra_artifacts=None, artifact_overrides=None):
+    def make_real_generation(self, *, native=False, native_status="IN_PHASE", state_edit=None, roadmap_edit=None, extra_artifacts=None, artifact_overrides=None):
         factory_path = ROOT / "fixtures/canonical-state-rotation/protected_projection_v2_test.py"
         spec = importlib.util.spec_from_file_location("canonical_reader_factory", factory_path)
         factory = importlib.util.module_from_spec(spec)
@@ -173,8 +173,8 @@ class CanonicalReaderTests(unittest.TestCase):
         if native:
             self.write_phase()
             continuation = bodies["STATE"]["payload"]["continuation"]["value"]
-            continuation.update(status="IN_PHASE", phase="1")
-            native_state = (self.run / "STATE.md").read_text().replace("| Status | open |", "| Status | IN_PHASE |")
+            continuation.update(status=native_status, phase="1")
+            native_state = (self.run / "STATE.md").read_text().replace("| Status | open |", "| Status | " + native_status + " |")
             native_state, mirrored_rows = re.subn(
                 r"(?m)^\| Next action \| [^\n]* \|$",
                 lambda _: "| Next action | " + continuation["next_action"] + " |",

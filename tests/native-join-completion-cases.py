@@ -51,7 +51,10 @@ class SourceAdmissionCases(unittest.TestCase):
         cls.former_current = subprocess.check_output(
             ['git', '-C', str(ROOT), 'show',
              'a17e4f065e8d44e1fb7ddf1a69c0e9790063f5f0:' + cls.compiler_path])
-        assert hashlib.sha256(cls.current_compiler).hexdigest() == 'b418381a01bac059427ecb4c14fcb0444a6216341f3f0144f0b788f873cae20b'
+        cls.pre_commission03 = (ROOT / 'test-support/r5-commission03-source-history/main40935/skills/implementaudit/scripts/compile-work-graph.py').read_bytes()
+        assert (len(cls.pre_commission03), hashlib.sha256(cls.pre_commission03).hexdigest()) == (
+            262082, 'b418381a01bac059427ecb4c14fcb0444a6216341f3f0144f0b788f873cae20b')
+        assert (len(cls.current_compiler), hashlib.sha256(cls.current_compiler).hexdigest()) == (262017, '1295f98bc6989e80061f5d2451f094b43d761828d9d47f20c1942af3f7e0c5a8')
         assert hashlib.sha256(cls.old_compiler).hexdigest() == '4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265'
         assert hashlib.sha256(cls.old_reader).hexdigest() == '63419d0e40f3ec28702f494db3c5fe5656d22b1a097afb6a8f34089317f46229'
         assert (len(cls.former_current), hashlib.sha256(cls.former_current).hexdigest()) == (
@@ -129,11 +132,17 @@ class SourceAdmissionCases(unittest.TestCase):
             self.attempt(self.former_current)
         self.assertEqual(self.reached, [])
 
+    def test_current_reader_rejects_pre_commission03_compiler(self):
+        # The exact b418 source is retained for its old context, not current admission.
+        with self.assertRaisesRegex(ValueError, '^unqualified native compiler$'):
+            self.attempt(self.pre_commission03)
+        self.assertEqual(self.reached, [])
+
     def test_current_reader_rejects_route_peer_compiler(self):
         # Same-size route-peer bytes do not acquire the core compiler's role.
         peer = (ROOT / 'source-peers/route-graph' / self.compiler_path).read_bytes()
         self.assertEqual((len(peer), hashlib.sha256(peer).hexdigest()),
-                         (262082, '76acaa638f40dadb2cc0814aca955afe4d2c7210153511d3424f0a2aa46f5466'))
+                         (262017, 'd8e1ff021fd9c5a31696a403327ee4a1fee857f0d2701f93ad2a63fec68c1470'))
         with self.assertRaisesRegex(ValueError, '^unqualified native compiler$'):
             self.attempt(peer)
         self.assertEqual(self.reached, [])

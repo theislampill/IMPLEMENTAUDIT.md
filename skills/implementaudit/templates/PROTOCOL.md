@@ -1104,8 +1104,61 @@ at the moment it is made by appending one canonical row to
 
 Append only; do not reconstruct the ledger at closure. The phase-end report
 prints it verbatim. `pending` is the decision-time transitional value;
-`pending` and `unresolved` block closure. Owner or policy assigns every
-terminal disposition. A runtime `blocked-non-verdict` blocker also carries a
+`pending` and `unresolved` block closure until an exact entitled resolving
+append is received. Owner or policy assigns every terminal disposition.
+Retain the original row and append the new seven-field row. In the existing
+closure record, bind each held decision to exactly one later terminal row:
+
+```text
+deferral-resolution: <id> | decision-line: <n> | decision-sha256: <sha256> | resolution-line: <later-n> | resolution-sha256: <sha256> | authority-file: <run-relative-path> | authority-sha256: <sha256> | evidence-file: <run-relative-path> | evidence-sha256: <sha256>
+```
+
+Line numbers are one-based physical LF-delimited lines, including blank lines.
+Hash the exact row payload excluding only its final LF; retain CR, whitespace
+and JSON key order. Never reserialize original history. The phase and exact
+`what` stay the same; time cannot go backwards. Owner, reason and unblock may
+change under actual authority. No row may serve two pairs; unrelated, ambiguous,
+still-pending or unpaired held rows remain blocking. STATE remains the sole
+residual authority: its unique exact residual, disposition, owner/policy source
+and evidence must agree. Pass the already selected `--state-file`; do not
+rediscover a compatibility STATE after canonical selection.
+
+The hash-bound authority file carries `source:`, ISO-date `issued_at:`,
+`grant_quote:`, `scope:` and `action: dispose-deferral`, plus the existing
+authorization helper's `binds:` and parameter values. Bind all measured
+`run`, `phase`, `decision_line`, `decision_sha256`, `resolution_line`,
+`resolution_sha256`, `disposition`, `owner`, `unblock`, `evidence_sha256`.
+`run` is the actual absolute run root. Source must match STATE's Owner / policy
+ref. The helper checks consistency, not author authenticity or evidence meaning:
+independently receive the real entitled act/policy, receiving owner where
+applicable and actual unblock. A one-time or policy disposition does not acquire
+an invented standing-authorization lifecycle. Ordinary absent/empty ledgers and
+existing terminal-only rows retain their established path and authority duties.
+
+Repeat `--closure-evidence` for every separately declared evidence file; each is
+inspected. The deciding `evidence-file` in a deferral pair and `resolution-file`
+in a history declaration are also declared evidence and receive the same check,
+even when not separately repeated as command-line inputs.
+Current pending markers still block, including ordinary quotations and fences.
+For a resolved historical quotation, explicitly bind only its physical quoted
+lines and separate resolution evidence in the existing closure record:
+
+```text
+resolved-history: <id> | evidence-file: <run-relative-path> | evidence-sha256: <sha256> | first-line: <n> | last-line: <n> | resolution-file: <run-relative-path> | resolution-sha256: <sha256> | residual: <exact-current-residual-or-none>
+```
+
+Both hashes cover the complete exact files. Every excluded line must be a
+Markdown blockquote (up to three spaces before `>`), within the declared file;
+overlapping, malformed, undeclared or mismatched spans refuse. All other bytes
+retain the ordinary pending-marker check. For the current governed item, name
+its unique terminal selected STATE residual and matching resolution evidence.
+`none` is only for unrelated historical material; receiving must establish that
+fact and the resolution's meaning. A locally authored label or matching digest
+does not establish genuine resolution. New bound dependencies are regular,
+non-aliased run-relative files; canonical selection must own each consumed
+member. These declarations do not create another ledger or infer disposition.
+
+A runtime `blocked-non-verdict` blocker also carries a
 nonempty `next_probe_or_abandon:` so the honest non-verdict schedules or
 abandons work explicitly instead of becoming a dead end. Existing
 interruption-survivor and `PENDING_TERMINAL` records remain separate and
@@ -1118,6 +1171,88 @@ root-cause resolution completes. Record the occurrence as
 causes (or a stated reason fewer exist), and one named residual row per
 open thread. Safe containment before full diagnosis is partial-by-design —
 not a failure, not closure.
+
+#### Known mutation residue at terminal receiving
+
+The same closure owner receives the selected run's actual
+`mutation-transactions` population. Use the actual `--steer-dir` when a direct
+report lives elsewhere; the terminal composer supplies its real run boundary
+and already selected STATE. An omitted canonical transaction artifact cannot
+make a known duty disappear. The composer requires every consumed transaction,
+disposition, grant, proof and phase dependency in the selected owner map.
+
+This is a read-only join of existing claim, phase, mutation and residual owners.
+It never executes a command from a record, retries, rolls back or cleans up.
+Receive the genuine claim and exact current phase/step grant; bind operation,
+source/destination, original authority/result/journal, complete effects and
+residue custody. The structural join covers the current producer's v2/v3
+records and complete planned population; unsupported historical shapes remain
+an explicit receiving limit. Pending recovery, conflict, UNKNOWN, an active journal or
+unfinished auxiliary duty blocks this terminal route until its exact duty is
+properly disposed. A COMMITTED target journal still awaiting cleanup is pending.
+Normal retained authority/result/transaction and released-lock records are not
+residue solely because they exist. Runs without a transaction retain their
+ordinary path.
+
+When a matching actual returned result is selected, declare its exact original
+stdout JSON and exit in the closure record:
+
+```text
+mutation-return: <id> | evidence-file: <run-relative-capture> | evidence-sha256: <sha256> | exit: <actual-exit>
+```
+
+Receive the actual source/custody of that capture independently. The checker
+checks its identity, status/exit and saved-effect prefix. A selected live
+failure cannot be replaced by a saved COMMITTED label. A genuine null-transaction
+NO_CHANGE retains its empty effect/residue path; it cannot erase an existing
+same-step transaction, and another step's unresolved duty still constrains
+whole-run closure. A same-step replay refusal does not discharge the old duty.
+
+For an ordinary v2 duty, the already reserved transaction `disposition.json`
+may carry one exact selected owner assignment:
+
+```json
+{"schema":"implementaudit.observation-bound-mutation.disposition.v1","transaction_id":"<id>","subject_sha256":"<derived-sha256>","disposition":"<existing-terminal-residual-value>","unblock":"<actual-unblock>","authority_file":"<run-relative-source>","authority_sha256":"<sha256>","evidence_file":"<run-relative-proof>","evidence_sha256":"<sha256>"}
+```
+
+The receiver derives the subject using canonical UTF-8 JSON (sorted keys,
+compact separators, non-ASCII preserved): schema
+`implementaudit.observation-bound-mutation.closure-subject.v1`, absolute
+`run_root`, exact `claim_sha256`, `transaction_id`, complete `phase_authority`,
+`transaction_authority_sha256`, `saved_result_sha256`, `journal_sha256` (null
+only for received absence), `transaction_custody_sha256`, and
+`selected_live_return` (null or the selected capture's `sha256` and integer
+`exit`). The custody digest binds the actual transaction subtree's relative
+paths and physical file identities/byte hashes, excluding only disposition.json
+to avoid self-reference. Keep the source grant outside that transaction directory
+(but inside the run); otherwise its subject binding would create a hash cycle.
+Evidence may be inside when its bytes are fixed before measuring the subject.
+Current target state and any external auxiliary facts
+still require the actual resolution evidence; a record digest is not that proof.
+
+STATE must have one exact transaction-ID residual matching the assigned
+disposition, evidence and owner/policy source. The hash-bound source carries
+`source`, `issued_at` (YYYY-MM-DD), `grant_quote`, `scope`, and
+`action: dispose-mutation-residue`. Its existing authorization `binds` covers
+`claim_id`, `transaction_id`, `subject_sha256`, `disposition`,
+`unblock_sha256` (exact UTF-8 unblock text) and `evidence_sha256`. The proof joins
+the same declared-evidence and bounded-history check above. Missing, stale,
+wrong-target or mechanically inconsistent assignments cannot clear the duty.
+
+Actual entitlement, policy applicability, receiving ownership and unblock
+meaning remain independently received. An ordinary deferral label cannot prove
+rollback, cleanup, no effect or settlement of UNKNOWN. A locally self-consistent
+fabricated grant is not an entitled act. The ordinary positive profile does not
+override v3 protected fencing, guard release, retry denial or UNKNOWN; a needed
+protected reconciliation remains with its actual protected owner.
+
+This bounded guard establishes at most no known undisposed record duty. A saved
+clean result intentionally lacks its own later publication effects. Durable
+completion therefore still needs the actual return/finalization evidence or
+genuine owner reconciliation; missing live evidence is not an observed failure.
+The constructed-record composer retains authority NONE, effect authority false
+and native enforcement false. Neither a passing record check nor a disposition
+file alone supplies authentic mutation or whole-undertaking acceptance.
 
 When the same stable repo-defect residual identity appears in a second
 independent run ledger or PR disclosure, its Owner/policy ref must cite an
@@ -1135,7 +1270,7 @@ canonical policy-lift record. Then run the shipped final closure checker with al
 applicable inputs:
 
 ```text
-bash <skill-dir>/scripts/check-closure-surface.sh <closure-record> --superseded-plan <each-replaced-plan> --steer-dir <run-root> --plan-cycle-record <each-cycle-accounted-plan>  # installed skill; source repo only uses the same shipped helper
+bash <skill-dir>/scripts/check-closure-surface.sh <closure-record> --state-file <selected-STATE> --superseded-plan <each-replaced-plan> --steer-dir <run-root> --plan-cycle-record <each-cycle-accounted-plan> --closure-evidence <each-declared-evidence>  # installed skill; source repo only uses the same shipped helper
 ```
 
 Repeat `--superseded-plan` and `--plan-cycle-record` once per applicable file.
@@ -1245,7 +1380,7 @@ mechanical composition of the applicable existing branch:
 
 ```text
 bash <skill-dir>/scripts/validate-run-root.sh --turn-disposition NONTERMINAL_YIELD <run-root>
-bash <skill-dir>/scripts/validate-run-root.sh --turn-disposition TERMINAL_CLOSURE <run-root> --closure-record <run-root>/final-report.md --superseded-plan <each-replaced-plan> --plan-cycle-record <each-cycle-accounted-plan>
+bash <skill-dir>/scripts/validate-run-root.sh --turn-disposition TERMINAL_CLOSURE <run-root> --closure-record <run-root>/final-report.md --superseded-plan <each-replaced-plan> --plan-cycle-record <each-cycle-accounted-plan> --closure-evidence <each-declared-evidence>
 bash <skill-dir>/scripts/validate-run-root.sh --turn-disposition AUDITED_HANDOFF <run-root> --handoff-packet <run-root>/handoff.md
 ```
 
@@ -1264,12 +1399,13 @@ changes merely to obtain a disposition. Neither failure authorizes closure,
 waives a required check or creates fallback or retry permission. Preserve the
 exact unavailable or unproved boundary and report the owner timeout.
 
-Repeat applicable plan options exactly as inventoried in STATE; omit only the
+Repeat applicable plan and closure-evidence options exactly as inventoried in STATE; omit only the
 inapplicable options. An optional `--response-record <path>` checks a supplied
 response's markers too. This is a source record, not an authentic host response
 binding. A requested yield cannot downgrade actual terminal or handoff claims.
 The closure branch composes phase, lesson-lift and closure owners, passes the
-real `--steer-dir`, retains sibling `deferrals.jsonl`, and requires terminal
+real `--steer-dir` and already selected STATE, retains sibling `deferrals.jsonl`,
+receives every inventoried closure-evidence file, and requires terminal
 eligibility, current final anchors, qualification and numeric coverage math.
 Its bounded portable read set contains regular non-aliased files inside the run
 root (and sibling roots when the existing claim check consumes them), packaged

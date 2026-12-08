@@ -55,6 +55,10 @@ V10_COMPILER='cfaea1e33fdbcdda6c883c0a1883673166f7feefedfd29d509f90288664ff7a6'
 V10_MEMBER='test-support/r5-dg17-composed-compiler-history/8754-source/'+COMPILER
 V10_TUPLE='632387df40ca20b0714752b8407cb0b0c6b805f468340148ae681016afdb285f'  # sha256 of the integrated V10 _selection literal
 V10_LOADER=(59606,'eba57563d794e86dfd2429b9ba75ebe5e77f226bd527a9becea6386b2f641554')
+# Commission03 exact current source pins; historical contexts stay explicit.
+COMMISSION03_CORE_PIN=(262017, '1295f98bc6989e80061f5d2451f094b43d761828d9d47f20c1942af3f7e0c5a8')
+COMMISSION03_LOADER_PIN=(102581, '7015bc3b70b9c9a9c0d6efb70883b727be1fce58608ba62c1936bbb133bf0002')
+COMMISSION03_HISTORY_MEMBER='test-support/r5-commission03-source-history/main40935/skills/implementaudit/scripts/compile-work-graph.py'
 BUILDER='scripts/package-contract.py'
 WRAPPER='scripts/build-release-asset.sh'
 TRIFECTA_PROGRAMS={
@@ -462,7 +466,7 @@ class SourceReceiving(unittest.TestCase):
   self.assertEqual(len(calls),1)
   current=S.hosted_current_owner(root)
   self.assertEqual({n:sha(current.SOURCES[n][0]) for n in L.R5_R0007_RECURRENCE_PINS},dict(L.R5_R0007_RECURRENCE_PINS))
-  self.assertEqual(current.Q.LOADED_COMPILER,(ROOT/L.COMPILER).read_bytes())
+  self.assertEqual(current.Q.LOADED_COMPILER,V41_SOURCE_BYTES[L.COMPILER])
   self.assertEqual(current.SOURCES[L.EXECUTOR][0],(ROOT/L.R5_HOSTED_ACL_NAMESPACE_EXECUTOR_MEMBER).read_bytes())
   self.assertEqual(current.B.SPEC,direct.B.SPEC)
   current.B._producer_contract(self.actual_state(current,root));current.CHECK()
@@ -490,6 +494,143 @@ class SourceReceiving(unittest.TestCase):
   (root/L.COMPILER).write_bytes(V38_SOURCE_BYTES[L.COMPILER])
   frozen=S.hosted_current_owner(root);frozen.B._producer_contract(self.actual_state(frozen,root));frozen.CHECK()
 
+
+ def commission03_source_copy(self):
+  L=load(ROOT/LOADER,'commission03_source_declarations')
+  pins,base,_,_,_=L._selection(L.R5_HOSTED_PROFILE,L.R5_COMMISSION03_CLOSURE_SOURCE_REVISION)
+  prior=L._selection(L.R5_HOSTED_PROFILE,L.R5_R0007_RECURRENCE_SOURCE_REVISION)
+  selection=json.loads((ROOT/base).read_bytes())
+  setup='scripts/qualify-work-graph-c5-setup.py';root=self.parent/'commission03-current'
+  retained=L.R5_PRE_COMMISSION03_COMPILER_PHYSICAL_HISTORY[L.COMPILER][0]
+  members={LOADER,setup,retained,L.R5_HOSTED_ACL_NAMESPACE_EXECUTOR_MEMBER,*pins,*prior[0],
+           *selection['programs'],*selection['payload_sources']}
+  for name in sorted(members):
+   target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
+   shutil.copyfile(ROOT/name,target);target.chmod((ROOT/name).stat().st_mode&0o777)
+  return root,load(root/LOADER,'commission03_current_loader'),load(root/setup,'commission03_current_receiver')
+
+ def test_commission03_preserves_every_v42_selection_and_held_pair(self):
+  L=load(ROOT/LOADER,'commission03_contract_declarations')
+  path=self.parent/'v42-loader.py';path.write_bytes(V42_SOURCE_BYTES[LOADER])
+  frozen=load(path,'immutable_v42_declarations')
+  for name in (n for n in vars(frozen) if n.isupper() and n!='ROOT'):
+   self.assertEqual(literal(getattr(L,name)),literal(getattr(frozen,name)),name)
+  profiles=sorted({v for n,v in vars(frozen).items() if n.endswith('PROFILE') and type(v) is str})
+  revisions=[None]+sorted({v for n,v in vars(frozen).items() if n.endswith('SOURCE_REVISION') and type(v) is str})
+  accepted=refused=0
+  for profile in profiles:
+   for revision in revisions:
+    with self.subTest(profile=profile,revision=revision):
+     try:expected=literal(frozen._selection(profile,revision))
+     except ValueError as error:
+      refused+=1
+      with self.assertRaises(ValueError) as failure:L._selection(profile,revision)
+      self.assertEqual(str(failure.exception),str(error))
+     else:
+      accepted+=1;self.assertEqual(literal(L._selection(profile,revision)),expected)
+  self.assertEqual((len(profiles),len(revisions),accepted,refused),(7,49,57,286))
+  path=self.parent/'v42-setup.py';path.write_bytes(V42_QUALIFIER_BYTES)
+  old_setup=load(path,'immutable_v42_held_pairs')
+  new_setup=load(ROOT/'scripts/qualify-work-graph-c5-setup.py','commission03_held_pairs')
+  held=[name for name in vars(old_setup) if name.endswith('LOADER_PIN')]
+  self.assertEqual(len(held),34)
+  for name in held:self.assertEqual(getattr(new_setup,name),getattr(old_setup,name),name)
+  self.assertEqual(len([n for n in vars(new_setup) if n.endswith('LOADER_PIN')]),35)
+  revision=L.R5_COMMISSION03_CLOSURE_SOURCE_REVISION
+  self.assertEqual(revision,'R5_HOSTED_UBUNTU24_COMMISSION03_CLOSURE_SOURCE_20261208_V43')
+  current=L._selection(L.R5_HOSTED_PROFILE,revision)
+  prior=frozen._selection(frozen.R5_HOSTED_PROFILE,frozen.R5_R0010_RELEASE_IDENTITY_SOURCE_REVISION)
+  self.assertEqual(set(current[0]),set(prior[0]))
+  self.assertEqual({n for n in current[0] if current[0][n]!=prior[0][n]},{L.COMPILER})
+  self.assertEqual(current[0][L.COMPILER],COMMISSION03_CORE_PIN[1])
+  self.assertEqual(literal(current[1:]),literal(prior[1:]))
+  self.assertEqual(dict(L.R5_PRE_COMMISSION03_COMPILER_PHYSICAL_HISTORY),
+      {L.COMPILER:(COMMISSION03_HISTORY_MEMBER,'b418381a01bac059427ecb4c14fcb0444a6216341f3f0144f0b788f873cae20b')})
+  for profile in profiles:
+   if profile!=L.R5_HOSTED_PROFILE:
+    with self.subTest(profile=profile),self.assertRaisesRegex(ValueError,'fixed R5 hosted source profile'):
+     L._selection(profile,revision)
+  self.assertEqual(len({v for n,v in vars(L).items() if n.endswith('SOURCE_REVISION') and type(v) is str}),49)
+  with self.assertRaisesRegex(ValueError,'Unknown fixed C5'):
+   L._selection(L.R5_HOSTED_PROFILE,'unreviewed-commission03-successor')
+
+ def test_commission03_current_reader_and_retained_v42_bind_distinct_compilers(self):
+  root,L,S=self.commission03_source_copy();calls=[];validate=L.validate_git_directory_selection_v1
+  def observe(selection):calls.append(selection);return validate(selection)
+  L.validate_git_directory_selection_v1=observe
+  direct=L._Engine(L.R5_HOSTED_PROFILE,source_revision=L.R5_COMMISSION03_CLOSURE_SOURCE_REVISION).load()
+  self.assertEqual(len(calls),1)
+  current=S.hosted_current_owner(root)
+  self.assertEqual({n:sha(current.SOURCES[n][0]) for n in L.R5_COMMISSION03_CLOSURE_PINS},dict(L.R5_COMMISSION03_CLOSURE_PINS))
+  self.assertEqual((len(current.Q.LOADED_COMPILER),sha(current.Q.LOADED_COMPILER)),COMMISSION03_CORE_PIN)
+  self.assertEqual(current.Q.LOADED_COMPILER,(root/L.COMPILER).read_bytes())
+  self.assertEqual(current.SOURCES[L.EXECUTOR][0],(ROOT/L.R5_HOSTED_ACL_NAMESPACE_EXECUTOR_MEMBER).read_bytes())
+  self.assertEqual(current.B.SPEC,direct.B.SPEC)
+  current.B._producer_contract(self.actual_state(current,root));current.CHECK()
+  self.assertEqual({'bytes':COMMISSION03_LOADER_PIN[0],'sha256':COMMISSION03_LOADER_PIN[1]},
+                   S.HOSTED_R5_COMMISSION03_CLOSURE_LOADER_PIN)
+  self.assertEqual((len((root/LOADER).read_bytes()),sha((root/LOADER).read_bytes())),COMMISSION03_LOADER_PIN)
+  for revision in (L.R5_R0007_RECURRENCE_SOURCE_REVISION,L.R5_R0010_RELEASE_IDENTITY_SOURCE_REVISION):
+   with self.subTest(revision=revision):
+    retained=L._Engine(L.R5_HOSTED_PROFILE,source_revision=revision).load()
+    self.assertEqual(retained.Q.LOADED_COMPILER,V42_SOURCE_BYTES[L.COMPILER])
+    self.assertNotEqual(retained.Q.LOADED_COMPILER,current.Q.LOADED_COMPILER)
+    retained.CHECK()
+  self.assertEqual((root/COMMISSION03_HISTORY_MEMBER).read_bytes(),V42_SOURCE_BYTES[L.COMPILER])
+
+ def test_commission03_captured_sources_refuse_same_size_drift(self):
+  root,L,S=self.commission03_source_copy()
+  pins,base,_,execution,_=L._selection(L.R5_HOSTED_PROFILE,L.R5_COMMISSION03_CLOSURE_SOURCE_REVISION)
+  for name in (L.COMPILER,LOADER,base,execution):
+   with self.subTest(member=name):
+    captured=S.hosted_current_owner(root);path=root/name;raw=path.read_bytes()
+    path.write_bytes(bytes([raw[0]^1])+raw[1:]);self.assertEqual(path.stat().st_size,len(raw))
+    with self.assertRaisesRegex(ValueError,'Captured C5 execution source'):captured.CHECK()
+    expected='hosted current loader pin differs' if name==LOADER else 'Unsupported fixed C5 execution member: '+name
+    with self.assertRaisesRegex(ValueError,expected):S.hosted_current_owner(root)
+    path.write_bytes(raw)
+    with self.assertRaisesRegex(ValueError,'Captured C5 execution source'):captured.CHECK()
+    S.hosted_current_owner(root).CHECK()
+
+ def test_commission03_and_v42_refuse_mixed_or_changed_compiler_contexts(self):
+  root,L,S=self.commission03_source_copy();compiler=root/L.COMPILER
+  new=compiler.read_bytes();current_loader=(root/LOADER).read_bytes()
+  compiler.write_bytes(V42_SOURCE_BYTES[L.COMPILER])
+  with self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member: '+L.COMPILER):
+   S.hosted_current_owner(root)
+  compiler.write_bytes(new);S.hosted_current_owner(root).CHECK()
+  (root/LOADER).write_bytes(V42_SOURCE_BYTES[LOADER])
+  with self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member: '+L.COMPILER):
+   S.hosted_current_owner(root)
+  compiler.write_bytes(V42_SOURCE_BYTES[L.COMPILER]);S.hosted_current_owner(root).CHECK()
+  compiler.write_bytes(new);(root/LOADER).write_bytes(current_loader)
+  current=S.hosted_current_owner(root);current.CHECK()
+  retained=L._Engine(L.R5_HOSTED_PROFILE,source_revision=L.R5_R0010_RELEASE_IDENTITY_SOURCE_REVISION).load()
+  path=root/COMMISSION03_HISTORY_MEMBER;raw=path.read_bytes()
+  path.write_bytes(bytes([raw[0]^1])+raw[1:])
+  with self.assertRaisesRegex(ValueError,'Captured C5 execution source'):retained.CHECK()
+  with self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member: '+L.COMPILER):
+   L._Engine(L.R5_HOSTED_PROFILE,source_revision=L.R5_R0010_RELEASE_IDENTITY_SOURCE_REVISION)
+  current.CHECK()
+  path.write_bytes(raw)
+  with self.assertRaisesRegex(ValueError,'Captured C5 execution source'):retained.CHECK()
+  L._Engine(L.R5_HOSTED_PROFILE,source_revision=L.R5_R0010_RELEASE_IDENTITY_SOURCE_REVISION).load().CHECK()
+
+ def test_commission03_refuses_changed_producer_and_payload_population(self):
+  root,L,S=self.commission03_source_copy();current=S.hosted_current_owner(root)
+  path=root/WRAPPER;raw=path.read_bytes();path.write_bytes(bytes([raw[0]^1])+raw[1:])
+  with self.assertRaisesRegex(ValueError,'^C5 original producer source differs: '+WRAPPER+'$'):
+   current.B._producer_contract(self.actual_state(current,root))
+  path.write_bytes(raw);current.B._producer_contract(self.actual_state(current,root))
+  missing=self.actual_state(current,root)
+  missing['files'].pop('skills/implementaudit/scripts/validate-audit-implement-return.py')
+  added=self.actual_state(current,root)
+  added['files']['skills/implementaudit/scripts/unselected-owner.py']={'sha256':'0'*64}
+  for state in (missing,added):
+   with self.assertRaisesRegex(ValueError,'C5 actual package source selector population differs'):
+    current.B._producer_contract(state)
+
+
  def release_identity_source_copy(self):
   L=load(ROOT/LOADER,'release_identity_source_declarations')
   pins,base,_,_,_=L._selection(L.R5_HOSTED_PROFILE,L.R5_R0010_RELEASE_IDENTITY_SOURCE_REVISION)
@@ -501,6 +642,8 @@ class SourceReceiving(unittest.TestCase):
   for name in sorted(members):
    target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
    shutil.copyfile(ROOT/name,target);target.chmod((ROOT/name).stat().st_mode&0o777)
+  # V42 remains its exact frozen loader/compiler/release-wrapper context.
+  for name,raw in V42_SOURCE_BYTES.items():(root/name).write_bytes(raw)
   return root,load(root/LOADER,'release_identity_current_loader'),load(root/setup,'release_identity_current_receiver')
 
  def test_release_identity_successor_preserves_every_v41_selection_and_held_pair(self):
@@ -1201,6 +1344,18 @@ if __name__=='__main__':
   V41_SOURCE_BYTES[name]=raw
  V41_QUALIFIER_BYTES=_history_reader['_git'](CHECKOUT,'show','1d0c64bf25bd2b01094f64353e06713198288133:scripts/qualify-work-graph-c5-setup.py')
  assert (len(V41_QUALIFIER_BYTES),sha(V41_QUALIFIER_BYTES))==(92906,'d0e345703b19a9ea967bfb244f7922c101018b851965d691277e917575050650')
+
+ V42_SOURCE_BYTES={}
+ for name,size,digest in (
+   (LOADER,101178,'c718c687d6a9b462b5a13f291ae250ff919c3f07bcee281d53864d0b466a8f9f'),
+   (WRAPPER,37552,'614c9120f17a2bf79fef5dbac3b75eda2580d196596cdf321d277bb5c9a35a9b'),
+   (COMPILER,262082,'b418381a01bac059427ecb4c14fcb0444a6216341f3f0144f0b788f873cae20b')):
+  raw=_history_reader['_git'](CHECKOUT,'show','40935d69320e16aa7ec1e487df41bc7e3fdad272:'+name)
+  assert (len(raw),sha(raw))==(size,digest),name
+  V42_SOURCE_BYTES[name]=raw
+ V42_QUALIFIER_BYTES=_history_reader['_git'](CHECKOUT,'show','40935d69320e16aa7ec1e487df41bc7e3fdad272:scripts/qualify-work-graph-c5-setup.py')
+ assert (len(V42_QUALIFIER_BYTES),sha(V42_QUALIFIER_BYTES))==(93396,'25e791a667c78ed2c6dc08d42a97cad462d66e6770bbdf234afcab3460d82e32')
+
  V29_LOADER_BYTES=_history_reader['_git'](CHECKOUT,'show','b617af82eab872f05b0d49eca62273c7da1ca497:'+LOADER)
  v30='344dc83d3ac62f5501bf151e8ab5d5d5d8c1b04a:'
  V30_LOADER_BYTES=_history_reader['_git'](CHECKOUT,'show',v30+LOADER)
