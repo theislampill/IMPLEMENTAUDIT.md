@@ -1,0 +1,55 @@
+name: Commission03 focused timeout diagnostic
+
+on:
+  push:
+    branches:
+      - diagnostic/commission03-imke-timeout-20261208
+
+permissions:
+  contents: read
+
+concurrency:
+  group: commission03-imke-timeout-diagnostic
+  cancel-in-progress: false
+
+jobs:
+  child-boundary:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the exact diagnostic commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Initialize actual fresh diagnostic custody
+        timeout-minutes: 2
+        run: python -B .github/commission03-timeout-diagnostic/launch.py prepare
+
+      - name: Read the actual fresh STATE
+        run: python -B .github/commission03-timeout-diagnostic/launch.py read-state
+
+      - name: Read the actual fresh ROADMAP
+        run: python -B .github/commission03-timeout-diagnostic/launch.py read-roadmap
+
+      - name: Receive currentness and observe one original control prefix
+        timeout-minutes: 6
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python -B .github/commission03-timeout-diagnostic/launch.py execute
+
+      - name: Retain actual bootstrap and command receipts
+        if: always()
+        run: python -B .github/commission03-timeout-diagnostic/launch.py retain
+
+      - name: Retain complete diagnostic evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: commission03-timeout-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/commission03-timeout-diagnostic
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14

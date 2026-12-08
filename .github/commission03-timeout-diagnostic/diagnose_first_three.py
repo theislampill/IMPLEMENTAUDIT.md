@@ -1,0 +1,517 @@
+#!/usr/bin/env python3
+"""One first-three-control diagnostic; never product qualification or a retry loop."""
+from __future__ import annotations
+
+import argparse
+import ast
+import contextlib
+import datetime
+import difflib
+import hashlib
+import importlib.util
+import io
+import json
+import os
+from pathlib import Path
+import re
+import stat
+import subprocess
+import sys
+import tempfile
+import time
+import traceback
+import types
+import unittest
+
+sys.dont_write_bytecode = True
+SOURCE = None  # Set once from the explicit hosted --source argument.
+PROPOSAL = Path(__file__).absolute().parent
+BASE_HEAD = "e412a60b59ce3d1ebdece4c59c7fba9d8f0e4490"
+BASE_TREE = "2a07d6563ce9b436860ddba9bd3684cafb95d439"
+PINS_SHA256 = "7223ca655b4713715d427d1a8c394cda51b2ca549c587c72e37f2a862cca3c33"
+VALIDATOR_SHA256 = "fffefcbdea963b5f7d057748247344085b8cef23d8e200322c9eb7dd9cdb049f"
+ORIGINAL_RUN_SHA256 = "26c434a50f2cfd2c42c7a8b2b464efbf0bede308b063eb4ad8744f8db4e04c32"
+EXPECTED_CASES = [
+    ("selected-matching-direct", True),
+    ("wrong-shadow-direct", False),
+    ("selected-matching-actual-terminal", True),
+]
+FIXTURE_MODULE = "tests/closure-deferral-canonical-cases.py"
+RUNTIME_PREFIX = "skills/implementaudit/"
+SCOPE = ("Disposable first-three-control diagnostic with one explicitly modified copied validator. "
+         "Not an unchanged-source qualification, a hosted reproduction, an authentic native occurrence, "
+         "an authority grant, or an acceptance/closure act.")
+
+
+def now():
+    return datetime.datetime.now(datetime.timezone.utc).isoformat()
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def require(condition, message):
+    if not condition:
+        raise RuntimeError(message)
+
+
+def put_json(path, value):
+    raw = (json.dumps(value, indent=2, ensure_ascii=True) + "\n").encode("ascii")
+    with path.open("xb") as handle:
+        handle.write(raw)
+    return {"path": str(path), "bytes": len(raw), "sha256": sha(raw)}
+
+
+def identity(path, *, content=True):
+    before = path.lstat()
+    result = {"path": str(path), "device": before.st_dev, "inode": before.st_ino,
+              "mode": stat.S_IMODE(before.st_mode), "nlink": before.st_nlink,
+              "size": before.st_size, "mtime_ns": before.st_mtime_ns,
+              "ctime_ns": before.st_ctime_ns}
+    if stat.S_ISREG(before.st_mode):
+        require(before.st_nlink == 1, "multiply linked file: " + str(path))
+        result["type"] = "regular"
+        if content:
+            raw = path.read_bytes()
+            after = path.lstat()
+            require((before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns, before.st_ctime_ns)
+                    == (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns, after.st_ctime_ns),
+                    "file changed during observation: " + str(path))
+            result.update(bytes=len(raw), sha256=sha(raw))
+    elif stat.S_ISDIR(before.st_mode):
+        result["type"] = "directory"
+    else:
+        raise RuntimeError("aliased or special artifact: " + str(path))
+    return result
+
+
+def ordinary_ancestry(path):
+    for node in reversed((path, *path.parents)):
+        if not node.exists():
+            continue
+        st = node.lstat()
+        require(stat.S_ISDIR(st.st_mode) and not stat.S_ISLNK(st.st_mode),
+                "nonordinary directory ancestry: " + str(node))
+
+
+def population(root):
+    """Physical identities and content, never environment or Git configuration."""
+    result = {"": identity(root, content=False)}
+    for path in sorted(root.rglob("*")):
+        result[path.relative_to(root).as_posix()] = identity(path)
+    return result
+
+
+def git(*arguments):
+    result = subprocess.run(["git", "-C", str(SOURCE), *arguments],
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False,
+                            env=dict(os.environ, GIT_OPTIONAL_LOCKS="0"))
+    require(result.returncode == 0, "read-only source Git observation failed: " + arguments[0])
+    return result.stdout
+
+
+def source_cut(pins):
+    head = git("rev-parse", "HEAD").decode().strip()
+    tree = git("rev-parse", "HEAD^{tree}").decode().strip()
+    expected = os.environ.get("GITHUB_SHA", "")
+    require(re.fullmatch(r"[0-9a-f]{40}", expected) is not None and head == expected,
+            "checkout HEAD is not the selected hosted diagnostic commit")
+    require(git("rev-parse", BASE_HEAD + "^{tree}").decode().strip() == BASE_TREE,
+            "received e412 baseline object is unavailable or differs")
+    relative_proposal = PROPOSAL.relative_to(SOURCE)
+    require(relative_proposal.parts and str(relative_proposal) != ".",
+            "diagnostic tooling must have its own repository directory")
+    manifest = json.loads((PROPOSAL / "Proposal-Manifest.json").read_bytes())
+    allowed_tooling = {(relative_proposal / row["path"]).as_posix() for row in manifest["files"]}
+    allowed_tooling.add((relative_proposal / "Proposal-Manifest.json").as_posix())
+    changes_raw = git("diff", "--name-status", "-z", "--no-renames", BASE_HEAD, head, "--")
+    fields = changes_raw.split(b"\0")
+    require(fields[-1] == b"" and len(fields[:-1]) % 2 == 0, "malformed diagnostic source diff")
+    changes = []
+    workflows = []
+    actual_tooling = set()
+    for offset in range(0, len(fields) - 1, 2):
+        status, name = fields[offset].decode(), fields[offset + 1].decode()
+        require(status == "A", "diagnostic commit changed an existing path: " + name)
+        if name in allowed_tooling:
+            actual_tooling.add(name)
+        else:
+            path = Path(name)
+            require(path.parent.as_posix() == ".github/workflows" and path.suffix in {".yml", ".yaml"},
+                    "diagnostic commit includes an out-of-scope path: " + name)
+            workflows.append(name)
+        changes.append({"status": status, "path": name})
+    require(actual_tooling == allowed_tooling and len(workflows) == 1,
+            "diagnostic diff must be exactly the frozen tooling plus one added workflow")
+    status = git("status", "--porcelain=v1")
+    require(status == b"", "source checkout is not clean; no diagnostic setup")
+    selected = {}
+    for row in pins["files"]:
+        rel = row["path"]
+        path = SOURCE / rel
+        current = identity(path)
+        raw = path.read_bytes()
+        blob = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+        require(current["bytes"] == row["bytes"] and current["sha256"] == row["sha256"]
+                and blob == row["git_blob_sha1"] and current["mode"] == row["materialized_mode"],
+                "selected source differs from frozen pin: " + rel)
+        selected[rel] = current
+    return {"head": head, "tree": tree, "base_head": BASE_HEAD, "base_tree": BASE_TREE,
+            "diagnostic_diff": changes, "status_porcelain": "", "selected_inputs": selected}
+
+
+def diagnostic_target(node):
+    if isinstance(node, ast.Name):
+        return node.id.startswith("_diag_")
+    if isinstance(node, (ast.Subscript, ast.Attribute)):
+        return diagnostic_target(node.value)
+    return False
+
+
+class EraseObservers(ast.NodeTransformer):
+    """Prove the instrumented run retains the original executable control flow."""
+    def visit_Assign(self, node):
+        if node.targets and all(diagnostic_target(x) for x in node.targets):
+            # Baseline discards the after-kill communicate result. Capturing its
+            # return must normalize back to the original call, not remove it.
+            if (len(node.targets) == 1 and isinstance(node.targets[0], ast.Name)
+                    and node.targets[0].id == "_diag_drained"):
+                return ast.Expr(value=node.value)
+            return None
+        return self.generic_visit(node)
+
+    def visit_Expr(self, node):
+        if (isinstance(node.value, ast.Call) and isinstance(node.value.func, ast.Name)
+                and node.value.func.id.startswith("_diag_")):
+            return None
+        return self.generic_visit(node)
+
+    def visit_ExceptHandler(self, node):
+        if node.name and node.name.startswith("_diag_"):
+            node.name = None
+        return self.generic_visit(node)
+
+
+def equivalent_run(original, replacement):
+    old = ast.parse(original)
+    new = ast.parse(replacement)
+    old_run = [node for node in old.body if isinstance(node, ast.FunctionDef) and node.name == "run"]
+    new_run = [node for node in new.body if isinstance(node, ast.FunctionDef) and node.name == "run"]
+    require(len(old_run) == len(new_run) == 1, "expected exactly one original and diagnostic run function")
+    reduced = EraseObservers().visit(new_run[0])
+    require(ast.dump(old_run[0], include_attributes=False) == ast.dump(reduced, include_attributes=False),
+            "diagnostic run changes original non-observer control flow")
+    return True
+
+
+def instrument(case, output, pins):
+    copied = case.repo / RUNTIME_PREFIX
+    copied_before = population(copied)
+    expected = {row["path"][len(RUNTIME_PREFIX):]: row for row in pins["files"]
+                if row["path"].startswith(RUNTIME_PREFIX)}
+    actual_files = {name: value for name, value in copied_before.items() if value["type"] == "regular"}
+    require(set(actual_files) == set(expected), "copied source population differs before instrumentation")
+    for name, value in actual_files.items():
+        pin = expected[name]
+        require(value["bytes"] == pin["bytes"] and value["sha256"] == pin["sha256"],
+                "copied source bytes differ before instrumentation: " + name)
+    path = case.scripts / "validate-run-root.sh"
+    before = path.read_bytes()
+    require(sha(before) == VALIDATOR_SHA256, "copied validator is not the exact baseline")
+    original = (PROPOSAL / "run-original.txt").read_bytes()
+    require(sha(original) == ORIGINAL_RUN_SHA256, "original run block differs from frozen proposal")
+    old = original.decode("utf-8")
+    text = before.decode("utf-8")
+    require(text.count(old) == 1, "original run block is not uniquely present")
+    template = (PROPOSAL / "run-diagnostic-template.txt").read_text()
+    require(template.count("@@TRACE_ROOT@@") == 1, "trace path marker is not unique")
+    replacement = template.replace("@@TRACE_ROOT@@", repr(str(output / "trace")))
+    equivalent_run(old, replacement)
+    after = text.replace(old, replacement, 1).encode("utf-8")
+    # The only runtime source write occurs here, inside this owned fixture.
+    path.write_bytes(after)
+    copied_after = population(copied)
+    differences = [name for name in copied_before
+                   if copied_before[name] != copied_after.get(name)]
+    require(set(copied_before) == set(copied_after), "instrumentation changed source population")
+    require(differences == ["scripts/validate-run-root.sh"],
+            "instrumentation changed more than the copied validator")
+    derivation = output / "source-derivation"
+    derivation.mkdir()
+    (derivation / "validate-run-root.original.sh").write_bytes(before)
+    (derivation / "validate-run-root.diagnostic.sh").write_bytes(after)
+    (derivation / "instrumentation.diff").write_text("".join(difflib.unified_diff(
+        text.splitlines(True), after.decode().splitlines(True),
+        fromfile="exact fixture copy before instrumentation", tofile="diagnostic fixture copy")))
+    value = {"at": now(), "scope": SCOPE, "fixture_repository": str(case.repo),
+             "instrumented_before_prepare": True, "runtime_relative_path": "scripts/validate-run-root.sh",
+             "original": {"bytes": len(before), "sha256": sha(before)},
+             "diagnostic": {"bytes": len(after), "sha256": sha(after)},
+             "original_run_block_sha256": sha(original),
+             "replacement_block_sha256": sha(replacement.encode()),
+             "trace_outside_repository": not (output / "trace").is_relative_to(case.repo),
+             "non_observer_run_AST_identical": True, "copied_before": copied_before,
+             "copied_after": copied_after, "changed_members": differences}
+    put_json(output / "Instrumentation.json", value)
+    return value
+
+
+def current_subject(case):
+    return {"inputs": population(case.run), "selected": population(case.output),
+            "copied_source": population(case.scripts.parent),
+            "authority_refs": case.git("for-each-ref", "--format=%(refname) %(objectname)",
+                                      "refs/implementaudit")}
+
+
+def receive_trace(output):
+    path = output / "trace/events.jsonl"
+    require(path.is_file(), "no child trace was produced")
+    raw = path.read_bytes()
+    require(raw.endswith(b"\n"), "child trace has an incomplete final row")
+    rows = [json.loads(line) for line in raw.splitlines()]
+    starts = [row for row in rows if row.get("event") == "call-start"]
+    ends = [row for row in rows if row.get("event") == "call-finished"]
+    require(starts and len(starts) == len(ends), "child trace lacks a matching finish")
+    require([row["id"] for row in starts] == [row["id"] for row in ends],
+            "child trace order or pairing differs")
+    require([row["index"] for row in starts] == list(range(1, len(starts) + 1)),
+            "child stage indices are not consecutive")
+    measurements = []
+    for beginning, end in zip(starts, ends):
+        require(not end["observer_errors"], "diagnostic observer could not preserve complete evidence")
+        require(beginning["argv"] == end["argv"] and end["communicate_timeout_seconds"] == 10
+                and end["post_kill_drain_timeout_seconds"] == 2,
+                "child command or unchanged bound is inconsistent")
+        require(end["call_finished_monotonic"] >= beginning["call_started_monotonic"],
+                "child monotonic time went backwards")
+        for snapshot in end["stream_snapshots"]:
+            for stream in snapshot["streams"].values():
+                if stream.get("available"):
+                    recorded = Path(stream["path"])
+                    require(recorded.is_relative_to(output / "trace"), "trace stream escaped owned output")
+                    current = identity(recorded)
+                    require(current["bytes"] == stream["bytes"] and current["sha256"] == stream["sha256"],
+                            "trace stream changed after capture")
+        if end["status"] == "owner-timeout":
+            require("poll_immediately_before_kill" in end and "killpg_outcome" in end
+                    and "drain_outcome" in end, "timeout trace omitted its required actual boundary")
+        require(not end["private_temporary_exists_after_original_cleanup"],
+                "original owner cleanup retained its temporary directory")
+        measurements.append({key: end.get(key) for key in
+            ("index", "id", "argv", "status", "child_pid", "child_returncode",
+             "call_started_monotonic", "call_finished_monotonic", "elapsed_seconds",
+             "communicate_started_monotonic", "communicate_finished_monotonic",
+             "timeout_observed_monotonic", "poll_immediately_before_kill",
+             "killpg_outcome", "drain_outcome", "poll_after_original_drain",
+             "poll_after_original_cleanup", "active_exception_type",
+             "private_temporary_exists_after_original_cleanup")})
+    return {"event_count": len(rows), "child_count": len(starts),
+            "events_bytes": len(raw), "events_sha256": sha(raw),
+            "measurements": measurements,
+            "scope": "Observed local instrumented child calls; no historical hosted child attribution by inference.",
+            "stream_scope": "Independent API snapshots. Text-mode output is labelled and never claimed as untouched pipe bytes."}
+
+
+def execute(source, output):
+    global SOURCE
+    SOURCE = source
+    require(os.name == "posix" and sys.platform.startswith("linux"), "this proposed occurrence is Linux/POSIX only")
+    require(SOURCE.is_absolute() and output.is_absolute(), "--source and --output must be absolute")
+    require(SOURCE == SOURCE.resolve() and output == output.resolve(), "host paths must be ordinary canonical paths")
+    runner_temp = Path(os.environ.get("RUNNER_TEMP", ""))
+    require(runner_temp.is_absolute() and runner_temp.is_dir(), "actual RUNNER_TEMP is unavailable")
+    require(output != runner_temp and output.is_relative_to(runner_temp)
+            and not output.is_relative_to(SOURCE) and not SOURCE.is_relative_to(output),
+            "all diagnostic output must be under RUNNER_TEMP and outside source")
+    require(PROPOSAL.is_relative_to(SOURCE), "hosted tooling is outside the selected source checkout")
+    ordinary_ancestry(SOURCE)
+    ordinary_ancestry(output.parent)
+    require(not os.path.lexists(output), "existing occurrence must be received; this harness never retries or overwrites")
+    pins_raw = (PROPOSAL / "Source-Pins.json").read_bytes()
+    require(sha(pins_raw) == PINS_SHA256, "source pin manifest changed")
+    pins = json.loads(pins_raw)
+    require(pins["head"] == BASE_HEAD and pins["tree"] == BASE_TREE,
+            "received baseline source pin context differs")
+    # The reviewer/root binds the complete proposal, including this executable.
+    proposal_manifest = json.loads((PROPOSAL / "Proposal-Manifest.json").read_bytes())
+    for row in proposal_manifest["files"]:
+        data = (PROPOSAL / row["path"]).read_bytes()
+        require(len(data) == row["bytes"] and sha(data) == row["sha256"],
+                "frozen proposal member changed: " + row["path"])
+    before = source_cut(pins)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.mkdir(mode=0o700)
+    for name in ("trace", "capsules", "owned-fixtures", "source-inputs", "temporary"):
+        (output / name).mkdir()
+    for row in pins["files"]:
+        target = output / "source-inputs" / row["path"]
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes((SOURCE / row["path"]).read_bytes())
+    put_json(output / "STARTED.json", {
+        "started_at": now(), "argv": sys.argv, "scope": SCOPE,
+        "source": before, "source_pins_sha256": PINS_SHA256,
+        "proposal_manifest_sha256": sha((PROPOSAL / "Proposal-Manifest.json").read_bytes()),
+        "runtime": {"executable": sys.executable, "python_version": sys.version,
+                    "platform": sys.platform, "os_name": os.name, "cpu_count": os.cpu_count()},
+        "selected_controls": [{"case": name, "expected_admission": want} for name, want in EXPECTED_CASES],
+        "maximum_fixture_setups": 1, "maximum_terminal_control_calls": 1,
+        "changes": "Fixture destination configuration plus instrumentation of one copied run() boundary; no product source write.",
+    })
+    os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
+    for name in ("TMPDIR", "TMP", "TEMP"):
+        os.environ[name] = str(output / "temporary")
+    module_spec = importlib.util.spec_from_file_location("pr349_exact_deferral_canonical", SOURCE / FIXTURE_MODULE)
+    require(module_spec is not None and module_spec.loader is not None, "exact fixture module cannot load")
+    module = importlib.util.module_from_spec(module_spec)
+    loaded = False
+    fixture_paths = []
+    actual_temporary = tempfile.TemporaryDirectory
+    result = None
+    test_case = None
+    setup_exception = None
+    source_after = None
+    trace_receipt = None
+    receiving_errors = []
+    started_monotonic = time.monotonic()
+
+    def owned_temporary(*args, **kwargs):
+        require(not args and kwargs == {"prefix": "reader-", "dir": SOURCE / "fixtures/canonical-state-rotation"},
+                "fixture temporary placement differs from its exact known call")
+        require(not fixture_paths, "second fixture setup is prohibited")
+        temporary = actual_temporary(prefix="reader-", dir=output / "owned-fixtures")
+        fixture_paths.append(Path(temporary.name))
+        return temporary
+
+    with (output / "fixture-stdout.utf8").open("w", encoding="utf-8") as stdout, \
+            (output / "fixture-stderr.utf8").open("w", encoding="utf-8") as stderr, \
+            contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
+        try:
+            module_spec.loader.exec_module(module)
+            loaded = True
+            require(module.ROOT == SOURCE and module.reader.ROOT == SOURCE and module.records.HEAD == before["head"],
+                    "loaded source module has a foreign root or HEAD")
+            require(not module.CONTROLS and module.EVIDENCE_DIR is None,
+                    "fixture module arrived with prior execution state")
+            module.EVIDENCE_DIR = output / "capsules"
+            # Configure only this fixture module's temporary factory. Do not
+            # patch the process-global tempfile module or change source ROOTs.
+            original_tempfile = module.reader.tempfile
+            module.reader.tempfile = types.SimpleNamespace(TemporaryDirectory=owned_temporary)
+            try:
+                class FirstThreeDiagnostic(module.DeferralCanonicalTests):
+                    def setUp(self):
+                        super().setUp()
+                        require(self.repo.parent == output / "owned-fixtures",
+                                "fixture setup escaped the owned diagnostic directory")
+                        instrument(self, output, pins)
+
+                    def test_first_three_diagnostic(self):
+                        self.prepare()
+                        prepared = current_subject(self)
+                        put_json(output / "Prepared-Subject.json", prepared)
+                        try:
+                            self.control("selected-matching-direct", True)
+                            self.control("wrong-shadow-direct", False, shadow=True, diagnostic="owner/policy")
+                            self.control("selected-matching-actual-terminal", True, terminal=True)
+                        finally:
+                            after_controls = current_subject(self)
+                            put_json(output / "After-Controls-Subject.json", after_controls)
+                            put_json(output / "Subject-Preservation.json", {
+                                "at": now(), "physical_subject_unchanged": prepared == after_controls,
+                                "scope": "After prepare through the selected controls; instrumentation preceded this population.",
+                            })
+                            self.assertEqual(prepared, after_controls, "diagnostic controls changed their physical subject")
+
+                test_case = FirstThreeDiagnostic("test_first_three_diagnostic")
+                result = unittest.TextTestRunner(stream=stderr, verbosity=2, failfast=True).run(
+                    unittest.TestSuite([test_case]))
+            finally:
+                module.reader.tempfile = original_tempfile
+        except BaseException as exc:
+            setup_exception = {"type": type(exc).__name__, "message": str(exc)}
+            traceback.print_exc()
+        finally:
+            # unittest owns normal cleanup. If infrastructure failed before
+            # entering its runner, the registered original cleanups still run.
+            if test_case is not None and result is None:
+                try:
+                    test_case.doCleanups()
+                except BaseException:
+                    traceback.print_exc()
+
+    try:
+        source_after = source_cut(pins)
+        require(source_after == before, "product source physical identity changed during diagnostic")
+    except BaseException as exc:
+        receiving_errors.append({"check": "source-preservation", "type": type(exc).__name__, "message": str(exc)})
+    try:
+        trace_receipt = receive_trace(output)
+        put_json(output / "Child-Trace-Receiving.json", trace_receipt)
+    except BaseException as exc:
+        receiving_errors.append({"check": "trace-completeness", "type": type(exc).__name__, "message": str(exc)})
+    observations = list(getattr(test_case, "observations", [])) if test_case is not None else []
+    expected_prefix = EXPECTED_CASES[:len(observations)]
+    if [(row["case"], row["expected_admission"]) for row in observations] != expected_prefix or len(observations) > 3:
+        receiving_errors.append({"check": "exact-first-three-prefix", "message": "foreign, reordered or repeated control"})
+    if any(not row["unchanged"] for row in observations):
+        receiving_errors.append({"check": "original-input-ref-guards", "message": "an original control observed mutation"})
+    cleanup = {"owned_fixture_count": len(fixture_paths),
+               "fixture_paths": [{"path": str(path), "exists_after_original_cleanup": os.path.lexists(path)}
+                                 for path in fixture_paths],
+               "owned_fixture_directory_empty": not any((output / "owned-fixtures").iterdir())}
+    cleanup["temporary_population_after_original_cleanup"] = population(output / "temporary")
+    cleanup["owned_temporary_directory_empty"] = len(cleanup["temporary_population_after_original_cleanup"]) == 1
+    if not cleanup["owned_fixture_directory_empty"]:
+        receiving_errors.append({"check": "fixture-cleanup", "message": "owned fixture residue remains; preserved without a new cleanup policy"})
+    if not cleanup["owned_temporary_directory_empty"]:
+        receiving_errors.append({"check": "temporary-cleanup", "message": "owned temporary residue remains; preserved without a new cleanup policy"})
+    test_ok = result is not None and result.wasSuccessful()
+    if test_ok and len(observations) != 3:
+        receiving_errors.append({"check": "three-completed-controls", "message": "test success lacks exactly three controls"})
+    if not list((output / "capsules").glob("*.zip")):
+        receiving_errors.append({"check": "original-capsule", "message": "original evidence capsule absent"})
+    captured_files = []
+    for path in sorted(output.rglob("*")):
+        if path.is_file() and not path.is_symlink():
+            info = identity(path)
+            captured_files.append({"path": path.relative_to(output).as_posix(),
+                                   "bytes": info["bytes"], "sha256": info["sha256"]})
+    final = {
+        "finished_at": now(), "elapsed_seconds": time.monotonic() - started_monotonic,
+        "scope": SCOPE, "module_loaded": loaded, "setup_exception": setup_exception,
+        "unittest_success": test_ok, "unittest_tests_run": result.testsRun if result else None,
+        "unittest_failures": len(result.failures) if result else None,
+        "unittest_errors": len(result.errors) if result else None,
+        "actual_control_count": len(observations),
+        "actual_controls": [{key: row[key] for key in ("case", "expected_admission", "exit", "stdout", "stderr", "unchanged")}
+                            for row in observations],
+        "original_successful_control_names": list(module.CONTROLS) if loaded else [],
+        "child_trace": trace_receipt, "source_after": source_after,
+        "source_unchanged": source_after == before, "cleanup": cleanup,
+        "receiving_errors": receiving_errors, "captured_files": captured_files,
+        "diagnostic_capture_complete": not receiving_errors and setup_exception is None,
+        "qualification_claim": False, "historical_timed_child_identified": False,
+        "next_step": "Independently receive this actual diagnostic; no automatic retry or correction is selected.",
+    }
+    receipt = put_json(output / "RESULT.json", final)
+    print(json.dumps({"result": receipt, "unittest_success": test_ok,
+                      "actual_control_count": len(observations),
+                      "diagnostic_capture_complete": final["diagnostic_capture_complete"],
+                      "receiving_errors": receiving_errors, "scope": SCOPE}, indent=2))
+    return 0 if test_ok and final["diagnostic_capture_complete"] else 1
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--execute", action="store_true", help="Run one reviewed diagnostic occurrence.")
+    parser.add_argument("--source", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    require(args.execute, "proposal only; an explicit --execute invocation is required")
+    return execute(args.source, args.output)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+

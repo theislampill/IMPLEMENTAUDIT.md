@@ -1,0 +1,492 @@
+{
+  "schema": "commission03.supplemental349.diagnostic-source-pins.v1",
+  "source_root": "/workspace/scratch/edb4128462da/supplemental349/product",
+  "head": "e412a60b59ce3d1ebdece4c59c7fba9d8f0e4490",
+  "tree": "2a07d6563ce9b436860ddba9bd3684cafb95d439",
+  "selected_scopes": [
+    "skills/implementaudit/scripts",
+    "skills/implementaudit/templates",
+    "fixtures/run-root-example",
+    "tests/closure-deferral-canonical-cases.py",
+    "tests/closure-deferral-resolution-cases.py",
+    "tests/nonterminal-yield-cases.py",
+    "fixtures/canonical-state-rotation/canonical_reader_test.py",
+    "fixtures/canonical-state-rotation/protected_projection_v2_test.py",
+    "fixtures/canonical-state-rotation/v2/source.json",
+    "fixtures/controller-initialization/author_checkpoint.py"
+  ],
+  "files": [
+    {
+      "path": "fixtures/canonical-state-rotation/canonical_reader_test.py",
+      "git_mode": "100644",
+      "git_blob_sha1": "ab884a2bd14d715736d307e8ef493de5c3e303ed",
+      "bytes": 65255,
+      "sha256": "7147bd569c5925ed63a6969c74ddcc5e592613d6a1de03463f2f2f19c461ba03",
+      "materialized_mode": 420
+    },
+    {
+      "path": "fixtures/canonical-state-rotation/protected_projection_v2_test.py",
+      "git_mode": "100644",
+      "git_blob_sha1": "b344c604f5e438471e97dc8e46ac1f2278b3e6f3",
+      "bytes": 40925,
+      "sha256": "8a34e4f6c5d73583cec2dc6bdfe7986da1ed9bcdbd5618312df74e0eda475492",
+      "materialized_mode": 420
+    },
+    {
+      "path": "fixtures/canonical-state-rotation/v2/source.json",
+      "git_mode": "100644",
+      "git_blob_sha1": "573b4b8640eef49571cbcf7b0cd99e4ca7733fea",
+      "bytes": 17400,
+      "sha256": "d8d07242e5052693d9da07ae1b9f88cc0cf8fbb46e19b71099e10bfd640ea266",
+      "materialized_mode": 420
+    },
+    {
+      "path": "fixtures/controller-initialization/author_checkpoint.py",
+      "git_mode": "100644",
+      "git_blob_sha1": "2cfd0fb46854125df2252b4dc7c53d26d2453b6c",
+      "bytes": 9582,
+      "sha256": "fa875136c9b856027232387afc32bb788d7f728bb082b029b046cea74b02fecb",
+      "materialized_mode": 420
+    },
+    {
+      "path": "fixtures/run-root-example/PROTOCOL.md",
+      "git_mode": "100644",
+      "git_blob_sha1": "afc8ccac2a7076ccb3e2c865c79602278b1b2f7a",
+      "bytes": 246,
+      "sha256": "9b5a242c51d7e726479b283b79fbcb2a4ead8d918d9adf83287d444229fc9e0a",
+      "materialized_mode": 420
+    },
+    {
+      "path": "fixtures/run-root-example/ROADMAP.md",
+      "git_mode": "100644",
+      "git_blob_sha1": "6b6fe8ba090d11c9d054ce413de4547c77253e5b",
+      "bytes": 173,
+      "sha256": "6ff040b225d42949d63ba2ae22065eeb4e52c6572c013b24a327986045677934",
+      "materialized_mode": 420
+    },
+    {
+      "path": "fixtures/run-root-example/STATE.md",
+      "git_mode": "100644",
+      "git_blob_sha1": "b19deb2e0a2a358a18bc3ddc4b821bb9097769a9",
+      "bytes": 931,
+      "sha256": "777ad739d7da3ae9f50e76f67d65fac880a5940b7064abf39a048978a33704e7",
+      "materialized_mode": 420
+    },
+    {
+      "path": "fixtures/run-root-example/THINKING.md",
+      "git_mode": "100644",
+      "git_blob_sha1": "f3c4e68bcbfb9b1b68b032cd4c61b687f427bf55",
+      "bytes": 417,
+      "sha256": "eb48150e8d95a6e5da1529869afd30aebe485b6026ed33627db366f4a3bbbaf9",
+      "materialized_mode": 420
+    },
+    {
+      "path": "fixtures/run-root-example/context.md",
+      "git_mode": "100644",
+      "git_blob_sha1": "dd36a4b5762d585e59a1032fee54aa133fae012b",
+      "bytes": 231,
+      "sha256": "df4ebb341600d40f201b402c57721f738d00c9acc6412f3e03b4535590c6b9b4",
+      "materialized_mode": 420
+    },
+    {
+      "path": "fixtures/run-root-example/phases/phase-1.md",
+      "git_mode": "100644",
+      "git_blob_sha1": "e96320e4a9c97a7f6db37771b3b5bbe46058c4b7",
+      "bytes": 1765,
+      "sha256": "f9da67e7baf334af6f7514d4b6e98934737417b12f0a308770ea893afdb2eb8d",
+      "materialized_mode": 420
+    },
+    {
+      "path": "fixtures/run-root-example/sidecars.md",
+      "git_mode": "100644",
+      "git_blob_sha1": "f8882c9355fce8b18a14e8fdadc7d0f3cb9861aa",
+      "bytes": 347,
+      "sha256": "995e4307550b4524d72df7d99b055da73a35db8e84c9b2f2f9f0df8c591795d2",
+      "materialized_mode": 420
+    },
+    {
+      "path": "fixtures/run-root-example/tools.md",
+      "git_mode": "100644",
+      "git_blob_sha1": "460eb96bb2774004cfed3273e435fc102d1fdf65",
+      "bytes": 244,
+      "sha256": "c45d3f80d75918f2469624faa8bf116d38c61a979ae756a70e4673144f6274e6",
+      "materialized_mode": 420
+    },
+    {
+      "path": "skills/implementaudit/scripts/apply-observed-mutation.sh",
+      "git_mode": "100755",
+      "git_blob_sha1": "a5f6c6c754abd8d884968d4eaa8f08744925d925",
+      "bytes": 115042,
+      "sha256": "0e893c6218c8105eb575630fa8fdad10ae3238b31f4fc08845b7ed540d67e590",
+      "materialized_mode": 493
+    },
+    {
+      "path": "skills/implementaudit/scripts/canonical_custody.py",
+      "git_mode": "100755",
+      "git_blob_sha1": "434f8cb1579d3dfff2ba8a6fad91849f32ef927e",
+      "bytes": 36367,
+      "sha256": "d52369e56c9e06d0b10b43ddffbae8f353c37b53aac8f7642bbaea356c31a389",
+      "materialized_mode": 493
+    },
+    {
+      "path": "skills/implementaudit/scripts/canonical_hot_projection.py",
+      "git_mode": "100755",
+      "git_blob_sha1": "d864f3dccf4e6f7b419798ca3d92b6cc0bcaab14",
+      "bytes": 94767,
+      "sha256": "6ff0fe3414f1f5af67f5cdb099062985852adabb81669acff864a625727d6254",
+      "materialized_mode": 493
+    },
+    {
+      "path": "skills/implementaudit/scripts/canonical_rotation_inputs.py",
+      "git_mode": "100644",
+      "git_blob_sha1": "658c6d754bf07bff55dc6c47641946340eda4a25",
+      "bytes": 27931,
+      "sha256": "33c9ae520aa7c9695a03a6849e8eb8a919449f2c6af36ac0bf757eb901ba91e3",
+      "materialized_mode": 420
+    },
+    {
+      "path": "skills/implementaudit/scripts/check-authorization-binding.sh",
+      "git_mode": "100644",
+      "git_blob_sha1": "84d12cc9de3c553510e1d8af57569ef239aacd0f",
+      "bytes": 19383,
+      "sha256": "62db95964659f8cfdb252878bd24291d87e8e9a0edb3bbec9c888188e197358d",
+      "materialized_mode": 420
+    },
+    {
+      "path": "skills/implementaudit/scripts/check-closure-surface.sh",
+      "git_mode": "100644",
+      "git_blob_sha1": "54e3695f338339a5f163aa5a64b8d2c96a269d2f",
+      "bytes": 177030,
+      "sha256": "316d420a285a117e494b75f61fb68e51c4617710f4cb0a23e9593b244fecb4e5",
+      "materialized_mode": 420
+    },
+    {
+      "path": "skills/implementaudit/scripts/check-duplication-parity.sh",
+      "git_mode": "100755",
+      "git_blob_sha1": "69c6b2b6368a4ef02f3314117c31abedbf2b17c4",
+      "bytes": 5208,
+      "sha256": "b76e8f851f7849c28f631dbc00f400beb749c2ee13d73612b4bef15e246da9b7",
+      "materialized_mode": 493
+    },
+    {
+      "path": "skills/implementaudit/scripts/check-evidence-anchor.sh",
+      "git_mode": "100644",
+      "git_blob_sha1": "fbbb93e762358a6782071a0518fe1d2ff31e153a",
+      "bytes": 44705,
+      "sha256": "4dfa1456a8b612719ae15d839829c8a210bceb2522f832f17e5c9a4195bb2832",
+      "materialized_mode": 420
+    },
+    {
+      "path": "skills/implementaudit/scripts/check-handoff-packet.sh",
+      "git_mode": "100644",
+      "git_blob_sha1": "ba60aa7c9834b9bf6ae260c568ac11093f03cdf2",
+      "bytes": 18913,
+      "sha256": "0b7d67fa3529cf7f53417ef1acd54b7d29228139cabeef8717dc39c28abd6120",
+      "materialized_mode": 420
+    },
+    {
+      "path": "skills/implementaudit/scripts/check-lesson-lift.sh",
+      "git_mode": "100644",
+      "git_blob_sha1": "7a5747488d3d9a0b851a75e2751b2ac53d19336b",
+      "bytes": 11684,
+      "sha256": "d69a2898067f5034d33a9ce22a4139b1ee1e037ddfb69f563e823d0e9978ca5b",
+      "materialized_mode": 420
+    },
+    {
+      "path": "skills/implementaudit/scripts/check-respec-impact-set.sh",
+      "git_mode": "100644",
+      "git_blob_sha1": "09f9a94a73c358d90850852e57dd5c73e7ccd856",
+      "bytes": 6560,
+      "sha256": "313e8e4173139a10c79822f6a2cd6cb59925fd45a36c66c06649cc89566d9a38",
+      "materialized_mode": 420
+    },
+    {
+      "path": "skills/implementaudit/scripts/claim-run-rotation.py",
+      "git_mode": "100644",
+      "git_blob_sha1": "94be41c7e98bbae767f9c7479c95beb9d8dc85f7",
+      "bytes": 292218,
+      "sha256": "04185eafee254da62cf4372b2d29420ec2dfa29374c5301ef6dd4c49031442fd",
+      "materialized_mode": 420
+    },
+    {
+      "path": "skills/implementaudit/scripts/claim-run.sh",
+      "git_mode": "100644",
+      "git_blob_sha1": "83f7f45d89b4c90cf742eadf0314cdd80f185780",
+      "bytes": 32290,
+      "sha256": "bd4e6a9c5f2eda56e970406de1cf8afadd54e1604fa486aeef749783d3084042",
+      "materialized_mode": 420
+    },
+    {
+      "path": "skills/implementaudit/scripts/compile-work-graph.py",
+      "git_mode": "100755",
+      "git_blob_sha1": "e647d011133d6d2419f45aeeafb2fea7dbd9aef8",
+      "bytes": 262017,
+      "sha256": "1295f98bc6989e80061f5d2451f094b43d761828d9d47f20c1942af3f7e0c5a8",
+      "materialized_mode": 493
+    },
+    {
+      "path": "skills/implementaudit/scripts/custody-append.sh",
+      "git_mode": "100644",
+      "git_blob_sha1": "4eef53be960ba30bced518f3e666536563dc381f",
+      "bytes": 5668,
+      "sha256": "8cddcbd9891e29b368c928615915bf70a308be7ffb2515673419c30f163cc762",
+      "materialized_mode": 420
+    },
+    {
+      "path": "skills/implementaudit/scripts/detect-env.sh",
+      "git_mode": "100755",
+      "git_blob_sha1": "aeb244631e496ee1b74182b257c575df586dd699",
+      "bytes": 7221,
+      "sha256": "637f1141836e19dc610d45a3f97f8c7c31e263cc57e269811f8a81a6f4ddf516",
+      "materialized_mode": 493
+    },
+    {
+      "path": "skills/implementaudit/scripts/detect-stack.sh",
+      "git_mode": "100755",
+      "git_blob_sha1": "168f91c006fe6dd67362772daf5fcdbe01a94a1c",
+      "bytes": 3601,
+      "sha256": "2cc0ec03f7c07272bd90ca437a0efd91e13852ca82ad2dabfe9c482f7f6b86f2",
+      "materialized_mode": 493
+    },
+    {
+      "path": "skills/implementaudit/scripts/host-session-binding.py",
+      "git_mode": "100755",
+      "git_blob_sha1": "96e74c5f9a9b84842e05fc46b60815c180a314cb",
+      "bytes": 65831,
+      "sha256": "f37015a4256d5d8eb45938b6b5ccf2a55a21750ae0f96010b100d4b23f6a1cdf",
+      "materialized_mode": 493
+    },
+    {
+      "path": "skills/implementaudit/scripts/host-stop-interlock.py",
+      "git_mode": "100755",
+      "git_blob_sha1": "6ad4b94225727ba2a5cedb0f09d62760788e21a4",
+      "bytes": 35420,
+      "sha256": "75e4cf425d2261241b0546fd3d2f5901d8e76dcc0b25571e5071e50e64be695c",
+      "materialized_mode": 493
+    },
+    {
+      "path": "skills/implementaudit/scripts/lane-survivor-inventory.sh",
+      "git_mode": "100755",
+      "git_blob_sha1": "fdb48c630cd27a07791d46395f242a20972b8421",
+      "bytes": 2459,
+      "sha256": "20386cd717f502c237abd47554dcf81bc91d968ae5789d9beb0349c2f3300d45",
+      "materialized_mode": 493
+    },
+    {
+      "path": "skills/implementaudit/scripts/map-pin-chain.sh",
+      "git_mode": "100755",
+      "git_blob_sha1": "5eadc891aab35e20b633ecef81ae2ea941dff010",
+      "bytes": 2615,
+      "sha256": "d45838f0bc81ff43cf0d8b0728a02f88791bd9bcee92825da86d9ce2a2e4ea74",
+      "materialized_mode": 493
+    },
+    {
+      "path": "skills/implementaudit/scripts/read-canonical-pair.py",
+      "git_mode": "100755",
+      "git_blob_sha1": "5112cbf8040b8fe67cb0b02f883d612def566da5",
+      "bytes": 27024,
+      "sha256": "733964e51ed4d65ebf8bdfba0e63cae1942e3697cab6a5cb95825d1a62f97b8c",
+      "materialized_mode": 493
+    },
+    {
+      "path": "skills/implementaudit/scripts/repo-state.sh",
+      "git_mode": "100644",
+      "git_blob_sha1": "1eb2de1a876211786fd12a1dfcffe9423f77fa77",
+      "bytes": 25024,
+      "sha256": "7fc914dc6ec19c3eb555479b65537e0a387ae6072471b698015987bbf00a3c08",
+      "materialized_mode": 420
+    },
+    {
+      "path": "skills/implementaudit/scripts/resolve-durable-identity.py",
+      "git_mode": "100644",
+      "git_blob_sha1": "49ea963c5e28aa714485302a6473449326af8a3c",
+      "bytes": 7389,
+      "sha256": "dea440f5152e49edca9913956ad9705992b0e5ab24c72222526fb1aa01f6898c",
+      "materialized_mode": 420
+    },
+    {
+      "path": "skills/implementaudit/scripts/resolve-internal-skill.py",
+      "git_mode": "100644",
+      "git_blob_sha1": "c1ccf59aba121c8271ef2a954698b5c92611eac1",
+      "bytes": 5178,
+      "sha256": "97ce587a295cfa0f13276a8dfccf63ca9f679352fdcf0d769a095eab5284b67d",
+      "materialized_mode": 420
+    },
+    {
+      "path": "skills/implementaudit/scripts/rotate-canonical-state.py",
+      "git_mode": "100755",
+      "git_blob_sha1": "9958403d7efc35aea6aa4811cefd26f7ddc2bd8e",
+      "bytes": 127141,
+      "sha256": "008d63f41e647c85fa0b2d7ce3d8ceb02e5d4a587dd5a6213969446fb62a9a08",
+      "materialized_mode": 493
+    },
+    {
+      "path": "skills/implementaudit/scripts/summarize-repo.sh",
+      "git_mode": "100755",
+      "git_blob_sha1": "66234002e62a1b7bd058c6ed2d57c07332dc8b07",
+      "bytes": 7281,
+      "sha256": "4a0a70ed4c587bce6dde7de3f4094a35b5b69553f3250291850c0e824ecf241c",
+      "materialized_mode": 493
+    },
+    {
+      "path": "skills/implementaudit/scripts/validate-audit-implement-return.py",
+      "git_mode": "100755",
+      "git_blob_sha1": "eb2c2f510716b5785bdb3936dc3358de082f38f8",
+      "bytes": 13460,
+      "sha256": "170699fc3571640f67223f2a80fd9ba42ecc79b498f1f14c0292c53e5b599301",
+      "materialized_mode": 493
+    },
+    {
+      "path": "skills/implementaudit/scripts/validate-audit-spec.sh",
+      "git_mode": "100644",
+      "git_blob_sha1": "875b645b45abf5b95d301dd944d42ad38b53ae3b",
+      "bytes": 1673,
+      "sha256": "f0b88b4b2d2745eb2df1f339b5daaa1bf7d20a148b4ecccb3de7d9c0de0074d7",
+      "materialized_mode": 420
+    },
+    {
+      "path": "skills/implementaudit/scripts/validate-phase.sh",
+      "git_mode": "100755",
+      "git_blob_sha1": "b30b092995563e8b52bff5133a41617028e645be",
+      "bytes": 44605,
+      "sha256": "cf7726b39cadccc30afe5e07deebe889144bb34bcbc5f4337c6b35ac32151975",
+      "materialized_mode": 493
+    },
+    {
+      "path": "skills/implementaudit/scripts/validate-run-root.sh",
+      "git_mode": "100644",
+      "git_blob_sha1": "be91a7a7adcda3a4a96709f691f36cf3c55a9ea5",
+      "bytes": 128888,
+      "sha256": "fffefcbdea963b5f7d057748247344085b8cef23d8e200322c9eb7dd9cdb049f",
+      "materialized_mode": 420
+    },
+    {
+      "path": "skills/implementaudit/templates/PROTOCOL.md",
+      "git_mode": "100644",
+      "git_blob_sha1": "524edc1d68e4f0165d224184201773cc9d20e31c",
+      "bytes": 84913,
+      "sha256": "dd2b1eb9126215636b1e08315d5e15ec6d3497cea3d61c8064eed0efb3a106dc",
+      "materialized_mode": 420
+    },
+    {
+      "path": "skills/implementaudit/templates/ROADMAP.md",
+      "git_mode": "100644",
+      "git_blob_sha1": "752a6b13b88b97e07bdce064e7db1ca6c2ebabe1",
+      "bytes": 3512,
+      "sha256": "abdaec32627231b55b545849cbac3176f499f74359aeece9af0a2a866ad2543a",
+      "materialized_mode": 420
+    },
+    {
+      "path": "skills/implementaudit/templates/STATE.md",
+      "git_mode": "100644",
+      "git_blob_sha1": "234319fc19bd176f8732bc3d29b1bcac2a02ac1a",
+      "bytes": 10509,
+      "sha256": "3245ce6c30de8c84270ec48475b2b39d448c1edd4de71d351ddb7f92cbb181e7",
+      "materialized_mode": 420
+    },
+    {
+      "path": "skills/implementaudit/templates/THINKING.md",
+      "git_mode": "100644",
+      "git_blob_sha1": "62c7508919fdd4513f477bebcc91f2657567be7f",
+      "bytes": 6380,
+      "sha256": "a3b8ebfdbecacab5d0c24effa565fd799a4eaaeaf5376fe45676132c455326ba",
+      "materialized_mode": 420
+    },
+    {
+      "path": "skills/implementaudit/templates/child-agent-report.md",
+      "git_mode": "100644",
+      "git_blob_sha1": "c2d5594e6826851060ab5ef712ea7bcab311cf85",
+      "bytes": 4461,
+      "sha256": "636112c2b68e6b20849df47afee20b55ee7d706a6074265dc23bb2e8f1344ff4",
+      "materialized_mode": 420
+    },
+    {
+      "path": "skills/implementaudit/templates/context.md",
+      "git_mode": "100644",
+      "git_blob_sha1": "65f9c8aac17467ab7b21698d03db6d3fad0e7fbf",
+      "bytes": 740,
+      "sha256": "19e78a3e6a2e0961fa05d473dca64b723fff7a8fd55cb29080779450cd170f8a",
+      "materialized_mode": 420
+    },
+    {
+      "path": "skills/implementaudit/templates/final-report.md",
+      "git_mode": "100644",
+      "git_blob_sha1": "58b792ad0a83eef39a3e4e5e3ca04a61169a96bb",
+      "bytes": 4250,
+      "sha256": "16fcf56ee68d88b710385dfa4ea57b47fa0f7061dfb812b51f4b9836d28648a9",
+      "materialized_mode": 420
+    },
+    {
+      "path": "skills/implementaudit/templates/host-notes.md",
+      "git_mode": "100644",
+      "git_blob_sha1": "2860cf2442374a02c274fe828c2f2cacf27f06c3",
+      "bytes": 785,
+      "sha256": "294b7b1b8e3e0d24e07dd78fc290f6deade54a4eb5078fd8b0d3cd37b6ab28b8",
+      "materialized_mode": 420
+    },
+    {
+      "path": "skills/implementaudit/templates/phase-goal.txt",
+      "git_mode": "100644",
+      "git_blob_sha1": "840f4bc112e1fbce64172c99cf09d945305fb426",
+      "bytes": 12501,
+      "sha256": "1b42247b1aa5cf0fbb2a2de91d3a3d6552087ed178503f3c230d9124f026fe49",
+      "materialized_mode": 420
+    },
+    {
+      "path": "skills/implementaudit/templates/read-only-plan.md",
+      "git_mode": "100644",
+      "git_blob_sha1": "de330d7822bbe702d67a8930f739f44ff3633b1a",
+      "bytes": 3188,
+      "sha256": "755a122aea31e6118f148839771eeb4d53096b7806095d5b6b2e5086c53670a2",
+      "materialized_mode": 420
+    },
+    {
+      "path": "skills/implementaudit/templates/respec-impact-set.md",
+      "git_mode": "100644",
+      "git_blob_sha1": "a4e149041885ae65895d5d8adfa5349c1699f4f1",
+      "bytes": 1129,
+      "sha256": "e74faf421a4a6e9544669b25f4e3f503179e171ddb0d75aebbd1473e073f4e40",
+      "materialized_mode": 420
+    },
+    {
+      "path": "skills/implementaudit/templates/sidecars.md",
+      "git_mode": "100644",
+      "git_blob_sha1": "438daa00cbe55346ab84308e9121298b89dab4d4",
+      "bytes": 763,
+      "sha256": "6ad96c4a0638e62559d20d455d8f27404b3ea504bd68b49d1586440d7695e332",
+      "materialized_mode": 420
+    },
+    {
+      "path": "skills/implementaudit/templates/tools.md",
+      "git_mode": "100644",
+      "git_blob_sha1": "7d42a58fa066e073ee05f1f8b51c88c2632a2097",
+      "bytes": 997,
+      "sha256": "904eeefc04ec64b865e6f42fecf8ad4f75077d35eef25279dbfd5d22ec2d046a",
+      "materialized_mode": 420
+    },
+    {
+      "path": "tests/closure-deferral-canonical-cases.py",
+      "git_mode": "100644",
+      "git_blob_sha1": "44c532c963ac02ee67eb106221fceba6760d6a6c",
+      "bytes": 17007,
+      "sha256": "a6ea311ac86ab401955c840cc7f853f29f344fc22f3e38d120395b05738a72fc",
+      "materialized_mode": 420
+    },
+    {
+      "path": "tests/closure-deferral-resolution-cases.py",
+      "git_mode": "100644",
+      "git_blob_sha1": "5376ff120da447affc293e117edd70b79abb3612",
+      "bytes": 12068,
+      "sha256": "70e2e408944588bec3b6f572d441f814912ec70efbcbe04e9cfc5993c6a949bc",
+      "materialized_mode": 420
+    },
+    {
+      "path": "tests/nonterminal-yield-cases.py",
+      "git_mode": "100644",
+      "git_blob_sha1": "2b633ff4ea690dd5551b0cb01d97ed08639d8b8a",
+      "bytes": 96283,
+      "sha256": "6a93b7935832ae3c521e30ec76485fb42f32037f0f7f4ef156ed2c735a4d8073",
+      "materialized_mode": 420
+    }
+  ]
+}

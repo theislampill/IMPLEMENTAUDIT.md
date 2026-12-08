@@ -1,0 +1,137 @@
+# DIAGNOSTIC OBSERVERS ONLY: inserted in a disposable fixture copy.
+# Public stdout/stderr, owner bounds, ordered checks and verdicts remain original.
+_DIAG_ROOT=Path(@@TRACE_ROOT@@)
+_DIAG_SEQUENCE=0
+_DIAG_ERRORS=[]
+
+def _diag_emit(value):
+    try:
+        row=dict(value, observer_pid=os.getpid(), observed_monotonic=time.monotonic(),
+                 observed_unix_ns=time.time_ns())
+        with (_DIAG_ROOT/'events.jsonl').open('ab') as handle:
+            handle.write((json.dumps(row,sort_keys=True,ensure_ascii=True)+'\n').encode('ascii'))
+    except BaseException as exc:
+        _DIAG_ERRORS.append({'event':'observer-write-error','type':type(exc).__name__,'message':str(exc)})
+
+def _diag_begin(command,allowed):
+    global _DIAG_SEQUENCE
+    _DIAG_SEQUENCE+=1
+    value={'index':_DIAG_SEQUENCE,'id':str(os.getpid())+'-'+str(_DIAG_SEQUENCE).zfill(3),
+           'argv':[str(part) for part in command],'allowed':list(allowed),
+           'call_started_monotonic':time.monotonic(),'communicate_timeout_seconds':10,
+           'post_kill_drain_timeout_seconds':2,'status':'entered','stream_snapshots':[]}
+    _diag_emit(dict(value,event='call-start'))
+    return value
+
+def _diag_streams(context,label,stdout,stderr,complete_for_api):
+    """Store each API snapshot separately; never concatenate timeout prefixes."""
+    try:
+        directory=_DIAG_ROOT/context['id']
+        directory.mkdir(exist_ok=True)
+        streams={}
+        for name,value in (('stdout',stdout),('stderr',stderr)):
+            if value is None:
+                streams[name]={'api_type':'None','available':False,'complete_for_api':False}
+                continue
+            if isinstance(value,bytes):
+                raw=value;suffix='.bytes';kind='bytes';claim='exact bytes returned by this API snapshot'
+            elif isinstance(value,str):
+                raw=value.encode('utf-8','surrogatepass');suffix='.utf8';kind='str'
+                claim='UTF-8/surrogatepass encoding of exact text-mode API value; original pipe bytes are not claimed'
+            else:
+                raise TypeError('unexpected subprocess stream type: '+type(value).__name__)
+            path=directory/(label+'.'+name+suffix)
+            with path.open('xb') as handle:
+                handle.write(raw)
+            streams[name]={'api_type':kind,'available':True,'path':str(path),
+                           'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),
+                           'text_characters':len(value) if isinstance(value,str) else None,
+                           'complete_for_api':bool(complete_for_api),'identity_scope':claim}
+        context['stream_snapshots'].append({'label':label,'streams':streams,
+            'combination_rule':'independent API observations; no concatenation or prefix reconstruction'})
+    except BaseException as exc:
+        _DIAG_ERRORS.append({'event':'observer-stream-error','call_id':context.get('id'),
+                            'type':type(exc).__name__,'message':str(exc)})
+
+def _diag_close(context,home,process,exception):
+    try:
+        context['call_finished_monotonic']=time.monotonic()
+        context['elapsed_seconds']=context['call_finished_monotonic']-context['call_started_monotonic']
+        context['private_temporary_path']=home
+        context['private_temporary_exists_after_original_cleanup']=os.path.lexists(home)
+        context['poll_after_original_cleanup']=process.poll() if process is not None else None
+        context['child_returncode']=process.returncode if process is not None else None
+        context['active_exception_type']=exception[0].__name__ if exception[0] else None
+        context['active_exception_message']=str(exception[1]) if exception[1] else None
+        context['observer_errors']=list(_DIAG_ERRORS)
+        _diag_emit(dict(context,event='call-finished'))
+    except BaseException as exc:
+        _DIAG_ERRORS.append({'event':'observer-finish-error','call_id':context.get('id'),
+                            'type':type(exc).__name__,'message':str(exc)})
+
+def run(command,allowed=(0,)):
+    _diag_context=_diag_begin(command,allowed)
+    # This bounds a read-only helper, never the governor's audit/retry lifecycle.
+    if os.name=='nt' and command[0]=='bash':
+        # Windows SearchPath can choose System32/bash.exe (WSL) before PATH.
+        # Use the same explicit Git Bash owner as read-canonical-pair.py.
+        command=[str(Path(r'C:\Program Files\Git')/'bin/bash.exe'),
+                 *(value.replace('\\','/') if re.match(r'^[A-Za-z]:\\',value) else value for value in command[1:])]
+    _diag_context['effective_argv']=[str(part) for part in command]
+    # Private temporary directory, removed after the owner; never through a link or a replaced directory.
+    home=tempfile.mkdtemp()
+    try:
+        made=os.lstat(home);env=dict(os.environ,TMPDIR=home,TMP=home,TEMP=home)
+        _diag_context['private_temporary_identity']=[made.st_dev,made.st_ino,made.st_mode,made.st_nlink,made.st_mtime_ns,made.st_ctime_ns]
+        if os.name=='nt':result=subprocess.CompletedProcess(command,*windows_owner(command,env))
+        else:
+            process=subprocess.Popen(command,env=env,text=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True)
+            _diag_context['child_pid']=process.pid
+            stop=lambda:process.poll() is None and os.killpg(process.pid,signal.SIGKILL)
+            live.append(stop)
+            try:
+                _diag_context['communicate_started_monotonic']=time.monotonic()
+                stdout,stderr=process.communicate(timeout=10)
+            except subprocess.TimeoutExpired as _diag_timeout:
+                _diag_context['timeout_observed_monotonic']=time.monotonic()
+                _diag_context['status']='owner-timeout'
+                _diag_context['poll_immediately_before_kill']=process.poll()
+                try:
+                    os.killpg(process.pid,signal.SIGKILL)
+                    _diag_context['killpg_outcome']='signal sent to original owned process group'
+                except ProcessLookupError:
+                    _diag_context['killpg_outcome']='process group already absent at kill'
+                    pass
+                try:
+                    _diag_drained=process.communicate(timeout=2)
+                    _diag_streams(_diag_context,'after-kill-communicate',_diag_drained[0],_diag_drained[1],True)
+                    _diag_context['drain_outcome']='completed'
+                except subprocess.TimeoutExpired as _diag_drain_timeout:
+                    process.stdout.close();process.stderr.close()
+                    _diag_context['drain_outcome']='second timeout; original pipes closed'
+                    _diag_streams(_diag_context,'after-kill-timeout',_diag_drain_timeout.output,_diag_drain_timeout.stderr,False)
+                _diag_streams(_diag_context,'initial-timeout',_diag_timeout.output,_diag_timeout.stderr,False)
+                _diag_context['poll_after_original_drain']=process.poll()
+                raise OwnerTimeout('packaged owner read timed out')
+            finally:
+                with gate:live.remove(stop)
+            result=subprocess.CompletedProcess(command,process.returncode,stdout,stderr)
+            _diag_context['status']='child-completed'
+            _diag_context['child_returncode']=process.returncode
+            _diag_context['communicate_finished_monotonic']=time.monotonic()
+            _diag_streams(_diag_context,'completed-communicate',stdout,stderr,True)
+    finally:
+        deadline=time.monotonic()+2
+        while time.monotonic()<deadline:
+            try:
+                info=os.lstat(home)
+                if getattr(info,'st_file_attributes',0)&0x400 or not os.path.samestat(info,made):break
+            except (OSError,NameError):break
+            shutil.rmtree(home,ignore_errors=True);time.sleep(0.01)
+        _diag_close(_diag_context,home,locals().get('process'),sys.exc_info())
+    if os.path.lexists(home):refuse('unsupported owner temporary directory')
+    if result.returncode not in allowed:
+        refuse('packaged owner refused: '+Path(command[1]).name+'\n'+result.stdout+result.stderr)
+    return result
+
+

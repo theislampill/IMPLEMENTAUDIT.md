@@ -1,0 +1,37 @@
+{
+  "schema": "commission03.hosted-diagnostic-proposal.v1",
+  "frozen_at": "2026-12-08T22:48:16.251771+00:00",
+  "prior_hosted_proposal_sha256": "f89ebfdfeb2ec83cf9e5a30ec457ba4acdb181971a16fe6ab83e5a2a64ffe6b5",
+  "files": [
+    {
+      "path": "PLAN.md",
+      "bytes": 9000,
+      "sha256": "fbccb883c8f9fefdfc0b854d22c34dee351beaf518b924e23cc1767d9816f654"
+    },
+    {
+      "path": "Source-Pins.json",
+      "bytes": 19122,
+      "sha256": "7223ca655b4713715d427d1a8c394cda51b2ca549c587c72e37f2a862cca3c33"
+    },
+    {
+      "path": "diagnose_first_three.py",
+      "bytes": 28295,
+      "sha256": "676e1f8d09f9b16faf24dd844b21dbe0db2f3ca611df6ecc0d250a7df3c73efd"
+    },
+    {
+      "path": "launch.py",
+      "bytes": 10860,
+      "sha256": "ef189c9f2595945c7f19930509ff347e0d3a03fc661340ee70739370fc086635"
+    },
+    {
+      "path": "run-diagnostic-template.txt",
+      "bytes": 8167,
+      "sha256": "0ca7211903e7bc36c0af39a6557f088ffa989e489760ba2246a5069ced36cb58"
+    },
+    {
+      "path": "run-original.txt",
+      "bytes": 2291,
+      "sha256": "26c434a50f2cfd2c42c7a8b2b464efbf0bede308b063eb4ad8744f8db4e04c32"
+    }
+  ]
+}
