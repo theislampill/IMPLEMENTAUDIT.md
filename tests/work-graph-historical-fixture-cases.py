@@ -299,6 +299,10 @@ class ChangedCurrentInputCases(unittest.TestCase):
                     original = path.read_bytes()
                     current = (ROOT / name).read_bytes()
                     self.assertNotEqual(original, current)
+                    refusal = "source|executable|pinned branch"
+                    if len(current) > A.contract_for(profile)["bounds"]["file_bytes"]:
+                        # Size admission precedes identity comparison.
+                        refusal = r"^input file byte bound exceeded$"
                     path.write_bytes(current)
                     session = (fixture.session() if hasattr(fixture, "session") else
                                H.Q.create_finite_leaf_session(fixture.source, fixture.base / "evidence", profile=profile))
@@ -306,7 +310,7 @@ class ChangedCurrentInputCases(unittest.TestCase):
                     with mock.patch.object(session, "_observer", return_value=mock.sentinel.source_only), \
                          mock.patch.dict(scope, {"finite_runtime": mock.Mock(side_effect=AssertionError("runtime reached"))}), \
                          mock.patch.object(session, "_execute", side_effect=AssertionError("dispatch reached")):
-                        with self.subTest(profile=profile, path=name), self.assertRaisesRegex(ValueError, "source|executable|pinned branch"):
+                        with self.subTest(profile=profile, path=name), self.assertRaisesRegex(ValueError, refusal):
                             session.run()
                     self.assertEqual(session.dispatch_count, 0)
                     self.assertEqual(session._issued, {})
