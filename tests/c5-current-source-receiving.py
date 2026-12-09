@@ -10,6 +10,7 @@ prime_omitted_history = _history_reader['prime_omitted_history']
 read_omitted_history = _history_reader['read_omitted_history']
 _commission03_fixture = run_path(str(Path(__file__).with_name('commission03_source_fixture.py')))
 _compatibility_fixture = run_path(str(Path(__file__).with_name('native_compatibility_source_fixture.py')))
+_managed_named_fixture = run_path(str(Path(__file__).with_name('managed_named_source_fixture.py')))
 
 CHECKOUT=Path(__file__).resolve().parents[1]
 ROOT=CHECKOUT
@@ -2091,6 +2092,10 @@ class ComplementaryCurrentReceiving(unittest.TestCase):
 @unittest.skipUnless(os.name=='posix','C5 source custody needs POSIX descriptor/mode controls')
 class NativeCompatibilityCurrentReceiving(unittest.TestCase):
  def setUp(self):
+  retained_temp=tempfile.TemporaryDirectory(prefix='c5-v45-retained-context-')
+  self.addCleanup(retained_temp.cleanup)
+  retained=_managed_named_fixture['materialize'](CHECKOUT,Path(retained_temp.name),'c5')
+  self.enterContext(mock.patch.dict(globals(),ROOT=retained))
   self.temp=tempfile.TemporaryDirectory(prefix='c5-native-compatibility-source-')
   self.addCleanup(self.temp.cleanup)
   parent=Path(self.temp.name)
@@ -2182,7 +2187,115 @@ class NativeCompatibilityCurrentReceiving(unittest.TestCase):
   selected.write_bytes(new);S.hosted_current_owner(self.root).CHECK()
 
 
+@unittest.skipUnless(os.name=='posix','C5 source custody needs POSIX descriptor/mode controls')
+class ManagedNamedCurrentReceiving(unittest.TestCase):
+ def setUp(self):
+  self.temp=tempfile.TemporaryDirectory(prefix='c5-managed-named-source-')
+  self.addCleanup(self.temp.cleanup)
+  parent=Path(self.temp.name)
+  self.root=parent/'current'
+  declared=load(ROOT/LOADER,'managed_named_current_declarations')
+  current=declared._selection(declared.R5_HOSTED_PROFILE,declared.R5_DG18_MANAGED_NAMED_SOURCE_REVISION)
+  prior=declared._selection(declared.R5_HOSTED_PROFILE,declared.R5_DG18_NATIVE_COMPATIBILITY_SOURCE_REVISION)
+  older=declared._selection(declared.R5_HOSTED_PROFILE,declared.R5_DG18_COMPLEMENTARY_SOURCE_REVISION)
+  names={LOADER,'scripts/qualify-work-graph-c5-setup.py',*current[0],*prior[0],*older[0],
+         declared.R5_HOSTED_ACL_NAMESPACE_EXECUTOR_MEMBER,
+         declared.R5_DG18_MANAGED_NAMED_PRIOR_COMPILER_PHYSICAL_HISTORY[COMPILER][0],
+         declared.R5_DG18_NATIVE_COMPATIBILITY_PRIOR_COMPILER_PHYSICAL_HISTORY[COMPILER][0]}
+  for name in sorted(names):
+   source=ROOT/name;target=self.root/name;target.parent.mkdir(parents=True,exist_ok=True)
+   target.write_bytes(source.read_bytes());target.chmod(source.stat().st_mode & 0o777)
+  self.L=load(self.root/LOADER,'managed_named_current_source_owner')
+  self.S=load(self.root/'scripts/qualify-work-graph-c5-setup.py','managed_named_current_held_owner')
+  self.prior_root=_managed_named_fixture['materialize'](CHECKOUT,parent/'prior','c5')
+  self.prior=load(self.prior_root/LOADER,'managed_named_prior_v45_declarations')
+  self.prior_setup=load(self.prior_root/'scripts/qualify-work-graph-c5-setup.py','managed_named_prior_v45_held_owner')
+
+ def test_named_current_selection_preserves_v45_and_its_exact_selectors(self):
+  L=self.L;prior=self.prior
+  revision=L.R5_DG18_MANAGED_NAMED_SOURCE_REVISION
+  self.assertEqual(revision,'R5_HOSTED_UBUNTU24_DG18_MANAGED_NAMED_SOURCE_20261209_V46')
+  self.assertNotIn(revision,{v for n,v in vars(prior).items() if n.endswith('SOURCE_REVISION') and type(v) is str})
+  for name in (n for n in vars(prior) if n.isupper() and n!='ROOT'):
+   self.assertEqual(literal(getattr(L,name)),literal(getattr(prior,name)),name)
+  for name in (n for n in vars(self.prior_setup) if n.endswith('LOADER_PIN')):
+   self.assertEqual(getattr(self.S,name),getattr(self.prior_setup,name),name)
+  old=prior._selection(prior.R5_HOSTED_PROFILE,prior.R5_DG18_NATIVE_COMPATIBILITY_SOURCE_REVISION)
+  self.assertEqual(literal(L._selection(L.R5_HOSTED_PROFILE,L.R5_DG18_NATIVE_COMPATIBILITY_SOURCE_REVISION)),literal(old))
+  current=L._selection(L.R5_HOSTED_PROFILE,revision)
+  self.assertEqual(set(current[0]),set(old[0]))
+  self.assertEqual({name for name in old[0] if old[0][name]!=current[0][name]},{COMPILER})
+  self.assertEqual(current[0][COMPILER],sha((self.root/COMPILER).read_bytes()))
+  self.assertEqual(literal(current[1:]),literal(old[1:]))
+  for member in (current[1],current[3]):
+   self.assertEqual((self.root/member).read_bytes(),(self.prior_root/member).read_bytes(),member)
+   self.assertEqual(sha((self.root/member).read_bytes()),old[0][member],member)
+  base=json.loads((self.root/current[1]).read_bytes())
+  self.assertEqual(base['expected_archive_members'],{'canonical_plugin':76,'standalone_compatibility':73})
+  for name,pin in base['programs'].items():
+   self.assertEqual(sha((ROOT/name).read_bytes()),pin,name)
+  self.assertIn('skills/implementaudit/scripts/canonical_typed_pair.py',base['payload_sources'])
+  for profile in ('foreign',True,L.CURRENT_PROFILE):
+   with self.subTest(profile=profile),self.assertRaisesRegex(ValueError,'fixed R5 hosted source profile'):
+    L._selection(profile,revision)
+  class StringSubclass(str):pass
+  for profile,selected in ((StringSubclass(L.R5_HOSTED_PROFILE),revision),(L.R5_HOSTED_PROFILE,StringSubclass(revision))):
+   with self.assertRaisesRegex(ValueError,'fixed R5 hosted source profile'):L._selection(profile,selected)
+  with self.assertRaisesRegex(ValueError,'Unknown fixed C5'):
+   L._selection(L.R5_HOSTED_PROFILE,'unreviewed-managed-named-successor')
+
+ def test_current_v45_and_v44_compilers_have_distinct_held_receiving(self):
+  L=self.L;S=self.S
+  current_raw=(self.root/COMPILER).read_bytes()
+  self.assertLessEqual(len(current_raw),524288)
+  path,pin=L.R5_DG18_MANAGED_NAMED_PRIOR_COMPILER_PHYSICAL_HISTORY[COMPILER]
+  retained_raw=(self.root/path).read_bytes()
+  self.assertEqual((len(retained_raw),sha(retained_raw)),(262495, 'e6571fee9d11b39930ebdab9dd2e39ee639852cc6c5c541f1b4295d2984d9b05'))
+  self.assertEqual(retained_raw,(self.prior_root/COMPILER).read_bytes())
+  self.assertEqual(pin,sha(retained_raw));self.assertNotEqual(current_raw,retained_raw)
+  older_path,older_pin=L.R5_DG18_NATIVE_COMPATIBILITY_PRIOR_COMPILER_PHYSICAL_HISTORY[COMPILER]
+  older_raw=(self.root/older_path).read_bytes()
+  self.assertEqual((len(older_raw),sha(older_raw)),(262316,'3ade38885a7592a32a494f7a6a85c965e00eb170b485fff48ed987df45cbb7d9'))
+  self.assertEqual(older_pin,sha(older_raw))
+  direct=L._Engine(L.R5_HOSTED_PROFILE,source_revision=L.R5_DG18_MANAGED_NAMED_SOURCE_REVISION).load()
+  current=S.hosted_current_owner(self.root)
+  retained=L._Engine(L.R5_HOSTED_PROFILE,source_revision=L.R5_DG18_NATIVE_COMPATIBILITY_SOURCE_REVISION).load()
+  older=L._Engine(L.R5_HOSTED_PROFILE,source_revision=L.R5_DG18_COMPLEMENTARY_SOURCE_REVISION).load()
+  self.assertEqual(direct.Q.LOADED_COMPILER,current_raw)
+  self.assertEqual(current.Q.LOADED_COMPILER,current_raw)
+  self.assertEqual(retained.Q.LOADED_COMPILER,retained_raw)
+  self.assertEqual(older.Q.LOADED_COMPILER,older_raw)
+  self.assertEqual({name:sha(current.SOURCES[name][0]) for name in L.R5_DG18_MANAGED_NAMED_PINS},dict(L.R5_DG18_MANAGED_NAMED_PINS))
+  raw=(self.root/LOADER).read_bytes()
+  self.assertEqual(S.HOSTED_R5_DG18_MANAGED_NAMED_LOADER_PIN,{'bytes':len(raw),'sha256':sha(raw)})
+  direct.CHECK();current.CHECK();retained.CHECK();older.CHECK()
+
+ def test_adjacent_compilers_and_changed_inherited_selector_refuse(self):
+  L=self.L;S=self.S
+  compiler=self.root/COMPILER;current=compiler.read_bytes()
+  history=self.root/L.R5_DG18_MANAGED_NAMED_PRIOR_COMPILER_PHYSICAL_HISTORY[COMPILER][0]
+  old=history.read_bytes()
+  compiler.write_bytes(old)
+  with self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member: '+COMPILER):S.hosted_current_owner(self.root)
+  compiler.write_bytes(current)
+  history.write_bytes(current)
+  with self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member: '+COMPILER):
+   L._Engine(L.R5_HOSTED_PROFILE,source_revision=L.R5_DG18_NATIVE_COMPATIBILITY_SOURCE_REVISION).load()
+  history.write_bytes(old)
+  older_history=self.root/L.R5_DG18_NATIVE_COMPATIBILITY_PRIOR_COMPILER_PHYSICAL_HISTORY[COMPILER][0]
+  older=older_history.read_bytes();older_history.write_bytes(current)
+  with self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member: '+COMPILER):
+   L._Engine(L.R5_HOSTED_PROFILE,source_revision=L.R5_DG18_COMPLEMENTARY_SOURCE_REVISION).load()
+  older_history.write_bytes(older)
+  selected=self.root/L._selection(L.R5_HOSTED_PROFILE,L.R5_DG18_MANAGED_NAMED_SOURCE_REVISION)[1]
+  held=selected.read_bytes()
+  selected.write_bytes((self.root/L.R5_R0010_RELEASE_IDENTITY_BASE_SELECTION).read_bytes())
+  with self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member: '):S.hosted_current_owner(self.root)
+  selected.write_bytes(held);S.hosted_current_owner(self.root).CHECK()
+
+
 if __name__=='__main__':
+ _managed_named_fixture['prime'](CHECKOUT)
  _compatibility_fixture['prime'](CHECKOUT)
  fixture=load(ROOT/'tests/c5-selected-source-fixture.py','pre_f_selected_fixture')
  # Immutable SSS specimens are fixture inputs, never a shipping fallback.

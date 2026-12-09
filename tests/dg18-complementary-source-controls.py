@@ -70,11 +70,15 @@ def main():
     if not args.historical_only:
         c5._compatibility_fixture["prime"](c5.CHECKOUT)
         composite._compatibility_fixture["prime"](composite.ROOT)
+        c5._managed_named_fixture["prime"](c5.CHECKOUT)
+        composite._managed_named_fixture["prime"](composite.ROOT)
         suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(c5.ComplementaryCurrentReceiving))
         suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(c5.NativeCompatibilityCurrentReceiving))
+        suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(c5.ManagedNamedCurrentReceiving))
         composite_names += [
             'test_complementary_current_tuple_closes_actual_sources_and_preserves_the_union',
             'test_native_compatibility_tuple_closes_actual_sources_and_preserves_all_predecessors',
+            'test_managed_named_tuple_closes_actual_sources_and_preserves_all_predecessors',
             'test_retained_native_dependency_and_new_core_profiles_are_distinct',
             'test_engineered_profiles_select_current_bytes_and_preserve_every_historical_domain',
         ]

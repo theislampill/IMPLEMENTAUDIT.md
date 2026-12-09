@@ -80,6 +80,30 @@ Configuration and managed policy must stay unchanged throughout the bounded oper
 
 ## Authority and retained evidence
 
+### Initial and managed startup
+
+Choose startup naming explicitly; runtime compatibility supplies no naming authority.
+
+| Subject state | Provisioner selection | Grant and currentness |
+|---|---|---|
+| Before a pointer exists | Required `--initial-schema initial-v2` or `named-initial-v2` | Initial guards and their digest; the named form permits the additional naming effect. |
+| Existing managed state | Omit `--managed-schema`, or select `--managed-schema v3` | Unnamed `stage-a.v3`; current managed generation JOIN, receipt and managed preimage. |
+| Existing managed state, explicit naming permission | `--managed-schema named-v3` | `stage-a.named-v3`; the same managed JOIN/preimage checks, with the named effect and no initial-guard field. |
+
+A managed choice before a pointer exists refuses with `STAGE_A_MANAGED_SCHEMA_NOT_APPLICABLE_NO_POINTER`.
+An initial choice on managed state retains `STAGE_A_INITIAL_SCHEMA_NOT_APPLICABLE_POINTER_EXISTS`;
+an unknown managed choice refuses with `STAGE_A_MANAGED_SCHEMA`. Historical unnamed grants keep their
+original fields and effect. Both current managed forms carry exactly the 20 managed grant fields plus
+`native_compatibility`; that record is independent of permission to name the thread.
+
+Named forms use the existing fixed name `DG18 owned startup`, require an empty `thread/name/set` reply,
+the matching notification and the name readback, and create a durable naming effect. The received
+0.175.0 probe found a computed rollout path absent at `thread/start` and one second later, then a
+regular file at the naming reply. First-turn creation is a stub control, not a received real model-turn
+observation. The startup's future-path checks do not replace the physical header/prefix seal required
+by the full route. The selected operation must independently satisfy its actual file, identity,
+authority, quota and retirement prerequisites.
+
 Health-only proves its observed usage, terminal/fence and tool-absence facts, not tool lifecycle, compaction, final export, rotation, payoff or independent acceptance. Maintenance retains its held entitlement and lifecycle/currentness controls. Login, installation and health success grant no additional operation or qualification closure.
 
 Provider selection v3 carries `native_compatibility`; current CLAIM readback is `implementaudit.codex-runtime-release-selection.v1`. Preserve actual version/image observations and producer-creation < selection-time < host-creation ordering. Historical eight-field readbacks/provider meanings remain exact. Never retimestamp old evidence for a new producer or use historical fallback for an unknown current route.

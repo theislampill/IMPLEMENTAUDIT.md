@@ -371,6 +371,8 @@ class TransactionControls(unittest.TestCase):
         spec.loader.exec_module(self.owner)
         self.addCleanup(sys.modules.pop, spec.name, None)
         self.projection = FixtureProjection(self.fixture)
+        # Keep authority-ref observation real before replacing the projection loader.
+        self.projection.read_posix_ref_population = self.owner.projection_helper().read_posix_ref_population
         self.patch = mock.patch.object(self.owner, "projection_helper", return_value=self.projection, create=True)
         self.patch.start()
         self.addCleanup(self.patch.stop)

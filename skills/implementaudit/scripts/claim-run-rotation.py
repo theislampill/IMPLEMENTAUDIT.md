@@ -106,12 +106,12 @@ def _windows_custody():
         opened = os.fstat(stream.fileno())
         if _claim_load_cross_api_identity_v1(opened) != _claim_load_cross_api_identity_v1(before):
             raise ImportError("canonical custody substrate source identity mismatch")
-        raw = stream.read(40298)
+        raw = stream.read(43866)
         after = os.fstat(stream.fileno())
     current = os.lstat(path)
     if (not _claim_load_capture_unchanged_v1(before, opened, after, current)
-            or len(raw) != 40297
-            or hashlib.sha256(raw).hexdigest() != 'd79a56bfaa5feccae916e1c4c061e5f379f222ff09acf81be3c52497ac4babe3'):
+            or len(raw) != 43865
+            or hashlib.sha256(raw).hexdigest() != '31df67211e0f0239093fc82473cfffe0cf43dae19971ab7c0171795aa01838e6'):
         raise ImportError("canonical custody substrate source identity mismatch")
     module_name = "_canonical_custody_" + hashlib.sha256(raw).hexdigest()
     if module_name in sys.modules:
@@ -148,8 +148,8 @@ POINTER_KEYS = {"schema", "controller", "claim_id", "run_root_identity",
                 "projection_schema", "state_sha256", "roadmap_sha256",
                 "protected_manifest_sha256", "archive_manifest_sha256", "exact_next_action"}
 MAX_BYTES = 64 * 1024 * 1024
-_PROJECTION_MODULE_BYTES = 179259
-_PROJECTION_MODULE_SHA256 = '34a665ceaa3984b19946caaafae82eda67987eb6f75c69d0ad093f3da300105d'
+_PROJECTION_MODULE_BYTES = 191703
+_PROJECTION_MODULE_SHA256 = '2c83147afe58c274df9081534c2e9df92a48487013f73eabdd6663e420a95aa0'
 _TYPED_PAIR_MODULE_BYTES = 66727
 _TYPED_PAIR_MODULE_SHA256 = '830d73c900c77accf678551921ab8503746a72e83734e81ff95ecb61a1baccdd'
 
@@ -631,6 +631,8 @@ def read_refs(repo, refs):
             observed = _current_join_ref_census_v1(repo, authority_names)
         else:
             observed = _CUSTODY.current_refs(repo, authority_names)
+            if observed is NotImplemented and os.name == 'posix':
+                observed = projection_helper().read_posix_ref_population(repo, authority_names)
     except OSError as exc:
         raise CustodyError(str(exc)) from exc
     if observed is NotImplemented:
@@ -744,7 +746,8 @@ def projection_helper():
     module = sys.modules[name]
     for name in ("prepare_canonical_draft", "prepare_native_resume_draft",
                  "finalize_canonical_projection", "read_canonical_generation",
-                 "verify_canonical_archive", "archive_retention_guards"):
+                 "verify_canonical_archive", "archive_retention_guards",
+                 "read_posix_ref_population"):
         if not callable(getattr(module, name, None)):
             raise RotationError("projection helper interface is incomplete")
     return module
@@ -784,7 +787,7 @@ def _exec_typed_module(key, path, code):
     return module
 
 
-_TYPED_COMPILER_PATH = "skills/implementaudit/scripts/compile-work-graph.py"
+_TYPED_COMPILER_PATH = "skills/implementaudit/scripts/compile-work-graph.py"  # source repo identity
 _TYPED_COMPILER_SCHEMA = "implementaudit.typed-compiler-source.v1"
 # Historical source-v1 and admission-v2 keep their sealed allocation.
 _TYPED_COMPILER_LIMIT = 262144
@@ -795,8 +798,8 @@ _TYPED_ADMISSION_LIMITS = {
 }
 _TYPED_PROVISIONER_PATH = 'scripts/native-entry-provision.py'
 # Independent pre-start owner. It contains no static CLAIM/compiler identity.
-_TYPED_PROVISIONER_TEMPLATE_BYTES = 47467
-_TYPED_PROVISIONER_TEMPLATE_SHA256 = '5be5415a7916e70003f038b4f69cf0d6ef3ef97c84833f9b22188d4454b802a0'
+_TYPED_PROVISIONER_TEMPLATE_BYTES = 60764
+_TYPED_PROVISIONER_TEMPLATE_SHA256 = '1ac6ac7dea8249706efbc646ab879a5f1b1d86c28b32825367889ea46d27020f'
 
 
 def _typed_blob_oid(raw):

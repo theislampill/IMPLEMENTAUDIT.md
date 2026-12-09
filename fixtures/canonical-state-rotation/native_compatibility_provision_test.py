@@ -179,7 +179,7 @@ class ProvisionCompatibilityControls(unittest.TestCase):
                      operation='fixture-op', expires_at_ms=2 ** 62, maximum_seconds=600,
                      model='fixture-model', model_provider='fixture-provider',
                      initialize_json='{"clientInfo":{"name":"fixture"},"capabilities":{"experimentalApi":true}}',
-                     initial_schema=None, out=str(self.root / 'template.json'), execute=False)
+                     initial_schema=None, managed_schema=None, out=str(self.root / 'template.json'), execute=False)
         value.update(changes)
         return types.SimpleNamespace(**value)
 
@@ -341,6 +341,107 @@ class ProvisionCompatibilityControls(unittest.TestCase):
             with self.subTest(choice=choice):
                 with self.assertRaisesRegex(self.provision.ProvisionRefusal, 'STAGE_A_INITIAL_SCHEMA'):
                     self.provision.command_stage_a_template(self.options(initial_schema=choice))
+
+    def test_named_managed_template_binds_and_selects_without_initial_guards(self):
+        with mock.patch.object(self.claim, 'resolve_pre_pointer_guards',
+                               side_effect=AssertionError('managed route used initial guards')) as initial, \
+             mock.patch.object(self.claim, 'require_current_generation_join_v1',
+                               wraps=self.claim.require_current_generation_join_v1) as joined, \
+             mock.patch.object(self.claim, 'managed', wraps=self.claim.managed) as managed:
+            result = self.provision.command_stage_a_template(self.options(managed_schema='named-v3', execute=True))
+        template = json.loads(Path(result['template_path']).read_bytes())
+        self.assertEqual(template['schema'], 'implementaudit.or-owned-stdio-stage-a.named-v3')
+        self.assertEqual(template['effect'], 'ONE_NAMED_OR_STARTUP_WITHOUT_MODEL_OR_ROTATION')
+        self.assertEqual(len(template), 21)
+        self.assertNotIn('initial_guard_sha256', template)
+        self.assertEqual(template['expected_old'], self.authorities)
+        self.assertEqual(template['receipt_token'], 'refs/fixture/join@' + 'f' * 40)
+        self.assertEqual(template['native_compatibility'], self.record)
+        joined.assert_called_once_with(self.context)
+        managed.assert_called_once_with(self.context)
+        initial.assert_not_called()
+        identity = self.root / 'driver-identity.json'
+        identity.write_bytes(self.provision.canonical({'driver_process': self.identity, 'operation': 'fixture-op'}))
+        output = self.root / 'bound-named-grant.json'
+        bound = self.provision.command_stage_a_bind(self.options(template=result['template_path'],
+            driver_identity=str(identity), out=str(output), execute=True))
+        self.assertEqual(bound['changed_fields'], ['runner_process'])
+        grant = json.loads(output.read_bytes())
+        self.assertEqual({k: v for k, v in grant.items() if k != 'runner_process'},
+                         {k: v for k, v in template.items() if k != 'runner_process'})
+        self.assertEqual(self.select(grant, execute=True)['status'], 'STAGE_A_GRANT_SELECTED')
+
+    def test_unnamed_managed_default_and_explicit_v3_preserve_join(self):
+        for choice in (None, 'v3'):
+            with self.subTest(choice=choice), \
+                 mock.patch.object(self.claim, 'resolve_pre_pointer_guards',
+                                   side_effect=AssertionError('managed route used initial guards')), \
+                 mock.patch.object(self.claim, 'require_current_generation_join_v1',
+                                   wraps=self.claim.require_current_generation_join_v1) as joined:
+                template = self.provision.command_stage_a_template(self.options(managed_schema=choice))['template']
+                self.assertEqual(template['schema'], 'implementaudit.or-owned-stdio-stage-a.v3')
+                self.assertEqual(template['effect'], 'ONE_OR_STARTUP_WITHOUT_MODEL_OR_ROTATION')
+                self.assertNotIn('initial_guard_sha256', template)
+                self.assertEqual(len(template), 21)
+                joined.assert_called_once_with(self.context)
+
+    def test_managed_choice_refuses_before_pointer_even_with_initial_choice(self):
+        self.authorities.update(pointer=None, marker=None)
+        for managed in ('v3', 'named-v3'):
+            for initial in (None, 'initial-v2', 'named-initial-v2'):
+                with self.subTest(managed=managed, initial=initial):
+                    output = self.root / ('pre-pointer-' + managed + '-' + str(initial) + '.json')
+                    with self.assertRaisesRegex(self.provision.ProvisionRefusal,
+                                               '^STAGE_A_MANAGED_SCHEMA_NOT_APPLICABLE_NO_POINTER$'):
+                        self.provision.command_stage_a_template(self.options(
+                            managed_schema=managed, initial_schema=initial, out=str(output), execute=True))
+                    self.assertFalse(output.exists())
+
+    def test_initial_choice_still_refuses_on_managed_state(self):
+        for managed in (None, 'v3', 'named-v3'):
+            for initial in ('initial-v2', 'named-initial-v2'):
+                with self.subTest(managed=managed, initial=initial):
+                    with self.assertRaisesRegex(self.provision.ProvisionRefusal,
+                                               '^STAGE_A_INITIAL_SCHEMA_NOT_APPLICABLE_POINTER_EXISTS$'):
+                        self.provision.command_stage_a_template(self.options(
+                            managed_schema=managed, initial_schema=initial, execute=True))
+                    self.assertFalse((self.root / 'template.json').exists())
+
+    def test_unknown_managed_choice_is_a_structured_refusal(self):
+        for index, choice in enumerate(('', 'v2', 'named', 'initial-v2', 'named-initial-v2',
+                                        'implementaudit.or-owned-stdio-stage-a.named-v3')):
+            with self.subTest(choice=choice):
+                output = self.root / ('invalid-managed-' + str(index) + '.json')
+                with self.assertRaisesRegex(self.provision.ProvisionRefusal, '^STAGE_A_MANAGED_SCHEMA$'):
+                    self.provision.command_stage_a_template(self.options(
+                        managed_schema=choice, out=str(output), execute=True))
+                self.assertFalse(output.exists())
+
+    def test_named_managed_effect_and_field_mismatches_refuse_before_selection(self):
+        template = self.provision.command_stage_a_template(self.options(managed_schema='named-v3'))['template']
+        grant = dict(template, runner_process=self.identity)
+        self.assertEqual(self.select(grant)['status'], 'DRY_RUN_NO_WRITES')
+        for changed in (dict(grant, effect='ONE_OR_STARTUP_WITHOUT_MODEL_OR_ROTATION'),
+                        dict(grant, schema='implementaudit.or-owned-stdio-stage-a.v3'),
+                        dict(grant, initial_guard_sha256='a' * 64),
+                        {k: v for k, v in grant.items() if k != 'native_compatibility'},
+                        dict(grant, unexpected=True)):
+            with self.subTest(schema=changed['schema'], keys=sorted(changed)):
+                with self.assertRaisesRegex(self.provision.ProvisionRefusal, '^STAGE_A_GRANT_SCOPE$'):
+                    self.select(changed, execute=True)
+                self.assertEqual((self.producer / self.provision.RUNNER_NAME).read_bytes(),
+                                 self.rows[self.provision.RUNNER_NAME]['raw'])
+
+    def test_cli_exposes_managed_schema_without_enabling_execution(self):
+        with mock.patch.object(self.provision, 'command_stage_a_template',
+                               return_value={'status': 'FIXTURE_ARGUMENT_RECEIVING'}) as command, \
+             contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(self.provision.main(['stage-a-template', '--target', str(self.target),
+                '--producer-root', str(self.producer), '--managed-schema', 'named-v3']), 0)
+        options = command.call_args.args[0]
+        self.assertEqual(options.managed_schema, 'named-v3')
+        self.assertIsNone(options.initial_schema)
+        self.assertFalse(options.execute)
 
     def test_legacy_grants_retain_exact_original_field_sets(self):
         legacy = ('implementaudit.or-owned-stdio-stage-a.v2',

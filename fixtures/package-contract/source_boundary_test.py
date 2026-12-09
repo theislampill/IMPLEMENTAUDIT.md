@@ -252,38 +252,45 @@ class SourceBoundaryCases(unittest.TestCase):
         output.mkdir()
         identity = self.fixture_identity()
         result = {}
+        prepared = {}
         for role, original in healthy.items():
             with zipfile.ZipFile(original) as archive:
                 inventory = json.loads(archive.read("IMPLEMENTAUDIT_INVENTORY.json"))
-                entries = [(info, archive.read(info.filename)) for info in archive.infolist()
+                entries = [(info.filename, archive.read(info.filename),
+                            stat.S_IMODE(info.external_attr >> 16)) for info in archive.infolist()
                            if info.filename != "IMPLEMENTAUDIT_INVENTORY.json"]
             if metadata_bytes:
                 replacements = dict(metadata_bytes)
                 replacements["IMPLEMENTAUDIT_PACKAGE.json"] = replacements.pop(METADATA[0])
-                entries = [(info, replacements.get(info.filename, data)) for info, data in entries]
+                entries = [(name, replacements.get(name, data), mode) for name, data, mode in entries]
             inventory["source"] = identity
             inventory["members"] = [
-                {"path": info.filename, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
-                for info, data in entries
+                {"path": name, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+                for name, data, _mode in entries
             ]
             asset = output / original.name
-            inventory_info = zipfile.ZipInfo("IMPLEMENTAUDIT_INVENTORY.json", (1980, 1, 1, 0, 0, 0))
-            inventory_info.create_system = 3
-            inventory_info.external_attr = (stat.S_IFREG | 0o644) << 16
-            inventory_info.compress_type = zipfile.ZIP_DEFLATED
-            entries.append((inventory_info, (json.dumps(inventory, indent=2, sort_keys=True) + "\n").encode()))
-            with zipfile.ZipFile(asset, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
-                for info, data in sorted(entries, key=lambda row: row[0].filename):
-                    archive.writestr(info, data, compresslevel=9)
-            with zipfile.ZipFile(asset) as archive:
-                observed = json.loads(archive.read("IMPLEMENTAUDIT_INVENTORY.json"))
-                self.assertEqual(observed["source"], self.fixture_identity())
-                self.assertEqual(observed["members"], [
-                    {"path": name, "bytes": len(archive.read(name)),
-                     "sha256": hashlib.sha256(archive.read(name)).hexdigest()}
-                    for name in archive.namelist() if name != "IMPLEMENTAUDIT_INVENTORY.json"
-                ])
+            entries.append(("IMPLEMENTAUDIT_INVENTORY.json",
+                            (json.dumps(inventory, indent=2, sort_keys=True) + "\n").encode(), 0o644))
+            prepared[role] = entries
             result[role] = asset
+
+        # Only transport uses the real writer here: no source admission,
+        # payload derivation or inventory constructor runs after mutation.
+        compressor = self.owner._BuildLocalZopfli(self.owner.require_zopfli())
+        try:
+            for role, asset in result.items():
+                self.owner.write_archive(asset, prepared[role], compressor)
+                self.owner.enforce_budget_size(self.contract, role, asset.stat().st_size)
+                with zipfile.ZipFile(asset) as archive:
+                    observed = json.loads(archive.read("IMPLEMENTAUDIT_INVENTORY.json"))
+                    self.assertEqual(observed["source"], self.fixture_identity())
+                    self.assertEqual(observed["members"], [
+                        {"path": name, "bytes": len(archive.read(name)),
+                         "sha256": hashlib.sha256(archive.read(name)).hexdigest()}
+                        for name in archive.namelist() if name != "IMPLEMENTAUDIT_INVENTORY.json"
+                    ])
+        finally:
+            compressor.clear()
         return result
 
     def assert_metadata_refusal(self, result, relative, reason):

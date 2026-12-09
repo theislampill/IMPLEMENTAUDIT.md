@@ -1975,3 +1975,29 @@ limitations remain historical evidence. The maintained operator procedure is
   controller, auth, provider, original C5 or JOIN authority. Existing source
   allocations and package revision 7 cap/reserve remain unchanged. The final
   native handback and single generated closure must be frozen together.
+
+
+## DG18-MANAGED-NAMED-FINAL-INTEGRATION-CLOSURE
+
+- The additive `dg18-managed-named-final-integration-v1` CORE8 profile binds the received
+  root custody, HOT, RCS, unselected provisioner, CLAIM and held shell.
+  Its transport, evidence and distinct route-peer compiler remain exact
+  source domains; prior profiles and physical history are retained.
+- START's initial reader capture and the stop/JOIN host-binding seals
+  bind their actual final root sources. The managed named-v3 interface
+  supplies no authority to execute a model turn or rotation.
+- This composed successor implements `--managed-schema v3|named-v3`.
+  Its current unselected provisioner is 60764 bytes /
+  SHA256 `1ac6ac7dea8249706efbc646ab879a5f1b1d86c28b32825367889ea46d27020f`.
+  Named-v3 retains 21 fields and managed JOIN/preimage currentness without
+  an initial guard. Earlier pending-counterpart and e5a6b6b9 provisioner
+  prose is retained native-delivery history, superseded only for current
+  provisioner availability and identity. No real-host or operation
+  qualification is claimed by this source composition.
+- C5 V46 (`R5_HOSTED_UBUNTU24_DG18_MANAGED_NAMED_SOURCE_20261209_V46`)
+  inherits the exact V45 selectors, provider and origins, changing only
+  the current compiler pin. V45 retains its exact 77dd1286 compiler
+  through an explicit digest-conditioned physical history mapping.
+- Source receiving is preparation evidence only. It is not native,
+  package-build, host, quota, release or whole-commission qualification.
+  Existing compiler, BSO and fixed reader allocations remain unchanged.

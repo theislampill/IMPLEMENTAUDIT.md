@@ -24,6 +24,9 @@ unless --execute is given. It only:
                 pointer exists it also requires --initial-schema initial-v2 |
                 named-initial-v2 (no default; see its --help for the extra wire
                 assumptions and durable thread name of named-initial-v2).
+                With a managed pointer, --managed-schema v3 | named-v3 selects
+                unnamed or explicitly named startup; omission preserves v3.
+                A managed choice before a pointer exists is refused.
                 --installation-receipt receives the actual vendor installation
                 and generates a minimal runtime selection, never a qualification;
                 --compatibility-record alternatively supplies that exact v2
@@ -81,6 +84,7 @@ STAGE_A_SCHEMAS = {
     'implementaudit.or-owned-stdio-stage-a.initial-v1': 'ONE_OR_STARTUP_WITHOUT_MODEL_OR_ROTATION',
     'implementaudit.or-owned-stdio-stage-a.named-initial-v1': 'ONE_NAMED_OR_STARTUP_WITHOUT_MODEL_OR_ROTATION',
     'implementaudit.or-owned-stdio-stage-a.v3': 'ONE_OR_STARTUP_WITHOUT_MODEL_OR_ROTATION',
+    'implementaudit.or-owned-stdio-stage-a.named-v3': 'ONE_NAMED_OR_STARTUP_WITHOUT_MODEL_OR_ROTATION',
     'implementaudit.or-owned-stdio-stage-a.initial-v2': 'ONE_OR_STARTUP_WITHOUT_MODEL_OR_ROTATION',
     'implementaudit.or-owned-stdio-stage-a.named-initial-v2': 'ONE_NAMED_OR_STARTUP_WITHOUT_MODEL_OR_ROTATION',
 }
@@ -88,12 +92,16 @@ MAX_STAGE_A_SECONDS = 600  # The launcher's own bound; never enlarged here.
 INITIAL_STAGE_A = 'implementaudit.or-owned-stdio-stage-a.initial-v2'
 NAMED_INITIAL_STAGE_A = 'implementaudit.or-owned-stdio-stage-a.named-initial-v2'
 POINTER_STAGE_A = 'implementaudit.or-owned-stdio-stage-a.v3'
-CURRENT_STAGE_A_SCHEMAS = frozenset((INITIAL_STAGE_A, NAMED_INITIAL_STAGE_A, POINTER_STAGE_A))
-POINTER_STAGE_A_SCHEMAS = frozenset(('implementaudit.or-owned-stdio-stage-a.v2', POINTER_STAGE_A))
+NAMED_POINTER_STAGE_A = 'implementaudit.or-owned-stdio-stage-a.named-v3'
+CURRENT_STAGE_A_SCHEMAS = frozenset((INITIAL_STAGE_A, NAMED_INITIAL_STAGE_A, POINTER_STAGE_A,
+                                   NAMED_POINTER_STAGE_A))
+POINTER_STAGE_A_SCHEMAS = frozenset(('implementaudit.or-owned-stdio-stage-a.v2', POINTER_STAGE_A,
+                                   NAMED_POINTER_STAGE_A))
 # Historical records retain their field sets. New templates use the successor forms and an explicit
 # runtime selection. Before a pointer exists there is still NO default: the named form adds wire
 # assumptions and a durable host-side name (review 5 n-D).
 INITIAL_SCHEMA_CHOICES = {'named-initial-v2': NAMED_INITIAL_STAGE_A, 'initial-v2': INITIAL_STAGE_A}
+MANAGED_SCHEMA_CHOICES = {'v3': POINTER_STAGE_A, 'named-v3': NAMED_POINTER_STAGE_A}
 MAX_COMPATIBILITY_BYTES = 32768  # Canonical ASCII record, excluding any trailing LF.
 MAX_INSTALLATION_RECEIPT_BYTES = 64 * 1024
 # Owner-decided grant fields: required inputs, never defaulted or derived (spec A.1).
@@ -735,21 +743,31 @@ def stage_a_initial_schema_v1(choice):
     return INITIAL_SCHEMA_CHOICES[choice]
 
 
-def stage_a_schema_for_state_v1(observed, initial_schema):
-    """Pre-pointer subject: the operator's explicit choice is required. Pointer or marker present: v3,
-    and an explicit pre-pointer choice is refused rather than silently ignored."""
+def stage_a_managed_schema_v1(choice):
+    """The explicit managed startup effect; omission retains the unnamed v3 default."""
+    if choice is None:
+        return None
+    require(choice in MANAGED_SCHEMA_CHOICES, 'STAGE_A_MANAGED_SCHEMA')
+    return MANAGED_SCHEMA_CHOICES[choice]
+
+
+def stage_a_schema_for_state_v1(observed, initial_schema, managed_schema=None):
+    """Select initial versus managed currentness separately from explicit naming permission."""
     require(initial_schema in (None, INITIAL_STAGE_A, NAMED_INITIAL_STAGE_A), 'STAGE_A_INITIAL_SCHEMA')
+    require(managed_schema in (None, POINTER_STAGE_A, NAMED_POINTER_STAGE_A), 'STAGE_A_MANAGED_SCHEMA')
     if observed['pointer'] is None and observed['marker'] is None:
+        require(managed_schema is None, 'STAGE_A_MANAGED_SCHEMA_NOT_APPLICABLE_NO_POINTER')
         require(initial_schema is not None, 'STAGE_A_INITIAL_SCHEMA_REQUIRED')
         return initial_schema
     require(initial_schema is None, 'STAGE_A_INITIAL_SCHEMA_NOT_APPLICABLE_POINTER_EXISTS')
-    return POINTER_STAGE_A
+    return POINTER_STAGE_A if managed_schema is None else managed_schema
 
 
 def stage_a_environment_facts_v1(target, root, controller, binary, claim, *, initial_schema=None,
-                               codex_home=None):
+                               managed_schema=None, codex_home=None):
     """Every grant fact from its existing owner or file; the schema follows the subject's state."""
     require(initial_schema in (None, INITIAL_STAGE_A, NAMED_INITIAL_STAGE_A), 'STAGE_A_INITIAL_SCHEMA')
+    require(managed_schema in (None, POINTER_STAGE_A, NAMED_POINTER_STAGE_A), 'STAGE_A_MANAGED_SCHEMA')
     rows = manifest_rows()
     runner_raw = read_regular(root / RUNNER_NAME, 128 * 1024)
     template = normalized(runner_raw, 'OR_STAGE_A_GRANT_PIN')[1]
@@ -786,8 +804,8 @@ def stage_a_environment_facts_v1(target, root, controller, binary, claim, *, ini
              'producer_pins': pins, 'runner_template': descriptor(template), 'cwd': str(target)}
     observed = claim.authorities(context)
     require(observed['controller'] == context['controller_oid'], 'CONTROLLER_CUSTODY_CHANGED')
-    schema = stage_a_schema_for_state_v1(observed, initial_schema)
-    if schema != POINTER_STAGE_A:
+    schema = stage_a_schema_for_state_v1(observed, initial_schema, managed_schema)
+    if schema not in POINTER_STAGE_A_SCHEMAS:
         snapshot = claim.resolve_pre_pointer_guards(context)  # Validation-only read (claim:5124).
         before = snapshot['predecessor']
         facts.update(schema=schema, expected_old=observed,
@@ -835,6 +853,7 @@ def command_stage_a_template(options):
     import time
     decisions, initialize = stage_a_owner_decisions_v1(options, now_ms=time.time_ns() // 1_000_000)  # FIRST.
     initial_schema = stage_a_initial_schema_v1(getattr(options, 'initial_schema', None))
+    managed_schema = stage_a_managed_schema_v1(getattr(options, 'managed_schema', None))
     installation, compatibility = stage_a_compatibility_input_v2(options)
     out = _output_path(options.out, 'TEMPLATE_OUTPUT_ABSENT')
     target = target_root(options.target)
@@ -843,7 +862,8 @@ def command_stage_a_template(options):
     claim_path, claim_raw = target_claim(target)
     claim = load_from_bytes('_provision_template_claim', claim_path, claim_raw)
     facts = stage_a_environment_facts_v1(target, root, options.controller, options.binary, claim,
-                                         initial_schema=initial_schema, codex_home=getattr(options, 'codex_home', None))
+                                         initial_schema=initial_schema, managed_schema=managed_schema,
+                                         codex_home=getattr(options, 'codex_home', None))
     if installation is not None:
         compatibility = generate_stage_a_compatibility_v2(root, facts['binary'], installation, claim)
     else:
@@ -1003,9 +1023,15 @@ def main(argv=None):
                 'required when no pointer exists: initial-v2 | named-initial-v2. initial-v2 needs only the '
                 'thread/start and thread/read wire shapes. named-initial-v2 additionally sends thread/name/set and '
                 'requires an empty {} reply, a thread/name/updated notification with exactly {threadId, threadName}, '
-                'and a thread/read readback of the name; these are wire assumptions not yet observed on a real '
-                'host, and a mismatch fails the run after the one-shot receipt is spent. It also writes the '
+                'and a thread/read readback of the name. The operation checks these wire requirements; '
+                'a mismatch fails the run after the one-shot receipt is spent. It also writes the '
                 "durable thread name 'DG18 owned startup' into the operator profile's Codex state."))
+            command.add_argument('--managed-schema', help=(
+                'with a managed pointer: v3 | named-v3; omission preserves unnamed v3. Refused before a pointer '
+                'exists. Both forms require the current managed generation JOIN and unchanged managed preimage. '
+                'named-v3 explicitly adds thread/name/set, its empty reply, matching notification and name '
+                "readback, and the durable thread name 'DG18 owned startup'. This naming permission is separate "
+                'from compatibility and grants no model turn or rotation.'))
             command.add_argument('--out')
         if name == 'stage-a-bind':
             command.add_argument('--template')

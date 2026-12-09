@@ -16,6 +16,8 @@ import hashlib
 import os
 from pathlib import Path, PureWindowsPath
 import re
+import select
+import signal
 import stat
 import subprocess
 import sys
@@ -535,6 +537,90 @@ def peak_process_memory():
 _GIT_SCOPE = contextvars.ContextVar('canonical_git_read_scope', default=None)
 
 
+def _wait_owned_git_process(process, timeout):
+    """Bounded Linux exit readiness; Popen alone collects this private child.
+
+    The fast path requires default Python-managed SIGCHLD and no foreign
+    sigaction/SA_NOCLDWAIT or raw reaper. getsignal does not inspect native flags.
+    Popen's lock protects cooperating collectors until the pidfd is acquired;
+    no lock is held while waiting for readiness or asking Popen for the status.
+    """
+    if not sys.platform.startswith('linux'):
+        return process.wait(timeout=timeout)
+    deadline = time.monotonic() + timeout
+
+    def remaining():
+        return max(0.0, deadline - time.monotonic())
+
+    def default_sigchld():
+        try:
+            return signal.getsignal(signal.SIGCHLD) == signal.SIG_DFL
+        except (AttributeError, OSError, ValueError):
+            return False
+
+    opener = getattr(os, 'pidfd_open', None)
+    poll_factory = getattr(select, 'poll', None)
+    lock = getattr(process, '_waitpid_lock', None)
+    if (not callable(opener) or not callable(poll_factory) or lock is None
+            or not hasattr(process, '_sigint_wait_secs') or not default_sigchld()):
+        return process.wait(timeout=remaining())
+    descriptor = None
+    failure = None
+    try:
+        try:
+            if lock.acquire(False):
+                try:
+                    if process.returncode is None and default_sigchld():
+                        descriptor = opener(process.pid, 0)
+                finally:
+                    lock.release()
+            if descriptor is not None and default_sigchld():
+                poller = poll_factory()
+                poller.register(descriptor, select.POLLIN)
+                while True:
+                    left = remaining()
+                    # Hand the final sub-millisecond budget to the original
+                    # waiter rather than rounding the readiness budget up.
+                    if left < 0.001:
+                        break
+                    try:
+                        events = poller.poll(int(left * 1000))
+                    except InterruptedError:
+                        continue
+                    if not events:
+                        continue
+                    if (len(events) != 1 or events[0][0] != descriptor
+                            or not events[0][1] & (select.POLLIN | select.POLLHUP)
+                            or events[0][1] & ~(select.POLLIN | select.POLLHUP)):
+                        raise OSError('owned Git exit readiness was unavailable')
+                    break
+        except OSError:
+            pass  # Unsupported/failed readiness retains the bounded waiter.
+        except KeyboardInterrupt:
+            # Preserve Popen.wait's bounded first-interrupt grace, consuming
+            # this same deadline. Do not catch interruption of the final wait:
+            # that original public method already implements its own grace.
+            grace = min(process._sigint_wait_secs, remaining())
+            process._sigint_wait_secs = 0
+            try:
+                process.wait(timeout=grace)
+            except subprocess.TimeoutExpired:
+                pass
+            raise
+        return process.wait(timeout=remaining())
+    except BaseException as exc:
+        failure = exc
+        raise
+    finally:
+        if descriptor is not None:
+            try:
+                os.close(descriptor)
+            except OSError as exc:
+                if failure is not None:
+                    raise failure from exc
+                raise
+
+
 class GitReadScope:
     """One operation's custody with a fresh Git process per object lookup.
 
@@ -805,10 +891,10 @@ class GitReadScope:
                         if not process.stdin.closed:
                             raise
                 try:
-                    process.wait(timeout=5)
+                    _wait_owned_git_process(process, 5)
                 except subprocess.TimeoutExpired:
                     process.kill()
-                    process.wait(timeout=5)
+                    _wait_owned_git_process(process, 5)
                 if self.worker is not None:
                     self.worker.join(5)
                     if self.worker.is_alive():

@@ -28,14 +28,14 @@ def _windows_custody():
         raise ImportError("canonical custody substrate is aliased or nonregular")
     with open(path, "rb") as stream:
         opened = os.fstat(stream.fileno())
-        raw = stream.read(40298)
+        raw = stream.read(43866)
         after = os.fstat(stream.fileno())
     if ((before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns)
             != (opened.st_dev, opened.st_ino, opened.st_size, opened.st_mtime_ns)
             or (opened.st_dev, opened.st_ino, opened.st_size, opened.st_mtime_ns)
             != (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns)
-            or len(raw) != 40297
-            or hashlib.sha256(raw).hexdigest() != 'd79a56bfaa5feccae916e1c4c061e5f379f222ff09acf81be3c52497ac4babe3'):
+            or len(raw) != 43865
+            or hashlib.sha256(raw).hexdigest() != '31df67211e0f0239093fc82473cfffe0cf43dae19971ab7c0171795aa01838e6'):
         raise ImportError("canonical custody substrate source identity mismatch")
     module_name = "_canonical_custody_" + hashlib.sha256(raw).hexdigest()
     if module_name in sys.modules:
@@ -53,8 +53,8 @@ _WINDOWS = _CUSTODY if os.name == "nt" else None
 
 sys.dont_write_bytecode = True
 OWNER = Path(__file__).resolve().with_name("claim-run.sh")
-_HOT_PROJECTION_MODULE_BYTES = 144697
-_HOT_PROJECTION_MODULE_SHA256 = '0eca9d1d9e857c2a564fb49c5ed03788e624abb2fbdad19e28246c6e8c2c1b86'
+_HOT_PROJECTION_MODULE_BYTES = 144711
+_HOT_PROJECTION_MODULE_SHA256 = '5e9835369f9f5ea45557654771c85bdd220616cae0ee0caf1f2db84f775e5a16'
 
 
 class ReaderError(ValueError):

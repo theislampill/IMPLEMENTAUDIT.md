@@ -799,7 +799,7 @@ def _expand_archive_group_v1(group: Mapping[str, object], archived_preimage: Map
     Pure: the caller must have verified the archive and supply its parsed source
     preimage. Direct population only; earlier archives are never reimported.
     Semantics are frozen for typed-archive-group.v1 by the committed golden
-    fixtures/canonical-state-rotation/v3/expand-golden.json; changing any row
+    fixtures/canonical-state-rotation/v3/expand-golden.json (source repo); changing any row
     requires a new group schema version, never a silent reader change.
     """
     controller = archived_preimage["payload"]["STATE"]["identity"]["value"]["controller_id"]

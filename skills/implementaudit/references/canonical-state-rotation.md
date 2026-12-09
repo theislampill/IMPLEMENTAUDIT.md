@@ -188,7 +188,7 @@ stays grouped (ordinary, native resume and C02). An unknown profile, a present
 null archive flag or an explicit downgrade refuses; the explicit downgrade
 check also precedes the cheap no-trigger return. Expansion is private and machine-only. It runs
 after complete scoped archive verification and equals the incumbent pointers
-field for field (frozen by `fixtures/canonical-state-rotation/v3/expand-golden.json`).
+field for field (frozen by the source repo `fixtures/canonical-state-rotation/v3/expand-golden.json`).
 Retrieval uses `resolve_typed_archive_group_member_v1`. A v2 pointer cannot address
 a flagged archive. v3 may retain earlier unflagged v2 pointers verbatim; old v2
 archives and readers are unchanged.

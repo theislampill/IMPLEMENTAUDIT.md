@@ -30,6 +30,22 @@ COMPLEMENTARY_PROFILE = "dg18-complementary-adopted-v1"
 NATIVE_COMPATIBILITY_PROFILE = "dg18-native-compatibility-v1"
 _compatibility_fixture = run_path(str(Path(__file__).with_name("native_compatibility_source_fixture.py")))
 
+MANAGED_NAMED_PROFILE = 'dg18-managed-named-final-integration-v1'
+_managed_named_fixture = run_path(str(Path(__file__).with_name("managed_named_source_fixture.py")))
+
+
+def retained_native_compatibility_subject(method):
+    """Keep original V45 assertions on their exact original 77 context."""
+    from functools import wraps
+    @wraps(method)
+    def retained(self):
+        checkout = ROOT
+        with tempfile.TemporaryDirectory(prefix="native-compatibility-retained-source-") as directory:
+            subject = _managed_named_fixture["materialize"](checkout, Path(directory), "composite")
+            with mock.patch.dict(method.__globals__, ROOT=subject, CORE=subject / "skills/implementaudit/scripts"):
+                return method(self)
+    return retained
+
 
 def retained_complementary_subject(method):
     """Keep original V44 assertions on their exact original local Git context."""
@@ -2301,6 +2317,7 @@ class CompositeSourceCases(unittest.TestCase):
                 self.assertEqual((len(routes), digest(routes)), expected_routes)
 
 
+    @retained_native_compatibility_subject
     def test_native_compatibility_tuple_closes_actual_sources_and_preserves_all_predecessors(self):
         transport_path = ROOT / "scripts/work-graph-continuity-transport.py"
         receiver_path = ROOT / "scripts/operational-evidence.py"
@@ -2361,8 +2378,70 @@ class CompositeSourceCases(unittest.TestCase):
                 self.assertEqual(routes.pop(route_sha), len(route_raw))
                 self.assertEqual((len(routes), digest(routes)), expected_routes)
 
+
+    def test_managed_named_tuple_closes_actual_sources_and_preserves_all_predecessors(self):
+        transport_path = ROOT / "scripts/work-graph-continuity-transport.py"
+        receiver_path = ROOT / "scripts/operational-evidence.py"
+        route_path = ROOT / "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py"
+        transport = load("complementary_transport", transport_path)
+        owner = load("complementary_receiver", receiver_path)
+        route = load("complementary_route", route_path)
+        digest = lambda value: hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+        profile = transport.SOURCE_PROFILES_V1[MANAGED_NAMED_PROFILE]
+        self.assertEqual(len(profile), 8)
+        observed = tuple((name, len((CORE / name).read_bytes()), hashlib.sha256((CORE / name).read_bytes()).hexdigest(),
+                          (CORE / name).stat().st_mode & 0o777) for name, _, _, _ in profile)
+        self.assertEqual(profile, observed)
+        self.assertEqual(self.selected_core_continuity_profile(transport), MANAGED_NAMED_PROFILE)
+        retained = dict(transport.SOURCE_PROFILES_V1)
+        self.assertEqual(retained.pop(MANAGED_NAMED_PROFILE), profile)
+        self.assertEqual((len(retained), digest(retained)), (71, 'd21e6b16aae0cfc3717e656041b0e955cffb02c0cc39e45f52b55bddeeaea8ea'))
+        self.assertEqual(transport._WINDOWS_DG18_MANAGED_NAMED_PAIR_V1, (profile[0][2], profile[1][2]))
+        self.assertTrue(transport._windows_core_profile_v1(profile))
+        self.assert_windows_pair_selects_held_contract(MANAGED_NAMED_PROFILE)
+        windows = {name: value for name, value in vars(transport).items()
+                   if name.startswith("_WINDOWS_") and name.endswith("_PAIR_V1")}
+        self.assertEqual(windows.pop("_WINDOWS_DG18_MANAGED_NAMED_PAIR_V1"), (profile[0][2], profile[1][2]))
+        self.assertEqual((len(windows), digest(windows)), (35, 'bf6a42f2e2c4da1a6902b14ca1d33d9be4105d4a3596cc89afc4d2a7d5e51e85'))
+        self.assertEqual(owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1[-1], profile)
+        historical_profiles = owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1[:-1]
+        self.assertEqual((len(historical_profiles), digest(historical_profiles)), (70, '07c89d4360e9f35da9e617a8ef5aab2b006cdd87b31e971985c1f2484df33246'))
+        self.assertNotIn(transport.SOURCE_PROFILES_V1["composite-20261123-dg18-a5-v1-original14"],
+                         owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        transport_raw = transport_path.read_bytes()
+        transport_sha = hashlib.sha256(transport_raw).hexdigest()
+        transports = dict(owner._NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1)
+        self.assertEqual(transports.pop(transport_sha), len(transport_raw))
+        self.assertEqual((len(transports), digest(transports)), (53, '7280c57fc6a3d72901ec96cabd29a164462426523dcdfc7faaa854db4dcbadb0'))
+        pair = {"claim-run.sh": profile[0][1:3], "claim-run-rotation.py": profile[2][1:3]}
+        self.assertEqual(route._R0039_RETAINED_PREDECESSOR_OWNERS_V1[-1], pair)
+        historical_pairs = route._R0039_RETAINED_PREDECESSOR_OWNERS_V1[:-1]
+        self.assertEqual((len(historical_pairs), digest(historical_pairs)), (44, '341ded261bbb2887b5e52a697574c75e06a8b40c452818eb743e443b56f6bb28'))
+        receiver_raw = receiver_path.read_bytes()
+        receiver_sha = hashlib.sha256(receiver_raw).hexdigest()
+        route_raw = route_path.read_bytes()
+        route_sha = hashlib.sha256(route_raw).hexdigest()
+        for name, expected_owners, expected_routes in (
+            ("skills/implementaudit/scripts/compile-work-graph.py", (14, '5085ce40d6b5f92bb6a8d0d41de55ed92163c170be23ddb020dcb3f5a8c01046'), (49, '547634fd8db8acab484012b544d5627efb4402e7ecc278e2f1674b0f5b772de7')),
+            ("source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py", (14, '5085ce40d6b5f92bb6a8d0d41de55ed92163c170be23ddb020dcb3f5a8c01046'), (49, 'b9ca083b86b36b4ddb246c3d611262159550960dbe8f36032ed321f59bdd0432')),
+        ):
+            with self.subTest(compiler=name):
+                compiler = load("complementary_compiler_" + name.replace("/", "_"), ROOT / name)
+                self.assertLessEqual(len((ROOT / name).read_bytes()), 524288)
+                self.assertEqual((compiler._NATIVE_STATIC_OWNER_BYTES, compiler._NATIVE_STATIC_OWNER_SHA256),
+                                 (len(receiver_raw), receiver_sha))
+                self.assertEqual((compiler._NATIVE_CONTINUITY_TRANSPORT_BYTES, compiler._NATIVE_CONTINUITY_TRANSPORT_SHA256),
+                                 (len(transport_raw), transport_sha))
+                owners = dict(compiler._NATIVE_STATIC_OWNER_PROFILES_V1)
+                self.assertEqual(owners.pop(receiver_sha), len(receiver_raw))
+                self.assertEqual((len(owners), digest(owners)), expected_owners)
+                routes = dict(compiler._NATIVE_ROUTE_PRODUCER_PROFILES_V1)
+                self.assertEqual(routes.pop(route_sha), len(route_raw))
+                self.assertEqual((len(routes), digest(routes)), expected_routes)
+
     def selected_core_continuity_profile(self, transport):
         names = (
+            MANAGED_NAMED_PROFILE,
             NATIVE_COMPATIBILITY_PROFILE,
             COMPLEMENTARY_PROFILE,
             "composite-20261120-native-owner-profile-v1-core",
@@ -2468,6 +2547,8 @@ class CompositeSourceCases(unittest.TestCase):
         commission03 = "composite-20261208-commission03-closure-binding-v1-core"
         typed_admission = "dg18-typed-admission-20261207"
         retained_profiles = dict(transport.SOURCE_PROFILES_V1)
+        self.assertIn(MANAGED_NAMED_PROFILE, retained_profiles)
+        retained_profiles.pop(MANAGED_NAMED_PROFILE)
         self.assertIn(NATIVE_COMPATIBILITY_PROFILE, retained_profiles)
         retained_profiles.pop(NATIVE_COMPATIBILITY_PROFILE)
         self.assertIn(COMPLEMENTARY_PROFILE, retained_profiles)
@@ -2557,7 +2638,7 @@ class CompositeSourceCases(unittest.TestCase):
         self.assertEqual(current[1], main_current[1])
         self.assertIn(current, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
         self.assertTrue(transport._windows_core_profile_v1(current))
-        current_profile = transport.SOURCE_PROFILES_V1[NATIVE_COMPATIBILITY_PROFILE]
+        current_profile = transport.SOURCE_PROFILES_V1[MANAGED_NAMED_PROFILE]
         observed = tuple((name, len((CORE / name).read_bytes()),
                           hashlib.sha256((CORE / name).read_bytes()).hexdigest(), mode)
                          for name, _, _, mode in current_profile)
