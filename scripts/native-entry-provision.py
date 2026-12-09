@@ -21,9 +21,11 @@ unless --execute is given. It only:
                 and the initialize params are required inputs with no defaults;
                 runner_process is left as an explicit run-time binding. It refuses
                 without an owner_decision_locator and never invents one. Before a
-                pointer exists it also requires --initial-schema initial-v1 |
-                named-initial-v1 (no default; see its --help for the extra wire
-                assumptions and durable thread name of named-initial-v1);
+                pointer exists it also requires --initial-schema initial-v2 |
+                named-initial-v2 (no default; see its --help for the extra wire
+                assumptions and durable thread name of named-initial-v2).
+                --compatibility-record supplies reviewed evidence, never a grant;
+                --codex-home optionally selects an existing explicit profile;
 * ``stage-a-bind``  binds runner_process from the waiting driver's published
                 driver-identity.json into that template (the only changed field);
 * ``select-stage-a``  fills OR_STAGE_A_GRANT_PIN in that producer launcher from
@@ -51,6 +53,7 @@ import argparse
 import ast
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -73,15 +76,21 @@ STAGE_A_SCHEMAS = {
     'implementaudit.or-owned-stdio-stage-a.v2': 'ONE_OR_STARTUP_WITHOUT_MODEL_OR_ROTATION',
     'implementaudit.or-owned-stdio-stage-a.initial-v1': 'ONE_OR_STARTUP_WITHOUT_MODEL_OR_ROTATION',
     'implementaudit.or-owned-stdio-stage-a.named-initial-v1': 'ONE_NAMED_OR_STARTUP_WITHOUT_MODEL_OR_ROTATION',
+    'implementaudit.or-owned-stdio-stage-a.v3': 'ONE_OR_STARTUP_WITHOUT_MODEL_OR_ROTATION',
+    'implementaudit.or-owned-stdio-stage-a.initial-v2': 'ONE_OR_STARTUP_WITHOUT_MODEL_OR_ROTATION',
+    'implementaudit.or-owned-stdio-stage-a.named-initial-v2': 'ONE_NAMED_OR_STARTUP_WITHOUT_MODEL_OR_ROTATION',
 }
 MAX_STAGE_A_SECONDS = 600  # The launcher's own bound; never enlarged here.
-INITIAL_STAGE_A = 'implementaudit.or-owned-stdio-stage-a.initial-v1'
-NAMED_INITIAL_STAGE_A = 'implementaudit.or-owned-stdio-stage-a.named-initial-v1'
-# Pre-pointer schemas the launcher accepts (owned_stdio_or_start.py:90-93, 149-189). Both carry the same
-# field set; only the schema and effect differ. There is NO default (review 5 n-D): before a pointer exists
-# the operator must choose, because named-initial-v1 adds wire assumptions and a durable host-side name.
-INITIAL_SCHEMA_CHOICES = {'named-initial-v1': NAMED_INITIAL_STAGE_A, 'initial-v1': INITIAL_STAGE_A}
-POINTER_STAGE_A = 'implementaudit.or-owned-stdio-stage-a.v2'
+INITIAL_STAGE_A = 'implementaudit.or-owned-stdio-stage-a.initial-v2'
+NAMED_INITIAL_STAGE_A = 'implementaudit.or-owned-stdio-stage-a.named-initial-v2'
+POINTER_STAGE_A = 'implementaudit.or-owned-stdio-stage-a.v3'
+CURRENT_STAGE_A_SCHEMAS = frozenset((INITIAL_STAGE_A, NAMED_INITIAL_STAGE_A, POINTER_STAGE_A))
+POINTER_STAGE_A_SCHEMAS = frozenset(('implementaudit.or-owned-stdio-stage-a.v2', POINTER_STAGE_A))
+# Historical records retain their field sets. New templates use the successor forms and an explicit
+# compatibility record. Before a pointer exists there is still NO default: the named form adds wire
+# assumptions and a durable host-side name (review 5 n-D).
+INITIAL_SCHEMA_CHOICES = {'named-initial-v2': NAMED_INITIAL_STAGE_A, 'initial-v2': INITIAL_STAGE_A}
+MAX_COMPATIBILITY_BYTES = 32768  # Canonical ASCII record, excluding any trailing LF.
 # Owner-decided grant fields: required inputs, never defaulted or derived (spec A.1).
 OWNER_DECISION_FIELDS = ('owner_decision_locator', 'operator', 'operation', 'expires_at_ms', 'maximum_seconds',
                          'model', 'modelProvider')
@@ -116,11 +125,22 @@ def unique(pairs):
     return result
 
 
+def reject_nonfinite_json(value):
+    raise ProvisionRefusal('NONFINITE_JSON_NUMBER')
+
+
+def finite_json_float(value):
+    result = float(value)
+    require(math.isfinite(result), 'NONFINITE_JSON_NUMBER')
+    return result
+
+
 def read_json(path, maximum):
     raw = read_regular(path, maximum)
     try:
-        return json.loads(raw.decode('utf-8'), object_pairs_hook=unique), raw
-    except (UnicodeDecodeError, ValueError) as exc:
+        return json.loads(raw.decode('utf-8'), object_pairs_hook=unique,
+                          parse_constant=reject_nonfinite_json, parse_float=finite_json_float), raw
+    except (UnicodeDecodeError, ValueError, RecursionError) as exc:
         raise ProvisionRefusal('OPERATOR_OBJECT_NOT_JSON:' + path.name) from exc
 
 
@@ -472,8 +492,10 @@ def command_select_stage_a(options):
               'maximum_seconds'}
     schema = grant.get('schema') if type(grant) is dict else None
     require(schema in STAGE_A_SCHEMAS, 'STAGE_A_SCHEMA')
-    if schema != 'implementaudit.or-owned-stdio-stage-a.v2':
+    if schema not in POINTER_STAGE_A_SCHEMAS:
         fields.add('initial_guard_sha256')
+    if schema in CURRENT_STAGE_A_SCHEMAS:
+        fields.add('native_compatibility')
     require(set(grant) == fields and grant['effect'] == STAGE_A_SCHEMAS[schema]
             and type(grant['maximum_seconds']) is int and 0 < grant['maximum_seconds'] <= MAX_STAGE_A_SECONDS
             and type(grant['expires_at_ms']) is int
@@ -490,6 +512,8 @@ def command_select_stage_a(options):
         require(pins[name] == pin_of(path, raw), 'STAGE_A_PRODUCER_PIN_DIFFERS:' + name)
     for name in (OWNER_NAME, LOOP_NAME, HELPER_NAME):
         require(read_regular(root / name, 512 * 1024) == rows[name]['raw'], 'PRODUCER_MEMBER_CHANGED:' + name)
+    if schema in CURRENT_STAGE_A_SCHEMAS:
+        validate_stage_a_compatibility_v1(root, grant['binary'], grant['native_compatibility'], rows=rows)
     thread = grant['thread_start']
     require(type(thread) is dict and thread.get('sandbox') == 'read-only' and thread.get('approvalPolicy') == 'never'
             and thread.get('experimentalRawEvents') is True and thread.get('cwd') == str(target), 'STAGE_A_RPC_SCOPE')
@@ -519,6 +543,41 @@ def canonical(value):
                       allow_nan=False).encode('utf-8')
 
 
+def canonical_compatibility_v1(value):
+    """Bound the selected record's wire identity; semantic validation stays with the pinned CSO."""
+    try:
+        raw = json.dumps(value, sort_keys=True, separators=(',', ':'), ensure_ascii=True,
+                         allow_nan=False).encode('ascii')
+    except (TypeError, ValueError, RecursionError) as exc:
+        raise ProvisionRefusal('NATIVE_COMPATIBILITY_JSON') from exc
+    require(0 < len(raw) <= MAX_COMPATIBILITY_BYTES, 'NATIVE_COMPATIBILITY_BOUND')
+    return raw
+
+
+def read_compatibility_record_v1(value):
+    require(type(value) is str and value, 'NATIVE_COMPATIBILITY_RECORD_ABSENT')
+    # Allow bounded presentation whitespace; the selected object's canonical bytes remain <= 32768.
+    record, _ = read_json(Path(value), 64 * 1024)
+    canonical_compatibility_v1(record)
+    return record
+
+
+def validate_stage_a_compatibility_v1(root, binary, record, *, rows=None):
+    """Use the manifest-checked, materialized producer owner; this cannot mint support or authority."""
+    canonical_compatibility_v1(record)
+    rows = manifest_rows() if rows is None else rows
+    path = root / OWNER_NAME
+    raw = read_regular(path, 512 * 1024)
+    require(raw == rows[OWNER_NAME]['raw'], 'PRODUCER_MEMBER_CHANGED:' + OWNER_NAME)
+    source = load_from_bytes('_provision_compatibility_owner', path, raw)
+    require(callable(getattr(source, 'require_owned_stdio_release_v1', None)),
+            'NATIVE_COMPATIBILITY_VALIDATOR_ABSENT')
+    try:
+        return source.require_owned_stdio_release_v1(binary, record, purpose='startup')
+    except ValueError as exc:
+        raise ProvisionRefusal('NATIVE_COMPATIBILITY_REFUSED_BY_EXISTING_OWNER:' + str(exc)) from exc
+
+
 def stage_a_owner_decisions_v1(options, *, now_ms):
     """Owner-decided fields, validated BEFORE any environment read. Nothing is defaulted or derived."""
     locator = getattr(options, 'owner_decision_locator', None)
@@ -542,8 +601,9 @@ def stage_a_owner_decisions_v1(options, *, now_ms):
     raw = getattr(options, 'initialize_json', None)
     require(type(raw) is str and raw, 'INITIALIZE_PARAMS_ABSENT')
     try:
-        initialize = json.loads(raw, object_pairs_hook=unique)
-    except ValueError as exc:
+        initialize = json.loads(raw, object_pairs_hook=unique, parse_constant=reject_nonfinite_json,
+                                parse_float=finite_json_float)
+    except (ValueError, RecursionError) as exc:
         raise ProvisionRefusal('INITIALIZE_PARAMS_NOT_JSON') from exc
     require(type(initialize) is dict, 'INITIALIZE_PARAMS_NOT_OBJECT')
     return sources, initialize
@@ -575,7 +635,7 @@ def stage_a_initial_schema_v1(choice):
 
 
 def stage_a_schema_for_state_v1(observed, initial_schema):
-    """Pre-pointer subject: the operator's explicit choice is required. Pointer or marker present: v2 only,
+    """Pre-pointer subject: the operator's explicit choice is required. Pointer or marker present: v3,
     and an explicit pre-pointer choice is refused rather than silently ignored."""
     require(initial_schema in (None, INITIAL_STAGE_A, NAMED_INITIAL_STAGE_A), 'STAGE_A_INITIAL_SCHEMA')
     if observed['pointer'] is None and observed['marker'] is None:
@@ -585,7 +645,8 @@ def stage_a_schema_for_state_v1(observed, initial_schema):
     return POINTER_STAGE_A
 
 
-def stage_a_environment_facts_v1(target, root, controller, binary, claim, *, initial_schema=None):
+def stage_a_environment_facts_v1(target, root, controller, binary, claim, *, initial_schema=None,
+                               codex_home=None):
     """Every grant fact from its existing owner or file; the schema follows the subject's state."""
     require(initial_schema in (None, INITIAL_STAGE_A, NAMED_INITIAL_STAGE_A), 'STAGE_A_INITIAL_SCHEMA')
     rows = manifest_rows()
@@ -599,8 +660,14 @@ def stage_a_environment_facts_v1(target, root, controller, binary, claim, *, ini
         pins[key] = pin_of(root / name, raw)
     claim_path, claim_raw = target_claim(target)
     pins['claim'] = pin_of(claim_path, claim_raw)
-    profile = target.parent / 'profile'
-    require(profile.is_dir() and Path(os.path.realpath(profile)) == profile, 'PROFILE_ABSENT_OR_ALIASED')
+    require(codex_home is None or type(codex_home) is str and codex_home, 'PROFILE_PATH_ABSENT')
+    profile = target.parent / 'profile' if codex_home is None else Path(codex_home)
+    require(profile.is_absolute() and profile.is_dir() and Path(os.path.realpath(profile)) == profile,
+            'PROFILE_ABSENT_OR_ALIASED')
+    try:
+        claim.safe_chain(profile)
+    except (OSError, RuntimeError, ValueError) as exc:
+        raise ProvisionRefusal('PROFILE_UNSAFE_CHAIN') from exc
     config = profile / 'config.toml'
     config_raw = read_regular(config, 128 * 1024)
     previous = Path.cwd()
@@ -646,6 +713,12 @@ def stage_a_template_v1(decisions, initialize, facts):
              'expires_at_ms': decisions['expires_at_ms'], 'maximum_seconds': decisions['maximum_seconds']}
     if 'initial_guard_sha256' in facts:
         grant['initial_guard_sha256'] = facts['initial_guard_sha256']
+    if facts['schema'] in CURRENT_STAGE_A_SCHEMAS:
+        require('native_compatibility' in facts, 'NATIVE_COMPATIBILITY_RECORD_ABSENT')
+        # Copy the selected canonical object, never its acquisition path or a generated qualification.
+        grant['native_compatibility'] = json.loads(canonical_compatibility_v1(facts['native_compatibility']))
+    else:
+        require('native_compatibility' not in facts, 'HISTORICAL_STAGE_A_COMPATIBILITY_FIELD')
     return grant
 
 
@@ -661,6 +734,7 @@ def command_stage_a_template(options):
     import time
     decisions, initialize = stage_a_owner_decisions_v1(options, now_ms=time.time_ns() // 1_000_000)  # FIRST.
     initial_schema = stage_a_initial_schema_v1(getattr(options, 'initial_schema', None))
+    compatibility = read_compatibility_record_v1(getattr(options, 'compatibility_record', None))
     out = _output_path(options.out, 'TEMPLATE_OUTPUT_ABSENT')
     target = target_root(options.target)
     root = producer_root(target, options.producer_root)
@@ -668,14 +742,18 @@ def command_stage_a_template(options):
     claim_path, claim_raw = target_claim(target)
     claim = load_from_bytes('_provision_template_claim', claim_path, claim_raw)
     facts = stage_a_environment_facts_v1(target, root, options.controller, options.binary, claim,
-                                         initial_schema=initial_schema)
+                                         initial_schema=initial_schema, codex_home=getattr(options, 'codex_home', None))
+    validate_stage_a_compatibility_v1(root, facts['binary'], compatibility)
+    facts['native_compatibility'] = compatibility
     template = stage_a_template_v1(decisions, initialize, facts)
     raw = canonical(template)
+    require(len(raw) <= 64 * 1024, 'STAGE_A_GRANT_BYTE_BOUND')
     plan = {'action': 'DRAFT_STAGE_A_GRANT_TEMPLATE', 'template': template, 'template_sha256': digest(raw),
-            'owner_decision_fields': list(OWNER_DECISION_FIELDS) + ['initialize'],
+            'owner_decision_fields': list(OWNER_DECISION_FIELDS) + ['initialize', 'native_compatibility'],
             'run_time_fields': ['runner_process'],
             'fact_fields': sorted(set(template) - set(OWNER_DECISION_FIELDS)
-                                  - {'runner_process', 'initialize', 'thread_start'}) + ['thread_start.cwd'],
+                                  - {'runner_process', 'initialize', 'thread_start', 'native_compatibility'})
+                           + ['thread_start.cwd'],
             'authority_note': 'owner fields are copied verbatim; the locator is neither resolved nor verified here'}
     if not options.execute:
         return dict(plan, status='DRY_RUN_NO_WRITES')
@@ -705,6 +783,7 @@ def command_stage_a_bind(options):
     _live_identity(claim, published['driver_process'])
     grant = dict(template, runner_process=published['driver_process'])
     raw = canonical(grant)
+    require(len(raw) <= 64 * 1024, 'STAGE_A_GRANT_BYTE_BOUND')
     changed = sorted(key for key in grant if grant[key] != template[key])
     require(changed == ['runner_process'] and set(grant) == set(template), 'BIND_CHANGED_MORE_THAN_RUNNER_PROCESS')
     plan = {'action': 'BIND_STAGE_A_RUNNER_PROCESS', 'template_sha256': digest(template_raw),
@@ -729,7 +808,7 @@ def command_select_owner(options):
     selection_path = Path(options.selection)
     selected, selection_raw = read_json(selection_path, 256 * 1024)
     template_module = load_from_bytes('_provision_owner_template', owner, before)
-    # Existing shape validator, unchanged (prospective owner:934-985).
+    # The pinned CSO owns complete v2/v3 shape and compatibility semantics; no parallel validator here.
     try:
         template_module.validate_owned_stdio_selection_shape_v1(selected)
     except ValueError as exc:
@@ -796,6 +875,12 @@ def main(argv=None):
             # No defaults: every owner field is an explicit input; absence is a structured refusal.
             command.add_argument('--controller')
             command.add_argument('--binary')
+            command.add_argument('--compatibility-record', help=(
+                'required reviewed compatibility JSON; its canonical object is embedded in the grant, '
+                'with no runtime lookup or generated qualification'))
+            command.add_argument('--codex-home', help=(
+                'existing absolute nonaliased Codex profile directory; when omitted, use the adjacent profile '
+                'directory. The exact config is pinned; this command creates no profile or authentication.'))
             command.add_argument('--owner-decision-locator')
             command.add_argument('--operator')
             command.add_argument('--operation')
@@ -807,8 +892,8 @@ def main(argv=None):
             # The launcher's pre-pointer schema. Required before a pointer exists, refused once one does;
             # no platform default (review 5 n-D). Unknown values are a structured refusal.
             command.add_argument('--initial-schema', help=(
-                'required when no pointer exists: initial-v1 | named-initial-v1. initial-v1 needs only the '
-                'thread/start and thread/read wire shapes. named-initial-v1 additionally sends thread/name/set and '
+                'required when no pointer exists: initial-v2 | named-initial-v2. initial-v2 needs only the '
+                'thread/start and thread/read wire shapes. named-initial-v2 additionally sends thread/name/set and '
                 'requires an empty {} reply, a thread/name/updated notification with exactly {threadId, threadName}, '
                 'and a thread/read readback of the name; these are wire assumptions not yet observed on a real '
                 'host, and a mismatch fails the run after the one-shot receipt is spent. It also writes the '
