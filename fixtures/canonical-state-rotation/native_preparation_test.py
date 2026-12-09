@@ -1393,15 +1393,8 @@ class RendezvousMechanics(unittest.TestCase):
             result, finished = self.start_consumer(claim)
             self.preparation.wait_request()
             state, grant = self.fresh_source()
-            selected = dict(profile_id=source.OWNED_STDIO_PROFILE,
-                            native_executable={'path': sys.executable})
-            episode = {'host_and_scope': {'host_session_id': state._binding['thread_id']},
-                       'binding_digest': 'sha256:' + grant['episode_binding_sha256']}
-            with mock.patch.object(source, 'OWNED_STDIO_SELECTION_PIN',
-                                   {'sha256': self.selected['provider_selection_sha256']}), \
-                 mock.patch.object(source, '_np_episode', return_value=episode), \
-                 mock.patch.object(self.host, 'args', [sys.executable, 'app-server', '--listen', 'stdio://']), \
-                 mock.patch.object(owner, 'resolve_predecessor', return_value=self.predecessor):
+            selected = self.historical_selection(source)
+            with self.reservation_seams(source, state, grant):
                 reservation = source.OwnedStdioRotationReservationV1(
                     (selected,), state, self.host, owner, self.context, grant)
                 try:
@@ -1420,6 +1413,42 @@ class RendezvousMechanics(unittest.TestCase):
                         resolved[-1].close()
                     reservation.finish()
             self.assertEqual(self.head_record()['phase'], 'REVOKED')
+
+    @staticmethod
+    def historical_selection(source):
+        """A recognised historical owned-stdio selection (CSO owned_stdio_selected_profile_v1's
+        provider-selection.v1 / OWNED_STDIO_PROFILE / 0.153.4 route, the host version fresh_source() uses), so the
+        original launch vector is the expected one. Only the fields the reservation reads are constructed."""
+        return {'schema': 'implementaudit.codex-owned-stdio-provider-selection.v1',
+                'profile_id': source.OWNED_STDIO_PROFILE, 'cli_version': '0.153.4',
+                'native_version': 'codex-cli 0.153.4', 'native_executable': {'path': sys.executable}}
+
+    @contextlib.contextmanager
+    def reservation_seams(self, source, state, grant):
+        episode = {'host_and_scope': {'host_session_id': state._binding['thread_id']},
+                   'binding_digest': 'sha256:' + grant['episode_binding_sha256']}
+        with mock.patch.object(source, 'OWNED_STDIO_SELECTION_PIN',
+                               {'sha256': self.selected['provider_selection_sha256']}), \
+             mock.patch.object(source, '_np_episode', return_value=episode), \
+             mock.patch.object(self.host, 'args', [sys.executable, 'app-server', '--listen', 'stdio://']), \
+             mock.patch.object(owner, 'resolve_predecessor', return_value=self.predecessor):
+            yield
+
+    def test_unversioned_selection_stand_in_is_refused_before_any_publication(self):
+        source = _preparation_fixture_load('rotation_reservation_source', OR_SOURCE_TEMPLATE)
+        with mock.patch.object(owner, '_NATIVE_INPUT_RESOLVED_V1', None):
+            result, finished = self.registered_request()
+            state, grant = self.fresh_source()
+            phase = self.head_record()['phase']
+            thin = {key: value for key, value in self.historical_selection(source).items()
+                    if key in ('profile_id', 'native_executable')}  # No schema or version fields.
+            with self.reservation_seams(source, state, grant), \
+                 self.assertRaisesRegex(ValueError, 'NATIVE_COMPATIBILITY_LEGACY_VERSION'):
+                source.OwnedStdioRotationReservationV1((thin,), state, self.host, owner, self.context, grant)
+            self.assertEqual(self.head_record()['phase'], phase)
+            self.assertFalse(result['entered'])
+            self.assertIsNone(owner._NATIVE_INPUT_RESOLVED_V1)
+            self.assertEqual(self.canonical_refs(), self.before)
 
     def test_inert_record_is_never_native_input(self):
         self.preparation.register()
