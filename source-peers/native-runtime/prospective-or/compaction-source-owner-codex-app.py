@@ -932,6 +932,158 @@ def owned_stdio_observation_profile_v1(cli_version, native_executable):
             'OBSERVATION_0174_RELEASE_IMAGE_REQUIRED')
     return OWNED_STDIO_OBSERVATION_0174
 
+# Data selected by the existing entitled grant/provider, never a grant itself.
+# Stable parsing semantics stay here; exact release knowledge stays in the
+# received record. Historical profiles retain their original interpretation.
+_COMPATIBILITY_PROPERTIES_V1 = ('protocol', 'configuration', 'startup', 'source_identity',
+    'turn_usage', 'quiescence', 'native_boundaries', 'tool_lifecycle')
+_COMPATIBILITY_PURPOSES_V1 = {'startup': 4, 'health': 6, 'maintenance': 8}
+
+def owned_stdio_compatibility_digest_v1(record):
+    import json
+    try:
+        raw = json.dumps(record, sort_keys=True, separators=(',', ':'),
+                         ensure_ascii=True, allow_nan=False).encode('ascii')
+    except (ValueError, TypeError, RecursionError) as exc:
+        raise ValueError('NATIVE_COMPATIBILITY_JSON') from exc
+    require(0 < len(raw) <= 32768, 'NATIVE_COMPATIBILITY_BOUND')
+    return hashlib.sha256(raw).hexdigest()
+
+def _compatibility_sha_v1(value):
+    return type(value) is str and re.fullmatch('[0-9a-f]{64}', value) is not None
+
+def _compatibility_labels_v1(value, *, nonempty=False):
+    return (type(value) is list and len(value) <= 32 and (value or not nonempty)
+            and all(type(x) is str and 0 < len(x) <= 4096 for x in value))
+
+def _compatibility_refs_v1(value):
+    return (type(value) is list and 0 < len(value) <= 32
+            and all(type(x) is dict and set(x) == {'locator', 'sha256'}
+                    and type(x['locator']) is str and 0 < len(x['locator']) <= 4096
+                    and _compatibility_sha_v1(x['sha256']) for x in value))
+
+def require_owned_stdio_release_v1(native_executable, compatibility, *, purpose='startup'):
+    """Validate selected evidence; no I/O, support issuance or operation authority.
+
+    Entitlement and truthful receiving are premises of the held grant/provider.
+    Names and hashes here cannot establish them. Unknown current scopes refuse.
+    """
+    record = compatibility
+    require(type(purpose) is str and purpose in _COMPATIBILITY_PURPOSES_V1,
+            'NATIVE_COMPATIBILITY_PURPOSE')
+    require(type(record) is dict and set(record) == {'schema', 'artifact', 'origin',
+            'interface', 'observation', 'properties', 'receiving', 'authority_ceiling'}
+            and record['schema'] == 'implementaudit.codex-owned-stdio-compatibility.v1'
+            and record['authority_ceiling'] == 'NONE', 'NATIVE_COMPATIBILITY_RECORD')
+    digest = owned_stdio_compatibility_digest_v1(record)
+    artifact = record['artifact']
+    require(type(artifact) is dict and set(artifact) == {'release', 'platform', 'bytes', 'sha256'}
+            and type(artifact['release']) is str and re.fullmatch(r'[0-9]+[.][0-9]+[.][0-9]+', artifact['release'])
+            and artifact['platform'] == 'windows-x86_64'
+            and type(artifact['bytes']) is int and 0 < artifact['bytes'] <= 512 * 1024 * 1024
+            and _compatibility_sha_v1(artifact['sha256']) and type(native_executable) is dict
+            and type(native_executable.get('bytes')) is int
+            and all(native_executable.get(k) == artifact[k] for k in ('bytes', 'sha256')),
+            'NATIVE_COMPATIBILITY_ARTIFACT')
+    origin = record['origin']
+    require(type(origin) is dict and set(origin) == {'repository', 'tag', 'asset', 'asset_sha256', 'evidence'}
+            and origin['repository'] == 'openai/codex' and origin['tag'] == 'rust-v' + artifact['release']
+            and origin['asset'] == 'codex-x86_64-pc-windows-msvc.exe'
+            and origin['asset_sha256'] == artifact['sha256'] and _compatibility_refs_v1(origin['evidence']),
+            'NATIVE_COMPATIBILITY_ORIGIN')
+    surface = record['interface']
+    require(type(surface) is dict and set(surface) == {'surface', 'experimental', 'projection_sha256',
+            'fingerprint_sha256', 'evidence'} and surface['surface'] == 'DG18-OWNED-STDIO-SURFACE-V1'
+            and surface['experimental'] is True and _compatibility_sha_v1(surface['projection_sha256'])
+            and _compatibility_sha_v1(surface['fingerprint_sha256']) and _compatibility_refs_v1(surface['evidence']),
+            'NATIVE_COMPATIBILITY_INTERFACE')
+    require(record['observation'] == {'grammar_id': OWNED_STDIO_OBSERVATION_0174,
+            'config_contract': 'DG18-OWNED-STDIO-CONFIG-V1', 'source_contract': 'DG18-OWNED-STDIO-SOURCE-V1'},
+            'NATIVE_COMPATIBILITY_OBSERVATION')
+    properties = record['properties']
+    require(type(properties) is dict and set(properties) == set(_COMPATIBILITY_PROPERTIES_V1),
+            'NATIVE_COMPATIBILITY_PROPERTY_POPULATION')
+    for name, row in properties.items():
+        require(type(row) is dict and set(row) == {'status', 'basis', 'evidence', 'premises', 'limits'}
+                and row['status'] in ('ESTABLISHED', 'UNRESOLVED', 'REJECTED')
+                and row['basis'] in ('DIRECT', 'CARRYOVER', 'NONE')
+                and (row['evidence'] == [] or _compatibility_refs_v1(row['evidence']))
+                and _compatibility_labels_v1(row['premises']) and _compatibility_labels_v1(row['limits']),
+                'NATIVE_COMPATIBILITY_PROPERTY_SHAPE:' + name)
+        if row['status'] == 'ESTABLISHED':
+            require(row['basis'] in ('DIRECT', 'CARRYOVER') and _compatibility_refs_v1(row['evidence'])
+                    and _compatibility_labels_v1(row['premises'], nonempty=True),
+                    'NATIVE_COMPATIBILITY_PROPERTY_EVIDENCE:' + name)
+    received = record['receiving']
+    require(type(received) is dict and set(received) == {'author', 'receiver', 'disposition', 'purposes',
+            'decision', 'record_body_sha256', 'limits'}
+            and all(type(received[k]) is str and 0 < len(received[k]) <= 256 for k in ('author', 'receiver'))
+            and received['author'] != received['receiver']
+            and received['disposition'] in ('SUPPORTED', 'UNSUPPORTED', 'INDETERMINATE')
+            and type(received['purposes']) is list and len(received['purposes']) <= 3
+            and all(type(p) is str and p in _COMPATIBILITY_PURPOSES_V1 for p in received['purposes'])
+            and len(set(received['purposes'])) == len(received['purposes'])
+            and _compatibility_refs_v1([received['decision']]) and _compatibility_labels_v1(received['limits'])
+            and received['record_body_sha256'] == owned_stdio_compatibility_digest_v1(
+                {k: v for k, v in record.items() if k != 'receiving'}), 'NATIVE_COMPATIBILITY_RECEIVING')
+    require(received['disposition'] == 'SUPPORTED' and purpose in received['purposes'],
+            'NATIVE_COMPATIBILITY_SCOPE_NOT_SUPPORTED')
+    for name in _COMPATIBILITY_PROPERTIES_V1[:_COMPATIBILITY_PURPOSES_V1[purpose]]:
+        require(properties[name]['status'] == 'ESTABLISHED',
+                'NATIVE_COMPATIBILITY_REQUIRED_PROPERTY_UNESTABLISHED:' + name)
+    return {'cli_version': artifact['release'], 'compatibility_sha256': digest,
+            'config_contract': record['observation']['config_contract'],
+            'observation_profile': {'schema': 'implementaudit.codex-observation-selection.v1',
+                'grammar_id': OWNED_STDIO_OBSERVATION_0174, 'compatibility_sha256': digest}}
+
+def owned_stdio_observation_grammar_v1(profile):
+    if profile is None or profile == OWNED_STDIO_OBSERVATION_0174:
+        return profile
+    require(type(profile) is dict and set(profile) == {'schema', 'grammar_id', 'compatibility_sha256'}
+            and profile['schema'] == 'implementaudit.codex-observation-selection.v1'
+            and profile['grammar_id'] == OWNED_STDIO_OBSERVATION_0174
+            and _compatibility_sha_v1(profile['compatibility_sha256']), 'UNKNOWN_OWNED_STDIO_OBSERVATION_PROFILE')
+    return profile['grammar_id']
+
+def owned_stdio_selected_profile_v1(selected, *, purpose='maintenance'):
+    require(type(selected) is dict, 'NATIVE_COMPATIBILITY_SELECTED_PROVIDER')
+    if selected.get('schema') == 'implementaudit.codex-owned-stdio-provider-selection.v3':
+        require(selected.get('profile_id') == WINDOW_PROFILE_V2, 'NATIVE_COMPATIBILITY_CURRENT_ROUTE')
+        result = require_owned_stdio_release_v1(selected.get('native_executable'),
+                                               selected.get('native_compatibility'), purpose=purpose)
+        require(selected.get('cli_version') == result['cli_version']
+                and selected.get('native_version') == 'codex-cli ' + result['cli_version'],
+                'NATIVE_COMPATIBILITY_SELECTED_VERSION')
+        return result['observation_profile']
+    version = selected.get('cli_version')
+    require('native_compatibility' not in selected and type(version) is str
+            and selected.get('native_version') == 'codex-cli ' + version, 'NATIVE_COMPATIBILITY_LEGACY_VERSION')
+    if selected.get('profile_id') == WINDOW_PROFILE_V2 and version == '0.174.0':
+        require(selected.get('schema') == 'implementaudit.codex-owned-stdio-provider-selection.v2',
+                'NATIVE_COMPATIBILITY_LEGACY_SCHEMA')
+        return owned_stdio_observation_profile_v1(version, selected.get('native_executable'))
+    historical = (selected.get('schema'), selected.get('profile_id'), version) in (
+        ('implementaudit.codex-owned-stdio-provider-selection.v1', OWNED_STDIO_PROFILE, '0.153.4'),
+        ('implementaudit.codex-fresh-canary-provider-selection.v1', FRESH_CANARY_PROFILE, '0.166.0'),
+        ('implementaudit.codex0166-mechanical-selection.v1', MECHANICAL_PROFILE, '0.166.0'),
+        ('implementaudit.codex-owned-stdio-provider-selection.v2', WINDOW_PROFILE_V2, '0.166.0'))
+    require(historical, 'NATIVE_COMPATIBILITY_UNSUPPORTED_CURRENT_ROUTE')
+    return None
+
+def owned_stdio_current_window_v1(selected, captured):
+    require(type(captured) is dict, 'NATIVE_COMPATIBILITY_CAPTURE')
+    if selected is None:
+        require(captured.get('native_version') in ('codex-cli 0.153.4', 'codex-cli 0.166.0'),
+                'DG18_SEALED_CURRENT_CAPTURE_REQUIRES_FIXED_SELECTION')
+        return False
+    profile = owned_stdio_selected_profile_v1(selected, purpose='health')
+    image = selected.get('native_executable')
+    require(type(image) is dict and _compatibility_sha_v1(image.get('sha256'))
+            and captured.get('native_version') == selected.get('native_version')
+            and captured.get('native_executable_sha256') == image['sha256'],
+            'DG18_CURRENT_WINDOW_PROFILE_OR_IMAGE_CHANGED')
+    return profile is not None
+
 OWNED_PROFILES = (OWNED_STDIO_PROFILE, WINDOW_PROFILE_V2)
 SOURCE_PROFILES = (NONPROTECTED_PROFILE, *OWNED_PROFILES)
 
@@ -955,8 +1107,13 @@ def validate_owned_stdio_selection_shape_v1(selected):
     if selected.get('profile_id') == WINDOW_PROFILE_V2:
         activation = selected.get('window_activation')
         version = selected.get('cli_version')
-        require(set(selected) - {'dg18_maintenance_adoption'} == required | {'window_activation','rotation_input_owner','producer_dependencies'}
-                and selected['schema'] == 'implementaudit.codex-owned-stdio-provider-selection.v2'
+        successor = selected.get('schema') == 'implementaudit.codex-owned-stdio-provider-selection.v3'
+        fields = required | {'window_activation','rotation_input_owner','producer_dependencies'}
+        if successor:
+            fields.add('native_compatibility')
+        require(set(selected) - {'dg18_maintenance_adoption'} == fields
+                and selected['schema'] in ('implementaudit.codex-owned-stdio-provider-selection.v2',
+                                           'implementaudit.codex-owned-stdio-provider-selection.v3')
                 and type(version) is str and re.fullmatch(r'[0-9]+[.][0-9]+[.][0-9]+',version)
                 and selected['native_version'] == 'codex-cli ' + version
                 and type(activation) is dict and activation.get('thread_id') == selected['root_thread_id']
@@ -967,6 +1124,8 @@ def validate_owned_stdio_selection_shape_v1(selected):
                 and re.fullmatch('[a-f0-9]{64}',activation['host']['binary_sha256'])
                 and activation['host']['binary_sha256'] == selected['native_executable'].get('sha256'),
                 'OWNED_STDIO_WINDOW_SELECTION_MISMATCH')
+        if successor:
+            owned_stdio_selected_profile_v1(selected, purpose='startup')
         if 'dg18_maintenance_adoption' in selected:
             adoption = selected['dg18_maintenance_adoption']
             require(type(adoption) is dict and set(adoption) == {'issuer', 'decision_pin'}
@@ -1465,9 +1624,11 @@ class OwnedStdioQuiescenceV1:
     def __init__(self, existing_queue, *, selected_thread_id=None, native_process=None, observation_profile=None):
         if type(existing_queue) is not queue.Queue:
             raise QuiescenceRefusal('EXISTING_OWNER_QUEUE_REQUIRED')
-        if observation_profile is not None and (type(observation_profile) is not str or observation_profile != OWNED_STDIO_OBSERVATION_0174):
-            raise QuiescenceRefusal('UNKNOWN_OWNED_STDIO_OBSERVATION_PROFILE')
-        self._observation_profile = observation_profile
+        try:
+            self._observation_grammar = owned_stdio_observation_grammar_v1(observation_profile)
+        except ValueError as exc:
+            raise QuiescenceRefusal('UNKNOWN_OWNED_STDIO_OBSERVATION_PROFILE') from exc
+        self._observation_profile = dict(observation_profile) if type(observation_profile) is dict else observation_profile
         # Wire observations remain useful in a boundary interval. A compaction
         # on the nominated health turn independently vetoes its health handoff.
         self._observation_compacted_turns_0174 = set()
@@ -1604,7 +1765,7 @@ class OwnedStdioQuiescenceV1:
                 result = message['result']
                 if type(result) is not dict:
                     self._deny('RESPONSE_SHAPE')
-                if self._observation_profile == OWNED_STDIO_OBSERVATION_0174 and method == 'turn/start':
+                if self._observation_grammar == OWNED_STDIO_OBSERVATION_0174 and method == 'turn/start':
                     self._observation_turn_0174(result.get('turn'), False)
                 if method == 'initialize':
                     self._initialized = True
@@ -1806,7 +1967,7 @@ class OwnedStdioQuiescenceV1:
 
     def native_observation_record_v1(self, message):
         """Project only a validated current terminal for the existing health API."""
-        if self._observation_profile != OWNED_STDIO_OBSERVATION_0174:
+        if self._observation_grammar != OWNED_STDIO_OBSERVATION_0174:
             return message
         # Called by the actual loop only for its existing WindowStateV2
         # handoff. Do not poison an independent boundary-only observation or
@@ -1830,7 +1991,7 @@ class OwnedStdioQuiescenceV1:
         return __import__('copy').deepcopy(projected)
 
     def _notification(self, message):
-        if self._observation_profile == OWNED_STDIO_OBSERVATION_0174:
+        if self._observation_grammar == OWNED_STDIO_OBSERVATION_0174:
             message = self._observation_notification_0174(message)
             if message is None:
                 return
