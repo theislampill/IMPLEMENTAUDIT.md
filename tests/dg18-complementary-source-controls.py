@@ -80,7 +80,7 @@ def main():
         suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(c5.NativeCompatibilityCurrentReceiving))
         suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(c5.ManagedNamedCurrentReceiving))
         suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(c5.Realhost0175CurrentReceiving))
-        suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(c5.FinalAdmissionCurrentReceiving))
+        suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(c5.FinalAdmissionReceiving))
         composite_names += [
             'test_complementary_current_tuple_closes_actual_sources_and_preserves_the_union',
             'test_native_compatibility_tuple_closes_actual_sources_and_preserves_all_predecessors',
