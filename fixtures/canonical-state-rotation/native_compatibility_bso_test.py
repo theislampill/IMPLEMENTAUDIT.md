@@ -2,8 +2,11 @@
 """BSO release classification through the actual CSO compatibility interfaces.
 
 Integration controls call the real prospective CSO pure functions with
-constructed compatibility records (synthetic review data; no official image,
-receiver or native observation). A few stub controls isolate BSO's own refusal
+constructed v2 runtime selections (synthetic artifact and installation-receipt
+pin; no official image, receipt file, receiver or native observation). The v2
+selection carries no purpose or support verdict: every purpose uses the same
+selection and its route's own runtime checks; historical v1 property/receiving
+records and caller-added verdicts refuse. A few stub controls isolate BSO's own refusal
 vocabulary. No source owner loop, process, network or authority is exercised.
 """
 import copy
@@ -14,6 +17,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import tempfile
 import threading
 import types
 import unittest
@@ -43,8 +47,19 @@ def digest(value):
                                     ensure_ascii=True, allow_nan=False).encode('ascii')).hexdigest()
 
 
-def record(release='0.175.0', *, purposes=('startup', 'health', 'maintenance'), unresolved=()):
-    """Same construction as native_compatibility_test.constructed_record: synthetic data only."""
+RECEIPT_PIN = {'path': str(Path(tempfile.gettempdir()).resolve() / 'constructed-installation-receipt.json'),
+               'bytes': 700, 'sha256': 'b' * 64}  # A constructed pin; no receipt file is read by these pure checks.
+
+
+def record(release='0.175.0'):
+    """The CSO's own v2 builder over a constructed artifact: synthetic data only, no support verdict."""
+    image = hashlib.sha256(('CONSTRUCTED-NO-NATIVE-IMAGE:' + release).encode()).hexdigest()
+    return CSO.owned_stdio_runtime_selection_v2(
+        {'release': release, 'platform': 'windows-x86_64', 'bytes': 123456, 'sha256': image}, dict(RECEIPT_PIN))
+
+
+def historical_v1_record(release='0.175.0', *, purposes=('startup', 'health', 'maintenance'), unresolved=()):
+    """The superseded v1 property/receiving record (historical engineering); the current CSO refuses it."""
     image = hashlib.sha256(('CONSTRUCTED-NO-NATIVE-IMAGE:' + release).encode()).hexdigest()
     evidence = {'locator': 'constructed-fixture:no-native-observation', 'sha256': 'b' * 64}
     value = {
@@ -110,13 +125,12 @@ class CurrentWindowRealCso(unittest.TestCase):
                 BSO._dg18_current_window_v1(value, CSO, {'native_version': value['native_version'],
                                                          'native_executable_sha256': 'e' * 64})
 
-    def test_startup_only_record_cannot_enter_health(self):
-        rec = record(purposes=('startup',))
-        with self.assertRaisesRegex(ValueError, 'NATIVE_COMPATIBILITY_SCOPE_NOT_SUPPORTED'):
-            BSO._dg18_current_window_v1(selected(rec), CSO, capture(rec))
-        rec = record(unresolved=('quiescence',))
-        with self.assertRaisesRegex(ValueError, 'REQUIRED_PROPERTY_UNESTABLISHED:quiescence'):
-            BSO._dg18_current_window_v1(selected(rec), CSO, capture(rec))
+    def test_historical_or_verdict_bearing_record_cannot_enter_health(self):
+        # v2 has no purpose/property verdicts: the superseded v1 record and a caller-added verdict both refuse.
+        for rec in (historical_v1_record(), historical_v1_record(purposes=('startup',)),
+                    dict(record(), purposes=['startup', 'health']), dict(record(), status='SUPPORTED')):
+            with self.subTest(schema=rec['schema'], keys=sorted(rec)),                     self.assertRaisesRegex(ValueError, 'NATIVE_COMPATIBILITY_RECORD'):
+                BSO._dg18_current_window_v1(selected(rec), CSO, capture(rec))
 
     def test_capture_must_match_selected_image_and_version(self):
         rec = record()
@@ -182,9 +196,9 @@ class MaintenanceClassification(unittest.TestCase):
                                      owned_stdio_current_window_v1=CSO.owned_stdio_current_window_v1,
                                      owned_stdio_selected_profile_v1=CSO.owned_stdio_selected_profile_v1)
 
-    def test_selected_health_only_record_cannot_select_maintenance_hold(self):
-        for rec, reason in ((record(purposes=('startup', 'health')), 'SCOPE_NOT_SUPPORTED'),
-                            (record(unresolved=('native_boundaries',)), 'UNESTABLISHED:native_boundaries')):
+    def test_historical_or_verdict_bearing_record_cannot_select_maintenance_hold(self):
+        for rec, reason in ((historical_v1_record(purposes=('startup', 'health')), 'NATIVE_COMPATIBILITY_RECORD'),
+                            (dict(record(), purposes=['maintenance']), 'NATIVE_COMPATIBILITY_RECORD')):
             value = selected(rec)
             producer = self.producer(self.selected_owner(value), capture(rec), runtime=(value, None))
             with self.subTest(reason=reason), self.assertRaisesRegex(ValueError, reason):
@@ -227,7 +241,7 @@ class SelectionTransfer(unittest.TestCase):
         return types.SimpleNamespace(owned_stdio_selected_profile_v1=CSO.owned_stdio_selected_profile_v1)
 
     def test_equal_descriptor_passes_at_health_scope(self):
-        rec = record(purposes=('startup', 'health'))
+        rec = record()
         with self.assertRaises(Stop):
             self.transfer(self.real(), descriptor(rec), selected(rec))
         selector = mock.Mock(return_value=descriptor(rec))
@@ -244,9 +258,9 @@ class SelectionTransfer(unittest.TestCase):
                     self.assertRaisesRegex(ValueError, 'LIVE_TRANSFER_OBSERVATION_PROFILE_CHANGED'):
                 self.transfer(self.real(), ledger, selected(rec))
 
-    def test_startup_only_unknown_and_absent_owner_refuse(self):
-        rec = record(purposes=('startup',))
-        with self.assertRaisesRegex(ValueError, 'SCOPE_NOT_SUPPORTED'):
+    def test_historical_unknown_and_absent_owner_refuse(self):
+        rec = historical_v1_record(purposes=('startup',))
+        with self.assertRaisesRegex(ValueError, 'NATIVE_COMPATIBILITY_RECORD'):
             self.transfer(self.real(), descriptor(rec), selected(rec))
         with self.assertRaisesRegex(ValueError, 'NATIVE_COMPATIBILITY_UNSUPPORTED_CURRENT_ROUTE'):
             self.transfer(self.real(), None, historical('0.175.0'))
@@ -262,9 +276,11 @@ class SelectionTransfer(unittest.TestCase):
     def test_maintenance_profile_helper_requires_maintenance_scope(self):
         rec = record()
         self.assertEqual(BSO._dg18_profile_v1(CSO, selected(rec), 'maintenance'), descriptor(rec))
-        rec = record(purposes=('startup', 'health'))
-        with self.assertRaisesRegex(ValueError, 'SCOPE_NOT_SUPPORTED'):
+        rec = historical_v1_record(purposes=('startup', 'health'))
+        with self.assertRaisesRegex(ValueError, 'NATIVE_COMPATIBILITY_RECORD'):
             BSO._dg18_profile_v1(CSO, selected(rec), 'maintenance')
+        with self.assertRaisesRegex(ValueError, 'NATIVE_COMPATIBILITY_PURPOSE'):
+            BSO._dg18_profile_v1(CSO, selected(record()), 'support')
 
 
 class StaticBounds(unittest.TestCase):

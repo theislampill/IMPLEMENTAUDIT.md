@@ -177,38 +177,35 @@ def _sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def _compatibility_record(binary, release='0.175.0'):
-    """Constructed compatibility data (as native_compatibility_test): synthetic review, never support or a grant."""
-    ref = {'locator': 'constructed-fixture:no-native-observation', 'sha256': 'b' * 64}
-    record = {'schema': 'implementaudit.codex-owned-stdio-compatibility.v1',
-              'artifact': {'release': release, 'platform': 'windows-x86_64', 'bytes': binary['bytes'],
-                           'sha256': binary['sha256']},
-              'origin': {'repository': 'openai/codex', 'tag': 'rust-v' + release,
-                         'asset': 'codex-x86_64-pc-windows-msvc.exe', 'asset_sha256': binary['sha256'],
-                         'evidence': [dict(ref)]},
-              'interface': {'surface': 'DG18-OWNED-STDIO-SURFACE-V1', 'experimental': True,
-                            'projection_sha256': 'c' * 64, 'fingerprint_sha256': 'd' * 64, 'evidence': [dict(ref)]},
-              'observation': {'grammar_id': 'codex-app-server-0.174.0-windows-owned-stdio-v1',
-                              'config_contract': 'DG18-OWNED-STDIO-CONFIG-V1',
-                              'source_contract': 'DG18-OWNED-STDIO-SOURCE-V1'},
-              'properties': {name: {'status': 'ESTABLISHED', 'basis': 'CARRYOVER', 'evidence': [dict(ref)],
-                                    'premises': ['CONSTRUCTED premise only'], 'limits': ['No actual native evidence']}
-                             for name in ('protocol', 'configuration', 'startup', 'source_identity', 'turn_usage',
-                                          'quiescence', 'native_boundaries', 'tool_lifecycle')},
-              'receiving': {'author': 'fixture-author', 'receiver': 'fixture-receiver', 'disposition': 'SUPPORTED',
-                            'purposes': ['startup', 'health', 'maintenance'], 'decision': dict(ref),
-                            'record_body_sha256': '', 'limits': ['Constructed identities only']},
-              'authority_ceiling': 'NONE'}
-    record['receiving']['record_body_sha256'] = _sha(json.dumps(
-        {k: v for k, v in record.items() if k != 'receiving'}, sort_keys=True, separators=(',', ':'),
-        ensure_ascii=True, allow_nan=False).encode('ascii'))
-    return record
+_COMPAT_CSO = None
 
 
-def _compatibility_file(directory, binary=None):
-    path = Path(directory) / 'compatibility.json'
-    path.write_bytes(json.dumps(_compatibility_record(binary or {'bytes': 1, 'sha256': 'a' * 64}),
-                                sort_keys=True, ensure_ascii=True).encode('ascii'))
+def _installation_receipt(binary, release='0.175.0'):
+    """A constructed vendor installation receipt (as Pro's provision fixture): synthetic provenance, never actual."""
+    return {'schema': 'implementaudit.codex-vendor-installation-receipt.v1',
+            'artifact': {'release': release, 'platform': 'windows-x86_64', 'bytes': binary['bytes'],
+                         'sha256': binary['sha256']},
+            'method': 'OPENAI_VENDOR_MANAGED_INSTALLATION',
+            'evidence': [{'locator': 'fixture:constructed-installation-not-actual-provenance', 'sha256': 'e' * 64}],
+            'authority_ceiling': 'NONE'}
+
+
+def _compatibility_record(binary, release='0.175.0', receipt_pin=None):
+    """The CSO's own v2 runtime selection over a constructed artifact: no support verdict, never a grant."""
+    global _COMPAT_CSO
+    if _COMPAT_CSO is None:
+        _COMPAT_CSO = _load('_nhe_compat_cso', OR_SOURCE_TEMPLATE)
+    pin = receipt_pin or {'path': str(Path(tempfile.gettempdir()).resolve() / 'constructed-installation-receipt.json'),
+                          'bytes': 1, 'sha256': 'b' * 64}
+    return _COMPAT_CSO.owned_stdio_runtime_selection_v2(
+        {'release': release, 'platform': 'windows-x86_64', 'bytes': binary['bytes'], 'sha256': binary['sha256']},
+        dict(pin))
+
+
+def _installation_receipt_file(directory, binary=None):
+    path = Path(directory).resolve() / 'installation-receipt.json'
+    path.write_bytes(json.dumps(_installation_receipt(binary or {'bytes': 1, 'sha256': 'a' * 64}),
+                                sort_keys=True, separators=(',', ':'), ensure_ascii=True).encode('ascii'))
     return path
 
 
@@ -2450,11 +2447,11 @@ class ProvisioningHelperControls(unittest.TestCase):
                     code, result = _provision(*base, *[item for pair in arguments.items() for item in pair])
                     self.assertEqual((code, result), (2, {'status': 'REFUSED', 'reason': reason}))
                     self.assertFalse(out.exists())
-            # With every owner decision (and the selected compatibility record) present the refusal moves on to
+            # With every owner decision (and the installation receipt input) present the refusal moves on to
             # the environment checks.
             base[2] = REPO
             code, result = _provision(*base, *[item for pair in self.OWNER_ARGUMENTS.items() for item in pair],
-                                      '--compatibility-record', _compatibility_file(temporary))
+                                      '--installation-receipt', _installation_receipt_file(temporary))
             self.assertEqual((code, result), (2, {'status': 'REFUSED', 'reason': 'TARGET_MUST_BE_SEPARATE_CHECKOUT'}))
             self.assertFalse(out.exists())
 
@@ -2554,7 +2551,7 @@ class ProvisioningHelperControls(unittest.TestCase):
             code, result = _provision('stage-a-template', '--target', absent, '--producer-root', absent,
                                       '--out', Path(temporary).resolve() / 't.json', '--execute', *arguments,
                                       '--initial-schema', 'initial-v2',
-                                      '--compatibility-record', _compatibility_file(temporary))
+                                      '--installation-receipt', _installation_receipt_file(temporary))
             self.assertEqual((code, result), (2, {'status': 'REFUSED', 'reason': 'TARGET_ABSENT_OR_RELATIVE'}))
             code, result = _provision('status', '--target', absent)
             self.assertEqual((code, result), (2, {'status': 'REFUSED', 'reason': 'TARGET_ABSENT_OR_RELATIVE'}))
@@ -2574,7 +2571,7 @@ class ProvisioningHelperControls(unittest.TestCase):
             # Control: a valid choice proceeds to the environment checks.
             base[2] = REPO
             code, result = _provision(*base, *arguments, '--initial-schema', 'initial-v2',
-                                      '--compatibility-record', _compatibility_file(temporary))
+                                      '--installation-receipt', _installation_receipt_file(temporary))
             self.assertEqual((code, result), (2, {'status': 'REFUSED', 'reason': 'TARGET_MUST_BE_SEPARATE_CHECKOUT'}))
             self.assertFalse(out.exists())
 
@@ -3497,7 +3494,7 @@ exec(helpers)                                        # PROCESS_HELPERS
 # This harness is the outside owner's DIRECT child: the real admission, no injection.
 binding = load('nhe_sa_binding', binding_path).admit_owner_operation_v1()
 claim = load('nhe_sa_claim', claim_path)
-launches = []
+launches, prechecks = [], []
 created_pins, pin_failures = [], []                  # Every PinnedFile the live producer created; one injection.
 def instrument_claim(module):
     # The producer's own claim module (loaded from its pin by the helper), so only the producer's pins are seen.
@@ -3526,7 +3523,8 @@ MODE = {'happy': 'startup', 'turn': 'startup', 'interrupt': 'startup', 'expiry':
         'observer_pin_close_fail': 'hold_pipe',
         'watchdog_hold': 'hold_pipe', 'reader_start_interrupt': 'hold_pipe', 'clamp': 'startup',
         'writer_start_interrupt': 'hold_pipe', 'pin_close_fail': 'hold_pipe',
-        'health': 'health_0174', 'health_tool': 'health_0174_tool'}[scenario]
+        'health': 'health_0174', 'health_tool': 'health_0174_tool',
+        'precheck_refused': 'startup', 'config_refused': 'config_mcp', 'health_config_refused': 'config_features'}[scenario]
 HEALTH = scenario.startswith('health')               # --scope health-only: the same startup plus ONE health turn.
 fired = []                                            # The exact fixture interrupt object, for identity checks.
 THREAD = '0193a8d0-0000-7000-8000-00000000c0de'
@@ -3621,32 +3619,21 @@ context = {'repo': repo, 'controller': 'fixture-controller', 'claim_id': '1' * 3
            'run_root_identity': '.IMPLEMENTAUDIT/runs/fixture-Ab12Cd'}
 now = time.time_ns() // 1_000_000
 def compat_record(binary):
-    # Constructed compatibility data for the held stub image (as native_compatibility_test): synthetic review only.
-    def digest(value):
-        return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':'), ensure_ascii=True,
-                                         allow_nan=False).encode('ascii')).hexdigest()
-    ref = {'locator': 'constructed-fixture:no-native-observation', 'sha256': 'b' * 64}
-    record = {'schema': 'implementaudit.codex-owned-stdio-compatibility.v1',
-              'artifact': {'release': '0.175.0', 'platform': 'windows-x86_64', 'bytes': binary['bytes'],
-                           'sha256': binary['sha256']},
-              'origin': {'repository': 'openai/codex', 'tag': 'rust-v0.175.0',
-                         'asset': 'codex-x86_64-pc-windows-msvc.exe', 'asset_sha256': binary['sha256'],
-                         'evidence': [dict(ref)]},
-              'interface': {'surface': 'DG18-OWNED-STDIO-SURFACE-V1', 'experimental': True,
-                            'projection_sha256': 'c' * 64, 'fingerprint_sha256': 'd' * 64, 'evidence': [dict(ref)]},
-              'observation': {'grammar_id': 'codex-app-server-0.174.0-windows-owned-stdio-v1',
-                              'config_contract': 'DG18-OWNED-STDIO-CONFIG-V1',
-                              'source_contract': 'DG18-OWNED-STDIO-SOURCE-V1'},
-              'properties': {name: {'status': 'ESTABLISHED', 'basis': 'CARRYOVER', 'evidence': [dict(ref)],
-                                    'premises': ['CONSTRUCTED premise only'], 'limits': ['No actual native evidence']}
-                             for name in ('protocol', 'configuration', 'startup', 'source_identity', 'turn_usage',
-                                          'quiescence', 'native_boundaries', 'tool_lifecycle')},
-              'receiving': {'author': 'fixture-author', 'receiver': 'fixture-receiver', 'disposition': 'SUPPORTED',
-                            'purposes': ['startup', 'health', 'maintenance'], 'decision': dict(ref),
-                            'record_body_sha256': '', 'limits': ['Constructed identities only']},
-              'authority_ceiling': 'NONE'}
-    record['receiving']['record_body_sha256'] = digest({k: v for k, v in record.items() if k != 'receiving'})
-    return record
+    # The CSO's own v2 selection for the held stub image over a constructed installation receipt file (synthetic
+    # provenance only); the launcher holds and re-validates this exact file.
+    raw = json.dumps({'schema': 'implementaudit.codex-vendor-installation-receipt.v1',
+                      'artifact': {'release': '0.175.0', 'platform': 'windows-x86_64', 'bytes': binary['bytes'],
+                                   'sha256': binary['sha256']},
+                      'method': 'OPENAI_VENDOR_MANAGED_INSTALLATION',
+                      'evidence': [{'locator': 'fixture:constructed-installation-not-actual-provenance',
+                                    'sha256': 'e' * 64}],
+                      'authority_ceiling': 'NONE'}, sort_keys=True, separators=(',', ':')).encode('ascii')
+    receipt = directory / 'installation-receipt.json'
+    receipt.write_bytes(raw)
+    builder = entry.load_module('nhe_sa_selection_builder', prospective / OWNER)
+    return builder.owned_stdio_runtime_selection_v2(
+        {'release': '0.175.0', 'platform': 'windows-x86_64', 'bytes': binary['bytes'], 'sha256': binary['sha256']},
+        {'path': str(receipt), 'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()})
 grant = {'schema': 'implementaudit.or-owned-stdio-stage-a.initial-v2', 'operation': 'stage-a-fixture',
          'effect': 'ONE_OR_STARTUP_WITHOUT_MODEL_OR_ROTATION', 'owner_decision_locator': 'sha256:' + '0' * 64,
          'operator': 'fixture-operator', 'runner_process': identity,
@@ -3683,7 +3670,14 @@ if scenario == 'refusal':
     (profile / '.or-stage-a-start-stage-a-fixture').write_bytes(b'prior attempt\n')
 def stub_popen(argv, **options):
     # Seam: the pinned binary is replaced by the offline stub under the same interpreter image.
-    assert argv == [grant['binary']['path'], 'app-server', '--listen', 'stdio://'], argv
+    root = ['--disable', 'hooks', '--disable', 'plugins', '--disable', 'apps', '-c', 'notify=[]', 'app-server',
+            '--strict-config']
+    if argv == [grant['binary']['path']] + root + ['--print-startup-config']:
+        prechecks.append(argv)  # The bounded pre-server requirements check, after the attempt marker.
+        precheck = 'precheck_forced_pin' if scenario == 'precheck_refused' else 'normal'
+        return subprocess.Popen([sys.executable, '-I', '-B', stub, precheck, str(side), str(rollout),
+                                 '--print-startup-config'], **options)
+    assert argv == [grant['binary']['path']] + root + ['--listen', 'stdio://'], argv
     launches.append(argv)
     child = subprocess.Popen([sys.executable, '-I', '-B', stub, MODE, str(side), str(rollout)], **options)
     # Exact identities of the controlled members for the test's own creation-bound readback.
@@ -3697,16 +3691,10 @@ fixture_git = types.SimpleNamespace(native_process_identity_v1=claim.native_proc
 def load_runner():
     module = entry.load_module('nhe_sa_runner', runner_path)
     real_validate = module._validate_scope
-    # Seams only: git/controller reads (fixture subject), pre-pointer read, network release read, binary.
+    # Seams only: git/controller reads (fixture subject), pre-pointer read, binary. START has no network read.
     # The REAL _validate_scope still checks fields, effect, owner fields, bounds, subject, runner_process, RPC scope.
     module._validate_scope = lambda owner, ctx, value: real_validate(fixture_git, ctx, value)
     module._check_initial = lambda owner, ctx, value: None
-    def tagged_release(host, path, end):  # The exact official tag endpoint only; no network is touched.
-        assert (host, path) == ('api.github.com', '/repos/openai/codex/releases/tags/rust-v0.175.0'), (host, path)
-        return ({'tag_name': 'rust-v0.175.0', 'draft': False, 'prerelease': False,
-                 'assets': [{'name': 'codex-x86_64-pc-windows-msvc.exe', 'size': grant['binary']['bytes'],
-                             'digest': 'sha256:' + grant['binary']['sha256']}]}, 'f' * 64)
-    module._release_read = tagged_release
     module.subprocess = types.SimpleNamespace(Popen=stub_popen, PIPE=subprocess.PIPE, DEVNULL=subprocess.DEVNULL,
                                               CREATE_NO_WINDOW=subprocess.CREATE_NO_WINDOW)
     return module
@@ -3796,7 +3784,9 @@ print(json.dumps({
     'holder_alive_after_final': alive(holder) if holder else None,  # Observed BEFORE this driver exits.
     'binding': binding, 'driver': os.getpid(),
     'interrupted': interrupted, 'elapsed': elapsed, 'final': records[-1], 'records': records,
-    'launches': len(launches), 'attempts': attempts, 'runner_sha256': hashlib.sha256(runner_path.read_bytes()).hexdigest(),
+    'launches': len(launches), 'prechecks': len(prechecks), 'attempts': attempts,
+    'admission': json.loads((profile / '.or-stage-a-admission-stage-a-fixture.json').read_bytes())
+                 if (profile / '.or-stage-a-admission-stage-a-fixture.json').exists() else None, 'runner_sha256': hashlib.sha256(runner_path.read_bytes()).hexdigest(),
     'received': received.read_text().splitlines() if received.exists() else [],
     'turn_start_count': len((side / 'turn-start.count').read_text().splitlines()) if (side / 'turn-start.count').exists() else 0,
     'grandchild': int(grandchild.read_text().split()[0]) if grandchild.exists() else None,
@@ -3896,8 +3886,20 @@ class StageAOnlyRunControls(unittest.TestCase):
         self.assertEqual(final['effects'], {'STAGE_A_STARTUP': 'CONFIRMED'})
         self._assert_observed(final['retirement'])
         self._assert_joined(value, forced=False)
-        self.assertEqual(final['requests_admitted'], ['initialize', 'initialized', 'thread/start', 'thread/read'])
+        self.assertEqual(final['requests_admitted'], ['initialize', 'initialized', 'config/read', 'thread/start',
+                                                      'thread/read'])
         self.assertEqual(value['received'], final['requests_admitted'])
+        self.assertEqual((value['prechecks'], value['launches']), (1, 1))
+        # v2 admission: FINAL carries the identity-bound sidecar's path and digest; it was ADMITTED.
+        admission = final['admission']
+        self.assertEqual((admission['present'], admission['stage'], admission['refusal']), (True, 'ADMITTED', None))
+        self.assertEqual(admission['schema'], 'implementaudit.or-owned-stdio-admission.v1')
+        self.assertRegex(admission['sha256'], '^[0-9a-f]{64}$')
+        self.assertTrue(admission['path'].endswith('.or-stage-a-admission-stage-a-fixture.json'))
+        self.assertEqual(value['admission']['thread_id'], THREAD)
+        self.assertEqual(value['admission']['runtime_configuration']['active_mcp_count'], 0)
+        self.assertIs(value['admission']['startup_requirements']['requirements']['integration_features_forced_on'],
+                      False)
         facts = value['facts']
         self.assertEqual(facts['schema'], entry.STAGE_A_ONLY_FACTS_SCHEMA)
         self.assertEqual(facts['thread_id'], THREAD)
@@ -3911,11 +3913,11 @@ class StageAOnlyRunControls(unittest.TestCase):
         rate = [f for f in facts['frames'] if f.get('method') == 'account/rateLimits/updated'][0]
         self.assertEqual((rate['keys'], rate['params_keys']), (['method', 'params'], ['rateLimits']))
         self.assertEqual([f['request_method'] for f in facts['frames'] if f['kind'] == 'response'],
-                         ['initialize', 'thread/start', 'thread/read'])
+                         ['initialize', 'config/read', 'thread/start', 'thread/read'])
         self.assertTrue(facts['observer']['complete'], facts['observer'])
         self.assertIs(final['observation_complete'], True)
-        self.assertEqual(final['requests_by_method'], {'initialize': 1, 'initialized': 1, 'thread/start': 1,
-                                                       'thread/read': 1})
+        self.assertEqual(final['requests_by_method'], {'initialize': 1, 'initialized': 1, 'config/read': 1,
+                                                       'thread/start': 1, 'thread/read': 1})
         self.assertFalse(final['pre_close']['connection_ended_before_close'], final['pre_close'])
         observation = [r for r in value['records'] if r['kind'] == 'STAGE_A_ONLY_OBSERVATION']
         self.assertEqual(len(observation), 1)
@@ -4041,7 +4043,7 @@ class StageAOnlyRunControls(unittest.TestCase):
             self.assertRegex(name, '^<unknown-key:hmac=[0-9a-f]{16}>$')
         self.assertEqual(diagnosis['unknown_names'], {'methods': 1, 'keys': 2})
         self.assertEqual(value['names_in_journal'], [])
-        self.assertEqual(diagnosis['requests_admitted'], ['initialize', 'initialized', 'thread/start'])
+        self.assertEqual(diagnosis['requests_admitted'], ['initialize', 'initialized', 'config/read', 'thread/start'])
         self.assertEqual(diagnosis['requests_refused'], [])
         refusal = diagnosis['first_owner_refusal']
         self.assertEqual((refusal['stage'], refusal['method']), ('record', marked[0]))
@@ -4224,6 +4226,42 @@ class StageAOnlyRunControls(unittest.TestCase):
         self.assertEqual(len(marker), 1, diagnosis['notification_methods'])
         self.assertEqual(diagnosis['first_owner_refusal']['method'], marker[0])
 
+    def _assert_admission_refused(self, value, stage, classification, reason, *, server, scope='stage-a-only'):
+        final = value['final']
+        self.assertEqual(final['status'], 'HEALTH_ONLY_REFUSED_BEFORE_TURN_DISPATCH' if scope == 'health-only'
+                         else 'REFUSED', final)
+        self.assertEqual(final['effects'], {'STAGE_A_STARTUP': 'UNKNOWN'})  # The vendor image ran; consumed.
+        self.assertEqual((value['prechecks'], value['launches']), (1, 1 if server else 0))
+        self.assertNotIn('thread/start', value['received'])
+        self.assertEqual(value['turn_start_count'], 0)
+        states = [r['state'] for r in value['records'] if r['kind'] == 'EFFECT' and r['effect'] == 'STAGE_A_STARTUP']
+        self.assertEqual(states, ['INTENDED', 'ATTEMPTED', 'UNKNOWN'])  # Attempted once, never retried.
+        settled = [r for r in value['records'] if r['kind'] == 'EFFECT' and r['state'] == 'UNKNOWN'][0]['evidence']
+        self.assertEqual(settled, {'refusal_stage': stage, 'refusal_classification': classification,
+                                   'reason': reason, 'attempt_consumed': True, 'thread_created': False,
+                                   'retried': False, 'regular_server_spawned': server})
+        stops = [r.get('code') for r in value['records'] if r['kind'] == 'ENTRY_STOP']
+        self.assertIn('STAGE_A_ADMISSION_REFUSED:' + classification + ':' + reason, stops)
+        admission = final['admission']
+        self.assertEqual((admission['present'], admission['stage'], admission['refusal']), (True, stage, reason))
+        self.assertEqual((value['admission']['thread_id'], value['admission']['runtime_configuration']), (None, None))
+        self._assert_joined(value, forced=False, result='RESULT_UNKNOWN_EFFECTS_RETIRED')
+
+    def test_pre_server_policy_refusal_is_consumed_unretried_and_classified(self):
+        value = self._run('precheck_refused')
+        self._assert_no_model_or_rotation(value)
+        self._assert_admission_refused(value, 'PRE_SERVER_POLICY_REFUSED',
+                                       'ATTEMPT_CONSUMED_PRE_SERVER_POLICY_REFUSED',
+                                       'NATIVE_STARTUP_INTEGRATION_FORCED_BY_POLICY', server=False)
+        self.assertEqual(value['received'], [])
+
+    def test_pre_thread_config_refusal_sends_no_thread_start_and_is_classified(self):
+        value = self._run('config_refused')
+        self._assert_no_model_or_rotation(value)
+        self._assert_admission_refused(value, 'PRE_THREAD_CONFIG_REFUSED', 'ATTEMPT_CONSUMED_PRE_THREAD_CONFIG_REFUSED',
+                                       'NATIVE_RUNTIME_MCP_ENABLED_OR_UNKNOWN', server=True)
+        self.assertEqual(value['received'], ['initialize', 'initialized', 'config/read'])
+
     def test_named_initial_template_from_provisioning_completes_through_the_driver(self):
         """Revision 6/7: the tool's named-initial-v2 template (explicitly chosen) runs end to end, naming once."""
         value = self._run('named')
@@ -4235,7 +4273,7 @@ class StageAOnlyRunControls(unittest.TestCase):
         self.assertEqual(final['status'], 'STAGE_A_ONLY_COMPLETED')
         self.assertEqual(final['effects'], {'STAGE_A_STARTUP': 'CONFIRMED'})
         self.assertEqual(final['requests_admitted'],
-                         ['initialize', 'initialized', 'thread/start', 'thread/name/set', 'thread/read'])
+                         ['initialize', 'initialized', 'config/read', 'thread/start', 'thread/name/set', 'thread/read'])
         self.assertEqual(value['received'], final['requests_admitted'])
         self.assertIn('thread/name/updated', value['facts']['notification_methods'])
         self.assertEqual(value['facts']['unknown_names'], {'methods': 0, 'keys': 0})
@@ -4684,9 +4722,13 @@ class HealthOnlyRunControls(unittest.TestCase):
             self.assertEqual(final[field], 'NOT_EXERCISED', field)
         self.assertEqual(final['health_turn']['release_admission']['purpose'], 'health')
         # One process, one startup, one thread, one turn: no resume, no second thread/start, no consumer launch.
-        self.assertEqual(value['received'], ['initialize', 'initialized', 'thread/start', 'thread/read', 'turn/start',
-                                             'thread/read'])
-        self.assertEqual((value['launches'], value['turn_start_count']), (1, 1))
+        self.assertEqual(value['received'], ['initialize', 'initialized', 'config/read', 'thread/start', 'thread/read',
+                                             'turn/start', 'thread/read'])
+        self.assertEqual((value['prechecks'], value['launches'], value['turn_start_count']), (1, 1, 1))
+        admission = final['admission']
+        self.assertEqual((admission['present'], admission['stage']), (True, 'ADMITTED'))
+        self.assertRegex(admission['sha256'], '^[0-9a-f]{64}$')
+        self.assertEqual(value['admission']['selection_sha256'], admission['selection_sha256'])
         self.assertEqual(final['requests_admitted'], value['received'])
         self.assertEqual(value['operator_files'], ['driver-identity.json', 'startup-facts.json'])
         self.assertEqual(value['repo_files'], [])  # No preparation/reservation/READY refs or objects were written.
@@ -4700,6 +4742,14 @@ class HealthOnlyRunControls(unittest.TestCase):
         # The join's SUCCESS_STATUSES do not include HEALTH_ONLY_COMPLETED (not adopted there): a clean health-only
         # run is never read as a proceed-without-reconciliation result, in particular not as a full completion.
         self._assert_joined(value, forced=False, result='RESULT_NOT_COMPLETED_RETIRED')
+
+    def test_health_config_refusal_dispatches_no_thread_or_turn(self):
+        value = self._run('health_config_refused')
+        StageAOnlyRunControls._assert_admission_refused(
+            self, value, 'PRE_THREAD_CONFIG_REFUSED', 'ATTEMPT_CONSUMED_PRE_THREAD_CONFIG_REFUSED',
+            'NATIVE_RUNTIME_INTEGRATIONS_ENABLED_OR_UNKNOWN', server=True, scope='health-only')
+        self.assertEqual(value['received'], ['initialize', 'initialized', 'config/read'])
+        self.assertIs(value['final']['full_route_exercised'], False)
 
     def test_health_tool_call_is_a_failed_witness_with_unknown_effect(self):
         value = self._run('health_tool')

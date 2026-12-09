@@ -125,29 +125,26 @@ def binding():
             'state_sha256':'3'*64,'roadmap_sha256':'4'*64},
         'source_bytes':1000,'source_tokens':200,'thread_id':THREAD,'turn_id':TURN}
 
-def compat_record(release='0.174.0', image=IMAGE):
-    """Constructed compatibility data (as native_compatibility_test): synthetic review, no authority."""
-    def digest(value):
-        return sha(json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=True,allow_nan=False).encode('ascii'))
-    ref={'locator':'constructed-fixture:no-native-observation','sha256':'b'*64}
-    record={'schema':'implementaudit.codex-owned-stdio-compatibility.v1',
+def installation_receipt_file(path, release='0.174.0', image=IMAGE):
+    """A constructed installation receipt (as Pro's provision fixture): synthetic provenance, never actual evidence."""
+    value={'schema':'implementaudit.codex-vendor-installation-receipt.v1',
         'artifact':{'release':release,'platform':'windows-x86_64','bytes':image['bytes'],'sha256':image['sha256']},
-        'origin':{'repository':'openai/codex','tag':'rust-v'+release,'asset':'codex-x86_64-pc-windows-msvc.exe',
-                  'asset_sha256':image['sha256'],'evidence':[dict(ref)]},
-        'interface':{'surface':'DG18-OWNED-STDIO-SURFACE-V1','experimental':True,'projection_sha256':'c'*64,
-                     'fingerprint_sha256':'d'*64,'evidence':[dict(ref)]},
-        'observation':{'grammar_id':'codex-app-server-0.174.0-windows-owned-stdio-v1',
-                       'config_contract':'DG18-OWNED-STDIO-CONFIG-V1','source_contract':'DG18-OWNED-STDIO-SOURCE-V1'},
-        'properties':{name:{'status':'ESTABLISHED','basis':'CARRYOVER','evidence':[dict(ref)],
-                            'premises':['CONSTRUCTED premise only'],'limits':['No actual native evidence']}
-                      for name in ('protocol','configuration','startup','source_identity','turn_usage','quiescence',
-                                   'native_boundaries','tool_lifecycle')},
-        'receiving':{'author':'fixture-author','receiver':'fixture-receiver','disposition':'SUPPORTED',
-                     'purposes':['startup','health','maintenance'],'decision':dict(ref),'record_body_sha256':'',
-                     'limits':['Constructed identities only']},
+        'method':'OPENAI_VENDOR_MANAGED_INSTALLATION',
+        'evidence':[{'locator':'fixture:constructed-installation-not-actual-provenance','sha256':'e'*64}],
         'authority_ceiling':'NONE'}
-    record['receiving']['record_body_sha256']=digest({k:v for k,v in record.items() if k!='receiving'})
-    return record
+    raw=json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=True).encode('ascii')
+    path.write_bytes(raw)
+    return {'path':str(path.resolve()),'bytes':len(raw),'sha256':sha(raw)}
+
+def compat_record(receipt_pin, release='0.174.0', image=IMAGE):
+    """The CSO's own v2 runtime selection over a constructed artifact and receipt pin: no support verdict."""
+    return OWNER.owned_stdio_runtime_selection_v2(
+        {'release':release,'platform':'windows-x86_64','bytes':image['bytes'],'sha256':image['sha256']},receipt_pin)
+
+PRECHECK_CHILD = r'''
+import json,sys
+sys.stdout.write(json.dumps({'appServerVersion':'0.174.0','configRequirements':{'requirements':None}})+'\n')
+'''
 
 def legacy_selection(version='0.174.0', image=None):
     return {'schema':'implementaudit.codex-owned-stdio-provider-selection.v2',
@@ -402,6 +399,9 @@ for line in sys.stdin:
     request=json.loads(line); method=request['method']
     if method=='initialized':continue
     result={}
+    if method=='config/read':
+        result={'config':{'features':{'hooks':False,'plugins':False,'apps':False},'notify':[],'mcp_servers':{}},
+                'origins':{},'layers':[]}
     if method in ('thread/start','thread/resume','thread/read'):
         result={'thread':{'id':thread,'path':sys.argv[5]}}
     if method=='turn/start':
@@ -446,12 +446,13 @@ class ComposedOwner(unittest.TestCase):
                 stage_owner.managed=lambda context:dict(old)
                 stage_owner.native_process_identity_v1=lambda pid:{'pid':pid,'creation_filetime':1,'image':str(image)}
                 template=(colocated/'owned_stdio_or_start.py').read_bytes()
-                record=compat_record()
+                record=compat_record(installation_receipt_file(work/'installation-receipt.json'))
                 grant={'schema':'implementaudit.or-owned-stdio-stage-a.v3','operation':'constructed-start',
                     'native_compatibility':record,
                     'expected_old':old,'binary':dict(IMAGE,path=str(image)),'profile':str(profile_dir),
                     'profile_config':pin(config),'runner_template':{'bytes':len(template),'sha256':sha(template)},
-                    'producer_pins':{k:v for k,v in pins.items() if k!='runner'},'initialize':{},
+                    'producer_pins':{k:v for k,v in pins.items() if k!='runner'},
+                    'initialize':{'capabilities':{'experimentalApi':True}},
                     'thread_start':{'cwd':str(repo),'experimentalRawEvents':True},
                     'expires_at_ms':time.time_ns()//1000000+20000,'maximum_seconds':19}
                 grant_path=work/'constructed-grant.json';grant_path.write_bytes(stage_owner.canonical(grant))
@@ -503,22 +504,23 @@ class ComposedOwner(unittest.TestCase):
                             # Windows image/release/grant authority are constructed
                             # seams. START's selection, config parser, marker,
                             # startup exchange, namespace and cleanup execute.
-                            held_pin=driver._held_pin
-                            def constructed_image_pin(owner,stack,pin_value,maximum,*,image=False):
-                                if image:
-                                    return stack.enter_context(owner.PinnedFile(Path(pin_value['path']),max_bytes=maximum)),None
-                                return held_pin(owner,stack,pin_value,maximum,image=image)
-                            launches=[]
+                            # The inert file stands for the constructed IMAGE identity: only its measurement is a
+                            # seam; the final-path resolution and the hold for the operation stay real.
+                            def constructed_image(owner,stack,binary):
+                                final=Path(binary['path']).resolve(strict=True)
+                                held=stack.enter_context(owner.PinnedFile(final,max_bytes=512*1024*1024))
+                                return held,final,dict(IMAGE)
+                            launches=[];prechecks=[]
                             def supplied_python_transport(argv,**kwargs):
-                                self.assertEqual(argv,[str(image),'app-server','--listen','stdio://'])
+                                if argv==[str(image)]+list(driver.STARTUP_REQUIREMENTS_ARGUMENTS):
+                                    prechecks.append(argv)
+                                    env=dict(kwargs.pop('env'),SYSTEMROOT=os.environ.get('SYSTEMROOT',''))
+                                    return subprocess.Popen([sys.executable,'-I','-B','-c',PRECHECK_CHILD],env=env,**kwargs)
+                                self.assertEqual(argv,[str(image)]+list(driver.APP_SERVER_ARGUMENTS))
                                 launches.append(argv)
                                 return process
-                            stack.enter_context(mock.patch.object(driver,'_held_pin',side_effect=constructed_image_pin))
+                            stack.enter_context(mock.patch.object(driver,'_held_image',side_effect=constructed_image))
                             stack.enter_context(mock.patch.object(driver,'_validate_scope',return_value=None))
-                            stack.enter_context(mock.patch.object(driver,'_release_read',return_value=({
-                                'tag_name':'rust-v0.174.0','draft':False,'prerelease':False,'assets':[{
-                                'name':'codex-x86_64-pc-windows-msvc.exe','digest':'sha256:'+IMAGE['sha256'],
-                                'size':IMAGE['bytes']}]},'e'*64)))
                             stack.enter_context(mock.patch.object(driver,'os',types.SimpleNamespace(
                                 name='nt',environ={},getpid=os.getpid,fsync=os.fsync)))
                             stack.enter_context(mock.patch.object(driver,'subprocess',types.SimpleNamespace(
@@ -528,7 +530,7 @@ class ComposedOwner(unittest.TestCase):
                             producer,facts=stack.enter_context(driver.open_owned_or_stage_a_v1(
                                 stage_owner,wrapped,{'repo':repo},emit=lambda x:None))
                             self.assertEqual(facts['source_path'],str(rollout))
-                            self.assertEqual(len(launches),1)
+                            self.assertEqual((len(prechecks),len(launches)),(1,1))
                             producer._fixture_startup_observer=observer
                             producer._fixture_record=record
                         else:
@@ -613,7 +615,8 @@ class ComposedOwner(unittest.TestCase):
             self.assertEqual(producer.loop.ledger._observation_profile,
                              source.require_owned_stdio_release_v1(IMAGE,producer._fixture_record)['observation_profile'])
             self.assertEqual(observer.installed_at_revision,0)
-            self.assertEqual(observer.requests_by_method(),{'initialize':1,'initialized':1,'thread/start':1,'thread/read':1})
+            self.assertEqual(observer.requests_by_method(),{'initialize':1,'initialized':1,'config/read':1,'thread/start':1,
+                                                            'thread/read':1})
             self.assertEqual(observer.model_turns,0)
             before=wire.read_bytes()
             with self.assertRaisesRegex(source.QuiescenceRefusal,'STAGE_A_ONLY_SCOPE_REFUSES_REQUEST'):

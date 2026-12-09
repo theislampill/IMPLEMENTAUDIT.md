@@ -3,16 +3,36 @@
 import ast
 import contextlib
 import hashlib
+import json
+import math
 import os
 from pathlib import Path
 import re
 import subprocess
+from subprocess import TimeoutExpired as _TimeoutExpired  # Kept when a caller substitutes the module.
 import threading
 import time
 
 
 OR_STAGE_A_GRANT_PIN = None
 MAX_STAGE_A_SECONDS = 600
+MAX_INSTALLATION_RECEIPT_BYTES = 64 * 1024
+MAX_STARTUP_REQUIREMENTS_BYTES = 256 * 1024
+# The model-free pre-server requirements read: its own bound inside the operation deadline, plus a short
+# retirement grace (kill, exit and pipe EOF) that also stays inside it.
+STARTUP_REQUIREMENTS_SECONDS = 20.0
+STARTUP_REQUIREMENTS_RETIRE_SECONDS = 0.5  # Kill-and-reap reserve kept inside the grant window.
+# Root overrides applied before any subcommand: hooks/plugins/apps disabled before startup, no notify program.
+ROOT_OVERRIDES = ('--disable', 'hooks', '--disable', 'plugins', '--disable', 'apps', '-c', 'notify=[]')
+# Same held image, cwd, CODEX_HOME and stripped environment; only the startup mode differs. No --listen/--stdio.
+STARTUP_REQUIREMENTS_ARGUMENTS = ROOT_OVERRIDES + ('app-server', '--strict-config', '--print-startup-config')
+APP_SERVER_ARGUMENTS = ROOT_OVERRIDES + ('app-server', '--strict-config', '--listen', 'stdio://')
+CURRENT_CONFIG_CONTRACT = 'DG18-OWNED-STDIO-CONFIG-V2'
+ATTEMPT_SCHEMA = 'implementaudit.or-owned-stdio-attempt.v2'
+ADMISSION_SCHEMA = 'implementaudit.or-owned-stdio-admission.v1'
+# Refusal stages AFTER the one-shot attempt marker (consumed, never retried, no thread created).
+PRE_SERVER_POLICY_REFUSED = 'PRE_SERVER_POLICY_REFUSED'
+PRE_THREAD_CONFIG_REFUSED = 'PRE_THREAD_CONFIG_REFUSED'
 
 
 def require(condition, reason):
@@ -20,67 +40,66 @@ def require(condition, reason):
         raise ValueError(reason)
 
 
-def _release_read(host, path, end):
-    import http.client
-    import json
+class StageAAdmissionRefusal(ValueError):
+    """A refusal after the attempt marker was written and before any thread exists.
+
+    The operation is spent (`attempt_consumed`); the vendor image may already have run (the pre-server
+    requirements read loads ordinary auth/policy), so this is never a zero-effect or retryable refusal."""
+
+    attempt_consumed = True
+
+    def __init__(self, stage, reason, observation=None):
+        super().__init__(stage + ':' + reason)
+        self.admission_stage, self.reason = stage, reason
+        self.observation = observation
+
+
+def _static_reason(text):
+    """Only a static refusal code is ever retained; anything else (values, messages) is not copied."""
+    return text if type(text) is str and re.fullmatch('[A-Z][A-Z0-9_]{0,95}', text) else 'UNCLASSIFIED'
+
+
+def _strict_json(raw, reason):
+    """UTF-8 JSON without duplicate keys, NaN/Infinity constants or non-finite (overflowing) numbers."""
     def unique(pairs):
         result = dict(pairs)
-        require(len(result) == len(pairs), 'OR_STAGE_A_DUPLICATE_RELEASE_FIELD')
+        require(len(result) == len(pairs), reason)
         return result
-    remaining = end - time.monotonic()
-    require(remaining > 0, 'OR_STAGE_A_DEADLINE')
-    connection = http.client.HTTPSConnection(host, timeout=min(remaining, 10))
+
+    def finite(text):
+        value = float(text)
+        require(math.isfinite(value), reason)
+        return value
+
+    def constant(_name):
+        raise ValueError(reason)
     try:
-        connection.request('GET', path, headers={'User-Agent': 'DG18-stable-readback',
-                                                 'Cache-Control': 'no-cache'})
-        response = connection.getresponse()
-        require(response.status == 200, 'OR_STAGE_A_RELEASE_UNAVAILABLE')
-        raw = response.read(2097153)
-        require(0 < len(raw) <= 2097152 and time.monotonic() < end, 'OR_STAGE_A_RELEASE_BOUND')
-        return json.loads(raw.decode('utf-8'), object_pairs_hook=unique), hashlib.sha256(raw).hexdigest()
-    finally:
-        connection.close()
+        return json.loads(raw.decode('utf-8'), object_pairs_hook=unique, parse_float=finite,
+                          parse_constant=constant)
+    except (UnicodeDecodeError, ValueError, RecursionError) as exc:
+        raise ValueError(reason) from exc
 
 
 _RELEASE = r'[0-9]+[.][0-9]+[.][0-9]+'
-_ASSET = 'codex-x86_64-pc-windows-msvc.exe'
-
-
-def _tagged_release(binary, release, end):
-    """Positive official origin for the exact selected release; never a "latest" query.
-
-    Publication of another release is a separate currency observation and does not change this image's
-    evidence. A failed or unreachable read is a pre-spawn refusal, never accepted origin."""
-    import http.client
-    require(type(release) is str and re.fullmatch(_RELEASE, release), 'OR_STAGE_A_COMPATIBILITY_RESULT')
-    tag = 'rust-v' + release
-    try:
-        gh, gh_sha = _release_read('api.github.com', '/repos/openai/codex/releases/tags/' + tag, end)
-    except (OSError, http.client.HTTPException) as exc:
-        raise ValueError('OR_STAGE_A_TAGGED_RELEASE_UNREACHABLE') from exc
-    require(type(gh) is dict and gh.get('draft') is False and gh.get('prerelease') is False
-            and gh.get('tag_name') == tag and type(gh.get('assets')) is list,
-            'OR_STAGE_A_TAGGED_RELEASE_NOT_STABLE')
-    assets = [a for a in gh['assets'] if type(a) is dict and a.get('name') == _ASSET]
-    require(len(assets) == 1 and assets[0].get('digest') == 'sha256:' + binary['sha256']
-            and type(assets[0].get('size')) is int and assets[0]['size'] == binary['bytes'],
-            'OR_STAGE_A_CLI_IDENTITY')
-    return dict(release=release, tag=tag, repository='openai/codex', asset=_ASSET,
-                image_sha256=binary['sha256'], github_sha256=gh_sha, observed_ns=time.time_ns())
+_CURRENT_OWNERS = ('require_owned_stdio_release_v1', 'owned_stdio_observation_grammar_v1',
+                   'require_owned_stdio_installation_receipt_v1', 'owned_stdio_startup_requirements_v2',
+                   'owned_stdio_runtime_configuration_v2')
 
 
 def _compatibility(source, binary, record):
-    """The CSO's pure release admission; an absent owner or unexpected result refuses (no literal fallback)."""
-    resolve = getattr(source, 'require_owned_stdio_release_v1', None)
-    grammar = getattr(source, 'owned_stdio_observation_grammar_v1', None)
-    require(callable(resolve) and callable(grammar), 'OR_STAGE_A_COMPATIBILITY_OWNER_ABSENT')
+    """The CSO's pure release admission; an absent owner or unexpected result refuses (no literal fallback).
+
+    Every CSO function the current direct runtime checks use must exist before the attempt is consumed."""
+    require(all(callable(getattr(source, name, None)) for name in _CURRENT_OWNERS),
+            'OR_STAGE_A_COMPATIBILITY_OWNER_ABSENT')
+    resolve, grammar = source.require_owned_stdio_release_v1, source.owned_stdio_observation_grammar_v1
     result = resolve(binary, record, purpose='startup')
     require(type(result) is dict and set(result) == {'cli_version', 'compatibility_sha256',
                                                      'observation_profile', 'config_contract'}
             and type(result['cli_version']) is str and re.fullmatch(_RELEASE, result['cli_version'])
             and type(result['compatibility_sha256']) is str
             and re.fullmatch('[0-9a-f]{64}', result['compatibility_sha256'])
-            and result['config_contract'] == 'DG18-OWNED-STDIO-CONFIG-V1'
+            and result['config_contract'] == CURRENT_CONFIG_CONTRACT
             and type(result['observation_profile']) is dict
             and set(result['observation_profile']) == {'schema', 'grammar_id', 'compatibility_sha256'}
             and result['observation_profile']['schema'] == 'implementaudit.codex-observation-selection.v1'
@@ -153,6 +172,161 @@ def _held_pin(owner, stack, pin, maximum, *, image=False):
               if image else _descriptor(raw))
     require(pin == dict(actual, path=str(path)), 'OR_STAGE_A_PIN_CHANGED')
     return held, raw
+
+
+def _held_image(owner, stack, binary):
+    """Resolve the configured command to its FINAL executable (links/junctions followed, strict), hold exactly
+    that file for the operation and measure the held bytes. Only this held final path is ever spawned."""
+    require(type(binary) is dict and set(binary) == {'path', 'bytes', 'sha256'} and type(binary['path']) is str,
+            'OR_STAGE_A_PIN_SHAPE')
+    configured = Path(binary['path'])
+    require(configured.is_absolute(), 'OR_STAGE_A_PIN_ALIAS')
+    final = configured.resolve(strict=True)
+    require(final.is_absolute() and final.is_file(), 'OR_STAGE_A_IMAGE_NOT_REGULAR')
+    held = stack.enter_context(owner.PinnedFile(final, max_bytes=512 * 1024 * 1024))
+    actual = {'bytes': final.stat().st_size, 'sha256': owner.native_held_image_sha256_v1(held)}
+    require(actual == {key: binary[key] for key in ('bytes', 'sha256')}, 'OR_STAGE_A_PIN_CHANGED')
+    return held, final, actual
+
+
+def _held_installation_receipt(owner, stack, source, record, image):
+    """Hold the exact installation receipt the selected record pins, for the whole operation.
+
+    Bytes/sha256 equal the pin; strict JSON; the CSO's pure receipt validator binds it to the record's
+    artifact; the measured held image equals that artifact. Never fetched, never created here."""
+    origin = record.get('origin') if type(record) is dict else None
+    pin = origin.get('receipt') if type(origin) is dict else None
+    require(type(pin) is dict and set(pin) == {'path', 'bytes', 'sha256'} and type(pin['path']) is str
+            and type(pin['bytes']) is int and 0 < pin['bytes'] <= MAX_INSTALLATION_RECEIPT_BYTES
+            and type(pin['sha256']) is str, 'OR_STAGE_A_INSTALLATION_RECEIPT_PIN')
+    path = Path(pin['path'])
+    require(path.is_absolute() and str(path) == pin['path'], 'OR_STAGE_A_INSTALLATION_RECEIPT_ALIAS')
+    try:
+        resolved = path.resolve(strict=True)
+    except OSError as exc:
+        raise ValueError('OR_STAGE_A_INSTALLATION_RECEIPT_ABSENT') from exc
+    require(resolved == path and path.is_file(), 'OR_STAGE_A_INSTALLATION_RECEIPT_ALIAS')
+    held = stack.enter_context(owner.PinnedFile(path, max_bytes=MAX_INSTALLATION_RECEIPT_BYTES))
+    raw = held.read()
+    require(_descriptor(raw) == {'bytes': pin['bytes'], 'sha256': pin['sha256']},
+            'OR_STAGE_A_INSTALLATION_RECEIPT_CHANGED')
+    receipt = _strict_json(raw, 'OR_STAGE_A_INSTALLATION_RECEIPT_JSON')
+    artifact = record['artifact']
+    try:
+        received = source.require_owned_stdio_installation_receipt_v1(artifact, receipt)
+    except ValueError as exc:
+        raise ValueError('OR_STAGE_A_INSTALLATION_RECEIPT_REFUSED:' + _static_reason(str(exc))) from exc
+    require(received == artifact and all(type(image[key]) is type(artifact[key]) and image[key] == artifact[key]
+                                         for key in ('bytes', 'sha256')),
+            'OR_STAGE_A_IMAGE_DIFFERS_FROM_RECEIVED_ARTIFACT')
+    return held, dict(pin)
+
+
+def _kill_quietly(process):
+    try:
+        if process.poll() is None:
+            process.kill()
+    except OSError:
+        pass
+
+
+def _startup_requirements(source, image, cwd, environment, end, cli_version, track):
+    """One bounded model-free `--print-startup-config` run of the held image; returns its CSO projection.
+
+    Requires bounded stdout, exit 0 and observed retirement (exit plus pipe EOF/release) before regular startup.
+    Raw stdout/stderr are never kept: only the CSO projection, the byte count and sha256 of stdout."""
+    started = time.monotonic()
+    limit = min(end - STARTUP_REQUIREMENTS_RETIRE_SECONDS, started + STARTUP_REQUIREMENTS_SECONDS)
+    observation = {'stdout_bytes': 0, 'stdout_sha256': None, 'exit_code': None, 'timed_out': False,
+                   'output_bound_exceeded': False, 'retired': False, 'elapsed_ms': None}
+
+    def refuse(reason):
+        observation['elapsed_ms'] = round((time.monotonic() - started) * 1000)
+        raise StageAAdmissionRefusal(PRE_SERVER_POLICY_REFUSED, reason, dict(observation))
+    if limit <= started:
+        refuse('OR_STAGE_A_STARTUP_REQUIREMENTS_DEADLINE')
+    process = subprocess.Popen([str(image), *STARTUP_REQUIREMENTS_ARGUMENTS], cwd=cwd, env=environment,
+                               stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                               creationflags=subprocess.CREATE_NO_WINDOW)
+    track(process)
+    chunks, state = [], {'bytes': 0, 'eof': False, 'over': False, 'error': None}
+    stream = process.stdout
+
+    def drain():
+        try:
+            while True:
+                chunk = stream.read1(65536) if hasattr(stream, 'read1') else stream.read(65536)
+                if not chunk:
+                    state['eof'] = True
+                    return
+                state['bytes'] += len(chunk)
+                if state['bytes'] > MAX_STARTUP_REQUIREMENTS_BYTES:
+                    state['over'] = True
+                    return
+                chunks.append(chunk)
+        except (OSError, ValueError) as exc:
+            state['error'] = type(exc).__name__
+    reader = threading.Thread(target=drain, daemon=True, name='startup-requirements-reader')
+    try:
+        reader.start()
+        reader.join(max(0.0, limit - time.monotonic()))
+        observation['timed_out'] = reader.is_alive()
+        if observation['timed_out'] or state['over']:
+            _kill_quietly(process)
+        grace = time.monotonic() + STARTUP_REQUIREMENTS_RETIRE_SECONDS
+        try:
+            code = process.wait(timeout=max(0.0, grace - time.monotonic()))
+        except _TimeoutExpired:
+            _kill_quietly(process)
+            try:
+                code = process.wait(timeout=max(0.05, grace - time.monotonic()))
+            except _TimeoutExpired:
+                code = None
+        reader.join(max(0.0, grace - time.monotonic()))
+        if not reader.is_alive():  # The reader no longer uses the read end: release it here.
+            stream.close()
+        observation.update(exit_code=code, retired=code is not None and not reader.is_alive() and stream.closed,
+                           output_bound_exceeded=state['over'], stdout_bytes=state['bytes'])
+    finally:
+        _kill_quietly(process)  # Never left running on any exit of this step.
+    raw = b''.join(chunks)
+    observation['stdout_sha256'] = hashlib.sha256(raw).hexdigest() if not state['over'] else None
+    if observation['timed_out']:
+        refuse('OR_STAGE_A_STARTUP_REQUIREMENTS_TIMEOUT')
+    if state['over']:
+        refuse('OR_STAGE_A_STARTUP_REQUIREMENTS_OUTPUT_BOUND')
+    if not observation['retired']:
+        refuse('OR_STAGE_A_STARTUP_REQUIREMENTS_NOT_RETIRED')
+    if code != 0:
+        refuse('OR_STAGE_A_STARTUP_REQUIREMENTS_EXIT')
+    if state['error'] is not None or not state['eof']:
+        refuse('OR_STAGE_A_STARTUP_REQUIREMENTS_READ')
+    if not raw:
+        refuse('OR_STAGE_A_STARTUP_REQUIREMENTS_EMPTY')
+    try:
+        document = _strict_json(raw, 'OR_STAGE_A_STARTUP_REQUIREMENTS_JSON')
+    except ValueError:
+        refuse('OR_STAGE_A_STARTUP_REQUIREMENTS_JSON')
+    try:
+        projection = source.owned_stdio_startup_requirements_v2(document, cli_version)
+    except ValueError as exc:
+        refuse(_static_reason(str(exc)))
+    observation['elapsed_ms'] = round((time.monotonic() - started) * 1000)
+    return dict(observation, requirements=projection)
+
+
+def _admission_path(profile, operation):
+    return profile / ('.or-stage-a-admission-' + operation + '.json')
+
+
+def _write_admission(owner, path, record):
+    """The separate identity-bound admission sidecar; written once ('xb'), fsynced. Never the sealed capture."""
+    raw = owner.canonical(record) + b'\n'
+    with path.open('xb') as stream:
+        stream.write(raw)
+        stream.flush()
+        os.fsync(stream.fileno())
+    return _descriptor(raw)
 
 
 _INITIAL_STAGE = 'implementaudit.or-owned-stdio-stage-a.initial-v1'
@@ -502,7 +676,8 @@ def open_owned_or_stage_a_v1(owner, source, context, *, emit):
         if type(operation_deadline) in (int, float):  # Only a monotonic instant; other sources carry none.
             end = min(end, operation_deadline)  # An outside owner's deadline (less its reserve) is never extended.
         binary = grant['binary']
-        image_handle, _ = _held_pin(owner, stack, binary, 512 * 1024 * 1024, image=True)
+        # The ordinary command resolved to its final executable; that held file is measured and spawned.
+        image_handle, image, image_actual = _held_image(owner, stack, binary)
         profile = Path(grant['profile'])
         # An explicit, owner-selected existing home (not necessarily the adjacent default): canonical,
         # nonaliased directory, safe physical chain, held exact config, explicit child CODEX_HOME and the
@@ -549,49 +724,109 @@ def open_owned_or_stage_a_v1(owner, source, context, *, emit):
         if callable(adopt):
             adopt(custody)  # The health driver finalizes in its own stdio step (delegation precedes spawn).
         producer = body = None
+        prechecks = []  # The pre-server requirements process, killed by the watchdog like the regular host.
 
         def expire():
             # The grant bound requests custody stop itself, even while the caller is still inside its step.
             try:
                 custody.request_stop_v1('GRANT_WATCHDOG')
             finally:
-                process = custody.process
-                if process is not None and process.poll() is None:
-                    process.kill()
+                for process in (custody.process, *prechecks):
+                    if process is not None and process.poll() is None:
+                        process.kill()
 
         watchdog = threading.Timer(max(0, end - time.monotonic()), expire)
         watchdog.daemon = True
+        admission, admission_path, admission_written = None, _admission_path(profile, grant['operation']), False
+
+        def record_admission(stage, reason=None, loop=None, facts=None):
+            """The one admission sidecar for a consumed attempt: stage, both argv, projections, bindings."""
+            nonlocal admission_written
+            value = dict(admission, stage=stage, refusal=reason,
+                         host_process=None if producer is None else producer.process_identity)
+            if facts is not None:
+                value.update(thread_id=facts['thread_id'], wire_prefix_sha256=facts['wire_prefix_sha256'],
+                             wire_prefix_bytes=facts['wire_prefix_bytes'])
+            elif loop is not None:
+                with loop._state_lock:
+                    value.update(wire_prefix_sha256=loop._wire.hexdigest(), wire_prefix_bytes=loop._wire_bytes)
+            admission_written = True
+            return _write_admission(owner, admission_path, value)
+
         try:
             attempt = profile / ('.or-stage-a-start-' + grant['operation'])
-            require(not attempt.exists(), 'OR_STAGE_A_ALREADY_ATTEMPTED')
-            # Pure CSO admission of the held record, before attempt consumption and spawn. Every selected
-            # successor descriptor gets the conservative config checks; origin is the exact release tag.
-            admitted = _compatibility(source, binary, grant['native_compatibility'])
+            require(not attempt.exists() and not admission_path.exists(), 'OR_STAGE_A_ALREADY_ATTEMPTED')
+            # Pure CSO selection of the held v2 record, then the HELD installation receipt it pins, both before
+            # attempt consumption and spawn. No network read of any kind; the conservative config checks remain.
+            record = grant['native_compatibility']
+            admitted = _compatibility(source, binary, record)
             observation_profile = admitted['observation_profile']
+            receipt_handle, receipt_pin = _held_installation_receipt(owner, stack, source, record, image_actual)
+            handles.append(receipt_handle)
             _conservative_config(config_raw)
-            current = dict(_tagged_release(binary, admitted['cli_version'], end),
-                           cli_version=admitted['cli_version'],
-                           compatibility_sha256=admitted['compatibility_sha256'])
+            cwd = grant['thread_start']['cwd']
+            argv = {'startup_requirements': [str(image), *STARTUP_REQUIREMENTS_ARGUMENTS],
+                    'app_server': [str(image), *APP_SERVER_ARGUMENTS]}
+            image_record = dict(image_actual, path=str(image), configured_path=binary['path'])
+            current = {'schema': ATTEMPT_SCHEMA, 'cli_version': admitted['cli_version'],
+                       'compatibility_sha256': admitted['compatibility_sha256'], 'image': image_record,
+                       'installation_receipt': receipt_pin, 'argv': argv, 'observed_ns': time.time_ns()}
             check()
             require(time.time_ns() // 1000000 < grant['expires_at_ms'], 'OR_STAGE_A_EXPIRED')
+            # The one-shot attempt is consumed HERE, before the vendor image runs at all (the pre-server
+            # requirements read below already executes it). Every later refusal is a spent, unretried attempt.
             with attempt.open('xb') as receipt:
                 receipt.write((grant['operation'] + '\n').encode('ascii'))
                 receipt.write(owner.canonical(current))
                 receipt.flush()
                 os.fsync(receipt.fileno())
+            marker = _descriptor(attempt.read_bytes())
+            admission = {'schema': ADMISSION_SCHEMA, 'operation': grant['operation'],
+                         'grant_sha256': OR_STAGE_A_GRANT_PIN.get('sha256'),'cli_version': admitted['cli_version'],
+                         'selection_sha256': admitted['compatibility_sha256'], 'image': image_record,
+                         'installation_receipt': receipt_pin, 'attempt_receipt': dict(marker, path=str(attempt)),
+                         'cwd': cwd, 'codex_home': str(profile), 'argv': argv, 'startup_requirements': None,
+                         'runtime_configuration': None, 'thread_id': None, 'authority_ceiling': 'NONE'}
             check()
             require(time.time_ns() // 1000000 < grant['expires_at_ms'], 'OR_STAGE_A_EXPIRED')
             watchdog.start()
+            # Pre-server managed-policy check: same held image/cwd/CODEX_HOME/environment, model-free, inside this
+            # operation's deadline; retired before regular startup. A refusal here never spawns the app-server.
+            try:
+                admission['startup_requirements'] = _startup_requirements(
+                    source, image, context['repo'], environment, end, admitted['cli_version'], prechecks.append)
+            except StageAAdmissionRefusal as refusal:
+                admission['startup_requirements'] = refusal.observation
+                raise
+            check()
             custody.admit_launch_v1()
             process = custody.attach_v1(subprocess.Popen(
-                [binary['path'], 'app-server', '--listen', 'stdio://'], cwd=context['repo'], env=environment,
+                argv['app_server'], cwd=context['repo'], env=environment,
                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                 creationflags=subprocess.CREATE_NO_WINDOW))
             producer = source.own_live_stdio_process_v1(process, pins, emit=emit, observation_profile=observation_profile)
-            require(producer.process_identity['image'] == binary['path'], 'OR_STAGE_A_LIVE_IMAGE_CHANGED')
+            require(producer.process_identity['image'] == str(image), 'OR_STAGE_A_LIVE_IMAGE_CHANGED')
             loop = producer.loop
             loop.call('initialize', grant['initialize'], check())
             loop.notify('initialized', {}, check())
+            # Effective configuration for the EXACT thread/start cwd, through the same sole reader and ledger,
+            # before any thread exists. Its projection is required before thread/start is sent.
+            try:
+                configuration = loop.call('config/read', {'cwd': cwd, 'includeLayers': True}, check())
+            except Exception as exc:
+                # The sole reader's first recorded failure is the ledger's own refusal of the reply (a static
+                # code); a later disconnect reason never replaces it. Nothing else of the reply is retained.
+                first = getattr(loop, '_failure', None)
+                reason = _static_reason(str(first)) if isinstance(first, ValueError) else 'UNCLASSIFIED'
+                if reason == 'UNCLASSIFIED':
+                    reason = _static_reason(getattr(loop.ledger, '_failure', None))
+                raise StageAAdmissionRefusal(PRE_THREAD_CONFIG_REFUSED, reason if reason != 'UNCLASSIFIED'
+                                             else 'OR_STAGE_A_CONFIG_READ_FAILED') from exc
+            try:
+                admission['runtime_configuration'] = source.owned_stdio_runtime_configuration_v2(configuration, cwd)
+            except ValueError as exc:
+                raise StageAAdmissionRefusal(PRE_THREAD_CONFIG_REFUSED, _static_reason(str(exc))) from exc
+            require(grant['thread_start']['cwd'] == cwd, 'OR_STAGE_A_RPC_SCOPE')
             start = loop.call('thread/start', grant['thread_start'], check())
             thread = start['thread']['id']
             named = schema == _NAMED_INITIAL
@@ -612,9 +847,19 @@ def open_owned_or_stage_a_v1(owner, source, context, *, emit):
             owner.safe_chain(path)
             check()
             producer.check()
+            record_admission('ADMITTED', facts=facts)
             yield producer, facts
         except BaseException as error:
             body = error
+            if admission is not None and not admission_written:
+                # A consumed attempt that ended before admission completed: its stage, never a raw message.
+                stage = getattr(error, 'admission_stage', None) or 'FAILED_AFTER_ATTEMPT'
+                reason = getattr(error, 'reason', None) if stage != 'FAILED_AFTER_ATTEMPT' else type(error).__name__
+                try:
+                    record_admission(stage, _static_reason(reason) if stage != 'FAILED_AFTER_ATTEMPT' else reason,
+                                     loop=getattr(producer, 'loop', None))
+                except Exception as exc:  # Never replaces the body's exception; the readback reports absence.
+                    custody.cleanup_errors.append('admission_sidecar:' + type(exc).__name__)
             raise
         finally:
             # Consumed on EVERY exit, standalone included. A raise here replaces the in-flight exception, so

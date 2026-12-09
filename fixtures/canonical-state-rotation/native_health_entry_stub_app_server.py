@@ -27,6 +27,17 @@ no_usage: normal, but the turn carries no rawResponse/completed and no thread/to
 approval_request: after turn/started, a server-initiated approval request (id + method) the ledger refuses.
 health_0174 / health_0174_tool: startup as normal; the turn frames use the 0.174 observation dialect the launcher
 selects (rootTurnId, item clocks), with a commandExecution item in the _tool variant.
+
+Pre-server requirements (the launcher's model-free `... app-server --strict-config --print-startup-config` run; the
+harness appends `--print-startup-config` after ROLLOUT): print the startup-config JSON once and exit 0, with
+appServerVersion read from SIDE/release (default 0.175.0). Each run appends to SIDE/precheck.count. Modes:
+precheck_forced_pin (managed featureRequirements {"plugins": true}), precheck_exit (exit 2), precheck_oversized
+(more than 256 KiB of stdout), precheck_hang (no output, sleeps 60 s). Every other mode prints the null-requirements
+shape. config/read (after initialized, before thread/start) replies with the effective configuration for the exact
+requested cwd: features hooks/plugins/apps false, notify [], one explicitly disabled MCP definition (admitted).
+config_features: apps true.
+config_mcp: one enabled MCP server. config_remote: an unsolicited remoteControl/status/changed notification between
+the config/read request and its reply (the strict ledger admits it once).
 """
 import json
 from pathlib import Path
@@ -35,6 +46,22 @@ import sys
 import time
 
 MODE, SIDE, ROLLOUT = sys.argv[1], Path(sys.argv[2]), sys.argv[3]
+if '--print-startup-config' in sys.argv[4:]:
+    with (SIDE / 'precheck.count').open('a', encoding='utf-8') as _count:
+        _count.write(MODE + '\n')
+    _release = (SIDE / 'release').read_text().strip() if (SIDE / 'release').exists() else '0.175.0'
+    if MODE == 'precheck_hang':
+        time.sleep(60)
+        sys.exit(0)
+    if MODE == 'precheck_oversized':
+        sys.stdout.write('{"appServerVersion":"' + _release + '","padding":"' + 'x' * (300 * 1024) + '"}\n')
+        sys.stdout.flush()
+        sys.exit(0)
+    _requirements = {'featureRequirements': {'plugins': True}} if MODE == 'precheck_forced_pin' else None
+    sys.stdout.write(json.dumps({'appServerVersion': _release, 'configRequirements': {
+        'supportsIndependentSpeedModes': True, 'requirements': _requirements}}) + '\n')
+    sys.stdout.flush()
+    sys.exit(2 if MODE == 'precheck_exit' else 0)
 THREAD = '0193a8d0-0000-7000-8000-00000000c0de'
 TURN = 'turn-stub-1'
 NAME = None
@@ -125,6 +152,17 @@ for line in sys.stdin:
         if MODE == 'startup':
             send({'method': 'remoteControl/status/changed', 'params': {
                 'installationId': 'stub-installation', 'serverName': 'stub-server', 'status': 'disabled'}})
+    elif method == 'config/read':
+        if MODE == 'config_remote':
+            send({'method': 'remoteControl/status/changed', 'params': {
+                'installationId': 'stub-installation', 'serverName': 'stub-server', 'status': 'disabled'}})
+        features = {'hooks': False, 'plugins': False, 'apps': MODE == 'config_features'}
+        servers = ({'stub-mcp': {'command': 'stub-mcp', 'enabled': True}} if MODE == 'config_mcp'
+                   else {'disabled-mcp': {'command': 'stub-mcp', 'enabled': False}})
+        send({'id': message['id'], 'result': {
+            'config': {'features': features, 'notify': [], 'mcp_servers': servers, 'model': 'stub-model',
+                       'cwd': message['params']['cwd']},
+            'origins': {}, 'layers': [{'name': 'user', 'version': 'stub'}]}})
     elif method == 'thread/start':
         if MODE in ('slow_start', 'slow_start_hold'):
             time.sleep(6)

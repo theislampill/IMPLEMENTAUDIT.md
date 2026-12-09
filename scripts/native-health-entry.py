@@ -118,9 +118,16 @@ SCOPE_STAGE_A_ONLY = 'stage-a-only'
 SCOPE_HEALTH_ONLY = 'health-only'
 SCOPES = (SCOPE_FULL, SCOPE_STAGE_A_ONLY, SCOPE_HEALTH_ONLY)
 STAGE_A_ONLY_EFFECTS = frozenset({'STAGE_A_STARTUP'})
-# Requests the launcher itself sends (owned_stdio_or_start.py:275-285); every other method is
+# Requests the launcher itself sends (owned_stdio_or_start.py open_owned_or_stage_a_v1: initialize, initialized,
+# the pre-thread config/read, thread/start, optional thread/name/set, thread/read); every other method is
 # refused at the ledger send site before the frame is queued for the pipe.
-STAGE_A_ONLY_REQUESTS = frozenset({'initialize', 'initialized', 'thread/start', 'thread/name/set', 'thread/read'})
+STAGE_A_ONLY_REQUESTS = frozenset({'initialize', 'initialized', 'config/read', 'thread/start', 'thread/name/set',
+                                   'thread/read'})
+# Launcher refusal stages after its one-shot attempt marker and before any thread (owned_stdio_or_start.py
+# StageAAdmissionRefusal). The attempt is spent and the vendor image ran; never retried, never zero-effect.
+ADMISSION_REFUSAL_CLASSIFICATIONS = {'PRE_SERVER_POLICY_REFUSED': 'ATTEMPT_CONSUMED_PRE_SERVER_POLICY_REFUSED',
+                                     'PRE_THREAD_CONFIG_REFUSED': 'ATTEMPT_CONSUMED_PRE_THREAD_CONFIG_REFUSED'}
+MAX_ADMISSION_SIDECAR_BYTES = 64 * 1024
 STAGE_A_ONLY_COMPLETED = 'STAGE_A_ONLY_COMPLETED'
 # Full scope: the work completed but at least one journal write failed; never main()'s success status.
 FULL_COMPLETED_JOURNAL_INCOMPLETE = 'COMPLETED_WITH_INCOMPLETE_JOURNAL'
@@ -971,6 +978,7 @@ _HEX64 = re.compile(r'[0-9a-f]{64}')
 KNOWN_METHODS = frozenset({
     # Requests the strict ledger admits (prospective owner:1270-1295) and the client notification.
     'initialize', 'initialized', 'thread/start', 'thread/name/set', 'thread/resume', 'thread/read', 'turn/start',
+    'config/read',  # The launcher's one pre-thread effective-configuration read (current descriptor only).
     'thread/compact/start',  # Lifecycle only (prospective owner:1257, 1274, 1277).
     # Notifications the strict ledger classifies (prospective owner:1360-1470).
     'remoteControl/status/changed', 'account/updated', 'account/rateLimits/updated', 'thread/started',
@@ -1000,7 +1008,9 @@ KNOWN_KEYS = frozenset({
     'sandbox', 'serviceTier', 'experimentalRawEvents', 'path', 'includeTurns',
     # initialize params/result (c02-retained/retained_connection.py:295, 424; raw_cutoff_connection.py:261).
     'clientInfo', 'version', 'capabilities', 'experimentalApi', 'userAgent', 'codexHome', 'platformFamily',
-    'platformOs'})
+    'platformOs',
+    # The launcher's config/read request and reply envelope (keys only; values are never journaled).
+    'includeLayers', 'config', 'origins', 'layers'})
 _NAME_KEY = secrets.token_bytes(32)  # Per process (one entry run per process); never journaled or published.
 REDACTED = '<redacted:credential-shaped>'
 
@@ -1568,6 +1578,7 @@ class NativeHealthEntryV1:
             journal.on_interrupt = self._defer
         self._full_scope_steps_entered = []
         self._health, self._native_inputs = {}, None  # HEALTH_ONLY: what the one turn did, and its usage parser.
+        self._admission_path, self._admission = None, None  # The launcher's admission sidecar and its readback.
         if scope == SCOPE_STAGE_A_ONLY:
             journal.restrict(STAGE_A_ONLY_EFFECTS)
         elif scope == SCOPE_HEALTH_ONLY:
@@ -1683,7 +1694,7 @@ class NativeHealthEntryV1:
                     requests_refused=refused, observation_complete=complete,
                     first_owner_refusal=owner_refusal, loop_failure=loop_failure,
                     journal_write_failures=journal.write_failures,
-                    pre_close=self._pre_close, grant_window=self._window)
+                    pre_close=self._pre_close, grant_window=self._window, admission=self._admission)
 
     def _health_only_final(self, status, retirement, interrupted):
         """FINAL for HEALTH_ONLY: its own statuses and classification; never a full input/rotation completion.
@@ -1751,7 +1762,7 @@ class NativeHealthEntryV1:
                     requests_refused=refused, observation_complete=complete,
                     first_owner_refusal=owner_refusal, loop_failure=loop_failure,
                     journal_write_failures=journal.write_failures,
-                    pre_close=self._pre_close, grant_window=self._window)
+                    pre_close=self._pre_close, grant_window=self._window, admission=self._admission)
 
     def _retire(self):
         try:
@@ -1930,6 +1941,7 @@ class NativeHealthEntryV1:
         finally:
             # Retirement readback on EVERY stage-a-only path (completion, refusal, expiry, interrupt).
             # The launcher's own finally has already run loop.close()/producer.finish() here.
+            self._admission = self._admission_readback()
             observer = self._observer
             producer = observer.producer if observer is not None else None
             custody = self._custody
@@ -1964,6 +1976,11 @@ class NativeHealthEntryV1:
         runner = self._await_stage_a_selection()
         context = owners.context(self.controller)
         receipt = self._stage_a_receipt(runner)
+        try:  # Report-only locator: it never gates or reorders the launch steps below (FINAL then says null).
+            self._admission_path = receipt.with_name(receipt.name.replace('.or-stage-a-start-',
+                                                                          '.or-stage-a-admission-', 1) + '.json')
+        except Exception:
+            self._admission_path = None
         receipt_before = receipt.exists()
         journal.intend('STAGE_A_STARTUP', 'open_owned_or_stage_a_v1',
                        grant_pin=runner.OR_STAGE_A_GRANT_PIN, scope='WITHOUT_MODEL_OR_ROTATION')
@@ -1986,12 +2003,25 @@ class NativeHealthEntryV1:
                 if not isinstance(lookup, Exception):
                     self._defer(lookup)
                 refused = False
+            stage = getattr(exc, 'admission_stage', None)
             if refused:
                 journal.settle_safely('STAGE_A_STARTUP', 'REFUSED_BEFORE_EFFECT', error=repr(exc),
                                       attempt_receipt_preexisting=receipt_before)
+            elif stage in ADMISSION_REFUSAL_CLASSIFICATIONS:
+                # Spent attempt, refused before any thread: the vendor image ran (pre-server requirements read,
+                # and for a config refusal the regular server too), so its effects stay UNKNOWN; never retried.
+                journal.attempted_safely('STAGE_A_STARTUP', attempt_receipt=str(receipt))
+                journal.settle_safely('STAGE_A_STARTUP', 'UNKNOWN', refusal_stage=stage,
+                                      refusal_classification=ADMISSION_REFUSAL_CLASSIFICATIONS[stage],
+                                      reason=getattr(exc, 'reason', None), attempt_consumed=True,
+                                      thread_created=False, retried=False,
+                                      regular_server_spawned=stage == 'PRE_THREAD_CONFIG_REFUSED')
             else:  # Launch may have occurred; the launcher's own finally contained it.
                 journal.attempted_safely('STAGE_A_STARTUP', attempt_receipt=str(receipt))
                 journal.settle_safely('STAGE_A_STARTUP', 'UNKNOWN', error=repr(exc))
+            if stage in ADMISSION_REFUSAL_CLASSIFICATIONS and not refused and isinstance(exc, Exception):
+                raise EntryStop('STAGE_A_ADMISSION_REFUSED:' + ADMISSION_REFUSAL_CLASSIFICATIONS[stage] + ':'
+                                + str(getattr(exc, 'reason', None))) from exc
             raise
         self._producer = producer
         failure = None
@@ -2030,6 +2060,34 @@ class NativeHealthEntryV1:
                     journal.event_safely('STAGE_A_CLOSE_FAILED', error=repr(close_exc))  # m-I
                     if failure is None:
                         raise
+
+    def _admission_readback(self):
+        """The launcher's admission sidecar for this operation: path, exact bytes/sha256 and its stage/refusal code.
+
+        Bounded read; never raises (an unreadable sidecar is reported as such, never presumed absent)."""
+        path = self._admission_path
+        if path is None:
+            return None
+        try:
+            info = path.lstat()
+        except FileNotFoundError:
+            return {'path': str(path), 'present': False}
+        except BaseException as exc:
+            if not isinstance(exc, Exception):
+                self._defer(exc)
+            return {'path': str(path), 'present': None, 'error': type(exc).__name__}
+        try:
+            if not stat.S_ISREG(info.st_mode) or info.st_size > MAX_ADMISSION_SIDECAR_BYTES:
+                return {'path': str(path), 'present': True, 'error': 'ADMISSION_SIDECAR_NOT_REGULAR_OR_BOUND'}
+            raw = path.read_bytes()
+            value = json.loads(raw.decode('utf-8'), object_pairs_hook=_unique)
+            return {'path': str(path), 'present': True, 'bytes': len(raw), 'sha256': sha(raw),
+                    'schema': value.get('schema'), 'stage': value.get('stage'), 'refusal': value.get('refusal'),
+                    'selection_sha256': value.get('selection_sha256')}
+        except BaseException as exc:
+            if not isinstance(exc, Exception):
+                self._defer(exc)
+            return {'path': str(path), 'present': True, 'error': type(exc).__name__}
 
     def _adopt_custody(self, custody):
         """Before spawn: hold the launcher's cleanup custody (its finalization is this driver's stdio step)."""

@@ -799,7 +799,9 @@ limit. It cannot determine why an author edited packaged text.
   matching readback. The sole reader can observe the notification before or
   after the result. The caller waits under one deadline and still requires
   the physical path under the selected profile. An absent file is a refusal.
-- The exclusive attempt marker precedes launch. Reconcile an interrupted
+- The exclusive attempt marker precedes the pre-server requirements check and
+  the launch; `config/read` precedes `thread/start` (see
+  DG18-NATIVE-RELEASE-ADMISSION). Reconcile an interrupted
   attempt in place, including a possible persisted name even after refusal.
   Never repeat a spent operation. Startup confers no model, issuer, rotation
   or acceptance authority. See the stage controls in
@@ -808,44 +810,73 @@ limit. It cannot determine why an author edited packaged text.
 
 ## DG18-NATIVE-RELEASE-ADMISSION
 
-- Scope: which Codex release START may launch and which observation grammar
+- Updated 2026-12-09 for v2 direct runtime admission (branch
+  `fable/dg18-hostcompat`). Scope: which Codex image START may launch, how it
+  is held and checked before any thread exists, and which observation grammar
   START and BSO select. Authority: the held grant's verbatim
-  `native_compatibility` record (successor schemas `stage-a.v3`, `.initial-v2`,
-  `.named-initial-v2`; see
-  `../evidence/host-compat/contract/CONTRACT.md` outside this tree) validated by
-  the CSO's pure `require_owned_stdio_release_v1`. No release literal or
-  latest-release query decides admission on that path.
-- States: UNSELECTED (no grant pin) -> SELECTED_SUPPORTED (record admitted for
-  `startup`, tag-bound official asset digest/size verified, conservative config
-  checked) -> attempt receipt (compatibility digest, release, metadata digest)
-  -> spawn. Any failure before the receipt is REFUSED_PRE_SPAWN with no receipt
-  and no process; the operation stays unconsumed. After the receipt the
-  operation is spent and DISPATCHED_UNKNOWN until reconciled in place (a later
-  guard can still stop before spawn). The existing attempt-once, pending,
-  reconciliation and no-replay obligations apply. Unknown frames never certify
-  zero effects.
-- Guards: an absent CSO function, an unknown descriptor, an unreachable,
-  draft, prerelease or mismatched tag release, or a hook/MCP config refuses.
-  BSO's maintenance, current-window, transfer and pre-D/post-D comparisons
-  call the CSO and compare the whole descriptor. An unknown release raises and
-  never becomes historical False/None.
-- Purposes are explicit and never substitute: START admits `startup`; the
-  current-window check and the initial transfer use `health`; the maintenance
-  hold gate, pre-D and post-D transfer use `maintenance`.
+  `native_compatibility` v2 selection
+  (`implementaudit.codex-owned-stdio-compatibility.v2`; successor grant schemas
+  `stage-a.v3`, `.initial-v2`, `.named-initial-v2`; see
+  `../evidence/host-compat/contract/CONTRACT.md` and
+  `PROVISIONER-V2-HANDOFF.md` outside this tree), checked by the CSO's pure
+  `require_owned_stdio_release_v1`,
+  `require_owned_stdio_installation_receipt_v1`,
+  `owned_stdio_startup_requirements_v2` and
+  `owned_stdio_runtime_configuration_v2`. The selection carries no support or
+  purpose verdict; v1 property/receiving records refuse. START has no network
+  read: the tag lookup (`_release_read`/`_tagged_release`) is removed.
+- States (enforced in `owned_stdio_or_start.py`):
+  UNSELECTED (no grant pin) -> IMAGE_HELD (configured path resolved to its
+  final executable, held with `PinnedFile`, measured with
+  `native_held_image_sha256_v1`, equal to the grant pin) -> SELECTED (CSO
+  resolver, descriptor, held installation receipt: absolute non-aliased pin,
+  exact bytes/sha256, strict JSON, CSO receipt check, image equals the
+  receipt artifact; conservative config) -> ATTEMPT_CONSUMED (exclusive marker
+  `implementaudit.or-owned-stdio-attempt.v2`: selection digest, final image
+  path/bytes/sha256, receipt pin, both argv) -> PRECHECKED (one bounded
+  `--print-startup-config` run: <=256 KiB stdout, exit 0, retired, strict JSON,
+  CSO projection) -> SERVER_SPAWNED (exactly the held final path) -> CONFIG_READ
+  (`config/read {cwd, includeLayers: true}` admitted by the ledger and
+  projected by the CSO) -> THREAD_STARTED -> [named] -> READ -> ADMITTED.
+- Any failure before the marker is REFUSED_PRE_ATTEMPT: no marker, sidecar or
+  process; the operation stays unconsumed. After the marker the operation is
+  spent and never retried (`OR_STAGE_A_ALREADY_ATTEMPTED`, also when only the
+  sidecar exists). Pre-thread refusals are `StageAAdmissionRefusal` with stage
+  `PRE_SERVER_POLICY_REFUSED` (precheck) or `PRE_THREAD_CONFIG_REFUSED`
+  (config/read); both send no `thread/start`.
+- Admission sidecar `<profile>/.or-stage-a-admission-<operation>.json`
+  (`implementaudit.or-owned-stdio-admission.v1`, exclusive create, fsync):
+  written once on ADMITTED or on any failure after the marker. It binds grant,
+  selection, image, receipt pin, attempt-marker digest, cwd, codex home, argv,
+  stage, static refusal code, the precheck observation (stdout count/sha256,
+  exit, retired, projection) and the config projection. It holds no raw
+  config, provider, auth or requirement values and no free stderr/error text.
+  The sealed capture is not widened.
+- Guards: an absent CSO function, an unknown descriptor, a historical or v1
+  record, a missing/changed/foreign receipt, an image differing from pin or
+  artifact, a hook/MCP config, a forced integration requirement, a precheck
+  timeout/overflow/non-zero exit/unretired child, enabled hooks/plugins/apps,
+  non-empty notify or an enabled MCP server refuses. The precheck keeps a 0.5 s
+  kill-and-reap reserve inside the grant window (else
+  `OR_STAGE_A_STARTUP_REQUIREMENTS_DEADLINE`). BSO's maintenance,
+  current-window, transfer and pre-D/post-D comparisons call the CSO and
+  compare the whole descriptor; an unknown release raises.
 - Historical schemas (`stage-a.v2`, `initial-v1`, `named-initial-v1`) still
-  parse but refuse pre-attempt and pre-spawn with
-  `OR_STAGE_A_COMPATIBILITY_REQUIRED` (no receipt, marker or process). No live
-  latest-release comparison remains.
+  parse but refuse pre-attempt with `OR_STAGE_A_COMPATIBILITY_REQUIRED`.
 - CODEX_HOME is the grant's explicit `profile` (provisioner `--codex-home`,
-  default `<target>/../profile`). START no longer requires it to be the
-  checkout's sibling named `profile`; it still requires an absolute,
-  non-aliased existing directory, `safe_chain`, the held config pin at
-  `profile/config.toml`, and refuses a colliding one-shot marker.
+  default `<target>/../profile`): absolute, non-aliased, existing,
+  `safe_chain`, config pin at `profile/config.toml`.
 - Controls: `fixtures/canonical-state-rotation/native_compatibility_start_test.py`
-  and `native_compatibility_bso_test.py`, with stubs and the received CSO
-  (b5e43fb7). The CSO and provisioner are Pro's (verbatim). Composed
-  package-contract and `SOURCE_MANIFEST.json` pins for the CSO and BSO are
-  stale and belong to another lane; they are not verified here.
+  (actual CSO, loop, ledger and offline stub), `native_compatibility_bso_test.py`,
+  `native_observation_0174_test.py`, `native_preparation_test.py` and the
+  end-to-end `native_health_entry_test.py` admission controls. CSO and
+  provisioner are Pro's verbatim (CSO ce563fab, provisioner e5a6b6b9).
+- Unverified / open: no real Codex image has run this path; the vendor
+  receipt's provenance is the operator's; Windows sharing of the held image
+  while it executes is qualified only through the fixture's interpreter
+  image. Pro's `native_compatibility_test.py` uses POSIX absolute paths and
+  errors on Windows (receipt pin, config cwd). Package-contract and
+  `SOURCE_MANIFEST.json` pins are stale and belong to another lane.
 
 ## DG18-OR-OWNED-OBSERVATION
 
@@ -1461,9 +1492,18 @@ code. They are closed by removal, not by repair. See the control equivalence tab
     and writes nothing. Its output schema is `implementaudit.native-owner-join` version 1 (renamed 2026-12-08 from
     `scripts/native-join.py` / `implementaudit.native-join`, which sat next to the unrelated
     `scripts/native-join-completion.py` and the compiler's `implementaudit.native-join.v1`).
-  - The [provisioning tool](scripts/native-entry-provision.py) now takes an explicit compatibility record
-    (`--compatibility-record`) and an optional explicit codex home (`--codex-home`); changed by Pro at postimage
-    13412391 (current templates `initial-v2` / `named-initial-v2`, pointer `stage-a.v3`).
+  - The [provisioning tool](scripts/native-entry-provision.py) takes an installation receipt
+    (`--installation-receipt`, generating the v2 selection) or an explicit v2 record (`--compatibility-record`), and
+    an optional explicit codex home (`--codex-home`); Pro postimage e5a6b6b9 (current templates `initial-v2` /
+    `named-initial-v2`, pointer `stage-a.v3`).
+  - v2 admission (2026-12-09): a launcher `StageAAdmissionRefusal` after the attempt marker settles
+    `STAGE_A_STARTUP` as UNKNOWN (the vendor image ran) with `refusal_stage`, `refusal_classification`
+    (`ATTEMPT_CONSUMED_PRE_SERVER_POLICY_REFUSED` / `ATTEMPT_CONSUMED_PRE_THREAD_CONFIG_REFUSED`), static reason,
+    `attempt_consumed`, `thread_created: false`, `retried: false`, `regular_server_spawned`; the run stops with
+    `STAGE_A_ADMISSION_REFUSED:<classification>:<reason>` (health-only: `HEALTH_ONLY_REFUSED_BEFORE_TURN_DISPATCH`).
+    FINAL (stage-a-only and health-only) carries `admission` {path, present, bytes, sha256, schema, stage, refusal,
+    selection_sha256} read back from the sidecar. Controls: `StageAOnlyRunControls` /
+    `HealthOnlyRunControls` admission tests in `native_health_entry_test.py`.
 
 - Owner states (owner record; exit codes):
   - Owner refusal and record-write failure are terminal.

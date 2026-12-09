@@ -212,12 +212,13 @@ class PreparationControls(unittest.TestCase):
             # Constructed admission result of the CSO's pure validator (its own controls are separate).
             source.require_owned_stdio_release_v1.return_value = {
                 'cli_version': '0.175.0', 'compatibility_sha256': '5' * 64, 'observation_profile': descriptor,
-                'config_contract': 'DG18-OWNED-STDIO-CONFIG-V1'}
+                'config_contract': 'DG18-OWNED-STDIO-CONFIG-V2'}
             source.owned_stdio_observation_grammar_v1.return_value = descriptor['grammar_id']
             producer = source.own_live_stdio_process_v1.return_value
             binary = {'path': str(root / 'inert.exe'), 'bytes': 123, 'sha256': '3' * 64}
             producer.process_identity = {'image': binary['path']}
-            facts = {'source_path': str(rollout), 'thread_id': thread}
+            facts = {'source_path': str(rollout), 'thread_id': thread, 'wire_prefix_sha256': '7' * 64,
+                     'wire_prefix_bytes': 1}
             def host(method, params, deadline):
                 if method == 'thread/name/set':
                     self.assertTrue(named)
@@ -228,6 +229,9 @@ class PreparationControls(unittest.TestCase):
                     producer.loop.ledger._startup_name = 'announced'
                     rollout.touch()
                     return {}
+                if method == 'config/read':
+                    self.assertEqual(params, {'cwd': str(root / 'repo'), 'includeLayers': True})
+                    return {'config': {}, 'origins': {}, 'layers': []}
                 return {'thread': {'id': thread, 'name': 'DG18 owned startup' if named else None}}
             producer.loop.call.side_effect = host
             producer.loop.live_acquisition_facts_v1.return_value = facts
@@ -248,9 +252,7 @@ class PreparationControls(unittest.TestCase):
             if named:
                 grant.update(schema='implementaudit.or-owned-stdio-stage-a.named-initial-v2',
                              effect='ONE_NAMED_OR_STARTUP_WITHOUT_MODEL_OR_ROTATION')
-            release = {'tag_name': 'rust-v0.175.0', 'draft': False, 'prerelease': False,
-                       'assets': [{'name': 'codex-x86_64-pc-windows-msvc.exe', 'digest': 'sha256:' + '4' * 64,
-                                   'size': binary['bytes']}]}
+            receipt_pin = {'path': str(root / 'installation-receipt.json'), 'bytes': 1, 'sha256': '4' * 64}
             claim.decode_json.return_value = grant
             claim.canonical.return_value = b'fixture'
             claim.PinnedFile.return_value.__enter__ = mock.Mock(return_value=mock.Mock())
@@ -259,22 +261,28 @@ class PreparationControls(unittest.TestCase):
             with mock.patch.object(driver, 'OR_STAGE_A_GRANT_PIN', {'fixture': True}), \
                     mock.patch.object(driver, '_runner_template', return_value=grant['runner_template']), \
                     mock.patch.object(driver, '_held_pin', return_value=(mock.Mock(), b'# inert held config\n')), \
-                    mock.patch.object(driver, '_release_read', return_value=(release, '6' * 64)) as tagged, \
+                    mock.patch.object(driver, '_held_image', return_value=(
+                        mock.Mock(), Path(binary['path']), {k: binary[k] for k in ('bytes', 'sha256')})),                     mock.patch.object(driver, '_held_installation_receipt', side_effect=[
+                        ValueError('OR_STAGE_A_INSTALLATION_RECEIPT_CHANGED'), (mock.Mock(), receipt_pin)]),                     mock.patch.object(driver, '_startup_requirements', return_value={'requirements': {}}), \
                     mock.patch.object(driver, '_check_initial'), mock.patch.object(driver, '_validate_scope'), \
                     mock.patch.object(driver.subprocess, 'Popen') as start:
-                with self.assertRaisesRegex(ValueError, 'OR_STAGE_A_CLI_IDENTITY'):  # Official asset digest differs.
+                # The held installation receipt differs from its pin: refused before the attempt and any spawn.
+                with self.assertRaisesRegex(ValueError, 'OR_STAGE_A_INSTALLATION_RECEIPT_CHANGED'):
                     with driver.open_owned_or_stage_a_v1(claim, source, {'repo': root / 'repo'}, emit=mock.Mock()):
                         self.fail('stale image launched')
                 start.assert_not_called()
                 self.assertFalse((profile / '.or-stage-a-start-fixture').exists())
-                release['assets'][0]['digest'] = 'sha256:' + binary['sha256']
                 with driver.open_owned_or_stage_a_v1(claim, source, {'repo': root / 'repo'}, emit=mock.Mock()) as live:
                     self.assertEqual(live, (producer, facts))
                     self.assertIs(source.own_live_stdio_process_v1.call_args.args[0], start.return_value)
                     argv, = start.call_args.args
-                    self.assertEqual(argv, [binary['path'], 'app-server', '--listen', 'stdio://'])
+                    self.assertEqual(argv, [binary['path'], '--disable', 'hooks', '--disable', 'plugins', '--disable',
+                                            'apps', '-c', 'notify=[]', 'app-server', '--strict-config', '--listen',
+                                            'stdio://'])
                     self.assertEqual([call.args[0] for call in producer.loop.call.call_args_list],
-                                     ['initialize', 'thread/start'] + (['thread/name/set'] if named else []) + ['thread/read'])
+                                     ['initialize', 'config/read', 'thread/start'] + (['thread/name/set'] if named else [])
+                                     + ['thread/read'])
+                    self.assertTrue((profile / '.or-stage-a-admission-fixture.json').exists())
                     producer.loop.notify.assert_called_once()
                     producer.loop.close.assert_not_called()
                 producer.loop.close.assert_called_once()

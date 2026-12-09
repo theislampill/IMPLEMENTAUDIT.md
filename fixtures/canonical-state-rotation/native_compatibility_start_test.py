@@ -1,42 +1,63 @@
 #!/usr/bin/env python3
-"""Successor-grant release admission in the actual START launcher.
+"""v2 direct runtime admission in the actual START launcher.
 
-Constructed controls only: the CSO compatibility functions are stubs on a fake
-source object, the official tag endpoint is a patched `_release_read`, and the
-process factory raises before anything is created. No network, no Codex image,
-no native process and no grant authority is exercised.
+Constructed controls only. The actual prospective CSO pure functions, the actual owned stdio loop and strict ledger
+run against the offline stub app-server (native_health_entry_stub_app_server.py) through a Popen seam that maps the
+held image's two argv forms to the stub; the held "image" is an inert temporary file that is never executed. File
+custody is a portable stand-in that reads actual bytes. No network, no Codex binary, no model, no grant authority and
+no native qualification is exercised.
 """
 import contextlib
 import copy
 import hashlib
+import http.client
 import importlib.util
 import json
 import os
 from pathlib import Path
 import shutil
+import socket
+import subprocess
 import sys
 import tempfile
+import time
 import types
 import unittest
+import urllib.request
 from unittest import mock
 
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[2]
 PATH = ROOT / 'source-peers/native-runtime/prospective-or/owned_stdio_or_start.py'
 CSO_PATH = ROOT / 'source-peers/native-runtime/prospective-or/compaction-source-owner-codex-app.py'
+LOOP_PATH = ROOT / 'source-peers/native-runtime/prospective-or/owned_stdio_loop.py'
+STUB = Path(__file__).resolve().with_name('native_health_entry_stub_app_server.py')
 V3 = 'implementaudit.or-owned-stdio-stage-a.v3'
 INITIAL_V2 = 'implementaudit.or-owned-stdio-stage-a.initial-v2'
 NAMED_V2 = 'implementaudit.or-owned-stdio-stage-a.named-initial-v2'
+HISTORICAL = ('implementaudit.or-owned-stdio-stage-a.v2', 'implementaudit.or-owned-stdio-stage-a.initial-v1',
+              'implementaudit.or-owned-stdio-stage-a.named-initial-v1')
 GRAMMAR = 'codex-app-server-0.174.0-windows-owned-stdio-v1'
-IMAGE = {'bytes': 123456, 'sha256': 'a' * 64}
-RECORD = {'schema': 'implementaudit.codex-owned-stdio-compatibility.v1', 'constructed': True}
+THREAD = '0193a8d0-0000-7000-8000-00000000c0de'  # The stub's thread identity.
+RECORD = {'schema': 'implementaudit.codex-owned-stdio-compatibility.v2', 'constructed': True}
 COMPAT_SHA = 'c' * 64
 DESCRIPTOR = {'schema': 'implementaudit.codex-observation-selection.v1', 'grammar_id': GRAMMAR,
               'compatibility_sha256': COMPAT_SHA}
-ASSET = 'codex-x86_64-pc-windows-msvc.exe'
-CSO = None  # The actual prospective CSO, loaded once below.
-PROPERTIES = ('protocol', 'configuration', 'startup', 'source_identity',
-              'turn_usage', 'quiescence', 'native_boundaries', 'tool_lifecycle')
+ROOT_OVERRIDES = ['--disable', 'hooks', '--disable', 'plugins', '--disable', 'apps', '-c', 'notify=[]']
+PRECHECK_ARGS = ROOT_OVERRIDES + ['app-server', '--strict-config', '--print-startup-config']
+SERVER_ARGS = ROOT_OVERRIDES + ['app-server', '--strict-config', '--listen', 'stdio://']
+WINDOWS = os.name == 'nt'
+
+
+def load(path, name):
+    spec = importlib.util.spec_from_file_location('%s_%d' % (name, id(object())), path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+CSO = load(CSO_PATH, 'compat_start_real_cso')
+LOOP = load(LOOP_PATH, 'compat_start_real_loop')
 
 
 def canonical_digest(value):
@@ -44,64 +65,53 @@ def canonical_digest(value):
                                      ensure_ascii=True, allow_nan=False).encode('ascii')).hexdigest()
 
 
-def constructed_record(release='0.175.0', *, purposes=('startup', 'health', 'maintenance'), unresolved=()):
-    """Same construction as native_compatibility_test.constructed_record: synthetic data only."""
-    image = hashlib.sha256(('CONSTRUCTED-NO-NATIVE-IMAGE:' + release).encode()).hexdigest()
-    evidence = {'locator': 'constructed-fixture:no-native-observation', 'sha256': 'b' * 64}
-    value = {
-        'schema': 'implementaudit.codex-owned-stdio-compatibility.v1',
-        'artifact': {'release': release, 'platform': 'windows-x86_64', 'bytes': 123456, 'sha256': image},
-        'origin': {'repository': 'openai/codex', 'tag': 'rust-v' + release, 'asset': ASSET,
-                   'asset_sha256': image, 'evidence': [dict(evidence)]},
-        'interface': {'surface': 'DG18-OWNED-STDIO-SURFACE-V1', 'experimental': True,
-                      'projection_sha256': 'c' * 64, 'fingerprint_sha256': 'd' * 64, 'evidence': [dict(evidence)]},
-        'observation': {'grammar_id': GRAMMAR, 'config_contract': 'DG18-OWNED-STDIO-CONFIG-V1',
-                        'source_contract': 'DG18-OWNED-STDIO-SOURCE-V1'},
-        'properties': {name: {'status': 'ESTABLISHED', 'basis': 'CARRYOVER', 'evidence': [dict(evidence)],
-                              'premises': ['CONSTRUCTED premise only'], 'limits': ['No actual native evidence']}
-                       for name in PROPERTIES},
-        'receiving': {'author': 'fixture-author', 'receiver': 'fixture-receiver', 'disposition': 'SUPPORTED',
-                      'purposes': list(purposes), 'decision': dict(evidence), 'record_body_sha256': '',
-                      'limits': ['Constructed identities only']},
-        'authority_ceiling': 'NONE'}
-    for name in unresolved:
-        value['properties'][name].update(status='UNRESOLVED', basis='NONE', evidence=[], premises=[])
-    value['receiving']['record_body_sha256'] = canonical_digest({k: v for k, v in value.items() if k != 'receiving'})
-    return value
+def receipt_bytes(value):
+    return json.dumps(value, sort_keys=True, separators=(',', ':'), ensure_ascii=True,
+                      allow_nan=False).encode('ascii')
 
 
-def load():
-    spec = importlib.util.spec_from_file_location('compat_start_%d' % id(object()), PATH)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+def installation_receipt(artifact):
+    """As Pro's provision fixture constructs it: synthetic provenance data, never actual installation evidence."""
+    return {'schema': 'implementaudit.codex-vendor-installation-receipt.v1', 'artifact': dict(artifact),
+            'method': 'OPENAI_VENDOR_MANAGED_INSTALLATION',
+            'evidence': [{'locator': 'fixture:constructed-installation-not-actual-provenance', 'sha256': 'e' * 64}],
+            'authority_ceiling': 'NONE'}
 
 
-def release_body(release='0.175.0', image=IMAGE, **overrides):
-    body = {'tag_name': 'rust-v' + release, 'draft': False, 'prerelease': False,
-            'assets': [{'name': 'other.zip', 'digest': 'sha256:' + 'b' * 64, 'size': 1},
-                       {'name': ASSET, 'digest': 'sha256:' + image['sha256'], 'size': image['bytes']}]}
-    body.update(overrides)
-    return body
+class FixturePinnedFile:
+    """Portable handle-lifetime stand-in for CLAIM's PinnedFile; Windows sharing/exclusion is not qualified here."""
+    active = None
 
+    def __init__(self, path, *, max_bytes):
+        self.path, self.max_bytes = Path(path), max_bytes
 
-_spec = importlib.util.spec_from_file_location('compat_start_real_cso', CSO_PATH)
-CSO = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(CSO)
+    def __enter__(self):
+        self.fd = os.open(self.path, os.O_RDONLY | getattr(os, 'O_BINARY', 0))
+        if self.active is not None:
+            self.active.append(self.path)
+        return self
 
-
-class Held:
     def verify(self):
         return None
 
     def read(self):
-        return b''
-
-    def __enter__(self):
-        return self
+        os.lseek(self.fd, 0, os.SEEK_SET)
+        raw = os.read(self.fd, self.max_bytes + 1)
+        if len(raw) > self.max_bytes:
+            raise ValueError('fixture bounded read exceeded')
+        return raw
 
     def __exit__(self, *exc):
+        os.close(self.fd)
         return False
+
+
+def held_sha256(held):
+    os.lseek(held.fd, 0, os.SEEK_SET)
+    digest = hashlib.sha256()
+    while chunk := os.read(held.fd, 1 << 20):
+        digest.update(chunk)
+    return digest.hexdigest()
 
 
 class Spawned(Exception):
@@ -109,381 +119,544 @@ class Spawned(Exception):
 
 
 class Harness:
-    """One constructed launch through open_owned_or_stage_a_v1 up to (never past) Popen."""
+    """One constructed launch through open_owned_or_stage_a_v1 with actual files, CSO, loop and stub child."""
 
-    def __init__(self, test, schema=V3, release='0.175.0', body=None, read_error=None,
-                 resolver='ok', config=b'model = "constructed"\n', grammar='ok', real=False, home=None,
-                 record=None):
-        self.test, self.events, self.paths = test, [], []
-        self.dir = Path(tempfile.mkdtemp()).resolve()
-        test.addCleanup(shutil.rmtree, self.dir, True)
-        self.repo, self.profile = self.dir / 'repo', self.dir / (home or 'profile')
-        self.repo.mkdir()
-        self.profile.mkdir(parents=True)
+    def __init__(self, test, schema=V3, release='0.175.0', mode='normal', precheck='normal', real=True,
+                 config=b'model = "constructed"\n', home=None):
+        self.test, self.schema, self.mode, self.precheck = test, schema, mode, precheck
+        self.dir = Path(tempfile.mkdtemp(prefix='compat-start-')).resolve()
+        test.addCleanup(self.cleanup)
+        self.repo, self.profile, self.side = self.dir / 'repo', self.dir / (home or 'profile'), self.dir / 'side'
+        for path in (self.repo, self.profile / 'sessions', self.side):
+            path.mkdir(parents=True)
         (self.profile / 'config.toml').write_bytes(config)
         self.config = config
+        self.rollout = self.profile / 'sessions' / ('rollout-stub-' + THREAD + '.jsonl')
+        self.rollout.write_bytes(b'')
         owners = self.dir / 'owners'
         owners.mkdir()
-        self.source_file = owners / 'compaction-source-owner-codex-app.py'
-        self.real = real
-        if real:  # The actual CSO pure functions with a constructed record bound to the held image pin.
-            self.record = record if record is not None else constructed_record(release)
-            image = {k: self.record['artifact'][k] for k in ('bytes', 'sha256')}
-        else:
-            self.record, image = RECORD, IMAGE
-        self.image = image
-        self.module = load()
-        self.module.OR_STAGE_A_GRANT_PIN = {'path': 'constructed-grant', 'bytes': 0, 'sha256': '0' * 64}
+        self.image_path = self.dir / 'inert-image.exe'
+        self.image_path.write_bytes(b'INERT CONSTRUCTED IMAGE; NEVER EXECUTED\n' + release.encode())
+        raw = self.image_path.read_bytes()
+        self.image = {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+        self.artifact = dict(self.image, release=release, platform='windows-x86_64')
+        self.receipt_path = self.dir / 'installation-receipt.json'
+        self.write_receipt(installation_receipt(self.artifact))
+        self.record = CSO.owned_stdio_runtime_selection_v2(self.artifact, self.receipt_pin)
+        self.module = load(PATH, 'compat_start')
+        self.grant_path = self.dir / 'grant.json'
+        pins = {}
+        for key, name in (('source_owner', 'compaction-source-owner-codex-app.py'), ('helper', 'bounded_source_owner.py'),
+                          ('loop', 'owned_stdio_loop.py'), ('claim', 'claim-run-rotation.py')):
+            (owners / name).write_bytes(b'# constructed peer ' + name.encode() + b'\n')
+            pins[key] = self.pin(owners / name)
         self.grant = {'schema': schema, 'operation': 'compat-op', 'expected_old': {'pointer': 'P'},
-                      'binary': dict(image, path=str(self.dir / 'inert.exe')), 'profile': str(self.profile),
-                      'profile_config': {'path': str(self.profile / 'config.toml')},
-                      'runner_template': {'constructed': True},
-                      'producer_pins': {k: {'path': str(owners / n)} for k, n in (
-                          ('source_owner', 'compaction-source-owner-codex-app.py'),
-                          ('helper', 'bounded_source_owner.py'), ('loop', 'owned_stdio_loop.py'),
-                          ('claim', 'claim-run-rotation.py'))},
-                      'initialize': {'capabilities': {'experimentalApi': True}},
-                      'thread_start': {'experimentalRawEvents': True},
+                      'binary': dict(self.image, path=str(self.image_path)), 'profile': str(self.profile),
+                      'profile_config': self.pin(self.profile / 'config.toml'),
+                      'runner_template': {'constructed': True}, 'producer_pins': pins,
+                      'initialize': {'clientInfo': {'name': 'compat-start', 'version': '0'},
+                                     'capabilities': {'experimentalApi': True}},
+                      'thread_start': {'cwd': str(self.repo), 'model': 'stub-model', 'modelProvider': 'openai',
+                                       'sandbox': 'read-only', 'approvalPolicy': 'never',
+                                       'experimentalRawEvents': True},
                       'expires_at_ms': 2 ** 62, 'maximum_seconds': 60}
-        if schema != 'implementaudit.or-owned-stdio-stage-a.v2':
+        if schema not in HISTORICAL:
             self.grant['native_compatibility'] = copy.deepcopy(self.record)
-        self.release, self.body, self.read_error = release, body, read_error
         self.attempt = self.profile / '.or-stage-a-start-compat-op'
-        self.source = types.SimpleNamespace(__file__=str(self.source_file), OWNED_STDIO_OBSERVATION_0174=GRAMMAR,
-                                            own_live_stdio_process_v1=mock.Mock(name='factory'))
-        if resolver is not None:
-            self.source.require_owned_stdio_release_v1 = self.resolve if resolver == 'ok' else resolver
-        if grammar is not None:
-            self.source.owned_stdio_observation_grammar_v1 = (
-                (lambda profile: GRAMMAR) if grammar == 'ok' else grammar)
-        self.source.owned_stdio_observation_profile_v1 = mock.Mock(name='historical_selector', return_value=None)
-        if real:
-            self.source = types.SimpleNamespace(**{k: getattr(CSO, k) for k in (
-                'require_owned_stdio_release_v1', 'owned_stdio_observation_grammar_v1',
-                'owned_stdio_observation_profile_v1', 'OWNED_STDIO_OBSERVATION_0174')})
-            self.source.__file__ = str(self.source_file)
-            self.source.own_live_stdio_process_v1 = mock.Mock(name='factory')
-        self.owner = types.SimpleNamespace(__file__=str(owners / 'claim-run-rotation.py'), decode_json=json.loads, safe_chain=lambda path: None,
-                                           canonical=lambda v: json.dumps(v, sort_keys=True).encode(),
-                                           managed=lambda context: {'pointer': 'P'},
-                                           PinnedFile=lambda path, max_bytes: Held())
-        self.popen_calls = []
+        self.sidecar = self.profile / '.or-stage-a-admission-compat-op.json'
+        self.popen_calls, self.children, self.sent, self.events = [], [], [], []
+        self.factory_calls = []
+        source = {name: getattr(CSO, name) for name in (
+            'require_owned_stdio_release_v1', 'owned_stdio_observation_grammar_v1', 'owned_stdio_observation_profile_v1',
+            'require_owned_stdio_installation_receipt_v1', 'owned_stdio_startup_requirements_v2',
+            'owned_stdio_runtime_configuration_v2', 'OWNED_STDIO_OBSERVATION_0174')}
+        self.source = types.SimpleNamespace(__file__=str(owners / 'compaction-source-owner-codex-app.py'),
+                                            own_live_stdio_process_v1=self.factory, **source)
+        if not real:  # A constructed resolver result; the other CSO functions remain the actual ones.
+            self.source.require_owned_stdio_release_v1 = self.resolve
+        self.held = []
+        holder = type('Held', (FixturePinnedFile,), {'active': self.held})
+        self.owner = types.SimpleNamespace(
+            __file__=str(owners / 'claim-run-rotation.py'), decode_json=json.loads, safe_chain=lambda path: None,
+            canonical=lambda v: json.dumps(v, sort_keys=True, separators=(',', ':')).encode(),
+            managed=lambda context: {'pointer': 'P'}, PinnedFile=holder, native_held_image_sha256_v1=held_sha256)
+
+    def write_receipt(self, value=None, raw=None):
+        raw = receipt_bytes(value) if raw is None else raw
+        self.receipt_path.write_bytes(raw)
+        self.receipt_pin = {'path': str(self.receipt_path), 'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+
+    @staticmethod
+    def pin(path):
+        raw = Path(path).read_bytes()
+        return {'path': str(path), 'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
 
     def resolve(self, binary, compatibility, *, purpose='startup'):
         self.events.append(('resolve', purpose, self.attempt.exists()))
-        self.test.assertEqual(binary, self.grant['binary'])
-        self.test.assertEqual(compatibility, RECORD)
-        return {'cli_version': self.release, 'compatibility_sha256': COMPAT_SHA,
-                'observation_profile': dict(DESCRIPTOR), 'config_contract': 'DG18-OWNED-STDIO-CONFIG-V1'}
+        return {'cli_version': self.artifact['release'], 'compatibility_sha256': COMPAT_SHA,
+                'observation_profile': dict(DESCRIPTOR), 'config_contract': 'DG18-OWNED-STDIO-CONFIG-V2'}
 
-    def held_pin(self, owner, stack, pin, maximum, *, image=False):
-        if pin is self.module.OR_STAGE_A_GRANT_PIN:
-            return Held(), json.dumps(self.grant).encode()
-        if pin == self.grant['profile_config']:
-            return Held(), self.config
-        return Held(), None
+    def factory(self, process, pins, *, emit, observation_profile=None):
+        """Producer stand-in around the ACTUAL loop and strict ledger on the actual stub child."""
+        self.factory_calls.append(observation_profile)
+        loop = LOOP.OwnedStdioLoop(process, CSO, emit=emit, mode='strict', observation_profile=observation_profile)
+        before_send = loop.ledger.before_send
 
-    def release_read(self, host, path, end):
-        self.paths.append((host, path))
-        self.events.append(('release', path, self.attempt.exists()))
-        if self.read_error is not None:
-            raise self.read_error
-        body = release_body(self.release, image=self.image) if self.body is None else self.body
-        return copy.deepcopy(body), 'd' * 64
+        def recorded(message):
+            self.sent.append(copy.deepcopy(message))
+            return before_send(message)
+        loop.ledger.before_send = recorded
+        return types.SimpleNamespace(loop=loop, process=process, check=lambda: None, finish=lambda: None,
+                                     process_identity={'pid': process.pid, 'creation_filetime': 1,
+                                                       'image': str(self.image_path)})
 
     def popen(self, argv, **options):
-        self.events.append(('spawn', self.attempt.exists()))
-        self.popen_calls.append(argv)
-        raise Spawned('constructed: no process is created')
+        self.popen_calls.append(list(argv))
+        self.events.append(('spawn', argv[1:] == PRECHECK_ARGS, self.attempt.exists()))
+        self.test.assertEqual(options['env'].get('CODEX_HOME'), str(self.profile))
+        self.test.assertEqual(Path(options['cwd']), self.repo)
+        if argv[1:] == PRECHECK_ARGS:
+            child = subprocess.Popen([sys.executable, '-I', '-B', str(STUB), self.precheck, str(self.side),
+                                      str(self.rollout), '--print-startup-config'], **options)
+        elif argv[1:] == SERVER_ARGS:
+            child = subprocess.Popen([sys.executable, '-I', '-B', str(STUB), self.mode, str(self.side),
+                                      str(self.rollout)], **options)
+        else:
+            raise AssertionError('unexpected argv %r' % (argv,))
+        self.children.append(child)
+        return child
 
-    def run(self):
+    def select(self):
+        self.grant_path.write_bytes(json.dumps(self.grant).encode())
+        self.module.OR_STAGE_A_GRANT_PIN = self.pin(self.grant_path)
+
+    @contextlib.contextmanager
+    def launched(self):
         m = self.module
+        self.select()
         with contextlib.ExitStack() as stack:
-            stack.enter_context(mock.patch.object(m, '_held_pin', side_effect=self.held_pin))
             stack.enter_context(mock.patch.object(m, '_validate_scope', return_value=None))
             stack.enter_context(mock.patch.object(m, '_runner_template', return_value={'constructed': True}))
-            stack.enter_context(mock.patch.object(m, '_release_read', side_effect=self.release_read))
             stack.enter_context(mock.patch.object(m, '_check_initial', return_value=None))
             stack.enter_context(mock.patch.object(m, 'subprocess', types.SimpleNamespace(
-                Popen=self.popen, PIPE=-1, DEVNULL=-3, CREATE_NO_WINDOW=0)))
-            stack.enter_context(mock.patch.object(m, 'os', types.SimpleNamespace(
-                name='nt', environ={}, getpid=os.getpid, fsync=os.fsync)))
-            with m.open_owned_or_stage_a_v1(self.owner, self.source, {'repo': self.repo}, emit=lambda x: None):
-                raise AssertionError('constructed launch must not yield')
+                Popen=self.popen, PIPE=subprocess.PIPE, DEVNULL=subprocess.DEVNULL,
+                CREATE_NO_WINDOW=getattr(subprocess, 'CREATE_NO_WINDOW', 0))))
+            if not WINDOWS:
+                stack.enter_context(mock.patch.object(m, 'os', types.SimpleNamespace(
+                    name='nt', environ=dict(os.environ), getpid=os.getpid, fsync=os.fsync)))
+            with m.open_owned_or_stage_a_v1(self.owner, self.source, {'repo': self.repo},
+                                            emit=lambda value: None) as live:
+                yield live
 
-    def receipt(self):
-        raw = self.attempt.read_bytes()
-        head, _, body = raw.partition(b'\n')
+    def run(self):
+        with self.launched():
+            pass
+
+    def received(self):
+        path = self.side / 'received.log'
+        return path.read_text().splitlines() if path.exists() else []
+
+    def prechecks(self):
+        path = self.side / 'precheck.count'
+        return path.read_text().splitlines() if path.exists() else []
+
+    def sidecar_value(self):
+        return json.loads(self.sidecar.read_bytes())
+
+    def marker(self):
+        head, _, body = self.attempt.read_bytes().partition(b'\n')
         return head.decode(), json.loads(body)
 
+    def cleanup(self):
+        for child in self.children:
+            if child.poll() is None:
+                child.kill()
+            child.wait(10)
+            for stream in (child.stdin, child.stdout):
+                if stream is not None and not stream.closed:
+                    stream.close()
+        shutil.rmtree(self.dir, True)
 
-class SuccessorLaunch(unittest.TestCase):
-    def refused(self, harness, reason):
+
+class Base(unittest.TestCase):
+    def refused_pre_attempt(self, harness, reason):
         with self.assertRaisesRegex(ValueError, reason):
             harness.run()
         self.assertEqual(harness.popen_calls, [])
         self.assertFalse(harness.attempt.exists())
-        harness.source.own_live_stdio_process_v1.assert_not_called()
+        self.assertFalse(harness.sidecar.exists())
+        self.assertEqual(harness.factory_calls, [])
 
-    def test_resolver_runs_before_receipt_and_spawn_and_receipt_binds_compatibility(self):
+    def consumed(self, harness, stage, reason, *, server):
+        with self.assertRaises(ValueError) as caught:
+            harness.run()
+        error = caught.exception
+        self.assertEqual((getattr(error, 'admission_stage', None), getattr(error, 'reason', None)), (stage, reason),
+                         repr(error))
+        self.assertIs(error.attempt_consumed, True)
+        self.assertTrue(harness.attempt.exists())
+        kinds = [argv[1:] for argv in harness.popen_calls]
+        self.assertEqual(kinds, [PRECHECK_ARGS] + ([SERVER_ARGS] if server else []))
+        self.assertNotIn('thread/start', harness.received())
+        self.assertNotIn('thread/start', [m.get('method') for m in harness.sent])
+        sidecar = harness.sidecar_value()
+        self.assertEqual((sidecar['stage'], sidecar['refusal'], sidecar['thread_id']), (stage, reason, None))
+        for child in harness.children:
+            self.assertIsNotNone(child.poll(), 'a spawned child outlived the launcher')
+        # Never retried: the same operation is spent.
+        calls = len(harness.popen_calls)
+        with self.assertRaisesRegex(ValueError, 'OR_STAGE_A_ALREADY_ATTEMPTED'):
+            harness.run()
+        self.assertEqual(len(harness.popen_calls), calls)
+        return error, sidecar
+
+
+@unittest.skipUnless(WINDOWS, 'the launcher requires Windows; the strict loop reads Windows pipes')
+class DirectAdmission(Base):
+    def test_happy_path_frames_argv_marker_and_sidecar(self):
         for schema in (V3, INITIAL_V2, NAMED_V2):
             with self.subTest(schema=schema):
                 h = Harness(self, schema=schema)
-                with self.assertRaises(Spawned):
-                    h.run()
-                kinds = [e[0] for e in h.events]
-                self.assertEqual(kinds, ['resolve', 'release', 'spawn'])
-                self.assertEqual(h.events[0], ('resolve', 'startup', False))
-                self.assertFalse(h.events[1][2])
-                self.assertEqual(h.events[2], ('spawn', True))
-                operation, receipt = h.receipt()
+                with h.launched() as (producer, facts):
+                    self.assertEqual(facts['thread_id'], THREAD)
+                    expected = ['initialize', 'initialized', 'config/read', 'thread/start'] + (
+                        ['thread/name/set'] if schema == NAMED_V2 else []) + ['thread/read']
+                    self.assertEqual([m['method'] for m in h.sent], expected)
+                    self.assertEqual(h.received(), expected)
+                    config = [m for m in h.sent if m['method'] == 'config/read'][0]
+                    start = [m for m in h.sent if m['method'] == 'thread/start'][0]
+                    self.assertEqual(config['params'], {'cwd': str(h.repo), 'includeLayers': True})
+                    self.assertEqual(config['params']['cwd'], start['params']['cwd'])
+                    initialize = h.sent[0]['params']['capabilities']
+                    self.assertEqual(initialize, {'experimentalApi': True})
+                    self.assertEqual(h.popen_calls, [[str(h.image_path)] + PRECHECK_ARGS,
+                                                     [str(h.image_path)] + SERVER_ARGS])
+                    self.assertEqual(h.prechecks(), ['normal'])
+                    self.assertIn(h.receipt_path, h.held)  # The receipt is held for the operation.
+                    self.assertIn(h.image_path, h.held)
+                    sidecar_raw = h.sidecar.read_bytes()
+                    marker_raw = h.attempt.read_bytes()
+                    sidecar = json.loads(sidecar_raw)
+                    self.assertEqual(sidecar['wire_prefix_sha256'], facts['wire_prefix_sha256'])
+                    self.assertEqual(sidecar['wire_prefix_bytes'], facts['wire_prefix_bytes'])
+                    self.assertEqual(sidecar['host_process']['pid'], producer.process.pid)
+                self.assertTrue(all(child.poll() is not None for child in h.children))
+                # Attempt receipt: image identity and selection digest; no tag/network observation remains.
+                operation, marker = h.marker()
                 self.assertEqual(operation, 'compat-op')
-                self.assertEqual(receipt['compatibility_sha256'], COMPAT_SHA)
-                self.assertEqual(receipt['cli_version'], '0.175.0')
-                self.assertEqual(receipt['release'], '0.175.0')
-                self.assertEqual(receipt['tag'], 'rust-v0.175.0')
-                self.assertEqual(receipt['github_sha256'], 'd' * 64)
-                self.assertEqual(receipt['image_sha256'], IMAGE['sha256'])
-                self.assertNotIn('stable', receipt)
-                h.source.owned_stdio_observation_profile_v1.assert_not_called()
+                digest = canonical_digest(h.record)
+                self.assertEqual(marker['schema'], 'implementaudit.or-owned-stdio-attempt.v2')
+                self.assertEqual(marker['compatibility_sha256'], digest)
+                self.assertEqual(marker['image'], dict(h.image, path=str(h.image_path),
+                                                       configured_path=str(h.image_path)))
+                self.assertEqual(marker['installation_receipt'], h.receipt_pin)
+                self.assertEqual(marker['argv'], {'startup_requirements': [str(h.image_path)] + PRECHECK_ARGS,
+                                                  'app_server': [str(h.image_path)] + SERVER_ARGS})
+                for absent in ('tag', 'github_sha256', 'release', 'asset'):
+                    self.assertNotIn(absent, marker)
+                # Admission sidecar: identity-bound projections only.
+                self.assertEqual(set(sidecar), {
+                    'schema', 'operation', 'grant_sha256', 'cli_version', 'selection_sha256', 'image',
+                    'installation_receipt', 'attempt_receipt', 'cwd', 'codex_home', 'argv', 'startup_requirements',
+                    'runtime_configuration', 'thread_id', 'authority_ceiling', 'stage', 'refusal', 'host_process',
+                    'wire_prefix_sha256', 'wire_prefix_bytes'})
+                self.assertEqual((sidecar['schema'], sidecar['stage'], sidecar['refusal'], sidecar['authority_ceiling']),
+                                 ('implementaudit.or-owned-stdio-admission.v1', 'ADMITTED', None, 'NONE'))
+                self.assertEqual((sidecar['operation'], sidecar['thread_id'], sidecar['cli_version']),
+                                 ('compat-op', THREAD, '0.175.0'))
+                self.assertEqual(sidecar['grant_sha256'], h.module.OR_STAGE_A_GRANT_PIN['sha256'])
+                self.assertEqual(sidecar['selection_sha256'], digest)
+                self.assertEqual(sidecar['image'], marker['image'])
+                self.assertEqual(sidecar['installation_receipt'], h.receipt_pin)
+                self.assertEqual(sidecar['attempt_receipt'], {
+                    'path': str(h.attempt), 'bytes': len(marker_raw), 'sha256': hashlib.sha256(marker_raw).hexdigest()})
+                self.assertEqual((sidecar['cwd'], sidecar['codex_home']), (str(h.repo), str(h.profile)))
+                self.assertEqual(sidecar['argv'], marker['argv'])
+                requirements = sidecar['startup_requirements']
+                expected_stdout = subprocess.run([sys.executable, '-I', '-B', str(STUB), 'normal', str(h.dir),
+                                                  str(h.rollout), '--print-startup-config'],
+                                                 capture_output=True, timeout=60).stdout
+                self.assertEqual((requirements['stdout_bytes'], requirements['stdout_sha256']),
+                                 (len(expected_stdout), hashlib.sha256(expected_stdout).hexdigest()))
+                self.assertEqual((requirements['exit_code'], requirements['retired'], requirements['timed_out']),
+                                 (0, True, False))
+                self.assertEqual(requirements['requirements'], CSO.owned_stdio_startup_requirements_v2(
+                    json.loads(expected_stdout), '0.175.0'))
+                configuration = sidecar['runtime_configuration']
+                self.assertEqual((configuration['schema'], configuration['cwd'], configuration['active_mcp_count'],
+                                  configuration['configured_mcp_count'], configuration['notify_empty']),
+                                 ('implementaudit.codex-runtime-configuration.v1', str(h.repo), 0, 1, True))
+                for private in (b'stub-model', b'disabled-mcp', b'supportsIndependentSpeedModes', b'"layers"',
+                                b'featureRequirements', b'stub-installation'):
+                    self.assertNotIn(private, sidecar_raw)
 
-    def test_descriptor_passes_through_existing_observation_profile_argument(self):
+    def test_remote_control_status_between_initialized_and_config_reply_is_admitted(self):
+        h = Harness(self, mode='config_remote')
+        with h.launched() as (_producer, facts):
+            self.assertEqual(facts['thread_id'], THREAD)
+        self.assertEqual(h.received(), ['initialize', 'initialized', 'config/read', 'thread/start', 'thread/read'])
+        self.assertEqual(h.sidecar_value()['stage'], 'ADMITTED')
+
+    def test_descriptor_reaches_factory(self):
         h = Harness(self)
-        captured = []
-        def popen(argv, **options):
-            process = types.SimpleNamespace(stdin=None, stdout=None, pid=0, poll=lambda: 0,
-                                            kill=lambda: None, wait=lambda timeout=None: 0)
-            return process
-        def factory(process, pins, *, emit, observation_profile=None):
-            captured.append(observation_profile)
-            raise Spawned('constructed factory stop')
-        h.popen = popen
-        h.source.own_live_stdio_process_v1 = factory
-        with self.assertRaises(Spawned):
-            h.run()
-        self.assertEqual(captured, [DESCRIPTOR])
+        with h.launched():
+            pass
+        self.assertEqual(h.factory_calls, [{'schema': 'implementaudit.codex-observation-selection.v1',
+                                            'grammar_id': GRAMMAR, 'compatibility_sha256': canonical_digest(h.record)}])
 
-    def test_resolver_refusal_is_pre_spawn_without_receipt_or_network(self):
-        def reject(binary, compatibility, *, purpose='startup'):
-            raise ValueError('COMPATIBILITY_UNSUPPORTED_CONSTRUCTED')
-        h = Harness(self, resolver=reject)
-        self.refused(h, 'COMPATIBILITY_UNSUPPORTED_CONSTRUCTED')
-        self.assertEqual(h.paths, [])
+    def test_no_network_access_anywhere_in_start(self):
+        def forbidden(*args, **kwargs):
+            raise AssertionError('network access attempted in START')
+        h = Harness(self)
+        with mock.patch.object(socket, 'socket', side_effect=forbidden), \
+                mock.patch.object(socket, 'create_connection', side_effect=forbidden), \
+                mock.patch.object(socket, 'getaddrinfo', side_effect=forbidden), \
+                mock.patch.object(urllib.request, 'urlopen', side_effect=forbidden), \
+                mock.patch.object(http.client.HTTPConnection, 'connect', side_effect=forbidden):
+            with h.launched() as (_producer, facts):
+                self.assertEqual(facts['thread_id'], THREAD)
+        source = PATH.read_text()
+        for name in ('http.client', 'urllib', 'socket', 'api.github.com', 'releases/', '_release_read',
+                     '_tagged_release'):
+            self.assertNotIn(name, source)
+        self.assertFalse(hasattr(h.module, '_release_read') or hasattr(h.module, '_tagged_release'))
 
-    def test_missing_resolver_on_source_module_refuses(self):
-        h = Harness(self, resolver=None)
-        self.refused(h, 'OR_STAGE_A_COMPATIBILITY_OWNER_ABSENT')
-        self.assertEqual(h.paths, [])
-        h.source.owned_stdio_observation_profile_v1.assert_not_called()
+    def test_precheck_forced_integration_pin_is_a_consumed_pre_server_refusal(self):
+        h = Harness(self, precheck='precheck_forced_pin')
+        error, sidecar = self.consumed(h, 'PRE_SERVER_POLICY_REFUSED', 'NATIVE_STARTUP_INTEGRATION_FORCED_BY_POLICY',
+                                       server=False)
+        self.assertEqual(h.received(), [])
+        observed = sidecar['startup_requirements']
+        self.assertEqual((observed['exit_code'], observed['retired'], observed['timed_out']), (0, True, False))
+        self.assertNotIn('requirements', observed)
+        self.assertNotIn(b'featureRequirements', h.sidecar.read_bytes())
 
-    def test_missing_grammar_owner_or_unknown_descriptor_refuses(self):
-        self.refused(Harness(self, grammar=None), 'OR_STAGE_A_COMPATIBILITY_OWNER_ABSENT')
+    def test_precheck_nonzero_exit_is_a_consumed_pre_server_refusal(self):
+        h = Harness(self, precheck='precheck_exit')
+        _error, sidecar = self.consumed(h, 'PRE_SERVER_POLICY_REFUSED', 'OR_STAGE_A_STARTUP_REQUIREMENTS_EXIT',
+                                        server=False)
+        self.assertEqual(sidecar['startup_requirements']['exit_code'], 2)
+
+    def test_precheck_version_other_than_selection_refuses(self):
+        h = Harness(self)
+        (h.side / 'release').write_text('0.176.0')
+        self.consumed(h, 'PRE_SERVER_POLICY_REFUSED', 'NATIVE_STARTUP_REQUIREMENTS_VERSION', server=False)
+
+    def test_precheck_oversized_stdout_is_a_consumed_pre_server_refusal(self):
+        h = Harness(self, precheck='precheck_oversized')
+        _error, sidecar = self.consumed(h, 'PRE_SERVER_POLICY_REFUSED',
+                                        'OR_STAGE_A_STARTUP_REQUIREMENTS_OUTPUT_BOUND', server=False)
+        self.assertIs(sidecar['startup_requirements']['output_bound_exceeded'], True)
+        self.assertIsNone(sidecar['startup_requirements']['stdout_sha256'])
+
+    def test_precheck_hang_times_out_within_its_bound(self):
+        h = Harness(self, precheck='precheck_hang')
+        h.module.STARTUP_REQUIREMENTS_SECONDS = 1.0
+        started = time.monotonic()
+        _error, sidecar = self.consumed(h, 'PRE_SERVER_POLICY_REFUSED', 'OR_STAGE_A_STARTUP_REQUIREMENTS_TIMEOUT',
+                                        server=False)
+        self.assertLess(time.monotonic() - started, 15)
+        self.assertIs(sidecar['startup_requirements']['timed_out'], True)
+
+    def test_config_read_refusals_send_no_thread_start(self):
+        for mode, reason in (('config_features', 'NATIVE_RUNTIME_INTEGRATIONS_ENABLED_OR_UNKNOWN'),
+                             ('config_mcp', 'NATIVE_RUNTIME_MCP_ENABLED_OR_UNKNOWN')):
+            with self.subTest(mode=mode):
+                h = Harness(self, mode=mode)
+                _error, sidecar = self.consumed(h, 'PRE_THREAD_CONFIG_REFUSED', reason, server=True)
+                self.assertEqual(h.received(), ['initialize', 'initialized', 'config/read'])
+                self.assertIsNone(sidecar['runtime_configuration'])
+                self.assertEqual(sidecar['startup_requirements']['requirements']['integration_features_forced_on'],
+                                 False)
+                self.assertIsNotNone(sidecar['wire_prefix_sha256'])
+
+    def test_config_projection_refusal_by_start_itself_sends_no_thread_start(self):
+        h = Harness(self)
+        def refuse(result, cwd):
+            raise ValueError('NATIVE_RUNTIME_CONFIG_CWD')
+        ledger_projection = CSO.owned_stdio_runtime_configuration_v2
+        h.source.owned_stdio_runtime_configuration_v2 = refuse
+        self.consumed(h, 'PRE_THREAD_CONFIG_REFUSED', 'NATIVE_RUNTIME_CONFIG_CWD', server=True)
+        self.assertIs(CSO.owned_stdio_runtime_configuration_v2, ledger_projection)
+
+
+@unittest.skipUnless(WINDOWS, 'the launcher requires Windows')
+class HeldInstallationReceipt(Base):
+    def test_missing_receipt_refuses_pre_attempt(self):
+        h = Harness(self)
+        h.receipt_path.unlink()
+        self.refused_pre_attempt(h, 'OR_STAGE_A_INSTALLATION_RECEIPT_ABSENT')
+
+    def test_changed_receipt_bytes_or_digest_refuse_pre_attempt(self):
+        h = Harness(self)
+        h.receipt_path.write_bytes(h.receipt_path.read_bytes() + b' ')
+        self.refused_pre_attempt(h, 'OR_STAGE_A_INSTALLATION_RECEIPT_CHANGED')
+        h = Harness(self)
+        raw = h.receipt_path.read_bytes()
+        h.receipt_path.write_bytes(raw.replace(b'fixture:constructed', b'fixture:Constructed'))
+        self.assertEqual(len(h.receipt_path.read_bytes()), len(raw))
+        self.refused_pre_attempt(h, 'OR_STAGE_A_INSTALLATION_RECEIPT_CHANGED')
+
+    def reselected(self, raw):
+        """A receipt whose own pin is consistent, but whose content the launcher must refuse."""
+        h = Harness(self)
+        h.write_receipt(raw=raw)
+        h.record = CSO.owned_stdio_runtime_selection_v2(h.artifact, h.receipt_pin)
+        h.grant['native_compatibility'] = copy.deepcopy(h.record)
+        return h
+
+    def test_receipt_for_another_artifact_refuses_pre_attempt(self):
+        other = dict(Harness(self).artifact, sha256='f' * 64)
+        h = self.reselected(receipt_bytes(installation_receipt(other)))
+        self.refused_pre_attempt(h, 'OR_STAGE_A_INSTALLATION_RECEIPT_REFUSED:NATIVE_INSTALLATION_RECEIPT_BINDING')
+
+    def test_duplicate_key_or_nonfinite_receipt_json_refuses_pre_attempt(self):
+        base = receipt_bytes(installation_receipt(Harness(self).artifact))
+        for raw in (base[:-1] + b',"method":"OPENAI_VENDOR_MANAGED_INSTALLATION"}',
+                    base[:-1] + b',"x":NaN}', base[:-1] + b',"x":1e999}', b'\xff' + base):
+            with self.subTest(raw=raw[-40:]):
+                self.refused_pre_attempt(self.reselected(raw), 'OR_STAGE_A_INSTALLATION_RECEIPT_JSON')
+
+    def test_receipt_shape_refused_by_the_cso_pre_attempt(self):
+        value = installation_receipt(Harness(self).artifact)
+        value['authority_ceiling'] = 'ONE_HEALTH_TURN'
+        self.refused_pre_attempt(self.reselected(receipt_bytes(value)),
+                                 'OR_STAGE_A_INSTALLATION_RECEIPT_REFUSED:NATIVE_INSTALLATION_RECEIPT_BINDING')
+
+    def test_image_differing_from_pin_or_artifact_refuses_pre_attempt(self):
+        h = Harness(self)
+        h.image_path.write_bytes(h.image_path.read_bytes() + b'!')  # The held image is not the pinned one.
+        self.refused_pre_attempt(h, 'OR_STAGE_A_PIN_CHANGED')
+        h = Harness(self)
+        h.grant['binary']['sha256'] = 'f' * 64  # The grant's image is not the record's artifact.
+        self.refused_pre_attempt(h, 'OR_STAGE_A_PIN_CHANGED')
+        h = Harness(self)
+        h.grant['native_compatibility']['artifact']['sha256'] = 'f' * 64
+        self.refused_pre_attempt(h, 'NATIVE_COMPATIBILITY_ARTIFACT')
+
+    def test_image_link_resolves_to_its_final_held_executable(self):
+        h = Harness(self)
+        link = h.dir / 'codex-command.exe'
+        try:
+            link.symlink_to(h.image_path)
+        except OSError:
+            # No symlink privilege: a directory junction (no privilege needed) is the same followed-alias case.
+            junction = h.dir / 'command-junction'
+            made = subprocess.run(['cmd', '/c', 'mklink', '/J', str(junction), str(h.dir)],
+                                  capture_output=True, timeout=30)
+            if made.returncode != 0:
+                self.skipTest('host can construct neither a file symlink nor a directory junction')
+            link = junction / h.image_path.name
+        self.assertNotEqual(str(link), str(h.image_path))
+        h.grant['binary']['path'] = str(link)
+        with h.launched():
+            pass
+        self.assertEqual([argv[0] for argv in h.popen_calls], [str(h.image_path)] * 2)
+        self.assertEqual(h.marker()[1]['image']['configured_path'], str(link))
+
+
+@unittest.skipUnless(WINDOWS, 'the launcher requires Windows')
+class SelectionGuards(Base):
+    def test_historical_schemas_refuse_before_attempt_spawn_or_receipt(self):
+        for schema in HISTORICAL:
+            with self.subTest(schema=schema):
+                h = Harness(self, schema=schema)
+                self.refused_pre_attempt(h, 'OR_STAGE_A_COMPATIBILITY_REQUIRED')
+                self.assertNotIn(h.receipt_path, h.held)
+
+    def test_v1_compatibility_record_refuses_pre_attempt(self):
+        h = Harness(self)
+        h.grant['native_compatibility'] = dict(h.record, schema='implementaudit.codex-owned-stdio-compatibility.v1')
+        self.refused_pre_attempt(h, 'NATIVE_COMPATIBILITY_RECORD')
+
+    def test_resolver_runs_before_marker(self):
+        h = Harness(self, real=False)
+        with h.launched():
+            pass
+        self.assertEqual(h.events[0], ('resolve', 'startup', False))
+        self.assertEqual(h.events[1:], [('spawn', True, True), ('spawn', False, True)])
+
+    def test_missing_cso_functions_refuse_pre_attempt(self):
+        for name in ('require_owned_stdio_release_v1', 'owned_stdio_observation_grammar_v1',
+                     'require_owned_stdio_installation_receipt_v1', 'owned_stdio_startup_requirements_v2',
+                     'owned_stdio_runtime_configuration_v2'):
+            with self.subTest(name=name):
+                h = Harness(self)
+                delattr(h.source, name)
+                self.refused_pre_attempt(h, 'OR_STAGE_A_COMPATIBILITY_OWNER_ABSENT')
+
+    def test_unknown_descriptor_or_malformed_resolver_results_refuse(self):
         def unknown(profile):
             raise ValueError('UNKNOWN_OBSERVATION_DESCRIPTOR_CONSTRUCTED')
-        self.refused(Harness(self, grammar=unknown), 'UNKNOWN_OBSERVATION_DESCRIPTOR_CONSTRUCTED')
-        self.refused(Harness(self, grammar=lambda profile: None), 'OR_STAGE_A_COMPATIBILITY_RESULT')
-
-    def test_malformed_resolver_results_refuse(self):
+        h = Harness(self)
+        h.source.owned_stdio_observation_grammar_v1 = unknown
+        self.refused_pre_attempt(h, 'UNKNOWN_OBSERVATION_DESCRIPTOR_CONSTRUCTED')
         good = {'cli_version': '0.175.0', 'compatibility_sha256': COMPAT_SHA,
-                'observation_profile': dict(DESCRIPTOR), 'config_contract': 'DG18-OWNED-STDIO-CONFIG-V1'}
-        bad = [None, dict(good, extra=1), dict(good, config_contract='OTHER'),
+                'observation_profile': dict(DESCRIPTOR), 'config_contract': 'DG18-OWNED-STDIO-CONFIG-V2'}
+        bad = [None, dict(good, extra=1), dict(good, config_contract='DG18-OWNED-STDIO-CONFIG-V1'),
                dict(good, cli_version='0.175.0-alpha'), dict(good, cli_version='latest'),
-               dict(good, cli_version='0.175.0/../latest'), dict(good, compatibility_sha256='C' * 64),
-               dict(good, observation_profile=GRAMMAR),
-               dict(good, observation_profile=dict(DESCRIPTOR, compatibility_sha256='e' * 64)),
-               dict(good, observation_profile=dict(DESCRIPTOR, extra=1))]
+               dict(good, compatibility_sha256='C' * 64), dict(good, observation_profile=GRAMMAR),
+               dict(good, observation_profile=dict(DESCRIPTOR, compatibility_sha256='e' * 64))]
         for value in bad:
             with self.subTest(value=value):
-                h = Harness(self, resolver=lambda binary, compatibility, purpose='startup', value=value: value)
-                self.refused(h, 'OR_STAGE_A_COMPATIBILITY_RESULT')
-                self.assertEqual(h.paths, [])
+                h = Harness(self)
+                h.source.require_owned_stdio_release_v1 = lambda binary, record, purpose='startup', value=value: value
+                self.refused_pre_attempt(h, 'OR_STAGE_A_COMPATIBILITY_RESULT')
 
-    def test_tag_bound_verification_refusals_are_pre_spawn(self):
-        cases = {
-            'digest': (release_body(assets=[{'name': ASSET, 'digest': 'sha256:' + 'f' * 64,
-                                             'size': IMAGE['bytes']}]), 'OR_STAGE_A_CLI_IDENTITY'),
-            'size': (release_body(assets=[{'name': ASSET, 'digest': 'sha256:' + IMAGE['sha256'],
-                                           'size': IMAGE['bytes'] + 1}]), 'OR_STAGE_A_CLI_IDENTITY'),
-            'absent': (release_body(assets=[]), 'OR_STAGE_A_CLI_IDENTITY'),
-            'duplicate': (release_body(assets=[{'name': ASSET, 'digest': 'sha256:' + IMAGE['sha256'],
-                                                'size': IMAGE['bytes']}] * 2), 'OR_STAGE_A_CLI_IDENTITY'),
-            'prerelease': (release_body(prerelease=True), 'OR_STAGE_A_TAGGED_RELEASE_NOT_STABLE'),
-            'draft': (release_body(draft=True), 'OR_STAGE_A_TAGGED_RELEASE_NOT_STABLE'),
-            'other-tag': (release_body(tag_name='rust-v0.176.0'), 'OR_STAGE_A_TAGGED_RELEASE_NOT_STABLE'),
-            'shape': ([], 'OR_STAGE_A_TAGGED_RELEASE_NOT_STABLE'),
-        }
-        for name, (body, reason) in cases.items():
-            with self.subTest(case=name):
-                h = Harness(self, body=body)
-                self.refused(h, reason)
-                self.assertEqual(h.paths, [('api.github.com', '/repos/openai/codex/releases/tags/rust-v0.175.0')])
-
-    def test_unreachable_or_unavailable_endpoint_is_truthful_pre_spawn_refusal(self):
-        import http.client
-        for error, reason in ((OSError('constructed unreachable'), 'OR_STAGE_A_TAGGED_RELEASE_UNREACHABLE'),
-                              (http.client.RemoteDisconnected('x'), 'OR_STAGE_A_TAGGED_RELEASE_UNREACHABLE'),
-                              (TimeoutError('t'), 'OR_STAGE_A_TAGGED_RELEASE_UNREACHABLE'),
-                              (ValueError('OR_STAGE_A_RELEASE_UNAVAILABLE'), 'OR_STAGE_A_RELEASE_UNAVAILABLE')):
-            with self.subTest(error=error):
-                self.refused(Harness(self, read_error=error), reason)
-
-    def test_successor_path_never_requests_latest(self):
-        h = Harness(self, real=True)
-        self.assertFalse(hasattr(h.module, '_current_release'))
-        with self.assertRaises(Spawned):
-            h.run()
-        self.assertEqual(h.paths, [('api.github.com', '/repos/openai/codex/releases/tags/rust-v0.175.0')])
-        self.assertFalse(any('latest' in path or host != 'api.github.com' for host, path in h.paths))
-
-    def test_config_predicates_apply_to_every_successor_descriptor(self):
+    def test_config_predicates_still_refuse_pre_attempt(self):
         for raw in (b'mcp_servers={server={command="command"}}', b'[hooks.SessionStart]\ncommand="c"',
                     b'notify=["command"]', b'[features]\napps=true', b'\xff'):
             with self.subTest(raw=raw):
-                h = Harness(self, config=raw)
-                self.refused(h, 'OBSERVATION_0174_')
-                self.assertEqual(h.paths, [])
+                self.refused_pre_attempt(Harness(self, config=raw), 'OBSERVATION_0174_')
 
-    def test_existing_attempt_refuses_before_resolution(self):
-        h = Harness(self)
-        h.attempt.write_bytes(b'prior\n')
-        with self.assertRaisesRegex(ValueError, 'OR_STAGE_A_ALREADY_ATTEMPTED'):
-            h.run()
-        self.assertEqual(h.events, [])
-        self.assertEqual(h.attempt.read_bytes(), b'prior\n')
-
-    def test_historical_schemas_refuse_before_attempt_spawn_or_network(self):
-        for schema in ('implementaudit.or-owned-stdio-stage-a.v2', 'implementaudit.or-owned-stdio-stage-a.initial-v1',
-                       'implementaudit.or-owned-stdio-stage-a.named-initial-v1'):
-            with self.subTest(schema=schema):
-                h = Harness(self, schema=schema)
-                self.refused(h, 'OR_STAGE_A_COMPATIBILITY_REQUIRED')
-                self.assertEqual(h.events, [])
-                h.source.owned_stdio_observation_profile_v1.assert_not_called()
-
-
-class RealCsoLaunch(unittest.TestCase):
-    """The actual CSO pure admission with constructed records; network and process remain seams."""
-
-    def refused(self, harness, reason):
-        SuccessorLaunch.refused(self, harness, reason)
-
-    def test_supported_record_reaches_spawn_with_canonical_digest_and_descriptor(self):
-        for schema in (V3, INITIAL_V2, NAMED_V2):
-            with self.subTest(schema=schema):
-                h = Harness(self, schema=schema, real=True, release='14.27.9')
-                with self.assertRaises(Spawned):
+    def test_existing_attempt_or_sidecar_refuses_before_resolution(self):
+        for name in ('.or-stage-a-start-compat-op', '.or-stage-a-admission-compat-op.json'):
+            with self.subTest(name=name):
+                h = Harness(self, real=False)
+                (h.profile / name).write_bytes(b'prior\n')
+                with self.assertRaisesRegex(ValueError, 'OR_STAGE_A_ALREADY_ATTEMPTED'):
                     h.run()
-                expected = canonical_digest(h.record)
-                _, receipt = h.receipt()
-                self.assertEqual(receipt['compatibility_sha256'], expected)
-                self.assertEqual((receipt['cli_version'], receipt['tag']), ('14.27.9', 'rust-v14.27.9'))
-                self.assertEqual(receipt['image_sha256'], h.record['artifact']['sha256'])
-                self.assertEqual(h.paths, [('api.github.com', '/repos/openai/codex/releases/tags/rust-v14.27.9')])
-
-    def test_real_descriptor_reaches_factory(self):
-        h = Harness(self, real=True)
-        captured = []
-        h.popen = lambda argv, **options: types.SimpleNamespace(stdin=None, stdout=None, pid=0, poll=lambda: 0,
-                                                                kill=lambda: None, wait=lambda timeout=None: 0)
-        def factory(process, pins, *, emit, observation_profile=None):
-            captured.append(observation_profile)
-            raise Spawned('constructed factory stop')
-        h.source.own_live_stdio_process_v1 = factory
-        with self.assertRaises(Spawned):
-            h.run()
-        self.assertEqual(captured, [{'schema': 'implementaudit.codex-observation-selection.v1',
-                                     'grammar_id': GRAMMAR, 'compatibility_sha256': canonical_digest(h.record)}])
-
-    def test_unsupported_scope_or_evidence_refuses_pre_spawn(self):
-        cases = [(constructed_record(purposes=('health', 'maintenance')), 'NATIVE_COMPATIBILITY_SCOPE_NOT_SUPPORTED'),
-                 (constructed_record(unresolved=('source_identity',)), 'UNESTABLISHED:source_identity')]
-        indeterminate = constructed_record()
-        indeterminate['receiving']['disposition'] = 'INDETERMINATE'
-        cases.append((indeterminate, 'NATIVE_COMPATIBILITY_SCOPE_NOT_SUPPORTED'))
-        tampered = constructed_record()
-        tampered['interface']['projection_sha256'] = 'e' * 64  # Body digest no longer matches.
-        cases.append((tampered, 'NATIVE_COMPATIBILITY_RECEIVING'))
-        nonfinite = constructed_record()
-        nonfinite['properties']['protocol']['limits'] = [float('nan')]
-        cases.append((nonfinite, 'NATIVE_COMPATIBILITY_JSON'))
-        for value, reason in cases:
-            with self.subTest(reason=reason):
-                h = Harness(self, real=True, record=value)
-                self.refused(h, reason)
-                self.assertEqual(h.paths, [])
-
-    def test_record_for_another_image_refuses(self):
-        h = Harness(self, real=True)
-        h.grant['binary']['sha256'] = 'f' * 64
-        self.refused(h, 'NATIVE_COMPATIBILITY_ARTIFACT')
-        self.assertEqual(h.paths, [])
-
-    def test_startup_only_record_admits_startup(self):
-        h = Harness(self, real=True, record=constructed_record(purposes=('startup',),
-                                                                unresolved=('turn_usage', 'quiescence')))
-        with self.assertRaises(Spawned):
-            h.run()
+                self.assertEqual((h.events, h.popen_calls), ([], []))
+                self.assertEqual((h.profile / name).read_bytes(), b'prior\n')
 
 
-class ExplicitHome(unittest.TestCase):
-    def refused(self, harness, reason):
-        SuccessorLaunch.refused(self, harness, reason)
-
+@unittest.skipUnless(WINDOWS, 'the launcher requires Windows')
+class ExplicitHome(Base):
     def test_non_sibling_existing_home_is_accepted(self):
-        h = Harness(self, real=True, home='owner-selected/codex-home')
+        h = Harness(self, home='owner-selected/codex-home')
         self.assertNotEqual(h.profile.parent, h.repo.parent)
-        captured = []
-        def popen(argv, **options):
-            captured.append(options['env']['CODEX_HOME'])
-            raise Spawned('constructed')
-        h.popen = popen
-        with self.assertRaises(Spawned):
-            h.run()
-        self.assertEqual(captured, [str(h.profile)])
-        self.assertTrue(h.attempt.exists())
+        with h.launched():
+            pass
+        self.assertTrue(h.attempt.exists() and h.sidecar.exists())
 
     def test_aliased_or_missing_home_refuses(self):
-        h = Harness(self, real=True, home='owner-selected/codex-home')
+        h = Harness(self, home='owner-selected/codex-home')
         h.grant['profile'] = str(h.profile.parent / '..' / 'owner-selected' / 'codex-home')
         h.grant['profile_config']['path'] = str(Path(h.grant['profile']) / 'config.toml')
-        self.refused(h, 'OR_STAGE_A_PROFILE_ALIAS')
-        h = Harness(self, real=True)
+        self.refused_pre_attempt(h, 'OR_STAGE_A_PROFILE_ALIAS')
+        h = Harness(self)
         h.grant['profile'] = 'relative-home'
-        self.refused(h, 'OR_STAGE_A_PROFILE_ALIAS')
-        h = Harness(self, real=True)
+        self.refused_pre_attempt(h, 'OR_STAGE_A_PROFILE_ALIAS')
+        h = Harness(self)
         h.grant['profile'] = str(h.dir / 'absent-home')
         with self.assertRaises(OSError):
             h.run()
         self.assertEqual(h.popen_calls, [])
 
     def test_home_must_pass_safe_chain_and_config_location(self):
-        h = Harness(self, real=True, home='owner-selected/codex-home')
+        h = Harness(self)
         def unsafe(path):
             raise ValueError('CONSTRUCTED_UNSAFE_CHAIN')
         h.owner.safe_chain = unsafe
-        self.refused(h, 'CONSTRUCTED_UNSAFE_CHAIN')
-        h = Harness(self, real=True, home='owner-selected/codex-home')
+        self.refused_pre_attempt(h, 'CONSTRUCTED_UNSAFE_CHAIN')
+        h = Harness(self)
         h.grant['profile_config']['path'] = str(h.dir / 'config.toml')
-        self.refused(h, 'OR_STAGE_A_CONFIG_LOCATION')
-
-    def test_reused_home_with_colliding_marker_refuses_and_keeps_marker(self):
-        h = Harness(self, real=True, home='owner-selected/codex-home')
-        with self.assertRaises(Spawned):
-            h.run()
-        first = h.attempt.read_bytes()
-        again = Harness(self, real=True)
-        again.profile, again.attempt = h.profile, h.attempt
-        again.grant['profile'] = str(h.profile)
-        again.grant['profile_config']['path'] = str(h.profile / 'config.toml')
-        with self.assertRaisesRegex(ValueError, 'OR_STAGE_A_ALREADY_ATTEMPTED'):
-            again.run()
-        self.assertEqual(again.popen_calls, [])
-        self.assertEqual(h.attempt.read_bytes(), first)
+        self.refused_pre_attempt(h, 'OR_STAGE_A_CONFIG_LOCATION')
 
 
 class SuccessorScope(unittest.TestCase):
     def setUp(self):
-        self.module = load()
+        self.module = load(PATH, 'compat_start_scope')
         self.dir = Path(tempfile.mkdtemp()).resolve()
         self.addCleanup(shutil.rmtree, self.dir, True)
         self.repo = self.dir / 'repo'
@@ -529,9 +702,8 @@ class SuccessorScope(unittest.TestCase):
                 del missing['native_compatibility']
                 with self.assertRaisesRegex(ValueError, 'OR_STAGE_A_GRANT_SCOPE'):
                     self.validate(missing)
-                extra = dict(self.grant(schema), other=1)
                 with self.assertRaisesRegex(ValueError, 'OR_STAGE_A_GRANT_SCOPE'):
-                    self.validate(extra)
+                    self.validate(dict(self.grant(schema), other=1))
 
     def test_successor_effect_is_bound_to_named_or_unnamed_schema(self):
         for schema, effect in ((V3, 'ONE_NAMED_OR_STARTUP_WITHOUT_MODEL_OR_ROTATION'),
@@ -540,9 +712,7 @@ class SuccessorScope(unittest.TestCase):
                 self.validate(dict(self.grant(schema), effect=effect))
 
     def test_historical_schemas_keep_historical_population(self):
-        for schema in ('implementaudit.or-owned-stdio-stage-a.v2',
-                       'implementaudit.or-owned-stdio-stage-a.initial-v1',
-                       'implementaudit.or-owned-stdio-stage-a.named-initial-v1'):
+        for schema in HISTORICAL:
             with self.subTest(schema=schema):
                 historical = self.grant(schema)
                 historical['initialize'] = {}  # Historical reading: no new initialize requirement.
@@ -571,6 +741,12 @@ class SuccessorScope(unittest.TestCase):
             grant['thread_start'][key] = value
             with self.subTest(key=key), self.assertRaisesRegex(ValueError, 'OR_STAGE_A_RPC_SCOPE'):
                 self.validate(grant)
+
+    def test_fixed_argv_constants(self):
+        self.assertEqual(list(self.module.STARTUP_REQUIREMENTS_ARGUMENTS), PRECHECK_ARGS)
+        self.assertEqual(list(self.module.APP_SERVER_ARGUMENTS), SERVER_ARGS)
+        for flag in ('--listen', '--stdio', '--startup-oauth', '--startup-sign-out'):
+            self.assertNotIn(flag, self.module.STARTUP_REQUIREMENTS_ARGUMENTS)
 
 
 if __name__ == '__main__':
