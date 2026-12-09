@@ -6,8 +6,8 @@
     {
       "path": "source-peers/native-runtime/skills/implementaudit/scripts/claim-run.sh",
       "materialized_path": "skills/implementaudit/scripts/claim-run.sh",
-      "bytes": 104155,
-      "sha256": "83411f994564f7d5e87cbfe61ba093bf0bfc338ea6b55b1bf4fa561883b7bd2a",
+      "bytes": 104255,
+      "sha256": "d7f38246acf3e4526068e60cf4814fdde5a3558fc68ad709b9015d8c00c9cd9f",
       "source_commit": "fa14948894f583cc0b4e3be80e9283839c9992b5",
       "source_path": "skills/implementaudit/scripts/claim-run.sh",
       "modified": true,
@@ -53,8 +53,8 @@
     {
       "path": "source-peers/native-runtime/skills/implementaudit/scripts/host-session-binding.py",
       "materialized_path": "skills/implementaudit/scripts/host-session-binding.py",
-      "bytes": 49273,
-      "sha256": "f024cd50b4e5cdd3b93f16fe1d0489952a534a0a5f880c842c14afc897ac2bc7",
+      "bytes": 50678,
+      "sha256": "0b8d2c3d2ccd1e77ab5bca580471510b1ff655477297ef9274031e1ba851fdfa",
       "source_commit": "fa14948894f583cc0b4e3be80e9283839c9992b5",
       "source_path": "skills/implementaudit/scripts/host-session-binding.py",
       "modified": true,
@@ -65,8 +65,8 @@
     {
       "path": "source-peers/native-runtime/skills/implementaudit/scripts/rotate-canonical-state.py",
       "materialized_path": "skills/implementaudit/scripts/rotate-canonical-state.py",
-      "bytes": 127297,
-      "sha256": "8ea4b99162ebaf4f1338fbb9086b4da2fd58d94dea3cac6d82d64744520de631",
+      "bytes": 179259,
+      "sha256": "9b92bb1130b420bd0fda1679bbef1565b505124776c012f15c34fd25624dc695",
       "source_commit": "d2397406d51aa080209caa16897283b2e9cb5b61",
       "source_path": "skills/implementaudit/scripts/rotate-canonical-state.py",
       "modified": true,
@@ -80,8 +80,8 @@
     {
       "path": "source-peers/native-runtime/skills/implementaudit/scripts/canonical_hot_projection.py",
       "materialized_path": "skills/implementaudit/scripts/canonical_hot_projection.py",
-      "bytes": 93893,
-      "sha256": "10f852a7b5741b4798824a06ae8933e6a5845b0541765470f3849455bddfba2f",
+      "bytes": 144697,
+      "sha256": "0eca9d1d9e857c2a564fb49c5ed03788e624abb2fbdad19e28246c6e8c2c1b86",
       "source_commit": "d2397406d51aa080209caa16897283b2e9cb5b61",
       "source_path": "skills/implementaudit/scripts/canonical_hot_projection.py",
       "modified": true,
@@ -129,8 +129,8 @@
     {
       "path": "source-peers/native-runtime/skills/implementaudit/scripts/compaction-result-observation.py",
       "materialized_path": "skills/implementaudit/scripts/compaction-result-observation.py",
-      "bytes": 161350,
-      "sha256": "a68145e62a0a81dfb02fc48f72cefaf3740e499bf6b85bd70f5d30cc64a038c1",
+      "bytes": 161417,
+      "sha256": "67e8fbc27e4816ba0b353ede076bb8f7cafcceca2623ff72570b09befe438b3c",
       "semantic_owner": "R003A/continuity",
       "mode": "100644",
       "source_preimage_sha256": "c44d2351ba7e48fb324a761c818eb5ecb428f89b9ea64c6b99fe6a64ad0e1d72",
@@ -149,8 +149,8 @@
     {
       "path": "source-peers/native-runtime/skills/implementaudit/scripts/compaction-audit-pending.py",
       "materialized_path": "skills/implementaudit/scripts/compaction-audit-pending.py",
-      "bytes": 67827,
-      "sha256": "729f7eb108b30647bf62e19d71be4cd10e41486af020a6dc69b8aa6295d8aee5",
+      "bytes": 259165,
+      "sha256": "4337c48a50bb96b7a96394758b75e92bf72ee36aa91eeb9b15071e7f882c2b2e",
       "semantic_owner": "R003A/continuity",
       "mode": "100644",
       "source_preimage_sha256": "bbb6e9707a351531809708ce427056ce77560df4351de9ed64b48aff41a12329",
@@ -195,8 +195,8 @@
     {
       "path": "source-peers/native-runtime/skills/implementaudit/scripts/bounded_source_owner.py",
       "materialized_path": "skills/implementaudit/scripts/bounded_source_owner.py",
-      "bytes": 83394,
-      "sha256": "230b65727cb27f51971ee42d37efd3ff5f7514d299208d1b74d2cd04494ce688",
+      "bytes": 130560,
+      "sha256": "7de8998d848c75de5c0d872e4103c7ab9203c7db4e0307b47e9c0586e8b8f28d",
       "semantic_owner": "R003A/continuity",
       "mode": "100644",
       "source_preimage_sha256": null,
@@ -209,8 +209,8 @@
     },
     {
       "path": "source-peers/native-runtime/skills/implementaudit/scripts/claim-run-rotation.py",
-      "bytes": 247069,
-      "sha256": "60b96654209ffa21091ce0bdcda1135d73ff0c116750842277019a1b26787a4f",
+      "bytes": 255358,
+      "sha256": "d433304e6f2c5efa11dc0b70c602d5b23d65be5b53bb261f702397ff0c411405",
       "source_commit": "d2397406d51aa080209caa16897283b2e9cb5b61",
       "composition_preimage_sha256": "69bea85f96c3cca62858bf3ecb6fd9fd19775203064e54b912577ea2a3c69123",
       "modified": true,
@@ -230,8 +230,8 @@
     },
     {
       "path": "source-peers/native-runtime/skills/implementaudit/scripts/canonical_rotation_inputs.py",
-      "bytes": 27154,
-      "sha256": "96aefca5859a974ebbccfd9a6d8bac80b472017366ba45aee07d4c0f36099489",
+      "bytes": 66829,
+      "sha256": "949aa1de721fb6e151aa490692682a903a22385761716c47155729a07ae29be5",
       "source_commit": "d2397406d51aa080209caa16897283b2e9cb5b61",
       "composition_preimage_sha256": "63bc2f32dd829d7b6185262653431c82ce05fbbcbf7a7fc5c120f53ea4d685d4",
       "modified": true,
@@ -285,6 +285,18 @@
       "state": "SOURCE_PROPOSAL_NOT_NATIVE_ADMISSION",
       "modified": true,
       "additional_delta": "One fixed selected capture grant, same-process terminal interval, and separate C02 publication authority."
+    },
+    {
+      "path": "source-peers/native-runtime/skills/implementaudit/scripts/read-canonical-pair.py",
+      "materialized_path": "skills/implementaudit/scripts/read-canonical-pair.py",
+      "bytes": 33954,
+      "sha256": "872e5adf24952f90ef71ffc7aa7c6d8ca60ced2550932a82b5451cc41f1790d7",
+      "source_commit": "e2265d6818aea16b66183a08967a05a1e7807381",
+      "source_path": "skills/implementaudit/scripts/read-canonical-pair.py",
+      "modified": false,
+      "mode": "100644",
+      "semantic_owner": "R0033",
+      "additional_delta": "Retained original14 reader only. Current canonical reader remains in core."
     }
   ],
   "composition_domain": "R0039_ORIGINAL14_OWNER_WITH_R0033_VERIFIED_READ_VIEW",
@@ -304,21 +316,21 @@
   ],
   "prospective_or_unselected_caller": {
     "path": "source-peers/native-runtime/prospective-or/owned_stdio_or_start.py",
-    "bytes": 10051,
-    "sha256": "ab74129904c88ce499fcbc83de7949fbaf288ba9387382959b93d4b4c29ff720",
+    "bytes": 29802,
+    "sha256": "7fde493439e4cdcf41d00a5f35e2f2ac5b2ea78094350341e1c031cb736b20ad",
     "state": "UNSELECTED_SOURCE_ONLY"
   },
   "prospective_or_files": [
     {
       "path": "source-peers/native-runtime/prospective-or/compaction-source-owner-codex-app.py",
-      "bytes": 189440,
-      "sha256": "3d10e2cdedb66427b7dc20ac159aa493ac288f584499000515ef54adb2c3a6cd",
+      "bytes": 231614,
+      "sha256": "31cb1ff0070069ae8bcabb9ce93b65dbeffb21473ae0eb03f14d21800b1a1c37",
       "materialized_path": "skills/implementaudit/scripts/compaction-source-owner-codex-app.py"
     },
     {
       "path": "source-peers/native-runtime/prospective-or/owned_stdio_loop.py",
-      "bytes": 18733,
-      "sha256": "6b69bf799489cbb73b575cb1c932e81a8431f3542bc5758bdf33b6a043a72ebf",
+      "bytes": 41118,
+      "sha256": "7aec291f2474d9d0154e95144ca9c82d0d4f4534b7675581c4ef314f64d30abf",
       "materialized_path": "skills/implementaudit/scripts/owned_stdio_loop.py"
     }
   ],

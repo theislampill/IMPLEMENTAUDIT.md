@@ -1,0 +1,138 @@
+{
+  "schema": "dg18.remaining-gate-map-seal.v1",
+  "sealed_at_utc": "2026-12-03T20:22:39.371429+00:00",
+  "reviewer": "/root/kit_cold_review",
+  "role": "Non-author attributed remaining-gate criteria analysis; ordinary Stage 6.i bounded successor review, no internal child route",
+  "disposition": "CONDITIONAL_CRITERIA_MAP_ONLY",
+  "qualification_result": "NO_NEW_GATE_PASS",
+  "authority": "NONE",
+  "census_adoption": false,
+  "rows_closed": [],
+  "mapped_rows": [
+    "CP03",
+    "CP06",
+    "RI01",
+    "RI03",
+    "RI04",
+    "DP02",
+    "DP05"
+  ],
+  "model_identity": {
+    "actual_model": "GPT-6 Astra Pro",
+    "evidence": "developer-described self-report",
+    "different_model_credit": false
+  },
+  "independence": {
+    "product_author": false,
+    "fresh_blind_review_claim": false,
+    "prior_sealed_reviews_and_rulings_used_as_attributed_inputs": true,
+    "other_reviewer_evidence_seen": true,
+    "prior_sealed_reports_modified": false,
+    "technical_delegation": "Unavailable: host thread limit; mapping completed serially"
+  },
+  "continuity_receipt": "refs/implementaudit/continuity-receipts/dg18-pro-parallel/G0012@538002926a9e9c0fb6b04eb1c26621f6a1f8a123",
+  "record_checkpoint": {
+    "commit": "bfc9b0bac3f35349e536c2bf6bb46d9a9222a8d2",
+    "tree": "cec6fe7ba322e077772fa73fb58cbd907ec532d1"
+  },
+  "original_product_gate_subject": {
+    "commit": "4bf69bd5a20fd514fd127a44acd023c9cff251e6",
+    "tree": "e56a0bad4a79aef5700285083494f158eacbea76",
+    "r5_status": "ROOT_REPORTED_RUNNING_NOT_TERMINALLY_RECEIVED",
+    "may_be_relabelled_as_repaired_successor": false
+  },
+  "census_snapshots": {
+    "r8_sha256": "af8099d528d7baa5776457d0be4539507c89a9b100f978f4dbe69f30c80add3c",
+    "r9_sha256": "04a4af375f339bb7c5836f4803ad48d9657a9705dc1e18a5042f14e385fd2015",
+    "r9_total": 41,
+    "r9_closed": 22,
+    "r9_open": 19,
+    "mapped_seven_rows_exactly_unchanged": true
+  },
+  "received_adverse_frontier": "R4 local terminal disk failure retained; G0012 hosted whitespace and C5 admission failures attributed to root/STATE and not independently reproduced. Source successor needs its own affected-owner review and applicable current checks.",
+  "actions": {
+    "source_edits": 0,
+    "census_edits": 0,
+    "controller_mutations": 0,
+    "product_test_runs": 0,
+    "native_runs": 0,
+    "builds": 0,
+    "installs": 0,
+    "commits": 0,
+    "publication": 0,
+    "write_scope": "kit-cold-review/remaining-gate-map only"
+  },
+  "static_artifact_verification": {
+    "input_file_hashes_checked": 54,
+    "input_mismatches": 0,
+    "original_row_objects_compared": 7,
+    "row_mismatches": 0,
+    "json_parse_failures": 0,
+    "missing_artifact_links": 0,
+    "markdown_trailing_whitespace": 0,
+    "not_a_product_test_result": true
+  },
+  "files": [
+    {
+      "path": "DETAILS.md",
+      "bytes": 21461,
+      "sha256": "d8918aa9cc68bfe4a14da6e0a71bb978c609835e54b24cf08791a3d8b1bc7ca3"
+    },
+    {
+      "path": "MAP.md",
+      "bytes": 9990,
+      "sha256": "f59402b08c68764a8f0c9fc301f7d85400ffab312f5f036e4e912d2154cd6782"
+    },
+    {
+      "path": "frontier-update.json",
+      "bytes": 2748,
+      "sha256": "0583cfdb117953ba96d8d29b3bfd8a745f638f8ddee8e09e224d686c671d924c"
+    },
+    {
+      "path": "input-inventory.json",
+      "bytes": 15278,
+      "sha256": "8c9b2b4f1592ba2e02f2d889e4cdab464c24c8e0907f41a105b49f1e13483d83"
+    },
+    {
+      "path": "inputs/g0012-ROADMAP.md",
+      "bytes": 406,
+      "sha256": "321587a8604edeec31637f1c9938848e75fb602cd6a6bf20a9d1ceb8dce73962"
+    },
+    {
+      "path": "inputs/g0012-STATE.md",
+      "bytes": 29462,
+      "sha256": "70a7e9acfdc262006c93a460aee4f8b23ff4751cde301b2f838a76b0d2325be5"
+    },
+    {
+      "path": "inputs/r8-DG18-BURNDOWN.md",
+      "bytes": 22445,
+      "sha256": "c87350223c71d14498cfc327223badc1e9901a7ef5bce2274fd429746a2ed5ec"
+    },
+    {
+      "path": "inputs/r8-burndown.json",
+      "bytes": 34777,
+      "sha256": "af8099d528d7baa5776457d0be4539507c89a9b100f978f4dbe69f30c80add3c"
+    },
+    {
+      "path": "inputs/r9-DG18-BURNDOWN.md",
+      "bytes": 24462,
+      "sha256": "9ca18f6aec18d7da62b73f8644273867dc2349cd9050dba4242d53e6deb7ef8d"
+    },
+    {
+      "path": "inputs/r9-burndown.json",
+      "bytes": 36744,
+      "sha256": "04a4af375f339bb7c5836f4803ad48d9657a9705dc1e18a5042f14e385fd2015"
+    },
+    {
+      "path": "received-obligations.json",
+      "bytes": 3342,
+      "sha256": "cb1cccab2b6057892cc7d6a85179a1e3b2e6ed2c3ac71a486d743bc81214f0b4"
+    },
+    {
+      "path": "source-map.json",
+      "bytes": 55886,
+      "sha256": "a8a5a9c9bd8fc0f8cdb3320066177d4e76ead62635e48ff638f141ddce6b477a"
+    }
+  ],
+  "seal_note": "This file is the outer seal and does not self-hash. File paths are relative to this directory; input-inventory binds received external inputs and preserved snapshots."
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "dg18.source20.documentary-closure-proposal.v1",
+  "status": "PROPOSED_NOT_ADOPTED",
+  "current_source": "e2265d6818aea16b66183a08967a05a1e7807381",
+  "tree": "75660cea07fdbfa288791a10b97d35b7cff484cc",
+  "previous_outstanding": 21,
+  "new_or_reopened": 0,
+  "proposed_closures": {
+    "NP01": "Exact available source20 / actual17a archive and historical controlled-harness setup directions; explicit final principal F, producer, custody and native fields remain unresolved; actual setup PREPARED_NOT_EXECUTED.",
+    "NP05": "Conditional executor-ready procedure, full zero-model admission and both payoff checks before missing genuine progression, existing event inventory first, revalidation before rotation, outcomes/non-verdicts and exact remaining inference dependencies; no actual native execution.",
+    "DP01": "Exact base/current source20/record17a-fb25 identities, complete twenty-source semantic-owner inventory, separately reproducible source commits and rollback; record publication still requires remote readback."
+  },
+  "proposed_remaining": 18,
+  "not_closed": [
+    "CP03",
+    "CP04",
+    "CP05",
+    "CP06",
+    "CP07",
+    "CP08",
+    "RI01",
+    "RI03",
+    "RI04",
+    "RI06",
+    "CR03",
+    "NP02",
+    "NP03",
+    "NP04",
+    "IR03",
+    "IR04",
+    "DP02",
+    "DP05"
+  ],
+  "receiving_basis": [
+    "Prior initial cold GAP remains immutable",
+    "Prior corrected source19 successor PASS at fb25 supports only its own packet",
+    "New source20 fixture/committed identity independently received; four Windows outcomes unexecuted",
+    "Actual archives17a unchanged; source20 payload carryover only",
+    "Current hosted campaign running; no terminal inference"
+  ],
+  "permitted_post_review_adoption": "If received, update census/report state and references only to these exact scopes; preserve all historical events, adverse evidence, blocked rows, native directions and source bytes; separately read back record publication."
+}

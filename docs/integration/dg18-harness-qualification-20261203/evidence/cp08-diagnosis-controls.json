@@ -1,0 +1,297 @@
+{
+  "scope": "compiler pin admission and false-positive negative assertion only",
+  "bindings": {
+    "base": "28fd0cdd16accef996e3d44dcbb3b07ffa2b206d",
+    "candidate": "feebef7d2513e5eaa204e7239defe990d11cdb02",
+    "observed_head": "feebef7d2513e5eaa204e7239defe990d11cdb02",
+    "observed_tree": "ac57984cd828657362a65827baa38d56cdbd3a0d",
+    "inputs": [
+      {
+        "commit": "28fd0cdd16accef996e3d44dcbb3b07ffa2b206d",
+        "path": "scripts/native-join-completion.py",
+        "bytes": 25432,
+        "sha256": "63419d0e40f3ec28702f494db3c5fe5656d22b1a097afb6a8f34089317f46229",
+        "git_blob": "4beb5f6cf1e6c9328eeb5788c7e25c3185b87e63"
+      },
+      {
+        "commit": "28fd0cdd16accef996e3d44dcbb3b07ffa2b206d",
+        "path": "skills/implementaudit/scripts/compile-work-graph.py",
+        "bytes": 261675,
+        "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+        "git_blob": "a721cfaac34aee1758e8b712bbdbfe734450b9d2"
+      },
+      {
+        "commit": "28fd0cdd16accef996e3d44dcbb3b07ffa2b206d",
+        "path": "skills/implementaudit/scripts/host-session-binding.py",
+        "bytes": 65831,
+        "sha256": "f37015a4256d5d8eb45938b6b5ccf2a55a21750ae0f96010b100d4b23f6a1cdf",
+        "git_blob": "96e74c5f9a9b84842e05fc46b60815c180a314cb"
+      },
+      {
+        "commit": "feebef7d2513e5eaa204e7239defe990d11cdb02",
+        "path": "scripts/native-join-completion.py",
+        "bytes": 25432,
+        "sha256": "63419d0e40f3ec28702f494db3c5fe5656d22b1a097afb6a8f34089317f46229",
+        "git_blob": "4beb5f6cf1e6c9328eeb5788c7e25c3185b87e63"
+      },
+      {
+        "commit": "feebef7d2513e5eaa204e7239defe990d11cdb02",
+        "path": "skills/implementaudit/scripts/compile-work-graph.py",
+        "bytes": 261835,
+        "sha256": "ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2",
+        "git_blob": "a16949778fcf2c04376d0f395392c26fbcbb2a4c"
+      },
+      {
+        "commit": "feebef7d2513e5eaa204e7239defe990d11cdb02",
+        "path": "skills/implementaudit/scripts/host-session-binding.py",
+        "bytes": 65831,
+        "sha256": "f37015a4256d5d8eb45938b6b5ccf2a55a21750ae0f96010b100d4b23f6a1cdf",
+        "git_blob": "96e74c5f9a9b84842e05fc46b60815c180a314cb"
+      }
+    ],
+    "live_before": {
+      "scripts/native-join-completion.py": "63419d0e40f3ec28702f494db3c5fe5656d22b1a097afb6a8f34089317f46229",
+      "skills/implementaudit/scripts/compile-work-graph.py": "ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2",
+      "skills/implementaudit/scripts/host-session-binding.py": "f37015a4256d5d8eb45938b6b5ccf2a55a21750ae0f96010b100d4b23f6a1cdf"
+    }
+  },
+  "controls": [
+    {
+      "name": "actual_current_unmodified_constructor",
+      "exception_type": "ValueError",
+      "message": "unqualified native compiler",
+      "traceback": [
+        {
+          "path": "<task>/recovery-review/cp08-diagnosis/diagnose_cp08.py",
+          "line": 136,
+          "function": "observe"
+        },
+        {
+          "path": "<task>/dg18/scripts/native-join-completion.py",
+          "line": 98,
+          "function": "__init__"
+        },
+        {
+          "path": "<task>/dg18/scripts/native-join-completion.py",
+          "line": 35,
+          "function": "require"
+        }
+      ],
+      "compiler_admission_reached": false,
+      "probe_stages": [],
+      "elapsed_seconds": 0.0018065629999455268,
+      "custody_exists": false,
+      "manifest_exists": false,
+      "host_store_exists": false
+    },
+    {
+      "name": "baseline_original",
+      "exception_type": "ReachedCompilerAdmission",
+      "message": "compiler admitted; stopped before graph or host acquisition",
+      "traceback": [
+        {
+          "path": "<task>/recovery-review/cp08-diagnosis/diagnose_cp08.py",
+          "line": 136,
+          "function": "observe"
+        },
+        {
+          "path": "<task>/recovery-review/cp08-diagnosis/cases/baseline_original/source/scripts/native-join-completion.py",
+          "line": 114,
+          "function": "__init__"
+        },
+        {
+          "path": "<task>/recovery-review/cp08-diagnosis/diagnose_cp08.py",
+          "line": 128,
+          "function": "_acquire"
+        }
+      ],
+      "compiler_admission_reached": true,
+      "probe_stages": [
+        "_acquire"
+      ],
+      "elapsed_seconds": 0.11538979100009783,
+      "custody_exists": false,
+      "manifest_exists": false,
+      "host_store_exists": false
+    },
+    {
+      "name": "current_compiler_only",
+      "exception_type": "ValueError",
+      "message": "unqualified native compiler",
+      "traceback": [
+        {
+          "path": "<task>/recovery-review/cp08-diagnosis/diagnose_cp08.py",
+          "line": 136,
+          "function": "observe"
+        },
+        {
+          "path": "<task>/recovery-review/cp08-diagnosis/cases/current_compiler_only/source/scripts/native-join-completion.py",
+          "line": 98,
+          "function": "__init__"
+        },
+        {
+          "path": "<task>/recovery-review/cp08-diagnosis/cases/current_compiler_only/source/scripts/native-join-completion.py",
+          "line": 35,
+          "function": "require"
+        }
+      ],
+      "compiler_admission_reached": false,
+      "probe_stages": [],
+      "elapsed_seconds": 0.00048389299990958534,
+      "custody_exists": false,
+      "manifest_exists": false,
+      "host_store_exists": false
+    },
+    {
+      "name": "baseline_one_byte_drift",
+      "exception_type": "ValueError",
+      "message": "unqualified native compiler",
+      "traceback": [
+        {
+          "path": "<task>/recovery-review/cp08-diagnosis/diagnose_cp08.py",
+          "line": 136,
+          "function": "observe"
+        },
+        {
+          "path": "<task>/recovery-review/cp08-diagnosis/cases/baseline_one_byte_drift/source/scripts/native-join-completion.py",
+          "line": 98,
+          "function": "__init__"
+        },
+        {
+          "path": "<task>/recovery-review/cp08-diagnosis/cases/baseline_one_byte_drift/source/scripts/native-join-completion.py",
+          "line": 35,
+          "function": "require"
+        }
+      ],
+      "compiler_admission_reached": false,
+      "probe_stages": [],
+      "elapsed_seconds": 0.0004449059999842575,
+      "custody_exists": false,
+      "manifest_exists": false,
+      "host_store_exists": false
+    },
+    {
+      "name": "foreign_valid_python",
+      "exception_type": "ValueError",
+      "message": "unqualified native compiler",
+      "traceback": [
+        {
+          "path": "<task>/recovery-review/cp08-diagnosis/diagnose_cp08.py",
+          "line": 136,
+          "function": "observe"
+        },
+        {
+          "path": "<task>/recovery-review/cp08-diagnosis/cases/foreign_valid_python/source/scripts/native-join-completion.py",
+          "line": 98,
+          "function": "__init__"
+        },
+        {
+          "path": "<task>/recovery-review/cp08-diagnosis/cases/foreign_valid_python/source/scripts/native-join-completion.py",
+          "line": 35,
+          "function": "require"
+        }
+      ],
+      "compiler_admission_reached": false,
+      "probe_stages": [],
+      "elapsed_seconds": 0.0002502790000562527,
+      "custody_exists": false,
+      "manifest_exists": false,
+      "host_store_exists": false
+    },
+    {
+      "name": "existing_broad_exception_assertion_shape",
+      "assertion_result": "PASS",
+      "caught_type": "ValueError",
+      "caught_message": "unqualified native compiler",
+      "intended_unclaimed_run_semantics_exercised": false,
+      "scope": "same assertion shape, not execution of the registered test setUp or native run"
+    }
+  ],
+  "live_after": {
+    "scripts/native-join-completion.py": "63419d0e40f3ec28702f494db3c5fe5656d22b1a097afb6a8f34089317f46229",
+    "skills/implementaudit/scripts/compile-work-graph.py": "ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2",
+    "skills/implementaudit/scripts/host-session-binding.py": "f37015a4256d5d8eb45938b6b5ccf2a55a21750ae0f96010b100d4b23f6a1cdf"
+  },
+  "effect_fence": {
+    "prohibited_attempts": [],
+    "installed_after_local_git_reads": true
+  },
+  "git_read_commands_before_fence": [
+    [
+      "git",
+      "show",
+      "28fd0cdd16accef996e3d44dcbb3b07ffa2b206d:scripts/native-join-completion.py"
+    ],
+    [
+      "git",
+      "show",
+      "28fd0cdd16accef996e3d44dcbb3b07ffa2b206d:skills/implementaudit/scripts/compile-work-graph.py"
+    ],
+    [
+      "git",
+      "show",
+      "28fd0cdd16accef996e3d44dcbb3b07ffa2b206d:skills/implementaudit/scripts/host-session-binding.py"
+    ],
+    [
+      "git",
+      "show",
+      "feebef7d2513e5eaa204e7239defe990d11cdb02:scripts/native-join-completion.py"
+    ],
+    [
+      "git",
+      "show",
+      "feebef7d2513e5eaa204e7239defe990d11cdb02:skills/implementaudit/scripts/compile-work-graph.py"
+    ],
+    [
+      "git",
+      "show",
+      "feebef7d2513e5eaa204e7239defe990d11cdb02:skills/implementaudit/scripts/host-session-binding.py"
+    ],
+    [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    [
+      "git",
+      "rev-parse",
+      "HEAD^{tree}"
+    ],
+    [
+      "git",
+      "rev-parse",
+      "28fd0cdd16accef996e3d44dcbb3b07ffa2b206d:scripts/native-join-completion.py"
+    ],
+    [
+      "git",
+      "rev-parse",
+      "28fd0cdd16accef996e3d44dcbb3b07ffa2b206d:skills/implementaudit/scripts/compile-work-graph.py"
+    ],
+    [
+      "git",
+      "rev-parse",
+      "28fd0cdd16accef996e3d44dcbb3b07ffa2b206d:skills/implementaudit/scripts/host-session-binding.py"
+    ],
+    [
+      "git",
+      "rev-parse",
+      "feebef7d2513e5eaa204e7239defe990d11cdb02:scripts/native-join-completion.py"
+    ],
+    [
+      "git",
+      "rev-parse",
+      "feebef7d2513e5eaa204e7239defe990d11cdb02:skills/implementaudit/scripts/compile-work-graph.py"
+    ],
+    [
+      "git",
+      "rev-parse",
+      "feebef7d2513e5eaa204e7239defe990d11cdb02:skills/implementaudit/scripts/host-session-binding.py"
+    ]
+  ],
+  "limitations": [
+    "No graph or host acquisition, workers, native runtime, provider or inference executed.",
+    "Baseline positive stops at _acquire; it is not full NativeJoinReader or native admission success.",
+    "Broad-negative demonstration uses identical assertion shape, not the original setUp or full test bank.",
+    "Source copies are exact Git inputs except the explicitly named compiler drift/foreign adverse cases."
+  ]
+}

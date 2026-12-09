@@ -11,6 +11,9 @@ also binds the physical sibling path; review and update the source binding with
 a changed projection. This covers the
 companion-to-projection edge; shell entry and native effect authentication remain
 separate boundaries. Review, package and copy the bound sources together.
+The companion likewise pins `scripts/canonical_typed_pair.py` (pure typed-pair
+preparation), which pins `scripts/compile-work-graph.py`; typed publication is
+the claim-run owner's transition, never the pure module's.
 The private claim-run companion is part of the
 existing claim-run owner, not authentication against arbitrary same-principal
 code execution. `/implementaudit` remains the governor, with four bounded child
@@ -172,6 +175,110 @@ rotations. Archives stay outside current-run discovery, recursive validation,
 fixtures and automatic cleanup. No archive/preimage may be deleted without a
 separately authorised retention successor preserving every typed object and
 genealogy.
+
+Archive groups (`implementaudit.canonical-pair.v3`) replace the expanded
+pointers of one new archive with a single `implementaudit.typed-archive-group.v1`
+reference per body; STATE and ROADMAP references stay identical. The archive
+declares `hot_archive_representation`; re-derivation reads it from the archive.
+Preparation picks the profile from the predecessor before any archive effect.
+Keyed v2 keeps pointer-v2 by default; the existing claim owner accepts
+`--archive-profile group-v1` for an explicit migration. Compact `columns-v1` and
+`columns-v2` sources select group-v1 on the unchanged default owner call. A grouped predecessor
+stays grouped (ordinary, native resume and C02). An unknown profile, a present
+null archive flag or an explicit downgrade refuses; the explicit downgrade
+check also precedes the cheap no-trigger return. Expansion is private and machine-only. It runs
+after complete scoped archive verification and equals the incumbent pointers
+field for field (frozen by `fixtures/canonical-state-rotation/v3/expand-golden.json`).
+Retrieval uses `resolve_typed_archive_group_member_v1`. A v2 pointer cannot address
+a flagged archive. v3 may retain earlier unflagged v2 pointers verbatim; old v2
+archives and readers are unchanged.
+
+### Explicit successor output budget
+
+For a new preparation, the existing claim owner accepts
+`--successor-output-profile pooled-pair-v1`. This selects one 131072-byte budget
+for the sum of the complete UTF-8 `STATE.md` and `ROADMAP.md` successor files;
+either component may use more than 65536 bytes while the pair stays within the
+combined budget. The inert draft and the final transitioned pair must each fit.
+Archive representation and protected-row encoding remain separate selections.
+For example:
+
+```sh
+scripts/claim-run.sh --rotate-canonical-state <controller> --owner-map <owner-map-path> --successor-output-profile pooled-pair-v1
+```
+
+The archive and prepared descriptor bind `successor_output_profile` with schema
+`implementaudit.successor-output-profile.v1`, profile `pooled-pair-v1` and
+`maximum_pair_bytes: 131072`. The generation manifest binds
+`limits: {"max_pair_bytes":131072}`. Immutable readback rederives the selected
+budget from that exact archive lineage; a caller's current default cannot change
+it. Native preserved-preimage preparation inherits the verified predecessor's
+output profile.
+
+Omitting the selector keeps historical 65536-byte limits independently for STATE
+and ROADMAP. Historical archives without the profile, including completed inert
+preparations, retain that interpretation. Reading a completed preparation neither
+relabels it nor replays it under a new selection. Unknown, null, substituted or
+mismatched profile records refuse. This output profile does not change trigger,
+payoff, calibration, expansion, helper-memory, grant-expiry or I/O policies and
+supplies no currentness, publication or native-host authority.
+
+### Original Windows operation allowance
+
+The explicit `windows-deterministic-canonical-operation-v1` performance profile
+allows 60000 ms for the complete deterministic operation and 201326592 bytes
+peak aggregate Job committed memory, with no subtraction. Its outside owner
+starts the interval before creating the suspended root and ends it only after
+root exit and independently verified Job retirement. The separate helper
+lifetime limit remains 67108864 bytes using the applicable platform metric.
+
+Only the controlled native caller's already-admitted operation binding selects
+this profile. It forwards the exact canonical string through CLAIM's private
+in-process entry. CLAIM and RCS do not select it from ambient environment JSON
+or a public command-line budget override. Every stage consumes the original
+published monotonic deadline; none starts a fresh 60000 ms allowance. For this
+selected Windows profile, that remaining operation allowance replaces the
+independent preparation-performance gate. Other calibration, authority expiry,
+containment and I/O limits retain their own scope.
+
+The archive and prepared descriptor retain the exact
+`preparation_runtime_policy` and `preparation_operation_binding` together.
+These records describe history and cannot activate a live allowance. Reading
+an already complete preparation retains its original metadata. A deadline
+refusal after an effect preserves that effect and requires receiving; it does
+not establish a clean state or authorize replay. Actual complete-operation
+measurements and the independent helper-lifetime witness remain required;
+source selection and portable controls alone establish neither.
+
+Protected row encoding is selected only by typed INITIAL facts through the
+optional `protected_row_encoding` member, with exactly `"columns-v1"` or
+`"columns-v2"`. Absence preserves keyed wire. UPDATE facts and leaf edits remain keyed semantic values and inherit the
+verified source profile; they cannot select or remove it. Both bodies agree on
+the profile. Semantic leaf owners and value digests are unchanged, while each
+PAIR source digest binds the whole encoded Markdown file. The protected
+manifest's owner map binds the preimage, not a reconstructed current wire.
+
+`columns-v2` preserves the v1 row representation and packs only the eight fixed
+continuity fields and fifteen fixed transition fields. Their literal order is
+`_V5_ENVELOPES` in `canonical_hot_projection.py`; an absent transition remains
+null. Owner intake and model views restore the complete semantic maps without
+omitting values. Existing columns-v1 wire bytes stay unchanged. UPDATE, rotation,
+recovery, native resume and C02 inherit the source profile; both bodies agree.
+This representation change raises no byte, expansion, memory or runtime ceiling.
+
+Owner admission charges the actual raw owner-map and artifact byte population
+against the unchanged aggregate expansion budget before expanding rows. The
+remaining budget follows parsing, retained-archive reconstruction, derivation
+and the independent equivalence oracle. Derived resume/C02 maps charge the
+exact serialized bytes the owner subsequently writes. Trigger and payoff counts
+continue to use exact original wire bytes; encoding savings on both sides do
+not earn extra rotation payoff.
+
+Current and resume role reads accept `--model-view`. The derivative uses local
+column headers and enum strings, binds the exact selected wire SHA-256 and
+declares `NO_CURRENTNESS_AUTHORITY`. It preserves the completed owner read's
+snapshot cutoff. Pre-pointer model reads verify both wire hashes and the closing
+owner guard. Raw reads and paired native-validation snapshots remain byte-exact.
 
 ## Failures, compensation and new boundaries
 

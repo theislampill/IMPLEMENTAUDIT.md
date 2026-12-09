@@ -47,12 +47,8 @@ C02_CORE_SCRIPTS = (
     "read-canonical-pair.py", "rotate-canonical-state.py", "validate-run-root.sh",
 )
 PROSPECTIVE_OR_PEERS = {
-    "compaction-source-owner-codex-app.py": (
-        189440, "3d10e2cdedb66427b7dc20ac159aa493ac288f584499000515ef54adb2c3a6cd",
-    ),
-    "owned_stdio_loop.py": (
-        18733, "6b69bf799489cbb73b575cb1c932e81a8431f3542bc5758bdf33b6a043a72ebf",
-    ),
+    "compaction-source-owner-codex-app.py": (231614, '31cb1ff0070069ae8bcabb9ce93b65dbeffb21473ae0eb03f14d21800b1a1c37'),
+    "owned_stdio_loop.py": (41118, '7aec291f2474d9d0154e95144ca9c82d0d4f4534b7675581c4ef314f64d30abf'),
 }
 EXPECTED_REQUIRED_SKILLS = [
     "implementaudit",
@@ -144,13 +140,13 @@ R003A_BUDGETS = {
     for role, budget in R0039_BUDGETS.items()
 }
 EXPECTED_BUDGET_REVISION = {
-    "revision": 6,
+    "revision": 7,
     "applicability": "prospective",
-    "owner": "PR255_COMPOSITE",
-    "supersedes_revision": 5,
+    "owner": "DG18",
+    "supersedes_revision": 6,
     "owner_approval": {
-        "path": "package/budgets/pr255-v6-owner-approval.md",
-        "sha256": "473e69644d4ff99d125c9569971c87cc8c90d0510a6991eed35ef00bf7e80b86"
+        "path": "package/budgets/dg18-v7-owner-approval.md",
+        "sha256": "d055e1ab3d0c97fcbe1e4ada5dbdd61f56e00c71980819475953ca86d5923e30"
     }
 }
 PR255_V4_BUDGETS = {
@@ -162,9 +158,13 @@ PR255_V5_BUDGETS = {
     **PR255_V4_BUDGETS,
     "canonical_plugin": {**PR255_V4_BUDGETS["canonical_plugin"], "reserve_bytes": 1240},
 }
-EXPECTED_BUDGETS = {
+PR255_V6_BUDGETS = {
     role: {**budget, "cap_bytes": 655360}
     for role, budget in PR255_V4_BUDGETS.items()
+}
+EXPECTED_BUDGETS = {
+    role: {**budget, "cap_bytes": 720896, "owner": "DG18"}
+    for role, budget in PR255_V6_BUDGETS.items()
 }
 TEXT_SUFFIXES = {".md", ".txt", ".sh", ".json", ".yaml", ".yml"}
 INVENTORY_NAME = "IMPLEMENTAUDIT_INVENTORY.json"
@@ -270,7 +270,7 @@ def validate_contract(root: Path) -> dict[str, Any]:
     )
     require_equal("budget_history", contract.get("budget_history"),
                   {"1": HISTORICAL_BUDGETS, "2": R0039_BUDGETS, "3": R003A_BUDGETS,
-                   "4": PR255_V4_BUDGETS, "5": PR255_V5_BUDGETS})
+                   "4": PR255_V4_BUDGETS, "5": PR255_V5_BUDGETS, "6": PR255_V6_BUDGETS})
     require_equal("budgets", contract.get("budgets"), EXPECTED_BUDGETS)
     require_equal(
         "generic_activegraph_dependency",

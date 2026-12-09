@@ -1,0 +1,61 @@
+{
+  "schema": "dg18.cold-receiving-initial-inputs.v1",
+  "base": "28fd0cdd16accef996e3d44dcbb3b07ffa2b206d",
+  "head": "17a384de51992b887d98ee5edbdc7e53dd7204db",
+  "tree": "e86b593fb26265caee36bae4b9407b7f0bc4306d",
+  "inputs": [
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/DG18-NATIVE-QUALIFICATION-KIT.md",
+      "bytes": 32377,
+      "sha256": "145cc41c887ab25a1ccc6e4ccd2ed5e0c021fd2c47d6a1ac9cc6c6881dadea12",
+      "git_blob": "ea216e60ad2f9d3637dbd2831dcec33fcfa366e8"
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/PRINCIPAL-START-HERE.md",
+      "bytes": 7274,
+      "sha256": "8ca18d9ed31531561bbb8ed4e83126638467b2970e8673d48df53dd51aeed2c4",
+      "git_blob": "a46abc2ae73eb9adf65233a5dbe1b29f5ec42448"
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/DG18-REQUIREMENT-EVIDENCE-MAP.md",
+      "bytes": 36040,
+      "sha256": "08530ab5fea4711cf9cf902b77e8be2710d0a704e925f3a6ba3f161636df3be8",
+      "git_blob": "a202aa6deb0e5a713c857e239d5872b927f8609d"
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/ENGINEERING-RECEIVING.md",
+      "bytes": 14645,
+      "sha256": "6bcef0f1402d900f4c63239013a51dfb3df5ba3233731c31fd17f67d0cdfc3bd",
+      "git_blob": "4592d2b3d5c3d26e7d1db51f0f8a72a37e2dd15e"
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/burndown.json",
+      "bytes": 37998,
+      "sha256": "a0e247098b363cb6d20b0bdae80dbd03b7cb5638477ce0906ffc83175940de5c",
+      "git_blob": "e25f20c41f9aadcb57f13d6ac95a21525810a40f"
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/DG18-BURNDOWN.md",
+      "bytes": 24864,
+      "sha256": "2f5496b26c1060f9a4607549748b20d8d85860ae9c04ae46b09c2c60cb1f7667",
+      "git_blob": "7dc90a702148a4d6914b4e116964e49f905fc759"
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/candidate-bindings.json",
+      "bytes": 8346,
+      "sha256": "5bbd745a27f711b5aca4e6beb40161cbc5ec5c1bac525df664b6155a28666e2a",
+      "git_blob": "861a595a70403274d017f204dace99d0c7e8358c"
+    }
+  ],
+  "original_twelve_postimages_changed": [],
+  "source_delta_since_original_product": [
+    "A\tfixtures/work-graph-c5-inputs/r5-current-f-compiler-v29-v31.py.txt",
+    "A\tfixtures/work-graph-c5-inputs/r5-dg18-window-clock-history.json",
+    "M\tscripts/load-work-graph-c5-executor.py",
+    "M\tscripts/native-join-completion.py",
+    "M\tscripts/qualify-work-graph-c5-setup.py",
+    "M\ttests/c5-current-source-receiving.py",
+    "M\ttests/native-join-completion-cases.py"
+  ],
+  "visibility": "No author working notes, dirty successor contents or other reviewer report read before first account seal."
+}

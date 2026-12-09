@@ -1,0 +1,1378 @@
+{
+  "prior_product": "4bf69bd5a20fd514fd127a44acd023c9cff251e6",
+  "current_commit": "17a384de51992b887d98ee5edbdc7e53dd7204db",
+  "payload": [
+    {
+      "path": ".claude-plugin/marketplace.json",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "86d70f1a21322ad7af8abd9b40f5e95e48022313"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "86d70f1a21322ad7af8abd9b40f5e95e48022313"
+      },
+      "equal": true
+    },
+    {
+      "path": ".claude-plugin/plugin.json",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "eaba4967a9aa156ff7974ded28f4a3b30086459e"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "eaba4967a9aa156ff7974ded28f4a3b30086459e"
+      },
+      "equal": true
+    },
+    {
+      "path": ".codex-plugin/plugin.json",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "9fd013d64a9519020a4f5e195dacec6a23125769"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "9fd013d64a9519020a4f5e195dacec6a23125769"
+      },
+      "equal": true
+    },
+    {
+      "path": "package/implementaudit-package.json",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "50b43ab606f3a63a009ee4957fc836e08b2506b4"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "50b43ab606f3a63a009ee4957fc836e08b2506b4"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/audit-andon/SKILL.md",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "fb0906e2d66c5cd918dae1de571f40245d787be5"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "fb0906e2d66c5cd918dae1de571f40245d787be5"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/audit-assess/SKILL.md",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "4c6c047ea86b76263e2f7768d93eda01f6e2a358"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "4c6c047ea86b76263e2f7768d93eda01f6e2a358"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/audit-implement/SKILL.md",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "610cf26fcf1a98ddda9c2a3c5fbc260eb14678d2"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "610cf26fcf1a98ddda9c2a3c5fbc260eb14678d2"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/audit-state/SKILL.md",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "d9d5a0dccb8a7b0b045088bdaf7318c32e2ba989"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "d9d5a0dccb8a7b0b045088bdaf7318c32e2ba989"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/SKILL.md",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "42747a00a2384008adc4d3099e16a40049a39ad5"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "42747a00a2384008adc4d3099e16a40049a39ad5"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/references/audit-category-matrix.md",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "ca1b7435d634ae2a0fcb3c2574043985e909a4fa"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "ca1b7435d634ae2a0fcb3c2574043985e909a4fa"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/references/audit-playbook.md",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "ae5f7f90e38f14c9dc020a70de48a1adb012657a"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "ae5f7f90e38f14c9dc020a70de48a1adb012657a"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/references/canonical-state-ref-namespaces.json",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "60c6354a57fb7e5a257dda29c9f3c06a467dbc53"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "60c6354a57fb7e5a257dda29c9f3c06a467dbc53"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/references/canonical-state-rotation.md",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "2a10bd19f02e82a44d1e656c77e18fb54990dd4b"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "2a10bd19f02e82a44d1e656c77e18fb54990dd4b"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/references/child-agents.md",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "9b093c5e92c4e989a8d0bcc0da893f6dc301d0ab"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "9b093c5e92c4e989a8d0bcc0da893f6dc301d0ab"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/references/continuity.md",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "2bfbda656a4aa5c101db0700c2c1ee4377ce71c0"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "2bfbda656a4aa5c101db0700c2c1ee4377ce71c0"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/references/convergence-mode.md",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "99d8325314df12107df09a1c8e932c76efd4d777"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "99d8325314df12107df09a1c8e932c76efd4d777"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/references/goal-format.md",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "adf3c532583f38b53799eaa9e079aacc2e1a52ba"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "adf3c532583f38b53799eaa9e079aacc2e1a52ba"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/references/host-session-binding.md",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "cb3cd2cc7903dc15f09d20808753a6272919f125"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "cb3cd2cc7903dc15f09d20808753a6272919f125"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/references/identity-namespaces.json",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "4aaafbf4663b8bee799ed75097f87f8562c568c4"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "4aaafbf4663b8bee799ed75097f87f8562c568c4"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/references/issue-ready-work-orders.md",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "aa35d40d1099e386bf364ab83d898898288445b9"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "aa35d40d1099e386bf364ab83d898898288445b9"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/references/lean-operating-discipline.md",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "e363280a11a2fadba41b56df93e381c04779eb75"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "e363280a11a2fadba41b56df93e381c04779eb75"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/references/phase-design.md",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "58807f828495e9423c10f27a35d0a6284cb0f840"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "58807f828495e9423c10f27a35d0a6284cb0f840"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/references/plan-lifecycle.md",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "5d93f7a61ff58b92fca383fdd720de81cecdc3b4"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "5d93f7a61ff58b92fca383fdd720de81cecdc3b4"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/references/planning-depth.md",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "ec026656bf8dae38d4512c9496dc6ffe983a5125"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "ec026656bf8dae38d4512c9496dc6ffe983a5125"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/references/repo-state-comparison.md",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "6db8c9ac16c03095d1ca199720fa7826a8caadd1"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "6db8c9ac16c03095d1ca199720fa7826a8caadd1"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/references/routing.md",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "c3d1b44ae8716608b385e71373ecf33bc2967dd2"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "c3d1b44ae8716608b385e71373ecf33bc2967dd2"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/references/sidecars.md",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "52a919e6a0a0555725f9743bdc98f50923a38ded"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "52a919e6a0a0555725f9743bdc98f50923a38ded"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/references/terminology-integration.md",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "9b88dfbdb42c3badf98552f0aea7d001422a827d"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "9b88dfbdb42c3badf98552f0aea7d001422a827d"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/references/transcript-contract.md",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "65facf58dd469659d415d7fb9afc49a2b75fc0df"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "65facf58dd469659d415d7fb9afc49a2b75fc0df"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/references/work-graph-contract.md",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "8a84ed0afc9d050f4c591de82e1f58f57c65f4b3"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "8a84ed0afc9d050f4c591de82e1f58f57c65f4b3"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/apply-observed-mutation.sh",
+      "current": {
+        "mode": "100755",
+        "kind": "blob",
+        "oid": "a5f6c6c754abd8d884968d4eaa8f08744925d925"
+      },
+      "prior_product": {
+        "mode": "100755",
+        "kind": "blob",
+        "oid": "a5f6c6c754abd8d884968d4eaa8f08744925d925"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/canonical_custody.py",
+      "current": {
+        "mode": "100755",
+        "kind": "blob",
+        "oid": "434f8cb1579d3dfff2ba8a6fad91849f32ef927e"
+      },
+      "prior_product": {
+        "mode": "100755",
+        "kind": "blob",
+        "oid": "434f8cb1579d3dfff2ba8a6fad91849f32ef927e"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/canonical_hot_projection.py",
+      "current": {
+        "mode": "100755",
+        "kind": "blob",
+        "oid": "d864f3dccf4e6f7b419798ca3d92b6cc0bcaab14"
+      },
+      "prior_product": {
+        "mode": "100755",
+        "kind": "blob",
+        "oid": "d864f3dccf4e6f7b419798ca3d92b6cc0bcaab14"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/canonical_rotation_inputs.py",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "658c6d754bf07bff55dc6c47641946340eda4a25"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "658c6d754bf07bff55dc6c47641946340eda4a25"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/check-authorization-binding.sh",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "898a7eaba74a9892f0749f98c99bf2947b6003a4"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "898a7eaba74a9892f0749f98c99bf2947b6003a4"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/check-closure-surface.sh",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "be6d0942df7e5c75ec9620fe8f2aff25f4460f73"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "be6d0942df7e5c75ec9620fe8f2aff25f4460f73"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/check-duplication-parity.sh",
+      "current": {
+        "mode": "100755",
+        "kind": "blob",
+        "oid": "69c6b2b6368a4ef02f3314117c31abedbf2b17c4"
+      },
+      "prior_product": {
+        "mode": "100755",
+        "kind": "blob",
+        "oid": "69c6b2b6368a4ef02f3314117c31abedbf2b17c4"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/check-evidence-anchor.sh",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "506fd03364e97986cb1e340ea32eafed629bb363"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "506fd03364e97986cb1e340ea32eafed629bb363"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/check-handoff-packet.sh",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "ba60aa7c9834b9bf6ae260c568ac11093f03cdf2"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "ba60aa7c9834b9bf6ae260c568ac11093f03cdf2"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/check-lesson-lift.sh",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "fc553a816697e95203c8f9ac91c987c161c1270b"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "fc553a816697e95203c8f9ac91c987c161c1270b"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/check-respec-impact-set.sh",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "09f9a94a73c358d90850852e57dd5c73e7ccd856"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "09f9a94a73c358d90850852e57dd5c73e7ccd856"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/claim-run-rotation.py",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "d1a0ad0cb4436f084bcf7fc6b4e98f5aab182c44"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "d1a0ad0cb4436f084bcf7fc6b4e98f5aab182c44"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/claim-run.sh",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "92466728c9b03e426612ce7a375999e2d58719a1"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "92466728c9b03e426612ce7a375999e2d58719a1"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/compile-work-graph.py",
+      "current": {
+        "mode": "100755",
+        "kind": "blob",
+        "oid": "a16949778fcf2c04376d0f395392c26fbcbb2a4c"
+      },
+      "prior_product": {
+        "mode": "100755",
+        "kind": "blob",
+        "oid": "a16949778fcf2c04376d0f395392c26fbcbb2a4c"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/custody-append.sh",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "4eef53be960ba30bced518f3e666536563dc381f"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "4eef53be960ba30bced518f3e666536563dc381f"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/detect-env.sh",
+      "current": {
+        "mode": "100755",
+        "kind": "blob",
+        "oid": "aeb244631e496ee1b74182b257c575df586dd699"
+      },
+      "prior_product": {
+        "mode": "100755",
+        "kind": "blob",
+        "oid": "aeb244631e496ee1b74182b257c575df586dd699"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/detect-stack.sh",
+      "current": {
+        "mode": "100755",
+        "kind": "blob",
+        "oid": "168f91c006fe6dd67362772daf5fcdbe01a94a1c"
+      },
+      "prior_product": {
+        "mode": "100755",
+        "kind": "blob",
+        "oid": "168f91c006fe6dd67362772daf5fcdbe01a94a1c"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/host-session-binding.py",
+      "current": {
+        "mode": "100755",
+        "kind": "blob",
+        "oid": "96e74c5f9a9b84842e05fc46b60815c180a314cb"
+      },
+      "prior_product": {
+        "mode": "100755",
+        "kind": "blob",
+        "oid": "96e74c5f9a9b84842e05fc46b60815c180a314cb"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/host-stop-interlock.py",
+      "current": {
+        "mode": "100755",
+        "kind": "blob",
+        "oid": "6ad4b94225727ba2a5cedb0f09d62760788e21a4"
+      },
+      "prior_product": {
+        "mode": "100755",
+        "kind": "blob",
+        "oid": "6ad4b94225727ba2a5cedb0f09d62760788e21a4"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/lane-survivor-inventory.sh",
+      "current": {
+        "mode": "100755",
+        "kind": "blob",
+        "oid": "fdb48c630cd27a07791d46395f242a20972b8421"
+      },
+      "prior_product": {
+        "mode": "100755",
+        "kind": "blob",
+        "oid": "fdb48c630cd27a07791d46395f242a20972b8421"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/map-pin-chain.sh",
+      "current": {
+        "mode": "100755",
+        "kind": "blob",
+        "oid": "5eadc891aab35e20b633ecef81ae2ea941dff010"
+      },
+      "prior_product": {
+        "mode": "100755",
+        "kind": "blob",
+        "oid": "5eadc891aab35e20b633ecef81ae2ea941dff010"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/read-canonical-pair.py",
+      "current": {
+        "mode": "100755",
+        "kind": "blob",
+        "oid": "5112cbf8040b8fe67cb0b02f883d612def566da5"
+      },
+      "prior_product": {
+        "mode": "100755",
+        "kind": "blob",
+        "oid": "5112cbf8040b8fe67cb0b02f883d612def566da5"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/repo-state.sh",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "bfb7a58e522a198675dd3f4320e86f442f4adfe1"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "bfb7a58e522a198675dd3f4320e86f442f4adfe1"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/resolve-durable-identity.py",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "606cf1d6641397c76a6d820bfb939e772f3bbe2b"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "606cf1d6641397c76a6d820bfb939e772f3bbe2b"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/resolve-internal-skill.py",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "c1ccf59aba121c8271ef2a954698b5c92611eac1"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "c1ccf59aba121c8271ef2a954698b5c92611eac1"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/rotate-canonical-state.py",
+      "current": {
+        "mode": "100755",
+        "kind": "blob",
+        "oid": "9958403d7efc35aea6aa4811cefd26f7ddc2bd8e"
+      },
+      "prior_product": {
+        "mode": "100755",
+        "kind": "blob",
+        "oid": "9958403d7efc35aea6aa4811cefd26f7ddc2bd8e"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/summarize-repo.sh",
+      "current": {
+        "mode": "100755",
+        "kind": "blob",
+        "oid": "66234002e62a1b7bd058c6ed2d57c07332dc8b07"
+      },
+      "prior_product": {
+        "mode": "100755",
+        "kind": "blob",
+        "oid": "66234002e62a1b7bd058c6ed2d57c07332dc8b07"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/validate-audit-implement-return.py",
+      "current": {
+        "mode": "100755",
+        "kind": "blob",
+        "oid": "eb2c2f510716b5785bdb3936dc3358de082f38f8"
+      },
+      "prior_product": {
+        "mode": "100755",
+        "kind": "blob",
+        "oid": "eb2c2f510716b5785bdb3936dc3358de082f38f8"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/validate-audit-spec.sh",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "875b645b45abf5b95d301dd944d42ad38b53ae3b"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "875b645b45abf5b95d301dd944d42ad38b53ae3b"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/validate-phase.sh",
+      "current": {
+        "mode": "100755",
+        "kind": "blob",
+        "oid": "9f4544166177db80bb2b6327db22462300ea0608"
+      },
+      "prior_product": {
+        "mode": "100755",
+        "kind": "blob",
+        "oid": "9f4544166177db80bb2b6327db22462300ea0608"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/validate-run-root.sh",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "4231f4672e2d1a84f1c820421d360b9191cc4882"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "4231f4672e2d1a84f1c820421d360b9191cc4882"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/templates/PROTOCOL.md",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "b4fc51a7019852ff84f8edb1fc1bb485794e1fb4"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "b4fc51a7019852ff84f8edb1fc1bb485794e1fb4"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/templates/ROADMAP.md",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "752a6b13b88b97e07bdce064e7db1ca6c2ebabe1"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "752a6b13b88b97e07bdce064e7db1ca6c2ebabe1"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/templates/STATE.md",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "451d0349c3c35b60547bf2ae1e5f78db1d5a4f2e"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "451d0349c3c35b60547bf2ae1e5f78db1d5a4f2e"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/templates/THINKING.md",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "62c7508919fdd4513f477bebcc91f2657567be7f"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "62c7508919fdd4513f477bebcc91f2657567be7f"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/templates/child-agent-report.md",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "c2d5594e6826851060ab5ef712ea7bcab311cf85"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "c2d5594e6826851060ab5ef712ea7bcab311cf85"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/templates/context.md",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "65f9c8aac17467ab7b21698d03db6d3fad0e7fbf"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "65f9c8aac17467ab7b21698d03db6d3fad0e7fbf"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/templates/final-report.md",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "58b792ad0a83eef39a3e4e5e3ca04a61169a96bb"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "58b792ad0a83eef39a3e4e5e3ca04a61169a96bb"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/templates/host-notes.md",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "2860cf2442374a02c274fe828c2f2cacf27f06c3"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "2860cf2442374a02c274fe828c2f2cacf27f06c3"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/templates/phase-goal.txt",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "840f4bc112e1fbce64172c99cf09d945305fb426"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "840f4bc112e1fbce64172c99cf09d945305fb426"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/templates/read-only-plan.md",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "de330d7822bbe702d67a8930f739f44ff3633b1a"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "de330d7822bbe702d67a8930f739f44ff3633b1a"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/templates/respec-impact-set.md",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "a4e149041885ae65895d5d8adfa5349c1699f4f1"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "a4e149041885ae65895d5d8adfa5349c1699f4f1"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/templates/sidecars.md",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "438daa00cbe55346ab84308e9121298b89dab4d4"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "438daa00cbe55346ab84308e9121298b89dab4d4"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/templates/tools.md",
+      "current": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "7d42a58fa066e073ee05f1f8b51c88c2632a2097"
+      },
+      "prior_product": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "7d42a58fa066e073ee05f1f8b51c88c2632a2097"
+      },
+      "equal": true
+    }
+  ],
+  "discovery": [
+    {
+      "path": ".claude-plugin/plugin.json",
+      "bytes": 217,
+      "sha256": "858a0c4751581c08964d52bcd47bd04cc805e91abf672a6711a58acda34aaf70",
+      "current_git": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "eaba4967a9aa156ff7974ded28f4a3b30086459e"
+      },
+      "prior_git": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "eaba4967a9aa156ff7974ded28f4a3b30086459e"
+      },
+      "equal": true
+    },
+    {
+      "path": ".claude-plugin/marketplace.json",
+      "bytes": 351,
+      "sha256": "baa07799a3061c8b99d286472e43ce1263655f4064447c07141d9503ab24b544",
+      "current_git": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "86d70f1a21322ad7af8abd9b40f5e95e48022313"
+      },
+      "prior_git": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "86d70f1a21322ad7af8abd9b40f5e95e48022313"
+      },
+      "equal": true
+    },
+    {
+      "path": ".codex-plugin/plugin.json",
+      "bytes": 922,
+      "sha256": "4c527c0d567d74bd6d61294e6ce81db8c7cd8b674141d40ff069d4e3d82d664d",
+      "current_git": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "9fd013d64a9519020a4f5e195dacec6a23125769"
+      },
+      "prior_git": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "9fd013d64a9519020a4f5e195dacec6a23125769"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/SKILL.md",
+      "bytes": 21251,
+      "sha256": "194dee2611b2f9fcc51048f4ecd6c69d74cb73a8fd22ff05fa8c91b0a47df5bf",
+      "current_git": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "42747a00a2384008adc4d3099e16a40049a39ad5"
+      },
+      "prior_git": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "42747a00a2384008adc4d3099e16a40049a39ad5"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/audit-state/SKILL.md",
+      "bytes": 3858,
+      "sha256": "14caf13c42a49b335197fb24a632a9fb3ebc51b26947f311cde4a7e5b6b05a8d",
+      "current_git": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "d9d5a0dccb8a7b0b045088bdaf7318c32e2ba989"
+      },
+      "prior_git": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "d9d5a0dccb8a7b0b045088bdaf7318c32e2ba989"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/audit-assess/SKILL.md",
+      "bytes": 2039,
+      "sha256": "6f5d5738b9efd5fa5d4c35868400220458a2f81179d4081fce508ef65c3f72e4",
+      "current_git": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "4c6c047ea86b76263e2f7768d93eda01f6e2a358"
+      },
+      "prior_git": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "4c6c047ea86b76263e2f7768d93eda01f6e2a358"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/audit-implement/SKILL.md",
+      "bytes": 6072,
+      "sha256": "434b8383f3b26b1740e396abbf9652e7ae2951270c2531bc90799f3c09d9d0be",
+      "current_git": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "610cf26fcf1a98ddda9c2a3c5fbc260eb14678d2"
+      },
+      "prior_git": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "610cf26fcf1a98ddda9c2a3c5fbc260eb14678d2"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/audit-andon/SKILL.md",
+      "bytes": 2950,
+      "sha256": "15beaf5a6209000d1f2dbfd23ba0aa29cce425cf01dcd7fd9b4804d4e0e7bd68",
+      "current_git": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "fb0906e2d66c5cd918dae1de571f40245d787be5"
+      },
+      "prior_git": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "fb0906e2d66c5cd918dae1de571f40245d787be5"
+      },
+      "equal": true
+    }
+  ],
+  "original_twelve": [
+    {
+      "path": "fixtures/canonical-state-rotation/claim_transaction_test.py",
+      "bytes": 103628,
+      "sha256": "3dfef9e0a19e00c6be3f54b766139cd953e17425924cdd29c66de59a2605eb77",
+      "current_git": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "c712ee529df6451b3fe04ff4d4e52f687ff3d9e7"
+      },
+      "prior_git": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "c712ee529df6451b3fe04ff4d4e52f687ff3d9e7"
+      },
+      "equal": true
+    },
+    {
+      "path": "fixtures/canonical-state-rotation/native_preparation_test.py",
+      "bytes": 77211,
+      "sha256": "59380739ed483ee16a7500ddb070f898c9efe387438503e607230969f8085de2",
+      "current_git": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "180868aae4e3a849403e4f6c38458b210131bd57"
+      },
+      "prior_git": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "180868aae4e3a849403e4f6c38458b210131bd57"
+      },
+      "equal": true
+    },
+    {
+      "path": "fixtures/canonical-state-rotation/occurrence_preservation_test.py",
+      "bytes": 46236,
+      "sha256": "cf00ab85f593313975e4ed77e583842bd16a62ef13f7e559bf809746a21a98ca",
+      "current_git": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "ae5f0d8d168c48a0f31edc9d2468144dc471efb3"
+      },
+      "prior_git": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "ae5f0d8d168c48a0f31edc9d2468144dc471efb3"
+      },
+      "equal": true
+    },
+    {
+      "path": "scripts/operational-evidence.py",
+      "bytes": 445524,
+      "sha256": "8bef91178cd10bf379e6cafa25316090383c1bc5835a0dd835a55cec85d6bf2e",
+      "current_git": {
+        "mode": "100755",
+        "kind": "blob",
+        "oid": "24df71f4c0ee4661a169a3182b3e74121bd793bc"
+      },
+      "prior_git": {
+        "mode": "100755",
+        "kind": "blob",
+        "oid": "24df71f4c0ee4661a169a3182b3e74121bd793bc"
+      },
+      "equal": true
+    },
+    {
+      "path": "scripts/work-graph-continuity-transport.py",
+      "bytes": 117099,
+      "sha256": "05b98f076e91a444602196c93f0683d8ab8e553b1034c45564a33b46571224b0",
+      "current_git": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "a3f6733034a5d73ef21e5104e22da4e82f8094e8"
+      },
+      "prior_git": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "a3f6733034a5d73ef21e5104e22da4e82f8094e8"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/claim-run-rotation.py",
+      "bytes": 292295,
+      "sha256": "71e4655f3cf3dc9485c737f6a4ddc120b3596c10bb49b91e957b064b6d2d451c",
+      "current_git": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "d1a0ad0cb4436f084bcf7fc6b4e98f5aab182c44"
+      },
+      "prior_git": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "d1a0ad0cb4436f084bcf7fc6b4e98f5aab182c44"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/claim-run.sh",
+      "bytes": 32290,
+      "sha256": "19e789f945adfabe84eb4799b27dac25610dfaaa931103d4e8479bf8922dc0e0",
+      "current_git": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "92466728c9b03e426612ce7a375999e2d58719a1"
+      },
+      "prior_git": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "92466728c9b03e426612ce7a375999e2d58719a1"
+      },
+      "equal": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/compile-work-graph.py",
+      "bytes": 261835,
+      "sha256": "ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2",
+      "current_git": {
+        "mode": "100755",
+        "kind": "blob",
+        "oid": "a16949778fcf2c04376d0f395392c26fbcbb2a4c"
+      },
+      "prior_git": {
+        "mode": "100755",
+        "kind": "blob",
+        "oid": "a16949778fcf2c04376d0f395392c26fbcbb2a4c"
+      },
+      "equal": true
+    },
+    {
+      "path": "source-peers/route-graph/SOURCE_MANIFEST.json",
+      "bytes": 18319,
+      "sha256": "6ad34f68684f879d4512a2d7d9ba2a67653dc6d376de706cd076b3b1ed8241e1",
+      "current_git": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "61681d2622e47441780c5ca99d978a58ce7eb3e7"
+      },
+      "prior_git": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "61681d2622e47441780c5ca99d978a58ce7eb3e7"
+      },
+      "equal": true
+    },
+    {
+      "path": "source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py",
+      "bytes": 261835,
+      "sha256": "1b550e7cfe48b74782476d84527b6e7d6dddf463763d640cd288f15170174061",
+      "current_git": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "d447ff9ff9c669828f02204acf47b01e52f7dddb"
+      },
+      "prior_git": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "d447ff9ff9c669828f02204acf47b01e52f7dddb"
+      },
+      "equal": true
+    },
+    {
+      "path": "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py",
+      "bytes": 408520,
+      "sha256": "839d96ef995a43a86034839eed86eba0ace5b5e31fb4ba43d147ae532bc1850b",
+      "current_git": {
+        "mode": "100755",
+        "kind": "blob",
+        "oid": "298cb899cb6bc1f820bd06a0ce6406c29b851ac5"
+      },
+      "prior_git": {
+        "mode": "100755",
+        "kind": "blob",
+        "oid": "298cb899cb6bc1f820bd06a0ce6406c29b851ac5"
+      },
+      "equal": true
+    },
+    {
+      "path": "tests/composite-source-cases.py",
+      "bytes": 215755,
+      "sha256": "8971a1df23bda83af24de133a9b9d9aa8149c085001d21f7126141f63b1156ef",
+      "current_git": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "ca9bf5d795503a8377868ce9c9f3676776500c06"
+      },
+      "prior_git": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "ca9bf5d795503a8377868ce9c9f3676776500c06"
+      },
+      "equal": true
+    }
+  ],
+  "seven_source_successor_paths": [
+    "fixtures/work-graph-c5-inputs/r5-current-f-compiler-v29-v31.py.txt",
+    "fixtures/work-graph-c5-inputs/r5-dg18-window-clock-history.json",
+    "scripts/load-work-graph-c5-executor.py",
+    "scripts/native-join-completion.py",
+    "scripts/qualify-work-graph-c5-setup.py",
+    "tests/c5-current-source-receiving.py",
+    "tests/native-join-completion-cases.py"
+  ],
+  "native_rerun": false,
+  "old_archive_relabelled": false,
+  "scope": "Exact unchanged source premises for owner carryover judgment only"
+}

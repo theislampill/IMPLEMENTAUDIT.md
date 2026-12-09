@@ -292,45 +292,33 @@ controller_io() {
       new="$(printf 'implementaudit.continuity-invalidation.v1\t%s\t%s\t%s\t%s\t%s\n' "$c" "$oid" "$rg" "$b" "$event" | git hash-object -w --stdin)" &&
         update_controller_ref "$iref" "$new" "$old" || return
       printf '%s@%s\n' "$iref" "$new" ;;
-    resume|verify|require)
+    verify|require)
       load || return; [ "$repo" = "$rr" ] || return 1
       local state="$root/STATE.md" road="$root/ROADMAP.md" token rref roid h t sh rh iref ioid is ic io irg ib ie
       h="$(git rev-parse HEAD)"; t="$(git rev-parse 'HEAD^{tree}')"
       sh="$(sha256sum "$state" | cut -d' ' -f1)"; rh="$(sha256sum "$road" | cut -d' ' -f1)"
       load_invalidation || return
-      if [ "$a" = resume ]; then
-        local b="$1" e="$2" next newr zero=0000000000000000000000000000000000000000
-        case "$b" in host-reported-compaction|new-session|handoff-resume|manual-resume|inferred-context-gap):;; *) return 1;; esac
-        e="$(canonical_generation "$e")" || return
-        [ "$ioid" = none ] || [ "$ib" = "$b" ] || return 1
-        next="$(awk -F'|' -v e="$e" -v b="$b" -v h="$h" -v t="$t" 'function q(x){gsub(/^[ \t`]+|[ \t`]+$/, "", x);return x} /^Current epoch:/{ce=$0} q($2)=="Next action"{n=q($3)} q($2)==e&&q($3)==b&&q($6)=="yes"&&index($5,h)&&index($5,t){ok=1} END{if(ce=="Current epoch: "e&&ok&&n!=""&&n!="-"&&tolower(n)!="none"&&tolower(n)!="pending")print n;else exit 1}' "$state")" || return
-        rref="refs/implementaudit/continuity-receipts/$c/$e"
-        newr="$(printf 'implementaudit.continuity-receipt.v2\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$c" "$oid" "$rg" "$h" "$t" "$sh" "$rh" "$ioid" "$b" "$e" "$next" | git hash-object -w --stdin)" &&
-          git update-ref "$rref" "$newr" "$zero" || return
-        token="$rref@$newr"
-      else
-        if [ "$a" = require ]; then
-          e2="$(sed -n 's/^Current epoch: //p' "$state")"
-          case "$e2" in ''|*[!a-zA-Z0-9-]*) return 1;; esac
-          rref="refs/implementaudit/continuity-receipts/$c/$e2"; roid="$(git rev-parse --verify "$rref" 2>/dev/null)" || return
-          token="$rref@$roid"
-        else token="$1"; rref="${token%@*}"; roid="${token##*@}"; fi
-        [ "$(git rev-parse --verify "$rref" 2>/dev/null)" = "$roid" ] || return
-        record="$(git cat-file blob "$roid")"; s="${record%%$'\t'*}"
-        case "$s" in
-          implementaudit.continuity-receipt.v1)
-            IFS=$'\t' read -r s rc owner rg2 h2 t2 sh2 rh2 b2 e2 _ <<< "$record"
-            [ "$ioid" = none ] && [ "$s:$rc:$owner:$rg2:$h2:$t2:$sh2:$rh2" = "implementaudit.continuity-receipt.v1:$c:$oid:$rg:$h:$t:$sh:$rh" ] || return ;;
-          implementaudit.continuity-receipt.v2)
-            IFS=$'\t' read -r s rc owner rg2 h2 t2 sh2 rh2 io2 b2 e2 next2 <<< "$record"
-            [ "$s:$rc:$owner:$rg2:$h2:$t2:$sh2:$rh2:$io2" = "implementaudit.continuity-receipt.v2:$c:$oid:$rg:$h:$t:$sh:$rh:$ioid" ] || return
-            [ "$io2" = none ] || [ "$ib" = "$b2" ] || return
-            state_next="$(awk -F'|' -v e="$e2" -v b="$b2" -v h="$h" -v t="$t" 'function q(x){gsub(/^[ \t`]+|[ \t`]+$/, "", x);return x} /^Current epoch:/{ce=$0} q($2)=="Next action"{n=q($3)} q($2)==e&&q($3)==b&&q($6)=="yes"&&index($5,h)&&index($5,t){ok=1} END{if(ce=="Current epoch: "e&&ok&&n!=""&&n!="-"&&tolower(n)!="none"&&tolower(n)!="pending")print n;else exit 1}' "$state")" || return
-            [ "$state_next" = "$next2" ] || return ;;
-          *) return 1;;
-        esac
-        [ "$rref" = "refs/implementaudit/continuity-receipts/$c/$e2" ] || return
-      fi
+      if [ "$a" = require ]; then
+        e2="$(sed -n 's/^Current epoch: //p' "$state")"
+        case "$e2" in ''|*[!a-zA-Z0-9-]*) return 1;; esac
+        rref="refs/implementaudit/continuity-receipts/$c/$e2"; roid="$(git rev-parse --verify "$rref" 2>/dev/null)" || return
+        token="$rref@$roid"
+      else token="$1"; rref="${token%@*}"; roid="${token##*@}"; fi
+      [ "$(git rev-parse --verify "$rref" 2>/dev/null)" = "$roid" ] || return
+      record="$(git cat-file blob "$roid")"; s="${record%%$'\t'*}"
+      case "$s" in
+        implementaudit.continuity-receipt.v1)
+          IFS=$'\t' read -r s rc owner rg2 h2 t2 sh2 rh2 b2 e2 _ <<< "$record"
+          [ "$ioid" = none ] && [ "$s:$rc:$owner:$rg2:$h2:$t2:$sh2:$rh2" = "implementaudit.continuity-receipt.v1:$c:$oid:$rg:$h:$t:$sh:$rh" ] || return ;;
+        implementaudit.continuity-receipt.v2)
+          IFS=$'\t' read -r s rc owner rg2 h2 t2 sh2 rh2 io2 b2 e2 next2 <<< "$record"
+          [ "$s:$rc:$owner:$rg2:$h2:$t2:$sh2:$rh2:$io2" = "implementaudit.continuity-receipt.v2:$c:$oid:$rg:$h:$t:$sh:$rh:$ioid" ] || return
+          [ "$io2" = none ] || [ "$ib" = "$b2" ] || return
+          state_next="$(awk -F'|' -v e="$e2" -v b="$b2" -v h="$h" -v t="$t" 'function q(x){gsub(/^[ \t`]+|[ \t`]+$/, "", x);return x} /^Current epoch:/{ce=$0} q($2)=="Next action"{n=q($3)} q($2)==e&&q($3)==b&&q($6)=="yes"&&index($5,h)&&index($5,t){ok=1} END{if(ce=="Current epoch: "e&&ok&&n!=""&&n!="-"&&tolower(n)!="none"&&tolower(n)!="pending")print n;else exit 1}' "$state")" || return
+          [ "$state_next" = "$next2" ] || return ;;
+        *) return 1;;
+      esac
+      [ "$rref" = "refs/implementaudit/continuity-receipts/$c/$e2" ] || return
       printf '%s\n' "$token" ;;
     *) return 1 ;;
   esac
@@ -360,8 +348,8 @@ import types
 
 argument_path = sys.argv[1]
 path = Path(os.path.abspath(argument_path))
-expected_bytes = 292218
-expected_sha256 = "04185eafee254da62cf4372b2d29420ec2dfa29374c5301ef6dd4c49031442fd"
+expected_bytes = 403301
+expected_sha256 = "899369d4510b163b3b3d8d45ebdd750101ba7ecebe9793cce79f748ac411eec4"
 nodes = []
 descriptor = None
 def identity(info):
@@ -464,13 +452,14 @@ case "${1:-}" in
       --activate-controller) initialization_operation=initialization-activate ;;
     esac
     rotation_io "$initialization_operation" "$controller" "$@"; exit $? ;;
-  --rotate-canonical-state|--recover-canonical-state|--read-current-state|--read-canonical-state|--resolve-canonical-generation|--resolve-retained-continuity-predecessor|--resolve-resume-generation|--read-resume-state|--prepare-c02-correction|--append-c02-correction|--apply-c02-correction)
+  --rotate-canonical-state|--recover-canonical-state|--read-current-state|--read-canonical-state|--read-pre-pointer-guards|--resolve-canonical-generation|--resolve-retained-continuity-predecessor|--resolve-resume-generation|--read-resume-state|--prepare-c02-correction|--append-c02-correction|--apply-c02-correction|--prepare-typed-pair|--publish-typed-pair)
     rotation_operation="$1"; controller="${2:-}"; shift 2
     case "$rotation_operation" in
       --rotate-canonical-state) rotation_operation=rotate ;;
       --recover-canonical-state) rotation_operation=recover ;;
       --read-current-state) rotation_operation=read ;;
       --read-canonical-state) rotation_operation=read-role ;;
+      --read-pre-pointer-guards) rotation_operation=pre-pointer-guards ;;
       --resolve-canonical-generation) rotation_operation=resolve ;;
       --resolve-retained-continuity-predecessor) rotation_operation=resolve-retained-predecessor ;;
       --resolve-resume-generation) rotation_operation=resolve-resume ;;
@@ -478,6 +467,8 @@ case "${1:-}" in
       --prepare-c02-correction) rotation_operation=c02-prepare ;;
       --append-c02-correction) rotation_operation=c02-append ;;
       --apply-c02-correction) rotation_operation=c02-apply ;;
+      --prepare-typed-pair) rotation_operation=typed-prepare ;;
+      --publish-typed-pair) rotation_operation=typed-publish ;;
     esac
     rotation_io "$rotation_operation" "$controller" "$@"; exit $? ;;
   --current-controller) controller_io current "${2:-}"; exit $? ;;
@@ -494,10 +485,9 @@ case "${1:-}" in
       esac
       shift 2
     done
-    rotation_io resume "$controller" "$boundary" "$epoch" "$expected_pointer" "$expected_invalidation"; rotation_status=$?
-    [ "$rotation_status" -eq 3 ] || exit "$rotation_status"
-    [ -z "$expected_pointer$expected_invalidation" ] || { printf 'claim-run.sh: migrated resume tokens cannot route through legacy continuity\n' >&2; exit 1; }
-    controller_io resume "$controller" "$boundary" "$epoch"; exit $? ;;
+    # The companion owns both legacy and migrated receipt publication while
+    # retaining the Git-common rotation lease through the actual receipt CAS.
+    rotation_io resume "$controller" "$boundary" "$epoch" "$expected_pointer" "$expected_invalidation"; exit $? ;;
   --verify-resume-receipt)
     receipt_arg="${2:-}"; controller="${receipt_arg%@*}"; controller="${controller#refs/implementaudit/continuity-receipts/}"; controller="${controller%/*}"
     rotation_io verify "$controller" "$receipt_arg"; rotation_status=$?

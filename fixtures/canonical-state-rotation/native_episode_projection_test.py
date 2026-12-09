@@ -291,5 +291,57 @@ class NativeEpisodeProjectionControls(unittest.TestCase):
                          'INAPPLICABLE_AFTER_CONTINUITY_CHANGE')
 
 
+class FifteenPinAdmissionControls(unittest.TestCase):
+    """Strict fifteen-pin CURRENT admission in the owner validator and the generated copy."""
+
+    PRIOR = ('implementaudit/scripts/compaction-prior-protocol.py', 'implementaudit/scripts/compaction-prior-mcp.py')
+
+    def validators(self):
+        fixture = N.FrozenExportTests()
+        fixture.setUp()
+        return fixture, [('owner', fixture.validate), ('hot-projection copy', M._v2_validate_native_export)]
+
+    def refuses(self, value, code):
+        fixture, validators = self.validators()
+        fixture.reseal(value)
+        for subject, validate in validators:
+            with self.subTest(subject=subject), self.assertRaisesRegex(Exception, code):
+                validate(copy.deepcopy(value))
+
+    def test_fifteen_collector_keys_are_admitted_by_both_validators(self):
+        fixture, validators = self.validators()
+        value = fixture.available()
+        self.assertEqual(len(value['owner']['code_pins']), 15)
+        for subject, validate in validators:
+            with self.subTest(subject=subject):
+                validate(copy.deepcopy(value))
+
+    def test_removed_extra_and_thirteen_key_populations_refuse(self):
+        fixture, _ = self.validators()
+        base = fixture.available()
+        for name in self.PRIOR:
+            value = copy.deepcopy(base)
+            del value['owner']['code_pins'][name]
+            self.refuses(value, 'EPISODE_EXPORT_CODE_PIN_SHAPE')
+        thirteen = copy.deepcopy(base)
+        for name in self.PRIOR:
+            del thirteen['owner']['code_pins'][name]
+        self.refuses(thirteen, 'EPISODE_EXPORT_CODE_PIN_SHAPE')
+        value = copy.deepcopy(base)
+        value['owner']['code_pins']['implementaudit/scripts/unknown.py'] = 'a' * 64
+        self.refuses(value, 'EPISODE_EXPORT_CODE_PIN_SHAPE')
+        value = copy.deepcopy(base)
+        del value['owner']['code_pins']['implementaudit/scripts/route-transaction.py']
+        value['owner']['code_pins']['implementaudit/scripts/unknown.py'] = 'a' * 64
+        self.refuses(value, 'EPISODE_EXPORT_CODE_PIN_POPULATION')
+
+    def test_non_hex_or_short_digests_refuse(self):
+        fixture, _ = self.validators()
+        for bad in ('A' * 64, 'a' * 63, 'g' * 64, 7):
+            value = fixture.available()
+            value['owner']['code_pins'][self.PRIOR[1]] = bad
+            self.refuses(value, 'EPISODE_EXPORT_CODE_PIN_SHAPE')
+
+
 if __name__ == '__main__':
     unittest.main(argv=[sys.argv[0], *unittest_args])

@@ -205,6 +205,37 @@ class NativeRouteProjectionTests(unittest.TestCase):
                          len(producer))
         self.assertNotIn(hashlib.sha256(producer + b"\n").hexdigest(), WG._NATIVE_ROUTE_PRODUCER_PROFILES_V1)
 
+    def test_current_compiler_bound_and_ordered_profile_history(self):
+        # Preserve the original plain fingerprint rows while checking the real reader.
+        history = json.loads((ROOT / 'fixtures/work-graph-c5-inputs/r5-dg18-compiler-profile-history-v34.json').read_bytes())
+        previous_static = ['cc9c176794edf6d3aec64ad25a480a5c580109f2961dae87fd4c5138b3ce003a', 449237]
+        current_static = ['bb7e2a0e745d0cd453b35802b63d60481765a959c98a5fa086053e23165ff880', 453115]
+        # Merge-parent currents (DG18 5e4f639a, then main 1d0c64bf) follow the merged current.
+        parent_statics = [['a15727f6453410f65c5c140ca43421579d6ddf485ae1aa5aa1945f769326712a', 450533],
+                          ['e8877c46ebe0a015561ba85c5bae373611cc4032e3e911fd6f5dedc6bc7bdb39', 445513]]
+        previous_route = ['2308eb3ca555489de9a349bd6879a7163086da8e9fbe06bc45bb04b980b964cc', 409328]
+        parent_routes = [['9afbc7e3a54059f9a7065c24b37a84d91bdc4dfd96a7ef0f508b5b1eb8e9c9e4', 409651],
+                         ['d39bb7bea69517a958c4749402a34aa83b687ac6005630d6badb0ea3569a1e5a', 408518]]
+        current_route = ['42a489109e8ebec2657cd7796f5f3d113fabc8b7072a365b9827e7ab07ae9b3f', 410312]
+        for path, expected in [(ROOT / 'scripts/operational-evidence.py', current_static),
+                               (PEERS / 'route-transaction.py', current_route)]:
+            raw = path.read_bytes()
+            self.assertEqual([hashlib.sha256(raw).hexdigest(), len(raw)], expected)
+        paths = {'canonical': ROOT / 'skills/implementaudit/scripts/compile-work-graph.py',
+                 'peer': PEERS / 'compile-work-graph.py'}
+        for subject, path in paths.items():
+            with self.subTest(subject=subject):
+                raw = path.read_bytes()
+                self.assertLessEqual(len(raw), 256 * 1024)
+                self.assertEqual(oe._native_file(path, '$fixture.compiler_bound'), raw)
+                owner = oe._native_module_from_bytes(raw, path, 'bounded_profile_' + subject, '$fixture.compiler')
+                for name, expected in history['ordered_profiles'][subject].items():
+                    if name == '_NATIVE_STATIC_OWNER_PROFILES_V1':
+                        expected = [current_static, *parent_statics, previous_static, *expected]
+                    elif name == '_NATIVE_ROUTE_PRODUCER_PROFILES_V1':
+                        expected = [*expected, previous_route, *parent_routes, current_route]
+                    self.assertEqual([list(item) for item in getattr(owner, name).items()], expected)
+
     def material(self, satisfied=False, record_overrides=None):
         rec = record(LANE / ".IMPLEMENTAUDIT/runs/native-route-projection")
         rec.update(record_overrides or {})

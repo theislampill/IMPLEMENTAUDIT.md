@@ -1,0 +1,677 @@
+{
+  "authority_ceiling": "NONE",
+  "binding": {
+    "activation_event_id": "constructed-B0",
+    "activation_receipt": "constructed-activation",
+    "applicable_continuity_generation": "G0001",
+    "applicable_continuity_receipt": "refs/implementaudit/continuity-receipts/typed-run/G0001@0c194203c1c1ba0b8d22373d54df2186259416c1",
+    "binding_generation": "G0001",
+    "claim_id": "b80ee4a0871037cc014171c674d00873",
+    "controller_id": "typed-run",
+    "explicit_run_root": "/workspace/scratch/526fa114276c/secondary-cli/secondary-composed/fixtures/canonical-state-rotation/typed-dui7r4ix/.IMPLEMENTAUDIT/runs/typed-publication-YeGfOI",
+    "git_common_directory_identity": "/workspace/scratch/526fa114276c/secondary-cli/secondary-composed/fixtures/canonical-state-rotation/typed-dui7r4ix/.git",
+    "host_id": "codex",
+    "host_session_id": "11111111-1111-1111-1111-111111111111",
+    "predecessor_generation": null,
+    "repository_identity": "/workspace/scratch/526fa114276c/secondary-cli/secondary-composed/fixtures/canonical-state-rotation/typed-dui7r4ix",
+    "schema": "implementaudit.host-session-binding.v1",
+    "status": "ACTIVE",
+    "supersession_or_tombstone_reason": null,
+    "worktree_identity": "/workspace/scratch/526fa114276c/secondary-cli/secondary-composed/fixtures/canonical-state-rotation/typed-dui7r4ix"
+  },
+  "boundaries": [
+    {
+      "compaction_turn": null,
+      "compaction_turn_evidence": "NOT_EXPOSED_BY_EXISTING_CAP_PROOF",
+      "proof": {
+        "markers": [
+          {
+            "bytes": 117,
+            "canonical": true,
+            "kind": "compacted",
+            "offset": 203,
+            "ordinal": 1,
+            "sha256": "7b03fc0ca7e6d721c22459efa54b00e491e5b8124781ab2ad022e1c0dd2489c6"
+          }
+        ],
+        "native_producer_runtime_equivalence": "UNVERIFIED",
+        "resume": {
+          "bytes": 116,
+          "offset": 320,
+          "ordinal": 2,
+          "sha256": "3bef221d22e95f5817c5d53f0f2165df56a63cd420cd7ce75c2661666b48131e"
+        },
+        "resume_turn": "constructed-resume-C",
+        "source": {
+          "path": "/tmp/constructed-checkpoints-_pkqase3/owned-profile/sessions/rollout-11111111-1111-1111-1111-111111111111.jsonl",
+          "physical": {
+            "device": 39,
+            "inode": 101400
+          },
+          "session_id": "11111111-1111-1111-1111-111111111111",
+          "session_meta_sha256": "4cc4a7afdb43a4b078334162e227b04ee011cceb495c790b79b4e98cbc98f90b",
+          "sessions_root": "/tmp/constructed-checkpoints-_pkqase3/owned-profile/sessions",
+          "task_id": "11111111-1111-1111-1111-111111111111"
+        }
+      },
+      "scope": {
+        "id": "boundary-4d7e7788cd40fb45a38f697ee5eebadf50ceb12e7a0b8e68bc9b7de0f027d76c",
+        "kind": "COMPLETED_RESUMED_BOUNDARY",
+        "version": 1
+      },
+      "source_bytes": 436,
+      "source_sha256": "1cab15544b67d7edbad01d6f5c8b825f67a306468020f2c4f48b241c45fe5e0f"
+    }
+  ],
+  "captured_currentness": "VALIDATED_DURING_CAPTURE",
+  "checkpoint": "K2",
+  "checkpoint_digest": "57dda18520e8b92b814297f9f1325cd93d5f0349502c9fff1444c24c69cc595b",
+  "code_pins": {
+    "audit-state/SKILL.md": "14caf13c42a49b335197fb24a632a9fb3ebc51b26947f311cde4a7e5b6b05a8d",
+    "implementaudit/SKILL.md": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+    "implementaudit/references/child-agents.md": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+    "implementaudit/references/continuity.md": "e5da6ecd29055acae424b5168a558a400d2d202b836d28a5c03a8de003acbabd",
+    "implementaudit/scripts/bounded_file_custody.py": "0b3d1f461be76f67e9eab96b102879074971530a1dcfb69410cd47522b05ebde",
+    "implementaudit/scripts/bounded_native_reader.py": "1f72979eb39138d999843c127893c8dbeba97cc8c5546b19c3725758011df5a6",
+    "implementaudit/scripts/bounded_source_owner.py": "0015ce3bdc09151dd2a0596d36db737699ca8723969fc74cc785d9910bc3713b",
+    "implementaudit/scripts/codex-recovery-native-reader.py": "a6cb50e4926b106400864755599c096ab0b7236e7d5368184dbde9117fb35d06",
+    "implementaudit/scripts/compaction-audit-pending.py": "8179efcd7ee6fbda6d1655918f8944a1b92ffd9563c9d806d6c385bcd54c942e",
+    "implementaudit/scripts/compaction-prior-mcp.py": "f4790b4aad0f634a0d86fcd936fed83ce799f8c4253490e07b89abfb6cc34b04",
+    "implementaudit/scripts/compaction-prior-protocol.py": "4c7100bc6e80a84801dbef38132782462440f7d7229ae084ae6f948e98a6057d",
+    "implementaudit/scripts/compaction-result-observation.py": "67e8fbc27e4816ba0b353ede076bb8f7cafcceca2623ff72570b09befe438b3c",
+    "implementaudit/scripts/compaction-source-owner-codex-app.py": "5b3e9df7b1dd2b8b1ead94b7252a5f0bacefd1a3c8f9d7793da007cff12b5e86",
+    "implementaudit/scripts/host-session-binding.py": "f024cd50b4e5cdd3b93f16fe1d0489952a534a0a5f880c842c14afc897ac2bc7",
+    "implementaudit/scripts/route-transaction.py": "1a3849c63bef757c0b89ccd42dbc5c146857647b49165756791fa3d481302445"
+  },
+  "current_controller": {
+    "boundary_event_id": "constructed-B0",
+    "boundary_kind": "host-reported-compaction",
+    "claim_id": "b80ee4a0871037cc014171c674d00873",
+    "continuity_generation": "G0001",
+    "continuity_receipt": "refs/implementaudit/continuity-receipts/typed-run/G0001@0c194203c1c1ba0b8d22373d54df2186259416c1",
+    "controller_id": "typed-run",
+    "controller_record_oid": "8e1f7d9523c29cd4717ffa95ae31d5e1e79acf35",
+    "explicit_run_root": "/workspace/scratch/526fa114276c/secondary-cli/secondary-composed/fixtures/canonical-state-rotation/typed-dui7r4ix/.IMPLEMENTAUDIT/runs/typed-publication-YeGfOI",
+    "next_action": "retain-constructed-operands",
+    "repository_identity": "/workspace/scratch/526fa114276c/secondary-cli/secondary-composed/fixtures/canonical-state-rotation/typed-dui7r4ix"
+  },
+  "custody_documents": {
+    "attestation": {
+      "bytes_b64": "eyJjb25zdHJ1Y3RlZCI6ImZyb3plbi1kb2N1bWVudC1jdXN0b2R5LW9ubHkifQo=",
+      "pin": {
+        "bytes": 47,
+        "path": "/tmp/constructed-checkpoints-_pkqase3/constructed-custody.json",
+        "sha256": "641f124c78fb1a9d23009403795943e0bf4736b410c7a69e2a28dcd8aaf63b7f"
+      }
+    },
+    "candidate": {
+      "bytes_b64": "eyJjb25zdHJ1Y3RlZCI6ImZyb3plbi1kb2N1bWVudC1jdXN0b2R5LW9ubHkifQo=",
+      "pin": {
+        "bytes": 47,
+        "path": "/tmp/constructed-checkpoints-_pkqase3/constructed-custody.json",
+        "sha256": "641f124c78fb1a9d23009403795943e0bf4736b410c7a69e2a28dcd8aaf63b7f"
+      }
+    },
+    "episode": {
+      "bytes_b64": "eyJjb25zdHJ1Y3RlZCI6ImZyb3plbi1kb2N1bWVudC1jdXN0b2R5LW9ubHkifQo=",
+      "pin": {
+        "bytes": 47,
+        "path": "/tmp/constructed-checkpoints-_pkqase3/constructed-custody.json",
+        "sha256": "641f124c78fb1a9d23009403795943e0bf4736b410c7a69e2a28dcd8aaf63b7f"
+      }
+    },
+    "qualification": {
+      "bytes_b64": "eyJjb25zdHJ1Y3RlZCI6ImZyb3plbi1kb2N1bWVudC1jdXN0b2R5LW9ubHkifQo=",
+      "pin": {
+        "bytes": 47,
+        "path": "/tmp/constructed-checkpoints-_pkqase3/constructed-custody.json",
+        "sha256": "641f124c78fb1a9d23009403795943e0bf4736b410c7a69e2a28dcd8aaf63b7f"
+      }
+    }
+  },
+  "delegated_cause": "UNPROVED",
+  "episode_binding": {
+    "authority_ceiling": "NONE",
+    "canonical_route_currentness": "VALIDATED_AT_READ",
+    "host_and_scope": {
+      "claim_id": "b80ee4a0871037cc014171c674d00873",
+      "continuity_generation": "G0001",
+      "continuity_receipt": "refs/implementaudit/continuity-receipts/typed-run/G0001@0c194203c1c1ba0b8d22373d54df2186259416c1",
+      "controller_id": "typed-run",
+      "explicit_run_root": "/workspace/scratch/526fa114276c/secondary-cli/secondary-composed/fixtures/canonical-state-rotation/typed-dui7r4ix/.IMPLEMENTAUDIT/runs/typed-publication-YeGfOI",
+      "host_binding_generation": "G0001",
+      "host_correlation_id": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "host_id": "codex",
+      "host_session_id": "11111111-1111-1111-1111-111111111111",
+      "obligation_id": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "route_transaction_id": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "opening_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "route_current": {
+      "classification": "MECHANICALLY_REQUIRED",
+      "controller_id": "typed-run",
+      "controller_record_oid": "8e1f7d9523c29cd4717ffa95ae31d5e1e79acf35",
+      "decision": "REQUIRED",
+      "obligation_id": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "record_identity": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "record_oid": "cccccccccccccccccccccccccccccccccccccccc",
+      "ref": "refs/implementaudit/route-decisions/typed-run",
+      "route_state": "OPEN",
+      "route_transaction_id": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "schema": "implementaudit.r0033-current-episode-binding.v1"
+  },
+  "export": {
+    "authority_ceiling": "NONE",
+    "custody": {
+      "attestation": {
+        "bytes": 47,
+        "path": "/tmp/constructed-checkpoints-_pkqase3/constructed-custody.json",
+        "sha256": "641f124c78fb1a9d23009403795943e0bf4736b410c7a69e2a28dcd8aaf63b7f"
+      },
+      "candidate": {
+        "bytes": 47,
+        "path": "/tmp/constructed-checkpoints-_pkqase3/constructed-custody.json",
+        "sha256": "641f124c78fb1a9d23009403795943e0bf4736b410c7a69e2a28dcd8aaf63b7f"
+      },
+      "episode": {
+        "bytes": 47,
+        "path": "/tmp/constructed-checkpoints-_pkqase3/constructed-custody.json",
+        "sha256": "641f124c78fb1a9d23009403795943e0bf4736b410c7a69e2a28dcd8aaf63b7f"
+      },
+      "qualification": {
+        "bytes": 47,
+        "path": "/tmp/constructed-checkpoints-_pkqase3/constructed-custody.json",
+        "sha256": "641f124c78fb1a9d23009403795943e0bf4736b410c7a69e2a28dcd8aaf63b7f"
+      },
+      "source_cutoffs": {
+        "child": {
+          "allowed_ranges": [
+            {
+              "bytes": 2097152,
+              "offset": 0
+            }
+          ],
+          "canonical_open_binding_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "history_start_ordinal": 1,
+          "metadata": {
+            "bytes": 5,
+            "embedded_ordinal": 0,
+            "offset": 0,
+            "physical_line": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "metadata_payload_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "path": "/tmp/constructed-checkpoints-_pkqase3/owned-profile/sessions/rollout-22222222-2222-2222-2222-222222222222.jsonl",
+          "physical": {
+            "device": 39,
+            "inode": 101399
+          }
+        },
+        "compaction_cutoff": {
+          "native_producer_runtime_equivalence": "UNVERIFIED",
+          "path": "/tmp/constructed-checkpoints-_pkqase3/owned-profile/sessions/rollout-11111111-1111-1111-1111-111111111111.jsonl",
+          "physical": {
+            "device": 39,
+            "inode": 101400
+          },
+          "prefix_bytes": 100,
+          "prefix_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "provenance": "HOST_STORE_OWNER_REGISTERED_PHYSICAL_NATIVE_SESSION_PREFIX",
+          "session_id": "11111111-1111-1111-1111-111111111111",
+          "session_meta_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sessions_root": "/tmp/constructed-checkpoints-_pkqase3/owned-profile/sessions",
+          "task_id": "11111111-1111-1111-1111-111111111111"
+        },
+        "hold_history": {
+          "history_start_ordinal": 1,
+          "host_producer_authenticated": false,
+          "original_bind": {
+            "call": {
+              "locator": {
+                "bytes": 4,
+                "embedded_ordinal": 30,
+                "offset": 30,
+                "physical_line": 31,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "message_or_call_id": "fixture-30",
+              "path": "/tmp/constructed-checkpoints-_pkqase3/owned-profile/sessions/rollout-22222222-2222-2222-2222-222222222222.jsonl",
+              "physical": {
+                "device": 39,
+                "inode": 101399
+              },
+              "role": "child",
+              "timestamp": "2026-10-18T00:00:30Z"
+            },
+            "result": {
+              "locator": {
+                "bytes": 4,
+                "embedded_ordinal": 35,
+                "offset": 35,
+                "physical_line": 36,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "message_or_call_id": "fixture-35",
+              "path": "/tmp/constructed-checkpoints-_pkqase3/owned-profile/sessions/rollout-22222222-2222-2222-2222-222222222222.jsonl",
+              "physical": {
+                "device": 39,
+                "inode": 101399
+              },
+              "role": "child",
+              "timestamp": "2026-10-18T00:00:35Z"
+            }
+          },
+          "path": "/tmp/constructed-checkpoints-_pkqase3/owned-profile/sessions/rollout-22222222-2222-2222-2222-222222222222.jsonl",
+          "physical": {
+            "device": 39,
+            "inode": 101399
+          },
+          "physical_records": 100,
+          "prefix_bytes": 100,
+          "prefix_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "parent": {
+          "allowed_ranges": [
+            {
+              "bytes": 2097152,
+              "offset": 0
+            }
+          ],
+          "canonical_open_binding_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "history_start_ordinal": 0,
+          "metadata": {
+            "bytes": 5,
+            "embedded_ordinal": 0,
+            "offset": 0,
+            "physical_line": 1,
+            "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "metadata_payload_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "path": "/tmp/constructed-checkpoints-_pkqase3/owned-profile/sessions/rollout-11111111-1111-1111-1111-111111111111.jsonl",
+          "physical": {
+            "device": 39,
+            "inode": 101400
+          }
+        }
+      }
+    },
+    "episode": {
+      "E_digest": "641f124c78fb1a9d23009403795943e0bf4736b410c7a69e2a28dcd8aaf63b7f",
+      "Q_digest": "641f124c78fb1a9d23009403795943e0bf4736b410c7a69e2a28dcd8aaf63b7f",
+      "acceptance_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "actual_child_identity": {
+        "agent_path": "/root/fixture",
+        "parent_thread_id": "11111111-1111-1111-1111-111111111111",
+        "thread_id": "22222222-2222-2222-2222-222222222222"
+      },
+      "assignment_identity": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "covered_boundary_versions": [
+        {
+          "id": "boundary-4d7e7788cd40fb45a38f697ee5eebadf50ceb12e7a0b8e68bc9b7de0f027d76c",
+          "kind": "COMPLETED_RESUMED_BOUNDARY",
+          "version": 1
+        }
+      ],
+      "obligation_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "observation_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "parent_identity": {
+        "agent_path": "/root",
+        "thread_id": "11111111-1111-1111-1111-111111111111"
+      },
+      "result_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "export_digest": "e9c410c881df74ccb2798e3629198a2967df23397f4673248fb254d47d26e93a",
+    "lifecycle": {
+      "acceptance": {
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "status": "ACCEPTED_EXACT_RESULT"
+      },
+      "h0": {
+        "stage_receipts": {},
+        "status": "NOT_RECORDED"
+      },
+      "join": {
+        "covered": [
+          {
+            "id": "boundary-4d7e7788cd40fb45a38f697ee5eebadf50ceb12e7a0b8e68bc9b7de0f027d76c",
+            "kind": "COMPLETED_RESUMED_BOUNDARY",
+            "version": 1
+          }
+        ],
+        "pending_consumed": true,
+        "status": "JOINED_EVIDENCE_ONLY"
+      },
+      "result": {
+        "return_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "status": "SUCCEEDED"
+      },
+      "source_terminal_release": {
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "status": "SOURCE_OWNER_VALIDATED"
+      }
+    },
+    "occurrences": {
+      "actual_child_identity": {
+        "agent_path": "/root/fixture",
+        "parent_thread_id": "11111111-1111-1111-1111-111111111111",
+        "thread_id": "22222222-2222-2222-2222-222222222222"
+      },
+      "authority_ceiling": "NONE",
+      "covered_boundary_versions": [
+        {
+          "id": "boundary-4d7e7788cd40fb45a38f697ee5eebadf50ceb12e7a0b8e68bc9b7de0f027d76c",
+          "kind": "COMPLETED_RESUMED_BOUNDARY",
+          "version": 1
+        }
+      ],
+      "observation_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "occurrences": [
+        {
+          "attempt_class": "ORIGINAL",
+          "completion": "COMPLETED",
+          "observation_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "population": "CURRENT",
+          "records": {
+            "call": {
+              "locator": {
+                "bytes": 4,
+                "embedded_ordinal": 10,
+                "offset": 10,
+                "physical_line": 11,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "message_or_call_id": "fixture-10",
+              "path": "/tmp/constructed-checkpoints-_pkqase3/owned-profile/sessions/rollout-22222222-2222-2222-2222-222222222222.jsonl",
+              "physical": {
+                "device": 39,
+                "inode": 101399
+              },
+              "role": "child",
+              "timestamp": "2026-10-18T00:00:10Z"
+            },
+            "result": {
+              "locator": {
+                "bytes": 4,
+                "embedded_ordinal": 15,
+                "offset": 15,
+                "physical_line": 16,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "message_or_call_id": "fixture-15",
+              "path": "/tmp/constructed-checkpoints-_pkqase3/owned-profile/sessions/rollout-22222222-2222-2222-2222-222222222222.jsonl",
+              "physical": {
+                "device": 39,
+                "inode": 101399
+              },
+              "role": "child",
+              "timestamp": "2026-10-18T00:00:15Z"
+            }
+          },
+          "semantic": "LOAD"
+        },
+        {
+          "attempt_class": "ORIGINAL",
+          "completion": "COMPLETED",
+          "observation_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "population": "CURRENT",
+          "records": {
+            "call": {
+              "locator": {
+                "bytes": 4,
+                "embedded_ordinal": 20,
+                "offset": 20,
+                "physical_line": 21,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "message_or_call_id": "fixture-20",
+              "path": "/tmp/constructed-checkpoints-_pkqase3/owned-profile/sessions/rollout-22222222-2222-2222-2222-222222222222.jsonl",
+              "physical": {
+                "device": 39,
+                "inode": 101399
+              },
+              "role": "child",
+              "timestamp": "2026-10-18T00:00:20Z"
+            },
+            "result": {
+              "locator": {
+                "bytes": 4,
+                "embedded_ordinal": 25,
+                "offset": 25,
+                "physical_line": 26,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "message_or_call_id": "fixture-25",
+              "path": "/tmp/constructed-checkpoints-_pkqase3/owned-profile/sessions/rollout-22222222-2222-2222-2222-222222222222.jsonl",
+              "physical": {
+                "device": 39,
+                "inode": 101399
+              },
+              "role": "child",
+              "timestamp": "2026-10-18T00:00:25Z"
+            }
+          },
+          "semantic": "EXCHANGE"
+        },
+        {
+          "attempt_class": "ORIGINAL",
+          "completion": "COMPLETED",
+          "observation_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "population": "CURRENT",
+          "records": {
+            "call": {
+              "locator": {
+                "bytes": 4,
+                "embedded_ordinal": 30,
+                "offset": 30,
+                "physical_line": 31,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "message_or_call_id": "fixture-30",
+              "path": "/tmp/constructed-checkpoints-_pkqase3/owned-profile/sessions/rollout-22222222-2222-2222-2222-222222222222.jsonl",
+              "physical": {
+                "device": 39,
+                "inode": 101399
+              },
+              "role": "child",
+              "timestamp": "2026-10-18T00:00:30Z"
+            },
+            "result": {
+              "locator": {
+                "bytes": 4,
+                "embedded_ordinal": 35,
+                "offset": 35,
+                "physical_line": 36,
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "message_or_call_id": "fixture-35",
+              "path": "/tmp/constructed-checkpoints-_pkqase3/owned-profile/sessions/rollout-22222222-2222-2222-2222-222222222222.jsonl",
+              "physical": {
+                "device": 39,
+                "inode": 101399
+              },
+              "role": "child",
+              "timestamp": "2026-10-18T00:00:35Z"
+            }
+          },
+          "semantic": "BIND"
+        }
+      ],
+      "schema": "implementaudit.compaction-selected-occurrences.v1",
+      "source_cutoff": {
+        "history_start_ordinal": 1,
+        "host_producer_authenticated": false,
+        "original_bind": {
+          "call": {
+            "locator": {
+              "bytes": 4,
+              "embedded_ordinal": 30,
+              "offset": 30,
+              "physical_line": 31,
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "message_or_call_id": "fixture-30",
+            "path": "/tmp/constructed-checkpoints-_pkqase3/owned-profile/sessions/rollout-22222222-2222-2222-2222-222222222222.jsonl",
+            "physical": {
+              "device": 39,
+              "inode": 101399
+            },
+            "role": "child",
+            "timestamp": "2026-10-18T00:00:30Z"
+          },
+          "result": {
+            "locator": {
+              "bytes": 4,
+              "embedded_ordinal": 35,
+              "offset": 35,
+              "physical_line": 36,
+              "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "message_or_call_id": "fixture-35",
+            "path": "/tmp/constructed-checkpoints-_pkqase3/owned-profile/sessions/rollout-22222222-2222-2222-2222-222222222222.jsonl",
+            "physical": {
+              "device": 39,
+              "inode": 101399
+            },
+            "role": "child",
+            "timestamp": "2026-10-18T00:00:35Z"
+          }
+        },
+        "path": "/tmp/constructed-checkpoints-_pkqase3/owned-profile/sessions/rollout-22222222-2222-2222-2222-222222222222.jsonl",
+        "physical": {
+          "device": 39,
+          "inode": 101399
+        },
+        "physical_records": 100,
+        "prefix_bytes": 100,
+        "prefix_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    "owner": {
+      "canonical_opening_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "canonical_route": {
+        "classification": "MECHANICALLY_REQUIRED",
+        "controller_id": "typed-run",
+        "controller_record_oid": "8e1f7d9523c29cd4717ffa95ae31d5e1e79acf35",
+        "decision": "REQUIRED",
+        "obligation_id": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "record_identity": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "record_oid": "cccccccccccccccccccccccccccccccccccccccc",
+        "ref": "refs/implementaudit/route-decisions/typed-run",
+        "route_state": "OPEN",
+        "route_transaction_id": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "code_pins": {
+        "audit-state/SKILL.md": "14caf13c42a49b335197fb24a632a9fb3ebc51b26947f311cde4a7e5b6b05a8d",
+        "implementaudit/SKILL.md": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+        "implementaudit/references/child-agents.md": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+        "implementaudit/references/continuity.md": "e5da6ecd29055acae424b5168a558a400d2d202b836d28a5c03a8de003acbabd",
+        "implementaudit/scripts/bounded_file_custody.py": "0b3d1f461be76f67e9eab96b102879074971530a1dcfb69410cd47522b05ebde",
+        "implementaudit/scripts/bounded_native_reader.py": "1f72979eb39138d999843c127893c8dbeba97cc8c5546b19c3725758011df5a6",
+        "implementaudit/scripts/bounded_source_owner.py": "0015ce3bdc09151dd2a0596d36db737699ca8723969fc74cc785d9910bc3713b",
+        "implementaudit/scripts/codex-recovery-native-reader.py": "a6cb50e4926b106400864755599c096ab0b7236e7d5368184dbde9117fb35d06",
+        "implementaudit/scripts/compaction-audit-pending.py": "8179efcd7ee6fbda6d1655918f8944a1b92ffd9563c9d806d6c385bcd54c942e",
+        "implementaudit/scripts/compaction-prior-mcp.py": "f4790b4aad0f634a0d86fcd936fed83ce799f8c4253490e07b89abfb6cc34b04",
+        "implementaudit/scripts/compaction-prior-protocol.py": "4c7100bc6e80a84801dbef38132782462440f7d7229ae084ae6f948e98a6057d",
+        "implementaudit/scripts/compaction-result-observation.py": "67e8fbc27e4816ba0b353ede076bb8f7cafcceca2623ff72570b09befe438b3c",
+        "implementaudit/scripts/compaction-source-owner-codex-app.py": "5b3e9df7b1dd2b8b1ead94b7252a5f0bacefd1a3c8f9d7793da007cff12b5e86",
+        "implementaudit/scripts/host-session-binding.py": "f024cd50b4e5cdd3b93f16fe1d0489952a534a0a5f880c842c14afc897ac2bc7",
+        "implementaudit/scripts/route-transaction.py": "1a3849c63bef757c0b89ccd42dbc5c146857647b49165756791fa3d481302445"
+      },
+      "host_and_scope": {
+        "claim_id": "b80ee4a0871037cc014171c674d00873",
+        "continuity_generation": "G0001",
+        "continuity_receipt": "refs/implementaudit/continuity-receipts/typed-run/G0001@0c194203c1c1ba0b8d22373d54df2186259416c1",
+        "controller_id": "typed-run",
+        "explicit_run_root": "/workspace/scratch/526fa114276c/secondary-cli/secondary-composed/fixtures/canonical-state-rotation/typed-dui7r4ix/.IMPLEMENTAUDIT/runs/typed-publication-YeGfOI",
+        "host_binding_generation": "G0001",
+        "host_correlation_id": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "host_id": "codex",
+        "host_session_id": "11111111-1111-1111-1111-111111111111",
+        "obligation_id": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "route_transaction_id": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "issuer_id": "codex-app-canonical-episode-public-source-v1",
+      "policy_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "profile_id": "codex-app-bounded-public-nonprotected-v1"
+    },
+    "pending": {
+      "assignment_scope": [
+        {
+          "id": "boundary-4d7e7788cd40fb45a38f697ee5eebadf50ceb12e7a0b8e68bc9b7de0f027d76c",
+          "kind": "COMPLETED_RESUMED_BOUNDARY",
+          "version": 1
+        }
+      ],
+      "covered_scope": [
+        {
+          "id": "boundary-4d7e7788cd40fb45a38f697ee5eebadf50ceb12e7a0b8e68bc9b7de0f027d76c",
+          "kind": "COMPLETED_RESUMED_BOUNDARY",
+          "version": 1
+        }
+      ],
+      "observations": [
+        {
+          "assignment_children": [],
+          "consumed_version": 1,
+          "id": "boundary-4d7e7788cd40fb45a38f697ee5eebadf50ceb12e7a0b8e68bc9b7de0f027d76c",
+          "kind": "COMPLETED_RESUMED_BOUNDARY",
+          "version": 1
+        }
+      ],
+      "pending_scope": [],
+      "revision": 5
+    },
+    "reason_code": null,
+    "schema": "implementaudit.native-episode-export.v1",
+    "status": "AVAILABLE"
+  },
+  "governor_context_evidence": "UNPROVED",
+  "lifetime": {
+    "connection_id": "constructed-live-connection",
+    "host_process": {
+      "creation_filetime": 2,
+      "image": "constructed-native-host",
+      "pid": 101
+    },
+    "producer_capture_pin": {
+      "bytes": 69,
+      "path": "/tmp/constructed-checkpoints-_pkqase3/constructed-live-capture.json",
+      "sha256": "433c3015713633ee1776c867090dfd0984e93aedf909d0a933a52cd0cb535596"
+    },
+    "producer_process": {
+      "creation_filetime": 1,
+      "image": "constructed-producer",
+      "pid": 100
+    }
+  },
+  "observed_monotonic_ns": 11426796114877,
+  "observed_wall_ns": 1796681112687926518,
+  "owner": {
+    "controller": "typed-run",
+    "owner_id": "constructed-independent-host-store-owner",
+    "repository": "/workspace/scratch/526fa114276c/secondary-cli/secondary-composed/fixtures/canonical-state-rotation/typed-dui7r4ix",
+    "session_id": "11111111-1111-1111-1111-111111111111",
+    "store": "/tmp/constructed-checkpoints-_pkqase3/publication-host-store"
+  },
+  "pending_state_bytes_b64": "ewogICJhY3RpdmVfY2hpbGQiOiBudWxsLAogICJhc3NpZ25tZW50cyI6IHsKICAgICIyMjIyMjIyMi0yMjIyLTIyMjItMjIyMi0yMjIyMjIyMjIyMjIiOiB7CiAgICAgICJjb25zdHJ1Y3RlZCI6ICJhY2NlcHRlZC1KT0lOIGFjcXVpc2l0aW9uIHNlYW0iLAogICAgICAiam9pbiI6IHsKICAgICAgICAiY292ZXJlZCI6IFsKICAgICAgICAgIHsKICAgICAgICAgICAgImlkIjogImJvdW5kYXJ5LTRkN2U3Nzg4Y2Q0MGZiNDVhMzhmNjk3ZWU1ZWViYWRmNTBjZWIxMmU3YTBiOGU2OGJjOWI3ZGUwZjAyN2Q3NmMiLAogICAgICAgICAgICAia2luZCI6ICJDT01QTEVURURfUkVTVU1FRF9CT1VOREFSWSIsCiAgICAgICAgICAgICJ2ZXJzaW9uIjogMQogICAgICAgICAgfQogICAgICAgIF0sCiAgICAgICAgInN0YXR1cyI6ICJKT0lORURfRVZJREVOQ0VfT05MWSIKICAgICAgfSwKICAgICAgIm5hdGl2ZV9saWZlY3ljbGUiOiAiTk9UX0NMQUlNRUQiLAogICAgICAib2JzZXJ2YXRpb25zIjoge30sCiAgICAgICJyZXNlcnZhdGlvbl9yZXF1ZXN0IjogewogICAgICAgICJjaGlsZF9pZCI6ICIyMjIyMjIyMi0yMjIyLTIyMjItMjIyMi0yMjIyMjIyMjIyMjIiCiAgICAgIH0sCiAgICAgICJyZXR1cm4iOiB7CiAgICAgICAgInJldHVybl9kaWdlc3QiOiAiYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSIsCiAgICAgICAgInN0YXR1cyI6ICJTVUNDRUVERUQiCiAgICAgIH0sCiAgICAgICJzY29wZSI6IFsKICAgICAgICB7CiAgICAgICAgICAiaWQiOiAiYm91bmRhcnktNGQ3ZTc3ODhjZDQwZmI0NWEzOGY2OTdlZTVlZWJhZGY1MGNlYjEyZTdhMGI4ZTY4YmM5YjdkZTBmMDI3ZDc2YyIsCiAgICAgICAgICAia2luZCI6ICJDT01QTEVURURfUkVTVU1FRF9CT1VOREFSWSIsCiAgICAgICAgICAidmVyc2lvbiI6IDEKICAgICAgICB9CiAgICAgIF0KICAgIH0KICB9LAogICJkZzE4X21haW50ZW5hbmNlIjogewogICAgImF1dGhvcml0eV9jZWlsaW5nIjogIk5PTkUiLAogICAgImRlbGVnYXRlZF9jYXVzZSI6ICJVTlBST1ZFRCIsCiAgICAiZWZmZWN0X2VudGl0bGVtZW50IjogIk5PTkUiLAogICAgImdvdmVybm9yX2NvbnRleHRfZXZpZGVuY2UiOiAiVU5QUk9WRUQiLAogICAgImhpc3RvcnkiOiBbCiAgICAgIHsKICAgICAgICAiY2hlY2twb2ludCI6ICJXMCIsCiAgICAgICAgImNoZWNrcG9pbnRfZGlnZXN0IjogIjc4NDIxODcyMWQ3ODZiODA2NzBhYjNiYjU1MDUyOTBjYTQzZjg3ZDY1OGQwYWE5ZjkxN2ZlODA5ZmE4ZmM5NTMiLAogICAgICAgICJjaGVja3BvaW50X3NoYTI1NiI6ICIzMDA1NmJkNjg2ZDBhNDgyNzA0NWZhMmJiMDMyODFiNjM1MmFhNjA2Nzc3Mjk5ZTY5NjRkMmU1OWM1OGVkYWNlIiwKICAgICAgICAicGVuZGluZ19yZXZpc2lvbiI6IDIsCiAgICAgICAgInBlbmRpbmdfc2NvcGUiOiBbXSwKICAgICAgICAicGVuZGluZ19zdGF0ZV9zaGEyNTYiOiAiZjEwZTJiZjRiNGNkY2YxODRjYzE3NWM0M2EwMjU3ZmQ0ZjM5ZDY0ODUyMjZmZjQ4MDAzM2IxNDkxMWQ5NGM3NSIsCiAgICAgICAgInN0YXRlIjogIkFSTUVEIgogICAgICB9CiAgICBdLAogICAgImludGVydmFsX2d1YXJkIjogIk5PVF9JTVBMRU1FTlRFRCIsCiAgICAib3BlcmF0aW9uX2lkIjogInNoYTI1Njo5ZDAyOWVjOTllYzI0NzU3NWJiNGIwMDU0YWE2ODJhYWFiOGE3NzA0N2JmZGQ0ZmJhODE5ZmY4MTNhMTdhOGI0IiwKICAgICJvcmlnaW5hbF93MCI6IHsKICAgICAgImJ5dGVzIjogNzg0NSwKICAgICAgInBhdGgiOiAiL3RtcC9jb25zdHJ1Y3RlZC1jaGVja3BvaW50cy1fcGtxYXNlMy9wdWJsaWNhdGlvbi1ob3N0LXN0b3JlL2NvbXBhY3Rpb24tYXVkaXRzLXYxL2JhZmRlODljMDQxZTE3NTYwODJiOTMzYWFmMTZjYWQ4ZTY1ZGVjNDhkZTc0ODQ3OTM1MmY2NTdlODlkZDZkYTUvbmF0aXZlLWNoZWNrcG9pbnRzLXYxL1cwLmpzb24iLAogICAgICAic2hhMjU2IjogIjMwMDU2YmQ2ODZkMGE0ODI3MDQ1ZmEyYmIwMzI4MWI2MzUyYWE2MDY3NzcyOTllNjk2NGQyZTU5YzU4ZWRhY2UiCiAgICB9LAogICAgIm93bmVyIjogewogICAgICAiY29udHJvbGxlciI6ICJ0eXBlZC1ydW4iLAogICAgICAib3duZXJfaWQiOiAiY29uc3RydWN0ZWQtaW5kZXBlbmRlbnQtaG9zdC1zdG9yZS1vd25lciIsCiAgICAgICJyZXBvc2l0b3J5IjogIi93b3Jrc3BhY2Uvc2NyYXRjaC81MjZmYTExNDI3NmMvc2Vjb25kYXJ5LWNsaS9zZWNvbmRhcnktY29tcG9zZWQvZml4dHVyZXMvY2Fub25pY2FsLXN0YXRlLXJvdGF0aW9uL3R5cGVkLWR1aTdyNGl4IiwKICAgICAgInNlc3Npb25faWQiOiAiMTExMTExMTEtMTExMS0xMTExLTExMTEtMTExMTExMTExMTExIiwKICAgICAgInN0b3JlIjogIi90bXAvY29uc3RydWN0ZWQtY2hlY2twb2ludHMtX3BrcWFzZTMvcHVibGljYXRpb24taG9zdC1zdG9yZSIKICAgIH0sCiAgICAicmVjb3JkX2RpZ2VzdCI6ICI0MzkxNmExZDdjMDUwYTNmMjlhNTIwZGU1MWZjNGYwNTBlZGIwNTMwY2ZlNjI5MzA4ZDAxY2FiZGQ5M2E3MDllIiwKICAgICJyZWdpc3RyeV9pZCI6ICJERzE4LVBPU1QtRC1NQUlOVEVOQU5DRSIsCiAgICAic2NoZW1hIjogImltcGxlbWVudGF1ZGl0LmRnMTgtbWFpbnRlbmFuY2Utb3BlcmF0aW9uLnYxIiwKICAgICJzZWxlY3Rpb25fc2hhMjU2IjogIjkxNmRjZDIyMDY3MjllZjlhZTBmNjhjZTlmNjZjZDFmMTMxMDZkNTllNjhiZjgzOGMyYzVkNzQ1ZGVkNGZmNzciLAogICAgInN0YXRlIjogIkFSTUVEIiwKICAgICJ3cml0ZXJfc2hhMjU2IjogIjgxNzllZmNkN2VlNmZiZGE2ZDE2NTU5MThmODk0NGExYjkyZmZkOTU2M2M5ZDgwNmQ2YzM4NWJjZDU0Yzk0MmUiCiAgfSwKICAibmF0aXZlX3Byb2R1Y2VyX3J1bnRpbWVfZXF1aXZhbGVuY2UiOiAiVU5WRVJJRklFRCIsCiAgIm9ic2VydmF0aW9ucyI6IHsKICAgICJib3VuZGFyeS00ZDdlNzc4OGNkNDBmYjQ1YTM4ZjY5N2VlNWVlYmFkZjUwY2ViMTJlN2EwYjhlNjhiYzliN2RlMGYwMjdkNzZjIjogewogICAgICAiY29uc3VtZWRfdmVyc2lvbiI6IDEsCiAgICAgICJpZCI6ICJib3VuZGFyeS00ZDdlNzc4OGNkNDBmYjQ1YTM4ZjY5N2VlNWVlYmFkZjUwY2ViMTJlN2EwYjhlNjhiYzliN2RlMGYwMjdkNzZjIiwKICAgICAgImtpbmQiOiAiQ09NUExFVEVEX1JFU1VNRURfQk9VTkRBUlkiLAogICAgICAicHJvb2YiOiB7CiAgICAgICAgIm1hcmtlcnMiOiBbCiAgICAgICAgICB7CiAgICAgICAgICAgICJieXRlcyI6IDExNywKICAgICAgICAgICAgImNhbm9uaWNhbCI6IHRydWUsCiAgICAgICAgICAgICJraW5kIjogImNvbXBhY3RlZCIsCiAgICAgICAgICAgICJvZmZzZXQiOiAyMDMsCiAgICAgICAgICAgICJvcmRpbmFsIjogMSwKICAgICAgICAgICAgInNoYTI1NiI6ICI3YjAzZmMwY2E3ZTZkNzIxYzIyNDU5ZWZhNTRiMDBlNDkxZTViODEyNDc4MWFiMmFkMDIyZTFjMGRkMjQ4OWM2IgogICAgICAgICAgfQogICAgICAgIF0sCiAgICAgICAgIm5hdGl2ZV9wcm9kdWNlcl9ydW50aW1lX2VxdWl2YWxlbmNlIjogIlVOVkVSSUZJRUQiLAogICAgICAgICJyZXN1bWUiOiB7CiAgICAgICAgICAiYnl0ZXMiOiAxMTYsCiAgICAgICAgICAib2Zmc2V0IjogMzIwLAogICAgICAgICAgIm9yZGluYWwiOiAyLAogICAgICAgICAgInNoYTI1NiI6ICIzYmVmMjIxZDIyZTk1ZjU4MTdjNWQ1M2YwZjIxNjVkZjU2YTYzY2Q0MjBjZDdjZTc1YzI2NjE2NjZiNDgxMzFlIgogICAgICAgIH0sCiAgICAgICAgInJlc3VtZV90dXJuIjogImNvbnN0cnVjdGVkLXJlc3VtZS1DIiwKICAgICAgICAic291cmNlIjogewogICAgICAgICAgInBhdGgiOiAiL3RtcC9jb25zdHJ1Y3RlZC1jaGVja3BvaW50cy1fcGtxYXNlMy9vd25lZC1wcm9maWxlL3Nlc3Npb25zL3JvbGxvdXQtMTExMTExMTEtMTExMS0xMTExLTExMTEtMTExMTExMTExMTExLmpzb25sIiwKICAgICAgICAgICJwaHlzaWNhbCI6IHsKICAgICAgICAgICAgImRldmljZSI6IDM5LAogICAgICAgICAgICAiaW5vZGUiOiAxMDE0MDAKICAgICAgICAgIH0sCiAgICAgICAgICAic2Vzc2lvbl9pZCI6ICIxMTExMTExMS0xMTExLTExMTEtMTExMS0xMTExMTExMTExMTEiLAogICAgICAgICAgInNlc3Npb25fbWV0YV9zaGEyNTYiOiAiNGNjNGE3YWZkYjQzYTRiMDc4MzM0MTYyZTIyN2IwNGVlMDExY2NlYjQ5NWM3OTBiNzliNGU5OGNiYzk4ZjkwYiIsCiAgICAgICAgICAic2Vzc2lvbnNfcm9vdCI6ICIvdG1wL2NvbnN0cnVjdGVkLWNoZWNrcG9pbnRzLV9wa3Fhc2UzL293bmVkLXByb2ZpbGUvc2Vzc2lvbnMiLAogICAgICAgICAgInRhc2tfaWQiOiAiMTExMTExMTEtMTExMS0xMTExLTExMTEtMTExMTExMTExMTExIgogICAgICAgIH0KICAgICAgfSwKICAgICAgInZlcnNpb24iOiAxCiAgICB9CiAgfSwKICAicmV2aXNpb24iOiA1LAogICJzY2hlbWEiOiAiaW1wbGVtZW50YXVkaXQuY29tcGFjdGlvbi1hdWRpdC1wZW5kaW5nLnYxIiwKICAic2Vzc2lvbl9pZCI6ICIxMTExMTExMS0xMTExLTExMTEtMTExMS0xMTExMTExMTExMTEiLAogICJzaWduYWxzIjogMCwKICAic291cmNlIjogewogICAgIm5hdGl2ZV9wcm9kdWNlcl9ydW50aW1lX2VxdWl2YWxlbmNlIjogIlVOVkVSSUZJRUQiLAogICAgInBhdGgiOiAiL3RtcC9jb25zdHJ1Y3RlZC1jaGVja3BvaW50cy1fcGtxYXNlMy9vd25lZC1wcm9maWxlL3Nlc3Npb25zL3JvbGxvdXQtMTExMTExMTEtMTExMS0xMTExLTExMTEtMTExMTExMTExMTExLmpzb25sIiwKICAgICJwaHlzaWNhbCI6IHsKICAgICAgImRldmljZSI6IDM5LAogICAgICAiaW5vZGUiOiAxMDE0MDAKICAgIH0sCiAgICAicHJlZml4X2J5dGVzIjogNDM2LAogICAgInByZWZpeF9zaGEyNTYiOiAiMWNhYjE1NTQ0YjY3ZDdlZGJhZDAxZDZmNWM4YjgyNWY2N2EzMDY0NjgwMjBmMmM0ZjQ4YjI0MWM0NWZlNWUwZiIsCiAgICAicHJvdmVuYW5jZSI6ICJIT1NUX1NUT1JFX09XTkVSX1JFR0lTVEVSRURfUEhZU0lDQUxfTkFUSVZFX1NFU1NJT05fUFJFRklYIiwKICAgICJzZXNzaW9uX2lkIjogIjExMTExMTExLTExMTEtMTExMS0xMTExLTExMTExMTExMTExMSIsCiAgICAic2Vzc2lvbl9tZXRhX3NoYTI1NiI6ICI0Y2M0YTdhZmRiNDNhNGIwNzgzMzQxNjJlMjI3YjA0ZWUwMTFjY2ViNDk1Yzc5MGI3OWI0ZTk4Y2JjOThmOTBiIiwKICAgICJzZXNzaW9uc19yb290IjogIi90bXAvY29uc3RydWN0ZWQtY2hlY2twb2ludHMtX3BrcWFzZTMvb3duZWQtcHJvZmlsZS9zZXNzaW9ucyIsCiAgICAidGFza19pZCI6ICIxMTExMTExMS0xMTExLTExMTEtMTExMS0xMTExMTExMTExMTEiCiAgfSwKICAic291cmNlX3Byb2JsZW0iOiBudWxsLAogICJ1bnJlc29sdmVkX3NpZ25hbF92ZXJzaW9uIjogMAp9Cg==",
+  "previous_checkpoint_sha256": "0e05b684536232e0b225737411cb7e45b80ca0e609fd459abcbcbf0d0c3be9a5",
+  "schema": "implementaudit.native-checkpoint.v1",
+  "selection_sha256": "916dcd2206729ef9ae0f68ce9f66cd1f13106d59e68bf838c2c5d745ded4ff77",
+  "source_cutoff": {
+    "native_producer_runtime_equivalence": "UNVERIFIED",
+    "path": "/tmp/constructed-checkpoints-_pkqase3/owned-profile/sessions/rollout-11111111-1111-1111-1111-111111111111.jsonl",
+    "physical": {
+      "device": 39,
+      "inode": 101400
+    },
+    "prefix_bytes": 436,
+    "prefix_sha256": "1cab15544b67d7edbad01d6f5c8b825f67a306468020f2c4f48b241c45fe5e0f",
+    "provenance": "HOST_STORE_OWNER_REGISTERED_PHYSICAL_NATIVE_SESSION_PREFIX",
+    "session_id": "11111111-1111-1111-1111-111111111111",
+    "session_meta_sha256": "4cc4a7afdb43a4b078334162e227b04ee011cceb495c790b79b4e98cbc98f90b",
+    "sessions_root": "/tmp/constructed-checkpoints-_pkqase3/owned-profile/sessions",
+    "task_id": "11111111-1111-1111-1111-111111111111"
+  },
+  "source_state_sha256": "d70ca05f783ef316c1882877a664dba777d6704b1299441576ce1e9f2e7b4c50"
+}

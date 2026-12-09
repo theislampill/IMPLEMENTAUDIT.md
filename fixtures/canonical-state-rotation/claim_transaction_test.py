@@ -208,7 +208,8 @@ class FixtureProjection:
     def canonical(value):
         return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
 
-    def prepare_canonical_draft(self, repo, run_root, controller, generation, owner_map_path, predecessor, calibration):
+    def prepare_canonical_draft(self, repo, run_root, controller, generation, owner_map_path, predecessor, calibration,
+                                *, _before_archive=None):
         if not calibration.get("trigger", True):
             return {"triggered": False}
         state = Path(predecessor["state_path"]).read_bytes()
@@ -216,6 +217,8 @@ class FixtureProjection:
         archive = {"schema": "implementaudit.state-archive.v1", "controller": controller,
                    "state": state.hex(), "roadmap": road.hex()}
         raw = self.canonical(archive) + b"\n"
+        if _before_archive is not None:
+            _before_archive()
         oid = self.fixture.blob(raw)
         ref = f"refs/implementaudit/state-archives/{controller}/{generation}"
         self.fixture.git("update-ref", ref, oid, "0" * 40)
@@ -236,6 +239,10 @@ class FixtureProjection:
     def archive_retention_guards(self, repo, controller, archive_ref, expected_sha256):
         self.verify_canonical_archive(repo, controller, archive_ref, expected_sha256)
         return {archive_ref: self.fixture.git("rev-parse", archive_ref)}
+
+    def read_archive_retention_for_publication_v1(self, repo, controller, archive_ref, expected_sha256):
+        # This existing fixture deliberately nominates its fake archive owner.
+        return self.archive_retention_guards(repo, controller, archive_ref, expected_sha256)
 
     def finalize_canonical_projection(self, repo, run_root, prepared, transition):
         archive = self.verify_canonical_archive(repo, transition["controller"], prepared["archive_ref"], prepared["archive_manifest_sha256"])
@@ -297,6 +304,17 @@ class FixtureProjection:
         return {"state_bytes": state, "roadmap_bytes": road,
                 "protected_manifest": json.loads(protected), "archive_manifest": json.loads(archive),
                 "state_path": generation / "STATE.md", "roadmap_path": generation / "ROADMAP.md"}
+
+    def read_canonical_generation_with_retention_v1(self, repo, run_root, pointer):
+        # Preserve this fixture's existing projection nomination. Production
+        # companion validation has a separate actual archive control bank.
+        generation = self.read_canonical_generation(repo, run_root, pointer)
+        ref = f"refs/implementaudit/state-archives/{pointer['controller']}/epochs/{pointer['continuity_epoch']}"
+        record = json.loads(self.fixture.git("cat-file", "blob", self.fixture.git("rev-parse", ref)))
+        prepared = record['prepared']
+        guards = self.archive_retention_guards(repo, pointer['controller'],
+                    prepared['archive_ref'], prepared['archive_manifest_sha256'])
+        return {'generation': generation, 'retention_guards': guards}
 
 
 class FixtureLifecycleControls(unittest.TestCase):
@@ -718,6 +736,9 @@ class RealHelperIntegration(unittest.TestCase):
                     item["locator"] = rref
         bodies["STATE"]["history"][0]["payload"]["text"] += getattr(
             self, 'history_text', " Historical exact observation." * 6500)
+        configure = getattr(self, 'configure_constructed_bodies', None)
+        if configure is not None:
+            configure(bodies, source['artifact_texts'])
         raw = self.factory.render_pair(bodies)
         self.original_pair = raw
         for role in ("STATE", "ROADMAP"):

@@ -35,6 +35,7 @@ class SourceAdmissionCases(unittest.TestCase):
 
     Controls received from DG18 80819c1f9d2b9d9baa240da67c524ff2c6116fb7,
     with this branch's current, former-current and distinct peer identities.
+    The merged current compiler replaces both merge parents' current bytes.
     """
 
     @classmethod
@@ -54,11 +55,18 @@ class SourceAdmissionCases(unittest.TestCase):
         cls.pre_commission03 = (ROOT / 'test-support/r5-commission03-source-history/main40935/skills/implementaudit/scripts/compile-work-graph.py').read_bytes()
         assert (len(cls.pre_commission03), hashlib.sha256(cls.pre_commission03).hexdigest()) == (
             262082, 'b418381a01bac059427ecb4c14fcb0444a6216341f3f0144f0b788f873cae20b')
-        assert (len(cls.current_compiler), hashlib.sha256(cls.current_compiler).hexdigest()) == (262017, '1295f98bc6989e80061f5d2451f094b43d761828d9d47f20c1942af3f7e0c5a8')
+        assert (len(cls.current_compiler), hashlib.sha256(cls.current_compiler).hexdigest()) == (262316, '3ade38885a7592a32a494f7a6a85c965e00eb170b485fff48ed987df45cbb7d9')
+        cls.parent_currents = tuple(subprocess.check_output(
+            ['git', '-C', str(ROOT), 'show', parent + ':' + cls.compiler_path])
+            for parent in ('5e4f639a3b4e15fa457f4b7ec91295e1dc1a2985',
+                           '1d0c64bf25bd2b01094f64353e06713198288133'))
         assert hashlib.sha256(cls.old_compiler).hexdigest() == '4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265'
         assert hashlib.sha256(cls.old_reader).hexdigest() == '63419d0e40f3ec28702f494db3c5fe5656d22b1a097afb6a8f34089317f46229'
         assert (len(cls.former_current), hashlib.sha256(cls.former_current).hexdigest()) == (
             261922, 'bc097f0ad4e27fbca90272f91f0f0d57cda7c24dbb7425344ce0a85e657ef847')
+        assert tuple((len(raw), hashlib.sha256(raw).hexdigest()) for raw in cls.parent_currents) == (
+            (262037, '0c236b6238df7c98edf3ec6a3f16522dbf3c63e8a041677a999949cb8cd44567'),
+            (262082, 'b418381a01bac059427ecb4c14fcb0444a6216341f3f0144f0b788f873cae20b'))
 
     def setUp(self):
         temporary = tempfile.TemporaryDirectory(prefix='native-join-source-only-')
@@ -126,6 +134,15 @@ class SourceAdmissionCases(unittest.TestCase):
             self.attempt(self.old_compiler)
         self.assertEqual(self.reached, [])
 
+    def test_current_reader_rejects_retained_c10_compiler(self):
+        # Current source selection cannot inherit the previous exact compiler.
+        retained = (ROOT / 'fixtures/work-graph-c5-inputs/r5-dg18-compiler-v35.py.txt').read_bytes()
+        self.assertEqual((len(retained), hashlib.sha256(retained).hexdigest()),
+                         (261510, 'a3f7f67b9fc0c72d9876e0bb0103ba6b5f6235072b60539cde466c6e468c4c67'))
+        with self.assertRaisesRegex(ValueError, '^unqualified native compiler$'):
+            self.attempt(retained)
+        self.assertEqual(self.reached, [])
+
     def test_current_reader_rejects_former_current_compiler(self):
         # The a17 compiler remains historical, not a fallback for the current path.
         with self.assertRaisesRegex(ValueError, '^unqualified native compiler$'):
@@ -138,11 +155,19 @@ class SourceAdmissionCases(unittest.TestCase):
             self.attempt(self.pre_commission03)
         self.assertEqual(self.reached, [])
 
+    def test_current_reader_rejects_both_merge_parent_compilers(self):
+        # Neither the DG18 V40 nor the main V41 current compiler is a fallback.
+        for raw in self.parent_currents:
+            with self.subTest(sha256=hashlib.sha256(raw).hexdigest()):
+                with self.assertRaisesRegex(ValueError, '^unqualified native compiler$'):
+                    self.attempt(raw)
+        self.assertEqual(self.reached, [])
+
     def test_current_reader_rejects_route_peer_compiler(self):
         # Same-size route-peer bytes do not acquire the core compiler's role.
         peer = (ROOT / 'source-peers/route-graph' / self.compiler_path).read_bytes()
         self.assertEqual((len(peer), hashlib.sha256(peer).hexdigest()),
-                         (262017, 'd8e1ff021fd9c5a31696a403327ee4a1fee857f0d2701f93ad2a63fec68c1470'))
+                         (262316, 'b9eaddc4832a6b08f3b85d551bd13e57c52a1e0f20e189fb028d980ca2edc8be'))
         with self.assertRaisesRegex(ValueError, '^unqualified native compiler$'):
             self.attempt(peer)
         self.assertEqual(self.reached, [])

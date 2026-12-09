@@ -1,0 +1,39 @@
+{
+  "scope": "TASK_OWNED_CONSTRUCTED_POSIX_NAMESPACE_ONLY",
+  "cause": "Namespace forwarding symlinks at fixed /usr/bin/bash and /usr/bin/git fail the existing physical executable guard during inert portable setup. Host binaries are regular.",
+  "guard_changed": false,
+  "product_source_changed": false,
+  "repairs": [
+    {
+      "tool": "bash",
+      "before": {
+        "type": "symlink",
+        "target": "/native-bin/bash"
+      },
+      "after": {
+        "type": "regular",
+        "mode": "0755",
+        "bytes": 1298416,
+        "sha256": "223fe8564b60636bc738b6178d3ba9a50ef7d791266b0efae6363bb716e4c47f"
+      },
+      "host_bytes_equal": true
+    },
+    {
+      "tool": "git",
+      "before": {
+        "type": "symlink",
+        "target": "/native-bin/git"
+      },
+      "after": {
+        "type": "regular",
+        "mode": "0755",
+        "bytes": 4082768,
+        "sha256": "356db14e102d68a1a37d8a1ac577dfd678d45d46e92f468bef8b7154e7bfdc60"
+      },
+      "host_bytes_equal": true
+    }
+  ],
+  "red_evidence": "registry-r2/00.log",
+  "red_log_sha256": "b5fa2153afc5b5533b0283509bd22229c9515ee5a9caecc1224b4f8de59ed254",
+  "qualification": "PENDING_FOCUSED_AND_REQUIRED_FULL_GATE"
+}

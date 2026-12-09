@@ -1,0 +1,88 @@
+{
+  "method": "Deserialize retained actual protected-state owner values using original serializers; require each exact original SHA256 from the same completed actual composition. No fixture or capture is rerun.",
+  "schema": "dg18.recovered-exact-native-wires.v1",
+  "sets": {
+    "v1": {
+      "files": [
+        {
+          "bytes": 16185,
+          "path": "secondary/evidence/native-writer-history/v1/native-k1.json",
+          "sha256": "0e05b684536232e0b225737411cb7e45b80ca0e609fd459abcbcbf0d0c3be9a5"
+        },
+        {
+          "bytes": 38393,
+          "path": "secondary/evidence/native-writer-history/v1/native-k2.json",
+          "sha256": "7d4d31ea37555c463f02c18c297da7a3cbd818aa65e0aa542f6ea9f026145606"
+        },
+        {
+          "bytes": 43618,
+          "path": "secondary/evidence/native-writer-history/v1/native-k3.json",
+          "sha256": "6ad2a18143e61e4499dc6049cb8a74fbff53fa53a50e3fdfb4a9c4d53aa8d102"
+        },
+        {
+          "bytes": 7845,
+          "path": "secondary/evidence/native-writer-history/v1/native-w0.json",
+          "sha256": "30056bd686d0a4827045fa2bb03281b6352aa606777299e6964d2e59c58edace"
+        },
+        {
+          "bytes": 3779,
+          "path": "secondary/evidence/native-writer-history/v1/native-capture.json",
+          "sha256": "82ca2006b1d60bcc19aa3e17ac5658117da66411a1f5040bcbca64476f711e53"
+        },
+        {
+          "bytes": 14880,
+          "path": "secondary/evidence/native-writer-history/v1/native-export.json",
+          "sha256": "fa463ede8c7a85f412939e1e68bd8cf3bd9a65629077b30f87ca17e3c504e3a1"
+        },
+        {
+          "bytes": 4560,
+          "path": "secondary/evidence/native-writer-history/v1/native-facts.json",
+          "sha256": "28907e14f8b7d0bf685365ed7415b27e275b93280b2c96f475153493558eb8a8"
+        }
+      ],
+      "original_source": "secondary/evidence/native-rotation-v1/positive/test_public_rotation_archives_finalizes_and_receives_all_seven_native_artifacts",
+      "protected_state_sha256": "d5f37b25d62c5b2e66c1e4d480e68aaf43031036a46f18ed4414d4a0efd66144"
+    },
+    "v2": {
+      "files": [
+        {
+          "bytes": 16185,
+          "path": "secondary/evidence/native-writer-history/v2/native-k1.json",
+          "sha256": "a4a87170d74d164ab2d73a1640cb98361e74ded80c8ba0dcf13f31f1683f54bd"
+        },
+        {
+          "bytes": 38393,
+          "path": "secondary/evidence/native-writer-history/v2/native-k2.json",
+          "sha256": "a300534c1a6f52765fc246436de49cfccce11836c4350af2b753957c1dda1fc4"
+        },
+        {
+          "bytes": 43618,
+          "path": "secondary/evidence/native-writer-history/v2/native-k3.json",
+          "sha256": "2e9efbe3862de0c53fafce28f2d6105c05107c33d0c9e6db8a012a64a2147c1d"
+        },
+        {
+          "bytes": 7845,
+          "path": "secondary/evidence/native-writer-history/v2/native-w0.json",
+          "sha256": "d0142020bad2eea94adce4ecb195ceba2d0509958b52a97e97cdaa19347efd9c"
+        },
+        {
+          "bytes": 3779,
+          "path": "secondary/evidence/native-writer-history/v2/native-capture.json",
+          "sha256": "f386cb7868236ffea664ec9f88ddfc4196525c557b222fab57f51f0a95239a05"
+        },
+        {
+          "bytes": 14880,
+          "path": "secondary/evidence/native-writer-history/v2/native-export.json",
+          "sha256": "5be3d25781d06d07a7822486ae5da134759f9b65b3af133016bebca7a1696113"
+        },
+        {
+          "bytes": 4560,
+          "path": "secondary/evidence/native-writer-history/v2/native-facts.json",
+          "sha256": "30c26da18734ce273d870f33d3c3886c50fa830be3657507173f9abfaafe5394"
+        }
+      ],
+      "original_source": "secondary/evidence/native-rotation-v2/test_public_rotation_archives_finalizes_and_receives_all_seven_native_artifacts/test_public_rotation_archives_finalizes_and_receives_all_seven_native_artifacts",
+      "protected_state_sha256": "75fffe281af0a9dcd661a98f27a92ccecac54dceb1fee678330b0f1732231a29"
+    }
+  }
+}

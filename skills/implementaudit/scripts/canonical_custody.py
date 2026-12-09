@@ -18,9 +18,42 @@ from pathlib import Path, PureWindowsPath
 import re
 import stat
 import subprocess
+import sys
 import threading
 import time
 from types import SimpleNamespace
+
+
+def _require_resolved_close(owner):
+    error = getattr(owner, 'close_error', None)
+    if error is not None:
+        raise OSError('custody close is unresolved; retained resources require owner receiving, not retry') from error
+
+
+class CustodyCleanupError(OSError):
+    """A cleanup fault must never be mistaken for ordinary absence/type flow."""
+    def __init__(self, primary, cleanup):
+        super().__init__('operation failed and custody cleanup remains unresolved')
+        self.primary_error, self.cleanup_error = primary, cleanup
+
+
+def _raise_cleanup_error(primary, cleanup):
+    if primary is None or primary is cleanup:
+        raise cleanup
+    if isinstance(primary, Exception) and isinstance(cleanup, Exception):
+        raise CustodyCleanupError(primary, cleanup) from cleanup
+    if not isinstance(primary, Exception):
+        primary.custody_cleanup_error = cleanup
+        raise primary.with_traceback(primary.__traceback__) from cleanup
+    cleanup.custody_primary_error = primary
+    raise cleanup.with_traceback(cleanup.__traceback__) from primary
+
+
+def _cleanup_preserving_error(operation, primary=None):
+    try:
+        operation()
+    except BaseException as cleanup:
+        _raise_cleanup_error(primary, cleanup)
 
 
 class UnicodeString(ctypes.Structure):
@@ -193,7 +226,8 @@ def open_child(k, parent, name, *, directory=False, create=False, writable=False
 class Directory:
     def __init__(self, path, *, create=False, create_root=None):
         self.path, self.k, self.nodes = absolute_path(path), kernel(), []
-        self.closed = False
+        self.closed, self.closing, self.close_error = False, False, None
+        self.flush_handle = None
         if self.k.GetDriveTypeW(self.path.anchor) != 3:
             raise OSError("custody requires a fixed local volume")
         allowed = absolute_path(create_root) if create_root is not None else self.path
@@ -226,18 +260,20 @@ class Directory:
                 if str(handle_name(self.k, child)).casefold() != str(child_path).casefold():
                     raise OSError('directory spelling aliases a different canonical long name')
             self.verify()
-        except BaseException:
-            self.close()
+        except BaseException as primary:
+            _cleanup_preserving_error(self.close, primary)
             raise
 
     @property
     def handle(self):
-        if self.closed or not self.nodes:
+        _require_resolved_close(self)
+        if self.closed or self.closing or not self.nodes:
             raise OSError("directory custody is closed")
         return self.nodes[-1][0]
 
     def verify(self):
-        if self.closed:
+        _require_resolved_close(self)
+        if self.closed or self.closing:
             raise OSError("directory custody is closed")
         for handle, path, expected in self.nodes:
             # Every directory was acquired with GENERIC_READ and no delete
@@ -283,25 +319,43 @@ class Directory:
             raise OSError("volume-root flushing is outside canonical custody")
         parent = self.nodes[-2][0]
         handle = open_child(self.k, parent, self.path.name, directory=True, writable=True)
+        self.flush_handle = handle
+        primary = None
         try:
             if identity(info(self.k, handle), directory=True) != self.nodes[-1][2]:
                 raise OSError("directory flush selected a different object")
             if not self.k.FlushFileBuffers(handle):
                 raise ctypes.WinError(ctypes.get_last_error())
             self.verify()
+        except BaseException as error:
+            primary = error
+            raise
         finally:
-            if not self.k.CloseHandle(handle):
-                raise OSError("directory flush handle cleanup failed")
+            try:
+                if not self.k.CloseHandle(handle):
+                    raise OSError("directory flush handle cleanup failed")
+                self.flush_handle = None
+            except BaseException as cleanup:
+                self.close_error = cleanup
+                _raise_cleanup_error(primary, cleanup)
 
     def close(self):
-        nodes, self.nodes, self.closed = self.nodes, [], True
-        failed = False
-        for handle, _, _ in reversed(nodes):
-            failed |= not bool(self.k.CloseHandle(handle))
-        if failed:
-            raise OSError("Windows directory handle cleanup failed")
+        _require_resolved_close(self)
+        self.closing = True
+        try:
+            while self.nodes:
+                if not self.k.CloseHandle(self.nodes[-1][0]):
+                    raise OSError("Windows directory handle cleanup failed")
+                self.nodes.pop()
+            self.closed = True
+        except BaseException as error:
+            self.close_error = error
+            raise
 
     def __enter__(self):
+        _require_resolved_close(self)
+        if self.closed or self.closing:
+            raise OSError('directory custody is closed')
         return self
 
     def __exit__(self, kind, value, traceback):
@@ -309,7 +363,8 @@ class Directory:
             if kind is None:
                 self.verify()
         finally:
-            self.close()
+            primary = sys.exc_info()[1]
+            _cleanup_preserving_error(self.close, value if primary is None else primary)
 
 
 class File:
@@ -318,6 +373,7 @@ class File:
         import msvcrt
         self.directory, self.path, self.maximum = directory, directory.path / component(name), maximum
         self.fd, self.handle = None, None
+        self.closed, self.closing, self.close_error = False, False, None
         directory.verify()
         try:
             self.handle = open_child(directory.k, directory.handle, name, create=create,
@@ -325,11 +381,14 @@ class File:
             self.expected = identity(self.stat())
             self.verify()
             self.fd = msvcrt.open_osfhandle(self.handle, os.O_BINARY | (os.O_RDWR if writable else os.O_RDONLY))
-        except BaseException:
-            self.close()
+        except BaseException as primary:
+            _cleanup_preserving_error(self.close, primary)
             raise
 
     def stat(self):
+        _require_resolved_close(self)
+        if self.closed or self.closing:
+            raise OSError("file custody is closed")
         value = info(self.directory.k, self.handle)
         identity(value)
         if value.st_size > self.maximum:
@@ -384,15 +443,25 @@ class File:
         self.directory.flush()
 
     def close(self):
-        if self.fd is not None:
-            fd, self.fd, self.handle = self.fd, None, None
-            os.close(fd)
-        elif self.handle is not None:
-            handle, self.handle = self.handle, None
-            if not self.directory.k.CloseHandle(handle):
-                raise OSError("Windows file handle cleanup failed")
+        _require_resolved_close(self)
+        self.closing = True
+        try:
+            if self.fd is not None:
+                os.close(self.fd)
+                self.fd, self.handle = None, None
+            elif self.handle is not None:
+                if not self.directory.k.CloseHandle(self.handle):
+                    raise OSError("Windows file handle cleanup failed")
+                self.handle = None
+            self.closed = True
+        except BaseException as error:
+            self.close_error = error
+            raise
 
     def __enter__(self):
+        _require_resolved_close(self)
+        if self.closed or self.closing:
+            raise OSError('file custody is closed')
         return self
 
     def __exit__(self, kind, value, traceback):
@@ -400,7 +469,8 @@ class File:
             if kind is None:
                 self.verify()
         finally:
-            self.close()
+            primary = sys.exc_info()[1]
+            _cleanup_preserving_error(self.close, value if primary is None else primary)
 
 
 @contextlib.contextmanager
@@ -438,10 +508,12 @@ def lock(path, *, blocking):
             yield
             held.verify()
         finally:
-            if locked:
-                os.lseek(held.fd, 0, os.SEEK_SET)
-                msvcrt.locking(held.fd, msvcrt.LK_UNLCK, 1)
-            held.close()
+            try:
+                if locked:
+                    os.lseek(held.fd, 0, os.SEEK_SET)
+                    msvcrt.locking(held.fd, msvcrt.LK_UNLCK, 1)
+            finally:
+                _cleanup_preserving_error(held.close, sys.exc_info()[1])
 
 
 def peak_process_memory():
@@ -477,12 +549,19 @@ class GitReadScope:
         self.worker = None
         self.native_handles = []
         self.common = None
+        self.closed, self.close_error = False, None
+
+    def _require_open(self):
+        _require_resolved_close(self)
+        if self.closed:
+            raise OSError('Git custody is closed')
 
     def command(self, *args):
         return [self.executable, '--no-replace-objects', '-C', str(self.repo),
                 '-c', 'core.hooksPath=' + os.devnull, *args]
 
     def read_command(self, *args):
+        self._require_open()
         try:
             return subprocess.run(self.command(*args), env=self.environment,
                                   capture_output=True, timeout=30)
@@ -490,6 +569,7 @@ class GitReadScope:
             raise OSError('bounded Git observation failed or timed out; no effect authority') from exc
 
     def start(self):
+        self._require_open()
         if self.process is None:
             self.process = subprocess.Popen(self.command('cat-file', '--batch-command'),
                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
@@ -525,15 +605,20 @@ class GitReadScope:
         self.worker.start()
         self.worker.join(30)
         if self.worker.is_alive():
-            self.close_process()
-            raise OSError('Git object read timed out; no effect or retry authority')
+            try:
+                raise OSError('Git object read timed out; no effect or retry authority')
+            finally:
+                _cleanup_preserving_error(self.close_process, sys.exc_info()[1])
         self.worker = None
         if not answer or isinstance(answer[0], BaseException):
-            self.close_process()
-            raise OSError('Git object reader failed exact bounded readback') from (answer[0] if answer else None)
+            try:
+                raise OSError('Git object reader failed exact bounded readback') from (answer[0] if answer else None)
+            finally:
+                _cleanup_preserving_error(self.close_process, sys.exc_info()[1])
         return answer[0]
 
     def object(self, oid, maximum):
+        self._require_open()
         if not isinstance(oid, str) or re.fullmatch(r'[0-9a-f]{40}', oid) is None or type(maximum) is not int or maximum < 0:
             raise OSError('invalid bounded object request')
         try:
@@ -542,7 +627,7 @@ class GitReadScope:
             # again. Close before any subsequent readback can reuse Git caches.
             return self.exchange('contents', oid, size, contents=True)
         finally:
-            self.close_process()
+            _cleanup_preserving_error(self.close_process, sys.exc_info()[1])
 
     def _native_ref_custody(self):
         if self.common is not None:
@@ -616,6 +701,7 @@ class GitReadScope:
         groups; exact absence still uses Git's distinct absence operation.
         Nothing is retained across this observation or an authority CAS.
         """
+        self._require_open()
         if (type(refs) not in (list, tuple) or any(not isinstance(ref, str)
                 or not re.fullmatch(r'refs/implementaudit/[A-Za-z0-9._/-]+', ref)
                 or '..' in ref or any(not part or part.endswith('.lock') for part in ref.split('/'))
@@ -705,8 +791,9 @@ class GitReadScope:
         return result
 
     def close_process(self):
+        _require_resolved_close(self)
         if self.process is not None:
-            process, self.process = self.process, None
+            process = self.process
             try:
                 if self.worker is not None and self.worker.is_alive():
                     if process.poll() is None:
@@ -715,7 +802,8 @@ class GitReadScope:
                     try:
                         process.stdin.close()
                     except OSError:
-                        pass  # A dead read-only child can close its pipe first.
+                        if not process.stdin.closed:
+                            raise
                 try:
                     process.wait(timeout=5)
                 except subprocess.TimeoutExpired:
@@ -725,27 +813,34 @@ class GitReadScope:
                     self.worker.join(5)
                     if self.worker.is_alive():
                         raise OSError('owned Git reader did not terminate')
-            finally:
+                # Never close a pipe while a surviving reader may hold its lock.
                 for stream in (process.stdin, process.stdout):
-                    try:
-                        stream.close()
-                    except OSError:
-                        pass
-                self.worker = None
+                    stream.close()
+                    if not stream.closed:
+                        raise OSError('owned Git pipe did not close')
+                self.worker, self.process = None, None
+            except BaseException as error:
+                self.close_error = error
+                raise
 
     def close(self):
+        _require_resolved_close(self)
         try:
             self.close_process()
-        finally:
-            handles, self.native_handles = self.native_handles, []
-            for held in reversed(handles):
-                held.close()
+            while self.native_handles:
+                self.native_handles[-1].close()
+                self.native_handles.pop()
+            self.closed = True
+        except BaseException as error:
+            self.close_error = error
+            raise
 
 
 @contextlib.contextmanager
 def git_scope(repo, executable, environment):
     current = _GIT_SCOPE.get()
     if current is not None:
+        current._require_open()
         if current.repo != Path(repo).absolute() or current.executable != executable:
             raise OSError('nested Git custody changed the repository or executable binding')
         # A nested deterministic helper reuses the caller owner's already fixed
@@ -757,10 +852,8 @@ def git_scope(repo, executable, environment):
     try:
         yield selected
     finally:
-        try:
-            selected.close()
-        finally:
-            _GIT_SCOPE.reset(token)
+        _cleanup_preserving_error(selected.close, sys.exc_info()[1])
+        _GIT_SCOPE.reset(token)
 
 
 def read_object(repo, oid, maximum):

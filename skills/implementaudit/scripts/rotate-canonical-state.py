@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import contextvars
 import functools
 import hashlib
 import json
@@ -20,6 +21,7 @@ import re
 import stat
 import subprocess
 import sys
+import threading
 from pathlib import Path, PureWindowsPath
 from typing import Any
 
@@ -33,14 +35,14 @@ def _windows_custody():
         raise ImportError("canonical custody substrate is aliased or nonregular")
     with open(path, "rb") as stream:
         opened = os.fstat(stream.fileno())
-        raw = stream.read(36368)
+        raw = stream.read(40298)
         after = os.fstat(stream.fileno())
     if ((before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns)
             != (opened.st_dev, opened.st_ino, opened.st_size, opened.st_mtime_ns)
             or (opened.st_dev, opened.st_ino, opened.st_size, opened.st_mtime_ns)
             != (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns)
-            or len(raw) != 36367
-            or hashlib.sha256(raw).hexdigest() != "d52369e56c9e06d0b10b43ddffbae8f353c37b53aac8f7642bbaea356c31a389"):
+            or len(raw) != 40297
+            or hashlib.sha256(raw).hexdigest() != 'd79a56bfaa5feccae916e1c4c061e5f379f222ff09acf81be3c52497ac4babe3'):
         raise ImportError("canonical custody substrate source identity mismatch")
     module_name = "_canonical_custody_" + hashlib.sha256(raw).hexdigest()
     if module_name in sys.modules:
@@ -58,8 +60,8 @@ _WINDOWS = _CUSTODY if os.name == "nt" else None
 
 # The controller's existing source identity transitively binds this new owner.
 # Rebind both reviewed files together; missing, aliased or changed bytes fail closed.
-_HOT_PROJECTION_MODULE_SHA256 = '6ff0fe3414f1f5af67f5cdb099062985852adabb81669acff864a625727d6254'
-_HOT_PROJECTION_MODULE_BYTES = 94767
+_HOT_PROJECTION_MODULE_SHA256 = '0eca9d1d9e857c2a564fb49c5ed03788e624abb2fbdad19e28246c6e8c2c1b86'
+_HOT_PROJECTION_MODULE_BYTES = 144697
 def _load_hot_projection_module():
     import hashlib as _hashlib
     import os as _os
@@ -110,6 +112,152 @@ ARCHIVE_PREFIX = "refs/implementaudit/state-archives"
 
 class RotationError(RuntimeError):
     """Refusal of an incomplete or uncertain rotation operation."""
+
+class _CompletePreparationV1(RotationError):
+    """Direct helper duplicate; no authority to allocate or resume a claim."""
+    pass
+
+
+# A forwarded binding is received only through CLAIM's private in-process
+# entry after the direct child admitted the actual outside owner. This code
+# never reads an environment variable or turns an archived record into a grant.
+_OWNER_OPERATION_SCOPE_V1 = contextvars.ContextVar('canonical_original_owner_operation_v1', default=None)
+_OWNER_OPERATION_PROFILE_V1 = 'windows-deterministic-canonical-operation-v1'
+_OWNER_OPERATION_FIELDS_V1 = frozenset({'schema', 'run_id', 'operation_id', 'owner_pid',
+    'owner_creation_filetime', 'performance_profile', 'started_monotonic_ns',
+    'deadline_monotonic_ns', 'cutoff_ms'})
+_PREPARATION_RUNTIME_FIELDS_V1 = frozenset({'preparation_runtime_policy', 'preparation_operation_binding'})
+
+
+def _preparation_runtime_policy_v1():
+    """Fixed policy facts only; actual aggregate resource qualification is external."""
+    return {'schema': 'implementaudit.preparation-runtime-policy.v1',
+            'profile': _OWNER_OPERATION_PROFILE_V1, 'clock': 'python.time.monotonic_ns',
+            'allowance': 'ORIGINAL_OPERATION_REMAINDER', 'maximum_operation_runtime_ms': 60000,
+            'maximum_job_committed_bytes': 201326592, 'maximum_helper_lifetime_bytes': 67108864,
+            'measurement_scope': 'COMPLETE_FINITE_JOB_NO_SUBTRACTION'}
+
+
+class _OwnerOperationDeadlineError(RotationError):
+    """The original operation cannot continue; retained effects require receiving."""
+
+
+def _owner_operation_windows_v1():
+    return os.name == 'nt'
+
+
+def _owner_operation_shape_v1(raw):
+    """Check exact forwarded data, not parenthood or possession of a Job handle."""
+    if type(raw) is not str or not raw or len(raw.encode('utf-8')) > 16384:
+        raise RotationError('forwarded owner operation is outside bounded canonical bytes')
+    def pairs(rows):
+        result = {}
+        for key, value in rows:
+            if key in result:
+                raise ValueError('duplicate key')
+            result[key] = value
+        return result
+    try:
+        value = json.loads(raw, object_pairs_hook=pairs,
+            parse_constant=lambda _: (_ for _ in ()).throw(ValueError('nonfinite number')))
+        canonical = json.dumps(value, sort_keys=True, separators=(',', ':'),
+                               ensure_ascii=True, allow_nan=False)
+    except (TypeError, ValueError, UnicodeError) as exc:
+        raise RotationError('forwarded owner operation is not canonical') from exc
+    if (canonical != raw or type(value) is not dict or set(value) != _OWNER_OPERATION_FIELDS_V1
+            or value['schema'] != 'implementaudit.native-owner-operation.v1'
+            or any(type(value[k]) is not str or not value[k] for k in ('run_id', 'operation_id'))
+            or any(type(value[k]) is not int or value[k] < 0 for k in
+                   ('owner_pid', 'owner_creation_filetime', 'started_monotonic_ns',
+                    'deadline_monotonic_ns', 'cutoff_ms'))
+            or value['owner_pid'] == 0 or value['owner_creation_filetime'] == 0
+            or value['cutoff_ms'] != 60000
+            or value['performance_profile'] != _OWNER_OPERATION_PROFILE_V1
+            or value['deadline_monotonic_ns'] - value['started_monotonic_ns'] != 60000000000):
+        raise RotationError('forwarded owner operation does not select the exact Windows performance profile')
+    return value
+
+
+class _OriginalOwnerOperationV1:
+    __slots__ = ('raw', 'started_ns', 'deadline_ns')
+
+    def __init__(self, raw):
+        value = _owner_operation_shape_v1(raw)
+        self.raw = raw
+        self.started_ns = value['started_monotonic_ns']
+        self.deadline_ns = value['deadline_monotonic_ns']
+
+    def check(self):
+        import time
+        now = time.monotonic_ns()
+        if now < self.started_ns:
+            raise _OwnerOperationDeadlineError('original owner operation has not started')
+        if now >= self.deadline_ns:
+            raise _OwnerOperationDeadlineError(
+                'original owner operation deadline expired; retain effects and reconcile before another operation')
+        return self.deadline_ns - now
+
+
+@contextlib.contextmanager
+def _owner_operation_scope_v1(forwarded):
+    """Private caller scope; only already-admitted forwarding may enter it.
+
+    Source capture and the direct-parent/Job admission belong to the actual
+    native caller. This private Python seam is not authentication against
+    arbitrary same-principal code and is never exposed as a public CLI option.
+    """
+    if not _owner_operation_windows_v1():
+        raise RotationError('original owner operation profile requires Windows')
+    if _OWNER_OPERATION_SCOPE_V1.get() is not None:
+        raise RotationError('an original owner operation is already active')
+    operation = _OriginalOwnerOperationV1(forwarded)
+    operation.check()
+    token = _OWNER_OPERATION_SCOPE_V1.set(operation)
+    try:
+        yield operation
+        operation.check()
+    finally:
+        _OWNER_OPERATION_SCOPE_V1.reset(token)
+
+
+def _check_owner_operation_v1():
+    operation = _OWNER_OPERATION_SCOPE_V1.get()
+    if operation is not None:
+        operation.check()
+
+
+def _selected_preparation_runtime_v1(forwarded):
+    operation = _OWNER_OPERATION_SCOPE_V1.get()
+    if forwarded is None:
+        if operation is not None:
+            raise RotationError('active owner operation was not explicitly forwarded to preparation')
+        return {}
+    if operation is None or type(forwarded) is not str or forwarded != operation.raw:
+        raise RotationError('preparation operation differs from the admitted forwarded scope')
+    operation.check()
+    return {'preparation_runtime_policy': _preparation_runtime_policy_v1(),
+            'preparation_operation_binding': _owner_operation_shape_v1(forwarded)}
+
+
+def _retained_preparation_runtime_v1(record):
+    """Interpret inert history without reading a clock or acquiring operation authority."""
+    present = _PREPARATION_RUNTIME_FIELDS_V1 & set(record)
+    if not present:
+        return {}
+    if (present != _PREPARATION_RUNTIME_FIELDS_V1 or record.get('preparation_kind') is not None
+            or record.get('schema') in {'implementaudit.native-resume-prepared.v1',
+                                       'implementaudit.c02-correction-prepared.v1'}
+            or canonical_bytes(record['preparation_runtime_policy']) != canonical_bytes(_preparation_runtime_policy_v1())):
+        raise RotationError('retained preparation runtime policy differs from the exact selected profile')
+    try:
+        raw = json.dumps(record['preparation_operation_binding'], sort_keys=True,
+                         separators=(',', ':'), ensure_ascii=True, allow_nan=False)
+    except (TypeError, ValueError, UnicodeError) as exc:
+        raise RotationError('retained preparation operation binding is invalid') from exc
+    binding = _owner_operation_shape_v1(raw)
+    return {'preparation_runtime_policy': _preparation_runtime_policy_v1(),
+            'preparation_operation_binding': binding}
+
 
 WINDOWS_TRUSTED_GIT_PATHS_V1 = (
     r"C:\Program Files\Git\ucrt64\bin\git.exe",
@@ -177,8 +325,11 @@ def git_environment() -> dict[str, str]:
 def _scoped_git(function):
     @functools.wraps(function)
     def invoke(repo, *args, **kwargs):
+        _check_owner_operation_v1()
         with _CUSTODY.git_scope(repo, git_executable_v1(), git_environment()):
-            return function(repo, *args, **kwargs)
+            result = function(repo, *args, **kwargs)
+        _check_owner_operation_v1()
+        return result
     return invoke
 
 
@@ -245,11 +396,17 @@ def _directory_handle(path: Path, root: Path, *, create: bool = False):
     This prevents symlink redirection, not mutation by an equally privileged
     process that can rename or rewrite the held objects themselves.
     """
+    if create:
+        _check_owner_operation_v1()
     if _WINDOWS is not None:
         path, root = _WINDOWS.absolute_path(path), _WINDOWS.absolute_path(root)
         if not path.is_relative_to(root):
             raise RotationError('path escapes repository custody')
+        if create:
+            _check_owner_operation_v1()
         with _WINDOWS.Directory(path, create=create, create_root=root) as directory:
+            if create:
+                _check_owner_operation_v1()
             yield directory, directory.verify
         return
     path, root = Path(os.path.abspath(path)), Path(os.path.abspath(root))
@@ -287,8 +444,10 @@ def _directory_handle(path: Path, root: Path, *, create: bool = False):
                 if not create or not contained(cursor, root) or cursor == root:
                     raise
                 verify()
+                _check_owner_operation_v1()
                 os.mkdir(part, mode=0o700, dir_fd=descriptor)
                 os.fsync(descriptor)
+                _check_owner_operation_v1()
                 child = os.open(part, flags, dir_fd=descriptor)
             descriptors.append(child)
             links.append((descriptor, part, child, identity(os.fstat(child))))
@@ -477,8 +636,9 @@ SOURCE_MEMORY_RESERVE_FACTOR = 12
 SOURCE_EXCLUSIONS = {'.git', 'state-generations', 'state-archives', 'quarantine'}
 TOKENIZER_SHA256 = '223921b76ee99bde995b7ff738513eef100fb51d18c93597a113bcffe865b2a7'
 TOKENIZER_OID = 'f1f50811175d9446bcd26399db7108ef2969ad94'
-NATIVE_INPUT_MODULE_SHA256 = '33c9ae520aa7c9695a03a6849e8eb8a919449f2c6af36ac0bf757eb901ba91e3'
-NATIVE_INPUT_MODULE_BYTES = 27931
+NATIVE_INPUT_MODULE_SHA256 = '949aa1de721fb6e151aa490692682a903a22385761716c47155729a07ae29be5'
+_PRE_R2_INPUT_SHA256 = '33c9ae520aa7c9695a03a6849e8eb8a919449f2c6af36ac0bf757eb901ba91e3'
+NATIVE_INPUT_MODULE_BYTES = 66829
 
 # The optional dependency runs in an isolated subprocess. It receives exact
 # pinned encoding bytes over stdin, never a URL, import path or executable from
@@ -567,8 +727,20 @@ def fresh_canary_or_calibration_contract_v1() -> dict:
     return contract
 
 
+def window_calibration_r2():
+    # Versioned accounting. Physical host selection belongs to the authenticated issuer.
+    contract = _windows_or_calibration_v1(NATIVE_INPUT_MODULE_SHA256)
+    del contract['configured_usable_context_tokens'], contract['native_input_host']
+    contract.update(schema='implementaudit.rotation-calibration-admission.v2',
+                    calibration_host={'codex':'latest-stable','claude':'protected-profile'},
+                    admission_route='EXACT_BYTES_OR_TOKENS_OR_NATIVE_REMAINING_WINDOW',
+                    native_input_policy_id='R2-NATIVE-REMAINING-WINDOW',
+                    context_health_semantics='NATIVE_REMAINING_WINDOW_EXACT_AT_CUTOFF_R2')
+    return contract
+
+
 def _live_or_calibrations_v1():
-    return (full_or_calibration_contract_v1(), fresh_canary_or_calibration_contract_v1())
+    return (full_or_calibration_contract_v1(), fresh_canary_or_calibration_contract_v1(), window_calibration_r2())
 
 
 _RETAINED_WINDOW_INPUT_SHA256 = 'dc95d31e4a1fabb922013fe4b1da051ba5ec6194f12a5ca0eb02a6eef1637d76'
@@ -576,10 +748,11 @@ _RETAINED_WINDOW_INPUT_SHA256 = 'dc95d31e4a1fabb922013fe4b1da051ba5ec6194f12a5ca
 
 def _historical_or_calibrations_v1():
     """Exact old interpretation only; neither producer admission nor live freshness."""
-    live = _live_or_calibrations_v1()
+    live = (full_or_calibration_contract_v1(), fresh_canary_or_calibration_contract_v1())
     retained = tuple(dict(row, native_input_module_sha256=_RETAINED_WINDOW_INPUT_SHA256) for row in live)
     return (
-        *live, *retained,
+        *live, *retained, window_calibration_r2(),
+        *(dict(row, native_input_module_sha256=_PRE_R2_INPUT_SHA256) for row in live),
         _windows_or_calibration_v1('96aefca5859a974ebbccfd9a6d8bac80b472017366ba45aee07d4c0f36099489'),
         _windows_or_calibration_v1('dd730efccd2bbfbec092316b59d93cbcd18ba20ad0e7479626727b2d1bc38d70'),
         _windows_or_calibration_v1('63bc2f32dd829d7b6185262653431c82ce05fbbcbf7a7fc5c120f53ea4d685d4'),
@@ -628,6 +801,35 @@ def _verify_live_native_lease(lease, predecessor: dict, source_bytes: int, sourc
     return observation
 
 
+def _frozen_claude_binding(native, observation, prepared_ms):
+    """Recompute historical accounting only. Authenticity belongs to the enclosing receipt."""
+    o = observation
+    extra = {'claude_projection', 'claude_interval', 'cutoff_revision', 'context_health_bp',
+             'health_semantics', 'authority_ceiling'}
+    binding = {k:v for k,v in o.items() if k not in extra}
+    native.validate_window_shape_v2(binding)
+    interval = o.get('claude_interval')
+    fields = {'first_wall_ms', 'first_mono_ns', 'first_revision',
+              'reply_wall_ms', 'reply_mono_ns', 'reply_revision'}
+    if (not extra <= o.keys() or type(interval) is not dict or set(interval) != fields
+            or any(type(v) is not int or v < 0 for v in interval.values())
+            or type(prepared_ms) is not int or type(o['cutoff_revision']) is not int
+            or type(o['context_health_bp']) is not int
+            or o['health_semantics'] != native.WINDOW_SEMANTICS_V2
+            or o['authority_ceiling'] != 'INPUT_ONLY_NO_CURRENTNESS_OR_PUBLICATION_AUTHORITY'):
+        raise RotationError('invalid Claude receipt fields')
+    maximum = binding['budget_policy']['maximum_age_ms']
+    if (not 0 < interval['first_revision'] < interval['reply_revision'] == o['cutoff_revision']
+            or not interval['first_wall_ms'] <= interval['reply_wall_ms'] <= prepared_ms
+            or prepared_ms - interval['first_wall_ms'] > maximum
+            or not 0 <= interval['reply_mono_ns'] - interval['first_mono_ns'] <= maximum * 1000000):
+        raise RotationError('invalid Claude receipt cutoff')
+    _, _, bp = native.read_claude_window_v2(o['claude_projection'], binding)
+    if bp != o['context_health_bp']:
+        raise RotationError('Claude receipt accounting differs')
+    return binding
+
+
 def _check_native_input_record(record: dict, predecessor: dict, source_bytes: int,
                                source_tokens: int, calibration: dict) -> None:
     """Verify frozen semantics/population, never reauthenticate archival authority.
@@ -635,6 +837,29 @@ def _check_native_input_record(record: dict, predecessor: dict, source_bytes: in
     Freshness is checked against the recorded preparation time, not today's time.
     Only _verify_live_native_lease can establish a live selected-owner input.
     """
+    if calibration == window_calibration_r2():
+        native = native_inputs_module_v1()
+        if (type(record) is not dict or set(record) != {'schema','authority_ceiling','observation','prepared_at_unix_ms'}
+                or record['schema'] != 'implementaudit.rotation-native-input.v3'
+                or record['authority_ceiling'] != 'HISTORICAL_INPUT_NOT_REAUTHENTICATED'
+                or type(record['observation']) is not dict):
+            raise RotationError('invalid R2 frozen input')
+        o = record['observation']
+        derived = {'exact_usage','reported_window','cutoff_revision','context_health_bp',
+                   'health_semantics','authority_ceiling','terminal_receipt','first_mono_ns'}
+        binding = {k:v for k,v in o.items() if k not in derived}
+        try:
+            if o.get('channel') == 'protected-stream-json':
+                binding = _frozen_claude_binding(native, o, record['prepared_at_unix_ms'])
+            else:
+                native.verify_frozen_codex_window_v2(o,binding,record['prepared_at_unix_ms'])
+        except native.NativeInputError as exc:
+            raise RotationError('invalid R2 frozen observation') from exc
+        if (binding['subject'] != _native_subject(predecessor)
+                or binding['source_bytes'] != source_bytes or binding['source_tokens'] != source_tokens
+                or binding['tokenizer'] != dict(calibration['tokenizer'],encoding_sha256=TOKENIZER_SHA256)):
+            raise RotationError('foreign R2 predecessor, measurement or tokenizer')
+        return
     if (calibration not in _historical_or_calibrations_v1() or type(record) is not dict
             or set(record) != {'schema', 'observation', 'prepared_at_unix_ms', 'authority_ceiling'}
             or record['schema'] not in {'implementaudit.rotation-native-input.v1','implementaudit.rotation-native-input.v2'}
@@ -642,7 +867,7 @@ def _check_native_input_record(record: dict, predecessor: dict, source_bytes: in
         raise RotationError('unknown frozen native input schema or policy')
     # Archive format follows the exact producer, independently of live admission.
     # R3's retained 96aef producer already emitted v2 with reported_window.
-    v2_producers = {NATIVE_INPUT_MODULE_SHA256, _RETAINED_WINDOW_INPUT_SHA256,
+    v2_producers = {_PRE_R2_INPUT_SHA256, NATIVE_INPUT_MODULE_SHA256, _RETAINED_WINDOW_INPUT_SHA256,
                     '96aefca5859a974ebbccfd9a6d8bac80b472017366ba45aee07d4c0f36099489'}
     expected_schema = ('implementaudit.rotation-native-input.v2'
                        if calibration['native_input_module_sha256'] in v2_producers
@@ -697,7 +922,9 @@ def _check_native_input_record(record: dict, predecessor: dict, source_bytes: in
 def _freeze_native_input(lease, predecessor: dict, source_bytes: int,
                          source_tokens: int, calibration: dict) -> dict:
     import time
-    record = {'schema': 'implementaudit.rotation-native-input.v2',
+    schema = ('implementaudit.rotation-native-input.v3' if calibration == window_calibration_r2()
+              else 'implementaudit.rotation-native-input.v2')
+    record = {'schema': schema,
               'observation': _verify_live_native_lease(lease, predecessor, source_bytes, source_tokens),
               'prepared_at_unix_ms': time.time_ns() // 1000000,
               'authority_ceiling': 'HISTORICAL_INPUT_NOT_REAUTHENTICATED'}
@@ -769,7 +996,7 @@ def count_rotation_tokens_v1(encoding: bytes, population: tuple[bytes, ...]) -> 
             or sum(map(len, population)) > MAX_SOURCE_BYTES):
         raise RotationError('tokenizer encoding or bounded byte population mismatch')
     try:
-        payload = encoding + b'\0' + canonical_bytes([raw.decode('utf-8', 'strict') for raw in population])
+        payload = b'\0'.join((encoding, canonical_bytes([raw.decode('utf-8', 'strict') for raw in population])))
         env = {'PATH': str(Path(sys.executable).parent), 'PYTHONDONTWRITEBYTECODE': '1'}
         if os.name == 'nt':
             env.update(SystemRoot=r'C:\Windows', WINDIR=r'C:\Windows')
@@ -1014,13 +1241,104 @@ def _ref(repo: Path, ref: str, *, absent: bool = False) -> str | None:
     return _hex(git(repo, 'show-ref', '--verify', '--hash', ref).decode().strip(), 40, 'ref object')
 
 
+# Only the complete-generation and publication-retention companions select
+# this fresh POSIX census.
+# It holds no ref values, does not cross a readback, and grants no currentness.
+_GENERATION_REF_ISSUER_V1 = object()
+_GENERATION_REF_SCOPE_V1 = contextvars.ContextVar('rcs_generation_ref_scope_v1', default=None)
+
+
+def _checked_generation_ref_scope_v1(repo, selected):
+    if (os.name != 'posix' or type(selected) is not tuple or len(selected) != 5
+            or selected[0] is not _GENERATION_REF_ISSUER_V1
+            or selected[1] is not globals()
+            or _GENERATION_REF_SCOPE_V1.get() is not selected
+            or selected[2] != Path(repo).absolute()
+            or selected[3] is None or selected[3] is not _CUSTODY._GIT_SCOPE.get()
+            or selected[3].repo != selected[2]
+            or selected[3].executable != git_executable_v1()
+            or selected[4] != threading.get_ident()):
+        raise RotationError('canonical ref population escaped its actual generation custody')
+
+
+@contextlib.contextmanager
+def _canonical_generation_ref_scope_v1(repo):
+    if os.name != 'posix':
+        yield
+        return
+    selected = (_GENERATION_REF_ISSUER_V1, globals(), Path(repo).absolute(),
+                _CUSTODY._GIT_SCOPE.get(), threading.get_ident())
+    token = _GENERATION_REF_SCOPE_V1.set(selected)
+    try:
+        _checked_generation_ref_scope_v1(repo, selected)
+        yield
+    finally:
+        try:
+            _checked_generation_ref_scope_v1(repo, selected)
+        finally:
+            _GENERATION_REF_SCOPE_V1.reset(token)
+
+
+def _generation_refs_v1(repo, names, selected):
+    """Group only the existing two POSIX Git observations; no retained result."""
+    _checked_generation_ref_scope_v1(repo, selected)
+    try:
+        if (type(names) is not list
+                or any(not isinstance(name, str)
+                       or re.fullmatch(r'refs/implementaudit/[A-Za-z0-9/._-]+', name) is None
+                       for name in names) or len(names) != len(set(names))):
+            raise RotationError('invalid canonical ref population')
+        result, offset = {}, 0
+        while offset < len(names):
+            group, characters = [], 0
+            while offset < len(names) and len(group) < 64:
+                name = names[offset]
+                if group and characters + len(name) > 12000:
+                    break
+                group.append(name)
+                characters += len(name) + 1
+                offset += 1
+            # Preserve the original separate availability and OID readbacks.
+            rc, _ = git_optional(repo, 'show-ref', '--verify', '--quiet', '--', *group)
+            if rc:
+                # Diagnose a stable fault with the unchanged single-ref owner.
+                # A transiently restored population still cannot turn a failed
+                # first observation into success or return a partial census.
+                for name in group:
+                    _ref(repo, name)
+                raise RotationError('ref unavailable or malformed: canonical population changed')
+            raw = git(repo, 'show-ref', '--verify', '--', *group)
+            if not raw.endswith(b'\n') or b'\r' in raw:
+                raise RotationError('canonical ref population readback is incomplete')
+            found = {}
+            for row in raw.split(b'\n')[:-1]:
+                match = re.fullmatch(rb'([0-9a-f]{40}) (refs/implementaudit/[A-Za-z0-9/._-]+)', row)
+                if match is None:
+                    raise RotationError('canonical ref population readback is malformed')
+                name = match[2].decode('ascii')
+                if name not in group or name in found:
+                    raise RotationError('canonical ref population readback is foreign or duplicated')
+                found[name] = match[1].decode('ascii')
+            if set(found) != set(group):
+                raise RotationError('canonical ref population readback is incomplete')
+            result.update((name, found[name]) for name in group)
+        return result
+    finally:
+        _checked_generation_ref_scope_v1(repo, selected)
+
+
 def _refs(repo: Path, refs) -> dict:
     names = list(refs)
+    selected = _GENERATION_REF_SCOPE_V1.get()
+    if selected is not None:
+        _checked_generation_ref_scope_v1(repo, selected)
     try:
         observed = _CUSTODY.current_refs(repo, names)
     except OSError as exc:
         raise RotationError(str(exc)) from exc
     if observed is NotImplemented:
+        if selected is not None:
+            return _generation_refs_v1(repo, names, selected)
         return {name: _ref(repo, name) for name in names}
     if any(value is None for value in observed.values()):
         raise RotationError('required authority ref is absent')
@@ -1060,12 +1378,24 @@ def _store_blob(repo: Path, raw: bytes) -> str:
     return oid
 
 
-def _anchor_object(repo: Path, controller: str, raw: bytes) -> str:
-    oid = _store_blob(repo, raw)
+def _checked_archive_write(recheck, operation):
+    if recheck is None:
+        return operation()
+    recheck()
+    try:
+        result = operation()
+        recheck()
+        return result
+    except Exception as exc:
+        raise RotationError('archive effect uncertain, reconcile objects and refs before retry') from exc
+
+
+def _anchor_object(repo: Path, controller: str, raw: bytes, *, recheck=None) -> str:
+    oid = _checked_archive_write(recheck, lambda: _store_blob(repo, raw))
     ref = f'{ARCHIVE_PREFIX}/{controller}/objects/{oid}'
     old = _ref(repo, ref, absent=True)
     if old is None:
-        git(repo, 'update-ref', ref, oid, ZERO_OID)
+        _checked_archive_write(recheck, lambda: git(repo, 'update-ref', ref, oid, ZERO_OID))
     elif old != oid:
         raise RotationError('retained object anchor drifted')
     if _ref(repo, ref) != oid or _blob(repo, oid) != raw:
@@ -1074,17 +1404,73 @@ def _anchor_object(repo: Path, controller: str, raw: bytes) -> str:
 
 
 def _mkdir(path: Path, root: Path) -> None:
+    _check_owner_operation_v1()
     with _directory_handle(path, root, create=True) as (descriptor, verify):
         verify()
         if _WINDOWS is not None:
             descriptor.flush()
         else:
             os.fsync(descriptor)
+    _check_owner_operation_v1()
 
 
 def _write_verified(path: Path, raw: bytes, root: Path, mode: int = 0o444) -> None:
+    _check_owner_operation_v1()
     require_safe_directory_chain(path.parent, root)
     write_new_regular(path, raw, mode, custody_root=root)
+    _check_owner_operation_v1()
+
+
+def _preparation_names_v1(path: Path, root: Path, allowed: set) -> set:
+    if not os.path.lexists(path):
+        return set()
+    with _directory_handle(path, root) as (descriptor, verify):
+        names = set(descriptor.names() if _WINDOWS is not None else os.listdir(descriptor))
+        if not names <= allowed:
+            raise RotationError('preparation contains foreign or finalized outputs')
+        verify()
+        return names
+
+
+def _exact_preparation_file_v1(path: Path, raw: bytes, root: Path) -> tuple:
+    landed, info = read_regular(path, root, 'retained preparation ' + path.name, require_owner_write=False)
+    if landed != raw or stat.S_IMODE(info.st_mode) != effective_mode(0o444):
+        raise RotationError('retained preparation bytes or mode differ: ' + path.name)
+    return _file_identity(info, path.name)
+
+
+def _write_preparation_draft_v1(run_root: Path, generation: str, expected: dict,
+                                *, native_resume: bool, preservation_kind: str,
+                                retained_archive: bool, recheck=None, complete_read=False) -> None:
+    generation_root = run_root / 'state-generations' / generation
+    allowed = {'draft'} | ({preservation_kind + '-owner-map.json'} if native_resume else set())
+    _preparation_names_v1(generation_root, run_root, allowed)
+    draft_dir = generation_root / 'draft'
+    names = _preparation_names_v1(draft_dir, run_root, set(expected))
+    if names and not retained_archive:
+        raise RotationError('unanchored preparation draft cannot be adopted')
+    if complete_read and names != set(expected):
+        raise RotationError('completed preparation changed before owner read')
+    if names == set(expected) and not native_resume and not complete_read:
+        raise _CompletePreparationV1('preparation generation was already used')
+    held = {name: _exact_preparation_file_v1(draft_dir / name, expected[name], run_root) for name in names}
+    # Hold the same non-following ancestry throughout completion. Only absent
+    # members are created; existing bytes, modes and identities never change.
+    with _directory_handle(draft_dir, run_root, create=not complete_read) as (descriptor, verify):
+        actual = set(descriptor.names() if _WINDOWS is not None else os.listdir(descriptor))
+        if actual != names:
+            raise RotationError('partial preparation changed before completion')
+        for name, data in expected.items():
+            if name not in names:
+                _checked_archive_write(recheck, lambda: _write_verified(draft_dir / name, data, run_root))
+        for name, data in expected.items():
+            observed = _exact_preparation_file_v1(draft_dir / name, data, run_root)
+            if name in held and observed != held[name]:
+                raise RotationError('retained preparation physical identity changed')
+        actual = set(descriptor.names() if _WINDOWS is not None else os.listdir(descriptor))
+        if actual != set(expected):
+            raise RotationError('completed preparation population changed')
+        verify()
 
 
 def _source_path(repo: Path, run_root: Path, raw: str, role: str) -> Path:
@@ -1101,15 +1487,37 @@ def _source_path(repo: Path, run_root: Path, raw: str, role: str) -> Path:
     return path
 
 
+def _preliminary_pair_v1(state: bytes, roadmap: bytes) -> dict:
+    try:
+        return _hot_projection_module._v2_wire_pair(
+            state, roadmap, _hot_projection_module.PROTECTED_EXPANSION_LIMIT)[1]
+    except ValueError as exc:
+        raise RotationError(str(exc)) from exc
+
+
+def _preliminary_bodies_v1(state: bytes, roadmap: bytes) -> dict:
+    # Declarations are wire metadata. Do not expand rows before the actual
+    # owner-map and artifact byte population supplies the aggregate residual.
+    try:
+        bodies = {role: _hot_projection_module._v2_load_body(raw, role)
+                  for role, raw in (('STATE', state), ('ROADMAP', roadmap))}
+    except ValueError as exc:
+        raise RotationError(str(exc)) from exc
+    present = {'protected_row_encoding' in body for body in bodies.values()}
+    if len(present) != 1:
+        raise RotationError('MIXED_PROTECTED_ROW_ENCODING')
+    if present == {True} and bodies['STATE']['protected_row_encoding'] != bodies['ROADMAP']['protected_row_encoding']:
+        raise RotationError('MIXED_PROTECTED_ROW_ENCODING')
+    if present == {True} and len({body['schema_version'] for body in bodies.values()}) != 1:
+        raise RotationError('mixed canonical-pair v2/v3 bodies refused')
+    return bodies
+
+
 def _preliminary_artifacts(state: bytes, roadmap: bytes) -> list[dict]:
+    bodies = _preliminary_bodies_v1(state, roadmap)
     rows = []
-    for raw in (state, roadmap):
-        try:
-            body = raw.split(b'```json\n')[1].split(b'\n```')[0]
-            parsed = _json(body, 'canonical pair body')
-            refs = parsed['artifact_refs']
-        except (IndexError, KeyError, TypeError) as exc:
-            raise RotationError('unsupported canonical pair grammar; owner migration required') from exc
+    for role in ('STATE', 'ROADMAP'):
+        refs = bodies[role]['artifact_refs']
         if type(refs) is not list:
             raise RotationError('invalid source artifact declaration')
         rows.extend(refs)
@@ -1151,10 +1559,23 @@ def _artifacts(repo: Path, run_root: Path, declarations: list[dict],
     return loaded, entries
 
 
-def _parse(state: bytes, roadmap: bytes, owner_map: list, artifacts: dict) -> dict:
+def _protected_expansion_limit_v1(owner_raw: bytes, artifacts: dict) -> int:
+    """Residual of the unchanged aggregate bound, charged to actual held bytes."""
+    if type(owner_raw) is not bytes or type(artifacts) is not dict or any(
+            type(raw) is not bytes for raw in artifacts.values()):
+        raise RotationError('protected expansion requires exact owner-map and artifact bytes')
+    charged = len(owner_raw) + sum(map(len, artifacts.values()))
+    _check_memory_budget(charged)
+    return _hot_projection_module.PROTECTED_EXPANSION_LIMIT - charged
+
+
+def _parse(state: bytes, roadmap: bytes, owner_map: list, artifacts: dict, *,
+           expansion_limit: int | None = None) -> dict:
+    limit = _hot_projection_module.PROTECTED_EXPANSION_LIMIT if expansion_limit is None else expansion_limit
+    if type(limit) is not int or not 0 <= limit <= _hot_projection_module.PROTECTED_EXPANSION_LIMIT:
+        raise RotationError('PROTECTED_EXPANSION_BOUND: invalid remaining owner budget')
     try:
-        return _hot_projection_module.parse_canonical_pair_v2(
-            state, roadmap, owner_map=owner_map, artifacts=artifacts)
+        return _hot_projection_module._v2_parse(state, roadmap, owner_map, artifacts, limit)
     except ValueError as exc:
         raise RotationError(str(exc)) from exc
 
@@ -1225,31 +1646,142 @@ def _validate_predecessor_binding(preimage: dict, predecessor: dict) -> None:
         raise RotationError('admitted pointer object differs from exact source receipt')
 
 
+GROUP_REPRESENTATION = 'implementaudit.typed-archive-group.v1'
+ARCHIVE_PROFILES = ('pointer-v2', 'group-v1')
+SUCCESSOR_OUTPUT_PROFILES = ('pooled-pair-v1',)
+MAX_SUCCESSOR_PAIR_BYTES = 131072
+
+
+def _successor_output_record(profile: str | None) -> dict | None:
+    """One prospective output policy; absence retains the original per-role limits."""
+    if profile is None:
+        return None
+    if type(profile) is not str or profile not in SUCCESSOR_OUTPUT_PROFILES:
+        raise RotationError('unknown successor output profile')
+    return {'schema': 'implementaudit.successor-output-profile.v1',
+            'profile': profile, 'maximum_pair_bytes': MAX_SUCCESSOR_PAIR_BYTES}
+
+
+def _successor_output_profile(record: dict) -> str | None:
+    """Interpret the exact archived policy, never the caller's current default."""
+    if type(record) is not dict:
+        raise RotationError('successor output policy requires an exact record')
+    if 'successor_output_profile' not in record:
+        return None
+    value = record['successor_output_profile']
+    if (type(value) is not dict
+            or type(value.get('maximum_pair_bytes')) is not int
+            or value != _successor_output_record('pooled-pair-v1')):
+        raise RotationError('unknown or changed successor output profile')
+    return value['profile']
+
+
+def _successor_output_limits(profile: str | None) -> dict:
+    _successor_output_record(profile)
+    if profile is None:
+        return {'max_state_bytes': MAX_STATE_BYTES, 'max_roadmap_bytes': MAX_ROADMAP_BYTES}
+    return {'max_pair_bytes': MAX_SUCCESSOR_PAIR_BYTES}
+
+
+def _check_successor_output_bytes(profile: str | None, state: bytes, roadmap: bytes) -> None:
+    _successor_output_record(profile)
+    if type(state) is not bytes or type(roadmap) is not bytes:
+        raise RotationError('successor output requires exact byte components')
+    if profile is None:
+        if len(state) > MAX_STATE_BYTES or len(roadmap) > MAX_ROADMAP_BYTES:
+            raise RotationError('historical successor exceeds per-role byte limits')
+    elif len(state) + len(roadmap) > MAX_SUCCESSOR_PAIR_BYTES:
+        raise RotationError('pooled successor pair exceeds 131072-byte output budget')
+
+
+def _archive_profile(manifest: dict) -> str:
+    """The archive itself declares its hot representation; absent means incumbent v2."""
+    if 'hot_archive_representation' not in manifest:
+        return 'pointer-v2'
+    value = manifest['hot_archive_representation']
+    if value != GROUP_REPRESENTATION:
+        raise RotationError('unknown hot archive representation')
+    return 'group-v1'
+
+
+def _select_archive_profile(preimage: dict, requested: str | None) -> str:
+    """Choose the representation from the predecessor pair before any effect.
+
+    A grouped (canonical-pair.v3) predecessor admits only group-v1: v3 never
+    returns to v2. A v2 predecessor keeps the incumbent pointer-v2 unless the
+    caller explicitly selects group-v1.
+    """
+    bodies = preimage['bodies']
+    grouped = bodies['STATE']['schema_version'] == _hot_projection_module._V3_BODY_SCHEMA
+    present = {'protected_row_encoding' in bodies[role] for role in ('STATE', 'ROADMAP')}
+    compact = present != {False}
+    profiles = tuple(bodies[role].get('protected_row_encoding') for role in ('STATE', 'ROADMAP'))
+    if compact and (present != {True} or profiles[0] not in ('columns-v1', 'columns-v2')
+                    or profiles[0] != profiles[1]):
+        raise RotationError('MIXED_PROTECTED_ROW_ENCODING: source row profile is not one complete pair')
+    selected = requested if requested is not None else 'group-v1' if grouped or compact else 'pointer-v2'
+    if selected not in ARCHIVE_PROFILES:
+        raise RotationError('unknown hot archive representation')
+    if grouped and selected != 'group-v1':
+        raise RotationError('grouped predecessor cannot be prepared as v2 pointers')
+    if compact and selected != 'group-v1':
+        raise RotationError('compact predecessor requires group-v1 archives')
+    return selected
+
+
 def _derive(preimage: dict, transition: dict | None, pointers: list,
-            limits: tuple[int, int] = (MAX_STATE_BYTES, MAX_ROADMAP_BYTES)) -> dict:
+            limits: tuple[int, int] = (MAX_STATE_BYTES, MAX_ROADMAP_BYTES), profile: str = 'pointer-v2', *,
+            expansion_limit: int | None = None, successor_output_profile: str | None = None) -> dict:
+    _successor_output_record(successor_output_profile)
+    if successor_output_profile is not None:
+        if limits != (MAX_STATE_BYTES, MAX_ROADMAP_BYTES):
+            raise RotationError('pooled successor policy cannot be combined with caller byte limits')
+        # A component may use the pair budget. Only the aggregate below admits it.
+        limits = (MAX_SUCCESSOR_PAIR_BYTES, MAX_SUCCESSOR_PAIR_BYTES)
+    limit = _hot_projection_module.PROTECTED_EXPANSION_LIMIT if expansion_limit is None else expansion_limit
+    if type(limit) is not int or not 0 <= limit <= _hot_projection_module.PROTECTED_EXPANSION_LIMIT:
+        raise RotationError('PROTECTED_EXPANSION_BOUND: invalid remaining owner budget')
     try:
-        result = _hot_projection_module.derive_hot_pair_v2(
-            preimage, transition=transition, archive_pointers=pointers,
-            max_state_bytes=limits[0], max_roadmap_bytes=limits[1])
-        _hot_projection_module.verify_projection_equivalence_v2(preimage, result)
+        checked = _hot_projection_module._v2_revalidate(preimage, limit)
+        result = _hot_projection_module._v2_derive(checked, transition, pointers, limits[0], limits[1], profile)
+        del checked
+        _hot_projection_module._v2_verify(preimage, result, limit)
     except ValueError as exc:
         raise RotationError(str(exc)) from exc
+    if successor_output_profile is not None:
+        _check_successor_output_bytes(successor_output_profile, result['state_bytes'], result['roadmap_bytes'])
     return result
 
 
-def _archive_entries(repo: Path, controller: str, records: list[tuple[dict, bytes]]) -> list:
+def _archive_entry_descriptors_v1(records: list[tuple[dict, bytes]]) -> list:
     entries = []
     for metadata, raw in records:
         item = dict(metadata)
-        item['blob_oid'] = _anchor_object(repo, controller, raw)
+        item['blob_oid'] = hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
         if item['sha256'] != sha256(raw) or item['byte_length'] != len(raw):
             raise RotationError('archive input identity drift')
         entries.append(item)
     return entries
 
 
+def _archive_entries(repo: Path, controller: str, records: list[tuple[dict, bytes]], *, recheck=None) -> list:
+    entries = _archive_entry_descriptors_v1(records)
+    for item, (_, raw) in zip(entries, records):
+        if _anchor_object(repo, controller, raw, recheck=recheck) != item['blob_oid']:
+            raise RotationError('archive object differs from the complete proposed input')
+    return entries
+
+
 def _verify_archive_one(repo: Path, controller: str, archive_ref: str,
-                        expected_sha256: str) -> tuple[dict, dict, str]:
+                        expected_sha256: str, *, _draft_out: dict | None = None,
+                        _expansion_out: list | None = None) -> tuple[dict, dict, str]:
+    # Only the enclosing complete-generation read creates this empty output.
+    # It cannot supply a count, draft, or authority from an earlier invocation.
+    if _draft_out is not None and (type(_draft_out) is not dict or _draft_out):
+        raise RotationError('archive draft output must be a fresh empty dictionary')
+    if _expansion_out is not None and (type(_expansion_out) is not list or _expansion_out):
+        raise RotationError('archive expansion output must be a fresh empty list')
+    same_read_draft = None
     generation = archive_ref.rsplit('/', 1)[-1]
     if archive_ref != _identity(controller, generation):
         raise RotationError('archive ref is not a contained canonical archive')
@@ -1268,6 +1800,9 @@ def _verify_archive_one(repo: Path, controller: str, archive_ref: str,
                          'retention', 'authority_ceiling', 'calibration'} | ({'preparation_kind'} if native else set())
                          | ({'correction_record_oid'} if correction else set())
                          | ({'native_input'} if full_or else set())
+                         | ({'hot_archive_representation'} if 'hot_archive_representation' in manifest else set())
+                         | ({'successor_output_profile'} if 'successor_output_profile' in manifest else set())
+                         | (_PREPARATION_RUNTIME_FIELDS_V1 & set(manifest))
             or manifest['schema'] != ARCHIVE_SCHEMA
             or manifest['controller'] != controller
             or manifest['preparation_generation_id'] != generation
@@ -1278,6 +1813,9 @@ def _verify_archive_one(repo: Path, controller: str, archive_ref: str,
             or manifest['authority_ceiling'] != 'ARCHIVED_ONLY_HISTORY'):
         raise RotationError('archive schema, owner or authority mismatch')
     _validate_predecessor_schema(manifest['predecessor'])
+    profile = _archive_profile(manifest)
+    output_profile = _successor_output_profile(manifest)
+    _retained_preparation_runtime_v1(manifest)
     if native and manifest['predecessor']['receipt_schema'] != 'implementaudit.continuity-receipt.v3':
         raise RotationError('native resume archive requires a migrated predecessor')
     _check_calibration(manifest['calibration'])
@@ -1327,12 +1865,38 @@ def _verify_archive_one(repo: Path, controller: str, archive_ref: str,
                 raise RotationError('native resume owner map is not the exact immutable derived input')
         else:
             safe_relative(row['source_path'], SOURCE_EXCLUSIONS)
-    preimage = _archive_preimage(repo, manifest)
+    preimage, expansion_limit = _archive_preimage_with_budget_v1(repo, manifest)
     _validate_predecessor_binding(preimage, manifest['predecessor'])
+    _select_archive_profile(preimage, profile)
     if full_or:
         source_bytes = len(preimage['state_bytes']) + len(preimage['roadmap_bytes'])
-        source_tokens = sum(count_rotation_tokens_v1(_blob(repo, TOKENIZER_OID),
-                            (preimage['state_bytes'], preimage['roadmap_bytes'])))
+        if _draft_out is None:
+            source_tokens = sum(count_rotation_tokens_v1(_blob(repo, TOKENIZER_OID),
+                                (preimage['state_bytes'], preimage['roadmap_bytes'])))
+        else:
+            # The same exact draft/equivalence operation formerly performed by
+            # _checked_prepared. Count its two components with this preimage in
+            # one real tokenizer invocation, then discard the projection tree.
+            pointers = _pointers(preimage, archive_ref, oid, expected_sha256, generation)
+            draft = _derive(preimage, None, pointers, profile=profile, expansion_limit=expansion_limit,
+                              successor_output_profile=output_profile)
+            state, roadmap = draft['state_bytes'], draft['roadmap_bytes']
+            counts = count_rotation_tokens_v1(_blob(repo, TOKENIZER_OID),
+                        (preimage['state_bytes'], preimage['roadmap_bytes'], state, roadmap))
+            same_read_draft = {
+                'archive_ref': archive_ref, 'archive_manifest_oid': oid,
+                'archive_manifest_sha256': expected_sha256,
+                'preparation_generation_id': generation, 'profile': profile,
+                'source_state_sha256': sha256(preimage['state_bytes']),
+                'source_roadmap_sha256': sha256(preimage['roadmap_bytes']),
+                'pointers_sha256': sha256(canonical_bytes(pointers)),
+                'state_bytes': state, 'roadmap_bytes': roadmap,
+                'state_sha256': sha256(state), 'roadmap_sha256': sha256(roadmap),
+                'counts': tuple(counts),
+            }
+            source_tokens = sum(counts[:2])
+            del draft, pointers
+            _check_memory_budget()
         _check_native_input_record(manifest['native_input'], manifest['predecessor'],
                                    source_bytes, source_tokens, manifest['calibration'])
     identity = preimage['payload']['STATE']['identity']['value']
@@ -1360,6 +1924,10 @@ def _verify_archive_one(repo: Path, controller: str, archive_ref: str,
             safe_relative(row['source_path'], SOURCE_EXCLUSIONS)
     if _ref(repo, archive_ref) != oid:
         raise RotationError('archive ref changed during verification')
+    if same_read_draft is not None:
+        _draft_out.update(same_read_draft)
+    if _expansion_out is not None:
+        _expansion_out.append(expansion_limit)
     return manifest, preimage, oid
 
 
@@ -1372,8 +1940,12 @@ def _verify_retained_archives(repo: Path, preimage: dict) -> dict[str, str]:
     verified, guards, metadata_bytes = {}, {}, 0
     while pending:
         pointer, source_generation = pending.pop()
+        grouped = _hot_projection_module._v3_is_group(pointer)
         try:
-            _hot_projection_module._v2_archive_pointer(pointer, controller)
+            if grouped:
+                _hot_projection_module._v3_archive_group(pointer, controller)
+            else:
+                _hot_projection_module._v2_archive_pointer(pointer, controller)
         except ValueError as exc:
             raise RotationError(str(exc)) from exc
         if pointer['preparation_generation_id'] > source_generation:
@@ -1385,8 +1957,11 @@ def _verify_retained_archives(repo: Path, preimage: dict) -> dict[str, str]:
             if (oid != binding[0] or manifest['claim_id'] != identity['claim_id']
                     or manifest['run_root_identity'] != identity['run_root_identity']):
                 raise RotationError('retained archive belongs to another exact source lineage')
-            members = {canonical_bytes(row) for row in _pointers(source, ref, oid, binding[1], manifest['preparation_generation_id'])}
-            verified[ref] = (binding, members)
+            expanded = _pointers(source, ref, oid, binding[1], manifest['preparation_generation_id'])
+            members = {canonical_bytes(row) for row in expanded}
+            group_bytes = (canonical_bytes(_declared_group(source, expanded, ref, oid, binding[1], manifest))
+                           if _archive_profile(manifest) == 'group-v1' else None)
+            verified[ref] = (binding, members, group_bytes)
             guards[ref] = oid
             guards.update({f'{ARCHIVE_PREFIX}/{controller}/objects/{entry["blob_oid"]}': entry['blob_oid']
                            for entry in manifest['entries']})
@@ -1396,8 +1971,13 @@ def _verify_retained_archives(repo: Path, preimage: dict) -> dict[str, str]:
             _check_memory_budget(metadata_bytes)
             pending.extend((row, source['current_continuity']['projection_generation_id'])
                            for row in source['protected_manifest']['ARCHIVED_ONLY_HISTORY'])
-        expected_binding, members = verified[ref]
-        if expected_binding != binding or canonical_bytes(pointer) not in members:
+        expected_binding, members, group_bytes = verified[ref]
+        if expected_binding != binding:
+            raise RotationError('retained pointer is not an exact archived population member')
+        if grouped:
+            if canonical_bytes(pointer) != group_bytes:
+                raise RotationError('archive group is not the exact declared representation of its archive')
+        elif group_bytes is not None or canonical_bytes(pointer) not in members:
             raise RotationError('retained pointer is not an exact archived population member')
     if _refs(repo, guards) != guards:
         raise RotationError('retained archive changed during genealogy verification')
@@ -1415,12 +1995,17 @@ def verify_canonical_archive(repo: Path, controller: str, archive_ref: str,
     return manifest
 
 
-@_scoped_git
-def archive_retention_guards(repo: Path, controller: str, archive_ref: str,
-                             expected_sha256: str) -> dict[str, str]:
-    """Return exact retained ref guards for the sole publisher's CAS transaction."""
+def _archive_retention_evidence_v1(repo: Path, controller: str, archive_ref: str,
+                                  expected_sha256: str, *,
+                                  _draft_out: dict | None = None,
+                                  _expansion_out: list | None = None) -> tuple[dict, dict, str, dict]:
+    """One complete archive observation; no evidence survives another readback."""
     repo = require_repo(str(repo))
-    manifest, preimage, oid = _verify_archive_one(repo, controller, archive_ref, expected_sha256)
+    if _expansion_out is not None and (type(_expansion_out) is not list or _expansion_out):
+        raise RotationError('retention expansion output must be a fresh empty list')
+    budget = []
+    manifest, preimage, oid = _verify_archive_one(repo, controller, archive_ref, expected_sha256,
+                                                _draft_out=_draft_out, _expansion_out=budget)
     guards = _verify_retained_archives(repo, preimage)
     guards[archive_ref] = oid
     guards.update({f'{ARCHIVE_PREFIX}/{controller}/objects/{entry["blob_oid"]}': entry['blob_oid']
@@ -1429,10 +2014,31 @@ def archive_retention_guards(repo: Path, controller: str, archive_ref: str,
     guards.update(_correction_guard(repo, controller, manifest))
     if _refs(repo, guards) != guards:
         raise RotationError('retention guard changed before publication handoff')
-    return dict(sorted(guards.items()))
+    if _expansion_out is not None:
+        _expansion_out.extend(budget)
+    return manifest, preimage, oid, dict(sorted(guards.items()))
+
+
+@_scoped_git
+def archive_retention_guards(repo: Path, controller: str, archive_ref: str,
+                             expected_sha256: str) -> dict[str, str]:
+    """Return exact retained ref guards for the sole publisher's CAS transaction."""
+    return _archive_retention_evidence_v1(repo, controller, archive_ref, expected_sha256)[3]
+
+
+@_scoped_git
+def read_archive_retention_for_publication_v1(repo: Path, controller: str, archive_ref: str,
+                                             expected_sha256: str) -> dict[str, str]:
+    """One complete retention read for a fixed publisher; no cross-call result."""
+    with _canonical_generation_ref_scope_v1(repo):
+        return _archive_retention_evidence_v1(repo, controller, archive_ref, expected_sha256)[3]
 
 
 def _archive_preimage(repo: Path, manifest: dict) -> dict:
+    return _archive_preimage_with_budget_v1(repo, manifest)[0]
+
+
+def _archive_preimage_with_budget_v1(repo: Path, manifest: dict) -> tuple[dict, int]:
     _check_memory_budget(sum(entry['byte_length'] for entry in manifest['entries']))
     found, artifacts = {}, {}
     for entry in manifest['entries']:
@@ -1444,7 +2050,10 @@ def _archive_preimage(repo: Path, manifest: dict) -> dict:
     owner = _json(found['OWNER_MAP'], 'archived owner map')
     if type(owner) is not dict or set(owner) != {'schema', 'owner_map'} or owner['schema'] != 'implementaudit.rotation-owner-map.v2':
         raise RotationError('archived owner map schema mismatch')
-    return _parse(found['STATE_PREIMAGE'], found['ROADMAP_PREIMAGE'], owner['owner_map'], artifacts)
+    limit = _protected_expansion_limit_v1(found['OWNER_MAP'], artifacts)
+    preimage = _parse(found['STATE_PREIMAGE'], found['ROADMAP_PREIMAGE'], owner['owner_map'], artifacts,
+                      expansion_limit=limit)
+    return preimage, limit
 
 
 def _pointers(preimage: dict, archive_ref: str, archive_oid: str, archive_sha: str,
@@ -1459,15 +2068,53 @@ def _pointers(preimage: dict, archive_ref: str, archive_oid: str, archive_sha: s
                  authority='ARCHIVED_ONLY_HISTORY') for entry in preimage['archive_population']]
 
 
+def _declared_group(source: dict, expanded: list, archive_ref: str, archive_oid: str,
+                    archive_sha: str, manifest: dict) -> dict:
+    """The only group a verified flagged archive admits; Expand must equal its pointers."""
+    group = {'schema_version': GROUP_REPRESENTATION, 'authority': 'ARCHIVED_ONLY_HISTORY',
+             'archive_ref': archive_ref, 'archive_manifest_oid': archive_oid,
+             'archive_manifest_sha256': archive_sha,
+             'preparation_generation_id': manifest['preparation_generation_id'],
+             'population': _hot_projection_module._V3_GROUP_POPULATION, 'record_count': len(expanded)}
+    try:
+        rows = _hot_projection_module._expand_archive_group_v1(group, source)
+    except ValueError as exc:
+        raise RotationError(str(exc)) from exc
+    if rows != expanded:
+        raise RotationError('archive group expansion differs from the verified archive population')
+    return group
+
+
 @_scoped_git
 def prepare_canonical_draft(repo: Path, run_root: Path, controller: str,
                             generation: str, owner_map_path: Path,
                             predecessor: dict, calibration: dict, *, tokenizer_bytes: bytes | None = None,
-                            native_observation=None) -> dict:
-    """Called only after claim-run admission; creates no currentness authority."""
+                            native_observation=None, profile: str | None = None,
+                            successor_output_profile: str | None = None, _before_archive=None,
+                            _owner_operation_v1=None) -> dict:
+    """Called only after claim-run admission; creates no currentness authority.
+
+    profile None follows the predecessor: grouped stays grouped, v2 stays v2.
+    A prospective pooled output budget requires its separate explicit selector.
+    """
     return _prepare_canonical_draft(repo, run_root, controller, generation, owner_map_path,
                                     predecessor, calibration, native_resume=False, tokenizer_bytes=tokenizer_bytes,
-                                    native_observation=native_observation)
+                                    native_observation=native_observation, profile=profile,
+                                    successor_output_profile=successor_output_profile, _before_archive=_before_archive,
+                                    _owner_operation_v1=_owner_operation_v1)
+
+
+@_scoped_git
+def _read_complete_preparation_v1(repo: Path, run_root: Path, controller: str,
+                                   generation: str, owner_map_path: Path, predecessor: dict,
+                                   calibration: dict, **options) -> dict:
+    """Re-derive exact complete inert bytes; caller still owns every admission/CAS.
+
+    Only the actual claim owner uses this after excluding a conflicting epoch.
+    This reader cannot create missing outputs, send work, or grant currentness.
+    """
+    return _prepare_canonical_draft(repo, run_root, controller, generation, owner_map_path,
+        predecessor, calibration, native_resume=False, _complete_read=True, **options)
 
 
 @_scoped_git
@@ -1553,27 +2200,51 @@ def _prepare_preserved_preimage_draft(repo: Path, run_root: Path, controller: st
             row['source_sha256'] = sha256(source[row['source_id']])
         elif row['source_id'] == receipt_id:
             row['source_sha256'] = row['value_sha256'] = sha256(artifacts[receipt_id])
-    preimage = _parse(source['STATE'], source['ROADMAP'], rows, artifacts)
+    owner_raw = canonical_bytes({'schema': 'implementaudit.rotation-owner-map.v2', 'owner_map': rows})
+    expansion_limit = _protected_expansion_limit_v1(owner_raw, artifacts)
+    preimage = _parse(source['STATE'], source['ROADMAP'], rows, artifacts, expansion_limit=expansion_limit)
     _validate_predecessor_binding(preimage, predecessor)
     if preimage['payload'] != protected['payload']:
         raise RotationError('native resume changed a protected source value or owner')
     _verify_retained_archives(repo, preimage)
+    # Representation follows the preserved predecessor; decided before any effect.
+    profile = _select_archive_profile(preimage, None)
+    output_profile = _successor_output_profile(resolved['archive_manifest'])
     check_guards()
     owner_map_path = run_root / 'state-generations' / generation / (preservation_kind + '-owner-map.json')
-    owner_raw = canonical_bytes({'schema': 'implementaudit.rotation-owner-map.v2', 'owner_map': rows})
     _check_memory_budget(sum(map(len, source.values())) + len(owner_raw) + sum(map(len, artifacts.values())))
     archive_oid = _ref(repo, archive_ref, absent=True)
+    names = _preparation_names_v1(owner_map_path.parent, run_root, {'draft', owner_map_path.name})
+    draft_names = _preparation_names_v1(owner_map_path.parent / 'draft', run_root,
+                        {'STATE.md', 'ROADMAP.md', 'protected-state.json', 'draft-manifest.json'})
     if archive_oid is not None:
-        prepared = _read_native_preparation(repo, run_root, controller, generation, predecessor,
-                                            source, owner_raw, archive_oid,
-                                            preservation_kind=preservation_kind, correction_record_oid=correction_oid)
+        retained = _json(_blob(repo, archive_oid), 'native archive manifest')
+        if (type(retained) is not dict or _archive_profile(retained) != profile
+                or _successor_output_profile(retained) != output_profile):
+            raise RotationError('retained native preparation differs from the predecessor-selected representation')
+        _exact_preparation_file_v1(owner_map_path, owner_raw, run_root)
+        if len(draft_names) == 4:
+            # Completed historical preparation keeps its original interpretation.
+            prepared = _read_native_preparation(repo, run_root, controller, generation, predecessor,
+                                                source, owner_raw, archive_oid,
+                                                preservation_kind=preservation_kind, correction_record_oid=correction_oid)
+        else:
+            prepared = None
     else:
+        if 'draft' in names:
+            raise RotationError('unanchored native preparation draft cannot be adopted')
         _mkdir(owner_map_path.parent, run_root)
-        _write_verified(owner_map_path, owner_raw, run_root)
+        if owner_map_path.name in names:
+            _exact_preparation_file_v1(owner_map_path, owner_raw, run_root)
+        else:
+            _write_verified(owner_map_path, owner_raw, run_root)
+        prepared = None
+    if prepared is None:
         prepared = _prepare_canonical_draft(repo, run_root, controller, generation, owner_map_path,
                                             predecessor, preparation_policy, native_resume=True,
                                             started=started, preservation_kind=preservation_kind,
-                                            correction_record_oid=correction_oid)
+                                            correction_record_oid=correction_oid, profile=profile,
+                                            successor_output_profile=output_profile)
     check_guards()
     _check_memory_budget()
     if (time.monotonic() - started) * 1000 > preparation_policy['maximum_runtime_ms']:
@@ -1619,6 +2290,8 @@ def _read_native_preparation(repo: Path, run_root: Path, controller: str,
              for name in ('STATE.md', 'ROADMAP.md')]
     archive_ref = _identity(controller, generation)
     live_bytes = sum(map(len, source.values()))
+    retained_manifest = _json(_blob(repo, archive_oid), 'native archive manifest')
+    output_profile = _successor_output_profile(retained_manifest)
     prepared = {
         'schema': 'implementaudit.' + preservation_kind + '-prepared.v1', 'triggered': True,
         'controller': controller, 'generation_id': generation,
@@ -1630,18 +2303,23 @@ def _read_native_preparation(repo: Path, run_root: Path, controller: str,
         'exact_next_action': predecessor['exact_next_action'], 'predecessor': predecessor,
         # Retained bytes choose their own historical interpretation. Never
         # relabel an existing archive with today's platform/preparation policy.
-        'calibration': _json(_blob(repo, archive_oid), 'native archive manifest')['calibration'],
+        'calibration': retained_manifest['calibration'],
         'measurement': {'live_bytes_before': live_bytes, 'live_byte_reduction': live_bytes - sum(sizes),
                         'model_calls': 0, 'host_qualification': 'SEPARATE_NOT_INFERRED'},
         'authority_ceiling': 'NO_CURRENTNESS_AUTHORITY',
     }
     if correction_record_oid is not None:
         prepared['correction_record_oid'] = correction_record_oid
-    manifest, preimage, pointers = _checked_prepared(repo, run_root, prepared)
+    if output_profile is not None:
+        prepared['successor_output_profile'] = _successor_output_record(output_profile)
+    del retained_manifest
+    budget = []
+    manifest, preimage, pointers = _checked_prepared(repo, run_root, prepared, _expansion_out=budget)
     owner_entry = next(row for row in manifest['entries'] if row['role'] == 'OWNER_MAP')
     if _blob(repo, owner_entry['blob_oid']) != owner_raw:
         raise RotationError('native archive differs from the exact derived owner map')
-    _verify_projection_draft(run_root, preimage, pointers, prepared)
+    _verify_projection_draft(run_root, preimage, pointers, prepared, _archive_profile(manifest),
+                             expansion_limit=budget[0])
     return prepared
 
 
@@ -1650,8 +2328,11 @@ def _prepare_canonical_draft(repo: Path, run_root: Path, controller: str,
                              calibration: dict, *, native_resume: bool,
                              started: float | None = None, tokenizer_bytes: bytes | None = None,
                              preservation_kind='native-resume', correction_record_oid=None,
-                             native_observation=None) -> dict:
+                             native_observation=None, profile: str | None = None,
+                             successor_output_profile: str | None = None, _before_archive=None,
+                             _complete_read=False, _owner_operation_v1=None) -> dict:
     import time
+    runtime_metadata = _selected_preparation_runtime_v1(_owner_operation_v1)
     started = time.monotonic() if started is None else started
     repo = require_repo(str(repo))
     run_root = require_run_root(str(run_root), repo)
@@ -1676,6 +2357,9 @@ def _prepare_canonical_draft(repo: Path, run_root: Path, controller: str,
         raise RotationError('token admission cannot substitute for native resume or byte-only policy')
     if not full_or and native_observation is not None:
         raise RotationError('native input cannot substitute another preparation policy')
+    if profile is not None and profile not in ARCHIVE_PROFILES:
+        raise RotationError('unknown hot archive representation')
+    _successor_output_record(successor_output_profile)
     if (predecessor.get('controller') != controller
             or predecessor.get('run_root_identity') != run_root.relative_to(repo).as_posix()):
         raise RotationError('predecessor identity or frozen calibration contract mismatch')
@@ -1687,6 +2371,21 @@ def _prepare_canonical_draft(repo: Path, run_root: Path, controller: str,
         if len(raw) > MAX_SOURCE_BYTES or sha256(raw) != predecessor[role.lower() + '_sha256']:
             raise RotationError('current preimage size or hash mismatch')
         source[role], infos[role] = raw, info
+    # Keep the ordinary cheap no-trigger return, but a typed candidate cannot
+    # conceal a malformed or downgraded paired profile behind that return.
+    typed = False
+    for raw in source.values():
+        lines = raw.splitlines()
+        typed = typed or (any(line.strip().startswith(b'Canonical projection generation:') for line in lines[:6])
+            or (len(lines) >= 3 and lines[0] in (b'# IMPLEMENTAUDIT State', b'# IMPLEMENTAUDIT Roadmap')
+                and lines[2].startswith(b'Current epoch:')))
+    del lines
+    encoded = any(re.search(br'"protected_row_encoding"\s*:', raw) for raw in source.values())
+    if typed and (encoded or profile is not None):
+        bodies = (_preliminary_pair_v1(source['STATE'], source['ROADMAP']) if encoded
+                  else _preliminary_bodies_v1(source['STATE'], source['ROADMAP']))
+        _select_archive_profile({'bodies': bodies}, profile)
+        del bodies
     live_bytes = len(source['STATE']) + len(source['ROADMAP'])
     source_tokens = sum(count_rotation_tokens_v1(tokenizer_bytes, tuple(source.values()))) if tokens_selected else None
     native_input = None
@@ -1711,8 +2410,25 @@ def _prepare_canonical_draft(repo: Path, run_root: Path, controller: str,
                           context_health_bp=native_input['observation']['context_health_bp'])
         return result
     _check_memory_budget(live_bytes)
-    if _ref(repo, archive_ref, absent=True) is not None:
-        raise RotationError('preparation generation was already used')
+    retained_archive_oid = _ref(repo, archive_ref, absent=True)
+    generation_root = run_root / 'state-generations' / generation
+    allowed = {'draft'} | ({preservation_kind + '-owner-map.json'} if native_resume else set())
+    generation_names = _preparation_names_v1(generation_root, run_root, allowed)
+    draft_names = _preparation_names_v1(generation_root / 'draft', run_root,
+                    {'STATE.md', 'ROADMAP.md', 'protected-state.json', 'draft-manifest.json'})
+    if retained_archive_oid is None and 'draft' in generation_names:
+        raise RotationError('unanchored preparation draft cannot be adopted')
+    if _complete_read and (native_resume or retained_archive_oid is None or len(draft_names) != 4):
+        raise RotationError('owner preparation read requires one complete inert archive and draft')
+    if retained_archive_oid is not None and not native_resume and len(draft_names) == 4 and not _complete_read:
+        raise _CompletePreparationV1('preparation generation was already used')
+    if _complete_read:
+        # Complete inert bytes keep their original limit interpretation. This
+        # owner-only read cannot relabel, recreate, or replay the preparation.
+        retained = _canonical_json(_blob(repo, retained_archive_oid), 'retained archive manifest')
+        successor_output_profile = _successor_output_profile(retained)
+        runtime_metadata = _retained_preparation_runtime_v1(retained)
+        del retained
     owner_map_path = Path(owner_map_path)
     if not owner_map_path.is_absolute():
         owner_map_path = run_root / owner_map_path
@@ -1727,10 +2443,14 @@ def _prepare_canonical_draft(repo: Path, run_root: Path, controller: str,
     artifacts, artifact_entries = _artifacts(
         repo, run_root, _preliminary_artifacts(source['STATE'], source['ROADMAP']),
         source_bytes=live_bytes + len(owner_raw))
-    preimage = _parse(source['STATE'], source['ROADMAP'], owner['owner_map'], artifacts)
+    expansion_limit = _protected_expansion_limit_v1(owner_raw, artifacts)
+    preimage = _parse(source['STATE'], source['ROADMAP'], owner['owner_map'], artifacts,
+                      expansion_limit=expansion_limit)
     _check_memory_budget()
     _validate_predecessor_binding(preimage, predecessor)
     _verify_retained_archives(repo, preimage)
+    # B2: the representation is chosen from the predecessor pair before the first effect.
+    profile = _select_archive_profile(preimage, profile)
     token = predecessor['receipt_ref'] + '@' + predecessor['receipt_oid']
     if (preimage['current_receipt_ref_oid'] != token
             or _ref(repo, predecessor['receipt_ref']) != predecessor['receipt_oid']):
@@ -1751,8 +2471,20 @@ def _prepare_canonical_draft(repo: Path, run_root: Path, controller: str,
     records.extend((entry, artifacts[entry['artifact_id']]) for entry in artifact_entries)
     if full_or and _verify_live_native_lease(native_observation, predecessor, live_bytes, source_tokens) != native_input['observation']:
         raise RotationError('native input changed before archive preparation')
-    if tokens_selected and _anchor_object(repo, controller, tokenizer_bytes) != TOKENIZER_OID:
-        raise RotationError('tokenizer retention identity mismatch')
+    def recheck_archive():
+        if _verify_live_native_lease(native_observation, predecessor, live_bytes, source_tokens) != native_input['observation']:
+            raise RotationError('native observation changed before archive write')
+    check_write = recheck_archive if full_or and calibration == window_calibration_r2() else None
+    if _OWNER_OPERATION_SCOPE_V1.get() is not None:
+        native_check = check_write
+        def check_write():
+            _check_owner_operation_v1()
+            if native_check is not None:
+                native_check()
+    _check_owner_operation_v1()
+    if _before_archive is not None:
+        _before_archive()
+    _check_owner_operation_v1()
     bound_predecessor = dict(predecessor)
     for role in ('state', 'roadmap'):
         bound_predecessor[role + '_path'] = _source_path(repo, run_root, predecessor[role + '_path'], role.upper()).relative_to(repo).as_posix()
@@ -1760,7 +2492,7 @@ def _prepare_canonical_draft(repo: Path, run_root: Path, controller: str,
         'schema': ARCHIVE_SCHEMA, 'controller': controller,
         'claim_id': predecessor['claim_id'], 'run_root_identity': predecessor['run_root_identity'],
         'preparation_generation_id': generation, 'predecessor': bound_predecessor,
-        'entries': _archive_entries(repo, controller, records),
+        'entries': _archive_entry_descriptors_v1(records),
         'projection_schema': PROJECTION_SCHEMA, 'owner_map_schema': owner['schema'],
         'discovery': 'EXCLUDED_FROM_CURRENT_AND_RECURSIVE_POPULATIONS',
         'retention': 'NO_DELETE_WITHOUT_ACCEPTED_RETENTION_SUCCESSOR',
@@ -1773,37 +2505,53 @@ def _prepare_canonical_draft(repo: Path, run_root: Path, controller: str,
     if correction_record_oid is not None:
         manifest['correction_record_oid'] = correction_record_oid
         _correction_guard(repo, controller, manifest)
+    if profile == 'group-v1':
+        manifest['hot_archive_representation'] = GROUP_REPRESENTATION
+    if successor_output_profile is not None:
+        manifest['successor_output_profile'] = _successor_output_record(successor_output_profile)
+    manifest.update(runtime_metadata)
     archive_raw = canonical_bytes(manifest)
-    archive_oid = _store_blob(repo, archive_raw)
-    git(repo, 'update-ref', archive_ref, archive_oid, ZERO_OID)
+    if retained_archive_oid is None:
+        if tokens_selected and _anchor_object(repo, controller, tokenizer_bytes, recheck=check_write) != TOKENIZER_OID:
+            raise RotationError('tokenizer retention identity mismatch')
+        if _archive_entries(repo, controller, records, recheck=check_write) != manifest['entries']:
+            raise RotationError('archive preparation input changed')
+        archive_oid = _checked_archive_write(check_write, lambda: _store_blob(repo, archive_raw))
+        _checked_archive_write(check_write, lambda: git(repo, 'update-ref', archive_ref, archive_oid, ZERO_OID))
+    else:
+        archive_oid = retained_archive_oid
+        if _blob(repo, archive_oid) != archive_raw:
+            raise RotationError('retained preparation differs from exact source, profile or admission')
     verify_canonical_archive(repo, controller, archive_ref, sha256(archive_raw))
     pointers = _pointers(preimage, archive_ref, archive_oid, sha256(archive_raw), generation)
-    draft = _derive(preimage, None, pointers)
+    draft = _derive(preimage, None, pointers, profile=profile, expansion_limit=expansion_limit,
+                      successor_output_profile=successor_output_profile)
     _check_memory_budget()
-    reduction = live_bytes - len(draft['state_bytes']) - len(draft['roadmap_bytes'])
+    reduction =live_bytes - len(draft['state_bytes']) - len(draft['roadmap_bytes'])
     token_reduction = (source_tokens - sum(count_rotation_tokens_v1(tokenizer_bytes,
                        (draft['state_bytes'], draft['roadmap_bytes'])))) if tokens_selected else None
     if tokens_selected and not rotation_payoff_v1(reduction, token_reduction):
+        if retained_archive_oid is not None:
+            raise RotationError('preparation generation was already used; payoff-refused archive retained')
         raise RotationError('measured byte/token payoff is below the minimum; archive retained')
     if not native_resume and reduction < calibration['minimum_live_byte_reduction']:
+        if retained_archive_oid is not None:
+            raise RotationError('preparation generation was already used; payoff-refused archive retained')
         raise RotationError('measured live-state reduction is below frozen minimum; archive retained')
-    generation_root = run_root / 'state-generations' / generation
     draft_dir = generation_root / 'draft'
-    if os.path.lexists(draft_dir):
-        raise RotationError('draft already exists; overwrite refused')
-    _mkdir(draft_dir, run_root)
     draft_manifest = _draft_manifest(controller, generation, archive_ref, archive_oid, sha256(archive_raw), draft)
-    try:
-        for name, raw in [('STATE.md', draft['state_bytes']), ('ROADMAP.md', draft['roadmap_bytes']),
-                          ('protected-state.json', canonical_bytes(draft['protected_manifest'])),
-                          ('draft-manifest.json', canonical_bytes(draft_manifest))]:
-            _write_verified(draft_dir / name, raw, run_root)
-    except BaseException:
-        # No cleanup can discard exact preimage or an anchored archive.
-        raise
+    _write_preparation_draft_v1(run_root, generation,
+        {'STATE.md': draft['state_bytes'], 'ROADMAP.md': draft['roadmap_bytes'],
+         'protected-state.json': canonical_bytes(draft['protected_manifest']),
+         'draft-manifest.json': canonical_bytes(draft_manifest)},
+        native_resume=native_resume, preservation_kind=preservation_kind,
+        retained_archive=retained_archive_oid is not None, recheck=check_write, complete_read=_complete_read)
     elapsed_ms = int((time.monotonic() - started) * 1000)
     _check_memory_budget()
-    if elapsed_ms > calibration['maximum_runtime_ms']:
+    _check_owner_operation_v1()
+    # A retained record alone cannot select a larger runtime allowance. Only
+    # this explicitly forwarded live operation replaces the preparation gate.
+    if (not runtime_metadata or _OWNER_OPERATION_SCOPE_V1.get() is None) and elapsed_ms > calibration['maximum_runtime_ms']:
         raise RotationError('draft/archive runtime exceeds frozen bound; undiscoverable draft retained')
     measurement = {'live_bytes_before': live_bytes, 'live_byte_reduction': reduction,
                    'model_calls': 0, 'host_qualification': 'SEPARATE_NOT_INFERRED'}
@@ -1835,10 +2583,56 @@ def _prepare_canonical_draft(repo: Path, run_root: Path, controller: str,
         prepared['correction_record_oid'] = correction_record_oid
     if full_or:
         prepared['native_input'] = native_input
+    if successor_output_profile is not None:
+        prepared['successor_output_profile'] = _successor_output_record(successor_output_profile)
+    prepared.update(runtime_metadata)
+    _check_owner_operation_v1()
     return prepared
 
 
-def _checked_prepared(repo: Path, run_root: Path, prepared: dict) -> tuple[dict, dict, list]:
+def _checked_archive_draft_counts_v1(evidence: dict, manifest: dict, preimage: dict,
+                                     pointers: list, prepared: dict) -> tuple[dict, tuple]:
+    """Receive only this invocation's private root-archive output after owner checks."""
+    expected = {
+        'archive_ref': prepared['archive_ref'],
+        'archive_manifest_oid': prepared['archive_manifest_oid'],
+        'archive_manifest_sha256': sha256(canonical_bytes(manifest)),
+        'preparation_generation_id': prepared['generation_id'],
+        'profile': _archive_profile(manifest),
+        'source_state_sha256': sha256(preimage['state_bytes']),
+        'source_roadmap_sha256': sha256(preimage['roadmap_bytes']),
+        'pointers_sha256': sha256(canonical_bytes(pointers)),
+    }
+    fields = set(expected) | {'state_bytes', 'roadmap_bytes', 'state_sha256', 'roadmap_sha256', 'counts'}
+    if (type(evidence) is not dict or set(evidence) != fields
+            or any(type(evidence[key]) is not str or evidence[key] != value for key, value in expected.items())
+            or expected['archive_manifest_sha256'] != prepared['archive_manifest_sha256']
+            or expected['preparation_generation_id'] != manifest['preparation_generation_id']):
+        raise RotationError('same-read archive draft binding mismatch')
+    _check_successor_output_bytes(_successor_output_profile(manifest),
+                                  evidence['state_bytes'], evidence['roadmap_bytes'])
+    for role in ('state', 'roadmap'):
+        raw = evidence[role + '_bytes']
+        if (type(raw) is not bytes
+                or type(evidence[role + '_sha256']) is not str
+                or evidence[role + '_sha256'] != sha256(raw)):
+            raise RotationError('same-read archive draft component mismatch')
+    population = (preimage['state_bytes'], preimage['roadmap_bytes'],
+                  evidence['state_bytes'], evidence['roadmap_bytes'])
+    counts = evidence['counts']
+    if (type(counts) is not tuple or len(counts) != 4
+            or sum(map(len, population)) > MAX_SOURCE_BYTES
+            or any(type(value) is not int or not 0 <= value <= len(raw)
+                   for value, raw in zip(counts, population))):
+        raise RotationError('same-read archive draft count population mismatch')
+    return {'state_bytes': evidence['state_bytes'], 'roadmap_bytes': evidence['roadmap_bytes']}, counts
+
+
+def _checked_prepared(repo: Path, run_root: Path, prepared: dict, *,
+                      _retention_out: dict | None = None,
+                      _expansion_out: list | None = None) -> tuple[dict, dict, list]:
+    if _expansion_out is not None and (type(_expansion_out) is not list or _expansion_out):
+        raise RotationError('prepared expansion output must be a fresh empty list')
     fields = {'schema', 'triggered', 'controller', 'generation_id', 'archive_ref',
               'archive_manifest_oid', 'archive_manifest_sha256', 'draft_path', 'draft_manifest_sha256',
               'source_state_sha256', 'source_roadmap_sha256', 'exact_next_action', 'predecessor',
@@ -1849,23 +2643,44 @@ def _checked_prepared(repo: Path, run_root: Path, prepared: dict) -> tuple[dict,
         fields.add('correction_record_oid')
     if full_or:
         fields.add('native_input')
+    if type(prepared) is dict and 'successor_output_profile' in prepared:
+        fields.add('successor_output_profile')
+    if type(prepared) is dict:
+        fields.update(_PREPARATION_RUNTIME_FIELDS_V1 & set(prepared))
     if (type(prepared) is not dict or set(prepared) != fields
             or prepared.get('schema') not in {'implementaudit.canonical-prepared.v2', 'implementaudit.native-resume-prepared.v1',
                                              'implementaudit.c02-correction-prepared.v1'}
             or prepared.get('triggered') is not True
             or prepared.get('authority_ceiling') != 'NO_CURRENTNESS_AUTHORITY'):
         raise RotationError('invalid prepared descriptor')
+    output_profile = _successor_output_profile(prepared)
+    runtime_metadata = _retained_preparation_runtime_v1(prepared)
     controller, generation = prepared['controller'], prepared['generation_id']
     if (prepared['archive_ref'] != _identity(controller, generation)
             or prepared['draft_path'] != 'state-generations/' + generation + '/draft'):
         raise RotationError('prepared archive scope drift')
-    manifest = verify_canonical_archive(repo, controller, prepared['archive_ref'],
-                                        prepared['archive_manifest_sha256'])
+    if _retention_out is None:
+        manifest = verify_canonical_archive(repo, controller, prepared['archive_ref'],
+                                            prepared['archive_manifest_sha256'])
+    else:
+        if type(_retention_out) is not dict or _retention_out:
+            raise RotationError('generation retention output must be a fresh empty dictionary')
+        verified_draft = {}
+        budget = []
+        manifest, verified_preimage, verified_oid, verified_guards = _archive_retention_evidence_v1(
+            repo, controller, prepared['archive_ref'], prepared['archive_manifest_sha256'],
+            _draft_out=verified_draft, _expansion_out=budget)
+        if verified_oid != prepared['archive_manifest_oid']:
+            raise RotationError('prepared archive object drift')
     kind = {'implementaudit.native-resume-prepared.v1': 'native-resume',
             'implementaudit.c02-correction-prepared.v1': 'c02-correction'}.get(prepared['schema'])
     if kind != manifest.get('preparation_kind') or (correction
             and prepared['correction_record_oid'] != manifest.get('correction_record_oid')):
         raise RotationError('prepared operation differs from anchored archive kind')
+    if output_profile != _successor_output_profile(manifest):
+        raise RotationError('prepared successor output profile differs from anchored archive')
+    if canonical_bytes(runtime_metadata) != canonical_bytes(_retained_preparation_runtime_v1(manifest)):
+        raise RotationError('prepared runtime policy or operation differs from anchored archive')
     if full_or and prepared['native_input'] != manifest['native_input']:
         raise RotationError('prepared native input differs from retained historical input')
     if _ref(repo, prepared['archive_ref']) != prepared['archive_manifest_oid']:
@@ -1878,7 +2693,10 @@ def _checked_prepared(repo: Path, run_root: Path, prepared: dict) -> tuple[dict,
             or manifest['run_root_identity'] != run_root.relative_to(repo).as_posix()
             or prepared['calibration'] != manifest['calibration']):
         raise RotationError('prepared owner/predecessor/calibration drift')
-    preimage = _archive_preimage(repo, manifest)
+    if _retention_out is None:
+        preimage, expansion_limit = _archive_preimage_with_budget_v1(repo, manifest)
+    else:
+        preimage, expansion_limit = verified_preimage, budget[0]
     _validate_predecessor_binding(preimage, predecessor)
     if (sha256(preimage['state_bytes']) != prepared['source_state_sha256']
             or sha256(preimage['roadmap_bytes']) != prepared['source_roadmap_sha256']
@@ -1886,14 +2704,27 @@ def _checked_prepared(repo: Path, run_root: Path, prepared: dict) -> tuple[dict,
         raise RotationError('prepared source or continuation drift')
     pointers = _pointers(preimage, prepared['archive_ref'], prepared['archive_manifest_oid'],
                          prepared['archive_manifest_sha256'], generation)
-    draft = _derive(preimage, None, pointers)
-    live_bytes = len(preimage['state_bytes']) + len(preimage['roadmap_bytes'])
+    counts = None
+    if _retention_out is not None and full_or:
+        draft, counts = _checked_archive_draft_counts_v1(verified_draft, manifest, preimage, pointers, prepared)
+    else:
+        if _retention_out is not None and verified_draft:
+            raise RotationError('unexpected same-read archive draft output')
+        draft = _derive(preimage, None, pointers, profile=_archive_profile(manifest),
+                         expansion_limit=expansion_limit, successor_output_profile=output_profile)
+    live_bytes =len(preimage['state_bytes']) + len(preimage['roadmap_bytes'])
     measured = {'live_bytes_before': live_bytes,
                 'live_byte_reduction': live_bytes - len(draft['state_bytes']) - len(draft['roadmap_bytes']),
                 'model_calls': 0, 'host_qualification': 'SEPARATE_NOT_INFERRED'}
     if prepared['calibration'] in (token_calibration_contract_v1(), *_historical_or_calibrations_v1()):
-        counts = count_rotation_tokens_v1(_blob(repo, TOKENIZER_OID),
-                    (preimage['state_bytes'], preimage['roadmap_bytes'], draft['state_bytes'], draft['roadmap_bytes']))
+        encoding = _blob(repo, TOKENIZER_OID)
+        if counts is None:
+            counts = count_rotation_tokens_v1(encoding,
+                        (preimage['state_bytes'], preimage['roadmap_bytes'], draft['state_bytes'], draft['roadmap_bytes']))
+        elif (type(encoding) is not bytes or len(encoding) != 1681126 or sha256(encoding) != TOKENIZER_SHA256):
+            # Preserve the later fresh object read and exact admitted encoding
+            # check even though this invocation already counted all components.
+            raise RotationError('tokenizer encoding or bounded byte population mismatch')
         source_tokens, reduction = sum(counts[:2]), sum(counts[:2]) - sum(counts[2:])
         triggered = (rotation_trigger_v1(live_bytes, source_tokens,
                          prepared['native_input']['observation']['context_health_bp']) if full_or
@@ -1910,6 +2741,10 @@ def _checked_prepared(repo: Path, run_root: Path, prepared: dict) -> tuple[dict,
                             native_input_sha256=sha256(canonical_bytes(prepared['native_input'])))
     if canonical_bytes(prepared['measurement']) != canonical_bytes(measured):
         raise RotationError('prepared measurement is not the exact source-derived population')
+    if _retention_out is not None:
+        _retention_out.update(verified_guards)
+    if _expansion_out is not None:
+        _expansion_out.append(expansion_limit)
     return manifest, preimage, pointers
 
 
@@ -2027,11 +2862,13 @@ def _verify_failed_receipt(repo: Path, run_root: Path, prepared: dict, transitio
     read_canonical_generation(repo, run_root, failed_pointer)
 
 
-def _verify_projection_draft(run_root: Path, preimage: dict, pointers: list, prepared: dict) -> None:
+def _verify_projection_draft(run_root: Path, preimage: dict, pointers: list, prepared: dict,
+                             profile: str = 'pointer-v2', *, expansion_limit: int | None = None) -> None:
     draft_dir = run_root / safe_relative(prepared['draft_path'], {'.git', 'quarantine'})
     if draft_dir != run_root / 'state-generations' / prepared['generation_id'] / 'draft':
         raise RotationError('draft location drift')
-    draft = _derive(preimage, None, pointers)
+    draft = _derive(preimage, None, pointers, profile=profile, expansion_limit=expansion_limit,
+                      successor_output_profile=_successor_output_profile(prepared))
     manifest = _draft_manifest(prepared['controller'], prepared['generation_id'], prepared['archive_ref'],
                                prepared['archive_manifest_oid'], prepared['archive_manifest_sha256'], draft)
     manifest_raw = canonical_bytes(manifest)
@@ -2051,15 +2888,18 @@ def finalize_canonical_projection(repo: Path, run_root: Path, prepared: dict,
     """Finalize immutable bytes after native owner allocation, never publish them."""
     repo = require_repo(str(repo))
     run_root = require_run_root(str(run_root), repo)
-    manifest, preimage, pointers = _checked_prepared(repo, run_root, prepared)
+    budget = []
+    manifest, preimage, pointers = _checked_prepared(repo, run_root, prepared, _expansion_out=budget)
     pure_transition = _pure_transition(preimage, prepared, transition)
     _verify_failed_receipt(repo, run_root, prepared, transition)
     # Existence and exact bytes are necessary; claim-run separately proves the
     # invalidation's native controller/epoch provenance and currentness.
     _blob(repo, transition['invalidation_oid'])
     if transition['transition_kind'] in {'rotation', 'native-resume', 'c02-correction'}:
-        _verify_projection_draft(run_root, preimage, pointers, prepared)
-    candidate = _derive(preimage, pure_transition, pointers)
+        _verify_projection_draft(run_root, preimage, pointers, prepared, _archive_profile(manifest),
+                                 expansion_limit=budget[0])
+    candidate = _derive(preimage, pure_transition, pointers, profile=_archive_profile(manifest),
+                        expansion_limit=budget[0], successor_output_profile=_successor_output_profile(manifest))
     generation = transition['projection_generation_id']
     generation_dir = run_root / 'state-generations' / generation
     _mkdir(generation_dir, run_root)
@@ -2068,7 +2908,7 @@ def finalize_canonical_projection(repo: Path, run_root: Path, prepared: dict,
     generation_manifest = {
         'schema': 'implementaudit.canonical-generation-files.v2',
         'prepared': prepared, 'transition': transition,
-        'limits': {'max_state_bytes': MAX_STATE_BYTES, 'max_roadmap_bytes': MAX_ROADMAP_BYTES},
+        'limits': _successor_output_limits(_successor_output_profile(manifest)),
         'authority_ceiling': 'NO_CURRENTNESS_AUTHORITY',
     }
     for name, raw in [('STATE.md', candidate['state_bytes']), ('ROADMAP.md', candidate['roadmap_bytes']),
@@ -2089,12 +2929,14 @@ def finalize_canonical_projection(repo: Path, run_root: Path, prepared: dict,
         'archive_manifest_sha256': sha256(archive_raw),
         'exact_next_action': prepared['exact_next_action'],
     }
+    # The exact landed bytes are re-read below; release derivation scratch first.
+    del manifest, preimage, pointers, pure_transition, candidate, protected_raw, archive_raw
     read_canonical_generation(repo, run_root, pointer)
     return {'pointer': pointer, 'generation_dir': generation_dir}
 
 
-@_scoped_git
-def read_canonical_generation(repo: Path, run_root: Path, pointer: dict) -> dict:
+def _read_canonical_generation_v1(repo: Path, run_root: Path, pointer: dict, *,
+                                  _retention_out: dict | None = None) -> dict:
     """Verify a contained immutable generation; only claim-run can join currentness."""
     repo = require_repo(str(repo))
     run_root = require_run_root(str(run_root), repo)
@@ -2120,10 +2962,17 @@ def read_canonical_generation(repo: Path, run_root: Path, pointer: dict) -> dict
     if (set(generation_manifest) != {'schema', 'prepared', 'transition', 'limits', 'authority_ceiling'}
             or generation_manifest['schema'] != 'implementaudit.canonical-generation-files.v2'
             or generation_manifest['authority_ceiling'] != 'NO_CURRENTNESS_AUTHORITY'
-            or generation_manifest['limits'] != {'max_state_bytes': MAX_STATE_BYTES, 'max_roadmap_bytes': MAX_ROADMAP_BYTES}):
+            or generation_manifest['limits'] != _successor_output_limits(
+                _successor_output_profile(generation_manifest['prepared']))):
         raise RotationError('generation manifest schema/limits drift')
     prepared, transition = generation_manifest['prepared'], generation_manifest['transition']
-    manifest, preimage, pointers = _checked_prepared(repo, run_root, prepared)
+    if (_successor_output_profile(prepared) is not None
+            and canonical_bytes(generation_manifest['limits']) != canonical_bytes(
+                _successor_output_limits(_successor_output_profile(prepared)))):
+        raise RotationError('generation manifest schema/limits drift')
+    budget = []
+    manifest, preimage, pointers = _checked_prepared(repo, run_root, prepared, _retention_out=_retention_out,
+                                                   _expansion_out=budget)
     pure_transition = _pure_transition(preimage, prepared, transition)
     _verify_failed_receipt(repo, run_root, prepared, transition)
     for key in ('controller', 'claim_id', 'run_root_identity', 'projection_generation_id',
@@ -2133,7 +2982,8 @@ def read_canonical_generation(repo: Path, run_root: Path, pointer: dict) -> dict
     if pointer['exact_next_action'] != prepared['exact_next_action']:
         raise RotationError('pointer continuation mismatch')
     _blob(repo, transition['invalidation_oid'])
-    candidate = _derive(preimage, pure_transition, pointers)
+    candidate = _derive(preimage, pure_transition, pointers, profile=_archive_profile(manifest),
+                        expansion_limit=budget[0], successor_output_profile=_successor_output_profile(manifest))
     if (files['STATE.md'] != candidate['state_bytes'] or files['ROADMAP.md'] != candidate['roadmap_bytes']
             or files['protected-state.json'] != canonical_bytes(candidate['protected_manifest'])
             or files['archive-manifest.json'] != canonical_bytes(manifest)):
@@ -2141,6 +2991,27 @@ def read_canonical_generation(repo: Path, run_root: Path, pointer: dict) -> dict
     return {'state_bytes': files['STATE.md'], 'roadmap_bytes': files['ROADMAP.md'],
             'protected_manifest': candidate['protected_manifest'], 'archive_manifest': manifest,
             'state_path': generation_dir / 'STATE.md', 'roadmap_path': generation_dir / 'ROADMAP.md'}
+
+
+@_scoped_git
+def read_canonical_generation(repo: Path, run_root: Path, pointer: dict) -> dict:
+    """Verify a contained immutable generation; only claim-run can join currentness."""
+    return _read_canonical_generation_v1(repo, run_root, pointer)
+
+
+@_scoped_git
+def read_canonical_generation_with_retention_v1(repo: Path, run_root: Path, pointer: dict) -> dict:
+    """Return this generation read's full retention census without another walk.
+
+    The dictionary is an output of this invocation, never a supplied proof or
+    cache. Each later call performs another complete archive and physical read.
+    """
+    with _canonical_generation_ref_scope_v1(repo):
+        guards = {}
+        generation = _read_canonical_generation_v1(repo, run_root, pointer, _retention_out=guards)
+        if _refs(repo, guards) != guards:
+            raise RotationError('generation retention changed during immutable readback')
+        return {'generation': generation, 'retention_guards': guards}
 
 
 @_scoped_git
@@ -2156,11 +3027,19 @@ def resolve_typed_archive_pointer_v2(repo: Path, pointer: dict) -> dict:
     manifest = verify_canonical_archive(repo, controller, ref, pointer['archive_manifest_sha256'])
     if _ref(repo, ref) != pointer['archive_manifest_oid']:
         raise RotationError('typed archive manifest object mismatch')
+    # M1: a group-represented archive is addressed only through its group.
+    if _archive_profile(manifest) != 'pointer-v2':
+        raise RotationError('expanded v2 pointer cannot address a group-represented archive')
     preimage = _archive_preimage(repo, manifest)
     expected = _pointers(preimage, ref, pointer['archive_manifest_oid'],
                          pointer['archive_manifest_sha256'], pointer['preparation_generation_id'])
     if pointer not in expected:
         raise RotationError('typed pointer is not an exact archived population member')
+    return _typed_record(repo, pointer)
+
+
+def _typed_record(repo: Path, pointer: dict) -> dict:
+    """Exact record bytes for one verified population member."""
     raw = _blob(repo, pointer['blob_oid'])
     if pointer['role'] == 'HISTORY_RECORD':
         body = _json(raw.split(b'```json\n')[1].split(b'\n```')[0], 'historical pair')
@@ -2173,6 +3052,46 @@ def resolve_typed_archive_pointer_v2(repo: Path, pointer: dict) -> dict:
         raise RotationError('typed historical record hash mismatch')
     return {'bytes': data, 'record_id': pointer['record_id'], 'role': pointer['role'],
             'authority_ceiling': 'ARCHIVED_ONLY_HISTORY', 'original_scope_preserved': True}
+
+
+def _expand_verified_group(repo: Path, group: dict) -> list:
+    """Machine-only Expand(group, verified archive); output never enters model context.
+
+    Private (M4): runs the complete scoped archive verification, including the
+    retained ancestor walk, then re-checks the ref after expansion.
+    """
+    if type(group) is not dict or group.get('schema_version') != GROUP_REPRESENTATION:
+        raise RotationError('typed archive group required')
+    ref = group.get('archive_ref')
+    parts = ref.split('/') if type(ref) is str else []
+    if len(parts) != 5:
+        raise RotationError('typed archive scope is invalid')
+    manifest = verify_canonical_archive(repo, parts[3], ref, group.get('archive_manifest_sha256'))
+    oid = _ref(repo, ref)
+    if oid != group.get('archive_manifest_oid') or _archive_profile(manifest) != 'group-v1':
+        raise RotationError('archive group anchor or declared representation mismatch')
+    source = _archive_preimage(repo, manifest)
+    expanded = _pointers(source, ref, oid, group['archive_manifest_sha256'], manifest['preparation_generation_id'])
+    if canonical_bytes(group) != canonical_bytes(_declared_group(source, expanded, ref, oid,
+                                                                 group['archive_manifest_sha256'], manifest)):
+        raise RotationError('archive group is not the exact declared representation of its archive')
+    if _ref(repo, ref) != oid:
+        raise RotationError('archive changed during group expansion')
+    return expanded
+
+
+@_scoped_git
+def resolve_typed_archive_group_member_v1(repo: Path, group: dict, source_role: str, source_pointer: str) -> dict:
+    """Selective retrieval by (group, source role, JSON pointer); exact incumbent bytes and identity."""
+    repo = require_repo(str(repo))
+    rows = [row for row in _expand_verified_group(repo, group)
+            if row['source_role'] == source_role and row['source_pointer'] == source_pointer]
+    if len(rows) != 1:
+        raise RotationError('selector is not exactly one direct member of the archive group')
+    result = _typed_record(repo, rows[0])
+    if _ref(repo, group['archive_ref']) != group['archive_manifest_oid']:
+        raise RotationError('archive changed during selective retrieval')
+    return result
 
 
 def main(argv: list[str] | None = None) -> int:

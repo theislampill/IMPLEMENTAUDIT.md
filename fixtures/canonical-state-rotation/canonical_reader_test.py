@@ -1010,6 +1010,22 @@ class SharedContractTests(unittest.TestCase):
                       "MIGRATED_RESUME_REQUIRES_CANONICAL_SUCCESSOR", "CANONICAL_NATIVE_GUARD_PROFILE_UNSUPPORTED"):
             self.assertIn(token, continuity)
 
+    def test_maintenance_denial_namespace_is_exact_disjoint_and_never_an_archive_or_grant(self):
+        registry = json.loads((ROOT / "skills/implementaudit/references/canonical-state-ref-namespaces.json").read_text())
+        rows = registry["role_patterns"]
+        prefix = "refs/implementaudit/dg18-maintenance-denials/"
+        for controller in ("a", "reader-controller", "0", "a" * 48):
+            with self.subTest(controller=controller):
+                matched = [row for row in rows if re.fullmatch(row["fullmatch"], prefix + controller)]
+                self.assertEqual([row["role"] for row in matched], ["dg18-maintenance-denial"])
+                self.assertEqual(matched[0]["authority"], "DENIAL_ONLY_NO_CURRENTNESS_OR_EFFECT_GRANT")
+                self.assertEqual(matched[0]["owner"], "claim-run-rotation.py / compaction-audit-pending.py")
+                self.assertFalse(matched[0]["archive_anchor"])
+        for suffix in ("", "A", "-controller", "has_underscore", "a" * 49,
+                       "reader-controller/extra", "reader-controller/G0001", "reader-controller\n"):
+            with self.subTest(suffix=suffix):
+                self.assertFalse(any(re.fullmatch(row["fullmatch"], prefix + suffix) for row in rows))
+
     def test_public_native_modes_are_complete_and_resume_tokens_are_explicit(self):
         source = (SCRIPTS / "claim-run.sh").read_text()
         actual = self.scope["claim_public_modes"](source)
