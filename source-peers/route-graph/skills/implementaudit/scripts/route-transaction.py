@@ -6026,6 +6026,9 @@ _R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({
 # Commission03 exact initializer pair; historical owners remain frozen.
 _R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (32290, 'bd4e6a9c5f2eda56e970406de1cf8afadd54e1604fa486aeef749783d3084042'), 'claim-run-rotation.py': (292218, '04185eafee254da62cf4372b2d29420ec2dfa29374c5301ef6dd4c49031442fd')},)
 
+# Commission03 POSIX population-read companion pair; historical owners remain frozen.
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (32290, 'bc232d2dd54bdd1b7c867cf801b294fff3c4abe6155fd3cb59211de13a146bb4'), 'claim-run-rotation.py': (292418, '55d1aab402cfb90bca359a8308e0802bc8741590ddd1435ed90f729a7bb03f3a')},)
+
 
 def original14_retained_predecessor_v1(
     repo, token, fields, *, controller, claim, run_identity, generation,

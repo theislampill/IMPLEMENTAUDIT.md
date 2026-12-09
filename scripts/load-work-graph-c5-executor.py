@@ -594,7 +594,20 @@ R5_COMMISSION03_CLOSURE_PINS = types.MappingProxyType({
 })
 R5_PRE_COMMISSION03_COMPILER_PHYSICAL_HISTORY = types.MappingProxyType({'skills/implementaudit/scripts/compile-work-graph.py': ('test-support/r5-commission03-source-history/main40935/skills/implementaudit/scripts/compile-work-graph.py', 'b418381a01bac059427ecb4c14fcb0444a6216341f3f0144f0b788f873cae20b')})
 
+
+# POSIX population-read closure changes only current compiler identity; V43 and predecessors remain frozen.
+R5_COMMISSION03_POSIX_POPULATION_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_COMMISSION03_POSIX_POPULATION_SOURCE_20261209_V44'
+R5_COMMISSION03_POSIX_POPULATION_PINS = types.MappingProxyType({
+    **R5_COMMISSION03_CLOSURE_PINS,
+    COMPILER: '4320e7bc58621bd88f484c4fefac2861d32f03d4a1f7943e4f5f7377775f63b7',
+})
+R5_PRE_POSIX_POPULATION_COMPILER_PHYSICAL_HISTORY = types.MappingProxyType({'skills/implementaudit/scripts/compile-work-graph.py': ('test-support/r5-commission03-posix-population-history/maine412/skills/implementaudit/scripts/compile-work-graph.py', '1295f98bc6989e80061f5d2451f094b43d761828d9d47f20c1942af3f7e0c5a8')})
+
 def _selection(profile,source_revision=None):
+    if source_revision == R5_COMMISSION03_POSIX_POPULATION_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('Commission03 POSIX population source requires the fixed R5 hosted source profile')
+        return R5_COMMISSION03_POSIX_POPULATION_PINS,R5_R0010_RELEASE_IDENTITY_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_R0010_RELEASE_IDENTITY_EXECUTION_SELECTION,R5_R0010_RELEASE_IDENTITY_ORIGINS
     if source_revision == R5_COMMISSION03_CLOSURE_SOURCE_REVISION:
         if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
             raise ValueError('Commission03 closure source requires the fixed R5 hosted source profile')
@@ -884,6 +897,9 @@ def _read(name, profile=PROFILE,source_revision=None):
     retained = R5_PRE_COMMISSION03_COMPILER_PHYSICAL_HISTORY.get(name)
     if retained is not None and pins.get(name) == retained[1]:
         physical = retained[0]
+    retained = R5_PRE_POSIX_POPULATION_COMPILER_PHYSICAL_HISTORY.get(name)
+    if retained is not None and pins.get(name) == retained[1]:
+        physical = retained[0]
     if (source_revision in (R5_RUNTIME_DIRECTORY_MODE_SOURCE_REVISION, R5_DG17_COMPOSED_SOURCE_REVISION,
                             R5_BUDGET5_BUILDER_SOURCE_REVISION, R5_DG17_OWNER_TEMPORARY_SOURCE_REVISION,
                             R5_NATIVE_OWNER_PROFILE_SOURCE_REVISION, R5_SCAN_REPAIRED_SOURCE_REVISION,
@@ -899,7 +915,7 @@ def _read(name, profile=PROFILE,source_revision=None):
                             R5_IMAGE23_CACHE02_ENTROPY_RUNTIME_SOURCE_REVISION) and name == EXECUTOR
             and pins.get(name) == R5_HOSTED_ENTROPY_EXECUTOR_SHA256):
         physical = R5_HOSTED_ENTROPY_EXECUTOR_MEMBER
-    if (source_revision in (R5_IMAGE23_ACL_NAMESPACE_RUNTIME_SOURCE_REVISION, R5_F_CURRENT_SOURCE_REVISION, R5_BUDGET6_SOURCE_REVISION, R5_ROUTE_REF_SOURCE_REVISION, R5_SSS_PACKAGE_SOURCE_REVISION, R5_BWP_UNRESOLVED_SOURCE_REVISION, R5_TRIFECTA_METADATA_SOURCE_REVISION, R5_R0007_RECURRENCE_SOURCE_REVISION, R5_R0010_RELEASE_IDENTITY_SOURCE_REVISION, R5_COMMISSION03_CLOSURE_SOURCE_REVISION)
+    if (source_revision in (R5_IMAGE23_ACL_NAMESPACE_RUNTIME_SOURCE_REVISION, R5_F_CURRENT_SOURCE_REVISION, R5_BUDGET6_SOURCE_REVISION, R5_ROUTE_REF_SOURCE_REVISION, R5_SSS_PACKAGE_SOURCE_REVISION, R5_BWP_UNRESOLVED_SOURCE_REVISION, R5_TRIFECTA_METADATA_SOURCE_REVISION, R5_R0007_RECURRENCE_SOURCE_REVISION, R5_R0010_RELEASE_IDENTITY_SOURCE_REVISION, R5_COMMISSION03_CLOSURE_SOURCE_REVISION, R5_COMMISSION03_POSIX_POPULATION_SOURCE_REVISION)
             and name == EXECUTOR
             and pins.get(name) == R5_HOSTED_ACL_NAMESPACE_EXECUTOR_SHA256):
         physical = R5_HOSTED_ACL_NAMESPACE_EXECUTOR_MEMBER
@@ -975,7 +991,7 @@ class _Engine:
                                     R5_IMAGE23_CACHE02_RUNTIME_SOURCE_REVISION,
                                     R5_IMAGE23_ENTROPY_RUNTIME_SOURCE_REVISION,
                                     R5_IMAGE23_CACHE02_ENTROPY_RUNTIME_SOURCE_REVISION,
-                                    R5_IMAGE23_ACL_NAMESPACE_RUNTIME_SOURCE_REVISION, R5_F_CURRENT_SOURCE_REVISION, R5_BUDGET6_SOURCE_REVISION, R5_ROUTE_REF_SOURCE_REVISION, R5_SSS_PACKAGE_SOURCE_REVISION, R5_BWP_UNRESOLVED_SOURCE_REVISION, R5_TRIFECTA_METADATA_SOURCE_REVISION, R5_R0007_RECURRENCE_SOURCE_REVISION, R5_R0010_RELEASE_IDENTITY_SOURCE_REVISION, R5_COMMISSION03_CLOSURE_SOURCE_REVISION):
+                                    R5_IMAGE23_ACL_NAMESPACE_RUNTIME_SOURCE_REVISION, R5_F_CURRENT_SOURCE_REVISION, R5_BUDGET6_SOURCE_REVISION, R5_ROUTE_REF_SOURCE_REVISION, R5_SSS_PACKAGE_SOURCE_REVISION, R5_BWP_UNRESOLVED_SOURCE_REVISION, R5_TRIFECTA_METADATA_SOURCE_REVISION, R5_R0007_RECURRENCE_SOURCE_REVISION, R5_R0010_RELEASE_IDENTITY_SOURCE_REVISION, R5_COMMISSION03_CLOSURE_SOURCE_REVISION, R5_COMMISSION03_POSIX_POPULATION_SOURCE_REVISION):
             validate_git_directory_selection_v1(selection)
         # The unchanged data reader names its historical logical fixture key.
         # This explicit map binds that key to the separately captured execution
