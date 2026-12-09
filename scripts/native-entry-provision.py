@@ -24,7 +24,10 @@ unless --execute is given. It only:
                 pointer exists it also requires --initial-schema initial-v2 |
                 named-initial-v2 (no default; see its --help for the extra wire
                 assumptions and durable thread name of named-initial-v2).
-                --compatibility-record supplies reviewed evidence, never a grant;
+                --installation-receipt receives the actual vendor installation
+                and generates a minimal runtime selection, never a qualification;
+                --compatibility-record alternatively supplies that exact v2
+                selection and its pinned receipt is independently read;
                 --codex-home optionally selects an existing explicit profile;
 * ``stage-a-bind``  binds runner_process from the waiting driver's published
                 driver-identity.json into that template (the only changed field);
@@ -51,6 +54,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+import contextlib
 import hashlib
 import json
 import math
@@ -87,10 +91,11 @@ POINTER_STAGE_A = 'implementaudit.or-owned-stdio-stage-a.v3'
 CURRENT_STAGE_A_SCHEMAS = frozenset((INITIAL_STAGE_A, NAMED_INITIAL_STAGE_A, POINTER_STAGE_A))
 POINTER_STAGE_A_SCHEMAS = frozenset(('implementaudit.or-owned-stdio-stage-a.v2', POINTER_STAGE_A))
 # Historical records retain their field sets. New templates use the successor forms and an explicit
-# compatibility record. Before a pointer exists there is still NO default: the named form adds wire
+# runtime selection. Before a pointer exists there is still NO default: the named form adds wire
 # assumptions and a durable host-side name (review 5 n-D).
 INITIAL_SCHEMA_CHOICES = {'named-initial-v2': NAMED_INITIAL_STAGE_A, 'initial-v2': INITIAL_STAGE_A}
 MAX_COMPATIBILITY_BYTES = 32768  # Canonical ASCII record, excluding any trailing LF.
+MAX_INSTALLATION_RECEIPT_BYTES = 64 * 1024
 # Owner-decided grant fields: required inputs, never defaulted or derived (spec A.1).
 OWNER_DECISION_FIELDS = ('owner_decision_locator', 'operator', 'operation', 'expires_at_ms', 'maximum_seconds',
                          'model', 'modelProvider')
@@ -137,11 +142,15 @@ def finite_json_float(value):
 
 def read_json(path, maximum):
     raw = read_regular(path, maximum)
+    return decode_json(raw, path), raw
+
+
+def decode_json(raw, path):
     try:
         return json.loads(raw.decode('utf-8'), object_pairs_hook=unique,
-                          parse_constant=reject_nonfinite_json, parse_float=finite_json_float), raw
+                          parse_constant=reject_nonfinite_json, parse_float=finite_json_float)
     except (UnicodeDecodeError, ValueError, RecursionError) as exc:
-        raise ProvisionRefusal('OPERATOR_OBJECT_NOT_JSON:' + path.name) from exc
+        raise ProvisionRefusal('OPERATOR_OBJECT_NOT_JSON:' + Path(path).name) from exc
 
 
 def read_regular(path, maximum):
@@ -512,15 +521,16 @@ def command_select_stage_a(options):
         require(pins[name] == pin_of(path, raw), 'STAGE_A_PRODUCER_PIN_DIFFERS:' + name)
     for name in (OWNER_NAME, LOOP_NAME, HELPER_NAME):
         require(read_regular(root / name, 512 * 1024) == rows[name]['raw'], 'PRODUCER_MEMBER_CHANGED:' + name)
+    claim = None
+    if schema in CURRENT_STAGE_A_SCHEMAS or os.name == 'nt':
+        claim_path, claim_raw = target_claim(target)
+        claim = load_from_bytes('_provision_claim_identity', claim_path, claim_raw)
     if schema in CURRENT_STAGE_A_SCHEMAS:
-        validate_stage_a_compatibility_v1(root, grant['binary'], grant['native_compatibility'], rows=rows)
+        validate_stage_a_compatibility_v1(root, grant['binary'], grant['native_compatibility'],
+                                        rows=rows, claim=claim)
     thread = grant['thread_start']
     require(type(thread) is dict and thread.get('sandbox') == 'read-only' and thread.get('approvalPolicy') == 'never'
             and thread.get('experimentalRawEvents') is True and thread.get('cwd') == str(target), 'STAGE_A_RPC_SCOPE')
-    claim = None
-    if os.name == 'nt':
-        claim_path, claim_raw = target_claim(target)
-        claim = load_from_bytes('_provision_claim_identity', claim_path, claim_raw)
     _live_identity(claim, grant['runner_process'])
     pin = pin_of(grant_path, grant_raw)
     after = with_pin(before, 'OR_STAGE_A_GRANT_PIN', pin)
@@ -562,9 +572,8 @@ def read_compatibility_record_v1(value):
     return record
 
 
-def validate_stage_a_compatibility_v1(root, binary, record, *, rows=None):
-    """Use the manifest-checked, materialized producer owner; this cannot mint support or authority."""
-    canonical_compatibility_v1(record)
+def stage_a_compatibility_owner_v1(root, *, rows=None):
+    """Load the existing pure owner from the exact manifest-checked materialized source."""
     rows = manifest_rows() if rows is None else rows
     path = root / OWNER_NAME
     raw = read_regular(path, 512 * 1024)
@@ -572,10 +581,102 @@ def validate_stage_a_compatibility_v1(root, binary, record, *, rows=None):
     source = load_from_bytes('_provision_compatibility_owner', path, raw)
     require(callable(getattr(source, 'require_owned_stdio_release_v1', None)),
             'NATIVE_COMPATIBILITY_VALIDATOR_ABSENT')
+    require(callable(getattr(source, 'require_owned_stdio_installation_receipt_v1', None)),
+            'NATIVE_INSTALLATION_RECEIPT_VALIDATOR_ABSENT')
+    return source
+
+
+def read_installation_receipt_v1(value, binary, claim, source, *, expected_pin=None, artifact=None):
+    """Receive exact existing installation bytes under the existing CLAIM file-custody owner.
+
+    This binds a selected operator receipt, not the truth or entitlement of its provenance.
+    The live launcher must independently retain the selected pin for its own operation.
+    """
+    require(type(value) is str and value, 'INSTALLATION_RECEIPT_PATH_ABSENT')
+    path = Path(value)
+    require(path.is_absolute() and str(path) == value and Path(os.path.realpath(path)) == path,
+            'INSTALLATION_RECEIPT_PATH_ALIASED_OR_RELATIVE')
+    require(callable(getattr(claim, 'PinnedFile', None))
+            and callable(getattr(claim, 'native_held_image_sha256_v1', None)),
+            'INSTALLATION_RECEIPT_CUSTODY_OWNER_ABSENT')
+    require(type(binary) is dict and set(binary) == {'path', 'bytes', 'sha256'}
+            and type(binary['path']) is str, 'INSTALLATION_IMAGE_PIN_SHAPE')
+    image = Path(binary['path'])
+    require(image.is_absolute() and str(image) == binary['path'] and Path(os.path.realpath(image)) == image,
+            'INSTALLATION_IMAGE_PATH_ALIASED_OR_RELATIVE')
     try:
-        return source.require_owned_stdio_release_v1(binary, record, purpose='startup')
+        with contextlib.ExitStack() as stack:
+            image_held = stack.enter_context(claim.PinnedFile(image, max_bytes=MAX_BINARY_BYTES))
+            fd = image_held.native.fd if image_held.native is not None else image_held.fd
+            measured = {'path': str(image), 'bytes': os.fstat(fd).st_size,
+                        'sha256': claim.native_held_image_sha256_v1(image_held)}
+            require(measured == binary, 'INSTALLATION_IMAGE_PIN_DIFFERS')
+            held = stack.enter_context(claim.PinnedFile(path, max_bytes=MAX_INSTALLATION_RECEIPT_BYTES))
+            raw = held.read()
+            require(0 < len(raw) <= MAX_INSTALLATION_RECEIPT_BYTES, 'INSTALLATION_RECEIPT_BOUND')
+            receipt = decode_json(raw, path)
+            pin = pin_of(path, raw)
+            require(expected_pin is None or pin == expected_pin, 'INSTALLATION_RECEIPT_PIN_DIFFERS')
+            require(type(receipt) is dict, 'INSTALLATION_RECEIPT_NOT_OBJECT')
+            canonical_raw = json.dumps(receipt, sort_keys=True, separators=(',', ':'),
+                                       ensure_ascii=True, allow_nan=False).encode('ascii')
+            require(len(canonical_raw) <= MAX_INSTALLATION_RECEIPT_BYTES, 'INSTALLATION_RECEIPT_BOUND')
+            try:
+                source.require_owned_stdio_installation_receipt_v1(
+                    receipt.get('artifact') if artifact is None else artifact, receipt)
+                actual_artifact = receipt['artifact']
+                require(all(actual_artifact[key] == measured[key] for key in ('bytes', 'sha256')),
+                        'INSTALLATION_RECEIPT_IMAGE_DIFFERS')
+            except ValueError as exc:
+                raise ProvisionRefusal('INSTALLATION_RECEIPT_REFUSED_BY_EXISTING_OWNER:' + str(exc)) from exc
+            return receipt, pin
+    except ProvisionRefusal:
+        raise
+    except (OSError, RuntimeError, ValueError) as exc:
+        raise ProvisionRefusal('INSTALLATION_RECEIPT_CUSTODY_REFUSED:' + type(exc).__name__) from exc
+
+
+def validate_stage_a_compatibility_v1(root, binary, record, *, rows=None, claim=None, source=None):
+    """Check the pure v2 selection, then receive its actual pinned installation receipt."""
+    canonical_compatibility_v1(record)
+    require(type(record) is dict and record.get('schema') == 'implementaudit.codex-owned-stdio-compatibility.v2',
+            'NATIVE_COMPATIBILITY_CURRENT_V2_REQUIRED')
+    source = stage_a_compatibility_owner_v1(root, rows=rows) if source is None else source
+    try:
+        release = source.require_owned_stdio_release_v1(binary, record, purpose='startup')
     except ValueError as exc:
         raise ProvisionRefusal('NATIVE_COMPATIBILITY_REFUSED_BY_EXISTING_OWNER:' + str(exc)) from exc
+    pin = record['origin']['receipt']
+    read_installation_receipt_v1(pin['path'], binary, claim, source,
+                                 expected_pin=pin, artifact=record['artifact'])
+    return release
+
+
+def stage_a_compatibility_input_v2(options):
+    """Select one receiving input only after the caller has validated all owner decisions."""
+    installation = getattr(options, 'installation_receipt', None)
+    compatibility = getattr(options, 'compatibility_record', None)
+    require(installation is not None or compatibility is not None, 'NATIVE_COMPATIBILITY_INPUT_ABSENT')
+    require(installation is None or compatibility is None, 'NATIVE_COMPATIBILITY_INPUT_AMBIGUOUS')
+    if installation is not None:
+        require(type(installation) is str and installation, 'INSTALLATION_RECEIPT_PATH_ABSENT')
+        return installation, None
+    return None, read_compatibility_record_v1(compatibility)
+
+
+def generate_stage_a_compatibility_v2(root, binary, receipt_path, claim):
+    """Generate only the declared runtime-check selection from an actual image-bound receipt."""
+    source = stage_a_compatibility_owner_v1(root)
+    require(callable(getattr(source, 'owned_stdio_runtime_selection_v2', None)),
+            'NATIVE_COMPATIBILITY_BUILDER_ABSENT')
+    receipt, pin = read_installation_receipt_v1(receipt_path, binary, claim, source)
+    try:
+        record = source.owned_stdio_runtime_selection_v2(receipt['artifact'], pin)
+        source.require_owned_stdio_release_v1(binary, record, purpose='startup')
+    except ValueError as exc:
+        raise ProvisionRefusal('NATIVE_COMPATIBILITY_REFUSED_BY_EXISTING_OWNER:' + str(exc)) from exc
+    canonical_compatibility_v1(record)
+    return record
 
 
 def stage_a_owner_decisions_v1(options, *, now_ms):
@@ -715,7 +816,7 @@ def stage_a_template_v1(decisions, initialize, facts):
         grant['initial_guard_sha256'] = facts['initial_guard_sha256']
     if facts['schema'] in CURRENT_STAGE_A_SCHEMAS:
         require('native_compatibility' in facts, 'NATIVE_COMPATIBILITY_RECORD_ABSENT')
-        # Copy the selected canonical object, never its acquisition path or a generated qualification.
+        # Embed the minimal selection, including its actual receipt pin; no generated qualification.
         grant['native_compatibility'] = json.loads(canonical_compatibility_v1(facts['native_compatibility']))
     else:
         require('native_compatibility' not in facts, 'HISTORICAL_STAGE_A_COMPATIBILITY_FIELD')
@@ -734,7 +835,7 @@ def command_stage_a_template(options):
     import time
     decisions, initialize = stage_a_owner_decisions_v1(options, now_ms=time.time_ns() // 1_000_000)  # FIRST.
     initial_schema = stage_a_initial_schema_v1(getattr(options, 'initial_schema', None))
-    compatibility = read_compatibility_record_v1(getattr(options, 'compatibility_record', None))
+    installation, compatibility = stage_a_compatibility_input_v2(options)
     out = _output_path(options.out, 'TEMPLATE_OUTPUT_ABSENT')
     target = target_root(options.target)
     root = producer_root(target, options.producer_root)
@@ -743,16 +844,19 @@ def command_stage_a_template(options):
     claim = load_from_bytes('_provision_template_claim', claim_path, claim_raw)
     facts = stage_a_environment_facts_v1(target, root, options.controller, options.binary, claim,
                                          initial_schema=initial_schema, codex_home=getattr(options, 'codex_home', None))
-    validate_stage_a_compatibility_v1(root, facts['binary'], compatibility)
+    if installation is not None:
+        compatibility = generate_stage_a_compatibility_v2(root, facts['binary'], installation, claim)
+    else:
+        validate_stage_a_compatibility_v1(root, facts['binary'], compatibility, claim=claim)
     facts['native_compatibility'] = compatibility
     template = stage_a_template_v1(decisions, initialize, facts)
     raw = canonical(template)
     require(len(raw) <= 64 * 1024, 'STAGE_A_GRANT_BYTE_BOUND')
     plan = {'action': 'DRAFT_STAGE_A_GRANT_TEMPLATE', 'template': template, 'template_sha256': digest(raw),
-            'owner_decision_fields': list(OWNER_DECISION_FIELDS) + ['initialize', 'native_compatibility'],
+            'owner_decision_fields': list(OWNER_DECISION_FIELDS) + ['initialize'],
             'run_time_fields': ['runner_process'],
             'fact_fields': sorted(set(template) - set(OWNER_DECISION_FIELDS)
-                                  - {'runner_process', 'initialize', 'thread_start', 'native_compatibility'})
+                                  - {'runner_process', 'initialize', 'thread_start'})
                            + ['thread_start.cwd'],
             'authority_note': 'owner fields are copied verbatim; the locator is neither resolved nor verified here'}
     if not options.execute:
@@ -875,9 +979,13 @@ def main(argv=None):
             # No defaults: every owner field is an explicit input; absence is a structured refusal.
             command.add_argument('--controller')
             command.add_argument('--binary')
-            command.add_argument('--compatibility-record', help=(
-                'required reviewed compatibility JSON; its canonical object is embedded in the grant, '
-                'with no runtime lookup or generated qualification'))
+            receiving = command.add_mutually_exclusive_group()
+            receiving.add_argument('--installation-receipt', help=(
+                'preferred: existing vendor installation receipt bound to the actual image; '
+                'generates only a minimal v2 runtime-check selection, never qualification or authority'))
+            receiving.add_argument('--compatibility-record', help=(
+                'alternative exact v2 runtime selection; its pinned installation receipt is read '
+                'and bound to the actual image before the object is embedded in the grant'))
             command.add_argument('--codex-home', help=(
                 'existing absolute nonaliased Codex profile directory; when omitted, use the adjacent profile '
                 'directory. The exact config is pinned; this command creates no profile or authentication.'))

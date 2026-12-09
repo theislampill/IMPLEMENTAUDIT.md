@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Portable provisioner controls over constructed compatibility records.
+"""Portable provisioner controls over constructed installation receipts/runtime selections.
 
 The real provisioner and current pure CSO validator execute. Manifest source
 rows are bound to the working source bytes in this fixture because final
-composition owns the production pins. Controller, live identity and CLAIM
-release receiving are explicit stand-ins; no native image, model, credentials,
-installation, real grant or actual release qualification is exercised.
+composition owns the production pins. Controller, live identity, file custody
+and CLAIM release receiving are explicit stand-ins; actual temporary file bytes
+are read. No native image, model, credentials, installation, real grant or actual
+release qualification is exercised.
 """
 from __future__ import annotations
 
@@ -14,6 +15,7 @@ import copy
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import sys
 import tempfile
@@ -43,37 +45,23 @@ def record_bytes(value):
                       allow_nan=False).encode('ascii')
 
 
-def seal_body(record):
-    record['receiving']['record_body_sha256'] = sha(record_bytes(
-        {key: value for key, value in record.items() if key != 'receiving'}))
-    return record
-
-
-def compatibility(binary):
-    ref = {'locator': 'fixture:constructed-evidence-not-a-real-qualification', 'sha256': 'e' * 64}
-    properties = ('protocol', 'configuration', 'startup', 'source_identity',
-                  'turn_usage', 'quiescence', 'native_boundaries', 'tool_lifecycle')
-    record = {
-        'schema': 'implementaudit.codex-owned-stdio-compatibility.v1',
+def installation_receipt(binary):
+    return {'schema': 'implementaudit.codex-vendor-installation-receipt.v1',
         'artifact': {'release': '0.175.0', 'platform': 'windows-x86_64',
                      'bytes': binary['bytes'], 'sha256': binary['sha256']},
-        'origin': {'repository': 'openai/codex', 'tag': 'rust-v0.175.0',
-                   'asset': 'codex-x86_64-pc-windows-msvc.exe',
-                   'asset_sha256': binary['sha256'], 'evidence': [dict(ref)]},
-        'interface': {'surface': 'DG18-OWNED-STDIO-SURFACE-V1', 'experimental': True,
-                      'projection_sha256': 'a' * 64, 'fingerprint_sha256': 'b' * 64,
-                      'evidence': [dict(ref)]},
+        'method': 'OPENAI_VENDOR_MANAGED_INSTALLATION',
+        'evidence': [{'locator': 'fixture:constructed-installation-not-actual-provenance', 'sha256': 'e' * 64}],
+        'authority_ceiling': 'NONE'}
+
+
+def compatibility(receipt, receipt_pin):
+    return {'schema': 'implementaudit.codex-owned-stdio-compatibility.v2',
+        'artifact': copy.deepcopy(receipt['artifact']),
+        'origin': {'kind': 'OPENAI_VENDOR_MANAGED_INSTALLATION', 'receipt': dict(receipt_pin)},
         'observation': {'grammar_id': 'codex-app-server-0.174.0-windows-owned-stdio-v1',
-                        'config_contract': 'DG18-OWNED-STDIO-CONFIG-V1',
+                        'config_contract': 'DG18-OWNED-STDIO-CONFIG-V2',
                         'source_contract': 'DG18-OWNED-STDIO-SOURCE-V1'},
-        'properties': {name: {'status': 'ESTABLISHED', 'basis': 'DIRECT', 'evidence': [dict(ref)],
-                              'premises': ['constructed fixture only'], 'limits': []} for name in properties},
-        'receiving': {'author': 'fixture-author', 'receiver': 'fixture-receiver',
-                      'disposition': 'SUPPORTED', 'purposes': ['startup'], 'decision': dict(ref),
-                      'record_body_sha256': '', 'limits': ['no real release or host qualification']},
-        'authority_ceiling': 'NONE',
-    }
-    return seal_body(record)
+        'acquisition': 'DIRECT_OWNED_RUNTIME_CHECKS_V1', 'authority_ceiling': 'NONE'}
 
 
 class ProvisionCompatibilityControls(unittest.TestCase):
@@ -105,13 +93,40 @@ class ProvisionCompatibilityControls(unittest.TestCase):
         self.image = self.root / 'constructed-image.exe'
         self.image.write_bytes(b'fixture bytes; never executed\n')
         self.binary = self.provision.binary_pin(str(self.image))
-        self.record = compatibility(self.binary)
+        self.receipt = installation_receipt(self.binary)
+        self.receipt_path = self.root / 'installation-receipt.json'
+        self.receipt_path.write_bytes(record_bytes(self.receipt))
+        self.record = compatibility(self.receipt, self.provision.pin_of(
+            self.receipt_path, self.receipt_path.read_bytes()))
         self.record_path = self.root / 'compatibility.json'
         self.record_path.write_bytes(record_bytes(self.record))
         self.identity = {'pid': 123, 'creation_filetime': 456, 'image': str(Path(sys.executable).resolve())}
         self.authorities = {'controller': 'c' * 40, 'pointer': 'p' * 40, 'marker': 'm' * 40}
         self.context = {'repo': self.target, 'controller': 'fixture-controller', 'claim_id': '1' * 32,
                         'run_root_identity': 'fixture-run', 'controller_oid': 'c' * 40}
+        self.held_paths = set()
+        active = self.held_paths
+
+        class FixturePinnedFile:
+            """Portable handle lifetime stand-in; Windows exclusion is not qualified here."""
+            native = None
+
+            def __init__(self, path, *, max_bytes):
+                self.path, self.max_bytes = Path(path), max_bytes
+
+            def __enter__(self):
+                self.fd = os.open(self.path, os.O_RDONLY)
+                active.add(self.path)
+                return self
+
+            def read(self):
+                os.lseek(self.fd, 0, os.SEEK_SET)
+                return os.read(self.fd, self.max_bytes + 1)
+
+            def __exit__(self, *args):
+                active.remove(self.path)
+                os.close(self.fd)
+
         self.claim = types.SimpleNamespace(
             discover=mock.Mock(return_value=self.context),
             git=lambda root, *args: (('d' if args[-1] == 'HEAD' else 'e') * 40 + '\n').encode(),
@@ -122,7 +137,8 @@ class ProvisionCompatibilityControls(unittest.TestCase):
             canonical=self.provision.canonical, safe_chain=mock.Mock(),
             native_process_identity_v1=lambda pid: dict(self.identity),
             RotationError=RuntimeError, _verify_selected_release_v2=mock.Mock(),
-            _window_entitlement_v2=mock.Mock(),
+            _window_entitlement_v2=mock.Mock(), PinnedFile=FixturePinnedFile,
+            native_held_image_sha256_v1=lambda held: sha(held.read()),
         )
         original_load = self.provision.load_from_bytes
 
@@ -130,19 +146,35 @@ class ProvisionCompatibilityControls(unittest.TestCase):
             if path == self.claim_path:
                 self.assertEqual(raw, self.claim_raw)
                 return self.claim
-            return original_load(name, path, raw)
+            source = original_load(name, path, raw)
+            if name == '_provision_compatibility_owner':
+                validator = source.require_owned_stdio_installation_receipt_v1
+
+                def receive(artifact, receipt):
+                    self.assertIn(self.image, active)
+                    self.assertIn(self.receipt_path, active)
+                    return validator(artifact, receipt)
+
+                source.require_owned_stdio_installation_receipt_v1 = receive
+            return source
+
+        self.source = original_load('_fixture_pure_owner', self.producer / self.provision.OWNER_NAME,
+                                    self.rows[self.provision.OWNER_NAME]['raw'])
 
         for patch in (
             mock.patch.object(self.provision, 'manifest_rows', return_value=self.rows),
             mock.patch.object(self.provision, 'target_claim', return_value=(self.claim_path, self.claim_raw)),
             mock.patch.object(self.provision, 'load_from_bytes', side_effect=fixture_load),
+            mock.patch.object(self.provision.subprocess, 'run', side_effect=AssertionError('subprocess forbidden')),
+            mock.patch.object(self.provision.subprocess, 'Popen', side_effect=AssertionError('native launch forbidden')),
         ):
             patch.start()
             self.addCleanup(patch.stop)
 
     def options(self, **changes):
         value = dict(target=str(self.target), producer_root=str(self.producer), controller='fixture-controller',
-                     binary=str(self.image), compatibility_record=str(self.record_path), codex_home=None,
+                     binary=str(self.image), installation_receipt=str(self.receipt_path),
+                     compatibility_record=None, codex_home=None,
                      owner_decision_locator='decision:fixture-only', operator='fixture-operator',
                      operation='fixture-op', expires_at_ms=2 ** 62, maximum_seconds=600,
                      model='fixture-model', model_provider='fixture-provider',
@@ -173,13 +205,16 @@ class ProvisionCompatibilityControls(unittest.TestCase):
     def test_owner_decisions_still_precede_compatibility_and_environment(self):
         with self.assertRaisesRegex(self.provision.ProvisionRefusal, 'OWNER_DECISION_LOCATOR_ABSENT'):
             self.provision.command_stage_a_template(self.options(owner_decision_locator=None,
-                compatibility_record=None, target=str(self.root / 'absent'), execute=True))
-        with self.assertRaisesRegex(self.provision.ProvisionRefusal, 'NATIVE_COMPATIBILITY_RECORD_ABSENT'):
-            self.provision.command_stage_a_template(self.options(compatibility_record=None,
+                installation_receipt=None, target=str(self.root / 'absent'), execute=True))
+        with self.assertRaisesRegex(self.provision.ProvisionRefusal, 'NATIVE_COMPATIBILITY_INPUT_ABSENT'):
+            self.provision.command_stage_a_template(self.options(installation_receipt=None,
+                target=str(self.root / 'absent'), execute=True))
+        with self.assertRaisesRegex(self.provision.ProvisionRefusal, 'NATIVE_COMPATIBILITY_INPUT_AMBIGUOUS'):
+            self.provision.command_stage_a_template(self.options(compatibility_record=str(self.record_path),
                 target=str(self.root / 'absent'), execute=True))
         self.assertFalse((self.root / 'template.json').exists())
 
-    def test_duplicate_and_nonfinite_compatibility_json_refuse_at_acquisition(self):
+    def test_duplicate_and_nonfinite_receiving_json_refuse_at_acquisition(self):
         cases = [(b'{"schema":1,"schema":2}', 'DUPLICATE_JSON_FIELD'),
                  (b'{"artifact":{"bytes":1,"bytes":2}}', 'DUPLICATE_JSON_FIELD')]
         cases += [(b'{"number":' + number + b'}', 'NONFINITE_JSON_NUMBER')
@@ -189,26 +224,75 @@ class ProvisionCompatibilityControls(unittest.TestCase):
                 self.record_path.write_bytes(wire)
                 with self.assertRaisesRegex(self.provision.ProvisionRefusal, reason):
                     self.provision.read_compatibility_record_v1(str(self.record_path))
+                self.receipt_path.write_bytes(wire)
+                with self.assertRaisesRegex(self.provision.ProvisionRefusal, reason):
+                    self.provision.read_installation_receipt_v1(
+                        str(self.receipt_path), self.binary, self.claim, self.source)
+                self.assertEqual(self.held_paths, set())
 
     def test_compatibility_bound_is_canonical_ascii_and_inclusive(self):
-        value = copy.deepcopy(self.record)
-        value['receiving']['limits'] = ['x' * 4000] * 7 + ['x']
+        # Acquisition bound only; this extra-key object is not an admissible v2 selection.
+        value = {'padding': 'x'}
         remaining = 32768 - len(record_bytes(value))
-        self.assertTrue(0 <= remaining < 4096)
-        value['receiving']['limits'][-1] += 'x' * remaining
+        value['padding'] += 'x' * remaining
         self.assertEqual(len(record_bytes(value)), 32768)
-        self.record_path.write_text(json.dumps(value, indent=2))  # Presentation may be larger than the canonical bound.
+        self.record_path.write_text(json.dumps(value, indent=2), encoding='utf-8')  # Presentation may exceed the canonical bound.
         received = self.provision.read_compatibility_record_v1(str(self.record_path))
-        self.provision.validate_stage_a_compatibility_v1(self.producer, self.binary, received)
-        value['receiving']['limits'][-1] += 'x'
+        self.assertEqual(received, value)
+        with self.assertRaisesRegex(self.provision.ProvisionRefusal, 'NATIVE_COMPATIBILITY_CURRENT_V2_REQUIRED'):
+            self.provision.validate_stage_a_compatibility_v1(self.producer, self.binary, received, claim=self.claim)
+        value['padding'] += 'x'
         self.record_path.write_bytes(record_bytes(value))
         with self.assertRaisesRegex(self.provision.ProvisionRefusal, 'NATIVE_COMPATIBILITY_BOUND'):
             self.provision.read_compatibility_record_v1(str(self.record_path))
-        value['receiving']['limits'] = ['\u00e9' * 3000] * 2
-        self.record_path.write_text(json.dumps(value, ensure_ascii=False))
+        value['padding'] = '\u00e9' * 6000
+        self.record_path.write_text(json.dumps(value, ensure_ascii=False), encoding='utf-8')
         self.assertLess(self.record_path.stat().st_size, 32768)
         with self.assertRaisesRegex(self.provision.ProvisionRefusal, 'NATIVE_COMPATIBILITY_BOUND'):
             self.provision.read_compatibility_record_v1(str(self.record_path))
+
+    def test_explicit_v2_record_receives_same_actual_installation(self):
+        result = self.provision.command_stage_a_template(self.options(
+            installation_receipt=None, compatibility_record=str(self.record_path)))
+        self.assertEqual(result['template']['native_compatibility'], self.record)
+        self.assertNotIn(str(self.record_path), json.dumps(result['template']))
+        self.assertEqual(self.held_paths, set())
+
+    def test_receipt_byte_and_canonical_bounds_refuse(self):
+        self.receipt_path.write_bytes(b' ' * (65536 + 1))
+        with self.assertRaisesRegex(self.provision.ProvisionRefusal, 'INSTALLATION_RECEIPT_BOUND'):
+            self.provision.read_installation_receipt_v1(
+                str(self.receipt_path), self.binary, self.claim, self.source)
+        receipt = copy.deepcopy(self.receipt)
+        receipt['evidence'] = [{'locator': '\u00e9' * 4096, 'sha256': 'a' * 64} for _ in range(3)]
+        self.receipt_path.write_bytes(json.dumps(receipt, ensure_ascii=False).encode('utf-8'))
+        self.assertLess(self.receipt_path.stat().st_size, 65536)
+        with self.assertRaisesRegex(self.provision.ProvisionRefusal, 'INSTALLATION_RECEIPT_BOUND'):
+            self.provision.read_installation_receipt_v1(
+                str(self.receipt_path), self.binary, self.claim, self.source)
+        self.assertEqual(self.held_paths, set())
+
+    def test_receipt_schema_and_evidence_use_actual_cso_validator(self):
+        cases = []
+        for field, value in (('schema', 'wrong'), ('method', 'UNVERIFIED_COPY'),
+                             ('authority_ceiling', 'MODEL_TURN'), ('extra', True)):
+            receipt = copy.deepcopy(self.receipt)
+            receipt[field] = value
+            cases.append((receipt, 'NATIVE_INSTALLATION_RECEIPT_BINDING'))
+        for evidence in ([], [self.receipt['evidence'][0]] * 9,
+                         [{'locator': '', 'sha256': 'a' * 64}],
+                         [{'locator': 'x' * 4097, 'sha256': 'a' * 64}],
+                         [{'locator': 'fixture', 'sha256': 'not-a-digest'}]):
+            receipt = copy.deepcopy(self.receipt)
+            receipt['evidence'] = evidence
+            cases.append((receipt, 'NATIVE_INSTALLATION_RECEIPT_EVIDENCE'))
+        for receipt, reason in cases:
+            with self.subTest(reason=reason, keys=sorted(receipt)):
+                self.receipt_path.write_bytes(record_bytes(receipt))
+                with self.assertRaisesRegex(self.provision.ProvisionRefusal, reason):
+                    self.provision.command_stage_a_template(self.options(execute=True))
+                self.assertFalse((self.root / 'template.json').exists())
+                self.assertEqual(self.held_paths, set())
 
     def test_generation_binding_and_selection_preserve_exact_record(self):
         options = self.options(execute=True)
@@ -220,6 +304,10 @@ class ProvisionCompatibilityControls(unittest.TestCase):
         self.assertNotIn(str(self.record_path), json.dumps(template))
         self.assertEqual(template['runner_process'], self.provision.RUN_TIME_BINDING)
         self.assertEqual(template['owner_decision_locator'], options.owner_decision_locator)
+        self.assertEqual(set(template['native_compatibility']),
+                         {'schema', 'artifact', 'origin', 'observation', 'acquisition', 'authority_ceiling'})
+        self.assertEqual(template['native_compatibility']['authority_ceiling'], 'NONE')
+        self.assertNotIn('native_compatibility', result['owner_decision_fields'])
         identity_path = self.root / 'driver-identity.json'
         identity_path.write_bytes(self.provision.canonical({'driver_process': self.identity, 'operation': 'fixture-op'}))
         bound_path = self.root / 'bound-grant.json'
@@ -279,37 +367,77 @@ class ProvisionCompatibilityControls(unittest.TestCase):
         self.assertEqual((self.producer / self.provision.RUNNER_NAME).read_bytes(),
                          self.rows[self.provision.RUNNER_NAME]['raw'])
 
-    def test_unqualified_scope_and_changed_artifact_refuse_without_selection(self):
+    def test_claimed_qualification_unknown_contract_and_changed_artifact_refuse(self):
         cases = []
-        for disposition in ('UNSUPPORTED', 'INDETERMINATE'):
+        for extra, value in (('qualified', True), ('receiving', {'disposition': 'SUPPORTED'}),
+                             ('properties', {'startup': {'status': 'ESTABLISHED'}})):
             record = copy.deepcopy(self.record)
-            record['receiving']['disposition'] = disposition
-            cases.append((record, 'NATIVE_COMPATIBILITY_SCOPE_NOT_SUPPORTED'))
+            record[extra] = value
+            cases.append((record, 'NATIVE_COMPATIBILITY_RECORD'))
         record = copy.deepcopy(self.record)
-        record['receiving']['purposes'] = ['health']
-        cases.append((record, 'NATIVE_COMPATIBILITY_SCOPE_NOT_SUPPORTED'))
+        record['observation']['config_contract'] = 'DG18-OWNED-STDIO-CONFIG-V1'
+        cases.append((record, 'NATIVE_COMPATIBILITY_OBSERVATION'))
         record = copy.deepcopy(self.record)
-        record['properties']['startup'].update(status='UNRESOLVED', basis='NONE', evidence=[], premises=[])
-        cases.append((seal_body(record), 'NATIVE_COMPATIBILITY_REQUIRED_PROPERTY_UNESTABLISHED:startup'))
+        record['artifact']['release'] = '0.175.0-preview'
+        cases.append((record, 'NATIVE_COMPATIBILITY_ARTIFACT'))
         record = copy.deepcopy(self.record)
         record['artifact']['sha256'] = '0' * 64
-        record['origin']['asset_sha256'] = '0' * 64
-        cases.append((seal_body(record), 'NATIVE_COMPATIBILITY_ARTIFACT'))
+        cases.append((record, 'NATIVE_COMPATIBILITY_ARTIFACT'))
         record = copy.deepcopy(self.record)
-        record['receiving']['record_body_sha256'] = '0' * 64
-        cases.append((record, 'NATIVE_COMPATIBILITY_RECEIVING'))
+        record['schema'] = 'implementaudit.codex-owned-stdio-compatibility.v1'
+        cases.append((record, 'NATIVE_COMPATIBILITY_CURRENT_V2_REQUIRED'))
         for record, reason in cases:
-            with self.subTest(reason=reason, disposition=record['receiving']['disposition']):
+            with self.subTest(reason=reason):
                 with self.assertRaisesRegex(self.provision.ProvisionRefusal, reason):
                     self.select(dict(self.grant(), native_compatibility=record), execute=True)
                 self.assertEqual((self.producer / self.provision.RUNNER_NAME).read_bytes(),
                                  self.rows[self.provision.RUNNER_NAME]['raw'])
 
+    def test_receipt_substitution_and_artifact_mismatch_refuse_before_selection(self):
+        grant = self.grant()
+        original = self.receipt_path.read_bytes()
+        self.receipt_path.write_bytes(original + b'\n')
+        with self.assertRaisesRegex(self.provision.ProvisionRefusal, 'INSTALLATION_RECEIPT_PIN_DIFFERS'):
+            self.select(grant, execute=True)
+        changed = copy.deepcopy(self.receipt)
+        changed['artifact']['release'] = '0.176.0'
+        self.receipt_path.write_bytes(record_bytes(changed))
+        grant['native_compatibility']['origin']['receipt'] = self.provision.pin_of(
+            self.receipt_path, self.receipt_path.read_bytes())
+        with self.assertRaisesRegex(self.provision.ProvisionRefusal, 'NATIVE_INSTALLATION_RECEIPT_BINDING'):
+            self.select(grant, execute=True)
+        self.assertEqual((self.producer / self.provision.RUNNER_NAME).read_bytes(),
+                         self.rows[self.provision.RUNNER_NAME]['raw'])
+        self.assertEqual(self.held_paths, set())
+
+    def test_actual_image_change_refuses_receiving_and_selection(self):
+        grant = self.grant()
+        self.image.write_bytes(b'different constructed executable bytes\n')
+        with self.assertRaisesRegex(self.provision.ProvisionRefusal, 'INSTALLATION_IMAGE_PIN_DIFFERS'):
+            self.select(grant, execute=True)
+        with self.assertRaisesRegex(self.provision.ProvisionRefusal, 'INSTALLATION_RECEIPT_IMAGE_DIFFERS'):
+            self.provision.command_stage_a_template(self.options(execute=True))
+        self.assertFalse((self.root / 'template.json').exists())
+        self.assertEqual(self.held_paths, set())
+
+    def test_receipt_alias_and_missing_receipt_refuse(self):
+        alias = self.root / 'receipt-alias.json'
+        try:
+            alias.symlink_to(self.receipt_path)
+        except OSError as exc:
+            self.skipTest('host cannot construct the file-symlink control: ' + type(exc).__name__)
+        with self.assertRaisesRegex(self.provision.ProvisionRefusal, 'INSTALLATION_RECEIPT_PATH_ALIASED_OR_RELATIVE'):
+            self.provision.command_stage_a_template(self.options(installation_receipt=str(alias)))
+        self.receipt_path.unlink()
+        with self.assertRaisesRegex(self.provision.ProvisionRefusal, 'INSTALLATION_RECEIPT_CUSTODY_REFUSED'):
+            self.select(self.grant(), execute=True)
+        self.assertEqual(self.held_paths, set())
+
     def test_manifest_mismatch_refuses_before_loading_compatibility_owner(self):
         path = self.producer / self.provision.OWNER_NAME
         path.write_bytes(path.read_bytes() + b'\n# Changed source\n')
         with self.assertRaisesRegex(self.provision.ProvisionRefusal, 'PRODUCER_MEMBER_CHANGED'):
-            self.provision.validate_stage_a_compatibility_v1(self.producer, self.binary, self.record)
+            self.provision.validate_stage_a_compatibility_v1(self.producer, self.binary, self.record, claim=self.claim)
         self.provision.load_from_bytes.assert_not_called()
 
     def test_owner_selected_nonadjacent_profile_and_legacy_default(self):
@@ -386,12 +514,12 @@ class ProvisionCompatibilityControls(unittest.TestCase):
         self.assertEqual(pin, self.provision.pin_of(path, path.read_bytes()))
         self.assertEqual(template, self.rows[self.provision.OWNER_NAME]['raw'])
 
-    def test_provider_v3_rejects_unqualified_record_before_claim_receiving(self):
+    def test_provider_v3_rejects_unknown_acquisition_before_claim_receiving(self):
         selected = self.provider_selection()
-        selected['native_compatibility']['receiving']['purposes'] = ['health']
+        selected['native_compatibility']['acquisition'] = 'TRUST_CALLER_QUALIFIED_STATUS'
         path = self.root / 'provider-selection.json'
         path.write_bytes(self.provision.canonical(selected))
-        with self.assertRaisesRegex(self.provision.ProvisionRefusal, 'NATIVE_COMPATIBILITY_SCOPE_NOT_SUPPORTED'):
+        with self.assertRaisesRegex(self.provision.ProvisionRefusal, 'NATIVE_COMPATIBILITY_RECORD'):
             self.provision.command_select_owner(self.options(selection=str(path), execute=True))
         self.claim._verify_selected_release_v2.assert_not_called()
         self.assertEqual(self.owner.read_bytes(), self.rows[self.provision.OWNER_NAME]['raw'])
@@ -401,8 +529,14 @@ class ProvisionCompatibilityControls(unittest.TestCase):
         with contextlib.redirect_stdout(output), self.assertRaises(SystemExit) as stopped:
             self.provision.main(['stage-a-template', '--help'])
         self.assertEqual(stopped.exception.code, 0)
-        for value in ('--compatibility-record', '--codex-home', 'initial-v2', 'named-initial-v2'):
+        for value in ('--installation-receipt', '--compatibility-record', '--codex-home',
+                      'initial-v2', 'named-initial-v2'):
             self.assertIn(value, output.getvalue())
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as stopped:
+            self.provision.main(['stage-a-template', '--target', str(self.target),
+                '--producer-root', str(self.producer), '--installation-receipt', str(self.receipt_path),
+                '--compatibility-record', str(self.record_path)])
+        self.assertEqual(stopped.exception.code, 2)
 
 
 if __name__ == '__main__':
