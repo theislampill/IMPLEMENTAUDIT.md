@@ -1548,6 +1548,22 @@ native-acquisition predicate; a broad earlier exception does not establish it.
   bind both exact size and digest after the repaired body is selected. Current
   composition/source admission and actual Windows qualification remain distinct.
 
+## DG18-CAPTURE-SELECTION
+
+- scripts/native-health-entry.py full scope publishes a fresh sealed capture.
+  The external native-entry-provision.py select-owner action can only bind its
+  nonce-bearing bytes after publication. An unselected template may wait,
+  bounded by operator time and the outer work deadline. The driver checks
+  producer custody during the wait. Changed code, cancellation and expiry
+  stop the operation before transfer. It never reseals or reopens on timeout.
+- The selected runtime still verifies the selection. bounded_source_owner.py
+  transfer_live_interval_v1 requires the exact sealed capture. Selection is
+  neither a route decision nor a grant. OPEN still requires the genuine
+  current pre-open record and host binding. After interruption reconcile
+  the journal and route owner without retry. See OrchestratorRefusalControls
+  in fixtures/canonical-state-rotation/native_health_entry_test.py. Actual
+  live transfer and consumption remain independent qualification questions.
+
 ## DG18-FINAL-ADMISSION
 
 - Extends DG18-POOLED-SUCCESSOR-OUTPUT. In rotate-canonical-state.py,

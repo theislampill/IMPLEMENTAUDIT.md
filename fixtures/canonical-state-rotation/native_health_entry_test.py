@@ -1738,10 +1738,66 @@ class OrchestratorRefusalControls(unittest.TestCase):
         self.operator.write('open-arguments.json', {'request': 'r', 'packet': 'p', 'logical_task': 't',
                                                     'expected_record': 'e', 'binding_generation': 'g'})
 
+    def test_capture_selection_can_arrive_after_seal_without_resealing_or_opening(self):
+        selected = self._route_owner(None)
+        transfer = mock.Mock(side_effect=ValueError('controlled preopen refusal'))
+        owners, producer = self._after_startup_owners(selected_owner=selected, transfer=transfer)
+        producer.seal = mock.Mock(wraps=producer.seal)
+        producer.check = mock.Mock()
+        pending = types.SimpleNamespace(OWNED_STDIO_SELECTION_PIN=None)
+        owners.load_selected_owner = mock.Mock(side_effect=[pending, selected])
+        self._write_open_inputs()
+        with self.assertRaisesRegex(entry.EntryStop, 'controlled preopen refusal'):
+            self._runner(owners)._after_startup(claim, {}, None, producer, {'thread_id': THREAD})
+        producer.seal.assert_called_once()
+        self.assertEqual(owners.load_selected_owner.call_count, 2)
+        transfer.assert_called_once()
+        self.assertEqual(self.journal.effects['R0033_OPEN']['state'], 'REFUSED_BEFORE_EFFECT')
+
+    def test_late_selection_cannot_consume_owner_cleanup_reserve(self):
+        selected = self._route_owner(None)
+        transfer = mock.Mock()
+        owners, producer = self._after_startup_owners(selected_owner=selected, transfer=transfer)
+        runner = self._runner(owners)
+        def slow_load():
+            runner._work_deadline = time.monotonic() - 1
+            return selected
+        owners.load_selected_owner = slow_load
+        self._write_open_inputs()
+        with self.assertRaisesRegex(entry.EntryStop, 'OWNER_DEADLINE_RESERVE_REACHED'):
+            runner._after_startup(claim, {}, None, producer, {'thread_id': THREAD})
+        transfer.assert_not_called()
+        self.assertNotIn('R0033_OPEN', self.journal.effects)
+
+    def test_wait_only_accepts_exact_pin_replacement_and_never_executes_drift(self):
+        path = self.operator.path('pending.py')
+        raw = b'OWNED_STDIO_SELECTION_PIN = None\n'
+        path.write_bytes(raw)
+        initial = entry.load_module('pending', path)
+        load = entry.selected_owner_loader_v1(path, raw, initial)
+        self.assertIs(load(), initial)
+        pin = {'path': 'input', 'bytes': 7, 'sha256': 'a' * 64}
+        selected = raw.replace(b'None', repr(pin).encode('ascii'))
+        path.write_bytes(selected + b'raise AssertionError("drift executed")\n')
+        with self.assertRaisesRegex(entry.EntryStop, 'SOURCE_OWNER_SELECTION_DRIFT'):
+            load()
+        path.write_bytes(selected)
+        self.assertEqual(load().OWNED_STDIO_SELECTION_PIN, pin)
+
+    def test_cancel_during_selection_wait_stops_before_open(self):
+        pending = types.SimpleNamespace(OWNED_STDIO_SELECTION_PIN=None)
+        owners, producer = self._after_startup_owners(selected_owner=pending)
+        producer.check = mock.Mock(side_effect=ValueError('LIVE_CAPTURE_CANCELLED'))
+        self._write_open_inputs()
+        with self.assertRaisesRegex(ValueError, 'LIVE_CAPTURE_CANCELLED'):
+            self._runner(owners)._after_startup(claim, {}, None, producer, {'thread_id': THREAD})
+        self.assertNotIn('R0033_OPEN', self.journal.effects)
+
     def test_unselected_source_owner_refuses_before_any_route_effect(self):
         real_owner = entry.load_module('_nhe_unselected_owner', OR_SOURCE_TEMPLATE)
         self.assertIsNone(real_owner.OWNED_STDIO_SELECTION_PIN)
         owners, producer = self._after_startup_owners(selected_owner=real_owner)
+        producer.check = mock.Mock()
         self._write_open_inputs()
         with self.assertRaisesRegex(entry.EntryStop, 'OWNED_STDIO_SELECTION_PIN_UNSELECTED'):
             self._runner(owners)._after_startup(claim, {}, None, producer, {'thread_id': THREAD})

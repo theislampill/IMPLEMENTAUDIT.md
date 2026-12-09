@@ -2296,14 +2296,31 @@ class NativeHealthEntryV1:
         capture = producer.seal(owners.seal_runtime(preliminary))
         path = operator.publish_fact('live-capture.json', capture)
         journal.event('LIVE_CAPTURE_SEALED', capture_path=str(path), capture_sha256=sha(path.read_bytes()))
-        selected_owner = owners.load_selected_owner()  # Refuses while the operator has not selected it.
-        if selected_owner.OWNED_STDIO_SELECTION_PIN is None:
-            raise EntryStop('OWNED_STDIO_SELECTION_PIN_UNSELECTED')
+        # Selection pins the nonce-bearing capture just published. Only an
+        # unselected slot can wait. A malformed or conflicting choice is final.
+        end = min(time.monotonic() + operator.wait_seconds, self._work_deadline)
+        while True:
+            if time.monotonic() >= self._work_deadline:
+                raise EntryStop('OWNER_DEADLINE_RESERVE_REACHED')
+            if time.monotonic() >= end:
+                raise EntryStop('OWNED_STDIO_SELECTION_PIN_UNSELECTED')
+            selected_owner = owners.load_selected_owner()
+            now = time.monotonic()
+            if now >= self._work_deadline:
+                raise EntryStop('OWNER_DEADLINE_RESERVE_REACHED')
+            if now >= end:
+                raise EntryStop('OWNED_STDIO_SELECTION_PIN_UNSELECTED')
+            if selected_owner.OWNED_STDIO_SELECTION_PIN is not None:
+                break
+            producer.check()
+            time.sleep(max(0.0, min(operator.poll, end - time.monotonic())))
         runtime = owners.selected_runtime(selected_owner)
         expected = dict(preliminary, producer_capture_pin=runtime[0]['producer_capture_pin'])
         if runtime[0] != expected:
             raise EntryStop('FINAL_SELECTION_DIFFERS_FROM_SEALED_PRELIMINARY')
         opening = decode(operator.await_bytes('open-arguments.json'))
+        if time.monotonic() >= self._work_deadline:
+            raise EntryStop('OWNER_DEADLINE_RESERVE_REACHED')
         helper = runtime[3]
         journal.intend('OWNED_INTERVAL_TRANSFER', 'transfer_owned_stdio_interval_v1 (inside initial_transfer_and_open_v1)')
         journal.intend('WARM_THREAD_RESUME', 'thread/resume (inside initial_transfer_and_open_v1)')
@@ -2547,6 +2564,36 @@ class NativeHealthEntryV1:
                 journal.reconcile(effect, disposition, **evidence)
 
 
+def selected_owner_loader_v1(path, template, unselected):
+    """Poll inert bytes. Execute only the provisioner's one literal slot replacement."""
+    import ast
+    slot = b'OWNED_STDIO_SELECTION_PIN = None'
+    if template.count(slot) != 1 or unselected.OWNED_STDIO_SELECTION_PIN is not None:
+        raise EntryStop('SOURCE_OWNER_SELECTION_DRIFT')
+    left, right = template.split(slot)
+    prefix = left + b'OWNED_STDIO_SELECTION_PIN = '
+
+    def load():
+        with path.open('rb') as stream:
+            raw = stream.read(512 * 1024 + 1)
+        if raw == template:
+            return unselected
+        if len(raw) > 512 * 1024 or not raw.startswith(prefix) or not raw.endswith(right):
+            raise EntryStop('SOURCE_OWNER_SELECTION_DRIFT')
+        literal = raw[len(prefix):len(raw) - len(right)]
+        try:
+            pin = ast.literal_eval(literal.decode('ascii'))
+        except (ValueError, SyntaxError, UnicodeError) as exc:
+            raise EntryStop('SOURCE_OWNER_SELECTION_DRIFT') from exc
+        if (type(pin) is not dict or set(pin) != {'path', 'bytes', 'sha256'}
+                or type(pin['path']) is not str or type(pin['bytes']) is not int
+                or type(pin['sha256']) is not str or repr(pin).encode('ascii') != literal):
+            raise EntryStop('SOURCE_OWNER_SELECTION_DRIFT')
+        return load_module('_native_entry_selected_owner', path, raw)
+
+    return load
+
+
 def owners_for_scope_v1(scope, *, claim, template, target, producer_root):
     """Existing-owner handles for one scope. STAGE_A_ONLY loads only what Stage A needs:
     no materialized/selected owner, code pins, observation owner, seal or selection runtime."""
@@ -2563,13 +2610,17 @@ def owners_for_scope_v1(scope, *, claim, template, target, producer_root):
     if scope != SCOPE_FULL:
         raise EntryStop('ENTRY_SCOPE_UNKNOWN:' + str(scope))
     scripts = target / 'skills/implementaudit/scripts'
-    unselected = load_module('_native_entry_unselected_owner', scripts / 'compaction-source-owner-codex-app.py')
+    owner_path = scripts / 'compaction-source-owner-codex-app.py'
+    owner_raw = owner_path.read_bytes()
+    if sha(owner_raw) != template.__nhe_loaded__['sha256']:
+        raise EntryStop('SOURCE_OWNER_SELECTION_DRIFT')
+    unselected = load_module('_native_entry_unselected_owner', owner_path, owner_raw)
     pins = code_pins_v1(scripts, target)
     obs = observation_owner_v1(unselected, scripts, pins)
     return types.SimpleNamespace(
         claim=claim, source_template=template, load_runner=load_runner, context=claim.discover,
         seal_runtime=lambda selected: runtime_for_selection_v1(unselected, selected, obs, pins),
-        load_selected_owner=lambda: load_module('_native_entry_selected_owner', scripts / 'compaction-source-owner-codex-app.py'),
+        load_selected_owner=selected_owner_loader_v1(owner_path, owner_raw, unselected),
         selected_runtime=lambda owner: owner._np_runtime(observation_owner_v1(owner, scripts, pins), pins))
 
 
