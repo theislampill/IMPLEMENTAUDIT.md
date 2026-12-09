@@ -860,7 +860,7 @@ class OwnedStdioLiveProducerV1:
         selected, custody_owner, protocol, helpers, _ = runtime
         require(self._sealed is None, 'LIVE_ACQUISITION_ALREADY_SEALED')
         self.check()
-        require(self.process.args == [selected['native_executable']['path'],'app-server','--listen','stdio://'] and
+        require(self.process.args == self.source_owner.owned_stdio_launch_argv_v1(selected) and
                 self.process_identity['image'] == selected['native_executable']['path'] and
                 self.pins == {'runner':selected['capture_producer_pin'],
                     **{key:selected['producer_dependencies'][name] for key,name in

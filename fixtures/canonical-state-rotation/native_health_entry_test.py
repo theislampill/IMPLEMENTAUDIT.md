@@ -4515,12 +4515,17 @@ class HealthOnlyScopeControls(unittest.TestCase):
     # ---- the ONE turn over the REAL loop and strict ledger (offline stub)
 
     def _live(self, mode, binding=None):
-        """Startup as the launcher drives it, with the health observer installed before the first request."""
+        """Startup as the launcher drives it, with the health observer installed before the first request.
+
+        `health_0174*` modes run the ledger under the 0.174 observation grammar the launcher selects (the grammar
+        whose terminal-health handoff carries the compaction veto); every other mode keeps the legacy grammar."""
         source = _load('_nhe_health_source_' + mode, OR_SOURCE_TEMPLATE)
         transport = _load('_nhe_health_loop_' + mode, PROSPECTIVE / 'owned_stdio_loop.py')
         process = subprocess.Popen([sys.executable, '-I', '-B', str(STUB), mode, str(self.directory),
                                     str(self.directory / 'rollout.jsonl')], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
-        loop = transport.OwnedStdioLoop(process, source, emit=lambda event: None, mode='strict')
+        grammar = ({'observation_profile': source.OWNED_STDIO_OBSERVATION_0174}
+                   if mode.startswith('health_0174') else {})
+        loop = transport.OwnedStdioLoop(process, source, emit=lambda event: None, mode='strict', **grammar)
 
         def close():
             try:
@@ -4660,6 +4665,48 @@ class HealthOnlyScopeControls(unittest.TestCase):
         self.assertEqual(self.journal.effects['HEALTH_TURN_START']['reconciled'], 'UNKNOWN')
         self._assert_witness_failed(live, stopped)
 
+    # ---- the existing nominated-health compaction veto (ledger native_observation_record_v1), 0.174 grammar
+
+    HANDOFF_RECORDS = ['rawResponse/completed', 'thread/tokenUsage/updated', 'turn/completed']
+
+    def test_0174_noncompacting_turn_passes_the_ledger_health_handoff_guard(self):
+        live = self._live('health_0174')
+        live.runner._health_turn(live.producer, live.facts, entry.health_turn_params_v1(live.facts))
+        guard = live.runner._health['witness']['ledger_health_handoff']
+        self.assertEqual((guard['method'], guard['grammar'], guard['records']),
+                         ('native_observation_record_v1', live.source.OWNED_STDIO_OBSERVATION_0174,
+                          self.HANDOFF_RECORDS))
+        self.assertRegex(guard['terminal_record_sha256'], '^[0-9a-f]{64}$')
+        digests = live.runner._health['observation_digests']
+        self.assertEqual(sorted(digests), sorted(self.HANDOFF_RECORDS))
+        final = self._final(live, entry.HEALTH_ONLY_COMPLETED)
+        self.assertEqual(final['status'], 'HEALTH_ONLY_COMPLETED')
+        self.assertEqual(final['health_turn']['observation_digests'], digests)
+        self.assertIsNone(final['health_turn']['witness_refusal_code'])
+
+    def _assert_compaction_vetoed(self, mode):
+        live = self._live(mode)
+        with self.assertRaises(entry.EntryStop) as stopped:
+            live.runner._health_turn(live.producer, live.facts, entry.health_turn_params_v1(live.facts))
+        self.assertIn('OBSERVATION_0174_COMPACTION_DURING_HEALTH', stopped.exception.code)
+        # The ledger admitted the frames and completed the turn: only the existing handoff guard refused it.
+        self.assertEqual(live.observer.tool_calls_observed, 0)
+        self.assertEqual(live.loop.ledger._last_completed, 'turn-stub-1')
+        self.assertEqual(live.runner._health['witness_refusal_code'], 'OBSERVATION_0174_COMPACTION_DURING_HEALTH')
+        self.assertEqual(self.journal.effects['HEALTH_TURN_START']['reconciled'], 'UNKNOWN')
+        final = self._assert_witness_failed(live, stopped)
+        self.assertEqual(final['health_turn']['witness_refusal_code'], 'OBSERVATION_0174_COMPACTION_DURING_HEALTH')
+        digests = final['health_turn']['observation_digests']
+        self.assertEqual(sorted(digests), sorted(self.HANDOFF_RECORDS))  # Actual raw/terminal frames, for identity.
+        self.assertTrue(all(len(value) == 64 for value in digests.values()), digests)
+        return final
+
+    def test_0174_raw_only_compaction_is_vetoed_as_a_failed_witness(self):
+        self._assert_compaction_vetoed('health_0174_raw_compaction')
+
+    def test_0174_terminal_summary_compaction_is_vetoed_as_a_failed_witness(self):
+        self._assert_compaction_vetoed('health_0174_summary_compaction')
+
     def test_turn_timeout_is_bounded_by_the_original_owner_deadline(self):
         # Work deadline = owner deadline - CLEANUP_RESERVE_SECONDS = now + 1.5 s, far below HEALTH_TURN_SECONDS.
         binding = {'deadline_monotonic_ns': int((time.monotonic() + entry.CLEANUP_RESERVE_SECONDS + 1.5) * 1e9)}
@@ -4721,6 +4768,9 @@ class HealthOnlyRunControls(unittest.TestCase):
                       'rotation'):
             self.assertEqual(final[field], 'NOT_EXERCISED', field)
         self.assertEqual(final['health_turn']['release_admission']['purpose'], 'health')
+        guard = final['health_turn_witness']['ledger_health_handoff']  # Applied under the launcher's 0.174 grammar.
+        self.assertEqual((guard['method'], guard['grammar']),
+                         ('native_observation_record_v1', 'codex-app-server-0.174.0-windows-owned-stdio-v1'))
         # One process, one startup, one thread, one turn: no resume, no second thread/start, no consumer launch.
         self.assertEqual(value['received'], ['initialize', 'initialized', 'config/read', 'thread/start', 'thread/read',
                                              'turn/start', 'thread/read'])

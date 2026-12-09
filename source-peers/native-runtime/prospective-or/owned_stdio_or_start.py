@@ -18,10 +18,12 @@ OR_STAGE_A_GRANT_PIN = None
 MAX_STAGE_A_SECONDS = 600
 MAX_INSTALLATION_RECEIPT_BYTES = 64 * 1024
 MAX_STARTUP_REQUIREMENTS_BYTES = 256 * 1024
-# The model-free pre-server requirements read: its own bound inside the operation deadline, plus a short
-# retirement grace (kill, exit and pipe EOF) that also stays inside it.
+# The model-free pre-server requirements read: its own bound, ending this reserve before the grant window's end,
+# then a finite retirement grace (kill, exit and pipe EOF). That cleanup of the precheck child may complete just
+# after the grant expiry; it is not a strict pre-expiry guarantee. The subsequent check() still refuses any regular
+# server launch after expiry, and the watchdog and the outside owner are unchanged.
 STARTUP_REQUIREMENTS_SECONDS = 20.0
-STARTUP_REQUIREMENTS_RETIRE_SECONDS = 0.5  # Kill-and-reap reserve kept inside the grant window.
+STARTUP_REQUIREMENTS_RETIRE_SECONDS = 0.5  # Kill-and-reap reserve before the window end; cleanup may overrun it.
 # Root overrides applied before any subcommand: hooks/plugins/apps disabled before startup, no notify program.
 ROOT_OVERRIDES = ('--disable', 'hooks', '--disable', 'plugins', '--disable', 'apps', '-c', 'notify=[]')
 # Same held image, cwd, CODEX_HOME and stripped environment; only the startup mode differs. No --listen/--stdio.

@@ -783,7 +783,9 @@ def health_turn_witness_v1(native, observer, loop, *, thread_id, turn_id, source
     Uses only actual observations and pure existing owners with their declared inputs: the strict ledger's own
     quiescence receipt (acquire() with no reservation), the closing-read source check the stdio owner applies
     (live_acquisition_facts_v1), and canonical_rotation_inputs.parse_exact_usage_v1 / codex_window_v2 (no issuer
-    authority). Any gap, tool/approval frame, foreign or duplicate frame is a failed witness (unknown=True)."""
+    authority), and the strict ledger's existing terminal-health handoff guard native_observation_record_v1 (the
+    nominated-health compaction veto) on the actual raw/window/terminal frames. Any gap, tool/approval frame,
+    foreign or duplicate frame, or handoff refusal is a failed witness (unknown=True)."""
     def fail(reason):
         raise EntryStop('HEALTH_TURN_WITNESS_FAILED:' + reason, unknown=True)
     if observer.tool_calls_observed or observer.server_requests_observed:
@@ -815,8 +817,25 @@ def health_turn_witness_v1(native, observer, loop, *, thread_id, turn_id, source
             fail('EXACT_USAGE_OR_WINDOW_UNAVAILABLE:' + method + ':' + str(len(by_method.get(method, ()))))
     if len(by_method.get('turn/started', ())) > 1:
         fail('DUPLICATE_TURN_STARTED')
-    raw, window, done = (by_method[m][0] for m in ('rawResponse/completed', 'thread/tokenUsage/updated',
-                                                   'turn/completed'))
+    handoff = ('rawResponse/completed', 'thread/tokenUsage/updated', 'turn/completed')
+    raw, window, done = (by_method[m][0] for m in handoff)
+    # Identity of the actual raw/window/terminal frames, kept on success and on every refusal below.
+    digests = {m: sha(canonical(by_method[m][0]['message'])) for m in handoff}
+    # The existing nominated-health guard: the strict ledger's own terminal-health handoff
+    # (native_observation_record_v1), fed exactly the three actual frames the loop hands to a health state
+    # (owned_stdio_loop._admit_record), in wire order. Under the 0.174 grammar it refuses a turn on which the ledger
+    # recorded compaction (live item, raw payload or terminal summary) with OBSERVATION_0174_COMPACTION_DURING_HEALTH
+    # and revalidates the terminal; under the legacy grammar it returns the record unchanged.
+    ledger = loop.ledger
+    try:
+        with ledger._lock:
+            projected = [ledger.native_observation_record_v1(row['message']) for row in (raw, window, done)]
+    except Exception as exc:
+        stop = EntryStop('HEALTH_TURN_WITNESS_FAILED:LEDGER_HEALTH_HANDOFF_REFUSED:' + str(exc)[:120], unknown=True)
+        stop.evidence = {'observation_digests': digests, 'witness_refusal_code': str(exc)[:120]}
+        raise stop from exc
+    guard = {'method': 'native_observation_record_v1', 'grammar': getattr(ledger, '_observation_grammar', None),
+             'records': list(handoff), 'terminal_record_sha256': sha(canonical(projected[2]))}
     revisions = [row['stream_revision'] for row in (raw, window, done)]
     if not all(type(r) is int for r in revisions) or not revisions[0] < revisions[1] < revisions[2]:
         fail('WIRE_ORDER_CHANGED')
@@ -833,6 +852,7 @@ def health_turn_witness_v1(native, observer, loop, *, thread_id, turn_id, source
             'stream_revisions': {row['message']['method']: row['stream_revision'] for row in rows},
             'received_at_unix_ms': {row['message']['method']: row['received_at_unix_ms'] for row in rows},
             'quiescence': {'thread_id': receipt.thread_id, 'turn_id': receipt.turn_id},
+            'ledger_health_handoff': guard, 'observation_digests': digests,
             'closing_read_sha256': read[1], 'source_path': source_path,
             'tool_calls_observed': observer.tool_calls_observed,
             'server_requests_observed': observer.server_requests_observed,
@@ -1740,7 +1760,9 @@ class NativeHealthEntryV1:
                           else 'HEALTH_TURN_WITNESS_FAILED_OR_UNKNOWN' if dispatched else 'HEALTH_TURN_NOT_DISPATCHED')
         route = NOT_EXERCISED if not entered and not outside else 'ENTERED_AND_REFUSED:' + ','.join(entered + outside)
         turn = {'dispatched': dispatched, 'effect_state': turn_state, 'attempts': 1 if dispatched else 0,
-                'retries': 0, 'witness_failure': health.get('witness_failure')}
+                'retries': 0, 'witness_failure': health.get('witness_failure'),
+                'witness_refusal_code': health.get('witness_refusal_code'),
+                'observation_digests': health.get('observation_digests')}
         turn.update({k: health[k] for k in ('thread_id', 'turn_id', 'model', 'params_sha256', 'input_sha256',
                                             'deadline_seconds', 'release_admission') if k in health})
         return dict(status=status, retirement=retirement, scope=self.scope, operation_kind=HEALTH_ONLY_OPERATION_KIND,
@@ -2219,9 +2241,12 @@ class NativeHealthEntryV1:
         except BaseException as exc:
             if not isinstance(exc, Exception):
                 self._defer(exc)
+            evidence = getattr(exc, 'evidence', None)  # A witness refusal keeps the actual frames' identity.
+            if type(evidence) is dict:
+                health.update(evidence)
             self._health_witness_failed(exc.code if isinstance(exc, EntryStop) else safe_repr(exc, 200))
             raise
-        health['witness'] = witness
+        health['witness'], health['observation_digests'] = witness, witness['observation_digests']
         journal.event('HEALTH_TURN_WITNESSED', **witness)
 
     def _health_witness_failed(self, code):

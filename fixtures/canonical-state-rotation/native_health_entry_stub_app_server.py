@@ -27,6 +27,8 @@ no_usage: normal, but the turn carries no rawResponse/completed and no thread/to
 approval_request: after turn/started, a server-initiated approval request (id + method) the ledger refuses.
 health_0174 / health_0174_tool: startup as normal; the turn frames use the 0.174 observation dialect the launcher
 selects (rootTurnId, item clocks), with a commandExecution item in the _tool variant.
+health_0174_raw_compaction: health_0174 plus one raw rawResponseItem/completed `context_compaction` payload.
+health_0174_summary_compaction: health_0174 whose turn/completed summary items carry one `contextCompaction`.
 
 Pre-server requirements (the launcher's model-free `... app-server --strict-config --print-startup-config` run; the
 harness appends `--print-startup-config` after ROLLOUT): print the startup-config JSON once and exit 0, with
@@ -224,11 +226,24 @@ for line in sys.stdin:
                                                              'startedAtMs': clock}})
                 send({'method': 'item/completed', 'params': {'threadId': THREAD, 'turnId': TURN, 'item': item,
                                                                'completedAtMs': clock}})
+            # Compaction shapes are the reviewer's counterexample inputs (evidence/host-compat/contract/
+            # native-v2-receiving health-compaction-{raw,summary}_compaction-input.json), ids rebound to this stub.
+            if MODE == 'health_0174_raw_compaction':  # Raw payload only; no typed item, no terminal summary.
+                send({'method': 'rawResponseItem/completed', 'params': {'threadId': THREAD, 'turnId': TURN,
+                      'item': {'type': 'context_compaction', 'id': None, 'encrypted_content': None,
+                               'internal_chat_message_metadata_passthrough': {'turn_id': TURN}}}})
             send({'method': 'rawResponse/completed', 'params': {'threadId': THREAD, 'turnId': TURN,
                                                                   'responseId': 'resp_stub_1', 'usage': usage}})
             send({'method': 'thread/tokenUsage/updated', 'params': {'threadId': THREAD, 'turnId': TURN,
                   'tokenUsage': {'last': usage, 'total': usage, 'modelContextWindow': 272000}}})
-            send({'method': 'turn/completed', 'params': {'threadId': THREAD, 'turn': dict(turn, status='completed')}})
+            # Terminal summary only: a contextCompaction item in turn/completed's items, never a live item pair.
+            terminal = dict(turn, status='completed')
+            if MODE == 'health_0174_summary_compaction':
+                terminal.update(itemsView='summary', items=[
+                    {'completedAtMs': clock, 'id': 'item-agent', 'phase': 'final_answer', 'text': 'OK',
+                     'type': 'agentMessage'},
+                    {'id': 'compact-summary', 'type': 'contextCompaction'}])
+            send({'method': 'turn/completed', 'params': {'threadId': THREAD, 'turn': terminal}})
             continue
         send({'id': message['id'], 'result': {'turn': {'id': TURN, 'status': 'inProgress', 'items': []}}})
         send({'method': 'turn/started', 'params': {'threadId': THREAD, 'turn': {'id': TURN, 'status': 'inProgress'}}})

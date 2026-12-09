@@ -283,6 +283,73 @@ class SelectionTransfer(unittest.TestCase):
             BSO._dg18_profile_v1(CSO, selected(record()), 'support')
 
 
+IMAGE_PATH = str(Path(tempfile.gettempdir()).resolve() / 'constructed-no-native-image.exe')  # Never executed.
+OLD_ARGV = [IMAGE_PATH, 'app-server', '--listen', 'stdio://']
+NEW_ARGV = [IMAGE_PATH, '--disable', 'hooks', '--disable', 'plugins', '--disable', 'apps',
+            '-c', 'notify=[]', 'app-server', '--strict-config', '--listen', 'stdio://']
+PIN = {'path': 'constructed', 'bytes': 1, 'sha256': 'a' * 64}
+DEPENDENCIES = {'owned_stdio_loop.py': dict(PIN, path='loop'), 'claim-run-rotation.py': dict(PIN, path='claim'),
+                'bounded_source_owner.py': dict(PIN, path='helper'),
+                'compaction-source-owner-codex-app.py': dict(PIN, path='cso')}
+
+
+class SealLaunchVector(unittest.TestCase):
+    """The actual `_seal` boundary with the real CSO launch-vector owner; only the facts read after it is stubbed."""
+
+    def with_path(self, value):
+        value = copy.deepcopy(value)
+        value['native_executable']['path'] = IMAGE_PATH
+        return dict(value, capture_producer_pin=dict(PIN), producer_dependencies=copy.deepcopy(DEPENDENCIES))
+
+    def seal(self, value, argv, *, image=IMAGE_PATH):
+        producer = object.__new__(BSO.OwnedStdioLiveProducerV1)
+        producer._sealed, producer.check, producer.source_owner = None, lambda: None, CSO
+        producer.process = types.SimpleNamespace(args=list(argv))
+        producer.process_identity = {'image': image}
+        producer.pins = {'runner': dict(PIN), 'loop': dict(PIN, path='loop'), 'claim': dict(PIN, path='claim'),
+                         'helper': dict(PIN, path='helper'), 'source_owner': dict(PIN, path='cso')}
+
+        def passed():
+            raise Stop('constructed: launch comparison passed')
+        producer.loop = types.SimpleNamespace(live_acquisition_facts_v1=passed)
+        return producer._seal((value, None, None, None, None), 'nonce', 0)
+
+    def test_current_selection_seals_with_its_restricted_vector(self):
+        with self.assertRaises(Stop):
+            self.seal(self.with_path(selected(record())), NEW_ARGV)
+
+    def test_current_selection_with_the_old_vector_is_refused(self):
+        with self.assertRaisesRegex(ValueError, 'LIVE_PRODUCER_OR_LAUNCH_DIFFERS'):
+            self.seal(self.with_path(selected(record())), OLD_ARGV)
+
+    def test_historical_selection_keeps_its_old_vector(self):
+        with self.assertRaises(Stop):
+            self.seal(self.with_path(historical()), OLD_ARGV)
+        with self.assertRaisesRegex(ValueError, 'LIVE_PRODUCER_OR_LAUNCH_DIFFERS'):
+            self.seal(self.with_path(historical()), NEW_ARGV)
+
+    def test_altered_transport_or_guard_is_refused(self):
+        value = self.with_path(selected(record()))
+        tail = NEW_ARGV.index('--listen') + 1
+        for argv in (NEW_ARGV[:tail] + ['ws://127.0.0.1:4500'],      # Second transport.
+                     [a for a in NEW_ARGV if a != '--strict-config'],  # Missing strict config.
+                     NEW_ARGV[:1] + NEW_ARGV[3:],                      # Missing `--disable hooks`.
+                     NEW_ARGV + ['--extra'],                           # Extra argument.
+                     ['C:/other/codex.exe'] + NEW_ARGV[1:]):           # Different image.
+            with self.subTest(argv=argv), self.assertRaisesRegex(ValueError, 'LIVE_PRODUCER_OR_LAUNCH_DIFFERS'):
+                self.seal(value, argv)
+        with self.assertRaisesRegex(ValueError, 'LIVE_PRODUCER_OR_LAUNCH_DIFFERS'):
+            self.seal(value, NEW_ARGV, image='C:/other/codex.exe')  # Image/process conjunction kept.
+
+    def test_unknown_selection_or_relative_image_is_refused(self):
+        with self.assertRaises(ValueError):
+            self.seal(self.with_path(historical('0.999.0')), OLD_ARGV)
+        value = self.with_path(selected(record()))
+        value['native_executable']['path'] = 'codex.exe'
+        with self.assertRaisesRegex(ValueError, 'NATIVE_COMPATIBILITY_LAUNCH_IMAGE_PATH'):
+            self.seal(value, ['codex.exe'] + NEW_ARGV[1:], image='codex.exe')
+
+
 class StaticBounds(unittest.TestCase):
     def test_no_release_literal_or_table_and_size_bound(self):
         raw = PATH.read_bytes()

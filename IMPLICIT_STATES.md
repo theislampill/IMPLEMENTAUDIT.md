@@ -856,9 +856,17 @@ limit. It cannot determine why an author edited packaged text.
   record, a missing/changed/foreign receipt, an image differing from pin or
   artifact, a hook/MCP config, a forced integration requirement, a precheck
   timeout/overflow/non-zero exit/unretired child, enabled hooks/plugins/apps,
-  non-empty notify or an enabled MCP server refuses. The precheck keeps a 0.5 s
-  kill-and-reap reserve inside the grant window (else
-  `OR_STAGE_A_STARTUP_REQUIREMENTS_DEADLINE`). BSO's maintenance,
+  non-empty notify or an enabled MCP server refuses. The precheck's read bound
+  ends a 0.5 s kill-and-reap reserve before the grant window's end (else
+  `OR_STAGE_A_STARTUP_REQUIREMENTS_DEADLINE`); its finite cleanup grace may
+  complete just after the grant expiry, so this is not a strict pre-expiry
+  guarantee. The subsequent `check()` still refuses any regular server launch
+  after expiry, and the watchdog and the outside owner are unchanged (no new
+  timing ceiling or scheduler guarantee). BSO `_seal` compares the live
+  process argv with the CSO's `owned_stdio_launch_argv_v1(selected)` (v3: the
+  restricted vector; recognised historical: the old vector; unknown refuses),
+  keeping its image/process/dependency conjunction
+  (`LIVE_PRODUCER_OR_LAUNCH_DIFFERS`; `SealLaunchVector` controls). BSO's maintenance,
   current-window, transfer and pre-D/post-D comparisons call the CSO and
   compare the whole descriptor; an unknown release raises.
 - Historical schemas (`stage-a.v2`, `initial-v1`, `named-initial-v1`) still
@@ -1744,8 +1752,19 @@ code. They are closed by removal, not by repair. See the control equivalence tab
     exactly one `turn/start`; observer complete; the strict ledger's `acquire()` receipt (no reservation) names this
     thread/turn; the closing read names this thread and the startup source path with no ingress after it; exactly one
     `rawResponse/completed`, `thread/tokenUsage/updated` and `turn/completed` for this thread/turn, in that wire
-    order; `parse_exact_usage_v1` and `codex_window_v2` accept them. Receipt clocks are the observer's, taken in the
-    reader thread right after ledger admission; stream revision is the loop's wire ordinal.
+    order; the strict ledger's existing terminal-health handoff guard `native_observation_record_v1` (called under
+    the ledger lock on exactly those three actual frames, in wire order, as the loop's own health handoff feeds it)
+    accepts them; `parse_exact_usage_v1` and `codex_window_v2` accept them. Receipt clocks are the observer's, taken
+    in the reader thread right after ledger admission; stream revision is the loop's wire ordinal.
+  - Compaction veto (added 2026-12-09 after independent review): under the 0.174 grammar the ledger admits and
+    records raw `compaction`/`context_compaction` payloads and a terminal-summary `contextCompaction` (neither counts
+    as a tool item), and the handoff guard refuses that turn with `OBSERVATION_0174_COMPACTION_DURING_HEALTH` (it
+    also revalidates the terminal: `OBSERVATION_0174_TERMINAL_NOT_RECEIVED`). Any refusal is the failed/unknown witness
+    below, with zero retries; FINAL `health_turn` keeps `witness_refusal_code` and the actual frames'
+    `observation_digests` (sha256 of the canonical raw/window/terminal messages). On success the witness carries
+    `ledger_health_handoff` (method, grammar, records, `terminal_record_sha256` of the projected terminal). Under the
+    legacy grammar the guard returns the record unchanged (no veto exists there). No profile was added, the guard
+    was not relaxed, and the 29 s/30 s bounds and the join are unchanged.
   - After dispatch, any failure is a failed/unknown witness: a CONFIRMED start is reconciled `UNKNOWN` (so FINAL
     `unknown` names `HEALTH_TURN_START`), status `HEALTH_ONLY_TURN_WITNESS_FAILED_OR_UNKNOWN`; never a clean refusal,
     never retried. Before dispatch a refusal is `HEALTH_ONLY_REFUSED_BEFORE_TURN_DISPATCH`. Success is
@@ -1757,7 +1776,8 @@ code. They are closed by removal, not by repair. See the control equivalence tab
     `tool_calls_observed`, `server_requests_observed`, `full_route_exercised: false`, and `NOT_EXERCISED` for
     preparation, requester, reservation, native lease, READY publication, consumer and rotation.
   - Verified offline only: `HealthOnlyScopeControls` (real loop + strict ledger, legacy grammar, stub modes `normal`,
-    `tool_item`, `approval_request`, `no_usage`, `silent_turn`) and `HealthOnlyRunControls` (real launcher copy under
+    `tool_item`, `approval_request`, `no_usage`, `silent_turn`; 0.174 grammar for `health_0174`,
+    `health_0174_raw_compaction`, `health_0174_summary_compaction`) and `HealthOnlyRunControls` (real launcher copy under
     the real owner, 0.174 grammar, stub modes `health_0174`, `health_0174_tool`). Never run against a real Codex
     app-server or model; the 0.174 turn wire shapes are stub assumptions.
   - Open: the join has not adopted `HEALTH_ONLY_COMPLETED` (`SUCCESS_STATUSES` unchanged), so a clean health-only
