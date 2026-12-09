@@ -8,6 +8,7 @@ from pathlib import Path
 import queue
 import sys
 import unittest
+from unittest import mock
 
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[2]
@@ -31,7 +32,7 @@ def constructed_record(release='0.175.0'):
     artifact = {'release': release, 'platform': 'windows-x86_64', 'bytes': 123456,
                 'sha256': hashlib.sha256(('CONSTRUCTED-NO-NATIVE-IMAGE:' + release).encode()).hexdigest()}
     return SOURCE.owned_stdio_runtime_selection_v2(artifact,
-        {'path': '/constructed/installation-receipt.json', 'bytes': 700, 'sha256': 'b' * 64})
+        {'path': 'C:/constructed/installation-receipt.json', 'bytes': 700, 'sha256': 'b' * 64})
 
 def configuration():
     return {'config': {'features': {'hooks': False, 'plugins': False, 'apps': False},
@@ -60,6 +61,75 @@ def capture(record):
             'native_executable_sha256': record['artifact']['sha256']}
 
 class CompatibilityControls(unittest.TestCase):
+    def _reservation_launch_boundary(self, provider, argv, accepted):
+        # Execute the actual constructor through its launch check. The next
+        # owner read is an explicit sentinel; no episode or effect is created.
+        class ReachedEpisode(Exception):
+            pass
+        class Process:
+            def __init__(self):
+                self.args, self.stdin, self.stdout = argv, object(), object()
+            def poll(self):
+                return None
+        process = Process()
+        with mock.patch('subprocess.Popen', Process), \
+                mock.patch.object(SOURCE, 'OWNED_STDIO_SELECTION_PIN', {}), \
+                mock.patch.object(SOURCE, '_np_episode', side_effect=ReachedEpisode) as next_owner:
+            if accepted:
+                with self.assertRaises(ReachedEpisode):
+                    SOURCE.OwnedStdioRotationReservationV1((provider,), None, process, None, None, None)
+                next_owner.assert_called_once()
+            else:
+                with self.assertRaises(ValueError):
+                    SOURCE.OwnedStdioRotationReservationV1((provider,), None, process, None, None, None)
+                next_owner.assert_not_called()
+
+    def test_current_reservation_accepts_exact_restricted_launch_only(self):
+        provider = selected(constructed_record())
+        provider['native_executable']['path'] = 'C:/constructed/codex.exe'
+        argv = ['C:/constructed/codex.exe', '--disable', 'hooks', '--disable', 'plugins',
+                '--disable', 'apps', '-c', 'notify=[]', 'app-server', '--strict-config', '--listen', 'stdio://']
+        self._reservation_launch_boundary(provider, argv, True)
+        variants = [argv[:index] + argv[index + 1:] for index in range(1, len(argv))]
+        variants += [[argv[0], 'app-server', '--listen', 'stdio://'],
+                     ['C:/different/codex.exe', *argv[1:]], [*argv, '--listen', 'tcp://127.0.0.1:1234']]
+        for old, new in (('hooks', 'unrelated'), ('notify=[]', 'notify=["external"]'),
+                         ('--strict-config', '--startup-oauth'), ('stdio://', 'tcp://127.0.0.1:1234')):
+            changed = list(argv); changed[changed.index(old)] = new; variants.append(changed)
+        for index, changed in enumerate(variants):
+            with self.subTest(index=index):
+                self._reservation_launch_boundary(provider, changed, False)
+
+    def test_historical_reservation_keeps_its_exact_launch_contract(self):
+        image = 'C:/constructed/codex.exe'
+        old = [image, 'app-server', '--listen', 'stdio://']
+        current = [image, '--disable', 'hooks', '--disable', 'plugins', '--disable', 'apps',
+                   '-c', 'notify=[]', 'app-server', '--strict-config', '--listen', 'stdio://']
+        for schema, profile, version, artifact in (
+                ('implementaudit.codex-owned-stdio-provider-selection.v1', SOURCE.OWNED_STDIO_PROFILE,
+                 '0.153.4', {'bytes': 123456, 'sha256': 'e' * 64}),
+                ('implementaudit.codex-owned-stdio-provider-selection.v2', SOURCE.WINDOW_PROFILE_V2,
+                 '0.174.0', WIRE.IMAGE)):
+            provider = {'schema': schema, 'profile_id': profile, 'cli_version': version,
+                        'native_version': 'codex-cli ' + version, 'native_executable': dict(artifact, path=image)}
+            with self.subTest(version=version):
+                self._reservation_launch_boundary(provider, old, True)
+                self._reservation_launch_boundary(provider, current, False)
+
+    def test_launch_selector_cannot_downgrade_unknown_or_mismatched_current_records(self):
+        provider = selected(constructed_record())
+        provider['native_executable']['path'] = 'C:/constructed/codex.exe'
+        argv = SOURCE.owned_stdio_launch_argv_v1(provider)
+        variants = [dict(provider, schema='unknown'), dict(provider, cli_version='0.174.0'),
+                    dict(provider, profile_id=SOURCE.OWNED_STDIO_PROFILE),
+                    {k: v for k, v in provider.items() if k != 'native_compatibility'},
+                    dict(provider, schema='implementaudit.codex-owned-stdio-provider-selection.v2')]
+        for path in ('relative.exe', '', True, 'C:/constructed/\x00codex.exe'):
+            variants.append(dict(provider, native_executable=dict(provider['native_executable'], path=path)))
+        for index, changed in enumerate(variants):
+            with self.subTest(index=index):
+                self._reservation_launch_boundary(changed, argv, False)
+
     def test_compatible_release_data_changes_without_core_amendment(self):
         source_before = SOURCE_PATH.read_bytes()
         profiles = []
@@ -104,8 +174,8 @@ class CompatibilityControls(unittest.TestCase):
                 SOURCE.require_owned_stdio_release_v1(binary(record), record)
         record = constructed_record()
         for pin in (None, {}, {'path': 'relative', 'bytes': 2, 'sha256': 'b' * 64},
-                    {'path': '/valid', 'bytes': True, 'sha256': 'b' * 64},
-                    {'path': '/valid', 'bytes': 65537, 'sha256': 'b' * 64}):
+                    {'path': 'C:/valid', 'bytes': True, 'sha256': 'b' * 64},
+                    {'path': 'C:/valid', 'bytes': 65537, 'sha256': 'b' * 64}):
             changed = copy.deepcopy(record); changed['origin']['receipt'] = pin
             with self.subTest(pin=pin), self.assertRaises(ValueError):
                 SOURCE.require_owned_stdio_release_v1(binary(record), changed)
@@ -198,9 +268,9 @@ class CompatibilityControls(unittest.TestCase):
             ledger.after_record({'id': 1, 'result': {}})
             ledger.before_send({'method': 'initialized'})
             if type(chosen) is dict:
-                ledger.before_send({'id': 9, 'method': 'config/read', 'params': {'cwd': '/constructed', 'includeLayers': True}})
+                ledger.before_send({'id': 9, 'method': 'config/read', 'params': {'cwd': 'C:/constructed', 'includeLayers': True}})
                 ledger.after_record({'id': 9, 'result': configuration()})
-            ledger.before_send({'id': 2, 'method': 'thread/start', 'params': {'cwd': '/constructed'}})
+            ledger.before_send({'id': 2, 'method': 'thread/start', 'params': {'cwd': 'C:/constructed'}})
             ledger.after_record({'id': 2, 'result': {'thread': {'id': WIRE.THREAD}}})
             ledger.before_send({'id': 3, 'method': 'turn/start', 'params': {'threadId': WIRE.THREAD}})
             ledger.after_record({'id': 3, 'result': {'turn': WIRE.turn()}})
@@ -237,21 +307,21 @@ class CompatibilityControls(unittest.TestCase):
             for value in (True, 0, None):
                 result = configuration(); result['config']['features'][name] = value
                 with self.subTest(name=name, value=value), self.assertRaises(ValueError):
-                    SOURCE.owned_stdio_runtime_configuration_v2(result, '/constructed')
+                    SOURCE.owned_stdio_runtime_configuration_v2(result, 'C:/constructed')
         for servers in (None, [], {'test': {}}, {'test': {'enabled': True}}, {'test': {'enabled': 0}}):
             result = configuration(); result['config']['mcp_servers'] = servers
             with self.subTest(servers=servers), self.assertRaises(ValueError):
-                SOURCE.owned_stdio_runtime_configuration_v2(result, '/constructed')
+                SOURCE.owned_stdio_runtime_configuration_v2(result, 'C:/constructed')
         for notify in (None, 'none', ['command']):
             result = configuration(); result['config']['notify'] = notify
             with self.subTest(notify=notify), self.assertRaises(ValueError):
-                SOURCE.owned_stdio_runtime_configuration_v2(result, '/constructed')
+                SOURCE.owned_stdio_runtime_configuration_v2(result, 'C:/constructed')
 
     def test_config_projection_discards_private_values_and_allows_disabled_definitions(self):
         result = configuration()
         result['config']['mcp_servers'] = {'disabled': {'enabled': False, 'secret': 'PRIVATE-CONSTRUCTED-VALUE'}}
         result['config']['profiles'] = {'unused': {'hooks': {'command': 'inactive'}}}
-        projected = SOURCE.owned_stdio_runtime_configuration_v2(result, '/constructed')
+        projected = SOURCE.owned_stdio_runtime_configuration_v2(result, 'C:/constructed')
         self.assertNotIn('PRIVATE-CONSTRUCTED-VALUE', json.dumps(projected))
         self.assertEqual(projected['configured_mcp_count'], 1)
         self.assertEqual(projected['active_mcp_count'], 0)
@@ -259,30 +329,30 @@ class CompatibilityControls(unittest.TestCase):
         self.assertEqual(projected['canonical_response_sha256'], digest(result))
         for changed in (dict(result, layers=None), dict(result, unexpected=True)):
             with self.assertRaises(ValueError):
-                SOURCE.owned_stdio_runtime_configuration_v2(changed, '/constructed')
+                SOURCE.owned_stdio_runtime_configuration_v2(changed, 'C:/constructed')
 
     def test_current_start_requires_actual_config_reply_for_same_cwd(self):
         ledger = initialized_ledger()
         with self.assertRaisesRegex(SOURCE.QuiescenceRefusal, 'CONFIG_NOT_ADMITTED'):
-            ledger.before_send({'id': 2, 'method': 'thread/start', 'params': {'cwd': '/constructed'}})
+            ledger.before_send({'id': 2, 'method': 'thread/start', 'params': {'cwd': 'C:/constructed'}})
         ledger = initialized_ledger()
-        ledger.before_send({'id': 2, 'method': 'config/read', 'params': {'cwd': '/constructed', 'includeLayers': True}})
+        ledger.before_send({'id': 2, 'method': 'config/read', 'params': {'cwd': 'C:/constructed', 'includeLayers': True}})
         ledger.after_record({'id': 2, 'result': configuration()})
         with self.assertRaisesRegex(SOURCE.QuiescenceRefusal, 'CONFIG_NOT_ADMITTED'):
-            ledger.before_send({'id': 3, 'method': 'thread/start', 'params': {'cwd': '/different'}})
+            ledger.before_send({'id': 3, 'method': 'thread/start', 'params': {'cwd': 'C:/different'}})
 
     def test_config_probe_is_single_prethread_request_and_failure_poisoned(self):
-        for params in ({'includeLayers': True}, {'cwd': '/constructed', 'includeLayers': False},
-                       {'cwd': '/constructed', 'includeLayers': True, 'extra': True}):
+        for params in ({'includeLayers': True}, {'cwd': 'C:/constructed', 'includeLayers': False},
+                       {'cwd': 'C:/constructed', 'includeLayers': True, 'extra': True}):
             ledger = initialized_ledger()
             with self.subTest(params=params), self.assertRaises(SOURCE.QuiescenceRefusal):
                 ledger.before_send({'id': 2, 'method': 'config/read', 'params': params})
-        request = {'id': 2, 'method': 'config/read', 'params': {'cwd': '/constructed', 'includeLayers': True}}
+        request = {'id': 2, 'method': 'config/read', 'params': {'cwd': 'C:/constructed', 'includeLayers': True}}
         ledger = initialized_ledger(); ledger.before_send(request)
         bad = configuration(); bad['config']['features']['plugins'] = True
         with self.assertRaises(SOURCE.QuiescenceRefusal): ledger.after_record({'id': 2, 'result': bad})
         with self.assertRaises(SOURCE.QuiescenceRefusal):
-            ledger.before_send({'id': 3, 'method': 'thread/start', 'params': {'cwd': '/constructed'}})
+            ledger.before_send({'id': 3, 'method': 'thread/start', 'params': {'cwd': 'C:/constructed'}})
         ledger = initialized_ledger(); ledger.before_send(request)
         ledger.after_record({'id': 2, 'result': configuration()})
         with self.assertRaises(SOURCE.QuiescenceRefusal): ledger.before_send(dict(request, id=3))

@@ -1140,6 +1140,24 @@ def owned_stdio_selected_profile_v1(selected, *, purpose='maintenance'):
     require(historical, 'NATIVE_COMPATIBILITY_UNSUPPORTED_CURRENT_ROUTE')
     return None
 
+def owned_stdio_launch_argv_v1(selected):
+    """Exact launch vector for the already selected current or historical route.
+
+    This adds no support or effect authority. Current v3 uses the direct-runtime
+    restrictions; recognized historical records keep their original transport.
+    """
+    from pathlib import PureWindowsPath
+    owned_stdio_selected_profile_v1(selected, purpose='startup')
+    image = selected.get('native_executable')
+    path = image.get('path') if type(image) is dict else None
+    require(type(path) is str and path and '\x00' not in path
+            and (Path(path).is_absolute() or PureWindowsPath(path).is_absolute()),
+            'NATIVE_COMPATIBILITY_LAUNCH_IMAGE_PATH')
+    if selected['schema'] == 'implementaudit.codex-owned-stdio-provider-selection.v3':
+        return [path, '--disable', 'hooks', '--disable', 'plugins', '--disable', 'apps',
+                '-c', 'notify=[]', 'app-server', '--strict-config', '--listen', 'stdio://']
+    return [path, 'app-server', '--listen', 'stdio://']
+
 def owned_stdio_current_window_v1(selected, captured):
     require(type(captured) is dict, 'NATIVE_COMPATIBILITY_CAPTURE')
     if selected is None:
@@ -2885,7 +2903,7 @@ class OwnedStdioRotationReservationV1:
         require(type(native_process) is subprocess.Popen and native_process.poll() is None
                 and native_process.stdin is not None and native_process.stdout is not None,
                 'ROTATION_REQUIRES_EXISTING_OWNER_STDIO_HANDLES')
-        require(native_process.args == [selected['native_executable']['path'], 'app-server', '--listen', 'stdio://'],
+        require(native_process.args == owned_stdio_launch_argv_v1(selected),
                 'ROTATION_REQUIRES_EXACT_OWNED_STDIO_LAUNCH_WITHOUT_SECOND_TRANSPORT')
         episode = _np_episode(runtime)
         require(episode['host_and_scope']['host_session_id'] == native_state._binding['thread_id'],
