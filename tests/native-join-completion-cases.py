@@ -55,7 +55,15 @@ class SourceAdmissionCases(unittest.TestCase):
         cls.pre_commission03 = (ROOT / 'test-support/r5-commission03-source-history/main40935/skills/implementaudit/scripts/compile-work-graph.py').read_bytes()
         assert (len(cls.pre_commission03), hashlib.sha256(cls.pre_commission03).hexdigest()) == (
             262082, 'b418381a01bac059427ecb4c14fcb0444a6216341f3f0144f0b788f873cae20b')
-        assert (len(cls.current_compiler), hashlib.sha256(cls.current_compiler).hexdigest()) == (262316, '3ade38885a7592a32a494f7a6a85c965e00eb170b485fff48ed987df45cbb7d9')
+        cls.pre_compatibility_compiler = (ROOT / 'test-support/r5-dg18-native-compatibility-source-history/97c075fa/skills/implementaudit/scripts/compile-work-graph.py').read_bytes()
+        assert (len(cls.pre_compatibility_compiler), hashlib.sha256(cls.pre_compatibility_compiler).hexdigest()) == (262316, '3ade38885a7592a32a494f7a6a85c965e00eb170b485fff48ed987df45cbb7d9')
+        assert (len(cls.current_compiler), hashlib.sha256(cls.current_compiler).hexdigest()) == (262495, 'e6571fee9d11b39930ebdab9dd2e39ee639852cc6c5c541f1b4295d2984d9b05')
+        cls.pre_compatibility_reader = subprocess.check_output(
+            ['git', '-C', str(ROOT), 'show', '97c075fac3f28d7056f851ce01fb611369a1f84f' + ':' + cls.reader_path])
+        assert hashlib.sha256(cls.pre_compatibility_reader).hexdigest() == 'd206d0170f7d83f464ec1a61f7749e54d329776c277ef30acae58ccdb209f23a'
+        cls.pre_compatibility_peer = subprocess.check_output(
+            ['git', '-C', str(ROOT), 'show', '97c075fac3f28d7056f851ce01fb611369a1f84f:' +
+             'source-peers/route-graph/' + cls.compiler_path])
         cls.parent_currents = tuple(subprocess.check_output(
             ['git', '-C', str(ROOT), 'show', parent + ':' + cls.compiler_path])
             for parent in ('5e4f639a3b4e15fa457f4b7ec91295e1dc1a2985',
@@ -113,6 +121,16 @@ class SourceAdmissionCases(unittest.TestCase):
             self.assertFalse(self.manifest.exists())
             self.assertFalse(self.host.exists())
 
+    def test_pre_compatibility_reader_and_compiler_keep_their_exact_subject(self):
+        with self.assertRaises(self.AcquisitionReached):
+            self.attempt(self.pre_compatibility_compiler, self.pre_compatibility_reader)
+        self.reached.clear()
+        with self.assertRaisesRegex(ValueError, '^unqualified native compiler$'):
+            self.attempt(self.pre_compatibility_compiler)
+        with self.assertRaisesRegex(ValueError, '^unqualified native compiler$'):
+            self.attempt(self.current_compiler, self.pre_compatibility_reader)
+        self.assertEqual(self.reached, [])
+
     def test_current_compiler_reaches_acquisition_without_dispatch(self):
         # Catches a stale current-reader compiler pin before any native operation.
         with self.assertRaises(self.AcquisitionReached):
@@ -164,10 +182,17 @@ class SourceAdmissionCases(unittest.TestCase):
         self.assertEqual(self.reached, [])
 
     def test_current_reader_rejects_route_peer_compiler(self):
-        # Same-size route-peer bytes do not acquire the core compiler's role.
-        peer = (ROOT / 'source-peers/route-graph' / self.compiler_path).read_bytes()
+        # Preserve the original peer/refusal against its exact 97 reader.
+        peer = self.pre_compatibility_peer
         self.assertEqual((len(peer), hashlib.sha256(peer).hexdigest()),
                          (262316, 'b9eaddc4832a6b08f3b85d551bd13e57c52a1e0f20e189fb028d980ca2edc8be'))
+        with self.assertRaisesRegex(ValueError, '^unqualified native compiler$'):
+            self.attempt(peer, self.pre_compatibility_reader)
+        self.assertEqual(self.reached, [])
+        # The actual current peer also cannot acquire the current core role.
+        peer = (ROOT / 'source-peers/route-graph' / self.compiler_path).read_bytes()
+        self.assertEqual((len(peer), hashlib.sha256(peer).hexdigest()),
+                         (262495, 'ffa052928da8b0ac1590ae4320cf3b008e2bfeb5ada858ed49d87810ec6f3c26'))
         with self.assertRaisesRegex(ValueError, '^unqualified native compiler$'):
             self.attempt(peer)
         self.assertEqual(self.reached, [])

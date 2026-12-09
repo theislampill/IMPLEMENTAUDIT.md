@@ -195,8 +195,8 @@
     {
       "path": "source-peers/native-runtime/skills/implementaudit/scripts/bounded_source_owner.py",
       "materialized_path": "skills/implementaudit/scripts/bounded_source_owner.py",
-      "bytes": 130560,
-      "sha256": "7de8998d848c75de5c0d872e4103c7ab9203c7db4e0307b47e9c0586e8b8f28d",
+      "bytes": 130043,
+      "sha256": "7516c0e2e9b5059ad0b55fbc891ad132a62d9df59eaf1e9fe207336d72fae761",
       "semantic_owner": "R003A/continuity",
       "mode": "100644",
       "source_preimage_sha256": null,
@@ -205,7 +205,11 @@
       "additional_delta": "Exact current raw/native final_answer terminal phase from bounded actual public-item observation; no phase normalization; R0039 distinct owned-stdio0.153.4 source profile; existing owners and default refusals retained; no private selection or native admission; R0039 actual owned-stdio LF and source grammar; bounded held-directory child discovery and exact native relation readback DG08 source-only correction and exact dependency binding; no native admission or evidence-window expansion. DG18 live-capture consumer bound: the producer source-owner dependency read uses the existing 512 KiB code bound, as the producer hold and the claim dependency already do, because the claim-required producer template is 133273 bytes; digest, population and every other bound unchanged; no native admission.",
       "dg08_source_receiving_preimage_sha256": "fa8af99500dfffca88d0746a52246a95dc774769d1ab19999bcb4030f8099dd6",
       "dg18_live_capture_bound_preimage_bytes": 83394,
-      "dg18_live_capture_bound_preimage_sha256": "bb6cfe1f4da62625cd6578f23102242ad35b0a6b1068a54da991ceec8a94da4e"
+      "dg18_live_capture_bound_preimage_sha256": "bb6cfe1f4da62625cd6578f23102242ad35b0a6b1068a54da991ceec8a94da4e",
+      "dg18_native_compatibility_preimage": {
+        "bytes": 130560,
+        "sha256": "7de8998d848c75de5c0d872e4103c7ab9203c7db4e0307b47e9c0586e8b8f28d"
+      }
     },
     {
       "path": "source-peers/native-runtime/skills/implementaudit/scripts/claim-run-rotation.py",
@@ -318,16 +322,24 @@
   ],
   "prospective_or_unselected_caller": {
     "path": "source-peers/native-runtime/prospective-or/owned_stdio_or_start.py",
-    "bytes": 29802,
-    "sha256": "7fde493439e4cdcf41d00a5f35e2f2ac5b2ea78094350341e1c031cb736b20ad",
-    "state": "UNSELECTED_SOURCE_ONLY"
+    "bytes": 48395,
+    "sha256": "36187695ff8f58c1c93453c53f7f7da4c516ed1ec72dc99d00018a4594424cd9",
+    "state": "UNSELECTED_SOURCE_ONLY",
+    "dg18_native_compatibility_preimage": {
+      "bytes": 29802,
+      "sha256": "7fde493439e4cdcf41d00a5f35e2f2ac5b2ea78094350341e1c031cb736b20ad"
+    }
   },
   "prospective_or_files": [
     {
       "path": "source-peers/native-runtime/prospective-or/compaction-source-owner-codex-app.py",
-      "bytes": 231614,
-      "sha256": "31cb1ff0070069ae8bcabb9ce93b65dbeffb21473ae0eb03f14d21800b1a1c37",
-      "materialized_path": "skills/implementaudit/scripts/compaction-source-owner-codex-app.py"
+      "bytes": 248884,
+      "sha256": "a0ee1dd00dc45ffc275105cccdbbbae7f6dab06f2dc6b48af9697eaf9d2b93fd",
+      "materialized_path": "skills/implementaudit/scripts/compaction-source-owner-codex-app.py",
+      "dg18_native_compatibility_preimage": {
+        "bytes": 231614,
+        "sha256": "31cb1ff0070069ae8bcabb9ce93b65dbeffb21473ae0eb03f14d21800b1a1c37"
+      }
     },
     {
       "path": "source-peers/native-runtime/prospective-or/owned_stdio_loop.py",

@@ -33,6 +33,11 @@ bash scripts/check-canonical-state-rotation.sh
 "${py[@]}" fixtures/canonical-state-rotation/native_episode_projection_test.py
 "${py[@]}" fixtures/canonical-state-rotation/native_preparation_test.py
 "${py[@]}" fixtures/canonical-state-rotation/native_window_v2_test.py
+"${py[@]}" fixtures/canonical-state-rotation/native_compatibility_test.py
+"${py[@]}" fixtures/canonical-state-rotation/native_release_selection_test.py
+"${py[@]}" fixtures/canonical-state-rotation/native_compatibility_provision_test.py
+"${py[@]}" fixtures/canonical-state-rotation/native_compatibility_start_test.py
+"${py[@]}" fixtures/canonical-state-rotation/native_compatibility_bso_test.py
 "${py[@]}" fixtures/canonical-state-rotation/native_health_entry_test.py
 "${py[@]}" fixtures/canonical-state-rotation/native_health_entry_journal_test.py
 "${py[@]}" fixtures/canonical-state-rotation/native_health_entry_profile_forwarding_test.py

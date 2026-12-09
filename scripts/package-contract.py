@@ -47,7 +47,7 @@ C02_CORE_SCRIPTS = (
     "read-canonical-pair.py", "rotate-canonical-state.py", "validate-run-root.sh",
 )
 PROSPECTIVE_OR_PEERS = {
-    "compaction-source-owner-codex-app.py": (231614, '31cb1ff0070069ae8bcabb9ce93b65dbeffb21473ae0eb03f14d21800b1a1c37'),
+    "compaction-source-owner-codex-app.py": (248884, 'a0ee1dd00dc45ffc275105cccdbbbae7f6dab06f2dc6b48af9697eaf9d2b93fd'),
     "owned_stdio_loop.py": (41118, '7aec291f2474d9d0154e95144ca9c82d0d4f4534b7675581c4ef314f64d30abf'),
 }
 EXPECTED_REQUIRED_SKILLS = [

@@ -2303,7 +2303,7 @@ def _native_predecessor_scope_v1(read, retained):
 # repo/issuer/episode literal. Only the governed private pin expression may vary
 # from this source-owner template. Actual episode/grant data comes AFTER OPEN.
 _NATIVE_SOURCE_OWNER_TEMPLATE_SHA256 = '8d6e51fcd82ab3d236c5b6707129228a73483fcb7700825c42b0fb797cef9ebf'
-_NATIVE_WINDOW_TEMPLATE_SHA256 = '31cb1ff0070069ae8bcabb9ce93b65dbeffb21473ae0eb03f14d21800b1a1c37'
+_NATIVE_WINDOW_TEMPLATE_SHA256 = 'a0ee1dd00dc45ffc275105cccdbbbae7f6dab06f2dc6b48af9697eaf9d2b93fd'
 _NATIVE_OR_SOURCE_OWNER_TEMPLATE_SHA256 = '3d10e2cdedb66427b7dc20ac159aa493ac288f584499000515ef54adb2c3a6cd'
 _NATIVE_SOURCE_OWNER_TEMPLATE_SHA256S = {_NATIVE_SOURCE_OWNER_TEMPLATE_SHA256, '5e10f2e36842c7f5dcfe5a131da43c502e9f36b0d1d727ca9bdb4412bde4c523'}
 _NATIVE_PRIVATE_PROFILE_V1 = None
@@ -3262,10 +3262,30 @@ def _verify_selected_release_v2(provider, raw, *, processes=None):
         version = record['stable']
         exe = provider['native_executable']
         host = activation['host']
-        if (set(record) != {'utc','scope','release','stable','windows_path','sha256','observed','controls'}
-                or stamp.utcoffset() != datetime.timedelta(0) or stamp.timestamp() > time.time()
+        fields = {'utc','scope','release','stable','windows_path','sha256','observed','controls'}
+        if provider.get('schema') == 'implementaudit.codex-owned-stdio-provider-selection.v3':
+            # The selected CSO admits bounded runtime acquisition. This readback
+            # binds its exact image/record; it asserts no observed support or grant.
+            compatibility = provider.get('native_compatibility')
+            artifact = compatibility.get('artifact') if type(compatibility) is dict else None
+            if (set(record) != fields | {'schema','compatibility_sha256'}
+                    or record['schema'] != 'implementaudit.codex-runtime-release-selection.v1'
+                    or record['scope'] != 'FRESH_CODEX_IMAGE_SELECTION_FOR_RUNTIME_ADMISSION_NO_HOST_OR_ROTATION_GRANT'
+                    or record['controls'] != 'unreceived images and prerelease refused; runtime compatibility checked at use'
+                    or type(artifact) is not dict or set(artifact) != {'release','platform','bytes','sha256'}
+                    or compatibility.get('schema') != 'implementaudit.codex-owned-stdio-compatibility.v2'
+                    or artifact['release'] != version or artifact['platform'] != 'windows-x86_64'
+                    or type(exe) is not dict or type(exe.get('bytes')) is not int
+                    or type(artifact['bytes']) is not int or not 0 < artifact['bytes'] == exe['bytes']
+                    or artifact['sha256'] != exe['sha256']
+                    or record['compatibility_sha256'] != hashlib.sha256(json.dumps(compatibility,
+                        sort_keys=True,separators=(',',':'),ensure_ascii=True,allow_nan=False).encode('ascii')).hexdigest()):
+                raise ValueError
+        elif (set(record) != fields
                 or record['scope'] != 'FRESH_CODEX_CLI_SELECTION_ONLY_NO_HOST_OR_ROTATION_GRANT'
-                or record['controls'] != 'older and prerelease refused'
+                or record['controls'] != 'older and prerelease refused'):
+            raise ValueError
+        if (stamp.utcoffset() != datetime.timedelta(0) or stamp.timestamp() > time.time()
                 or not re.fullmatch(r'[0-9]+[.][0-9]+[.][0-9]+',version)
                 or record['release'] != 'https://github.com/openai/codex/releases/tag/rust-v'+version
                 or record['observed'] != ['codex-cli '+version]*4
@@ -3296,7 +3316,8 @@ def _held_window_activation_v2(context, selected, *, processes=None):
     activation = provider.get('window_activation')
     if activation is None:
         return None
-    if (provider.get('schema') != 'implementaudit.codex-owned-stdio-provider-selection.v2'
+    if (provider.get('schema') not in ('implementaudit.codex-owned-stdio-provider-selection.v2',
+                                     'implementaudit.codex-owned-stdio-provider-selection.v3')
             or type(activation) is not dict or type(activation.get('host')) is not dict
             or activation.get('thread_id') != provider['root_thread_id']
             or activation['host'].get('name') != 'codex'

@@ -1837,3 +1837,72 @@ code. They are closed by removal, not by repair. See the control equivalence tab
       then.
   - `canonical_custody.py` and its identity gates are unchanged (commit B was reverted).
   - The POSIX path is unqualified: the driver refuses before the journal opens on non-Windows.
+
+
+## DG18 current v2 admission and receiving reconciliation (2026-12-09)
+
+This entry supersedes the stated currentness of the earlier DG18 release and
+health checkpoints above. Their source identities, adverse results and scoped
+limitations remain historical evidence. The maintained operator procedure is
+`docs/maintenance/codex-native-compatibility.md`.
+
+- Current admission uses the v2 selection, an exact held executable and received
+  installation receipt, bounded startup requirements, effective configuration
+  and the existing strict runtime observation controls. The earlier health
+  phrase “first six properties” describes the superseded property-record
+  proposal; no release-specific property dossier or prior native PASS is an
+  admission prerequisite. The numeric release identifies the actual image; it
+  neither establishes compatibility nor supplies execution authority. A new
+  published release does not itself invalidate unchanged-binary evidence.
+- The current CSO is the independently received 248884-byte `a0ee1dd00dc45ffc275105cccdbbbae7f6dab06f2dc6b48af9697eaf9d2b93fd`
+  postimage. It supersedes the earlier `ce563fab` checkpoint. Its shared argv
+  validator preserves the exact restricted current launch and recognized
+  historical vectors and refuses unknown or substituted selections. The native
+  BSO uses that validator while retaining its image, process and dependency
+  conjunction. The corrected BSO is 130043 bytes within its unchanged 131072-byte
+  ceiling. No historical source or accepted observation grammar is replaced.
+- The earlier Windows POSIX-path fixture errors remain adverse evidence. The
+  corrected 26317-byte `31d5426e62f6197831d086dda2311351831ab6dbf209b7351bcf445561ae83f1`
+  central fixture subsequently passed all 22 methods on Windows. The received
+  provisioner pass retains its two privilege-dependent skips. The native health
+  and preparation logs still contain their recorded unclosed source-pin
+  failures; composition is not a passing substitute for those affected controls.
+- The corrected health witness feeds its three retained raw, usage and terminal
+  frames to the existing ledger health-handoff guard under lock. Independent
+  checks accept the ordinary input and refuse both retained compaction
+  counterexamples. The 29-second turn wait, 30-second loop bound, one-shot
+  authority, UNKNOWN reconciliation after an uncertain dispatch and no-retry
+  treatment remain unchanged. These source checks establish no actual Codex
+  health result.
+- For the current route, “one process” in the earlier health inventory means the
+  ordinary app-server child; admission also runs and retires one bounded policy
+  probe before that child. Successful startup may persist one thread. Only the
+  separate exact health decision authorizes the single tool-free model turn.
+  Model-free acquisition, thread creation, protected turns and rotation retain
+  their distinct authorities.
+- The health-only join remains intentionally non-proceeding:
+  `RESULT_NOT_COMPLETED_RETIRED` with `proceed=false`. A health FINAL and actual
+  owner-retirement evidence are received at their own scopes; they do not earn
+  full-route completion or rotation. No join change is selected here.
+- Exact d14 native source receiving accepted head
+  `1d7b656d986c21a1fc85f4a8371ea8b0f3cf6b83`. Its preparation fixture now names
+  the recognized historical selection already modeled by its constructed host
+  and retains the original reservation/cutoff assertions; the thin unversioned
+  stand-in is explicitly refused. This does not authorize operation of an old
+  installed release. Actual current-host health, authentic export/rotation and
+  final acceptance remain separate pending evidence.
+
+
+## DG18-NATIVE-COMPATIBILITY-SOURCE-CLOSURE
+
+- The additive `dg18-native-compatibility-v1` CORE8 profile binds the actual
+  compatibility-aware CLAIM, held shell, route owner, transport and evidence
+  receiver. Every prior tuple and physical historical source stays intact.
+- C5 V45 (`R5_HOSTED_UBUNTU24_DG18_NATIVE_COMPATIBILITY_SOURCE_20261209_V45`)
+  adds exact compiler and package-builder selection with the current payload
+  population. V44 keeps its exact compiler through the explicit 97c075fa
+  physical member; original V44 controls receive their exact Git context.
+- Source receiving supplies no compatibility qualification, native operation,
+  controller, auth, provider, original C5 or JOIN authority. Existing source
+  allocations and package revision 7 cap/reserve remain unchanged. The final
+  native handback and single generated closure must be frozen together.
