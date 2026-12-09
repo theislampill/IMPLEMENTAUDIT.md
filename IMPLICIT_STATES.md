@@ -1820,9 +1820,11 @@ code. They are closed by removal, not by repair. See the control equivalence tab
     `ledger_health_handoff` (method, grammar, records, `terminal_record_sha256` of the projected terminal). Under the
     legacy grammar the guard returns the record unchanged (no veto exists there). No profile was added, the guard
     was not relaxed, and the 29 s/30 s bounds and the join are unchanged.
-  - Rollout materialisation (added 2026-12-09). Observed fact: Codex 0.175.0 reports `thread.path` at startup but
-    creates the file only at the first turn (`../evidence/host-compat/health-run/THREADSTART-PROBE.json`; see
-    DG18-OR-INITIAL-STARTUP). Startup facts (`startup-facts.json`) and FINAL `admission` carry
+  - Rollout materialisation (added 2026-12-09). Observed facts: Codex 0.175.0 reports `thread.path` at startup but
+    has not created the file at the `thread/start` reply nor one second later
+    (`../evidence/host-compat/health-run/THREADSTART-PROBE.json`); it exists at the `thread/name/set` reply
+    (`NAMED-THREADSTART-PROBE.json`, same directory). Creation at the first turn is a stub control, not yet
+    observed on the real binary (see DG18-OR-INITIAL-STARTUP). Startup facts (`startup-facts.json`) and FINAL `admission` carry
     `source_materialized_at_startup` (false is admitted; stage-a-only completes with it false). After the witness
     (closing `thread/read` already validated) the driver applies the launcher's own `stage_a_source_path_v1` with
     `require_materialized=True`, the claim's `safe_chain` and the grant's pinned `profile` (recorded at the pre-dispatch
