@@ -82,7 +82,11 @@ An interrupt (any BaseException that is not an Exception) is recorded, FINAL is
 written, then the first interrupt is re-raised, as in scripts/native-health-entry.py.
 FINAL is always encodable: ASCII JSON (a lone surrogate is escaped), exception
 text through guarded str()/repr(), and any unencodable field replaced by a
-guarded repr.
+guarded repr. A str()/repr() (or attribute) of a recorded exception that itself
+raises an interrupt leaves a "<str() raised KeyboardInterrupt>"-style marker;
+that interrupt joins the same ordered list (after any original interrupt), the
+FINAL becomes the INTERRUPTED_* status of where the exception arose, and the
+first interrupt is still the one re-raised after FINAL (CSR-01).
 
 Usage:
   native-rotation-entry.py --target DIR --controller ID --operation ID
@@ -135,6 +139,7 @@ class Refusal(Exception):
     def __init__(self, stage, reason, exc=None):
         super().__init__('%s: %s' % (stage, reason))
         self.stage, self.reason, self.exc = stage, reason, exc
+        self.interrupts = []  # formatter interrupts queued while this refusal was built (CSR-01)
 
 
 class SetupUncertain(Exception):
@@ -143,6 +148,7 @@ class SetupUncertain(Exception):
     def __init__(self, stage, reason, uncertain, exc):
         super().__init__('%s: %s' % (stage, reason))
         self.stage, self.reason, self.uncertain, self.exc = stage, reason, list(uncertain), exc
+        self.interrupts = []  # formatter interrupts queued while this failure was built (CSR-01)
 
 
 def canonical(value):
@@ -177,60 +183,88 @@ def owner_binding_module_v1():
     return _BINDING_MODULE[0]
 
 
-def final_identity_v1(binding):
+def final_identity_v1(binding, interrupts=None):
     """run/operation ids, the full admitted binding and the sha256 of its canonical_v1 bytes; nulls without one."""
     if binding is None:
         return {'run_id': None, 'operation_id': None, 'operation': None, 'operation_sha256': None}
     try:
         digest = sha(owner_binding_module_v1().canonical_v1(binding).encode('ascii'))
-    except Exception:
+    except BaseException as failure:
+        _queue_interrupt(failure, interrupts)
         digest = None
     return {'run_id': binding.get('run_id'), 'operation_id': binding.get('operation_id'),
             'operation': binding, 'operation_sha256': digest}
 
 
-def _attribute(value, name):
+def _is_interrupt(exc):
+    """A BaseException that is not an Exception (KeyboardInterrupt, SystemExit, ...); decided from the exact type,
+    never from a __class__ the object reports."""
+    return not issubclass(type(exc), Exception)
+
+
+def _type_name(value):
+    """type(value).__name__ read from the type's own slot: no metaclass attribute code runs."""
+    return type.__dict__['__name__'].__get__(type(value))
+
+
+def _queue_interrupt(failure, interrupts):
+    """Called while handling `failure` raised by hostile conversion/attribute code (CSR-01). An ordinary Exception
+    is the caller's to mark. An interrupt is never swallowed: with `interrupts` (the caller's ordered interrupt list,
+    reraised first-in after FINAL) it is appended there; without one it propagates."""
+    if _is_interrupt(failure):
+        if interrupts is None:
+            raise failure
+        interrupts.append(failure)
+
+
+def _attribute(value, name, interrupts=None):
     try:
         return getattr(value, name, None)
-    except Exception:
+    except BaseException as failure:
+        _queue_interrupt(failure, interrupts)
         return None
 
 
-def safe_text(convert, value):
-    """convert(value) as at most MAX_MESSAGE characters; a raising or non-str conversion yields a marker."""
+def safe_text(convert, value, interrupts=None):
+    """convert(value) as at most MAX_MESSAGE characters; a raising or non-str conversion yields a bounded ASCII
+    marker naming the conversion and the type of what it raised (an interrupt is queued: _queue_interrupt)."""
     try:
         text = convert(value)
         if type(text) is not str:
             raise TypeError('conversion did not return str')
-    except Exception as failure:
-        return '<%s() raised %s>' % (_attribute(convert, '__name__') or 'conversion', type(failure).__name__)
+    except BaseException as failure:
+        _queue_interrupt(failure, interrupts)
+        marker = '<%s() raised %s>' % (_attribute(convert, '__name__') or 'conversion', _type_name(failure))
+        return marker.encode('ascii', 'backslashreplace').decode('ascii')[:MAX_MESSAGE]
     return text[:MAX_MESSAGE]
 
 
-def _type_text(kind, name):
-    value = _attribute(kind, name)
-    return value if type(value) is str else safe_text(repr, value)
+def _type_text(kind, name, interrupts=None):
+    value = _attribute(kind, name, interrupts)
+    return value if type(value) is str else safe_text(repr, value, interrupts)
 
 
-def exception_record(exc):
-    """Type, module and qualname (so a helper RotationError and CLAIM's are distinct), guarded message/repr."""
+def exception_record(exc, interrupts=None):
+    """Type, module and qualname (so a helper RotationError and CLAIM's are distinct), guarded message/repr.
+    A formatter interrupt is appended to `interrupts` (the caller's ordered list), its marker kept in the record."""
     kind = type(exc)
-    code = _attribute(exc, 'code')
-    return {'type': _type_text(kind, '__name__'), 'module': _type_text(kind, '__module__'),
-            'qualname': _type_text(kind, '__qualname__'),
-            'message': safe_text(str, exc), 'repr': safe_text(repr, exc),
+    code = _attribute(exc, 'code', interrupts)
+    return {'type': _type_text(kind, '__name__', interrupts), 'module': _type_text(kind, '__module__', interrupts),
+            'qualname': _type_text(kind, '__qualname__', interrupts),
+            'message': safe_text(str, exc, interrupts), 'repr': safe_text(repr, exc, interrupts),
             'code': code if type(code) in (str, int) else None}
 
 
-def _encodable_fields(fields):
+def _encodable_fields(fields, interrupts=None):
     """Each field that cannot be encoded is replaced by a guarded repr, so FINAL is still written."""
     out, replaced = {}, []
     for key, value in fields.items():
         try:
             canonical(value)
             out[key] = value
-        except (TypeError, ValueError, RecursionError) as failure:
-            out[key] = {'unencodable_repr': safe_text(repr, value), 'error': type(failure).__name__}
+        except BaseException as failure:
+            _queue_interrupt(failure, interrupts)
+            out[key] = {'unencodable_repr': safe_text(repr, value, interrupts), 'error': _type_name(failure)}
             replaced.append(key)
     out['final_fields_unencodable'] = sorted(replaced)
     return out
@@ -244,10 +278,14 @@ def ordinary_refusal_v1(exc, refusal_types):
 
 
 def setup_failure_v1(stage, exc, refusal_types, uncertain):
-    reason = stage + '_FAILED:' + type(exc).__name__ + ':' + safe_text(str, exc)
+    interrupts = []
+    reason = stage + '_FAILED:' + _type_name(exc) + ':' + safe_text(str, exc, interrupts)
     if ordinary_refusal_v1(exc, refusal_types):
-        return Refusal(stage, reason, exc)
-    return SetupUncertain(stage, reason, uncertain, exc)
+        failure = Refusal(stage, reason, exc)
+    else:
+        failure = SetupUncertain(stage, reason, uncertain, exc)
+    failure.interrupts = interrupts
+    return failure
 
 
 class Journal:
@@ -271,12 +309,13 @@ class Journal:
         self._stream.flush()
         os.fsync(self._stream.fileno())
 
-    def final(self, **fields):
+    def final(self, interrupts=None, **fields):
         try:
             try:
                 record = canonical(dict(fields, kind='FINAL'))
-            except (TypeError, ValueError, RecursionError):
-                record = canonical(dict(_encodable_fields(fields), kind='FINAL'))
+            except BaseException as failure:
+                _queue_interrupt(failure, interrupts)
+                record = canonical(dict(_encodable_fields(fields, interrupts), kind='FINAL'))
             self._append(record + b'\n')
         finally:
             self._stream.close()
@@ -330,7 +369,7 @@ def load_claim_v1(target, registration):
     except Exception as exc:
         # CLAIM's own load-identity refusals raise ImportError directly; anything else leaves import state unknown.
         failure = setup_failure_v1('CLAIM_LOAD', exc, (ImportError,), ['CLAIM_IMPORT_UNCLASSIFIED_FAILURE'])
-        failure.reason = 'CLAIM_LOAD_FAILED:' + type(exc).__name__ + ':' + safe_text(str, exc)
+        failure.reason = 'CLAIM_LOAD_FAILED:' + _type_name(exc) + ':' + safe_text(str, exc, failure.interrupts)
         raise failure from exc
     for attribute in ('discover', 'run_canonical_rotation_v1'):
         if not callable(getattr(claim, attribute, None)):
@@ -489,17 +528,21 @@ def _run(options, journal, module, admit):
             final['status'] = RETURNED_STATUSES[returned]
         else:
             final['status'], final['unknown'] = RETURNED_UNRECOGNISED, [CLAIM_EFFECT]
+    # CSR-01: every exception formatter below runs with the ordered `interrupts` list, so an interrupt it raises is
+    # queued after any original interrupt (which is appended first) instead of escaping before FINAL.
     except Refusal as refusal:
+        interrupts.extend(refusal.interrupts)
         final.update(status=REFUSED, stage=refusal.stage, reason=refusal.reason[:MAX_MESSAGE],
-                     exception=None if refusal.exc is None else exception_record(refusal.exc))
+                     exception=None if refusal.exc is None else exception_record(refusal.exc, interrupts))
     except SetupUncertain as failure:
+        interrupts.extend(failure.interrupts)
         final.update(status=SETUP_UNCERTAIN, stage=failure.stage, reason=failure.reason[:MAX_MESSAGE],
-                     setup_uncertain=failure.uncertain, exception=exception_record(failure.exc))
+                     setup_uncertain=failure.uncertain, exception=exception_record(failure.exc, interrupts))
     except BaseException as exc:
-        interrupted = not isinstance(exc, Exception)
+        interrupted = _is_interrupt(exc)
         if interrupted:
             interrupts.append(exc)
-        final['exception'] = exception_record(exc)
+        final['exception'] = exception_record(exc, interrupts)
         final['interrupted'] = interrupted
         if entered:
             final['claim_entered'] = True
@@ -510,17 +553,28 @@ def _run(options, journal, module, admit):
             # leaves that setup's effects uncertain; before CLAIM code ran only this caller's own state is involved.
             final['status'] = INTERRUPTED_BEFORE_ENTRY if interrupted else SETUP_UNCERTAIN
             final['stage'] = stage
-            final['reason'] = 'CALLER_FAILED_BEFORE_CLAIM_CALL:' + type(exc).__name__
+            final['reason'] = 'CALLER_FAILED_BEFORE_CLAIM_CALL:' + _type_name(exc)
             if stage in CLAIM_SETUP_STAGES:
                 final['setup_uncertain'] = [('SETUP_INTERRUPTED_AT_' if interrupted else 'SETUP_FAILED_AT_') + stage]
             elif not interrupted:
                 final['setup_uncertain'] = ['CALLER_UNCLASSIFIED_FAILURE_AT_' + str(stage)]
     finally:
         release_claim_registration_v1(registration)
+    if interrupts and not final['interrupted']:
+        # CSR-01: only a formatter raised the interrupt, while an exception was being recorded. It is the first
+        # interrupt: FINAL records an interrupt where the exception arose, never a clean or returned outcome.
+        final['interrupted'] = True
+        if entered:
+            final.update(status=INTERRUPTED_AFTER_ENTRY, claim_entered=True, unknown=[CLAIM_EFFECT])
+        else:
+            final['status'] = INTERRUPTED_BEFORE_ENTRY
+            if final['stage'] in CLAIM_SETUP_STAGES:
+                final['setup_uncertain'] = list(final['setup_uncertain']) + ['SETUP_INTERRUPTED_AT_' + final['stage']]
     final['claim_module_registration'] = {k: registration[k] for k in ('name', 'registered', 'removed')}
     final_failure = None
     try:
-        journal.final(successor_output_profile=SUCCESSOR_OUTPUT_PROFILE, **final, **final_identity_v1(binding))
+        journal.final(interrupts, successor_output_profile=SUCCESSOR_OUTPUT_PROFILE, **final,
+                      **final_identity_v1(binding, interrupts))
     except BaseException as failure:
         final_failure = failure
     if interrupts:

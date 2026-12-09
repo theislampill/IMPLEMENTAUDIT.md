@@ -1570,6 +1570,10 @@ code. They are closed by removal, not by repair. See the control equivalence tab
   - Pre-call refusals keep `exception_record` (type, module, qualname), so a helper `RotationError` and CLAIM's
     are distinct. FINAL is always encodable: ASCII JSON, guarded `str()`/`repr()`, and an unencodable field
     replaced by a guarded repr (`final_fields_unencodable`).
+  - CSR-01 (2026-12-09): a `str()`/`repr()`/attribute of the recorded exception that raises an interrupt leaves a
+    `<str() raised KeyboardInterrupt>`-style marker. The interrupt joins `_run`'s ordered `interrupts` list after any
+    original one, FINAL becomes the `INTERRUPTED_*` status of that place (never a clean refusal) and the first
+    interrupt is re-raised after it. Verified in-process and under the real owner + join against the stand-in only.
   - `archive_profile` is never passed. The stand-in asserts this through a sentinel default.
   - Exactly one `run_canonical_rotation_v1` call. The caller has no retry, no deadline of its own, no Job handle,
     and writes no FORCED or RETIRED.

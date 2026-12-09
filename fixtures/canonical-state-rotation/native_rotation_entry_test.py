@@ -98,13 +98,51 @@ class BadStrRepr(BadStr):
         raise RuntimeError('stand-in __repr__ failure')
 
 
+# CSR-01: formatters that raise an interrupt (a BaseException that is not an Exception).
+class StrInterrupt(Exception):
+    def __str__(self):
+        raise KeyboardInterrupt('stand-in formatter interrupt')
+
+
+class ReprInterrupt(Exception):
+    def __repr__(self):
+        raise KeyboardInterrupt('stand-in formatter interrupt')
+
+
+class StrExit(Exception):
+    def __str__(self):
+        raise SystemExit(7)
+
+
+class ReprExit(Exception):
+    def __repr__(self):
+        raise SystemExit(7)
+
+
+class HostileInterrupt(KeyboardInterrupt):
+    """An ORIGINAL interrupt whose own formatters raise a different BaseException (SystemExit(9))."""
+    def __str__(self):
+        raise SystemExit(9)
+
+    def __repr__(self):
+        raise SystemExit(9)
+
+
+if CONTROL.get('rotation_error_repr_exits'):  # CLAIM's exact RotationError (a clean-refusal type), hostile repr
+    def _exiting_repr(self):
+        raise SystemExit(7)
+    RotationError.__repr__ = _exiting_repr
+
+
 # The selected RCS helper's RotationError is a different module type from CLAIM's.
 HelperRotationError.__module__ = '_standin_rcs_helper'
 HelperRotationError.__name__ = HelperRotationError.__qualname__ = 'RotationError'
 CLASSES = {'RotationError': RotationError, 'HelperRotationError': HelperRotationError,
            'NativeClaimUncertain': NativeClaimUncertain, 'CustodyError': CustodyError, 'CASFailure': CASFailure,
            '_OwnerOperationDeadlineError': _OwnerOperationDeadlineError, 'ValueError': ValueError,
-           'BadStr': BadStr, 'BadStrRepr': BadStrRepr, 'ImportError': ImportError}
+           'BadStr': BadStr, 'BadStrRepr': BadStrRepr, 'ImportError': ImportError,
+           'StrInterrupt': StrInterrupt, 'ReprInterrupt': ReprInterrupt, 'StrExit': StrExit, 'ReprExit': ReprExit,
+           'HostileInterrupt': HostileInterrupt}
 
 
 def _record(kind, **fields):
@@ -611,6 +649,110 @@ class InProcessTests(StandInBase):
                     self.assertEqual(final['exception']['repr'], '<repr() raised RuntimeError>')
                 self.assertEqual(self.joined()['classification'], 'RESULT_UNKNOWN_EFFECTS_RETIRED')
 
+    # ---- CSR-01: a formatter that raises an interrupt still yields one conservative FINAL; first interrupt reraised
+    def escaped(self, control):
+        """Run the caller; return what it raised (an interrupt must not abort the unittest run, nor be formatted)."""
+        self.journal.unlink(missing_ok=True)
+        (self.target / 'standin-calls.jsonl').unlink(missing_ok=True)
+        self.control(control)
+        try:
+            code = self.run_caller()
+        except BaseException as exc:
+            return exc
+        self.fail('the caller returned %r instead of reraising the first interrupt' % (code,))
+
+    def assert_reraised(self, raised, name, code=None):
+        self.assertEqual(type(raised).__name__, name, 'the first interrupt is the one reraised')
+        if code is not None:
+            self.assertEqual(raised.code, code)
+
+    def assert_nonproceed(self, joined_class='RESULT_UNKNOWN_EFFECTS_RETIRED'):
+        joined = self.joined()
+        self.assertEqual(joined['classification'], joined_class, joined)
+        self.assertIs(joined['proceed_without_reconciliation'], False)
+
+    def test_post_entry_formatter_interrupt_yields_one_final_then_is_reraised(self):
+        # (exception raised by run_canonical_rotation_v1, the formatter's interrupt, the str/repr markers)
+        cases = [('StrInterrupt', 'KeyboardInterrupt', None, '<str() raised KeyboardInterrupt>', None),
+                 ('ReprInterrupt', 'KeyboardInterrupt', None, None, '<repr() raised KeyboardInterrupt>'),
+                 ('StrExit', 'SystemExit', 7, '<str() raised SystemExit>', None),
+                 ('ReprExit', 'SystemExit', 7, None, '<repr() raised SystemExit>')]
+        for name, interrupt, code, message, rep in cases:
+            with self.subTest(name=name):
+                raised = self.escaped({'run': 'raise:' + name})
+                self.assert_reraised(raised, interrupt, code)
+                final = self.final()
+                self.assertEqual((final['status'], final['unknown'], final['interrupted'], final['claim_entered']),
+                                 ('CANONICAL_ROTATION_INTERRUPTED_EFFECTS_UNKNOWN', [EFFECT], True, True))
+                self.assertEqual((final['exception']['type'], final['exception']['module']),
+                                 (name, '_native_rotation_claim'), 'the original exception stays recorded')
+                if message is not None:
+                    self.assertEqual(final['exception']['message'], message)
+                if rep is not None:
+                    self.assertEqual(final['exception']['repr'], rep)
+                    self.assertIn('stand-in %s at run' % name, final['exception']['message'])
+                self.assertEqual(len(self.calls('run')), 1)
+                self.assertNotIn('_native_rotation_claim', sys.modules)
+                self.assert_nonproceed()
+
+    def test_pre_call_formatter_interrupt_yields_one_final_then_is_reraised(self):
+        # An unclassified DISCOVER failure (SetupUncertain) whose repr exits.
+        raised = self.escaped({'discover': 'raise:ReprExit'})
+        self.assert_reraised(raised, 'SystemExit', 7)
+        final = self.final()
+        self.assertEqual((final['status'], final['stage'], final['unknown'], final['interrupted']),
+                         ('INTERRUPTED_BEFORE_CLAIM_CALL', 'DISCOVER', [], True))
+        self.assertEqual(final['setup_uncertain'], ['DISCOVER_UNCLASSIFIED_FAILURE', 'SETUP_INTERRUPTED_AT_DISCOVER'])
+        self.assertEqual((final['exception']['type'], final['exception']['repr']), ('ReprExit', '<repr() raised SystemExit>'))
+        self.assertEqual(self.calls('run'), [])
+        self.assert_nonproceed()
+        # Its str() interrupts: the reason and the record both keep the marker.
+        raised = self.escaped({'discover': 'raise:StrInterrupt'})
+        self.assert_reraised(raised, 'KeyboardInterrupt')
+        final = self.final()
+        self.assertEqual((final['status'], final['stage'], final['interrupted']),
+                         ('INTERRUPTED_BEFORE_CLAIM_CALL', 'DISCOVER', True))
+        self.assertEqual(final['reason'], 'DISCOVER_FAILED:StrInterrupt:<str() raised KeyboardInterrupt>')
+        self.assertEqual(final['exception']['message'], '<str() raised KeyboardInterrupt>')
+        self.assert_nonproceed()
+        # CLAIM's exact RotationError (otherwise a clean refusal) whose repr exits is never left a clean REFUSED.
+        raised = self.escaped({'discover': 'raise:RotationError', 'rotation_error_repr_exits': True})
+        self.assert_reraised(raised, 'SystemExit', 7)
+        final = self.final()
+        self.assertEqual((final['status'], final['stage'], final['unknown'], final['interrupted']),
+                         ('INTERRUPTED_BEFORE_CLAIM_CALL', 'DISCOVER', [], True))
+        self.assertEqual(final['setup_uncertain'], ['SETUP_INTERRUPTED_AT_DISCOVER'])
+        self.assertEqual((final['exception']['type'], final['exception']['repr']),
+                         ('RotationError', '<repr() raised SystemExit>'))
+        self.assert_nonproceed()
+
+    def test_original_interrupt_is_reraised_not_its_formatters_interrupt(self):
+        for point, status, unknown, uncertain in (
+                ('run', 'CANONICAL_ROTATION_INTERRUPTED_EFFECTS_UNKNOWN', [EFFECT], []),
+                ('discover', 'INTERRUPTED_BEFORE_CLAIM_CALL', [], ['SETUP_INTERRUPTED_AT_DISCOVER'])):
+            with self.subTest(point=point):
+                raised = self.escaped({point: 'raise:HostileInterrupt'})
+                self.assert_reraised(raised, 'HostileInterrupt')  # not the SystemExit(9) of its formatters
+                self.assertIsInstance(raised, KeyboardInterrupt)
+                final = self.final()
+                self.assertEqual((final['status'], final['unknown'], final['interrupted'], final['setup_uncertain']),
+                                 (status, unknown, True, uncertain))
+                self.assertEqual((final['exception']['type'], final['exception']['message'], final['exception']['repr']),
+                                 ('HostileInterrupt', '<str() raised SystemExit>', '<repr() raised SystemExit>'))
+                self.assert_nonproceed()
+
+    def test_formatter_interrupt_helpers_queue_rather_than_swallow(self):
+        class Exits(Exception):
+            def __str__(self):
+                raise SystemExit(3)
+        queued = []
+        record = CALLER.exception_record(Exits('x'), queued)
+        self.assertEqual(record['message'], '<str() raised SystemExit>')
+        self.assertEqual([type(q).__name__ for q in queued], ['SystemExit'], 'queued for the ordered reraise')
+        with self.assertRaises(SystemExit):  # without the caller's list it is never swallowed
+            CALLER.safe_text(str, Exits('x'))
+        self.assertEqual(CALLER.safe_text(str, ValueError('plain')), 'plain')
+
     def test_lone_surrogate_in_a_post_entry_exception_and_a_discover_refusal(self):
         self.control({'run': 'raise:ValueError', 'message': 'bad \udc80 text'})
         self.assertEqual(self.run_caller(), 1)
@@ -704,6 +846,53 @@ class RealOwnerTests(StandInBase):
         self.assertEqual((final['status'], final['stage']), ('REFUSED_BEFORE_CLAIM_CALL', 'PERFORMANCE_PROFILE'))
         self.assertEqual(self.calls(), [])
         self.assertEqual(self.join_cli()['classification'], 'RESULT_NOT_COMPLETED_RETIRED')
+
+    def formatter_case(self, control, status, interrupted_type, exit_code):
+        """CSR-01 under the real owner and the real join CLI: one FINAL, the first interrupt reraised, non-proceed."""
+        self.control(control)
+        done = self.run_owner()
+        driver_out = (self.base / 'driver.out').read_bytes()
+        self.assertEqual(done.returncode, 0, (done.stderr, driver_out))
+        record = json.loads(self.record.read_bytes())
+        self.assertIsNone(record['FORCED'])
+        self.assertIs(record['RETIRED']['attested'], True)
+        final = self.final()
+        self.assertEqual((final['status'], final['interrupted']), (status, True))
+        self.assertEqual(final['operation'], record['operation'])
+        # The caller exited by reraising the first interrupt: SystemExit by its exit code (it prints no traceback),
+        # any other interrupt by its uncaught traceback's last line naming that (module-qualified) type.
+        if exit_code is not None:
+            self.assertEqual(record['driver']['exit_code'], exit_code)
+        else:
+            self.assertIsNotNone(re.search(rb'(?m)^(?:[\w.]+\.)?%s\b' % interrupted_type.encode(), driver_out),
+                                 driver_out)
+        joined = self.join_cli()
+        self.assertEqual(joined['classification'], 'RESULT_UNKNOWN_EFFECTS_RETIRED', joined)
+        self.assertIs(joined['proceed_without_reconciliation'], False)
+        return final, record
+
+    def test_post_entry_formatter_exit_under_the_real_owner(self):
+        final, record = self.formatter_case({'run': 'raise:ReprExit'}, 'CANONICAL_ROTATION_INTERRUPTED_EFFECTS_UNKNOWN',
+                                            'SystemExit', 7)
+        self.assertEqual((final['unknown'], final['exception']['type'], final['exception']['repr']),
+                         ([EFFECT], 'ReprExit', '<repr() raised SystemExit>'))
+        self.assertEqual(len(self.calls('run')), 1)
+
+    def test_pre_call_formatter_interrupt_under_the_real_owner(self):
+        final, record = self.formatter_case({'discover': 'raise:StrInterrupt'}, 'INTERRUPTED_BEFORE_CLAIM_CALL',
+                                            'KeyboardInterrupt', None)
+        self.assertNotIn(record['driver']['exit_code'], (0, 1, 2))
+        self.assertEqual((final['stage'], final['exception']['message']),
+                         ('DISCOVER', '<str() raised KeyboardInterrupt>'))
+        self.assertEqual(self.calls('run'), [])
+
+    def test_original_interrupt_with_an_exiting_formatter_under_the_real_owner(self):
+        final, record = self.formatter_case({'run': 'raise:HostileInterrupt'},
+                                            'CANONICAL_ROTATION_INTERRUPTED_EFFECTS_UNKNOWN', 'HostileInterrupt', None)
+        self.assertNotEqual(record['driver']['exit_code'], 9, 'not the formatter SystemExit(9)')
+        last = (self.base / 'driver.out').read_bytes().strip().splitlines()[-1]
+        self.assertTrue(last.startswith(b'_native_rotation_claim.HostileInterrupt:'), last)
+        self.assertEqual(final['exception']['message'], '<str() raised SystemExit>')
 
     def test_stand_in_blocking_past_the_cutoff_is_forced_and_result_missing(self):
         # The profile admits only cutoff 60000, so this waits out the real 60 s deadline (no shortened cutoff).
