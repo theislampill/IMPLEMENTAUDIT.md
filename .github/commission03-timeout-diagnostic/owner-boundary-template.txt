@@ -1,4 +1,4 @@
-# DIAGNOSTIC05: bounded aggregates in selected standalone owner processes only.
+# DIAGNOSTIC06: unchanged owner census plus close-scoped original wait observations.
 def _diag_owner_install():
     global main
     if (__name__ != "__main__" or len(sys.argv) < 2
@@ -10,6 +10,12 @@ def _diag_owner_install():
     root = Path(@@TRACE_ROOT@@)
     nonce = time.monotonic_ns()
     saved_run = subprocess.run
+    saved_wait, saved_inner_wait = subprocess.Popen.wait, subprocess.Popen._wait
+    saved_try_wait = getattr(subprocess.Popen, "_try_wait", None)
+    saved_subprocess_time = getattr(subprocess, "time", None)
+    saved_sleep = getattr(saved_subprocess_time, "sleep", None)
+    wait_local = _CUSTODY.threading.local()
+    missing = object()
     limits = {"buckets":48, "active_spans":16, "error_details":8,
               "prefix_snapshots":8, "record_bytes":32768,
               "object_snapshot_stride":32, "run_snapshot_stride":128}
@@ -27,6 +33,10 @@ def _diag_owner_install():
     created = False
     main_started = None
     main_usage = None
+    runtime_binding = {"complete":False, "wait_observers_installed":False,
+                       "limits":{"executable_bytes":64*1024*1024, "source_bytes":512*1024,
+                                 "source_variants":4, "compiled_code_objects":512},
+                       "scope":"Observed hosted interpreter/source binding, outside measured main; not host qualification."}
 
     def note_error(where, exc):
         nonlocal error_count
@@ -36,6 +46,90 @@ def _diag_owner_install():
                 errors.append({"where":where, "type":type(exc).__name__})
         except BaseException:
             pass
+
+    def bind_runtime():
+        started = time.monotonic()
+        try:
+            def facts(info):
+                return {"device":info.st_dev, "inode":info.st_ino, "mode":info.st_mode,
+                        "nlink":info.st_nlink, "bytes":info.st_size,
+                        "mtime_ns":info.st_mtime_ns, "ctime_ns":info.st_ctime_ns}
+
+            def capture(name, maximum, body=False):
+                digest, chunks = hashlib.sha256(), []
+                total = 0
+                with open(name, "rb") as handle:
+                    before = os.fstat(handle.fileno())
+                    if not stat.S_ISREG(before.st_mode) or before.st_size > maximum:
+                        raise RuntimeError("runtime identity is not a bounded regular file")
+                    while True:
+                        block = handle.read(min(65536, maximum + 1 - total))
+                        if not block:
+                            break
+                        total += len(block)
+                        if total > maximum:
+                            raise RuntimeError("runtime identity exceeded byte bound")
+                        digest.update(block)
+                        if body:
+                            chunks.append(block)
+                    after = os.fstat(handle.fileno())
+                if facts(before) != facts(after) or facts(after) != facts(os.stat(name)) or total != before.st_size:
+                    raise RuntimeError("runtime identity changed during capture")
+                return dict(facts(after), path=str(name), sha256=digest.hexdigest()), b"".join(chunks)
+
+            executable, _ = capture("/proc/self/exe", runtime_binding["limits"]["executable_bytes"])
+            executable.update(proc_link=os.readlink("/proc/self/exe"), sys_executable=sys.executable)
+            source_name = getattr(subprocess, "__file__", None)
+            if not isinstance(source_name, str) or not source_name.endswith(".py"):
+                raise RuntimeError("actual subprocess source is unavailable")
+            source, raw = capture(source_name, runtime_binding["limits"]["source_bytes"], True)
+            if (saved_try_wait is None or saved_sleep is None or saved_subprocess_time is not time
+                    or any(fn.__globals__ is not subprocess.__dict__
+                           for fn in (saved_wait, saved_inner_wait, saved_try_wait))):
+                raise RuntimeError("actual timed wait has an unsupported observation binding")
+            if not {"_try_wait", "time", "sleep"}.issubset(saved_inner_wait.__code__.co_names):
+                raise RuntimeError("actual inner wait does not expose the selected direct observation seam")
+            compiled = compile(raw, source_name, "exec", dont_inherit=True, optimize=sys.flags.optimize)
+            codes, pending = [], [compiled]
+            while pending:
+                code = pending.pop()
+                codes.append(code)
+                if len(codes) > runtime_binding["limits"]["compiled_code_objects"]:
+                    raise RuntimeError("runtime code population exceeded bound")
+                pending.extend(value for value in code.co_consts if isinstance(value, types.CodeType))
+            methods = {}
+            for name, function in (("wait",saved_wait),("_wait",saved_inner_wait),("_try_wait",saved_try_wait)):
+                actual = function.__code__
+                matches = [code for code in codes if code.co_qualname == actual.co_qualname
+                           and code.co_firstlineno == actual.co_firstlineno]
+                if len(matches) != 1 or matches[0] != actual:
+                    raise RuntimeError("captured subprocess source differs from executing wait code")
+                methods[name] = {"filename":actual.co_filename, "qualname":actual.co_qualname,
+                                 "firstlineno":actual.co_firstlineno,
+                                 "bytecode_sha256":hashlib.sha256(actual.co_code).hexdigest(),
+                                 "compiled_code_equal":True}
+            carrier = root / ("subprocess-source-" + source["sha256"] + ".py")
+            if not carrier.exists() and len(list(root.glob("subprocess-source-*.py"))) >= runtime_binding["limits"]["source_variants"]:
+                raise RuntimeError("runtime source variant population exceeded bound")
+            try:
+                with carrier.open("xb") as handle:
+                    handle.write(raw)
+            except FileExistsError:
+                kept = carrier.lstat()
+                if not stat.S_ISREG(kept.st_mode) or kept.st_nlink != 1:
+                    raise RuntimeError("retained runtime source is not ordinary")
+                with carrier.open("rb") as handle:
+                    if handle.read(runtime_binding["limits"]["source_bytes"] + 1) != raw:
+                        raise RuntimeError("retained runtime source differs")
+            runtime_binding.update(complete=True, executable=executable, subprocess_source=source,
+                                   retained_source=carrier.name, methods=methods,
+                                   sleep_callable={"module":getattr(saved_sleep,"__module__",None),
+                                                   "name":getattr(saved_sleep,"__name__",None)})
+        except BaseException as exc:
+            runtime_binding["failure_type"] = type(exc).__name__
+            note_error("runtime-binding", exc)
+        finally:
+            runtime_binding["elapsed_seconds"] = time.monotonic() - started
 
     def usage():
         own = _diag_resource.getrusage(_diag_resource.RUSAGE_SELF)
@@ -97,14 +191,15 @@ def _diag_owner_install():
             sequence += 1
             stamp = time.monotonic()
             current_usage = usage()
-            row = dict(process, schema="commission03.owner-aggregate.v1", owner_id=owner_id,
+            row = dict(process, schema="commission03.owner-aggregate.v2", owner_id=owner_id,
                        event=event, sequence=sequence, observed_monotonic=stamp,
                        limits=limits, observer_error_count=error_count, observer_errors=list(errors),
+                       runtime_binding=runtime_binding,
                        observer_emit_seconds_before_row=emit_seconds,
                        completed_objects=completed_objects, completed_runs=completed_runs,
                        prefix_snapshot_count=prefix_count,
                        aggregates=[dict(key=k, **v) for k,v in sorted(buckets.items())],
-                       active_spans=[{k:v for k,v in item.items() if k in {"key","operation","started_monotonic"}}
+                       active_spans=[{k:v for k,v in item.items() if k in {"key","operation","started_monotonic","owned_child_pid"}}
                                      for item in active[:limits["active_spans"]]],
                        main_started_monotonic=main_started,
                        main_elapsed_to_snapshot=(stamp-main_started) if main_started is not None else None,
@@ -135,6 +230,8 @@ def _diag_owner_install():
             labels, names = classify(frame, args, kwargs)
         elif operation == "GitReadScope.exchange":
             labels["family"] = args[1] if len(args)>1 and args[1] in {"info","contents"} else "other"
+        elif operation in {"Popen.wait", "Popen._try_wait", "Popen.wait.sleep"}:
+            labels["family"] = wait_local.wait["phase"]
         key, bucket = bucket_for(labels, cpu)
         bucket["started"] += 1
         bucket["ref_name_arguments"] += names
@@ -142,6 +239,31 @@ def _diag_owner_install():
         context = {"key":key, "operation":operation, "started_monotonic":time.monotonic(),
                    "usage_before":usage() if cpu else None,
                    "had_process":bool(args and operation.startswith("GitReadScope.") and args[0].process is not None)}
+        if operation in {"Popen.wait", "Popen._try_wait", "Popen.wait.sleep"}:
+            context["owned_child_pid"] = wait_local.wait["process"].pid
+            if operation == "Popen.wait":
+                value = args[1] if len(args) > 1 else kwargs.get("timeout")
+                for field in ("timeout_seconds_requested", "timeout_none_calls", "timeout_five_calls", "returned_zero", "returned_nonzero", "timeout_exceptions"):
+                    bucket.setdefault(field, 0)
+                if value is None:
+                    bucket["timeout_none_calls"] += 1
+                elif type(value) in (int,float) and value >= 0:
+                    bucket["timeout_seconds_requested"] += value
+                    bucket["timeout_five_calls"] += int(value == 5)
+                else:
+                    note_error("wait-timeout-shape", RuntimeError())
+            elif operation == "Popen._try_wait":
+                for field in ("wnohang_calls", "other_flags_calls", "returned_running", "returned_owned_child", "returned_other"):
+                    bucket.setdefault(field, 0)
+                flag = args[1] if len(args) > 1 else kwargs.get("wait_flags")
+                bucket["wnohang_calls" if flag == os.WNOHANG else "other_flags_calls"] += 1
+            else:
+                bucket.setdefault("sleep_seconds_requested", 0.0)
+                value = args[0] if args else kwargs.get("secs")
+                if type(value) in (int,float) and value >= 0:
+                    bucket["sleep_seconds_requested"] += value
+                else:
+                    note_error("sleep-argument-shape", RuntimeError())
         if len(active) >= limits["active_spans"]:
             note_error("active-span-bound", RuntimeError())
         else:
@@ -163,6 +285,21 @@ def _diag_owner_install():
             for key in after:
                 bucket[key+"_seconds"] += after[key] - context["usage_before"][key]
         operation = context["operation"]
+        if operation == "Popen.wait":
+            if exception == "TimeoutExpired":
+                bucket["timeout_exceptions"] += 1
+            elif exception is None:
+                if type(result) is int:
+                    bucket["returned_zero" if result == 0 else "returned_nonzero"] += 1
+                else:
+                    note_error("wait-return-shape", RuntimeError())
+        elif operation == "Popen._try_wait" and exception is None:
+            if type(result) is tuple and len(result) == 2 and type(result[0]) is int:
+                field = ("returned_running" if result[0] == 0 else "returned_owned_child"
+                         if result[0] == context["owned_child_pid"] else "returned_other")
+                bucket[field] += 1
+            else:
+                note_error("try-wait-return-shape", RuntimeError())
         if operation.startswith("GitReadScope."):
             present = args[0].process is not None
             if operation == "GitReadScope.start":
@@ -218,11 +355,110 @@ def _diag_owner_install():
                         note_error("finish-"+operation, exc)
         return observed
 
+    def restore_context(name, prior):
+        try:
+            if prior is missing:
+                try:
+                    delattr(wait_local, name)
+                except AttributeError:
+                    pass
+            else:
+                setattr(wait_local, name, prior)
+        except BaseException as exc:
+            note_error("restore-" + name, exc)
+
+    def close_wrapper(function):
+        @functools.wraps(function)
+        def observed(scope, *args, **kwargs):
+            prior = missing
+            try:
+                prior = getattr(wait_local, "close", missing)
+                held = scope.process
+                wait_local.close = {"process":held, "waits":0} if held is not None else None
+            except BaseException as exc:
+                note_error("close-attribution", exc)
+                restore_context("close", prior)
+                return function(scope, *args, **kwargs)
+            try:
+                return function(scope, *args, **kwargs)
+            finally:
+                restore_context("close", prior)
+        return observed
+
+    def install_wait_observers():
+        original_wait = wrap(saved_wait, "Popen.wait", False)
+        original_try_wait = wrap(saved_try_wait, "Popen._try_wait", False)
+        original_sleep = wrap(saved_sleep, "Popen.wait.sleep", False)
+
+        @functools.wraps(saved_wait)
+        def observed_wait(child, *args, **kwargs):
+            prior = missing
+            try:
+                close = getattr(wait_local, "close", None)
+                observe = close is not None and close["process"] is child
+                if observe:
+                    prior = getattr(wait_local, "wait", missing)
+                    close["waits"] += 1
+                    wait_local.wait = {"process":child, "phase":"first-wait" if close["waits"] == 1 else "subsequent-wait"}
+            except BaseException as exc:
+                note_error("wait-attribution", exc)
+                restore_context("wait", prior)
+                return saved_wait(child, *args, **kwargs)
+            if not observe:
+                return saved_wait(child, *args, **kwargs)
+            try:
+                return original_wait(child, *args, **kwargs)
+            finally:
+                restore_context("wait", prior)
+
+        @functools.wraps(saved_try_wait)
+        def observed_try_wait(child, *args, **kwargs):
+            try:
+                close, current = getattr(wait_local, "close", None), getattr(wait_local, "wait", None)
+                observe = close is not None and current is not None and close["process"] is child and current["process"] is child
+            except BaseException as exc:
+                note_error("try-wait-attribution", exc)
+                observe = False
+            if not observe:
+                return saved_try_wait(child, *args, **kwargs)
+            return original_try_wait(child, *args, **kwargs)
+
+        @functools.wraps(saved_sleep)
+        def observed_sleep(*args, **kwargs):
+            try:
+                close, current = getattr(wait_local, "close", None), getattr(wait_local, "wait", None)
+                observe = (close is not None and current is not None and close["process"] is current["process"]
+                           and sys._getframe(1).f_code is saved_inner_wait.__code__)
+            except BaseException as exc:
+                note_error("sleep-attribution", exc)
+                observe = False
+            if not observe:
+                return saved_sleep(*args, **kwargs)
+            return original_sleep(*args, **kwargs)
+
+        class TimeReference:
+            def __getattr__(self, name):
+                return observed_sleep if name == "sleep" else getattr(saved_subprocess_time, name)
+
+        subprocess.Popen.wait = observed_wait
+        subprocess.Popen._try_wait = observed_try_wait
+        subprocess.time = TimeReference()
+        runtime_binding["wait_observers_installed"] = True
+
+    bind_runtime()
     subprocess.run = wrap(saved_run, "subprocess.run", True)
     main = wrap(main, "main", True)
     for name in ("object", "start", "exchange", "close_process"):
         original = getattr(_CUSTODY.GitReadScope, name)
-        setattr(_CUSTODY.GitReadScope, name, wrap(original, "GitReadScope."+name, name=="object"))
+        observed = wrap(original, "GitReadScope."+name, name=="object")
+        if name == "close_process":
+            observed = close_wrapper(observed)
+        setattr(_CUSTODY.GitReadScope, name, observed)
+    if runtime_binding["complete"]:
+        try:
+            install_wait_observers()
+        except BaseException as exc:
+            note_error("wait-observer-install", exc)
     emit("owner-installed", {"saved_run_module":saved_run.__module__, "saved_run_name":saved_run.__name__,
          "installed_once":True, "scope":"Bounded per-owner aggregates; no output/input/env bodies or per-object/ref values."})
 

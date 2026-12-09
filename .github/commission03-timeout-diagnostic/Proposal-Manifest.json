@@ -1,27 +1,26 @@
 {
   "schema": "commission03.hosted-diagnostic-proposal.v1",
-  "frozen_at": "2026-12-09T06:32:37.718522+00:00",
+  "frozen_at": "2026-12-09T07:09:46.624028+00:00",
   "status": "PROPOSED_NOT_EXECUTED",
   "ordered_parents": [
-    "32b25d4c374156db2f4e406c1d5356e5d6defd53",
+    "2bc31f4cc0e9c62f15731df868388a17b986aedf",
     "cfd7a6523e49de3621b141bdfd6ec65f45c24bf6"
   ],
-  "parent_commit": "32b25d4c374156db2f4e406c1d5356e5d6defd53",
-  "parent_tree": "b879107113173f957c862f76e4da78a25cd34434",
+  "parent_commit": "2bc31f4cc0e9c62f15731df868388a17b986aedf",
+  "parent_tree": "e19e1681a5e0039021ad5376f41bbec957022fca",
   "base_commit": "cfd7a6523e49de3621b141bdfd6ec65f45c24bf6",
   "base_tree": "64025334a07df99af5335d6436f3be073ec132f2",
   "base_parent_commit": "e412a60b59ce3d1ebdece4c59c7fba9d8f0e4490",
   "base_parent_tree": "2a07d6563ce9b436860ddba9bd3684cafb95d439",
-  "prior_hosted_proposal_sha256": "ff35af4f1e280f93e750a5ea16b185ced85acab1108018b1b4cd455530addc92",
-  "measurement_limit": "Actual subprocess call counts and ref-name argument occurrences only, not population/singleton function invocation counts or distinct references.",
-  "prior_author_manifest_sha256": "d70fcefa2152dae2d74cd0b22c250dbf5f388b0412dfe68673bcc44baeb7642b",
-  "author_revision": "02: explicit CPU measurement scope in summary metadata",
-  "prior_proposal_sha256": "cb1bb8235b90bfb3c76c5ccbdc52ae453f55c7449b701baf3a917479cbb38b9f",
+  "prior_author_manifest_sha256": "cb1bb8235b90bfb3c76c5ccbdc52ae453f55c7449b701baf3a917479cbb38b9f",
+  "author_revision": "01: exact owned-close wait/_try_wait/sleep observation and runtime method binding",
+  "measurement_limit": "Original reached close-scoped calls only; nested elapsed cost is not additive or proved removable sleep. No event-wait correction or historical CI836 trace.",
+  "prior_proposal_sha256": "3bd795b75ceee9d4634bbe1bf77a3bf806029e1102b7a5f2b492aa9b78aee59f",
   "files": [
     {
       "path": "PLAN.md",
-      "bytes": 6813,
-      "sha256": "b83c20b52a003160e4a2df3242081836903370446167d61c1f8aa1f81d2b66e5"
+      "bytes": 8087,
+      "sha256": "0f89ca13fbbe6d7256aaca2a93560ed025bc340132d010d70c182cc2d5b230ef"
     },
     {
       "path": "Source-Pins.json",
@@ -30,18 +29,18 @@
     },
     {
       "path": "diagnose_first_three.py",
-      "bytes": 53805,
-      "sha256": "51785a00aadebdfa58b8129b59fcee4207589c87dbf3f0b5aba33d8edd6dafd4"
+      "bytes": 58999,
+      "sha256": "8e13f7b27e11426e71b74f5bcf3a66f996bfa4a787c1d81505bc03c317aa4786"
     },
     {
       "path": "launch.py",
-      "bytes": 11023,
-      "sha256": "03895afc2c8a72015531e0bae0f75b803e50131c9d7a4fd95348e4b72832b489"
+      "bytes": 11039,
+      "sha256": "50daee8436e7b52e842e91efbe53dec812ae9f5f907cb2bad2e3599030fbafc0"
     },
     {
       "path": "owner-boundary-template.txt",
-      "bytes": 12351,
-      "sha256": "40dcd34b4eb206dbc6e42afec6915a67842e94749620c47bc8a5ea608a42f343"
+      "bytes": 25492,
+      "sha256": "719fbf31c5bfdfb7bd33125ef531c03f390cb469035b06f20885ef263eb28202"
     },
     {
       "path": "reader-boundary-template.txt",

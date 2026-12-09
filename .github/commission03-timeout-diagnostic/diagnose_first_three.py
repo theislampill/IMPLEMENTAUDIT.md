@@ -28,8 +28,8 @@ SOURCE = None  # Set once from the explicit hosted --source argument.
 PROPOSAL = Path(__file__).absolute().parent
 BASE_HEAD = "cfd7a6523e49de3621b141bdfd6ec65f45c24bf6"
 BASE_TREE = "64025334a07df99af5335d6436f3be073ec132f2"
-PARENT_HEAD = "32b25d4c374156db2f4e406c1d5356e5d6defd53"
-PARENT_TREE = "b879107113173f957c862f76e4da78a25cd34434"
+PARENT_HEAD = "2bc31f4cc0e9c62f15731df868388a17b986aedf"
+PARENT_TREE = "e19e1681a5e0039021ad5376f41bbec957022fca"
 BASE_PARENT_HEAD = "e412a60b59ce3d1ebdece4c59c7fba9d8f0e4490"
 BASE_PARENT_TREE = "2a07d6563ce9b436860ddba9bd3684cafb95d439"
 PUBLIC_LAUNCHER_SHA256 = "bc232d2dd54bdd1b7c867cf801b294fff3c4abe6155fd3cb59211de13a146bb4"
@@ -128,9 +128,9 @@ def source_cut(pins):
             "received cfd7 product baseline object is unavailable or differs")
     parents = git("show", "-s", "--format=%P", head).decode().strip().split()
     require(parents == [PARENT_HEAD, BASE_HEAD],
-            "diagnostic05 requires the exact ordered diagnostic04 and cfd7 parents")
+            "diagnostic06 requires the exact ordered diagnostic05 and cfd7 parents")
     require(git("rev-parse", PARENT_HEAD + "^{tree}").decode().strip() == PARENT_TREE,
-            "received diagnostic04 parent tree is unavailable or differs")
+            "received diagnostic05 parent tree is unavailable or differs")
     require(git("show", "-s", "--format=%P", BASE_HEAD).decode().strip() == BASE_PARENT_HEAD
             and git("rev-parse", BASE_PARENT_HEAD + "^{tree}").decode().strip() == BASE_PARENT_TREE,
             "received cfd7 product-parent identity is unavailable or differs")
@@ -557,6 +557,7 @@ def receive_owner_trace(output):
     identities, errors, unpaired, processes, totals = [], [], [], [], {}
     event_count = 0
     commands = set()
+    runtime_sources = {}
     expected_limits = {"buckets":48, "active_spans":16, "error_details":8,
                        "prefix_snapshots":8, "record_bytes":32768,
                        "object_snapshot_stride":32, "run_snapshot_stride":128}
@@ -564,6 +565,13 @@ def receive_owner_trace(output):
               "self_system_seconds", "child_user_seconds", "child_system_seconds",
               "ref_name_arguments", "max_ref_name_arguments", "created_processes",
               "held_process_closes", "process_present_after")
+    wait_fields = {
+        "Popen.wait": ("timeout_seconds_requested", "timeout_none_calls", "timeout_five_calls",
+                       "returned_zero", "returned_nonzero", "timeout_exceptions"),
+        "Popen._try_wait": ("wnohang_calls", "other_flags_calls", "returned_running",
+                            "returned_owned_child", "returned_other"),
+        "Popen.wait.sleep": ("sleep_seconds_requested",),
+    }
     for path in files:
         raw = path.read_bytes()
         rows = []
@@ -578,12 +586,44 @@ def receive_owner_trace(output):
             try:
                 require(len(line) <= expected_limits["record_bytes"], "owner row exceeds bound")
                 row = json.loads(line)
-                require(row["schema"] == "commission03.owner-aggregate.v1"
+                require(row["schema"] == "commission03.owner-aggregate.v2"
                         and row["limits"] == expected_limits, "owner schema/bounds differ")
                 require(row["selected_command"] in {"resolve", "read-role"}, "unselected owner command")
                 require(row["event"] in {"owner-installed", "main-start", "owner-prefix", "main-finished"},
                         "unknown aggregate event")
                 require(row["sequence"] == number, "owner aggregate sequence is incomplete")
+                binding = row["runtime_binding"]
+                require(binding["limits"] == {"executable_bytes":64*1024*1024,
+                        "source_bytes":512*1024, "source_variants":4, "compiled_code_objects":512},
+                        "runtime binding limits differ")
+                require(type(binding["elapsed_seconds"]) in (int,float) and binding["elapsed_seconds"] >= 0,
+                        "runtime binding time is unavailable")
+                if not binding["complete"] or not binding["wait_observers_installed"]:
+                    errors.append({"file":path.name, "kind":"runtime-binding-or-wait-observer-incomplete",
+                                   "binding":binding})
+                else:
+                    executable, source = binding["executable"], binding["subprocess_source"]
+                    require(executable["path"] == "/proc/self/exe"
+                            and 0 < executable["bytes"] <= binding["limits"]["executable_bytes"]
+                            and re.fullmatch(r"[0-9a-f]{64}", executable["sha256"]) is not None,
+                            "actual executable identity is incomplete")
+                    require(0 < source["bytes"] <= binding["limits"]["source_bytes"]
+                            and re.fullmatch(r"[0-9a-f]{64}", source["sha256"]) is not None,
+                            "actual subprocess source identity is incomplete")
+                    require(set(binding["methods"]) == {"wait", "_wait", "_try_wait"}
+                            and all(x["compiled_code_equal"] and x["filename"] == source["path"]
+                                    for x in binding["methods"].values()),
+                            "actual wait methods are not bound to retained subprocess source")
+                    retained = binding["retained_source"]
+                    require(retained == "subprocess-source-" + source["sha256"] + ".py",
+                            "runtime carrier has a foreign name")
+                    if retained not in runtime_sources:
+                        require(len(runtime_sources) < binding["limits"]["source_variants"],
+                                "runtime carrier population exceeds bound")
+                        carrier = identity(output / "trace" / retained)
+                        require(carrier["bytes"] == source["bytes"] and carrier["sha256"] == source["sha256"],
+                                "retained actual subprocess source differs")
+                        runtime_sources[retained] = carrier
                 require(len(row["aggregates"]) <= expected_limits["buckets"]
                         and len(row["active_spans"]) <= expected_limits["active_spans"]
                         and len(row["observer_errors"]) <= expected_limits["error_details"],
@@ -592,17 +632,35 @@ def receive_owner_trace(output):
                 require(len(current) == len(row["aggregates"]), "duplicate aggregate bucket")
                 require(set(previous).issubset(current), "aggregate population lost an earlier bucket")
                 for key,bucket in current.items():
-                    require(all(type(bucket[field]) in (int,float) and bucket[field] >= 0 for field in fields),
+                    observed_fields = fields + wait_fields.get(bucket["operation"], ())
+                    require(all(type(bucket[field]) in (int,float) and bucket[field] >= 0 for field in observed_fields),
                             "invalid aggregate counter or time")
                     require(bucket["exceptions"] <= bucket["completed"] <= bucket["started"],
                             "aggregate completed/started counters disagree")
                     if key in previous:
-                        require(all(bucket[field] + 1e-9 >= previous[key][field] for field in fields),
+                        require(all(bucket[field] + 1e-9 >= previous[key][field] for field in observed_fields),
                                 "aggregate counters moved backwards")
+                    if bucket["operation"] in wait_fields:
+                        require(bucket["cpu_measured"] is False
+                                and bucket["family"] in {"first-wait", "subsequent-wait"},
+                                "wait subboundary scope differs")
+                    if bucket["operation"] == "Popen.wait":
+                        require(bucket["timeout_none_calls"] == 0
+                                and bucket["timeout_five_calls"] == bucket["started"]
+                                and bucket["timeout_seconds_requested"] == 5 * bucket["started"]
+                                and bucket["returned_zero"] + bucket["returned_nonzero"]
+                                    == bucket["completed"] - bucket["exceptions"]
+                                and bucket["timeout_exceptions"] <= bucket["exceptions"],
+                                "observed close waits differ from actual five-second calls/outcomes")
+                    if bucket["operation"] == "Popen._try_wait":
+                        require(bucket["wnohang_calls"] + bucket["other_flags_calls"] == bucket["started"]
+                                and bucket["returned_running"] + bucket["returned_owned_child"]
+                                    + bucket["returned_other"] == bucket["completed"] - bucket["exceptions"],
+                                "observed nonblocking attempt counters disagree")
                 if rows:
                     require(all(row[key] == rows[0][key] for key in
                             ("pid","ppid","pgid","owner_id","owner_argv","selected_command",
-                             "python_executable","python_version","subprocess_source")),
+                             "python_executable","python_version","subprocess_source","runtime_binding")),
                             "owner identity changed between snapshots")
                     require(row["observed_monotonic"] >= rows[-1]["observed_monotonic"],
                             "owner snapshot clock moved backwards")
@@ -643,6 +701,8 @@ def receive_owner_trace(output):
                     {"completed":0,"wall_seconds":0.0,"cpu_measured":measured})
                 target["completed"] += bucket["completed"]
                 target["wall_seconds"] += bucket["wall_seconds"]
+                for field in wait_fields.get(bucket["operation"], ()):
+                    target[field] = target.get(field, 0) + bucket[field]
                 cpu_fields = ("self_user_seconds","self_system_seconds","child_user_seconds","child_system_seconds")
                 if target["cpu_measured"] != measured:
                     errors.append({"file":path.name, "kind":"inconsistent-method-cpu-scope", "operation":bucket["operation"]})
@@ -659,11 +719,13 @@ def receive_owner_trace(output):
         "scope":"Latest snapshot only per owner; completed prefixes are retained even for killed owners. No successive-snapshot double count. Nested wall/CPU levels are not additive."})
     return {"files":identities, "observed_process_count":len(files), "event_count":event_count,
             "selected_commands_observed":sorted(commands), "method_totals":totals,
+            "runtime_source_carriers":[runtime_sources[key] for key in sorted(runtime_sources)],
             "aggregate_receipt":aggregates, "unpaired":unpaired, "errors":errors,
             "complete":not errors and not unpaired,
             "capture_status":"INCOMPLETE_OWNER_PREFIX" if errors or unpaired else "COMPLETE_RECORDED_OWNER_AGGREGATES",
             "scope":"Only selected standalone resolve/read-role owners. Source/caller/command-family aggregates omit per-call ref/OID values. Main-start/end and sparse prefixes bind actual process/time identity. Installed-only or killed files are incomplete; no unobserved tail/finish is invented.",
-            "cpu_scope":"Main/run/object completed-span CPU; start/exchange/close_process wall only. Child CPU is process-wide reaped usage attributed to the enclosing span, not proof of CPU spent in close. Main and nested totals must not be summed."}
+            "cpu_scope":"Main/run/object completed-span CPU; start/exchange/close_process and wait/_try_wait/sleep wall only. Child CPU is process-wide reaped usage attributed to the enclosing span, not proof of CPU spent in close. Main and nested totals must not be summed.",
+            "wait_scope":"Original wait/_try_wait/sleep calls only while the identical owned child is in close on the same thread. Sleep requires the bound inner wait caller. First/subsequent waits are separate phases; no extra process operations. Source/executable identities do not capture all shared libraries or host state. Missing binding is explicit incomplete evidence; sleep duration is not proved removable delay."}
 
 
 def execute(source, output):
