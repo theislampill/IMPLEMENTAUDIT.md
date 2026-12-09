@@ -86,7 +86,13 @@ guarded repr. A str()/repr() (or attribute) of a recorded exception that itself
 raises an interrupt leaves a "<str() raised KeyboardInterrupt>"-style marker;
 that interrupt joins the same ordered list (after any original interrupt), the
 FINAL becomes the INTERRUPTED_* status of where the exception arose, and the
-first interrupt is still the one re-raised after FINAL (CSR-01).
+first interrupt is still the one re-raised after FINAL (CSR-01). One decision,
+after FINAL is encoded and before it is written, sees every interrupt queued so
+far (handlers, formatters, identity, encoding) and makes an un-interrupted FINAL
+INTERRUPTED_* by one re-encoding; interrupted again then, no FINAL is written.
+An interrupt during the FINAL write, fsync or close withdraws it: the journal
+is cut back to its length before FINAL (absent FINAL: RETIRED_RESULT_MISSING);
+if that cut fails, at most the one line remains, torn (RECORD_INVALID) or whole.
 
 Usage:
   native-rotation-entry.py --target DIR --controller ID --operation ID
@@ -293,7 +299,7 @@ class Journal:
 
     def __init__(self, path, code):
         self.path = Path(path)
-        self._stream = self.path.open('xb')
+        self._stream = self.path.open('xb', buffering=0)  # unbuffered: no held bytes can reach the file later
         self.write('JOURNAL_OPENED', schema=JOURNAL_SCHEMA, pid=os.getpid(), code=code)
 
     def write(self, kind, **fields):
@@ -309,16 +315,59 @@ class Journal:
         self._stream.flush()
         os.fsync(self._stream.fileno())
 
-    def final(self, interrupts=None, **fields):
+    @staticmethod
+    def encode_final(fields, interrupts):
+        """The FINAL bytes for `fields` (an unencodable field replaced by a guarded repr), or None. Writes nothing.
+        An interrupt raised while encoding is queued on `interrupts`, never raised, so that the caller's one decision
+        sees it; an ordinary failure of the fallback itself propagates."""
         try:
-            try:
-                record = canonical(dict(fields, kind='FINAL'))
-            except BaseException as failure:
-                _queue_interrupt(failure, interrupts)
-                record = canonical(dict(_encodable_fields(fields, interrupts), kind='FINAL'))
-            self._append(record + b'\n')
-        finally:
+            return canonical(dict(fields, kind='FINAL'))
+        except BaseException as failure:
+            _queue_interrupt(failure, interrupts)
+        try:
+            return canonical(dict(_encodable_fields(fields, interrupts), kind='FINAL'))
+        except BaseException as failure:
+            _queue_interrupt(failure, interrupts)
+            if _is_interrupt(failure):
+                return None
+            raise
+
+    def final(self, record, interrupts):
+        """Write the one encoded FINAL line `record` (None: none), fsync and close; nothing is written afterwards.
+        An interrupt during the write, flush, fsync or close is queued, never raised, and the FINAL is withdrawn
+        (_withdraw). An ordinary failure propagates after the close, as before."""
+        offset = None
+        try:
+            if record is not None:
+                offset = self._stream.tell()
+                self._append(record + b'\n')
             self._stream.close()
+        except BaseException as failure:
+            if not _is_interrupt(failure):
+                self._stream.close()
+                raise
+            interrupts.append(failure)
+            self._withdraw(offset, interrupts)
+
+    def _withdraw(self, offset, interrupts):
+        """After an interrupt in the FINAL write: close, then ONE attempt to cut the journal back to `offset`, its
+        length before FINAL, so that even a FINAL line written whole is gone (the join: RETIRED_RESULT_MISSING). If
+        the cut cannot complete, at most that one line remains: torn (RECORD_INVALID), or whole only if it was
+        already whole. A further interrupt is queued; an ordinary failure here is not raised over the interrupt."""
+        try:
+            self._stream.close()  # unbuffered: closing writes nothing more
+        except BaseException as failure:
+            if _is_interrupt(failure):
+                interrupts.append(failure)
+        if offset is None:
+            return
+        try:
+            with open(self.path, 'r+b', buffering=0) as stream:
+                stream.truncate(offset)
+                os.fsync(stream.fileno())
+        except BaseException as failure:
+            if _is_interrupt(failure):
+                interrupts.append(failure)
 
 
 def code_identity_v1():
@@ -451,6 +500,18 @@ def main(argv=None, *, admit=None):
     return _run(options, journal, module, admit)
 
 
+def interrupted_final_v1(final, entered):
+    """The conservative FINAL of an interrupt the recorded fields do not yet show (CSR-01): INTERRUPTED_* where the
+    run stood, never a clean or returned outcome; after entry the canonical rotation effect is unknown."""
+    final['interrupted'] = True
+    if entered:
+        final.update(status=INTERRUPTED_AFTER_ENTRY, claim_entered=True, unknown=[CLAIM_EFFECT])
+    else:
+        final['status'] = INTERRUPTED_BEFORE_ENTRY
+        if final['stage'] in CLAIM_SETUP_STAGES:
+            final['setup_uncertain'] = list(final['setup_uncertain']) + ['SETUP_INTERRUPTED_AT_' + final['stage']]
+
+
 def _run(options, journal, module, admit):
     binding, entered, interrupts, stage = None, False, [], None
     registration = claim_registration_v1()
@@ -560,23 +621,35 @@ def _run(options, journal, module, admit):
                 final['setup_uncertain'] = ['CALLER_UNCLASSIFIED_FAILURE_AT_' + str(stage)]
     finally:
         release_claim_registration_v1(registration)
-    if interrupts and not final['interrupted']:
-        # CSR-01: only a formatter raised the interrupt, while an exception was being recorded. It is the first
-        # interrupt: FINAL records an interrupt where the exception arose, never a clean or returned outcome.
-        final['interrupted'] = True
-        if entered:
-            final.update(status=INTERRUPTED_AFTER_ENTRY, claim_entered=True, unknown=[CLAIM_EFFECT])
-        else:
-            final['status'] = INTERRUPTED_BEFORE_ENTRY
-            if final['stage'] in CLAIM_SETUP_STAGES:
-                final['setup_uncertain'] = list(final['setup_uncertain']) + ['SETUP_INTERRUPTED_AT_' + final['stage']]
     final['claim_module_registration'] = {k: registration[k] for k in ('name', 'registered', 'removed')}
-    final_failure = None
+    record, final_failure = None, None
     try:
-        journal.final(interrupts, successor_output_profile=SUCCESSOR_OUTPUT_PROFILE, **final,
-                      **final_identity_v1(binding, interrupts))
+        identity = final_identity_v1(binding, interrupts)
+        record = journal.encode_final(dict(final, successor_output_profile=SUCCESSOR_OUTPUT_PROFILE, **identity),
+                                      interrupts)
+        # THE one decision (CSR-01). Every interrupt queued before the write is in view here: the original one,
+        # any formatter's, identity's and FINAL encoding's own. Interrupted, yet FINAL does not say so: one
+        # conservative re-encoding; interrupted again during it: no FINAL at all (fail closed), no further attempt.
+        if interrupts and not final['interrupted']:
+            interrupted_final_v1(final, entered)
+            queued = len(interrupts)
+            record = journal.encode_final(dict(final, successor_output_profile=SUCCESSOR_OUTPUT_PROFILE,
+                                               **identity), interrupts)
+            if len(interrupts) != queued:
+                record = None
+    except BaseException as failure:  # an interrupt delivered between these steps, or the fallback's own failure
+        record = None
+        if _is_interrupt(failure):
+            interrupts.append(failure)
+        else:
+            final_failure = failure
+    try:
+        journal.final(record, interrupts)  # an interrupt from here on withdraws the FINAL instead (Journal._withdraw)
     except BaseException as failure:
-        final_failure = failure
+        if _is_interrupt(failure):
+            interrupts.append(failure)
+        elif final_failure is None:
+            final_failure = failure
     if interrupts:
         raise interrupts[0]  # The first interrupt, after FINAL (or after FINAL's own failure).
     if final_failure is not None:

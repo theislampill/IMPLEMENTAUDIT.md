@@ -1574,6 +1574,9 @@ code. They are closed by removal, not by repair. See the control equivalence tab
     `<str() raised KeyboardInterrupt>`-style marker. The interrupt joins `_run`'s ordered `interrupts` list after any
     original one, FINAL becomes the `INTERRUPTED_*` status of that place (never a clean refusal) and the first
     interrupt is re-raised after it. Verified in-process and under the real owner + join against the stand-in only.
+    Follow-up: one decision after FINAL encoding sees every queued interrupt (one conservative re-encoding, else
+    no FINAL); an interrupt in the FINAL write/fsync/close truncates the journal back (absent FINAL). Open: a
+    failed truncation after a whole line, and an interrupt after FINAL is closed, leave a whole FINAL.
   - `archive_profile` is never passed. The stand-in asserts this through a sentinel default.
   - Exactly one `run_canonical_rotation_v1` call. The caller has no retry, no deadline of its own, no Job handle,
     and writes no FORCED or RETIRED.

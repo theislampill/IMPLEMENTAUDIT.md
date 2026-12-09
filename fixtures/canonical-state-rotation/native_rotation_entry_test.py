@@ -753,6 +753,169 @@ class InProcessTests(StandInBase):
             CALLER.safe_text(str, Exits('x'))
         self.assertEqual(CALLER.safe_text(str, ValueError('plain')), 'plain')
 
+    # ---- CSR-01 follow-up: an interrupt inside the FINAL attempt itself (encoding, write, flush/fsync, close)
+    # Injected at the caller's module boundary only (its `canonical`, its `Journal` stream, its `open`); the caller
+    # has no test hook. The real join classifies against a retired, unforced owner record whose driver exited 130.
+    def journal_state(self):
+        """(raw bytes, complete FINAL records, torn tail) without assuming the journal is well formed."""
+        raw = self.journal.read_bytes()
+        lines = raw.split(b'\n')
+        finals = [json.loads(line) for line in lines[:-1] if b'"kind":"FINAL"' in line]
+        return raw, finals, lines[-1]
+
+    def joined_interrupted_owner(self):
+        owner = owner_record(binding())
+        owner['driver']['exit_code'] = 130  # a nonzero driver exit is opaque to the join
+        return JOIN_MOD.classify_journal(self.journal.read_bytes(), canon(owner), RUN, OP)
+
+    def inject_final_encoding(self, raises):
+        """The caller's canonical() raises raises[i] on its i-th encoding of a kind-FINAL record; later ones succeed."""
+        original, seen = CALLER.canonical, []
+        self.original_canonical = original
+
+        def injected(value):
+            if type(value) is dict and value.get('kind') == 'FINAL':
+                seen.append(value)
+                if len(seen) <= len(raises):
+                    raise raises[len(seen) - 1]
+            return original(value)
+        CALLER.canonical = injected
+        self.addCleanup(setattr, CALLER, 'canonical', original)
+        return seen
+
+    def run_raising(self):
+        self.journal.unlink(missing_ok=True)
+        try:
+            code = self.run_caller()
+        except BaseException as exc:
+            return exc
+        self.fail('the caller returned %r instead of reraising' % (code,))
+
+    def assert_never_proceeds(self, expected_class=None):
+        raw, finals, torn = self.journal_state()
+        joined = self.joined_interrupted_owner()  # the join first: a false proceed is the failure that matters
+        self.assertNotEqual(joined['classification'], 'RESULT_PRESENT_RETIRED', (joined, finals))
+        self.assertIs(joined['proceed_without_reconciliation'], False)
+        self.assertLessEqual(len(finals), 1, 'never more than one FINAL line')
+        for final in finals:
+            self.assertIs(final['interrupted'], True, final)
+            self.assertNotEqual(final['status'], 'CANONICAL_ROTATION_ROTATED')
+            self.assertTrue(final['unknown'], 'after entry the canonical rotation effect is unknown')
+        if expected_class is not None:
+            self.assertEqual(joined['classification'], expected_class, joined)
+        return raw, finals, torn
+
+    def test_interrupt_at_the_first_final_encoding_never_joins_as_proceed(self):
+        # Pro's counterexample: ROTATED returned, one interrupt at the first encoding of the kind-FINAL record.
+        for interrupt in (KeyboardInterrupt('injected at FINAL encoding'), SystemExit(5)):
+            with self.subTest(interrupt=type(interrupt).__name__):
+                seen = self.inject_final_encoding([interrupt])
+                raised = self.run_raising()
+                self.assertIs(raised, interrupt, 'the same (first) interrupt is reraised')
+                raw, finals, torn = self.assert_never_proceeds('RESULT_UNKNOWN_EFFECTS_RETIRED')
+                self.assertEqual(len(finals), 1)
+                self.assertEqual(torn, b'', 'the written FINAL is whole')
+                self.assertEqual((finals[0]['status'], finals[0]['unknown'], finals[0]['claim_entered']),
+                                 ('CANONICAL_ROTATION_INTERRUPTED_EFFECTS_UNKNOWN', [EFFECT], True))
+                self.assertEqual(finals[0]['claim_result']['status'], 'ROTATED', 'the returned object is kept')
+                self.assertEqual(seen[0]['status'], 'CANONICAL_ROTATION_ROTATED', 'the injection hit the success FINAL')
+                CALLER.canonical = self.original_canonical  # restore before the next subtest
+
+    def test_interrupt_again_on_the_conservative_reattempt_fails_closed(self):
+        first = KeyboardInterrupt('first, at FINAL encoding')
+        self.inject_final_encoding([first] + [SystemExit(11) for _ in range(8)])
+        raised = self.run_raising()
+        self.assertIs(raised, first, 'the first interrupt, not a later one')
+        raw, finals, torn = self.assert_never_proceeds('RETIRED_RESULT_MISSING')
+        self.assertEqual((finals, torn), ([], b''), 'no FINAL bytes at all: fail closed')
+        self.assertEqual(json.loads(raw.splitlines()[-1])['kind'], 'CLAIM_CALL_ENTERING')
+
+    def fault_journal(self, mode, interrupt):
+        """The caller's Journal, its stream wrapped so that the kind-FINAL write interrupts once (`mode`)."""
+        original = CALLER.Journal
+        self.original_journal = original
+        state = {'armed': False, 'fired': False}
+
+        class FaultStream:
+            def __init__(self, inner):
+                self.inner = inner
+
+            def __getattr__(self, name):
+                return getattr(self.inner, name)
+
+            def fire(self):
+                state['fired'] = True
+                raise interrupt
+
+            def write(self, data):
+                data = bytes(data)
+                if b'"kind":"FINAL"' in data and not state['fired']:
+                    if mode == 'partial-write':
+                        self.inner.write(data[:len(data) // 2])
+                        self.fire()
+                    state['armed'] = True
+                return self.inner.write(data)
+
+            def flush(self):
+                self.inner.flush()
+                if mode == 'flush' and state['armed'] and not state['fired']:
+                    self.fire()
+
+            def close(self):
+                self.inner.close()
+                if mode == 'close' and state['armed'] and not state['fired']:
+                    self.fire()
+
+        class FaultJournal(original):
+            def __init__(self, path, code):
+                super().__init__(path, code)
+                self._stream = FaultStream(self._stream)
+        CALLER.Journal = FaultJournal
+        self.addCleanup(setattr, CALLER, 'Journal', original)
+        return state
+
+    def test_interrupt_in_the_final_write_flush_or_close_withdraws_it(self):
+        for mode in ('partial-write', 'flush', 'close'):
+            with self.subTest(mode=mode):
+                interrupt = KeyboardInterrupt('injected at FINAL ' + mode)
+                state = self.fault_journal(mode, interrupt)
+                raised = self.run_raising()
+                self.assertIs(state['fired'], True, 'the injection happened')
+                self.assertIs(raised, interrupt)
+                raw, finals, torn = self.assert_never_proceeds('RETIRED_RESULT_MISSING')
+                self.assertEqual((finals, torn), ([], b''), 'the FINAL was withdrawn, not left whole')
+                self.assertEqual(json.loads(raw.splitlines()[-1])['kind'], 'CLAIM_CALL_ENTERING')
+                CALLER.Journal = self.original_journal  # restore before the next subtest
+
+    def test_a_torn_final_left_when_withdrawal_fails_is_not_a_proceed(self):
+        # The withdrawal's own reopen fails: the half-written FINAL stays torn and the real join refuses it.
+        interrupt = KeyboardInterrupt('injected at FINAL partial write')
+        self.fault_journal('partial-write', interrupt)
+
+        def no_reopen(*args, **kwargs):
+            raise OSError('stand-in: journal cannot be reopened')
+        CALLER.open = no_reopen
+        self.addCleanup(lambda: CALLER.__dict__.pop('open', None))
+        raised = self.run_raising()
+        self.assertIs(raised, interrupt)
+        raw, finals, torn = self.assert_never_proceeds('RECORD_INVALID')
+        self.assertEqual(finals, [])
+        self.assertNotEqual(torn, b'', 'a torn FINAL remains; nothing was appended after it')
+
+    def test_injection_harness_without_a_fault_still_proceeds(self):
+        seen = self.inject_final_encoding([])
+        state = self.fault_journal('none', KeyboardInterrupt('never raised'))
+        self.journal.unlink(missing_ok=True)
+        self.assertEqual(self.run_caller(), 0)
+        self.assertEqual(len(seen), 1, 'the harness saw the one FINAL encoding')
+        self.assertIs(state['fired'], False)
+        final = self.final()
+        self.assertEqual((final['status'], final['interrupted'], final['unknown']),
+                         ('CANONICAL_ROTATION_ROTATED', False, []))
+        joined = self.joined_interrupted_owner()
+        self.assertEqual(joined['classification'], 'RESULT_PRESENT_RETIRED', joined)
+        self.assertIs(joined['proceed_without_reconciliation'], True)
+
     def test_lone_surrogate_in_a_post_entry_exception_and_a_discover_refusal(self):
         self.control({'run': 'raise:ValueError', 'message': 'bad \udc80 text'})
         self.assertEqual(self.run_caller(), 1)
