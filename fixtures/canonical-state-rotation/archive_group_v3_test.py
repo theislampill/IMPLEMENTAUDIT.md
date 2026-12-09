@@ -323,7 +323,7 @@ class ArchiveGroupRealGit(unittest.TestCase):
                 subject['owner_map'].unlink()
                 p = subject['predecessor']
                 if kind == 'native-resume':
-                    call = lambda: M.prepare_native_resume_draft(subject['repo'], subject['run'], p['controller'], 'G0003', p)
+                    call = lambda: M.prepare_native_resume_draft(subject['repo'], subject['run'], p['controller'], 'G0003', p, native_boundary='host-reported-compaction')
                 else:
                     record = correction_record(subject)
                     call =lambda: M.prepare_c02_correction_draft(subject['repo'], subject['run'], p['controller'], 'G0003', p, record)

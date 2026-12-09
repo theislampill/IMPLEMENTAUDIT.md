@@ -12,6 +12,7 @@ _commission03_fixture = run_path(str(Path(__file__).with_name('commission03_sour
 _compatibility_fixture = run_path(str(Path(__file__).with_name('native_compatibility_source_fixture.py')))
 _managed_named_fixture = run_path(str(Path(__file__).with_name('managed_named_source_fixture.py')))
 _realhost_0175_fixture = run_path(str(Path(__file__).with_name('realhost_0175_source_fixture.py')))
+_final_admission_fixture = run_path(str(Path(__file__).with_name('final_admission_source_fixture.py')))
 
 CHECKOUT=Path(__file__).resolve().parents[1]
 ROOT=CHECKOUT
@@ -2302,6 +2303,10 @@ class ManagedNamedCurrentReceiving(unittest.TestCase):
 @unittest.skipUnless(os.name=='posix','C5 source custody needs POSIX descriptor/mode controls')
 class Realhost0175CurrentReceiving(unittest.TestCase):
  def setUp(self):
+  retained_temp=tempfile.TemporaryDirectory(prefix='c5-v47-retained-context-')
+  self.addCleanup(retained_temp.cleanup)
+  retained=_final_admission_fixture['materialize'](CHECKOUT,Path(retained_temp.name),'c5')
+  self.enterContext(mock.patch.dict(globals(),ROOT=retained))
   self.temp=tempfile.TemporaryDirectory(prefix='c5-realhost-0175-source-')
   self.addCleanup(self.temp.cleanup)
   parent=Path(self.temp.name)
@@ -2419,8 +2424,36 @@ class Realhost0175CurrentReceiving(unittest.TestCase):
   selected.write_bytes(held);S.hosted_current_owner(self.root).CHECK()
 
 
+@unittest.skipUnless(os.name=='posix','C5 source custody needs POSIX descriptor/mode controls')
+class FinalAdmissionReceiving(unittest.TestCase):
+ def test_v48_held_selection_and_frozen_v47(self):
+  L=load(ROOT/LOADER,'final_admission_loader')
+  S=load(ROOT/'scripts/qualify-work-graph-c5-setup.py','final_admission_setup')
+  with tempfile.TemporaryDirectory() as td:
+   prior=_final_admission_fixture['materialize'](CHECKOUT,Path(td)/'prior','c5')
+   old=load(prior/LOADER,'final_admission_prior')
+   for key in vars(old):
+    if key.isupper() and key!='ROOT':
+     self.assertEqual(literal(getattr(L,key)),literal(getattr(old,key)),key)
+   revision=L.R5_DG18_FINAL_ADMISSION_SOURCE_REVISION
+   previous=L.R5_DG18_REALHOST_0175_SOURCE_REVISION
+   selection=L._selection(L.R5_HOSTED_PROFILE,revision)
+   held=L._selection(L.R5_HOSTED_PROFILE,previous)
+   self.assertEqual(set(selection[0])-set(held[0]),{selection[1],selection[3]})
+   self.assertEqual(set(held[0])-set(selection[0]),{held[1],held[3]})
+   self.assertEqual({k for k in selection[0].keys() & held[0].keys() if selection[0][k]!=held[0][k]},{COMPILER})
+   with self.assertRaises(ValueError):L._selection('foreign',revision)
+   current=S.hosted_current_owner(ROOT)
+   frozen=L._Engine(L.R5_HOSTED_PROFILE,source_revision=previous).load()
+   self.assertEqual(current.Q.LOADED_COMPILER,(ROOT/COMPILER).read_bytes())
+   self.assertEqual(frozen.Q.LOADED_COMPILER,(prior/COMPILER).read_bytes())
+   self.assertNotEqual(current.Q.LOADED_COMPILER,frozen.Q.LOADED_COMPILER)
+   current.CHECK();frozen.CHECK()
+
+
 if __name__=='__main__':
  _realhost_0175_fixture['prime'](CHECKOUT)
+ _final_admission_fixture['prime'](CHECKOUT)
  _managed_named_fixture['prime'](CHECKOUT)
  _compatibility_fixture['prime'](CHECKOUT)
  fixture=load(ROOT/'tests/c5-selected-source-fixture.py','pre_f_selected_fixture')

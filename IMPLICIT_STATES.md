@@ -1548,6 +1548,27 @@ native-acquisition predicate; a broad earlier exception does not establish it.
   bind both exact size and digest after the repaired body is selected. Current
   composition/source admission and actual Windows qualification remain distinct.
 
+## DG18-FINAL-ADMISSION
+
+- Extends DG18-POOLED-SUCCESSOR-OUTPUT. In rotate-canonical-state.py,
+  preparation checks the final wire delta after archive anchoring and payoff,
+  before draft write or epoch allocation. An exact retained native draft is
+  checked again with the owner-validated invalidation boundary. Ordinary
+  rotation reserves two counter values and room for failed-receipt recovery.
+  Unavailable capacity refuses. Retained refs do not authorize reuse.
+- claim-run-rotation.py allocate_epoch rechecks recovery using archived input
+  before publishing the second allocation. A failed check can leave an
+  unreferenced invalidation blob and the original failed epoch unresolved.
+  Only the claim owner can publish and JOIN. No automatic second recovery.
+- Byte fit, subsequent source OR predicates and current native health are
+  independent. See references/canonical-state-rotation.md and
+  fixtures/canonical-state-rotation/final_admission_test.py. Constructed
+  checks do not establish native release readiness.
+- V48 selects the new compiler and preserves V47 at 3b6bb0ce. See
+  tests/dg18-complementary-source-controls.py. The Windows outer owner
+  can attest retirement separately from RESULT or clean worker exit.
+  On owner loss, named process signals do not establish whole-Job retirement.
+
 ## DG18-POOLED-SUCCESSOR-OUTPUT
 
 - The explicit `pooled-pair-v1` successor output profile binds a combined

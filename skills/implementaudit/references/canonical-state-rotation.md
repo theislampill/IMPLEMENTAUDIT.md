@@ -1,4 +1,4 @@
-# Canonical current-state rotation — R0039
+# Canonical current-state rotation â€” R0039
 
 Status: **portable candidate; shared integration and native qualification are
 separate**. Related to #215. No lifecycle, closure, release, occurrence-observation,
@@ -200,6 +200,20 @@ For a new preparation, the existing claim owner accepts
 for the sum of the complete UTF-8 `STATE.md` and `ROADMAP.md` successor files;
 either component may use more than 65536 bytes while the pair stays within the
 combined budget. The inert draft and the final transitioned pair must each fit.
+Ordinary preparation checks the transitioned size before allocation. It requires
+two available epochs and generations and room for recovery with a failed receipt
+(91 plus the ASCII controller length in bytes per role beyond ordinary final
+size). This can refuse a fitting first result. Native resume uses the actual
+validated boundary and C02 uses its correction boundary without this reserve.
+Recovery checks its own exact archived derivation before allocating, including
+when an earlier version prepared the failed epoch. A refusal can retain archive
+anchors, derived maps or a failed invalidation. It does not establish currentness.
+
+Output and source triggers are independent. A fitting successor can still reach
+131072 bytes or 32768 tokens, and neither measurement establishes native context
+health. A subsequent trigger alone proves neither payoff nor permission to retry.
+An occupied archive slot remains bound to its exact preparation.
+
 Archive representation and protected-row encoding remain separate selections.
 For example:
 

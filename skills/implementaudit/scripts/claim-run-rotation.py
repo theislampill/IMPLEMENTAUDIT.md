@@ -148,8 +148,8 @@ POINTER_KEYS = {"schema", "controller", "claim_id", "run_root_identity",
                 "projection_schema", "state_sha256", "roadmap_sha256",
                 "protected_manifest_sha256", "archive_manifest_sha256", "exact_next_action"}
 MAX_BYTES = 64 * 1024 * 1024
-_PROJECTION_MODULE_BYTES = 191703
-_PROJECTION_MODULE_SHA256 = '2c83147afe58c274df9081534c2e9df92a48487013f73eabdd6663e420a95aa0'
+_PROJECTION_MODULE_BYTES = 198016
+_PROJECTION_MODULE_SHA256 = '3708e860033834f643b7e719536af43d43726da4621272a56e065a2f9c8f09c0'
 _TYPED_PAIR_MODULE_BYTES = 66727
 _TYPED_PAIR_MODULE_SHA256 = '830d73c900c77accf678551921ab8503746a72e83734e81ff95ecb61a1baccdd'
 
@@ -4761,6 +4761,8 @@ def allocate_epoch(context, prepared, observed, *, failed=None, failed_oid=None,
     invalidation_oid = write_blob(context, invalidation)
     transition["invalidation_oid"] = invalidation_oid
     validate_epoch(context, record, epoch)
+    if recovery:
+        projection_helper().check_recovery_output(context["repo"], context["run_root"], prepared, transition)
     epoch_oid = write_blob(context, canonical(record))
     updates = retention_updates(context, [*observed.values(), predecessor["receipt_oid"],
                                          prepared["archive_manifest_oid"], invalidation_oid, epoch_oid, failed_oid,
@@ -5140,7 +5142,8 @@ def resume_native_generation_v1(context, boundary, epoch, pointer_token, invalid
                  ("STATE.md", "ROADMAP.md", "protected-state.json", "archive-manifest.json", "generation-manifest.json"))]
         with RetainedInputs(paths) as observation:
             prepared = projection_helper().prepare_native_resume_draft(context["repo"], context["run_root"],
-                        context["controller"], next_epoch(predecessor["projection_generation_id"]), predecessor)
+                        context["controller"], next_epoch(predecessor["projection_generation_id"]), predecessor,
+                        native_boundary=source["invalidation"]["boundary"])
             observation.verify()
             validate_prepared(context, prepared, predecessor)
             if authorities(context) != source["observed"]:

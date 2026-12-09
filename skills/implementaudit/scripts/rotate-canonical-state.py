@@ -1928,10 +1928,15 @@ def _check_successor_output_bytes(profile: str | None, state: bytes, roadmap: by
     _successor_output_record(profile)
     if type(state) is not bytes or type(roadmap) is not bytes:
         raise RotationError('successor output requires exact byte components')
+    _check_successor_output_lengths(profile, len(state), len(roadmap))
+
+
+def _check_successor_output_lengths(profile: str | None, state_size: int, roadmap_size: int) -> None:
+    _successor_output_record(profile)
     if profile is None:
-        if len(state) > MAX_STATE_BYTES or len(roadmap) > MAX_ROADMAP_BYTES:
+        if state_size > MAX_STATE_BYTES or roadmap_size > MAX_ROADMAP_BYTES:
             raise RotationError('historical successor exceeds per-role byte limits')
-    elif len(state) + len(roadmap) > MAX_SUCCESSOR_PAIR_BYTES:
+    elif state_size + roadmap_size > MAX_SUCCESSOR_PAIR_BYTES:
         raise RotationError('pooled successor pair exceeds 131072-byte output budget')
 
 
@@ -2360,8 +2365,11 @@ def _read_complete_preparation_v1(repo: Path, run_root: Path, controller: str,
 
 @_scoped_git
 def prepare_native_resume_draft(repo: Path, run_root: Path, controller: str,
-                                generation: str, predecessor: dict) -> dict:
-    return _prepare_preserved_preimage_draft(repo, run_root, controller, generation, predecessor)
+                                generation: str, predecessor: dict, *, native_boundary: str) -> dict:
+    if type(native_boundary) is not str or native_boundary not in _hot_projection_module._V2_NATIVE_BOUNDARIES:
+        raise RotationError('native resume requires the validated invalidation boundary')
+    return _prepare_preserved_preimage_draft(repo, run_root, controller, generation, predecessor,
+                                             native_boundary=native_boundary)
 
 
 @_scoped_git
@@ -2374,7 +2382,7 @@ def prepare_c02_correction_draft(repo: Path, run_root: Path, controller: str,
 
 def _prepare_preserved_preimage_draft(repo: Path, run_root: Path, controller: str,
                                       generation: str, predecessor: dict, *,
-                                      preservation_kind='native-resume', correction_record=None) -> dict:
+                                      preservation_kind='native-resume', correction_record=None, native_boundary=None) -> dict:
     """Preserve an exact migrated preimage after a native owner boundary.
 
     No caller owner map or protected updates are accepted. Only current source
@@ -2468,7 +2476,8 @@ def _prepare_preserved_preimage_draft(repo: Path, run_root: Path, controller: st
             # Completed historical preparation keeps its original interpretation.
             prepared = _read_native_preparation(repo, run_root, controller, generation, predecessor,
                                                 source, owner_raw, archive_oid,
-                                                preservation_kind=preservation_kind, correction_record_oid=correction_oid)
+                                                preservation_kind=preservation_kind, correction_record_oid=correction_oid,
+                                                native_boundary=native_boundary)
         else:
             prepared = None
     else:
@@ -2483,7 +2492,7 @@ def _prepare_preserved_preimage_draft(repo: Path, run_root: Path, controller: st
     if prepared is None:
         prepared = _prepare_canonical_draft(repo, run_root, controller, generation, owner_map_path,
                                             predecessor, preparation_policy, native_resume=True,
-                                            started=started, preservation_kind=preservation_kind,
+                                            started=started, preservation_kind=preservation_kind, native_boundary=native_boundary,
                                             correction_record_oid=correction_oid, profile=profile,
                                             successor_output_profile=output_profile)
     check_guards()
@@ -2510,7 +2519,7 @@ def _draft_manifest(controller: str, generation: str, archive_ref: str,
 def _read_native_preparation(repo: Path, run_root: Path, controller: str,
                               generation: str, predecessor: dict, source: dict,
                               owner_raw: bytes, archive_oid: str, *, preservation_kind='native-resume',
-                              correction_record_oid=None) -> dict:
+                              correction_record_oid=None, native_boundary=None) -> dict:
     """Reuse only a complete identical F2; never repair or overwrite a generation."""
     generation_dir = run_root / 'state-generations' / generation
     draft_dir = generation_dir / 'draft'
@@ -2559,8 +2568,11 @@ def _read_native_preparation(repo: Path, run_root: Path, controller: str,
     owner_entry = next(row for row in manifest['entries'] if row['role'] == 'OWNER_MAP')
     if _blob(repo, owner_entry['blob_oid']) != owner_raw:
         raise RotationError('native archive differs from the exact derived owner map')
-    _verify_projection_draft(run_root, preimage, pointers, prepared, _archive_profile(manifest),
-                             expansion_limit=budget[0])
+    state_size, roadmap_size = _verify_projection_draft(
+        run_root, preimage, pointers, prepared, _archive_profile(manifest), expansion_limit=budget[0])
+    _check_preparation_final_output(preimage, predecessor, generation, state_size, roadmap_size,
+                                    output_profile=output_profile, preparation_kind=preservation_kind, native_boundary=native_boundary,
+                                    retained_archive=True)
     return prepared
 
 
@@ -2568,7 +2580,7 @@ def _prepare_canonical_draft(repo: Path, run_root: Path, controller: str,
                              generation: str, owner_map_path: Path, predecessor: dict,
                              calibration: dict, *, native_resume: bool,
                              started: float | None = None, tokenizer_bytes: bytes | None = None,
-                             preservation_kind='native-resume', correction_record_oid=None,
+                             preservation_kind='native-resume', correction_record_oid=None, native_boundary=None,
                              native_observation=None, profile: str | None = None,
                              successor_output_profile: str | None = None, _before_archive=None,
                              _complete_read=False, _owner_operation_v1=None) -> dict:
@@ -2779,6 +2791,11 @@ def _prepare_canonical_draft(repo: Path, run_root: Path, controller: str,
         if retained_archive_oid is not None:
             raise RotationError('preparation generation was already used; payoff-refused archive retained')
         raise RotationError('measured live-state reduction is below frozen minimum; archive retained')
+    _check_preparation_final_output(preimage, predecessor, generation,
+                                    len(draft['state_bytes']), len(draft['roadmap_bytes']),
+                                    output_profile=successor_output_profile,
+                                    preparation_kind=preservation_kind if native_resume else None, native_boundary=native_boundary,
+                                    retained_archive=retained_archive_oid is not None)
     draft_dir = generation_root / 'draft'
     draft_manifest = _draft_manifest(controller, generation, archive_ref, archive_oid, sha256(archive_raw), draft)
     _write_preparation_draft_v1(run_root, generation,
@@ -3066,6 +3083,67 @@ def _pure_transition(preimage: dict, prepared: dict, transition: dict) -> dict:
     }
 
 
+def _check_preparation_final_output(preimage: dict, predecessor: dict, generation: str,
+                                    state_size: int, roadmap_size: int, *,
+                                    output_profile: str | None, preparation_kind: str | None,
+                                    retained_archive: bool, native_boundary: str | None) -> None:
+    """Check final sizes before allocation. Refusal leaves the archive slot occupied."""
+    renderer = _hot_projection_module
+    kind = preparation_kind or 'rotation'
+    controller = predecessor['controller']
+    current = preimage['current_continuity']
+    try:
+        epoch = renderer._v2_next(current['continuity_epoch'])
+        recovery_reserve = 0
+        if kind == 'rotation':
+            renderer._v2_next(current['continuity_epoch'], 2)
+            renderer._v2_next(current['projection_generation_id'], 2)
+            # Two quoted IDs replace nulls, adding six bytes. A failed receipt
+            # adds another 85 plus the ASCII controller width to each role.
+            recovery_reserve = 91 + len(controller.encode('ascii'))
+            schema = 'implementaudit.rotation-transition.v1'
+            prepared_schema = 'implementaudit.canonical-prepared.v2'
+            boundary = 'canonical-state-rotation'
+        else:
+            schema = 'implementaudit.' + kind + '-transition.v1'
+            prepared_schema = 'implementaudit.' + kind + '-prepared.v1'
+            boundary = native_boundary if kind == 'native-resume' else 'erroneous-invalidation-correction'
+        transition = {key: predecessor[key] for key in
+                      ('controller', 'claim_id', 'run_root_identity', 'head', 'tree')}
+        transition.update(
+            schema=schema, projection_generation_id=generation, continuity_epoch=epoch,
+            boundary=boundary, invalidation_oid=('2' if current['invalidation_oid'] == '1' * 40 else '1') * 40,
+            predecessor_receipt_ref_oid=preimage['current_receipt_ref_oid'],
+            expected_receipt_ref_schema={
+                'ref': renderer._v2_receipt_ref(controller, epoch),
+                'schema': 'implementaudit.continuity-receipt.v3',
+            },
+            transition_kind=kind, payload_source='draft' if kind == 'rotation' else 'preimage',
+            failed_transition_epoch=None, failed_transition_generation=None,
+            failed_transition_receipt_ref_oid=None,
+        )
+        pure = _pure_transition(preimage, {'schema': prepared_schema, 'predecessor': predecessor,
+                                          'generation_id': generation}, transition)
+        renderer._v2_transition(pure, current, controller, preimage['current_receipt_ref_oid'])
+        # Both bodies inherit the same encoding. The wire helper only needs
+        # the two small envelopes, including continuity for columns-v2.
+        body = {renderer._V4_KEY: preimage['bodies']['STATE'].get(renderer._V4_KEY),
+                'continuity': current, 'transition': pure}
+        final_wire = renderer._v5_wire_body(body)['transition']
+        body['transition'] = None
+        draft_wire = renderer._v5_wire_body(body)['transition']
+        # The Markdown boundary changes width. Its two epoch copies, one
+        # generation copy, and literal 'yes' keep their widths, as does the
+        # receipt locator in the JSON artifact declaration.
+        delta = (len(renderer._v2_canonical(final_wire)) - len(renderer._v2_canonical(draft_wire))
+                 + len(boundary.encode('utf-8')) - len(current['boundary'].encode('utf-8')))
+        _check_successor_output_lengths(output_profile, state_size + delta + recovery_reserve,
+                                        roadmap_size + delta + recovery_reserve)
+    except (ValueError, RotationError) as exc:
+        prefix = 'preparation generation was already used; ' if retained_archive else ''
+        raise RotationError(f'{prefix}{exc} in final form; archive retained') from exc
+
+
 def _verify_failed_receipt(repo: Path, run_root: Path, prepared: dict, transition: dict) -> None:
     token = transition.get('failed_transition_receipt_ref_oid')
     if token is None:
@@ -3104,7 +3182,7 @@ def _verify_failed_receipt(repo: Path, run_root: Path, prepared: dict, transitio
 
 
 def _verify_projection_draft(run_root: Path, preimage: dict, pointers: list, prepared: dict,
-                             profile: str = 'pointer-v2', *, expansion_limit: int | None = None) -> None:
+                             profile: str = 'pointer-v2', *, expansion_limit: int | None = None) -> tuple[int, int]:
     draft_dir = run_root / safe_relative(prepared['draft_path'], {'.git', 'quarantine'})
     if draft_dir != run_root / 'state-generations' / prepared['generation_id'] / 'draft':
         raise RotationError('draft location drift')
@@ -3121,6 +3199,22 @@ def _verify_projection_draft(run_root: Path, preimage: dict, pointers: list, pre
         landed, info = read_regular(draft_dir / name, run_root, name, require_owner_write=False)
         if landed != expected or stat.S_IMODE(info.st_mode) != effective_mode(0o444):
             raise RotationError('draft bytes or immutable modes differ from original deterministic oracle')
+    return len(draft['state_bytes']), len(draft['roadmap_bytes'])
+
+
+@_scoped_git
+def check_recovery_output(repo: Path, run_root: Path, prepared: dict, transition: dict) -> None:
+    """Old allocations carry no reserve. Re-derive from the archive before spending a recovery epoch."""
+    if transition['transition_kind'] != 'recovery':
+        raise RotationError('expected a recovery transition')
+    repo = require_repo(str(repo))
+    run_root = require_run_root(str(run_root), repo)
+    budget = []
+    manifest, preimage, pointers = _checked_prepared(repo, run_root, prepared, _expansion_out=budget)
+    pure = _pure_transition(preimage, prepared, transition)
+    _verify_failed_receipt(repo, run_root, prepared, transition)
+    _derive(preimage, pure, pointers, profile=_archive_profile(manifest),
+            expansion_limit=budget[0], successor_output_profile=_successor_output_profile(manifest))
 
 
 @_scoped_git
