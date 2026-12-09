@@ -531,6 +531,9 @@ class CombinedContinuitySourceControls(unittest.TestCase):
                               if name in {'claim-run.sh', 'validate-run-root.sh', 'claim-run-rotation.py',
                                           'rotate-canonical-state.py', 'canonical_rotation_inputs.py'}
                               else SOURCE/'skills/implementaudit/scripts') / name
+                    # This retained ORIGINAL14 owner keeps its matching companions.
+                    if name in {'canonical_custody.py', 'read-canonical-pair.py'}:
+                        origin = ROOT/'test-support/native-preparation-history'/name
                     raw = origin.read_bytes()
                     members.append((str(owner_root/name), raw))
                 selected = adapter._source_profile(tuple(members))

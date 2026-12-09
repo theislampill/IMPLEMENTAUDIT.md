@@ -117,11 +117,11 @@ def windows_custody():
     if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1 or has_reparse_flag(before):
         raise OSError("Windows custody source is not an ordinary file")
     with path.open("rb") as stream:
-        raw = stream.read(36368)
+        raw = stream.read(39947)
         if file_snapshot(os.fstat(stream.fileno())) != file_snapshot(before):
             raise OSError("Windows custody source changed")
-    if (len(raw) != 36367 or file_snapshot(path.lstat()) != file_snapshot(before)
-            or hashlib.sha256(raw).hexdigest() != "d52369e56c9e06d0b10b43ddffbae8f353c37b53aac8f7642bbaea356c31a389"):
+    if (len(raw) != 39946 or file_snapshot(path.lstat()) != file_snapshot(before)
+            or hashlib.sha256(raw).hexdigest() != "0cab14175f5076fd063dde5f8b59f87300ca93ca05dd97c57e492ca63836da99"):
         raise OSError("Windows custody source differs from its pin")
     module = types.ModuleType("_binding_windows_custody")
     exec(compile(raw, str(path), "exec"), module.__dict__)

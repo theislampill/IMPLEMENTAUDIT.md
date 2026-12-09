@@ -103,12 +103,12 @@ def _windows_custody():
         opened = os.fstat(stream.fileno())
         if _claim_load_cross_api_identity_v1(opened) != _claim_load_cross_api_identity_v1(before):
             raise ImportError("canonical custody substrate source identity mismatch")
-        raw = stream.read(36368)
+        raw = stream.read(39947)
         after = os.fstat(stream.fileno())
     current = os.lstat(path)
     if (not _claim_load_capture_unchanged_v1(before, opened, after, current)
-            or len(raw) != 36367
-            or hashlib.sha256(raw).hexdigest() != "d52369e56c9e06d0b10b43ddffbae8f353c37b53aac8f7642bbaea356c31a389"):
+            or len(raw) != 39946
+            or hashlib.sha256(raw).hexdigest() != "0cab14175f5076fd063dde5f8b59f87300ca93ca05dd97c57e492ca63836da99"):
         raise ImportError("canonical custody substrate source identity mismatch")
     module_name = "_canonical_custody_" + hashlib.sha256(raw).hexdigest()
     if module_name in sys.modules:
@@ -145,8 +145,8 @@ POINTER_KEYS = {"schema", "controller", "claim_id", "run_root_identity",
                 "projection_schema", "state_sha256", "roadmap_sha256",
                 "protected_manifest_sha256", "archive_manifest_sha256", "exact_next_action"}
 MAX_BYTES = 64 * 1024 * 1024
-_PROJECTION_MODULE_BYTES = 127141
-_PROJECTION_MODULE_SHA256 = '008d63f41e647c85fa0b2d7ce3d8ceb02e5d4a587dd5a6213969446fb62a9a08'
+_PROJECTION_MODULE_BYTES = 139564
+_PROJECTION_MODULE_SHA256 = 'bab5481a93f93a225e264cd2f69585f028e2e13c28cc0a8a6b79020027702829'
 
 
 class RotationError(RuntimeError):
@@ -591,6 +591,8 @@ def read_refs(repo, refs):
     authority_names = [name for name in names if name != 'HEAD']
     try:
         observed = _CUSTODY.current_refs(repo, authority_names)
+        if observed is NotImplemented and os.name == 'posix':
+            observed = projection_helper().read_posix_ref_population(repo, authority_names)
     except OSError as exc:
         raise CustodyError(str(exc)) from exc
     if observed is NotImplemented:
@@ -704,7 +706,8 @@ def projection_helper():
     module = sys.modules[name]
     for name in ("prepare_canonical_draft", "prepare_native_resume_draft",
                  "finalize_canonical_projection", "read_canonical_generation",
-                 "verify_canonical_archive", "archive_retention_guards"):
+                 "verify_canonical_archive", "archive_retention_guards",
+                 "read_posix_ref_population"):
         if not callable(getattr(module, name, None)):
             raise RotationError("projection helper interface is incomplete")
     return module
