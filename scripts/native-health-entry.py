@@ -1598,6 +1598,7 @@ class NativeHealthEntryV1:
             journal.on_interrupt = self._defer
         self._full_scope_steps_entered = []
         self._health, self._native_inputs = {}, None  # HEALTH_ONLY: what the one turn did, and its usage parser.
+        self._source_check = None  # HEALTH_ONLY: (launcher, chain owner, home) for the post-turn materialisation check.
         self._admission_path, self._admission = None, None  # The launcher's admission sidecar and its readback.
         if scope == SCOPE_STAGE_A_ONLY:
             journal.restrict(STAGE_A_ONLY_EFFECTS)
@@ -2105,7 +2106,8 @@ class NativeHealthEntryV1:
             value = json.loads(raw.decode('utf-8'), object_pairs_hook=_unique)
             return {'path': str(path), 'present': True, 'bytes': len(raw), 'sha256': sha(raw),
                     'schema': value.get('schema'), 'stage': value.get('stage'), 'refusal': value.get('refusal'),
-                    'selection_sha256': value.get('selection_sha256')}
+                    'selection_sha256': value.get('selection_sha256'),
+                    'source_materialized_at_startup': value.get('source_materialized_at_startup')}
         except BaseException as exc:
             if not isinstance(exc, Exception):
                 self._defer(exc)
@@ -2167,6 +2169,7 @@ class NativeHealthEntryV1:
         record = {
             'schema': STAGE_A_ONLY_FACTS_SCHEMA, 'scope': self.scope, 'operation': self.operation,
             'thread_id': facts['thread_id'], 'source_path': facts['source_path'],
+            'source_materialized_at_startup': facts.get('source_materialized_at_startup'),
             'driver_process': identity, 'producer_process': producer.producer_identity,
             'host_process': producer.process_identity,
             'binary': {k: grant['binary'][k] for k in ('path', 'bytes', 'sha256')},
@@ -2213,7 +2216,25 @@ class NativeHealthEntryV1:
         self._health['release_admission'] = {'purpose': 'health', 'cli_version': admitted['cli_version'],
                                              'compatibility_sha256': admitted['compatibility_sha256'],
                                              'binary_sha256': grant['binary']['sha256']}
+        # The post-turn materialisation check: the launcher's own namespace check, its chain owner and the grant's
+        # (pinned, launcher-validated) home. No new input.
+        self._source_check = (runner, self.owners.claim, Path(grant['profile']))
         return health_turn_params_v1(facts)
+
+    def _source_after_turn(self, facts):
+        """HEALTH_ONLY: after the witnessed turn, the startup source path must now be a materialized rollout file.
+
+        Codex 0.175.0 creates it only at the first turn. Same launcher check (stage_a_source_path_v1) with
+        require_materialized: regular, strict self-resolution, under <home>/sessions, owner.safe_chain. Size only."""
+        try:
+            runner, chain_owner, home = self._source_check
+            size = runner.stage_a_source_path_v1(chain_owner, home, facts['source_path'], facts['thread_id'],
+                                                 require_materialized=True)
+            if type(size) is not int:
+                raise ValueError('SOURCE_SIZE_UNAVAILABLE')
+        except Exception as exc:
+            raise EntryStop('HEALTH_TURN_WITNESS_FAILED:SOURCE_NOT_MATERIALIZED_AFTER_TURN', unknown=True) from exc
+        return {'source_materialized_after_turn': True, 'source_bytes_after_turn': size}
 
     def _health_turn(self, producer, facts, params):
         """HEALTH_ONLY: exactly one tool-free turn/start on the startup thread, its terminal and closing read, then
@@ -2238,6 +2259,7 @@ class NativeHealthEntryV1:
             await_terminal_v1(loop, thread, turn, deadline, journal)
             witness = health_turn_witness_v1(self._native_inputs, self._observer, loop, thread_id=thread,
                                              turn_id=turn, source_path=facts['source_path'])
+            witness.update(self._source_after_turn(facts))  # After the closing read was validated above.
         except BaseException as exc:
             if not isinstance(exc, Exception):
                 self._defer(exc)

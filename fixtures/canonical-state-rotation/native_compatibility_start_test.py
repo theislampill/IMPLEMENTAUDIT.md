@@ -122,7 +122,7 @@ class Harness:
     """One constructed launch through open_owned_or_stage_a_v1 with actual files, CSO, loop and stub child."""
 
     def __init__(self, test, schema=V3, release='0.175.0', mode='normal', precheck='normal', real=True,
-                 config=b'model = "constructed"\n', home=None):
+                 config=b'model = "constructed"\n', home=None, materialize='eager'):
         self.test, self.schema, self.mode, self.precheck = test, schema, mode, precheck
         self.dir = Path(tempfile.mkdtemp(prefix='compat-start-')).resolve()
         test.addCleanup(self.cleanup)
@@ -132,7 +132,11 @@ class Harness:
         (self.profile / 'config.toml').write_bytes(config)
         self.config = config
         self.rollout = self.profile / 'sessions' / ('rollout-stub-' + THREAD + '.jsonl')
-        self.rollout.write_bytes(b'')
+        if materialize == 'eager':
+            self.rollout.write_bytes(b'')
+        else:  # The stub reports the path at thread/start without a file (Codex 0.175.0 creates it at the first turn).
+            (self.side / 'rollout-materialize').write_text(materialize)
+        self.chained = []
         owners = self.dir / 'owners'
         owners.mkdir()
         self.image_path = self.dir / 'inert-image.exe'
@@ -177,7 +181,7 @@ class Harness:
         self.held = []
         holder = type('Held', (FixturePinnedFile,), {'active': self.held})
         self.owner = types.SimpleNamespace(
-            __file__=str(owners / 'claim-run-rotation.py'), decode_json=json.loads, safe_chain=lambda path: None,
+            __file__=str(owners / 'claim-run-rotation.py'), decode_json=json.loads, safe_chain=self.chained.append,
             canonical=lambda v: json.dumps(v, sort_keys=True, separators=(',', ':')).encode(),
             managed=lambda context: {'pointer': 'P'}, PinnedFile=holder, native_held_image_sha256_v1=held_sha256)
 
@@ -359,7 +363,7 @@ class DirectAdmission(Base):
                     'schema', 'operation', 'grant_sha256', 'cli_version', 'selection_sha256', 'image',
                     'installation_receipt', 'attempt_receipt', 'cwd', 'codex_home', 'argv', 'startup_requirements',
                     'runtime_configuration', 'thread_id', 'authority_ceiling', 'stage', 'refusal', 'host_process',
-                    'wire_prefix_sha256', 'wire_prefix_bytes'})
+                    'wire_prefix_sha256', 'wire_prefix_bytes', 'source_materialized_at_startup'})
                 self.assertEqual((sidecar['schema'], sidecar['stage'], sidecar['refusal'], sidecar['authority_ceiling']),
                                  ('implementaudit.or-owned-stdio-admission.v1', 'ADMITTED', None, 'NONE'))
                 self.assertEqual((sidecar['operation'], sidecar['thread_id'], sidecar['cli_version']),
@@ -652,6 +656,92 @@ class ExplicitHome(Base):
         h = Harness(self)
         h.grant['profile_config']['path'] = str(h.dir / 'config.toml')
         self.refused_pre_attempt(h, 'OR_STAGE_A_CONFIG_LOCATION')
+
+
+@unittest.skipUnless(WINDOWS, 'the launcher requires Windows')
+class SourceMaterialization(Base):
+    """Codex 0.175.0 (THREADSTART-PROBE.json: path_exists_now/after_1s false, path under <home>/sessions) reports
+    thread.path at thread/start and creates the rollout file only at the first turn. Both cases are admitted and
+    recorded; every namespace, shape or alias anomaly stays OR_STAGE_A_SOURCE_NAMESPACE."""
+
+    LAZY_NAME = 'rollout-2026-12-09T00-00-00-' + THREAD + '.jsonl'
+
+    def admitted(self, h):
+        with h.launched() as (_producer, facts):
+            self.assertEqual(facts['thread_id'], THREAD)
+            flag = facts['source_materialized_at_startup']
+        sidecar = h.sidecar_value()
+        self.assertEqual((sidecar['stage'], sidecar['source_materialized_at_startup']), ('ADMITTED', flag))
+        return flag
+
+    def test_lazy_rollout_is_admitted_unmaterialized_with_its_existing_ancestor_chain_checked(self):
+        h = Harness(self, materialize='lazy')
+        h.rollout = h.profile / 'sessions' / '2026' / '12' / '09' / self.LAZY_NAME
+        self.assertIs(self.admitted(h), False)
+        self.assertFalse(h.rollout.exists())
+        self.assertEqual(h.chained[-1], h.profile / 'sessions')  # The deepest existing ancestor, not the file.
+
+    def test_lazy_rollout_before_sessions_exists_checks_the_home(self):
+        h = Harness(self, materialize='lazy')
+        (h.profile / 'sessions').rmdir()
+        h.rollout = h.profile / 'sessions' / '2026' / '12' / '09' / self.LAZY_NAME
+        self.assertIs(self.admitted(h), False)
+        self.assertEqual(h.chained[-1], h.profile)
+
+    def test_eager_rollout_is_admitted_materialized_with_the_file_chain_checked(self):
+        h = Harness(self)
+        self.assertIs(self.admitted(h), True)
+        self.assertEqual(h.chained[-1], h.rollout)
+
+    def refused(self, h):
+        with self.assertRaisesRegex(ValueError, 'OR_STAGE_A_SOURCE_NAMESPACE'):
+            h.run()
+        sidecar = h.sidecar_value()
+        self.assertEqual(sidecar['stage'], 'FAILED_AFTER_ATTEMPT')
+        self.assertNotIn('source_materialized_at_startup', sidecar)
+        self.assertTrue(all(child.poll() is not None for child in h.children))
+
+    def test_namespace_shape_and_alias_anomalies_refuse(self):
+        def outside(h):
+            h.rollout = h.profile / 'other' / self.LAZY_NAME
+        def suffix(h):
+            h.rollout = h.profile / 'sessions' / ('rollout-2026-12-09T00-00-00-' + 'f' * 8 + '.jsonl')
+        def dotdot(h):
+            h.rollout = str(h.profile / 'sessions' / 'x') + os.sep + '..' + os.sep + self.LAZY_NAME
+        def directory(h):
+            h.rollout = h.profile / 'sessions' / self.LAZY_NAME
+            h.rollout.mkdir()
+        def trailing_dot(h):
+            h.rollout = h.profile / 'sessions' / '2026.' / self.LAZY_NAME
+        def junction(h):
+            target = h.dir / 'elsewhere'
+            target.mkdir()
+            link = h.profile / 'sessions' / '2026'
+            subprocess.run(['cmd', '/c', 'mklink', '/J', str(link), str(target)], check=True, capture_output=True)
+            h.rollout = link / '12' / self.LAZY_NAME
+        def junction_eager(h):
+            target = h.dir / 'elsewhere'
+            target.mkdir()
+            link = h.profile / 'sessions' / '2026'
+            subprocess.run(['cmd', '/c', 'mklink', '/J', str(link), str(target)], check=True, capture_output=True)
+            (target / self.LAZY_NAME).write_bytes(b'')
+            h.rollout = link / self.LAZY_NAME
+        for name, arrange in (('outside', outside), ('suffix', suffix), ('dotdot', dotdot), ('directory', directory),
+                              ('trailing_dot', trailing_dot), ('junction', junction),
+                              ('junction_eager', junction_eager)):
+            with self.subTest(case=name):
+                h = Harness(self, materialize='eager' if name == 'junction_eager' else 'lazy')
+                arrange(h)
+                self.refused(h)
+
+    def test_post_turn_check_requires_the_materialized_file(self):
+        h = Harness(self, materialize='lazy')
+        check = h.module.stage_a_source_path_v1
+        with self.assertRaisesRegex(ValueError, 'OR_STAGE_A_SOURCE_NOT_MATERIALIZED'):
+            check(h.owner, h.profile, str(h.rollout), THREAD, require_materialized=True)
+        h.rollout.write_bytes(b'{}\n')
+        self.assertEqual(check(h.owner, h.profile, str(h.rollout), THREAD, require_materialized=True), 3)
+        self.assertEqual(h.chained[-1], h.rollout)
 
 
 class SuccessorScope(unittest.TestCase):

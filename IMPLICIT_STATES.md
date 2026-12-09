@@ -798,7 +798,33 @@ limit. It cannot determine why an author edited packaged text.
   arming, the fixed name, an empty result, the matching notification and a
   matching readback. The sole reader can observe the notification before or
   after the result. The caller waits under one deadline and still requires
-  the physical path under the selected profile. An absent file is a refusal.
+  the physical path under the selected profile.
+- Rollout materialisation (updated 2026-12-09, branch `fable/dg18-hostcompat`).
+  Observed fact (real Codex 0.175.0 app-server, model-free probe,
+  `../evidence/host-compat/health-run/THREADSTART-PROBE.json`:
+  `path_exists_now: false`, `path_exists_after_1s: false`,
+  `path_under_home_sessions: true`): `thread/start` and the closing
+  `thread/read {includeTurns:false}` report a `thread.path` under
+  `<home>\sessions` whose file does not exist yet; it is created at the first
+  turn. Before this change `resolve(strict=True)` raised after the attempt
+  marker, spending every real 0.175.0 startup. Now
+  `stage_a_source_path_v1` (enforced, `owned_stdio_or_start.py`) admits both:
+  file present -> regular non-reparse file, strict self-resolution, under
+  `sessions`, `-<thread>.jsonl` suffix, `owner.safe_chain(file)` (a present
+  non-regular path such as a directory now refuses); file absent -> lexically
+  normal path (no `..`), same namespace and suffix, absent components plain
+  names, and the deepest existing ancestor (inside `sessions`, or the home
+  while `sessions` is absent) a non-reparse directory that strictly resolves
+  to itself and passes the same `owner.safe_chain`. Any other shape, alias or
+  reparse is `OR_STAGE_A_SOURCE_NAMESPACE`. The yielded startup facts and the
+  ADMITTED sidecar carry the value-free boolean
+  `source_materialized_at_startup`. Verified offline only
+  (`native_compatibility_start_test.SourceMaterialization`: lazy/eager
+  admitted, outside/suffix/`..`/directory/trailing-dot/junction refused).
+  Open: the full route's `producer.seal` (`bounded_source_owner.py` `_seal`:
+  `helpers.header` and `stat()` of `root_source`), reached from
+  `native-health-entry.py` `_after_startup` before any turn, opens the file
+  and would refuse an unmaterialized 0.175.0 rollout; not changed here.
 - The exclusive attempt marker precedes the pre-server requirements check and
   the launch; `config/read` precedes `thread/start` (see
   DG18-NATIVE-RELEASE-ADMISSION). Reconcile an interrupted
@@ -1765,6 +1791,18 @@ code. They are closed by removal, not by repair. See the control equivalence tab
     `ledger_health_handoff` (method, grammar, records, `terminal_record_sha256` of the projected terminal). Under the
     legacy grammar the guard returns the record unchanged (no veto exists there). No profile was added, the guard
     was not relaxed, and the 29 s/30 s bounds and the join are unchanged.
+  - Rollout materialisation (added 2026-12-09). Observed fact: Codex 0.175.0 reports `thread.path` at startup but
+    creates the file only at the first turn (`../evidence/host-compat/health-run/THREADSTART-PROBE.json`; see
+    DG18-OR-INITIAL-STARTUP). Startup facts (`startup-facts.json`) and FINAL `admission` carry
+    `source_materialized_at_startup` (false is admitted; stage-a-only completes with it false). After the witness
+    (closing `thread/read` already validated) the driver applies the launcher's own `stage_a_source_path_v1` with
+    `require_materialized=True`, the claim's `safe_chain` and the grant's pinned `profile` (recorded at the pre-dispatch
+    grant re-read; no new input): the source path must now be a regular file, strictly self-resolving, under
+    `<home>\sessions`, chain-safe. Success adds `source_materialized_after_turn: true` and `source_bytes_after_turn`
+    (size only) to the witness; failure (or the check never armed) is
+    `HEALTH_TURN_WITNESS_FAILED:SOURCE_NOT_MATERIALIZED_AFTER_TURN`, a failed/unknown witness, zero retries. Verified
+    offline only (stub `SIDE/rollout-materialize` = `lazy`/`never`; `HealthOnlyScopeControls`,
+    `HealthOnlyRunControls`, `StageAOnlyRunControls`).
   - After dispatch, any failure is a failed/unknown witness: a CONFIRMED start is reconciled `UNKNOWN` (so FINAL
     `unknown` names `HEALTH_TURN_START`), status `HEALTH_ONLY_TURN_WITNESS_FAILED_OR_UNKNOWN`; never a clean refusal,
     never retried. Before dispatch a refusal is `HEALTH_ONLY_REFUSED_BEFORE_TURN_DISPATCH`. Success is

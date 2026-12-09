@@ -3524,6 +3524,7 @@ MODE = {'happy': 'startup', 'turn': 'startup', 'interrupt': 'startup', 'expiry':
         'watchdog_hold': 'hold_pipe', 'reader_start_interrupt': 'hold_pipe', 'clamp': 'startup',
         'writer_start_interrupt': 'hold_pipe', 'pin_close_fail': 'hold_pipe',
         'health': 'health_0174', 'health_tool': 'health_0174_tool',
+        'health_lazy': 'health_0174', 'health_never': 'health_0174', 'happy_lazy': 'startup',
         'precheck_refused': 'startup', 'config_refused': 'config_mcp', 'health_config_refused': 'config_features'}[scenario]
 HEALTH = scenario.startswith('health')               # --scope health-only: the same startup plus ONE health turn.
 fired = []                                            # The exact fixture interrupt object, for identity checks.
@@ -3608,7 +3609,11 @@ for path in (repo, profile / 'sessions', side, operator_dir):
     path.mkdir(parents=True)
 (profile / 'config.toml').write_bytes(b'model = "stub-model"\n')
 rollout = profile / 'sessions' / ('rollout-stub-' + THREAD + '.jsonl')
-rollout.write_bytes(b'')
+if scenario.endswith(('_lazy', '_never')):  # Codex 0.175.0: thread.path reported, file created at the first turn.
+    rollout = profile / 'sessions' / '2026' / '12' / '09' / ('rollout-2026-12-09T00-00-00-' + THREAD + '.jsonl')
+    (side / 'rollout-materialize').write_text(scenario.rsplit('_', 1)[1])
+else:
+    rollout.write_bytes(b'')
 def pin(path):
     raw = Path(path).read_bytes()
     return {'path': str(path), 'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
@@ -3800,7 +3805,8 @@ print(json.dumps({
     'decision_sha256': hashlib.sha256(decision_raw).hexdigest() if decision_raw else None,
     'repo_files': sorted(str(p.relative_to(repo)) for p in repo.rglob('*')),
     'secret_in_facts': facts.exists() and b'eyJhbGciOiJub25lIn0' in facts.read_bytes(),
-    'operator_files': sorted(p.name for p in operator_dir.iterdir())}, default=str))
+    'operator_files': sorted(p.name for p in operator_dir.iterdir()),
+    'rollout_bytes': rollout.stat().st_size if rollout.exists() else None}, default=str))
 sys.stdout.flush()
 '''
 
@@ -3878,6 +3884,19 @@ class StageAOnlyRunControls(unittest.TestCase):
         self.assertIs(value['holder_alive_after_final'], True)
         self._assert_joined(value, forced=True, members=(value['grandchild'],))
 
+    def test_lazy_rollout_stage_a_only_completes_unmaterialized(self):
+        value = self._run('happy_lazy')
+        final = value['final']
+        self._assert_no_model_or_rotation(value)
+        self.assertEqual(final['status'], 'STAGE_A_ONLY_COMPLETED', final)
+        self.assertEqual(final['effects'], {'STAGE_A_STARTUP': 'CONFIRMED'})
+        self.assertIs(value['facts']['source_materialized_at_startup'], False)
+        self.assertIs(final['admission']['source_materialized_at_startup'], False)
+        self.assertIs(value['admission']['source_materialized_at_startup'], False)
+        self.assertIsNone(value['rollout_bytes'])  # No turn: never created.
+        self._assert_observed(final['retirement'])
+        self._assert_joined(value, forced=False)
+
     def test_happy_path_records_startup_facts_and_observed_worker_exit(self):
         value = self._run('happy')
         final = value['final']
@@ -3904,6 +3923,8 @@ class StageAOnlyRunControls(unittest.TestCase):
         self.assertEqual(facts['schema'], entry.STAGE_A_ONLY_FACTS_SCHEMA)
         self.assertEqual(facts['thread_id'], THREAD)
         self.assertTrue(facts['host_image_is_binary'])
+        self.assertIs(facts['source_materialized_at_startup'], True)  # Eager stub: the file exists at startup.
+        self.assertIs(admission['source_materialized_at_startup'], True)
         for role in ('driver_process', 'producer_process', 'host_process'):
             self.assertEqual(set(facts[role]), {'pid', 'creation_filetime', 'image'})
         self.assertNotEqual(facts['host_process']['pid'], facts['driver_process']['pid'])
@@ -4514,15 +4535,24 @@ class HealthOnlyScopeControls(unittest.TestCase):
 
     # ---- the ONE turn over the REAL loop and strict ledger (offline stub)
 
-    def _live(self, mode, binding=None):
+    def _live(self, mode, binding=None, materialize='eager'):
         """Startup as the launcher drives it, with the health observer installed before the first request.
 
         `health_0174*` modes run the ledger under the 0.174 observation grammar the launcher selects (the grammar
         whose terminal-health handoff carries the compaction veto); every other mode keeps the legacy grammar."""
         source = _load('_nhe_health_source_' + mode, OR_SOURCE_TEMPLATE)
         transport = _load('_nhe_health_loop_' + mode, PROSPECTIVE / 'owned_stdio_loop.py')
+        # The rollout lives under <home>/sessions, as the launcher admits it; eager: present before startup; lazy:
+        # created by the stub at turn/start (Codex 0.175.0); never: not created.
+        home = self.directory / 'home'
+        (home / 'sessions').mkdir(parents=True)
+        self.rollout = home / 'sessions' / ('rollout-stub-' + THREAD + '.jsonl')
+        if materialize == 'eager':
+            self.rollout.write_bytes(b'')
+        else:
+            (self.directory / 'rollout-materialize').write_text(materialize)
         process = subprocess.Popen([sys.executable, '-I', '-B', str(STUB), mode, str(self.directory),
-                                    str(self.directory / 'rollout.jsonl')], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+                                    str(self.rollout)], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
         grammar = ({'observation_profile': source.OWNED_STDIO_OBSERVATION_0174}
                    if mode.startswith('health_0174') else {})
         loop = transport.OwnedStdioLoop(process, source, emit=lambda event: None, mode='strict', **grammar)
@@ -4548,6 +4578,9 @@ class HealthOnlyScopeControls(unittest.TestCase):
         runner = self._entry(binding=binding)
         runner._observer = observer
         runner._native_inputs = claim.projection_helper().native_inputs_module_v1()
+        # As _health_preflight records it: the launcher's own namespace check, its chain owner and the grant's home.
+        runner._source_check = (_load('_nhe_health_launcher_' + mode, PROSPECTIVE / 'owned_stdio_or_start.py'), claim,
+                                home)
         return types.SimpleNamespace(loop=loop, observer=observer, facts=facts, runner=runner, close=close,
                                      producer=types.SimpleNamespace(loop=loop), source=source)
 
@@ -4684,6 +4717,36 @@ class HealthOnlyScopeControls(unittest.TestCase):
         self.assertEqual(final['health_turn']['observation_digests'], digests)
         self.assertIsNone(final['health_turn']['witness_refusal_code'])
 
+    def test_lazy_rollout_materialized_by_the_turn_is_witnessed_with_its_size(self):
+        live = self._live('normal', materialize='lazy')
+        self.assertFalse(self.rollout.exists())  # Startup facts exist; the file does not (Codex 0.175.0).
+        live.runner._health_turn(live.producer, live.facts, entry.health_turn_params_v1(live.facts))
+        witness = live.runner._health['witness']
+        self.assertIs(witness['source_materialized_after_turn'], True)
+        self.assertEqual(witness['source_bytes_after_turn'], self.rollout.stat().st_size)
+        self.assertGreater(witness['source_bytes_after_turn'], 0)
+        final = self._final(live, entry.HEALTH_ONLY_COMPLETED)
+        self.assertEqual(final['status'], 'HEALTH_ONLY_COMPLETED')
+        self.assertIs(final['health_turn_witness']['source_materialized_after_turn'], True)
+
+    def test_rollout_never_materialized_is_a_failed_witness_without_retry(self):
+        live = self._live('normal', materialize='never')
+        with self.assertRaises(entry.EntryStop) as stopped:
+            live.runner._health_turn(live.producer, live.facts, entry.health_turn_params_v1(live.facts))
+        self.assertEqual(stopped.exception.code, 'HEALTH_TURN_WITNESS_FAILED:SOURCE_NOT_MATERIALIZED_AFTER_TURN')
+        self.assertEqual(self.journal.effects['HEALTH_TURN_START']['reconciled'], 'UNKNOWN')
+        final = self._assert_witness_failed(live, stopped)
+        self.assertEqual(final['health_turn']['witness_failure'],
+                         'HEALTH_TURN_WITNESS_FAILED:SOURCE_NOT_MATERIALIZED_AFTER_TURN')
+
+    def test_post_turn_check_absent_is_a_failed_witness(self):
+        live = self._live('normal')
+        live.runner._source_check = None  # _health_preflight never ran: never presumed materialized.
+        with self.assertRaises(entry.EntryStop) as stopped:
+            live.runner._health_turn(live.producer, live.facts, entry.health_turn_params_v1(live.facts))
+        self.assertEqual(stopped.exception.code, 'HEALTH_TURN_WITNESS_FAILED:SOURCE_NOT_MATERIALIZED_AFTER_TURN')
+        self._assert_witness_failed(live, stopped)
+
     def _assert_compaction_vetoed(self, mode):
         live = self._live(mode)
         with self.assertRaises(entry.EntryStop) as stopped:
@@ -4768,6 +4831,8 @@ class HealthOnlyRunControls(unittest.TestCase):
                       'rotation'):
             self.assertEqual(final[field], 'NOT_EXERCISED', field)
         self.assertEqual(final['health_turn']['release_admission']['purpose'], 'health')
+        self.assertIs(final['admission']['source_materialized_at_startup'], True)
+        self.assertIs(final['health_turn_witness']['source_materialized_after_turn'], True)
         guard = final['health_turn_witness']['ledger_health_handoff']  # Applied under the launcher's 0.174 grammar.
         self.assertEqual((guard['method'], guard['grammar']),
                          ('native_observation_record_v1', 'codex-app-server-0.174.0-windows-owned-stdio-v1'))
@@ -4792,6 +4857,36 @@ class HealthOnlyRunControls(unittest.TestCase):
         # The join's SUCCESS_STATUSES do not include HEALTH_ONLY_COMPLETED (not adopted there): a clean health-only
         # run is never read as a proceed-without-reconciliation result, in particular not as a full completion.
         self._assert_joined(value, forced=False, result='RESULT_NOT_COMPLETED_RETIRED')
+
+    def test_health_lazy_rollout_is_admitted_then_materialized_by_the_turn(self):
+        value = self._run('health_lazy')
+        final = value['final']
+        self.assertEqual(final['status'], 'HEALTH_ONLY_COMPLETED', final)
+        self.assertEqual(final['effects'], {'STAGE_A_STARTUP': 'CONFIRMED', 'HEALTH_TURN_START': 'CONFIRMED'})
+        self.assertIs(value['facts']['source_materialized_at_startup'], False)
+        self.assertIs(value['admission']['source_materialized_at_startup'], False)
+        self.assertIs(final['admission']['source_materialized_at_startup'], False)
+        witness = final['health_turn_witness']
+        self.assertIs(witness['source_materialized_after_turn'], True)
+        self.assertEqual(witness['source_bytes_after_turn'], value['rollout_bytes'])
+        self.assertGreater(value['rollout_bytes'], 0)
+        self.assertEqual((value['prechecks'], value['launches'], value['turn_start_count']), (1, 1, 1))
+        self._assert_observed(final['retirement'])
+        self._assert_joined(value, forced=False, result='RESULT_NOT_COMPLETED_RETIRED')
+
+    def test_health_rollout_never_materialized_is_a_failed_witness_without_retry(self):
+        value = self._run('health_never')
+        final = value['final']
+        self.assertEqual(final['status'], 'HEALTH_ONLY_TURN_WITNESS_FAILED_OR_UNKNOWN', final)
+        self.assertEqual(final['health_turn_classification'], 'HEALTH_TURN_WITNESS_FAILED_OR_UNKNOWN')
+        self.assertEqual(final['health_turn']['witness_failure'],
+                         'HEALTH_TURN_WITNESS_FAILED:SOURCE_NOT_MATERIALIZED_AFTER_TURN')
+        self.assertEqual((final['health_turn']['dispatched'], final['health_turn']['retries']), (True, 0))
+        self.assertIn('HEALTH_TURN_START', final['unknown'])
+        self.assertIs(value['facts']['source_materialized_at_startup'], False)
+        self.assertIsNone(value['rollout_bytes'])
+        self.assertEqual((value['turn_start_count'], value['received'].count('turn/start')), (1, 1))
+        self._assert_joined(value, forced=False, result='RESULT_UNKNOWN_EFFECTS_RETIRED')
 
     def test_health_config_refusal_dispatches_no_thread_or_turn(self):
         value = self._run('health_config_refused')

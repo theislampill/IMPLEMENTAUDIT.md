@@ -273,7 +273,8 @@ class PreparationControls(unittest.TestCase):
                 start.assert_not_called()
                 self.assertFalse((profile / '.or-stage-a-start-fixture').exists())
                 with driver.open_owned_or_stage_a_v1(claim, source, {'repo': root / 'repo'}, emit=mock.Mock()) as live:
-                    self.assertEqual(live, (producer, facts))
+                    # The launcher adds only the value-free materialisation flag (the rollout exists here).
+                    self.assertEqual(live, (producer, dict(facts, source_materialized_at_startup=True)))
                     self.assertIs(source.own_live_stdio_process_v1.call_args.args[0], start.return_value)
                     argv, = start.call_args.args
                     self.assertEqual(argv, [binary['path'], '--disable', 'hooks', '--disable', 'plugins', '--disable',

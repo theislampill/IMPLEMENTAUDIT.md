@@ -48,6 +48,11 @@ import sys
 import time
 
 MODE, SIDE, ROLLOUT = sys.argv[1], Path(sys.argv[2]), sys.argv[3]
+# Rollout materialisation, orthogonal to MODE, from SIDE/rollout-materialize: absent = eager (the harness creates the
+# file before launch; the stub never touches it); 'lazy' = Codex 0.175.0 as observed (no file at thread/start or
+# thread/read; created, parents included, when the first turn/start arrives); 'never' = never created.
+MATERIALIZE = ((SIDE / 'rollout-materialize').read_text().strip()
+               if (SIDE / 'rollout-materialize').exists() else 'eager')
 if '--print-startup-config' in sys.argv[4:]:
     with (SIDE / 'precheck.count').open('a', encoding='utf-8') as _count:
         _count.write(MODE + '\n')
@@ -202,6 +207,9 @@ for line in sys.stdin:
             sys.stdout.buffer.flush()
     elif method == 'turn/start':
         note('turn-start.count', '1')
+        if MATERIALIZE == 'lazy' and not Path(ROLLOUT).exists():
+            Path(ROLLOUT).parent.mkdir(parents=True, exist_ok=True)
+            Path(ROLLOUT).write_bytes(b'{"type":"session_meta","payload":{"id":"' + THREAD.encode() + b'"}}\n')
         if MODE == 'silent_turn':
             continue  # Delivered; reply never arrives. The owner must not resend.
         if MODE == 'frames':

@@ -6,8 +6,10 @@ import hashlib
 import json
 import math
 import os
+from os import path as _os_path  # Bound at import: a caller substituting `os` keeps the path checks.
 from pathlib import Path
 import re
+import stat
 import subprocess
 from subprocess import TimeoutExpired as _TimeoutExpired  # Kept when a caller substitutes the module.
 import threading
@@ -315,6 +317,45 @@ def _startup_requirements(source, image, cwd, environment, end, cli_version, tra
         refuse(_static_reason(str(exc)))
     observation['elapsed_ms'] = round((time.monotonic() - started) * 1000)
     return dict(observation, requirements=projection)
+
+
+# A not-yet-created rollout path component: plain names only (no trailing dot/space, stream, device or wildcard form).
+_SOURCE_PART = re.compile('[A-Za-z0-9][A-Za-z0-9._-]{0,254}(?<![.])')
+
+
+def stage_a_source_path_v1(owner, profile, source_path, thread_id, *, require_materialized=False):
+    """The rollout source namespace: the file's byte size when it exists, None when not yet materialized.
+
+    Exists: a regular, non-reparse file that strictly resolves to itself and passes owner.safe_chain. Absent (Codex
+    0.175.0 creates it at the first turn): its lexically normal path, and the deepest existing ancestor (inside
+    `sessions`, or the home itself while `sessions` is absent) is a non-reparse directory that strictly resolves to
+    itself and passes the same owner.safe_chain. Any other shape, alias or reparse is OR_STAGE_A_SOURCE_NAMESPACE."""
+    reason = 'OR_STAGE_A_SOURCE_NAMESPACE'
+    profile = Path(profile)
+    sessions, path = profile / 'sessions', Path(source_path)
+    require(type(source_path) is str and type(thread_id) is str and thread_id and path.is_absolute()
+            and '..' not in path.parts and _os_path.normpath(str(path)) == str(path)
+            and path.is_relative_to(sessions) and path != sessions
+            and path.name.endswith('-' + thread_id + '.jsonl'), reason)
+
+    def plain(info, kind):
+        return kind(info.st_mode) and not getattr(info, 'st_file_attributes', 0) & 0x400
+    try:
+        if _os_path.lexists(path):
+            require(plain(path.lstat(), stat.S_ISREG) and path.resolve(strict=True) == path, reason)
+            owner.safe_chain(path)
+            return path.lstat().st_size
+        require(not require_materialized, 'OR_STAGE_A_SOURCE_NOT_MATERIALIZED')
+        ancestor = path
+        while not _os_path.lexists(ancestor):
+            require(_SOURCE_PART.fullmatch(ancestor.name) is not None and ancestor != profile, reason)
+            ancestor = ancestor.parent
+        require((ancestor.is_relative_to(sessions) or ancestor == profile and not _os_path.lexists(sessions))
+                and plain(ancestor.lstat(), stat.S_ISDIR) and ancestor.resolve(strict=True) == ancestor, reason)
+    except OSError as exc:
+        raise ValueError(reason) from exc
+    owner.safe_chain(ancestor)
+    return None
 
 
 def _admission_path(profile, operation):
@@ -748,7 +789,8 @@ def open_owned_or_stage_a_v1(owner, source, context, *, emit):
                          host_process=None if producer is None else producer.process_identity)
             if facts is not None:
                 value.update(thread_id=facts['thread_id'], wire_prefix_sha256=facts['wire_prefix_sha256'],
-                             wire_prefix_bytes=facts['wire_prefix_bytes'])
+                             wire_prefix_bytes=facts['wire_prefix_bytes'],
+                             source_materialized_at_startup=facts['source_materialized_at_startup'])
             elif loop is not None:
                 with loop._state_lock:
                     value.update(wire_prefix_sha256=loop._wire.hexdigest(), wire_prefix_bytes=loop._wire_bytes)
@@ -842,11 +884,9 @@ def open_owned_or_stage_a_v1(owner, source, context, *, emit):
                 require(read['thread']['id'] == thread and read['thread']['name'] == _STARTUP_NAME,
                         'OR_STAGE_A_NAME_READBACK')
             facts = loop.live_acquisition_facts_v1()
-            path = Path(facts['source_path'])
-            require(path.is_absolute() and path.resolve(strict=True) == path
-                    and path.is_relative_to(profile / 'sessions')
-                    and path.name.endswith('-' + facts['thread_id'] + '.jsonl'), 'OR_STAGE_A_SOURCE_NAMESPACE')
-            owner.safe_chain(path)
+            # 0.175.0 reports the rollout path at thread/start but creates the file only at the first turn.
+            size = stage_a_source_path_v1(owner, profile, facts['source_path'], facts['thread_id'])
+            facts = dict(facts, source_materialized_at_startup=size is not None)
             check()
             producer.check()
             record_admission('ADMITTED', facts=facts)
