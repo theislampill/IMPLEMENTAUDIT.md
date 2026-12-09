@@ -1730,7 +1730,7 @@ class OrchestratorRefusalControls(unittest.TestCase):
         owners = types.SimpleNamespace(
             source_template=types.SimpleNamespace(validate_owned_stdio_selection_shape_v1=lambda value: None),
             seal_runtime=lambda selected: ('seal-runtime',), load_selected_owner=lambda: selected_owner,
-            selected_runtime=lambda owner: (final, {'custody': True}, None, helper, None))
+            selected_runtime=lambda owner, preliminary: (final, {'custody': True}, None, helper, None))
         return owners, producer
 
     def _write_open_inputs(self):
@@ -1792,6 +1792,15 @@ class OrchestratorRefusalControls(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'LIVE_CAPTURE_CANCELLED'):
             self._runner(owners)._after_startup(claim, {}, None, producer, {'thread_id': THREAD})
         self.assertNotIn('R0033_OPEN', self.journal.effects)
+
+    def test_changed_selection_cannot_load_foreign_helpers(self):
+        preliminary = dict(self.preliminary, runtime_helpers={'helper': 'expected'})
+        chosen = dict(preliminary, runtime_helpers={'helper': 'foreign'}, producer_capture_pin={'path': 'capture'})
+        owner = types.SimpleNamespace(_np_selection=mock.Mock(return_value=chosen),
+                                      _np_module=mock.Mock(side_effect=AssertionError('foreign code loaded')))
+        with self.assertRaisesRegex(entry.EntryStop, 'FINAL_SELECTION_DIFFERS_FROM_SEALED_PRELIMINARY'):
+            entry.checked_selected_runtime_v1(owner, preliminary, Path('.'), {})
+        owner._np_module.assert_not_called()
 
     def test_unselected_source_owner_refuses_before_any_route_effect(self):
         real_owner = entry.load_module('_nhe_unselected_owner', OR_SOURCE_TEMPLATE)
@@ -2145,7 +2154,7 @@ class RunThroughConsumerControls(unittest.TestCase):
             claim=fake_claim, load_runner=lambda: runner, context=lambda controller: {'repo': self.root},
             source_template=types.SimpleNamespace(validate_owned_stdio_selection_shape_v1=lambda value: None),
             seal_runtime=lambda selected: ('seal-runtime',), load_selected_owner=lambda: self.selected_owner,
-            selected_runtime=lambda owner: (final, None, None, types.SimpleNamespace(
+            selected_runtime=lambda owner, preliminary: (final, None, None, types.SimpleNamespace(
                 initial_transfer_and_open_v1=transfer,
                 **vars(_recording_no_maintenance_helper(self.order, self.journal))), None))
 

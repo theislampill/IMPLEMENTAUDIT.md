@@ -1513,7 +1513,7 @@ def load_module(name, path, raw=None):
 
 def runtime_for_selection_v1(owner, selected, obs, code_pins):
     """Mirror of the existing _np_runtime (prospective owner:245-257) for an explicit
-    operator selection, used ONLY for producer.seal before the selected owner exists."""
+    operator selection. The selected path passes only the verified, compared object."""
     custody = owner.selected_custody_v1(selected)
     protocol = owner._np_module(selected['runtime_helpers']['bounded_native_reader.py'], 'bounded_native_reader.py', custody)
     helpers = owner._np_module(selected['runtime_helpers']['bounded_source_owner.py'], 'bounded_source_owner.py', custody)
@@ -2314,7 +2314,7 @@ class NativeHealthEntryV1:
                 break
             producer.check()
             time.sleep(max(0.0, min(operator.poll, end - time.monotonic())))
-        runtime = owners.selected_runtime(selected_owner)
+        runtime = owners.selected_runtime(selected_owner, preliminary)
         expected = dict(preliminary, producer_capture_pin=runtime[0]['producer_capture_pin'])
         if runtime[0] != expected:
             raise EntryStop('FINAL_SELECTION_DIFFERS_FROM_SEALED_PRELIMINARY')
@@ -2564,6 +2564,14 @@ class NativeHealthEntryV1:
                 journal.reconcile(effect, disposition, **evidence)
 
 
+def checked_selected_runtime_v1(owner, preliminary, scripts, pins):
+    """Validate the pinned selection before executing any selected runtime helper."""
+    selected = owner._np_selection()
+    if selected != dict(preliminary, producer_capture_pin=selected['producer_capture_pin']):
+        raise EntryStop('FINAL_SELECTION_DIFFERS_FROM_SEALED_PRELIMINARY')
+    return runtime_for_selection_v1(owner, selected, observation_owner_v1(owner, scripts, pins), pins)
+
+
 def selected_owner_loader_v1(path, template, unselected):
     """Poll inert bytes. Execute only the provisioner's one literal slot replacement."""
     import ast
@@ -2621,7 +2629,7 @@ def owners_for_scope_v1(scope, *, claim, template, target, producer_root):
         claim=claim, source_template=template, load_runner=load_runner, context=claim.discover,
         seal_runtime=lambda selected: runtime_for_selection_v1(unselected, selected, obs, pins),
         load_selected_owner=selected_owner_loader_v1(owner_path, owner_raw, unselected),
-        selected_runtime=lambda owner: owner._np_runtime(observation_owner_v1(owner, scripts, pins), pins))
+        selected_runtime=lambda owner, preliminary: checked_selected_runtime_v1(owner, preliminary, scripts, pins))
 
 
 def main(argv=None, *, admit=None):

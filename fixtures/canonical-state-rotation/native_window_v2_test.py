@@ -79,7 +79,7 @@ def load(name,path):
 # Bind the actual source of this invocation, never an assumed commit.
 MANIFEST={'scope':'Exact repository source bytes and modes for this fixture invocation', 'paths':[]}
 for path in (*(SOURCE/name for name in ('claim-run-rotation.py','canonical_rotation_inputs.py','canonical_custody.py')),
-             PROSPECTIVE_SOURCE):
+             PROSPECTIVE_SOURCE, Path(__file__).with_name('native_compatibility_provision_test.py')):
     raw=path.read_bytes()
     MANIFEST['paths'].append({'path':path.relative_to(ROOT).as_posix(),
         'bytes':len(raw),'sha256':sha(raw),'mode':'100755' if path.stat().st_mode&0o111 else '100644'})
@@ -149,6 +149,23 @@ class ConstructedCase(unittest.TestCase):
                  'release':'https://github.com/openai/codex/releases/tag/rust-v0.174.0','stable':'0.174.0',
                  'windows_path':str(image),'sha256':self.host['binary_sha256'],
                  'observed':['codex-cli 0.174.0']*4,'controls':'older and prerelease refused'}
+        if self.producer_template is not None:
+            # Use the runtime selection contract for an inert fixture. The
+            # historical 0.174 image has a fixed digest and cannot be invented.
+            fixture = load('constructed_provision', Path(__file__).with_name('native_compatibility_provision_test.py'))
+            binary = dict(path=str(image), bytes=image.stat().st_size, sha256=self.host['binary_sha256'])
+            receipt = fixture.installation_receipt(binary)
+            receipt_path = self.tmp/'constructed-installation.json'
+            body = fixture.record_bytes(receipt)
+            receipt_path.write_bytes(body)
+            compatible = fixture.compatibility(receipt, dict(path=str(receipt_path), bytes=len(body), sha256=sha(body)))
+            version = receipt['artifact']['release']
+            self.host['version'] = version
+            release.update(schema='implementaudit.codex-runtime-release-selection.v1',
+                scope='FRESH_CODEX_IMAGE_SELECTION_FOR_RUNTIME_ADMISSION_NO_HOST_OR_ROTATION_GRANT',
+                release='https://github.com/openai/codex/releases/tag/rust-v'+version, stable=version,
+                observed=['codex-cli '+version]*4, compatibility_sha256=sha(fixture.record_bytes(compatible)),
+                controls='unreceived images and prerelease refused; runtime compatibility checked at use')
         # Constructed bytes imitate the exact retained readback shape; they are
         # never evidence of an actual release query, Windows process or issuer.
         release_raw=json.dumps(release,indent=2).encode('ascii')
@@ -162,6 +179,10 @@ class ConstructedCase(unittest.TestCase):
             'root_thread_id':'constructed-thread','cli_version':'0.174.0','native_version':'codex-cli 0.174.0',
             'native_executable':{'path':str(image),'sha256':self.host['binary_sha256']},
             'window_activation':copy.deepcopy(self.activation)}
+        if self.producer_template is not None:
+            self.provider.update(schema='implementaudit.codex-owned-stdio-provider-selection.v3',
+                profile_id='codex-app-server-stable-owned-stdio-window-v2', native_compatibility=compatible,
+                cli_version=version, native_version='codex-cli '+version, native_executable=binary)
         producer_raw=(self.producer_template.read_bytes() if self.producer_template is not None
                       else b'# CONSTRUCTED PRIVATE PROFILE PLACEHOLDER; NEVER IMPORTED\n')
         provider_raw=OWNER.canonical(self.provider)
@@ -429,7 +450,8 @@ class ActualWindowSourceBoundary(ConstructedCase):
         self.process.stdin, self.process.stdout = io.BytesIO(), io.BytesIO()
         self.process.poll = lambda: None
         self.process.pid = 42
-        self.process.args = [str(self.image), 'app-server', '--listen', 'stdio://']
+        self.process.args = [str(self.image), '--disable', 'hooks', '--disable', 'plugins', '--disable', 'apps',
+                             '-c', 'notify=[]', 'app-server', '--strict-config', '--listen', 'stdio://']
         self.stack.callback(self.process.stdin.close)
         self.stack.callback(self.process.stdout.close)
         self.spawn = self.stack.enter_context(mock.patch.object(subprocess.Popen, '__init__',
@@ -560,12 +582,27 @@ class ActualWindowSourceBoundary(ConstructedCase):
         self.arm_loop.arm_next_rotation_observation_v1.assert_not_called()
         self.spawn.assert_not_called()
 
+    def test_inert_image_and_crossed_dialect_cannot_claim_historical_launch(self):
+        selected = dict(self.runtime[0], schema='implementaudit.codex-owned-stdio-provider-selection.v2',
+                        cli_version='0.174.0', native_version='codex-cli 0.174.0')
+        selected.pop('native_compatibility')
+        with self.assertRaisesRegex(ValueError, 'OBSERVATION_0174_RELEASE_IMAGE_REQUIRED'):
+            self.prospective.owned_stdio_launch_argv_v1(selected)
+        selected['profile_id'] = self.prospective.OWNED_STDIO_PROFILE
+        with self.assertRaisesRegex(ValueError, 'NATIVE_COMPATIBILITY_UNSUPPORTED_CURRENT_ROUTE'):
+            self.prospective.owned_stdio_launch_argv_v1(selected)
+        self.spawn.assert_not_called()
+
     def test_shared_legacy_profile_reaches_existing_reservation_boundary(self):
         legacy = load('constructed_window_legacy_binding',
                       ROOT/'fixtures/canonical-state-rotation/native_input_adapter_test.py')
         state = NATIVE.NativeInputState(legacy.binding())
         self.episode['host_and_scope']['host_session_id'] = state._binding['thread_id']
-        selected = dict(self.runtime[0], profile_id=self.prospective.OWNED_STDIO_PROFILE)
+        selected = dict(self.runtime[0], profile_id=self.prospective.OWNED_STDIO_PROFILE,
+                        schema='implementaudit.codex-owned-stdio-provider-selection.v1',
+                        cli_version='0.153.4', native_version='codex-cli 0.153.4')
+        selected.pop('native_compatibility')
+        self.process.args = [str(self.image), 'app-server', '--listen', 'stdio://']
         grant = {'episode_binding_sha256': self.episode['binding_digest'][7:]}
         with mock.patch.dict(self.selected, source_owner='codex-owned-stdio-canonical-episode-public-source-v1'), \
                 mock.patch.object(OWNER, 'native_rotation_parts_v1',
