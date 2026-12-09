@@ -1,4 +1,4 @@
-# DIAGNOSTIC03 OBSERVER: standalone selected owner commands only.
+# DIAGNOSTIC05: bounded aggregates in selected standalone owner processes only.
 def _diag_owner_install():
     global main
     if (__name__ != "__main__" or len(sys.argv) < 2
@@ -9,15 +9,33 @@ def _diag_owner_install():
     import resource as _diag_resource
     root = Path(@@TRACE_ROOT@@)
     nonce = time.monotonic_ns()
-    sequence = 0
-    stack = []
-    errors = []
     saved_run = subprocess.run
+    limits = {"buckets":48, "active_spans":16, "error_details":8,
+              "prefix_snapshots":8, "record_bytes":32768,
+              "object_snapshot_stride":32, "run_snapshot_stride":128}
     process = {"pid":os.getpid(), "ppid":os.getppid(), "pgid":os.getpgrp(),
                "owner_argv":list(sys.argv), "selected_command":sys.argv[1],
                "python_executable":sys.executable, "python_version":sys.version,
                "subprocess_source":getattr(subprocess, "__file__", None)}
-    path = root / ("owner-" + str(process["pid"]) + "-" + str(nonce) + ".jsonl")
+    owner_id = str(process["pid"]) + "-" + str(nonce)
+    path = root / ("owner-" + owner_id + ".jsonl")
+    buckets, active, errors = {}, [], []
+    error_count = sequence = prefix_count = completed_objects = completed_runs = 0
+    last_objects = last_runs = 0
+    emitted_bytes = 0
+    emit_seconds = 0.0
+    created = False
+    main_started = None
+    main_usage = None
+
+    def note_error(where, exc):
+        nonlocal error_count
+        try:
+            error_count += 1
+            if len(errors) < limits["error_details"]:
+                errors.append({"where":where, "type":type(exc).__name__})
+        except BaseException:
+            pass
 
     def usage():
         own = _diag_resource.getrusage(_diag_resource.RUSAGE_SELF)
@@ -25,79 +43,165 @@ def _diag_owner_install():
         return {"self_user":own.ru_utime, "self_system":own.ru_stime,
                 "child_user":child.ru_utime, "child_system":child.ru_stime}
 
-    def scalar(value):
-        if type(value) in (str, int, float, bool) or value is None:
-            return value
-        if type(value) is bytes:
-            return {"bytes_hex":value.hex()}
-        if isinstance(value, Path):
-            return str(value)
-        return {"unobserved_type":type(value).__name__}
+    def classify(frame, args, kwargs):
+        # Bound the census by source/caller/command family, never ref/OID values.
+        filename = Path(frame.f_code.co_filename).name
+        if filename not in {"claim-run-rotation.py", "rotate-canonical-state.py", "canonical_custody.py"}:
+            filename = "other"
+        caller = frame.f_code.co_name
+        if caller not in {"query", "git_process", "git", "git_optional", "owner_call", "read_command"}:
+            caller = "other"
+        raw = args[0] if args else kwargs.get("args")
+        argv = raw if type(raw) in (list, tuple) and all(type(x) is str for x in raw) else ()
+        command = next((x for x in argv if x in {"rev-parse", "show-ref", "symbolic-ref", "config",
+                       "cat-file", "for-each-ref", "hash-object", "status"}), None)
+        names = sum(x.startswith("refs/implementaudit/") for x in argv)
+        if command == "rev-parse":
+            family = ("ref-path" if "--git-path" in argv else
+                      "routing-population" if "--show-object-format" in argv and "--git-common-dir" in argv else
+                      "common-dir" if "--git-common-dir" in argv else
+                      "head-tree" if "HEAD" in argv or "HEAD^{tree}" in argv else "rev-parse-other")
+        elif command == "show-ref":
+            family = "ref-absence-probe" if "--quiet" in argv else "ref-values"
+        elif command == "config":
+            family = "ref-backend" if "extensions.refStorage" in argv else "config-other"
+        elif command in {"symbolic-ref", "cat-file", "for-each-ref", "hash-object", "status"}:
+            family = command
+        else:
+            family = "owner-shell" if caller == "owner_call" else "other-process"
+        route = "new-posix-population" if filename == "rotate-canonical-state.py" and caller == "query" else (
+                "preserved-singleton-ref" if family in {"ref-path", "common-dir", "ref-absence-probe",
+                "ref-values", "symbolic-ref"} and caller in {"git_process", "git", "git_optional"} else "other-owner-work")
+        return {"operation":"subprocess.run", "source":filename, "caller":caller,
+                "family":family, "route":route}, names
 
-    def argv(value):
-        return [scalar(item) for item in value] if type(value) in (list, tuple) else scalar(value)
+    def bucket_for(labels, cpu):
+        key = "|".join(labels.get(x, "") for x in ("operation", "source", "caller", "family", "route"))
+        if key not in buckets:
+            if len(buckets) >= limits["buckets"] - 1:
+                note_error("aggregate-bucket-bound", RuntimeError())
+                key = "bounded-overflow"
+                labels = {"operation":"bounded-overflow"}
+            if key not in buckets:
+                buckets[key] = dict(labels, cpu_measured=cpu, started=0, completed=0, exceptions=0,
+                    wall_seconds=0.0, self_user_seconds=0.0, self_system_seconds=0.0,
+                    child_user_seconds=0.0, child_system_seconds=0.0,
+                    ref_name_arguments=0, max_ref_name_arguments=0,
+                    created_processes=0, held_process_closes=0, process_present_after=0)
+        return key, buckets[key]
 
-    def held_process(value):
-        return None if value is None else {"pid":value.pid, "returncode":value.returncode}
-
-    def emit(context, event, result=None, exception=None, instance=None, held=None):
+    def emit(event, extra=None):
+        nonlocal sequence, created, emitted_bytes, emit_seconds
+        started_emit = time.monotonic()
         try:
+            sequence += 1
             stamp = time.monotonic()
-            row = dict(process, **context, event=event, observed_monotonic=stamp,
-                       observer_errors=list(errors))
-            if event == "owner-start":
-                context["started_monotonic"] = stamp
-                if context["cpu_measured"]:
-                    context["usage_before"] = usage()
-                row.update(context)
-            elif event == "owner-finished":
-                row.update(finished_monotonic=stamp,
-                           elapsed_seconds=stamp-context["started_monotonic"],
-                           result_type=type(result).__name__, exception_type=exception,
-                           returncode=(result if type(result) is int else
-                                       result.returncode if isinstance(result, subprocess.CompletedProcess) else None))
-                if context["cpu_measured"]:
-                    after = usage()
-                    row.update(usage_after=after,
-                               usage_delta={key:after[key]-context["usage_before"][key] for key in after})
-                if instance is not None:
-                    after_process = instance.process
-                    row.update(process_after=held_process(after_process),
-                               held_before_returncode=held.returncode if held is not None else None,
-                               start_created_process=(held is None and after_process is not None)
-                                   if context["operation"]=="GitReadScope.start" else None)
-            with path.open("ab") as handle:
-                handle.write((json.dumps(row, sort_keys=True, ensure_ascii=True)+"\n").encode("ascii"))
+            current_usage = usage()
+            row = dict(process, schema="commission03.owner-aggregate.v1", owner_id=owner_id,
+                       event=event, sequence=sequence, observed_monotonic=stamp,
+                       limits=limits, observer_error_count=error_count, observer_errors=list(errors),
+                       observer_emit_seconds_before_row=emit_seconds,
+                       completed_objects=completed_objects, completed_runs=completed_runs,
+                       prefix_snapshot_count=prefix_count,
+                       aggregates=[dict(key=k, **v) for k,v in sorted(buckets.items())],
+                       active_spans=[{k:v for k,v in item.items() if k in {"key","operation","started_monotonic"}}
+                                     for item in active[:limits["active_spans"]]],
+                       main_started_monotonic=main_started,
+                       main_elapsed_to_snapshot=(stamp-main_started) if main_started is not None else None,
+                       main_usage_delta_to_snapshot=({k:current_usage[k]-main_usage[k] for k in current_usage}
+                           if main_usage is not None else None),
+                       cost_scope="Completed spans only; active/tail work is unfinished. Nested wall/CPU levels overlap. Reaped child CPU is process-wide.")
+            if extra:
+                row.update(extra)
+            encoded = (json.dumps(row, sort_keys=True, ensure_ascii=True, separators=(",",":"))+"\n").encode("ascii")
+            if len(encoded) > limits["record_bytes"]:
+                raise RuntimeError("bounded aggregate record exceeded limit")
+            # installed + main-start + <=8 prefix snapshots + main-finished.
+            if emitted_bytes + len(encoded) > 11 * limits["record_bytes"]:
+                raise RuntimeError("bounded aggregate file exceeded limit")
+            with path.open("ab" if created else "xb") as handle:
+                created = True
+                handle.write(encoded)
+            emitted_bytes += len(encoded)
         except BaseException as exc:
-            errors.append({"event":event, "type":type(exc).__name__})
+            note_error("emit-"+event, exc)
+        finally:
+            emit_seconds += time.monotonic() - started_emit
+
+    def begin(operation, cpu, args, kwargs, frame):
+        nonlocal main_started, main_usage
+        labels, names = ({"operation":operation}, 0)
+        if operation == "subprocess.run":
+            labels, names = classify(frame, args, kwargs)
+        elif operation == "GitReadScope.exchange":
+            labels["family"] = args[1] if len(args)>1 and args[1] in {"info","contents"} else "other"
+        key, bucket = bucket_for(labels, cpu)
+        bucket["started"] += 1
+        bucket["ref_name_arguments"] += names
+        bucket["max_ref_name_arguments"] = max(bucket["max_ref_name_arguments"], names)
+        context = {"key":key, "operation":operation, "started_monotonic":time.monotonic(),
+                   "usage_before":usage() if cpu else None,
+                   "had_process":bool(args and operation.startswith("GitReadScope.") and args[0].process is not None)}
+        if len(active) >= limits["active_spans"]:
+            note_error("active-span-bound", RuntimeError())
+        else:
+            active.append(context)
+        if operation == "main":
+            main_started, main_usage = context["started_monotonic"], context["usage_before"]
+            emit("main-start")
+        return context
+
+    def finish(context, result, exception, args):
+        nonlocal prefix_count, completed_objects, completed_runs, last_objects, last_runs
+        stamp = time.monotonic()
+        bucket = buckets[context["key"]]
+        bucket["completed"] += 1
+        bucket["exceptions"] += int(exception is not None)
+        bucket["wall_seconds"] += stamp - context["started_monotonic"]
+        if context["usage_before"] is not None:
+            after = usage()
+            for key in after:
+                bucket[key+"_seconds"] += after[key] - context["usage_before"][key]
+        operation = context["operation"]
+        if operation.startswith("GitReadScope."):
+            present = args[0].process is not None
+            if operation == "GitReadScope.start":
+                bucket["created_processes"] += int(not context["had_process"] and present)
+            if operation == "GitReadScope.close_process":
+                bucket["held_process_closes"] += int(context["had_process"])
+            bucket["process_present_after"] += int(present)
+        if operation == "GitReadScope.object":
+            completed_objects += 1
+        if operation == "subprocess.run":
+            completed_runs += 1
+        if active and active[-1] is context:
+            active.pop()
+        elif any(item is context for item in active):
+            note_error("active-span-order", RuntimeError())
+            active[:] = [item for item in active if item is not context]
+        if operation == "main":
+            emit("main-finished", {"main_finished_monotonic":stamp,
+                 "main_exception_type":exception,
+                 "main_returncode":result if type(result) is int else None})
+        elif prefix_count < limits["prefix_snapshots"] and (
+                completed_objects-last_objects >= limits["object_snapshot_stride"]
+                or completed_runs-last_runs >= limits["run_snapshot_stride"]):
+            prefix_count += 1
+            last_objects, last_runs = completed_objects, completed_runs
+            emit("owner-prefix")
 
     def wrap(function, operation, cpu):
         @functools.wraps(function)
         def observed(*args, **kwargs):
-            nonlocal sequence
-            sequence += 1
-            frame = sys._getframe(1)
-            context = {"id":str(process["pid"])+"-"+str(nonce)+"-"+str(sequence),
-                       "index":sequence, "operation":operation, "cpu_measured":cpu,
-                       "caller_filename":frame.f_code.co_filename,
-                       "caller_function":frame.f_code.co_name,
-                       "parent_id":stack[-1]["id"] if stack else None}
-            del frame
-            instance = args[0] if operation.startswith("GitReadScope.") else None
-            held = instance.process if instance is not None else None
-            if instance is not None:
-                context.update(scope_instance=id(instance), process_before=held_process(held),
-                               had_process_reference=held is not None)
-                if operation=="GitReadScope.object":
-                    context.update(oid=scalar(args[1]), maximum=scalar(args[2]))
-                elif operation=="GitReadScope.exchange":
-                    context.update(exchange_command=scalar(args[1]), oid=scalar(args[2]),
-                                   maximum=scalar(args[3]), contents=kwargs.get("contents", False),
-                                   blob_only=kwargs.get("blob_only", True))
-            elif operation=="subprocess.run":
-                context["argv"] = argv(args[0] if args else kwargs.get("args"))
-            emit(context, "owner-start")
-            stack.append(context)
+            context = None
+            try:
+                frame = sys._getframe(1)
+                try:
+                    context = begin(operation, cpu, args, kwargs, frame)
+                finally:
+                    del frame
+            except BaseException as exc:
+                note_error("begin-"+operation, exc)
             result = None
             exception = None
             try:
@@ -107,20 +211,20 @@ def _diag_owner_install():
                 exception = type(exc).__name__
                 raise
             finally:
-                emit(context, "owner-finished", result, exception, instance, held)
-                stack.pop()
+                if context is not None:
+                    try:
+                        finish(context, result, exception, args)
+                    except BaseException as exc:
+                        note_error("finish-"+operation, exc)
         return observed
 
     subprocess.run = wrap(saved_run, "subprocess.run", True)
     main = wrap(main, "main", True)
     for name in ("object", "start", "exchange", "close_process"):
         original = getattr(_CUSTODY.GitReadScope, name)
-        setattr(_CUSTODY.GitReadScope, name,
-                wrap(original, "GitReadScope."+name, name=="object"))
-    emit({"saved_run_module":saved_run.__module__, "saved_run_name":saved_run.__name__,
-          "installed_once":True, "scope":"main/object/run CPU; start/exchange/close wall only; no output/input/env bodies"},
-         "owner-installed")
+        setattr(_CUSTODY.GitReadScope, name, wrap(original, "GitReadScope."+name, name=="object"))
+    emit("owner-installed", {"saved_run_module":saved_run.__module__, "saved_run_name":saved_run.__name__,
+         "installed_once":True, "scope":"Bounded per-owner aggregates; no output/input/env bodies or per-object/ref values."})
 
 if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] in {"resolve", "read-role"}:
     _diag_owner_install()
-

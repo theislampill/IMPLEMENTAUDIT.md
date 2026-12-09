@@ -5,7 +5,7 @@ from pathlib import Path
 
 SOURCE=Path.cwd().resolve()
 OUTPUT=Path(os.environ['RUNNER_TEMP']).resolve()/'commission03-timeout-diagnostic'
-CONTROLLER='commission03-diagnostic04'
+CONTROLLER='commission03-diagnostic05'
 HEAD=os.environ['GITHUB_SHA']
 HELPER=SOURCE/'skills/implementaudit/scripts/claim-run.sh'
 STAGE=sys.argv[1]
@@ -54,24 +54,24 @@ try:
                   'claim_population_before':[] if admitted else 'not empty or not ordinary; claim will not execute'}
         metadata_path.write_text(json.dumps(metadata,indent=2)+'\n')
         assert admitted, 'fresh owned claim namespace is not available'
-        _,claimed=capture('01-claim',['bash',HELPER,'--controller',CONTROLLER,'commission03 diagnostic04'])
+        _,claimed=capture('01-claim',['bash',HELPER,'--controller',CONTROLLER,'commission03 diagnostic05'])
         relative=claimed.decode().strip()
         assert relative.startswith('.IMPLEMENTAUDIT/runs/') and '\n' not in relative
         run_root=SOURCE/relative
         assert run_root.resolve().is_relative_to(SOURCE/'.IMPLEMENTAUDIT/runs')
         metadata['run_relative']=relative
         metadata_path.write_text(json.dumps(metadata,indent=2)+'\n')
-        purpose=('Attribute measured active owner-process work inside the identified canonical read calls in the exact first three '
-                 'closure-deferral canonical controls, using the exact paired companion/launcher diagnostic source binding and retained reviewed observers in one disposable fixture. '
+        purpose=('Discriminate residual CI836 timeout work on the exact published cfd7 source in the first three '
+                 'closure-deferral canonical controls, retaining outer/reader boundaries and compact bounded owner cost aggregates in one disposable fixture. '
                  'This is the owner-authorized Commission03 PR349 bounded diagnostic; C3 publication payload, '
-                 'acceptance predicates, time bounds and product source remain unchanged.')
-        next_action='Execute the exact reviewed owner-process diagnostic once and retain actual complete or partial owner/reader traces, measured process-work summaries and failed or successful result'
+                 'acceptance predicates, time bounds and selected product source remain unchanged.')
+        next_action='Execute the exact reviewed cfd7 residual-cost discriminator once and retain actual complete or partial helper/reader boundaries, bounded owner aggregates and failed or successful result'
         capture('02-author',[sys.executable,'-B',SOURCE/'fixtures/controller-initialization/author_checkpoint.py',
             '--repo',SOURCE,'--run-root',relative,'--source',SOURCE,'--purpose',purpose,'--next-action',next_action])
         _,inspected=capture('03-inspect',['bash',HELPER,'--inspect-controller-initialization',CONTROLLER,'--run-root',relative])
         token=json.loads(inspected)['initialization_token']
         capture('04-activate',['bash',HELPER,'--activate-controller',CONTROLLER,'--run-root',relative,'--expected-initialization',token])
-        event='github-'+os.environ['GITHUB_RUN_ID']+'-attempt-'+os.environ['GITHUB_RUN_ATTEMPT']+'-fresh-diagnostic04'
+        event='github-'+os.environ['GITHUB_RUN_ID']+'-attempt-'+os.environ['GITHUB_RUN_ATTEMPT']+'-fresh-diagnostic05'
         capture('05-invalidate',['bash',HELPER,'--invalidate-continuity',CONTROLLER,'--boundary','new-session','--event',event])
         status=0
     elif STAGE in ('read-state','read-roadmap'):
@@ -95,7 +95,7 @@ try:
         print('VERIFIED_CONTINUITY_RECEIPT '+receipt+'; fresh controller '+CONTROLLER+'; G0001; one reviewed diagnostic is next.',flush=True)
         _,phase=capture('11-phase-read',['cat',run_root/'phases/phase-1.md'])
         capture('12-phase-validation',['bash',SOURCE/'skills/implementaudit/scripts/validate-phase.sh',run_root/'phases/phase-1.md'])
-        print('IMPLEMENTAUDIT_PHASE_START\nPhase: 1 — bounded hosted diagnostic04',flush=True)
+        print('IMPLEMENTAUDIT_PHASE_START\nPhase: 1 — bounded hosted diagnostic05',flush=True)
         for field in ('Task:','Type:','Run root:','Baseline ref:','Owner/source:','Audit object:'):
             lines=[line for line in phase.decode().splitlines() if line.startswith(field)]
             assert len(lines)==1, 'phase header is ambiguous: '+field

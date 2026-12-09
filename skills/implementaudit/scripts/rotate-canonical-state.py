@@ -1014,10 +1014,251 @@ def _ref(repo: Path, ref: str, *, absent: bool = False) -> str | None:
     return _hex(git(repo, 'show-ref', '--verify', '--hash', ref).decode().strip(), 40, 'ref object')
 
 
+def read_posix_ref_population(repo: Path, refs) -> dict:
+    """One fresh physical/Git population; no values survive this call."""
+    if os.name != 'posix':
+        return NotImplemented
+    if (type(refs) not in (list, tuple) or any(not isinstance(ref, str)
+            or not re.fullmatch(r'refs/implementaudit/[A-Za-z0-9._/-]+', ref)
+            or '..' in ref or ref.endswith('.')
+            or any(not part or part.startswith('.') or part.endswith('.lock')
+                                    for part in ref.split('/'))
+            or len(ref) + 1 > 12000 for ref in refs)
+            or len(refs) != len(set(refs))):
+        raise OSError('ref escapes the exact bounded authority namespace')
+    repo = Path(repo).absolute()
+
+    def query(*args):
+        try:
+            observed = subprocess.run(
+                [git_executable_v1(), '--no-replace-objects', '-C', str(repo),
+                 '-c', 'core.hooksPath=' + os.devnull, *args],
+                stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                env=git_environment(), timeout=30, check=False)
+        except (OSError, subprocess.SubprocessError) as exc:
+            raise OSError('bounded Git observation failed or timed out; no effect authority') from exc
+        return observed.returncode, observed.stdout
+
+    def required(*args):
+        code, output = query(*args)
+        if code:
+            raise OSError('Git refused the authority-ref readback')
+        return output
+
+    def observe(names):
+        routing_args = ('rev-parse', '--path-format=absolute', '--git-common-dir',
+                        '--git-dir', '--show-object-format', '--show-toplevel')
+        routing = required(*routing_args)
+        rows = routing.decode('utf-8', 'strict').splitlines()
+        if (len(rows) != 4 or rows[2] != 'sha1' or Path(rows[3]) != repo
+                or not Path(rows[0]).is_absolute() or not Path(rows[1]).is_absolute()):
+            raise OSError('ref population requires the exact SHA-1 repository')
+        common, git_dir = Path(rows[0]), Path(rows[1])
+        with contextlib.ExitStack() as held:
+            checks, parents = [], {}
+            for path in dict.fromkeys((repo, common, git_dir)):
+                descriptor, verify = held.enter_context(_directory_handle(path, path))
+                parents[path] = descriptor, verify
+                checks.append(verify)
+
+            def capture(path, maximum, *, directory=False):
+                # Hold the nearest existing parent; a missing intermediate name
+                # remains an exact absence guard through semantic Git readback.
+                parent = path.parent
+                while True:
+                    try:
+                        os.lstat(parent)
+                        break
+                    except FileNotFoundError:
+                        if parent == parent.parent:
+                            raise OSError('ref ancestor is unavailable')
+                        parent = parent.parent
+                if parent not in parents:
+                    parents[parent] = held.enter_context(_directory_handle(parent, parent))
+                parent_fd, verify = parents[parent]
+                parts = path.relative_to(parent).parts
+                name = parts[0]
+
+                def absent():
+                    verify()
+                    try:
+                        os.stat(name, dir_fd=parent_fd, follow_symlinks=False)
+                    except FileNotFoundError:
+                        return
+                    raise OSError('absent ref or routing input appeared during readback')
+
+                try:
+                    before = os.stat(name, dir_fd=parent_fd, follow_symlinks=False)
+                except FileNotFoundError:
+                    absent()
+                    checks.append(absent)
+                    return None
+                if len(parts) != 1:
+                    raise OSError('ref ancestor changed while acquiring custody')
+                if directory and stat.S_ISDIR(before.st_mode):
+                    if path not in parents:
+                        parents[path] = held.enter_context(_directory_handle(path, path))
+                    _, verify_directory = parents[path]
+                    checks.extend((verify, verify_directory))
+                    return True
+
+                def identity(info):
+                    if (not stat.S_ISREG(info.st_mode) or is_reparse(info)
+                            or info.st_nlink != 1 or not info.st_mode & stat.S_IRUSR
+                            or not 0 <= info.st_size <= maximum):
+                        raise OSError('ref or routing input is not a bounded ordinary file')
+                    return (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns,
+                            info.st_ctime_ns, info.st_mode, info.st_nlink)
+
+                expected = identity(before)
+                descriptor = os.open(name, os.O_RDONLY | os.O_NOFOLLOW
+                                     | getattr(os, 'O_NONBLOCK', 0)
+                                     | getattr(os, 'O_CLOEXEC', 0), dir_fd=parent_fd)
+                held.callback(os.close, descriptor)
+
+                def physical():
+                    verify()
+                    if (identity(os.fstat(descriptor)) != expected
+                            or identity(os.stat(name, dir_fd=parent_fd,
+                                                follow_symlinks=False)) != expected):
+                        raise OSError('ref or routing input changed during protected read')
+
+                physical()
+                chunks, size = [], 0
+                while True:
+                    chunk = os.read(descriptor, min(65536, maximum + 1 - size))
+                    if not chunk:
+                        break
+                    size += len(chunk)
+                    if size > maximum:
+                        raise OSError('ref or routing input grew beyond its bound')
+                    chunks.append(chunk)
+                raw = b''.join(chunks)
+                if len(raw) != before.st_size:
+                    raise OSError('ref or routing input changed during capture')
+                physical()
+
+                def unchanged():
+                    physical()
+                    os.lseek(descriptor, 0, os.SEEK_SET)
+                    offset = 0
+                    while offset < len(raw):
+                        chunk = os.read(descriptor, min(65536, len(raw) - offset))
+                        if not chunk or chunk != raw[offset:offset + len(chunk)]:
+                            raise OSError('ref or routing bytes changed during Git readback')
+                        offset += len(chunk)
+                    if os.read(descriptor, 1):
+                        raise OSError('ref or routing input grew during Git readback')
+                    physical()
+
+                checks.append(unchanged)
+                return raw
+
+            # 64 MiB is the existing POSIX claim owner's packed-file bound.
+            maximum = 64 * 1024 * 1024
+            if capture(repo / '.git', maximum, directory=True) is None:
+                raise OSError('Git routing input is absent')
+            commondir = capture(git_dir / 'commondir', maximum)
+            if git_dir != common and commondir is None:
+                raise OSError('linked worktree routing input is absent')
+            capture(common / 'config', maximum)
+            capture(git_dir / 'config.worktree', maximum)
+            storage = query('config', '--get', 'extensions.refStorage')
+            if (storage[0] not in (0, 1)
+                    or storage[0] == 0 and storage[1].strip() not in (b'', b'files')):
+                raise OSError('ref population requires the files backend')
+            loose = {ref: capture(common.joinpath(*ref.split('/')), 4096) for ref in names}
+            packed = capture(common / 'packed-refs', maximum)
+            packed_oids = dict.fromkeys(names)
+            encoded = {ref.encode('ascii'): ref for ref in names}
+            if packed is not None:
+                if packed and not packed.endswith(b'\n') or b'\r' in packed:
+                    raise OSError('packed ref population is incomplete')
+                can_peel, offset = False, 0
+                peeled_row = re.compile(rb'\^[0-9a-f]{40}')
+                packed_row = re.compile(rb'([0-9a-f]{40}) (refs/[^\x00-\x20\x7f]+)')
+                maximum_name = max(map(len, encoded))
+                while offset < len(packed):
+                    end = packed.find(b'\n', offset)
+                    if end < 0:
+                        raise OSError('packed ref population is incomplete')
+                    start, offset = offset, end + 1
+                    if packed[start:start + 1] == b'#':
+                        can_peel = False
+                        continue
+                    if peeled_row.fullmatch(packed, start, end):
+                        if not can_peel:
+                            raise OSError('packed ref has an orphan or repeated peeled record')
+                        can_peel = False
+                        continue
+                    match = packed_row.fullmatch(packed, start, end)
+                    if match is None:
+                        raise OSError('packed ref population is malformed')
+                    can_peel = True
+                    left, right = match.span(2)
+                    ref = encoded.get(packed[left:right]) if right - left <= maximum_name else None
+                    if ref is not None:
+                        if packed_oids[ref] is not None:
+                            raise OSError('packed authority ref is duplicated')
+                        packed_oids[ref] = match[1].decode('ascii')
+            result = {}
+            for ref, raw in loose.items():
+                if raw is not None:
+                    if re.fullmatch(rb'[0-9a-f]{40}\n', raw) is None:
+                        raise OSError('loose authority ref is symbolic, broken or malformed')
+                    result[ref] = raw[:-1].decode('ascii')
+                else:
+                    result[ref] = packed_oids[ref]
+            present = [ref for ref in names if result[ref] is not None]
+            if present:
+                checked = required('show-ref', '--verify', '--', *present)
+                found = {}
+                if not checked.endswith(b'\n') or b'\r' in checked:
+                    raise OSError('Git returned an incomplete authority-ref population')
+                for row in checked.split(b'\n')[:-1]:
+                    match = re.fullmatch(rb'([0-9a-f]{40}) (refs/implementaudit/[A-Za-z0-9._/-]+)', row)
+                    if match is None:
+                        raise OSError('Git returned a malformed authority-ref population')
+                    ref = match[2].decode('ascii')
+                    if ref not in present or ref in found:
+                        raise OSError('Git returned a foreign or duplicate authority ref')
+                    found[ref] = match[1].decode('ascii')
+                if found != {ref: result[ref] for ref in present}:
+                    raise OSError('Git refused the complete physical authority-ref population')
+            for ref in names:
+                if result[ref] is None:
+                    # Preserve the existing POSIX absence command/capability.
+                    code, output = query('show-ref', '--verify', '--quiet', ref)
+                    if code != 1 or output:
+                        raise OSError('Git did not confirm exact authority-ref absence')
+            if (required(*routing_args) != routing
+                    or query('config', '--get', 'extensions.refStorage') != storage):
+                raise OSError('Git routing changed during authority-ref readback')
+            for check in checks:
+                check()
+            return result
+
+    try:
+        result, group, characters = {}, [], 0
+        for ref in refs:
+            if group and (len(group) == 64 or characters + len(ref) + 1 > 12000):
+                result.update(observe(group))
+                group, characters = [], 0
+            group.append(ref)
+            characters += len(ref) + 1
+        if group:
+            result.update(observe(group))
+        return result
+    except (RotationError, UnicodeError) as exc:
+        raise OSError(str(exc)) from exc
+
+
 def _refs(repo: Path, refs) -> dict:
     names = list(refs)
     try:
         observed = _CUSTODY.current_refs(repo, names)
+        if observed is NotImplemented and os.name == 'posix':
+            observed = read_posix_ref_population(repo, names)
     except OSError as exc:
         raise RotationError(str(exc)) from exc
     if observed is NotImplemented:

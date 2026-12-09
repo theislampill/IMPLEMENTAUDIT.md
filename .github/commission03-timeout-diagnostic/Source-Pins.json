@@ -1,8 +1,8 @@
 {
   "schema": "commission03.supplemental349.diagnostic-source-pins.v1",
   "source_root": "/workspace/scratch/edb4128462da/supplemental349/product",
-  "head": "e412a60b59ce3d1ebdece4c59c7fba9d8f0e4490",
-  "tree": "2a07d6563ce9b436860ddba9bd3684cafb95d439",
+  "head": "cfd7a6523e49de3621b141bdfd6ec65f45c24bf6",
+  "tree": "64025334a07df99af5335d6436f3be073ec132f2",
   "selected_scopes": [
     "skills/implementaudit/scripts",
     "skills/implementaudit/templates",
@@ -203,25 +203,25 @@
     {
       "path": "skills/implementaudit/scripts/claim-run-rotation.py",
       "git_mode": "100644",
-      "git_blob_sha1": "94be41c7e98bbae767f9c7479c95beb9d8dc85f7",
-      "bytes": 292218,
-      "sha256": "04185eafee254da62cf4372b2d29420ec2dfa29374c5301ef6dd4c49031442fd",
+      "git_blob_sha1": "7e918d4e8e4b8ec8697ae8c725189f80a76cefe3",
+      "bytes": 292418,
+      "sha256": "55d1aab402cfb90bca359a8308e0802bc8741590ddd1435ed90f729a7bb03f3a",
       "materialized_mode": 420
     },
     {
       "path": "skills/implementaudit/scripts/claim-run.sh",
       "git_mode": "100644",
-      "git_blob_sha1": "83f7f45d89b4c90cf742eadf0314cdd80f185780",
+      "git_blob_sha1": "46eef4203cf9f81aad3d0716b1fa49f4a3ee5aae",
       "bytes": 32290,
-      "sha256": "bd4e6a9c5f2eda56e970406de1cf8afadd54e1604fa486aeef749783d3084042",
+      "sha256": "bc232d2dd54bdd1b7c867cf801b294fff3c4abe6155fd3cb59211de13a146bb4",
       "materialized_mode": 420
     },
     {
       "path": "skills/implementaudit/scripts/compile-work-graph.py",
       "git_mode": "100755",
-      "git_blob_sha1": "e647d011133d6d2419f45aeeafb2fea7dbd9aef8",
-      "bytes": 262017,
-      "sha256": "1295f98bc6989e80061f5d2451f094b43d761828d9d47f20c1942af3f7e0c5a8",
+      "git_blob_sha1": "87469ddb498903ad9b011bbd25de418026c2f487",
+      "bytes": 262144,
+      "sha256": "4320e7bc58621bd88f484c4fefac2861d32f03d4a1f7943e4f5f7377775f63b7",
       "materialized_mode": 493
     },
     {
@@ -315,9 +315,9 @@
     {
       "path": "skills/implementaudit/scripts/rotate-canonical-state.py",
       "git_mode": "100755",
-      "git_blob_sha1": "9958403d7efc35aea6aa4811cefd26f7ddc2bd8e",
-      "bytes": 127141,
-      "sha256": "008d63f41e647c85fa0b2d7ce3d8ceb02e5d4a587dd5a6213969446fb62a9a08",
+      "git_blob_sha1": "913f30fa49ceb7f997f3eff90d7d00ac1f02c2ed",
+      "bytes": 139564,
+      "sha256": "5d5df3b566313a6d392debfdbe6a589e62164ebb9d502ac5654804f95b5e292f",
       "materialized_mode": 493
     },
     {

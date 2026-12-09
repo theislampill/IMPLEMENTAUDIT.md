@@ -145,8 +145,8 @@ POINTER_KEYS = {"schema", "controller", "claim_id", "run_root_identity",
                 "projection_schema", "state_sha256", "roadmap_sha256",
                 "protected_manifest_sha256", "archive_manifest_sha256", "exact_next_action"}
 MAX_BYTES = 64 * 1024 * 1024
-_PROJECTION_MODULE_BYTES = 127141
-_PROJECTION_MODULE_SHA256 = '008d63f41e647c85fa0b2d7ce3d8ceb02e5d4a587dd5a6213969446fb62a9a08'
+_PROJECTION_MODULE_BYTES = 139564
+_PROJECTION_MODULE_SHA256 = '5d5df3b566313a6d392debfdbe6a589e62164ebb9d502ac5654804f95b5e292f'
 
 
 class RotationError(RuntimeError):
@@ -591,6 +591,8 @@ def read_refs(repo, refs):
     authority_names = [name for name in names if name != 'HEAD']
     try:
         observed = _CUSTODY.current_refs(repo, authority_names)
+        if observed is NotImplemented and os.name == 'posix':
+            observed = projection_helper().read_posix_ref_population(repo, authority_names)
     except OSError as exc:
         raise CustodyError(str(exc)) from exc
     if observed is NotImplemented:
@@ -704,7 +706,8 @@ def projection_helper():
     module = sys.modules[name]
     for name in ("prepare_canonical_draft", "prepare_native_resume_draft",
                  "finalize_canonical_projection", "read_canonical_generation",
-                 "verify_canonical_archive", "archive_retention_guards"):
+                 "verify_canonical_archive", "archive_retention_guards",
+                 "read_posix_ref_population"):
         if not callable(getattr(module, name, None)):
             raise RotationError("projection helper interface is incomplete")
     return module

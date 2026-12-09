@@ -26,18 +26,16 @@ import unittest
 sys.dont_write_bytecode = True
 SOURCE = None  # Set once from the explicit hosted --source argument.
 PROPOSAL = Path(__file__).absolute().parent
-BASE_HEAD = "e412a60b59ce3d1ebdece4c59c7fba9d8f0e4490"
-BASE_TREE = "2a07d6563ce9b436860ddba9bd3684cafb95d439"
-PARENT_HEAD = "d0255a3ec57d56edc94ed5b9194000f5320c356b"
-PARENT_TREE = "a2d2b0e1f7ee75e5ad0d986e2533497a0091bde9"
-PREVIOUS_HEAD = "7b06a06f501fd8eaddb7653f504e2c5a7e0e36e8"
-PREVIOUS_TREE = "41b309872c407f4d79773fba0120f1132f659dc9"
-EARLIER_HEAD = "c9ff2aad66a82373a84207ac811c4be64fb853ac"
-EARLIER_TREE = "c9e1fe540ca18eb24b0fd61862e4c4c9ef0d52d0"
-PUBLIC_LAUNCHER_SHA256 = "bd4e6a9c5f2eda56e970406de1cf8afadd54e1604fa486aeef749783d3084042"
-OWNER_SHA256 = "04185eafee254da62cf4372b2d29420ec2dfa29374c5301ef6dd4c49031442fd"
+BASE_HEAD = "cfd7a6523e49de3621b141bdfd6ec65f45c24bf6"
+BASE_TREE = "64025334a07df99af5335d6436f3be073ec132f2"
+PARENT_HEAD = "32b25d4c374156db2f4e406c1d5356e5d6defd53"
+PARENT_TREE = "b879107113173f957c862f76e4da78a25cd34434"
+BASE_PARENT_HEAD = "e412a60b59ce3d1ebdece4c59c7fba9d8f0e4490"
+BASE_PARENT_TREE = "2a07d6563ce9b436860ddba9bd3684cafb95d439"
+PUBLIC_LAUNCHER_SHA256 = "bc232d2dd54bdd1b7c867cf801b294fff3c4abe6155fd3cb59211de13a146bb4"
+OWNER_SHA256 = "55d1aab402cfb90bca359a8308e0802bc8741590ddd1435ed90f729a7bb03f3a"
 READER_SHA256 = "733964e51ed4d65ebf8bdfba0e63cae1942e3697cab6a5cb95825d1a62f97b8c"
-PINS_SHA256 = "7223ca655b4713715d427d1a8c394cda51b2ca549c587c72e37f2a862cca3c33"
+PINS_SHA256 = "5269f54eabd822fb20b2f321cb6253c0d458f540f6551340a1d80924b98af8d3"
 VALIDATOR_SHA256 = "fffefcbdea963b5f7d057748247344085b8cef23d8e200322c9eb7dd9cdb049f"
 ORIGINAL_RUN_SHA256 = "26c434a50f2cfd2c42c7a8b2b464efbf0bede308b063eb4ad8744f8db4e04c32"
 EXPECTED_CASES = [
@@ -127,43 +125,46 @@ def source_cut(pins):
     require(re.fullmatch(r"[0-9a-f]{40}", expected) is not None and head == expected,
             "checkout HEAD is not the selected hosted diagnostic commit")
     require(git("rev-parse", BASE_HEAD + "^{tree}").decode().strip() == BASE_TREE,
-            "received e412 baseline object is unavailable or differs")
-    require(git("show", "-s", "--format=%P", head).decode().strip() == PARENT_HEAD,
-            "diagnostic04 HEAD must have the received diagnostic03 commit as its sole parent")
-    require(git("rev-parse", PARENT_HEAD + "^{tree}").decode().strip() == PARENT_TREE
-            and git("show", "-s", "--format=%P", PARENT_HEAD).decode().strip() == PREVIOUS_HEAD
-            and git("rev-parse", PREVIOUS_HEAD + "^{tree}").decode().strip() == PREVIOUS_TREE
-            and git("show", "-s", "--format=%P", PREVIOUS_HEAD).decode().strip() == EARLIER_HEAD
-            and git("rev-parse", EARLIER_HEAD + "^{tree}").decode().strip() == EARLIER_TREE
-            and git("show", "-s", "--format=%P", EARLIER_HEAD).decode().strip() == BASE_HEAD,
-            "received diagnostic03/diagnostic02/diagnostic01/base chain is unavailable or differs")
+            "received cfd7 product baseline object is unavailable or differs")
+    parents = git("show", "-s", "--format=%P", head).decode().strip().split()
+    require(parents == [PARENT_HEAD, BASE_HEAD],
+            "diagnostic05 requires the exact ordered diagnostic04 and cfd7 parents")
+    require(git("rev-parse", PARENT_HEAD + "^{tree}").decode().strip() == PARENT_TREE,
+            "received diagnostic04 parent tree is unavailable or differs")
+    require(git("show", "-s", "--format=%P", BASE_HEAD).decode().strip() == BASE_PARENT_HEAD
+            and git("rev-parse", BASE_PARENT_HEAD + "^{tree}").decode().strip() == BASE_PARENT_TREE,
+            "received cfd7 product-parent identity is unavailable or differs")
+    # Checkout depth3 admits these two parents and cfd7's e412 parent. Older
+    # diagnostic ancestry is retained evidence, not a new checkout requirement.
     relative_proposal = PROPOSAL.relative_to(SOURCE)
-    require(relative_proposal.parts and str(relative_proposal) != ".",
-            "diagnostic tooling must have its own repository directory")
+    require(relative_proposal.as_posix() == ".github/commission03-timeout-diagnostic",
+            "diagnostic tooling has a foreign repository directory")
     manifest = json.loads((PROPOSAL / "Proposal-Manifest.json").read_bytes())
-    allowed_tooling = {(relative_proposal / row["path"]).as_posix() for row in manifest["files"]}
+    members = {"PLAN.md", "Source-Pins.json", "diagnose_first_three.py", "launch.py",
+               "owner-boundary-template.txt", "reader-boundary-template.txt",
+               "run-diagnostic-template.txt", "run-original.txt"}
+    require(len(manifest["files"]) == len(members)
+            and {row["path"] for row in manifest["files"]} == members,
+            "assembled diagnostic manifest must name the exact eight tooling payloads")
+    allowed_tooling = {(relative_proposal / name).as_posix() for name in members}
     allowed_tooling.add((relative_proposal / "Proposal-Manifest.json").as_posix())
+    workflow = ".github/workflows/commission03-timeout-diagnostic.yml"
     changes_raw = git("diff", "--name-status", "-z", "--no-renames", BASE_HEAD, head, "--")
     fields = changes_raw.split(b"\0")
     require(fields[-1] == b"" and len(fields[:-1]) % 2 == 0, "malformed diagnostic source diff")
-    changes = []
-    workflows = []
-    actual_tooling = set()
+    changes, actual = [], set()
     for offset in range(0, len(fields) - 1, 2):
         status, name = fields[offset].decode(), fields[offset + 1].decode()
-        require(status == "A", "diagnostic commit changed an existing path: " + name)
-        if name in allowed_tooling:
-            actual_tooling.add(name)
-        else:
-            path = Path(name)
-            require(path.parent.as_posix() == ".github/workflows" and path.suffix in {".yml", ".yaml"},
-                    "diagnostic commit includes an out-of-scope path: " + name)
-            workflows.append(name)
-        changes.append({"status": status, "path": name})
-    require(actual_tooling == allowed_tooling and len(workflows) == 1,
-            "diagnostic diff must be exactly the frozen tooling plus one added workflow")
-    status = git("status", "--porcelain=v1")
-    require(status == b"", "source checkout is not clean; no diagnostic setup")
+        require(status == "A" and name not in actual, "diagnostic changed or duplicated an existing path: " + name)
+        require(name in allowed_tooling or name == workflow,
+                "diagnostic includes an out-of-scope path: " + name)
+        actual.add(name)
+        changes.append({"status":status, "path":name})
+    require(actual == allowed_tooling | {workflow} and len(actual) == 10,
+            "diagnostic must add exactly the frozen tooling and workflow to cfd7")
+    # The complete Git tree diff admits additions only; every existing cfd7
+    # product blob, mode and path is therefore unchanged, not just selected pins.
+    require(git("status", "--porcelain=v1") == b"", "source checkout is not clean; no diagnostic setup")
     selected = {}
     for row in pins["files"]:
         rel = row["path"]
@@ -173,13 +174,13 @@ def source_cut(pins):
         blob = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
         require(current["bytes"] == row["bytes"] and current["sha256"] == row["sha256"]
                 and blob == row["git_blob_sha1"] and current["mode"] == row["materialized_mode"],
-                "selected source differs from frozen pin: " + rel)
+                "selected source differs from frozen cfd7 pin: " + rel)
         selected[rel] = current
-    return {"head": head, "tree": tree, "base_head": BASE_HEAD, "base_tree": BASE_TREE,
-            "parent_head": PARENT_HEAD, "parent_tree": PARENT_TREE,
-            "previous_head": PREVIOUS_HEAD, "previous_tree": PREVIOUS_TREE,
-            "earlier_head": EARLIER_HEAD, "earlier_tree": EARLIER_TREE,
-            "diagnostic_diff": changes, "status_porcelain": "", "selected_inputs": selected}
+    return {"head":head, "tree":tree, "base_head":BASE_HEAD, "base_tree":BASE_TREE,
+            "ordered_parents":parents, "parent_head":PARENT_HEAD, "parent_tree":PARENT_TREE,
+            "base_parent_head":BASE_PARENT_HEAD, "base_parent_tree":BASE_PARENT_TREE,
+            "all_base_paths_preserved_by_complete_tree_diff":True,
+            "diagnostic_diff":changes, "status_porcelain":"", "selected_inputs":selected}
 
 
 def diagnostic_target(node):
@@ -336,8 +337,8 @@ def instrument(case, output, pins):
     public_launcher_before = public_launcher_path.read_bytes()
     require(sha(public_launcher_before)==PUBLIC_LAUNCHER_SHA256,
             "copied public launcher is not the exact baseline")
-    require(len(owner_before)==292218, "baseline companion byte count differs")
-    old_size_pin = b"\nexpected_bytes = 292218\n"
+    require(len(owner_before)==292418, "baseline companion byte count differs")
+    old_size_pin = b"\nexpected_bytes = 292418\n"
     old_hash_pin = b'\nexpected_sha256 = "' + OWNER_SHA256.encode("ascii") + b'"\n'
     new_size_pin = ("\nexpected_bytes = " + str(len(owner_after)) + "\n").encode("ascii")
     new_hash_pin = b'\nexpected_sha256 = "' + sha(owner_after).encode("ascii") + b'"\n'
@@ -391,7 +392,7 @@ def instrument(case, output, pins):
              "public_launcher": {
                  "original":{"bytes":len(public_launcher_before), "sha256":sha(public_launcher_before)},
                  "diagnostic":{"bytes":len(public_launcher_after), "sha256":sha(public_launcher_after)},
-                 "original_expected_companion":{"bytes":292218, "sha256":OWNER_SHA256},
+                 "original_expected_companion":{"bytes":292418, "sha256":OWNER_SHA256},
                  "derived_expected_companion":{"bytes":len(owner_after), "sha256":sha(owner_after)},
                  "two_unique_pin_literals_only":True, "reverse_pin_replacement_byte_identical":True,
                  "all_other_public_loader_bytes_and_guards_unchanged":True},
@@ -550,77 +551,119 @@ def receive_reader_trace(output, outer):
 
 
 def receive_owner_trace(output):
-    """Compact accounting only; causal joins are derived independently from retained raw records."""
+    """Receive only the latest bounded snapshot per owner; never sum successive snapshots."""
     files = sorted((output / "trace").glob("owner-*.jsonl"))
-    require(files, "no selected standalone owner trace was produced")
-    identities, errors, unpaired, groups, totals = [], [], [], {}, {}
+    require(files, "no selected standalone owner aggregate was produced")
+    identities, errors, unpaired, processes, totals = [], [], [], [], {}
     event_count = 0
     commands = set()
+    expected_limits = {"buckets":48, "active_spans":16, "error_details":8,
+                       "prefix_snapshots":8, "record_bytes":32768,
+                       "object_snapshot_stride":32, "run_snapshot_stride":128}
+    fields = ("started", "completed", "exceptions", "wall_seconds", "self_user_seconds",
+              "self_system_seconds", "child_user_seconds", "child_system_seconds",
+              "ref_name_arguments", "max_ref_name_arguments", "created_processes",
+              "held_process_closes", "process_present_after")
     for path in files:
         raw = path.read_bytes()
-        starts, ends, installs = {}, {}, []
+        rows = []
         lines = raw.splitlines(keepends=True)
+        if len(raw) > 11 * expected_limits["record_bytes"]:
+            errors.append({"file":path.name, "kind":"owner-file-bound"})
         if lines and not lines[-1].endswith(b"\n"):
             errors.append({"file":path.name, "kind":"partial-final-row", "bytes":len(lines[-1])})
             lines = lines[:-1]
+        previous = {}
         for number, line in enumerate(lines, 1):
             try:
+                require(len(line) <= expected_limits["record_bytes"], "owner row exceeds bound")
                 row = json.loads(line)
+                require(row["schema"] == "commission03.owner-aggregate.v1"
+                        and row["limits"] == expected_limits, "owner schema/bounds differ")
                 require(row["selected_command"] in {"resolve", "read-role"}, "unselected owner command")
-                commands.add(row["selected_command"])
+                require(row["event"] in {"owner-installed", "main-start", "owner-prefix", "main-finished"},
+                        "unknown aggregate event")
+                require(row["sequence"] == number, "owner aggregate sequence is incomplete")
+                require(len(row["aggregates"]) <= expected_limits["buckets"]
+                        and len(row["active_spans"]) <= expected_limits["active_spans"]
+                        and len(row["observer_errors"]) <= expected_limits["error_details"],
+                        "owner aggregate population exceeds bound")
+                current = {x["key"]:x for x in row["aggregates"]}
+                require(len(current) == len(row["aggregates"]), "duplicate aggregate bucket")
+                require(set(previous).issubset(current), "aggregate population lost an earlier bucket")
+                for key,bucket in current.items():
+                    require(all(type(bucket[field]) in (int,float) and bucket[field] >= 0 for field in fields),
+                            "invalid aggregate counter or time")
+                    require(bucket["exceptions"] <= bucket["completed"] <= bucket["started"],
+                            "aggregate completed/started counters disagree")
+                    if key in previous:
+                        require(all(bucket[field] + 1e-9 >= previous[key][field] for field in fields),
+                                "aggregate counters moved backwards")
+                if rows:
+                    require(all(row[key] == rows[0][key] for key in
+                            ("pid","ppid","pgid","owner_id","owner_argv","selected_command",
+                             "python_executable","python_version","subprocess_source")),
+                            "owner identity changed between snapshots")
+                    require(row["observed_monotonic"] >= rows[-1]["observed_monotonic"],
+                            "owner snapshot clock moved backwards")
+                require(row["prefix_snapshot_count"] <= expected_limits["prefix_snapshots"],
+                        "owner prefix-snapshot bound exceeded")
+                if row["observer_error_count"] or row["observer_errors"]:
+                    errors.append({"file":path.name, "kind":"observer-errors",
+                                   "count":row["observer_error_count"], "errors":row["observer_errors"]})
+                previous = current
+                rows.append(row)
                 event_count += 1
-                if row.get("observer_errors"):
-                    errors.append({"file":path.name, "kind":"observer-errors", "errors":row["observer_errors"]})
-                if row["event"]=="owner-installed":
-                    installs.append(row)
-                    continue
-                require(row["event"] in {"owner-start", "owner-finished"}, "unknown owner event")
-                target = starts if row["event"]=="owner-start" else ends
-                require(row["id"] not in target, "duplicate owner boundary ID")
-                target[row["id"]] = row
+                commands.add(row["selected_command"])
             except Exception as exc:
                 errors.append({"file":path.name, "line":number, "kind":type(exc).__name__, "message":str(exc)})
-        if len(installs)!=1:
-            errors.append({"file":path.name, "kind":"installation-count", "count":len(installs)})
-        main_starts = sum(row["operation"]=="main" for row in starts.values())
-        if main_starts!=1:
-            errors.append({"file":path.name, "kind":"main-start-count", "count":main_starts})
-        for identifier in sorted(set(ends)-set(starts)):
-            errors.append({"file":path.name, "kind":"finish-without-start", "id":identifier})
-        for identifier, beginning in starts.items():
-            ending = ends.get(identifier)
-            if ending is None:
-                unpaired.append({"file":path.name, "id":identifier, "parent_id":beginning.get("parent_id"),
-                                 "operation":beginning["operation"]})
-                continue
-            if (any(beginning.get(key)!=ending.get(key) for key in
-                    ("pid","pgid","id","parent_id","operation","argv","started_monotonic","cpu_measured"))
-                    or ending["finished_monotonic"]<beginning["started_monotonic"]):
-                errors.append({"file":path.name, "kind":"inconsistent-boundary", "id":identifier})
-                continue
-            key = json.dumps({name:beginning.get(name) for name in
-                ("pid","selected_command","owner_argv","operation","caller_filename","caller_function","argv","exchange_command")}, sort_keys=True)
-            for target, group_key in ((groups,key), (totals,beginning["operation"])):
-                bucket = target.setdefault(group_key, {"count":0,"wall_seconds":0.0,
-                    "cpu_measured":beginning["cpu_measured"]})
-                bucket["count"] += 1
-                bucket["wall_seconds"] += ending["elapsed_seconds"]
-                if beginning["cpu_measured"]:
-                    for field in ("self_user","self_system","child_user","child_system"):
-                        bucket[field+"_seconds"] = bucket.get(field+"_seconds", 0.0) + ending["usage_delta"][field]
+        events = [row["event"] for row in rows]
+        if events.count("owner-installed") != 1 or not events or events[0] != "owner-installed":
+            errors.append({"file":path.name, "kind":"installation-count-or-order"})
+        if events.count("main-start") != 1:
+            errors.append({"file":path.name, "kind":"main-start-count", "count":events.count("main-start")})
+        if events.count("main-finished") > 1 or ("main-finished" in events and events[-1] != "main-finished"):
+            errors.append({"file":path.name, "kind":"main-finish-count-or-order"})
+        if events.count("owner-prefix") > expected_limits["prefix_snapshots"]:
+            errors.append({"file":path.name, "kind":"prefix-count-bound"})
+        latest = rows[-1] if rows else None
+        ended = bool(latest and latest["event"] == "main-finished")
+        if not ended:
+            unpaired.append({"file":path.name, "owner_id":latest.get("owner_id") if latest else None,
+                             "operation":"main", "last_recorded_event":latest.get("event") if latest else None,
+                             "observed_prefix_only":True})
+        if latest:
+            if ended and (latest["active_spans"] or any(x["started"] != x["completed"] for x in latest["aggregates"])):
+                errors.append({"file":path.name, "kind":"completed-owner-has-unfinished-spans"})
+            processes.append({"file":path.name, "complete_main":ended, "latest":latest,
+                "coverage":"Recorded completed spans through this snapshot only; killed unsnapshotted tail is unmeasured."})
+            for bucket in latest["aggregates"]:
+                measured = bucket["cpu_measured"]
+                target = totals.setdefault(bucket["operation"],
+                    {"completed":0,"wall_seconds":0.0,"cpu_measured":measured})
+                target["completed"] += bucket["completed"]
+                target["wall_seconds"] += bucket["wall_seconds"]
+                cpu_fields = ("self_user_seconds","self_system_seconds","child_user_seconds","child_system_seconds")
+                if target["cpu_measured"] != measured:
+                    errors.append({"file":path.name, "kind":"inconsistent-method-cpu-scope", "operation":bucket["operation"]})
+                    target["cpu_measured"] = None
+                    for field in cpu_fields:
+                        target.pop(field,None)
+                elif measured:
+                    for field in cpu_fields:
+                        target[field] = target.get(field,0.0) + bucket[field]
         identities.append({"path":str(path), "bytes":len(raw), "sha256":sha(raw),
-                           "start_count":len(starts), "finish_count":len(ends),
-                           "complete_final_line":raw.endswith(b"\n")})
+                           "record_count":len(rows), "complete_main":ended, "complete_final_line":raw.endswith(b"\n")})
     aggregates = put_json(output / "Owner-Trace-Aggregates.json", {
-        "groups":[dict(json.loads(key), **value) for key,value in sorted(groups.items())],
-        "scope":"Per-process/method/caller/argv totals over paired spans only; nested CPU/wall levels are not additive."})
+        "processes":processes,
+        "scope":"Latest snapshot only per owner; completed prefixes are retained even for killed owners. No successive-snapshot double count. Nested wall/CPU levels are not additive."})
     return {"files":identities, "observed_process_count":len(files), "event_count":event_count,
             "selected_commands_observed":sorted(commands), "method_totals":totals,
             "aggregate_receipt":aggregates, "unpaired":unpaired, "errors":errors,
             "complete":not errors and not unpaired,
-            "capture_status":"INCOMPLETE_OWNER_PREFIX" if errors or unpaired else "COMPLETE_RECORDED_OWNER_BOUNDARIES",
-            "scope":"Only observed standalone resolve/read-role processes. Raw records retain exact caller, argv, parent IDs and process/time data for independent joins. Unpaired spans have no invented finish or CPU total. id(instance) is a transient diagnostic hint, never persistent identity.",
-            "cpu_scope":"Main/run/object lifetime CPU; start/exchange/close_process have wall times only. Reaped Git CPU belongs to object lifetime, not a claim that close/reaping consumed that CPU. Main and nested totals must not be summed."}
+            "capture_status":"INCOMPLETE_OWNER_PREFIX" if errors or unpaired else "COMPLETE_RECORDED_OWNER_AGGREGATES",
+            "scope":"Only selected standalone resolve/read-role owners. Source/caller/command-family aggregates omit per-call ref/OID values. Main-start/end and sparse prefixes bind actual process/time identity. Installed-only or killed files are incomplete; no unobserved tail/finish is invented.",
+            "cpu_scope":"Main/run/object completed-span CPU; start/exchange/close_process wall only. Child CPU is process-wide reaped usage attributed to the enclosing span, not proof of CPU spent in close. Main and nested totals must not be summed."}
 
 
 def execute(source, output):
