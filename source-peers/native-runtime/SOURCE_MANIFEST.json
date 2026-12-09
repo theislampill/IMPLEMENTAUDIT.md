@@ -129,8 +129,8 @@
     {
       "path": "source-peers/native-runtime/skills/implementaudit/scripts/compaction-result-observation.py",
       "materialized_path": "skills/implementaudit/scripts/compaction-result-observation.py",
-      "bytes": 161417,
-      "sha256": "67e8fbc27e4816ba0b353ede076bb8f7cafcceca2623ff72570b09befe438b3c",
+      "bytes": 165336,
+      "sha256": "1b799fd8922410d46d7ac1498acbc9c8cc71b6d8bc078401ddd0efe924459376",
       "semantic_owner": "R003A/continuity",
       "mode": "100644",
       "source_preimage_sha256": "c44d2351ba7e48fb324a761c818eb5ecb428f89b9ea64c6b99fe6a64ad0e1d72",
@@ -305,13 +305,15 @@
       "path": "skills/implementaudit/scripts/read-canonical-pair.py",
       "bytes": 27208,
       "sha256": "c2868db4f385029ed75bd528d00026cb417d96c30fee6bb2bf5669c7c1128be8",
-      "source_commit": "d2397406d51aa080209caa16897283b2e9cb5b61"
+      "source_commit": "d2397406d51aa080209caa16897283b2e9cb5b61",
+      "retained_physical_path": "test-support/native-owner-profile-history/pre-dg18-source/skills/implementaudit/scripts/read-canonical-pair.py"
     },
     {
       "path": "skills/implementaudit/scripts/canonical_custody.py",
       "bytes": 36367,
       "sha256": "d52369e56c9e06d0b10b43ddffbae8f353c37b53aac8f7642bbaea356c31a389",
-      "source_commit": "d2397406d51aa080209caa16897283b2e9cb5b61"
+      "source_commit": "d2397406d51aa080209caa16897283b2e9cb5b61",
+      "retained_physical_path": "test-support/dg18-complementary-test-history/commission03/tree/skills/implementaudit/scripts/canonical_custody.py"
     }
   ],
   "prospective_or_unselected_caller": {

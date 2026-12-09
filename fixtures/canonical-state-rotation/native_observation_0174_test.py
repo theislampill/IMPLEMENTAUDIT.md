@@ -362,8 +362,9 @@ frames=json.loads(Path(sys.argv[3]).read_text()); mode=sys.argv[4]
 thread,turn=frames[-1]['params']['threadId'],frames[-1]['params']['turn']
 def send(value):
     raw=value if isinstance(value,str) else json.dumps(value,separators=(',',':'))
-    with wire.open('ab') as out:out.write((raw+'\n').encode())
-    print(raw,flush=True)
+    frame=(raw+'\n').encode('utf-8')
+    with wire.open('ab') as out:out.write(frame)
+    sys.stdout.buffer.write(frame);sys.stdout.buffer.flush()
 for line in sys.stdin:
     request=json.loads(line); method=request['method']
     if method=='initialized':continue

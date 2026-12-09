@@ -1037,6 +1037,7 @@ def _preparation_fixture_support():
 class PortableFactoryLoaderControls(unittest.TestCase):
     """Actual loader and thin wrapper; constructed authority; no host/Event/Git."""
     claim_scripts = SCRIPTS
+    custody_scripts = SCRIPTS
 
     def setUp(self):
         self.stack=contextlib.ExitStack();self.addCleanup(self.stack.close)
@@ -1048,7 +1049,7 @@ class PortableFactoryLoaderControls(unittest.TestCase):
         scripts=self.root/'skills/implementaudit/scripts';scripts.mkdir(parents=True)
         self.claim_path=scripts/'claim-run-rotation.py'
         for name in ('claim-run-rotation.py','canonical_custody.py'):
-            origin = self.claim_scripts if name == 'claim-run-rotation.py' else SCRIPTS
+            origin = self.claim_scripts if name == 'claim-run-rotation.py' else self.custody_scripts
             (scripts/name).write_bytes((origin/name).read_bytes())
         self.source_path=scripts/'compaction-source-owner-codex-app.py'
         self.source_path.write_bytes(selected_source.read_bytes())
@@ -1136,6 +1137,21 @@ class PortableFactoryLoaderControls(unittest.TestCase):
 class PortablePeerFactoryLoaderControls(PortableFactoryLoaderControls):
     """The same real loader controls on the separately bound native peer."""
     claim_scripts = SOURCE_TEMPLATE.parent
+
+    @property
+    def custody_scripts(self):
+        # Only this historical peer fixture selects the retained dependency.
+        manifest = json.loads((REPO / 'source-peers/native-runtime/SOURCE_MANIFEST.json').read_bytes())
+        frozen = [row for row in manifest['frozen_core_dependencies']
+                  if row['path'] == 'skills/implementaudit/scripts/canonical_custody.py']
+        if len(frozen) != 1:
+            raise AssertionError('peer frozen custody dependency is missing or ambiguous')
+        path = REPO / frozen[0]['retained_physical_path']
+        raw = path.read_bytes()
+        if (path.name != 'canonical_custody.py' or len(raw) != frozen[0]['bytes']
+                or hashlib.sha256(raw).hexdigest() != frozen[0]['sha256']):
+            raise AssertionError('peer fixture custody differs from its frozen source contract')
+        return path.parent
 
 
 @unittest.skipUnless(os.name == 'nt', 'requires actual Windows process and Event custody')
