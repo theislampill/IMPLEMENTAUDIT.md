@@ -710,7 +710,9 @@ class SourceMaterialization(Base):
     def test_eager_rollout_is_admitted_materialized_with_the_file_chain_checked(self):
         h = Harness(self)
         self.assertIs(self.admitted(h), True)
-        self.assertEqual(h.chained[-1], h.rollout)
+        # The live host holds its rollout open for writing: the file is never opened, its directory is chained.
+        self.assertEqual(h.chained[-1], h.rollout.parent)
+        self.assertNotIn(h.rollout, h.chained)
 
     def refused(self, h):
         with self.assertRaisesRegex(ValueError, 'OR_STAGE_A_SOURCE_NAMESPACE'):
@@ -760,7 +762,11 @@ class SourceMaterialization(Base):
             check(h.owner, h.profile, str(h.rollout), THREAD, require_materialized=True)
         h.rollout.write_bytes(b'{}\n')
         self.assertEqual(check(h.owner, h.profile, str(h.rollout), THREAD, require_materialized=True), 3)
-        self.assertEqual(h.chained[-1], h.rollout)
+        self.assertEqual(h.chained[-1], h.rollout.parent)
+        self.assertNotIn(h.rollout, h.chained)
+        os.link(h.rollout, h.rollout.with_name('second-link'))  # A multiply-linked source is not the host's file.
+        with self.assertRaisesRegex(ValueError, 'OR_STAGE_A_SOURCE_NAMESPACE'):
+            check(h.owner, h.profile, str(h.rollout), THREAD, require_materialized=True)
 
 
 @unittest.skipUnless(WINDOWS, 'the launcher requires Windows')

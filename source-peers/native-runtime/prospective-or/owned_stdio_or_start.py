@@ -331,7 +331,8 @@ _SOURCE_PART = re.compile('[A-Za-z0-9][A-Za-z0-9._-]{0,254}(?<![.])')
 def stage_a_source_path_v1(owner, profile, source_path, thread_id, *, require_materialized=False):
     """The rollout source namespace: the file's byte size when it exists, None when not yet materialized.
 
-    Exists: a regular, non-reparse file that strictly resolves to itself and passes owner.safe_chain. Absent (Codex
+    Exists: a regular, singly-linked, non-reparse file that strictly resolves to itself, in a directory that passes
+    owner.safe_chain (the file is never opened: the live host holds it for writing). Absent (Codex
     0.175.0 defers creation past thread/start): its lexically normal path, and the deepest existing ancestor (inside
     `sessions`, or the home itself while `sessions` is absent) is a non-reparse directory that strictly resolves to
     itself and passes the same owner.safe_chain. Any other shape, alias or reparse is OR_STAGE_A_SOURCE_NAMESPACE."""
@@ -347,8 +348,12 @@ def stage_a_source_path_v1(owner, profile, source_path, thread_id, *, require_ma
         return kind(info.st_mode) and not getattr(info, 'st_file_attributes', 0) & 0x400
     try:
         if _os_path.lexists(path):
-            require(plain(path.lstat(), stat.S_ISREG) and path.resolve(strict=True) == path, reason)
-            owner.safe_chain(path)
+            info = path.lstat()
+            require(plain(info, stat.S_ISREG) and info.st_nlink == 1 and path.resolve(strict=True) == path, reason)
+            # The live host holds its rollout open for writing; opening the file itself here is a sharing
+            # violation (WinError 32, observed on 0.175.0, operation dg18-stagea-diag-20261209-3). The file is
+            # checked by metadata only; the chain is proven through its directory.
+            owner.safe_chain(path.parent)
             return path.lstat().st_size
         require(not require_materialized, 'OR_STAGE_A_SOURCE_NOT_MATERIALIZED')
         ancestor = path
