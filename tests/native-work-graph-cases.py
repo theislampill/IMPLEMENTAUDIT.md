@@ -347,8 +347,8 @@ def source_composition_controls(root, expected, scratch):
     if compiler_raw != peer_raw:
         # The combined owners retain their distinct original route identities.
         # Admit only this exact literal difference; all other bytes must agree.
-        canonical_pin = b"_NATIVE_ROUTE_PRODUCER_SHA256 = '8ed51e393f4f8a3be631e48255e9aeca59dcf120a803f1601a034e5ab9e02389'"
-        peer_pin = b"_NATIVE_ROUTE_PRODUCER_SHA256 = 'cde0db3f9bbb7203572835dd8311c1f1cd3758baf6ec9aac117b98bb715e5525'"
+        canonical_pin = b"_NATIVE_ROUTE_PRODUCER_SHA256='8ed51e393f4f8a3be631e48255e9aeca59dcf120a803f1601a034e5ab9e02389'"
+        peer_pin = b"_NATIVE_ROUTE_PRODUCER_SHA256='cde0db3f9bbb7203572835dd8311c1f1cd3758baf6ec9aac117b98bb715e5525'"
         assert compiler_raw.count(canonical_pin) == peer_raw.count(peer_pin) == 1
         assert compiler_raw.replace(canonical_pin, peer_pin, 1) == peer_raw, "unqualified compiler source difference"
     manifest = json.loads((REPO / "source-peers/route-graph/SOURCE_MANIFEST.json").read_bytes())
