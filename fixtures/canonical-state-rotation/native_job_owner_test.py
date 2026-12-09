@@ -1425,7 +1425,7 @@ class JoinTests(unittest.TestCase):
 
     def test_only_the_driver_success_statuses_proceed(self):
         self.assertEqual(JOIN_MOD.SUCCESS_STATUSES, {'COMPLETED_ONE_BOUNDED_ENTRY', 'STAGE_A_ONLY_COMPLETED',
-                                                     'CANONICAL_ROTATION_ROTATED'})
+                                                     'HEALTH_ONLY_COMPLETED', 'CANONICAL_ROTATION_ROTATED'})
         for status in ('CANONICAL_ROTATION_NOT_TRIGGERED', 'CANONICAL_ROTATION_RECOVERED_PRIOR',
                        'CANONICAL_ROTATION_VERIFIED_WINNER', 'REFUSED_BEFORE_CLAIM_CALL', 'ROTATED'):
             with self.subTest(status=status):
@@ -1652,7 +1652,7 @@ class JoinOperationKindTests(unittest.TestCase):
 
     def test_health_successes_require_a_null_profile(self):
         profiled = profiled_owner()
-        for status in ('COMPLETED_ONE_BOUNDED_ENTRY', 'STAGE_A_ONLY_COMPLETED'):
+        for status in ('COMPLETED_ONE_BOUNDED_ENTRY', 'STAGE_A_ONLY_COMPLETED', 'HEALTH_ONLY_COMPLETED'):
             with self.subTest(status=status):
                 result = result_record(status=status, operation=profiled['operation'])
                 out = JOIN_MOD.classify(result, canon(profiled), RUN, OP)

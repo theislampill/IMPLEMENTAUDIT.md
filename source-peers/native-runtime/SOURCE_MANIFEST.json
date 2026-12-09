@@ -322,8 +322,8 @@
   ],
   "prospective_or_unselected_caller": {
     "path": "source-peers/native-runtime/prospective-or/owned_stdio_or_start.py",
-    "bytes": 51280,
-    "sha256": "80d0cc77e1f481de648d6cccdab464aaa3182f3379125543cb36a702ffda20e5",
+    "bytes": 65653,
+    "sha256": "28d92c3805ef5f7f1b2accc67174653f71dd26a31cc8b34f5ede4a3a4d34596d",
     "state": "UNSELECTED_SOURCE_ONLY",
     "dg18_native_compatibility_preimage": {
       "bytes": 29802,
@@ -332,17 +332,25 @@
     "dg18_managed_named_final_integration_preimage": {
       "bytes": 48395,
       "sha256": "36187695ff8f58c1c93453c53f7f7da4c516ed1ec72dc99d00018a4594424cd9"
+    },
+    "dg18_realhost_0175_final_integration_preimage": {
+      "bytes": 51280,
+      "sha256": "80d0cc77e1f481de648d6cccdab464aaa3182f3379125543cb36a702ffda20e5"
     }
   },
   "prospective_or_files": [
     {
       "path": "source-peers/native-runtime/prospective-or/compaction-source-owner-codex-app.py",
-      "bytes": 248884,
-      "sha256": "a0ee1dd00dc45ffc275105cccdbbbae7f6dab06f2dc6b48af9697eaf9d2b93fd",
+      "bytes": 253368,
+      "sha256": "b94a5a1e443beb2492aaa061aa1be50f3e541634312b7a8ebdfe8ede1e6aac23",
       "materialized_path": "skills/implementaudit/scripts/compaction-source-owner-codex-app.py",
       "dg18_native_compatibility_preimage": {
         "bytes": 231614,
         "sha256": "31cb1ff0070069ae8bcabb9ce93b65dbeffb21473ae0eb03f14d21800b1a1c37"
+      },
+      "dg18_realhost_0175_final_integration_preimage": {
+        "bytes": 248884,
+        "sha256": "a0ee1dd00dc45ffc275105cccdbbbae7f6dab06f2dc6b48af9697eaf9d2b93fd"
       }
     },
     {

@@ -7,6 +7,7 @@ held image's two argv forms to the stub; the held "image" is an inert temporary 
 custody is a portable stand-in that reads actual bytes. No network, no Codex binary, no model, no grant authority and
 no native qualification is exercised.
 """
+import base64
 import contextlib
 import copy
 import hashlib
@@ -768,6 +769,20 @@ class SourceMaterialization(Base):
         with self.assertRaisesRegex(ValueError, 'OR_STAGE_A_SOURCE_NAMESPACE'):
             check(h.owner, h.profile, str(h.rollout), THREAD, require_materialized=True)
 
+    def test_materialized_size_comes_from_the_one_validated_lstat(self):
+        h = Harness(self, materialize='lazy')
+        h.rollout.write_bytes(b'{}\n')
+        real, calls = Path.lstat, []
+
+        def counted(path, *args, **kwargs):
+            if path == h.rollout:
+                calls.append(path)
+            return real(path, *args, **kwargs)
+        with mock.patch.object(Path, 'lstat', counted):
+            size = h.module.stage_a_source_path_v1(h.owner, h.profile, str(h.rollout), THREAD,
+                                                   require_materialized=True)
+        self.assertEqual((size, len(calls)), (3, 1))  # No second, unvalidated lookup of the name.
+
 
 @unittest.skipUnless(WINDOWS, 'the launcher requires Windows')
 class NamedManagedStartup(Base):
@@ -1016,8 +1031,10 @@ class RotationError(RuntimeError):
 # A real claim stand-in, loaded by the launcher's guard-reader child from the pinned owner path. Its behaviour is
 # selected by guard-scenario.json beside it (mode, first read it applies from); every call is logged with its pid.
 FAKE_CLAIM = b'''"""Constructed claim stand-in for the guard-reader child; never the real claim module."""
+import base64
 import json
 import os
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -1071,6 +1088,21 @@ def resolve_pre_pointer_guards(context):
         time.sleep(3600)
     if mode == "lookup":
         raise LookupError("not a claim refusal")
+    if mode == "double":  # An unrequested second reply to this request (the child then writes its own).
+        raw.write(b"OK %d " % READS + base64.b64encode(canonical(snapshot)) + b"\\n")
+        raw.flush()
+    if mode == "wrong_number":
+        raw.write(b"OK %d " % (READS + 7) + base64.b64encode(canonical(snapshot)) + b"\\n")
+        raw.flush()
+        time.sleep(3600)
+    if mode == "null":
+        raw.write(b"OK %d " % READS + base64.b64encode(b"null") + b"\\n")
+        raw.flush()
+        time.sleep(3600)
+    if mode == "grandchild" and READS == 1:  # A descendant inheriting the reply pipe and outliving this child.
+        holder = subprocess.Popen([sys.executable, "-I", "-c", "import time; time.sleep(120)"],
+                                  stdin=subprocess.DEVNULL, stdout=sys.__stdout__, stderr=subprocess.DEVNULL)
+        (HERE / "grandchild.pid").write_text(str(holder.pid))
     return snapshot
 '''
 
@@ -1151,7 +1183,8 @@ class InitialGuardReaderChild(Base):
                     argv, options, child = h.guard_children[0]
                     self.assertIsNone(child.poll())  # Alive through the with-body; retired at exit.
                     self.assertEqual(argv[:5], [sys.executable, '-I', '-B', '-c', h.module._GUARD_CHILD_CODE])
-                    self.assertEqual(argv[5:], [str(h.claim_path), 'dg18-controller'])
+                    self.assertEqual(argv[5:], [str(h.claim_path), 'dg18-controller',
+                                                hashlib.sha256(FAKE_CLAIM).hexdigest()])  # The held pin's digest.
                     self.assertEqual((options['cwd'], options['stderr'], options['stdin'], options['stdout']),
                                      (str(h.repo), subprocess.DEVNULL, subprocess.PIPE, subprocess.PIPE))
                     self.assertEqual(options['creationflags'], subprocess.CREATE_NO_WINDOW)
@@ -1283,6 +1316,138 @@ class InitialGuardReaderChild(Base):
                 observed['killed_in_body'] = child.poll() is not None
         self.assertEqual(observed, {'alive_at_yield': True, 'killed_in_body': True})
         self.assert_reader_gone(h)
+
+    def test_grant_watchdog_kills_the_child_when_killing_the_host_fails(self):
+        h = GuardHarness(self)
+        h.source.operation_deadline_v1 = time.monotonic() + 8
+        observed = {}
+
+        def refuse_kill():
+            raise OSError('constructed host kill failure')
+        with contextlib.suppress(Exception):
+            with h.launched():
+                child, host = h.guard_children[0][2], h.children[-1]
+                host.poll, host.kill = (lambda: None), refuse_kill  # The watchdog meets a failing host kill first.
+                try:
+                    deadline = time.monotonic() + 20
+                    while child.poll() is None and time.monotonic() < deadline:
+                        time.sleep(0.05)
+                    observed['killed_in_body'] = child.poll() is not None
+                finally:
+                    del host.poll, host.kill
+        self.assertEqual(observed, {'killed_in_body': True})
+        self.assert_reader_gone(h)
+
+    def test_exit_is_bounded_while_a_descendant_holds_the_reply_pipe(self):
+        h = GuardHarness(self, mode='grandchild')
+        pid_file = h.dir / 'owners' / 'grandchild.pid'
+
+        def kill_grandchild():  # Runs before the harness cleanup closes the child's stdout.
+            if pid_file.exists():
+                with contextlib.suppress(OSError):
+                    os.kill(int(pid_file.read_text()), 9)
+        self.addCleanup(kill_grandchild)
+        with h.launched():
+            grandchild = int(pid_file.read_text())
+            self.assertTrue(process_alive(grandchild))
+            exiting = time.monotonic()
+        self.assertLess(time.monotonic() - exiting, 10)
+        self.assert_reader_gone(h)
+        self.assertTrue(process_alive(grandchild))  # Still holding the pipe: the bound, not EOF, ended the close.
+
+    def test_expired_window_before_the_first_read_spawns_no_reader(self):
+        for case in ('grant', 'outside_owner'):
+            with self.subTest(case=case):
+                h = GuardHarness(self)
+                if case == 'grant':
+                    h.grant['expires_at_ms'] = time.time_ns() // 1_000_000 - 1000
+                else:  # A long grant; the outside owner's deadline has already passed.
+                    h.source.operation_deadline_v1 = time.monotonic() - 1
+                with self.assertRaisesRegex(ValueError, '^OR_STAGE_A_INITIAL_GUARD_READER$'):
+                    h.run()
+                self.assertEqual(h.guard_children, [])
+                self.assertFalse(h.log.exists())
+                self.assertFalse(h.attempt.exists())
+
+    def test_outside_owner_deadline_bounds_the_first_read(self):
+        h = GuardHarness(self, mode='hang')
+        h.source.operation_deadline_v1 = time.monotonic() + 2  # Long grant, 60 s per-read bound unchanged.
+        started = time.monotonic()
+        with self.assertRaisesRegex(ValueError, '^OR_STAGE_A_INITIAL_GUARD_READER$'):
+            h.run()
+        self.assertLess(time.monotonic() - started, 15)
+        self.assert_reader_gone(h)
+        self.assertEqual(len(h.lines('read')), 1)
+
+    def test_request_write_time_is_inside_the_read_bound(self):
+        h = GuardHarness(self, mode='hang')
+        spawn = h.guard_popen
+
+        class SlowFlush:
+            def __init__(self, stream):
+                self.stream = stream
+
+            def write(self, data):
+                return self.stream.write(data)
+
+            def flush(self):
+                time.sleep(4)
+                self.stream.flush()
+
+            def close(self):
+                self.stream.close()
+
+            @property
+            def closed(self):
+                return self.stream.closed
+
+        def slow_popen(argv, **options):
+            child = spawn(argv, **options)
+            child.stdin = SlowFlush(child.stdin)
+            return child
+        h.guard_popen = slow_popen
+        started = time.monotonic()
+        with mock.patch.object(h.module, 'INITIAL_GUARD_READ_SECONDS', 2.0):
+            with self.assertRaisesRegex(ValueError, '^OR_STAGE_A_INITIAL_GUARD_READER$'):
+                h.run()
+        self.assertLess(time.monotonic() - started, 5.5)  # 4 s flush + a fresh 2 s wait would be >= 6 s.
+        self.assert_reader_gone(h)
+
+    def test_unrequested_stale_or_non_object_replies_refuse(self):
+        for mode in ('double', 'wrong_number', 'null'):
+            with self.subTest(mode=mode):
+                h = GuardHarness(self, mode=mode)
+                with mock.patch.object(h.module, 'INITIAL_GUARD_READ_SECONDS', 10.0):
+                    with self.assertRaisesRegex(ValueError, '^OR_STAGE_A_INITIAL_GUARD_READER$'):
+                        h.run()
+                child = self.assert_reader_gone(h)
+                self.assertEqual({int(line[1]) for line in h.lines('read')}, {child.pid})
+                # double: read 1 takes the first of two replies; read 2 refuses (queued extra line before its
+                # request, or the stale echo after it). wrong_number and null refuse on read 1.
+                self.assertIn(len(h.lines('read')), (1, 2) if mode == 'double' else (1,))
+                self.assertEqual(h.profiles.call_count, 1 if mode == 'double' else 0)
+
+    def test_child_refuses_claim_bytes_other_than_the_pinned_digest_before_compiling(self):
+        module = load(PATH, 'compat_start_guard_child')
+        folder = Path(tempfile.mkdtemp(prefix='guard-child-')).resolve()
+        self.addCleanup(shutil.rmtree, folder, True)
+        claim, marker = folder / 'claim.py', folder / 'executed.marker'
+        claim.write_bytes(b'from pathlib import Path\n'
+                          b'Path(__file__).with_name("executed.marker").write_text("ran")\n'
+                          b'def discover(controller):\n    return {}\n'
+                          b'def resolve_pre_pointer_guards(context):\n    return {"read": True}\n'
+                          b'def canonical(value):\n    import json\n    return json.dumps(value).encode()\n')
+
+        def exchange(pinned, request=b'R 1\n'):
+            return subprocess.run([sys.executable, '-I', '-B', '-c', module._GUARD_CHILD_CODE, str(claim), 'ctl',
+                                   pinned], input=request, capture_output=True, timeout=60, cwd=str(folder)).stdout
+        fields = exchange('0' * 64).split(b' ')
+        self.assertEqual(fields[:4], [b'ERR', b'1', b'X', b'ClaimBytesChanged'])
+        self.assertFalse(marker.exists())  # The differing bytes never ran.
+        digest = hashlib.sha256(claim.read_bytes()).hexdigest()
+        self.assertEqual(exchange(digest, b'R\n'), b'')  # An unnumbered request gets no reply.
+        self.assertEqual(exchange(digest, b'R 7\n'), b'OK 7 ' + base64.b64encode(b'{"read": true}') + b'\n')
+        self.assertTrue(marker.exists())  # Control: the pinned bytes load and serve.
 
     def test_direct_check_without_a_bound_reader_refuses_a_module_owner(self):
         module = load(PATH, 'compat_start_unbound')

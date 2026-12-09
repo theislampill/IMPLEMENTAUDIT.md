@@ -354,7 +354,7 @@ def stage_a_source_path_v1(owner, profile, source_path, thread_id, *, require_ma
             # violation (WinError 32, observed on 0.175.0, operation dg18-stagea-diag-20261209-3). The file is
             # checked by metadata only; the chain is proven through its directory.
             owner.safe_chain(path.parent)
-            return path.lstat().st_size
+            return info.st_size  # The one validated lstat: never a second, unchecked lookup of the name.
         require(not require_materialized, 'OR_STAGE_A_SOURCE_NOT_MATERIALIZED')
         ancestor = path
         while not _os_path.lexists(ancestor):
@@ -449,7 +449,7 @@ _GUARD_REPLY_ERROR_TEXT = 2000
 _GUARD_POPEN, _GUARD_PIPE, _GUARD_DEVNULL = subprocess.Popen, subprocess.PIPE, subprocess.DEVNULL  # Import-bound.
 _GUARD_NO_WINDOW = getattr(subprocess, 'CREATE_NO_WINDOW', 0)
 _GUARD_CHILD_CODE = r'''
-import base64, importlib.util, sys
+import base64, hashlib, importlib.util, re, sys
 sys.dont_write_bytecode = True
 out, requests = sys.stdout.buffer, sys.stdin.buffer
 sys.stdout = sys.stderr  # Only reply() writes the protocol stream.
@@ -460,17 +460,23 @@ def reply(line):
     out.flush()
 
 
-def failure(exc):
+def failure(number, exc):
     rotation = any(kind.__name__ == 'RotationError' for kind in type(exc).__mro__)
     text = str(exc)[:2000].encode('utf-8', 'replace')
-    reply(b'ERR ' + (b'R ' if rotation else b'X ') + type(exc).__name__.encode('ascii', 'replace')[:100]
-          + b' ' + base64.b64encode(text))
+    reply(b'ERR ' + number + (b' R ' if rotation else b' X ')
+          + type(exc).__name__.encode('ascii', 'replace')[:100] + b' ' + base64.b64encode(text))
+
+
+class ClaimBytesChanged(Exception):
+    """Not a claim refusal: the bytes this process read are not the parent's pinned claim bytes."""
 
 
 try:
-    path, controller = sys.argv[1], sys.argv[2]
+    path, controller, pinned = sys.argv[1], sys.argv[2], sys.argv[3]
     with open(path, 'rb') as stream:
         raw = stream.read()
+    if hashlib.sha256(raw).hexdigest() != pinned:  # Checked before compile: other bytes never execute.
+        raise ClaimBytesChanged('claim bytes read differ from the pinned sha256')
     spec = importlib.util.spec_from_file_location('_stage_a_guard_reader_claim', path)
     claim = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = claim
@@ -478,15 +484,19 @@ try:
     context, setup = claim.discover(controller), None
 except Exception as exc:
     setup = exc
-while requests.readline() == b'R\n':
+while True:
+    request = re.fullmatch(rb'R ([1-9][0-9]{0,17})\n', requests.readline())
+    if request is None:
+        break
+    number = request.group(1)  # Echoed in the one reply to this request.
     if setup is not None:
-        failure(setup)
+        failure(number, setup)
         continue
     try:
         snapshot = claim.resolve_pre_pointer_guards(context)
-        reply(b'OK ' + base64.b64encode(claim.canonical(snapshot)))
+        reply(b'OK ' + number + b' ' + base64.b64encode(claim.canonical(snapshot)))
     except Exception as exc:
-        failure(exc)
+        failure(number, exc)
 '''
 _ACTIVE_GUARD_READER = contextvars.ContextVar('or_stage_a_initial_guard_reader', default=None)
 
@@ -504,16 +514,18 @@ def _guard_reader_bound(reader):
 class _InitialGuardReaderV1:
     """One lazily started, bounded claim-only guard-reader child for one launcher operation.
 
-    Started at the first read only, after the claim file it loads (the owner's own `__file__`) is held and equals
-    the grant's claim producer pin. One request line `R`, one reply line. Any timeout, EOF, malformed or oversize
-    reply, or exit kills it and refuses `OR_STAGE_A_INITIAL_GUARD_READER`; it is never restarted. close() (stdin
-    EOF, bounded wait, kill) is registered on the launcher's ExitStack BEFORE the spawn; the watchdog also kills it.
-    It is never the host process and never enters the custody record."""
+    Started at the first read only (never once its window has expired), after the claim file it loads (the owner's
+    own `__file__`) is held and equals the grant's claim producer pin; the child refuses bytes whose sha256 differs
+    from the held pin's. One numbered request line `R <n>`, one reply line echoing `<n>`. Any timeout, EOF,
+    malformed, stale, unrequested or oversize reply, or exit kills it and refuses `OR_STAGE_A_INITIAL_GUARD_READER`;
+    it is never restarted. close() (stdin EOF, bounded wait, kill, bounded drain join) is registered on the
+    launcher's ExitStack BEFORE the spawn; the watchdog also kills it. It is never the host process and never enters
+    the custody record. `deadline` is an outside owner's monotonic deadline, bounding reads from the first."""
 
-    def __init__(self, owner, context, grant, stack):
+    def __init__(self, owner, context, grant, stack, deadline=None):
         self.owner, self.context, self.grant, self.stack = owner, context, grant, stack
-        self.process, self.end, self.reads, self.failed = None, None, 0, False
-        self._lines, self._registered = queue.Queue(), False
+        self.process, self.end, self.reads, self.failed = None, deadline, 0, False
+        self._lines, self._registered, self._drain_thread = queue.Queue(), False, None
 
     def record(self):
         return {'spawned': self.process is not None, 'reads': self.reads}
@@ -537,7 +549,8 @@ class _InitialGuardReaderV1:
         claim = Path(self.owner.__file__).absolute()
         require(type(pin) is dict and type(pin.get('path')) is str and Path(pin['path']) == claim,
                 'OR_STAGE_A_DEPENDENCY_LOCATION')
-        _held_pin(self.owner, self.stack, pin, 512 * 1024)  # Held for the operation; exact pinned bytes.
+        _, raw = _held_pin(self.owner, self.stack, pin, 512 * 1024)  # Held for the operation; exact pinned bytes.
+        pinned = hashlib.sha256(raw).hexdigest()  # The child executes only bytes with this digest.
         isolate = getattr(self.owner, 'git_environment', None)
         require(callable(isolate), 'OR_STAGE_A_INITIAL_GUARD_READER')
         environment = {key: value for key, value in os.environ.items()
@@ -549,11 +562,12 @@ class _InitialGuardReaderV1:
             self.stack.callback(self.close)  # Before the spawn: every exit of the launcher reaches it.
             self._registered = True
         self.process = _GUARD_POPEN(
-            [sys.executable, '-I', '-B', '-c', _GUARD_CHILD_CODE, str(claim), self.context['controller']],
+            [sys.executable, '-I', '-B', '-c', _GUARD_CHILD_CODE, str(claim), self.context['controller'], pinned],
             cwd=str(self.context['repo']), env=environment, stdin=_GUARD_PIPE, stdout=_GUARD_PIPE,
             stderr=_GUARD_DEVNULL, creationflags=_GUARD_NO_WINDOW)
-        threading.Thread(target=self._drain, args=(self.process.stdout,), daemon=True,
-                         name='initial-guard-reader').start()
+        self._drain_thread = threading.Thread(target=self._drain, args=(self.process.stdout,), daemon=True,
+                                              name='initial-guard-reader')
+        self._drain_thread.start()
 
     def _drain(self, stream):
         try:
@@ -569,36 +583,45 @@ class _InitialGuardReaderV1:
         if self.failed:
             raise ValueError('OR_STAGE_A_INITIAL_GUARD_READER')
         require(owner is self.owner and context is self.context, 'OR_STAGE_A_INITIAL_GUARD_READER')
-        if self.process is None:
-            self._start()
+        # ONE absolute deadline per read, fixed before any spawn or write: an expired window spawns nothing, and the
+        # spawn, request write and flush are inside the bound, never added on top of it.
         bound = self._window()
+        deadline = time.monotonic() + bound
         if bound <= 0:
             self._refuse()
+        if self.process is None:
+            self._start()
+        if not self._lines.empty():
+            self._refuse()  # A line nobody requested is never taken as a later request's reply.
         self.reads += 1
+        number = b'%d' % self.reads  # Strictly increasing; the reply must echo it.
         try:
-            self.process.stdin.write(b'R\n')
+            self.process.stdin.write(b'R ' + number + b'\n')
             self.process.stdin.flush()
-            line = self._lines.get(timeout=bound)
+            line = self._lines.get(timeout=max(0.0, deadline - time.monotonic()))
         except (OSError, ValueError, queue.Empty):
             self._refuse()
         if not line.endswith(b'\n') or len(line) > INITIAL_GUARD_REPLY_BYTES:
             self._refuse()
         fields = line[:-1].split(b' ')
+        snapshot = failure = None
         try:
-            if fields[0] == b'OK' and len(fields) == 2:
-                snapshot = _strict_json(base64.b64decode(fields[1], validate=True), 'OR_STAGE_A_INITIAL_GUARD_READER')
-            elif (fields[0] == b'ERR' and len(fields) == 4 and fields[1] in (b'R', b'X')
-                  and re.fullmatch(b'[A-Za-z_][A-Za-z0-9_]{0,99}', fields[2])):
-                name, text = fields[2].decode('ascii'), base64.b64decode(fields[3], validate=True).decode('utf-8')
+            if fields[0] == b'OK' and len(fields) == 3 and fields[1] == number:
+                snapshot = _strict_json(base64.b64decode(fields[2], validate=True), 'OR_STAGE_A_INITIAL_GUARD_READER')
+                require(type(snapshot) is dict, 'OR_STAGE_A_INITIAL_GUARD_READER')
+            elif (fields[0] == b'ERR' and len(fields) == 5 and fields[1] == number and fields[2] in (b'R', b'X')
+                  and re.fullmatch(b'[A-Za-z_][A-Za-z0-9_]{0,99}', fields[3])):
+                name, text = fields[3].decode('ascii'), base64.b64decode(fields[4], validate=True).decode('utf-8')
                 require(len(text) <= _GUARD_REPLY_ERROR_TEXT, 'OR_STAGE_A_INITIAL_GUARD_READER')
-                snapshot = None
+                # Not a claim refusal (X): the reader itself is not trusted further.
+                require(fields[2] == b'R', 'OR_STAGE_A_INITIAL_GUARD_READER')
+                failure = name, text
             else:
                 raise ValueError('OR_STAGE_A_INITIAL_GUARD_READER')
         except (ValueError, UnicodeDecodeError):
             self._refuse()
-        if snapshot is None:
-            if fields[1] == b'X':  # Not a claim refusal: the reader itself is not trusted further.
-                self._refuse()
+        if failure is not None:
+            name, text = failure
             base = getattr(owner, 'RotationError', None)
             require(isinstance(base, type) and issubclass(base, Exception), 'OR_STAGE_A_INITIAL_GUARD_READER')
             kind = getattr(owner, name, None)
@@ -635,10 +658,17 @@ class _InitialGuardReaderV1:
                 pass
         finally:
             _kill_quietly(process)
-            try:
-                process.stdout.close()
-            except (OSError, ValueError):
-                pass
+            # A descendant may still hold the pipe's write end, leaving the drain blocked in readline() while it
+            # holds the reader lock: join it with a bound and close stdout only once it has finished, so this
+            # close never waits on that lock.
+            drain = self._drain_thread
+            if drain is not None:
+                drain.join(INITIAL_GUARD_RETIRE_SECONDS)
+            if drain is None or not drain.is_alive():
+                try:
+                    process.stdout.close()
+                except (OSError, ValueError):
+                    pass
 
 
 def _initial_guard_snapshot(owner, context):
@@ -936,8 +966,12 @@ def open_owned_or_stage_a_v1(owner, source, context, *, emit):
     with contextlib.ExitStack() as stack:
         grant_handle, raw = _held_pin(owner, stack, OR_STAGE_A_GRANT_PIN, 64 * 1024)
         grant = owner.decode_json(raw)
-        # The operation's one guard-reader child (initial schemas only; started lazily at the first read).
-        reader = _InitialGuardReaderV1(owner, context, grant, stack)
+        operation_deadline = getattr(source, 'operation_deadline_v1', None)
+        if type(operation_deadline) not in (int, float):  # Only a monotonic instant; other sources carry none.
+            operation_deadline = None
+        # The operation's one guard-reader child (initial schemas only; started lazily at the first read). The
+        # outside owner's deadline bounds it from the first read, before `end` exists.
+        reader = _InitialGuardReaderV1(owner, context, grant, stack, operation_deadline)
         with _guard_reader_bound(reader):
             _validate_scope(owner, context, grant)
         schema, successor = _schema(grant)
@@ -947,8 +981,7 @@ def open_owned_or_stage_a_v1(owner, source, context, *, emit):
         remaining = (grant['expires_at_ms'] - time.time_ns() // 1_000_000) / 1000
         require(remaining > 0, 'OR_STAGE_A_EXPIRED')
         end = time.monotonic() + min(remaining, grant['maximum_seconds'])
-        operation_deadline = getattr(source, 'operation_deadline_v1', None)
-        if type(operation_deadline) in (int, float):  # Only a monotonic instant; other sources carry none.
+        if operation_deadline is not None:
             end = min(end, operation_deadline)  # An outside owner's deadline (less its reserve) is never extended.
         reader.end = end
         binary = grant['binary']
@@ -1008,9 +1041,12 @@ def open_owned_or_stage_a_v1(owner, source, context, *, emit):
             try:
                 custody.request_stop_v1('GRANT_WATCHDOG')
             finally:
-                for process in (custody.process, *prechecks, reader.process):
-                    if process is not None and process.poll() is None:
-                        process.kill()
+                for process in (reader.process, custody.process, *prechecks):
+                    try:  # Each independently: a failure killing one never skips the others.
+                        if process is not None and process.poll() is None:
+                            process.kill()
+                    except Exception:
+                        pass
 
         watchdog = threading.Timer(max(0, end - time.monotonic()), expire)
         watchdog.daemon = True

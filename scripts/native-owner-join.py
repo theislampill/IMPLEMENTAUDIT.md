@@ -121,17 +121,20 @@ PROCEED_CLASS = "RESULT_PRESENT_RETIRED"
 UNKNOWN_EFFECTS_CLASS = "RESULT_UNKNOWN_EFFECTS_RETIRED"
 NOT_COMPLETED_CLASS = "RESULT_NOT_COMPLETED_RETIRED"
 # The driver's (scripts/native-health-entry.py) only successful-completion statuses: main() exits 0 on exactly
-# these (COMPLETED_ONE_BOUNDED_ENTRY for --scope full, STAGE_A_ONLY_COMPLETED for --scope stage-a-only). Every
+# these (COMPLETED_ONE_BOUNDED_ENTRY for --scope full, STAGE_A_ONLY_COMPLETED for --scope stage-a-only,
+# HEALTH_ONLY_COMPLETED for --scope health-only). Every
 # other status (REFUSED*, STOPPED*, COMPLETED_WITH_INCOMPLETE_RETIREMENT, COMPLETED_WITH_INCOMPLETE_JOURNAL,
 # STAGE_A_ONLY_* downgrades) is not.
 # The deterministic rotation caller (scripts/native-rotation-entry.py) completes only with CANONICAL_ROTATION_ROTATED
 # (exit 0). Its NOT_TRIGGERED / RECOVERED_PRIOR / VERIFIED_WINNER / REFUSED_* statuses are not completions here.
-SUCCESS_STATUSES = frozenset({"COMPLETED_ONE_BOUNDED_ENTRY", "STAGE_A_ONLY_COMPLETED", "CANONICAL_ROTATION_ROTATED"})
+SUCCESS_STATUSES = frozenset({"COMPLETED_ONE_BOUNDED_ENTRY", "STAGE_A_ONLY_COMPLETED", "HEALTH_ONLY_COMPLETED",
+                              "CANONICAL_ROTATION_ROTATED"})
 # Each success status belongs to one driver kind, and each kind to one owner operation kind: the rotation caller
 # runs only under the deterministic profile, the health driver only without a profile. A success status under the
 # other kind's owner record is IDENTITY_MISMATCH (the wrong kind of driver for this owner operation).
 SUCCESS_PROFILE = {"CANONICAL_ROTATION_ROTATED": DETERMINISTIC_PROFILE,
-                   "COMPLETED_ONE_BOUNDED_ENTRY": None, "STAGE_A_ONLY_COMPLETED": None}
+                   "COMPLETED_ONE_BOUNDED_ENTRY": None, "STAGE_A_ONLY_COMPLETED": None,
+                   "HEALTH_ONLY_COMPLETED": None}
 SHA256_HEX = re.compile(r"[0-9a-f]{64}\Z")
 
 

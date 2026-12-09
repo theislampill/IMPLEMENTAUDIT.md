@@ -1023,7 +1023,9 @@ def main(argv=None):
                 'required when no pointer exists: initial-v2 | named-initial-v2. initial-v2 needs only the '
                 'thread/start and thread/read wire shapes. named-initial-v2 additionally sends thread/name/set and '
                 'requires an empty {} reply, a thread/name/updated notification with exactly {threadId, threadName}, '
-                'and a thread/read readback of the name. The operation checks these wire requirements; '
+                'and a thread/read readback of the name. Rollout materialization after thread/name/set was '
+    'observed on a real host; materialization from a first turn alone remains a stub control '
+    'and is not yet observed on a real host. The operation checks these wire requirements; '
                 'a mismatch fails the run after the one-shot receipt is spent. It also writes the '
                 "durable thread name 'DG18 owned startup' into the operator profile's Codex state."))
             command.add_argument('--managed-schema', help=(

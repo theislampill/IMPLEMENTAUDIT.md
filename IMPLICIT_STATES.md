@@ -875,16 +875,28 @@ limit. It cannot determine why an author edited packaged text.
   (first `_check_initial`, i.e. `_validate_scope`; never for `.v3`, `named-v3`
   or `.v2`) CLAIM_PIN_HELD (owner `__file__` equals the grant's claim producer
   pin location; held with `PinnedFile`, exact bytes, for the operation) ->
-  SPAWNED (`[sys.executable, -I, -B, -c, CODE, <claim>, <controller>]`, cwd
+  SPAWNED (`[sys.executable, -I, -B, -c, CODE, <claim>, <controller>,
+  <sha256 of the held claim bytes>]`, cwd
   `context['repo']`, launcher minimal env updated with the claim's own
-  `git_environment()`, stdin/stdout pipes, stderr DEVNULL, no window; loads
-  the claim bytes under a private module name, `discover` once) -> READING (one
-  `R` line, one reply line `OK <base64 canonical snapshot>` or
-  `ERR R|X <type> <base64 message>`) -> CLOSED (stdin EOF, <= 2 s wait, kill)
-  or FAILED (killed; never restarted). Bounds: per read
-  `min(INITIAL_GUARD_READ_SECONDS = 60, grant expiry, operation end)`, reply
-  line <= 1 MiB, error text <= 2000 chars. Timeout, EOF, exit, malformed,
-  oversize, a non-claim child error, or a snapshot whose predecessor
+  `git_environment()`, stdin/stdout pipes, stderr DEVNULL, no window; the
+  child hashes the bytes it read and, if they differ from the argv digest,
+  never compiles them and answers every request with a non-claim `ERR X`;
+  otherwise loads them under a private module name, `discover` once) ->
+  READING (one numbered request `R <n>` with `n` strictly increasing, one
+  reply line echoing it: `OK <n> <base64 canonical snapshot>` or
+  `ERR <n> R|X <type> <base64 message>`) -> CLOSED (stdin EOF, <= 2 s wait,
+  kill, drain thread joined <= 2 s; stdout closed only if the drain has
+  finished, so a descendant holding the pipe cannot block close)
+  or FAILED (killed; never restarted). Bounds: ONE absolute monotonic
+  deadline per read, fixed before spawn and request write,
+  `min(INITIAL_GUARD_READ_SECONDS = 60, grant expiry, operation end)`; the
+  outside owner's `operation_deadline_v1` (int/float monotonic instant) is
+  the reader's end from construction, so the first read inside
+  `_validate_scope` is bounded by it; an already-expired window refuses
+  before any spawn. Reply line <= 1 MiB, error text <= 2000 chars. Timeout,
+  EOF, exit, malformed, oversize, a queued line before a request, an echo
+  other than `n`, an `OK` whose JSON is not an object, a non-claim child
+  error, or a snapshot whose predecessor
   controller/claim_id/run_root_identity differ from the parent context ->
   `OR_STAGE_A_INITIAL_GUARD_READER`. A child claim refusal (any class named
   `RotationError` in its MRO) is re-raised as the owner's class of that name
@@ -896,17 +908,28 @@ limit. It cannot determine why an author edited packaged text.
   Custody: `close` is registered on the launcher ExitStack before the spawn
   (every exit of `open_owned_or_stage_a_v1`: completion, refusal, exception,
   interrupt), and the grant watchdog `expire()` kills it with the host and
-  precheck; it never enters `OrStdioCustodyV1`. The child lives through the
+  precheck, each kill independently (a failure killing one never skips the
+  others); it never enters `OrStdioCustodyV1`. RESIDUAL (accepted, not
+  fixed): an asynchronous interrupt landing between OS process creation and
+  the assignment of `self.process` leaves the launcher no reference to that
+  child; only the outside owner's Job retires it. The child lives through the
   with-body and is retired at exit. Sidecar adds value-free
   `initial_guard_reader: {spawned, reads}`. Inside the launcher a reader is
   always bound; an unbound `_check_initial` reads in process only for a
   non-module owner (direct unit stubs) and refuses a module owner. Cost: a
   named-initial startup performs 12 guard reads (unnamed initial 10; the initialize/initialized handshake
   shares one check so no multi-second read separates the reply from the client's notification), each
-  ~6.8 s on the real subject (~88 s of the grant window). Verified offline
+  ~6.8 s on the real subject (~88 s of the grant window). Hardened after an
+  independent review (`../w/review1/REVIEW2.md`: findings 1, 3, 5, 6; finding
+  2's watchdog part (its interrupt gap is the RESIDUAL above); finding 7's
+  `OK null` part only (non-RotationError translation to `ERR X` unchanged);
+  finding 4: `stage_a_source_path_v1` returns the size from its one
+  validated `lstat`).
+  Verified offline
   only (`native_compatibility_start_test.InitialGuardReaderChild`, real child
-  subprocess over a constructed claim file); no real subject or Codex run has
-  exercised it. OPEN: any later in-process memory-budgeted step in the same
+  subprocess over a constructed claim file, and
+  `SourceMaterialization.test_materialized_size_comes_from_the_one_validated_lstat`);
+  no real subject or Codex run has exercised it. OPEN: any later in-process memory-budgeted step in the same
   driver (the full route's seal/rotation) meets the same exceeded process
   peak; not changed here.
 - The exclusive attempt marker precedes the pre-server requirements check and

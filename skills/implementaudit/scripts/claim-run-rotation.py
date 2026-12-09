@@ -798,8 +798,8 @@ _TYPED_ADMISSION_LIMITS = {
 }
 _TYPED_PROVISIONER_PATH = 'scripts/native-entry-provision.py'
 # Independent pre-start owner. It contains no static CLAIM/compiler identity.
-_TYPED_PROVISIONER_TEMPLATE_BYTES = 60764
-_TYPED_PROVISIONER_TEMPLATE_SHA256 = '1ac6ac7dea8249706efbc646ab879a5f1b1d86c28b32825367889ea46d27020f'
+_TYPED_PROVISIONER_TEMPLATE_BYTES = 60956
+_TYPED_PROVISIONER_TEMPLATE_SHA256 = '8aec8b9716607c0a35e713d12634260c5c5826019e6fe51be1d0c439bf75752a'
 
 
 def _typed_blob_oid(raw):
@@ -2306,7 +2306,7 @@ def _native_predecessor_scope_v1(read, retained):
 # repo/issuer/episode literal. Only the governed private pin expression may vary
 # from this source-owner template. Actual episode/grant data comes AFTER OPEN.
 _NATIVE_SOURCE_OWNER_TEMPLATE_SHA256 = '8d6e51fcd82ab3d236c5b6707129228a73483fcb7700825c42b0fb797cef9ebf'
-_NATIVE_WINDOW_TEMPLATE_SHA256 = 'a0ee1dd00dc45ffc275105cccdbbbae7f6dab06f2dc6b48af9697eaf9d2b93fd'
+_NATIVE_WINDOW_TEMPLATE_SHA256 = 'b94a5a1e443beb2492aaa061aa1be50f3e541634312b7a8ebdfe8ede1e6aac23'
 _NATIVE_OR_SOURCE_OWNER_TEMPLATE_SHA256 = '3d10e2cdedb66427b7dc20ac159aa493ac288f584499000515ef54adb2c3a6cd'
 _NATIVE_SOURCE_OWNER_TEMPLATE_SHA256S = {_NATIVE_SOURCE_OWNER_TEMPLATE_SHA256, '5e10f2e36842c7f5dcfe5a131da43c502e9f36b0d1d727ca9bdb4412bde4c523'}
 _NATIVE_PRIVATE_PROFILE_V1 = None

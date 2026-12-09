@@ -4854,9 +4854,9 @@ class HealthOnlyRunControls(unittest.TestCase):
         self.assertIn('HEALTH_TURN_WITNESSED', kinds)
         self.assertFalse(value['secret_in_journal'] or value['secret_in_facts'])
         self._assert_observed(final['retirement'])
-        # The join's SUCCESS_STATUSES do not include HEALTH_ONLY_COMPLETED (not adopted there): a clean health-only
-        # run is never read as a proceed-without-reconciliation result, in particular not as a full completion.
-        self._assert_joined(value, forced=False, result='RESULT_NOT_COMPLETED_RETIRED')
+        # The join recognizes HEALTH_ONLY_COMPLETED for the unprofiled health driver. A clean retired
+        # health witness proceeds without reconciliation; the full route remains unexercised as asserted above.
+        self._assert_joined(value, forced=False, result='RESULT_PRESENT_RETIRED')
 
     def test_health_lazy_rollout_is_admitted_then_materialized_by_the_turn(self):
         value = self._run('health_lazy')
@@ -4872,7 +4872,7 @@ class HealthOnlyRunControls(unittest.TestCase):
         self.assertGreater(value['rollout_bytes'], 0)
         self.assertEqual((value['prechecks'], value['launches'], value['turn_start_count']), (1, 1, 1))
         self._assert_observed(final['retirement'])
-        self._assert_joined(value, forced=False, result='RESULT_NOT_COMPLETED_RETIRED')
+        self._assert_joined(value, forced=False, result='RESULT_PRESENT_RETIRED')
 
     def test_health_rollout_never_materialized_is_a_failed_witness_without_retry(self):
         value = self._run('health_never')

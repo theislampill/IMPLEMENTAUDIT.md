@@ -1006,7 +1006,8 @@ KNOWN_METHODS = frozenset({
     'turn/started', 'turn/completed', 'item/started', 'item/completed', 'item/agentMessage/delta',
     'rawResponseItem/completed', 'item/commandExecution/outputDelta', 'item/reasoning/textDelta',
     'item/reasoning/summaryTextDelta', 'item/reasoning/summaryPartAdded', 'rawResponse/completed',
-    'thread/tokenUsage/updated', 'turn/moderationMetadata'})
+    'thread/tokenUsage/updated', 'turn/moderationMetadata',
+    'thread/readState/changed'})  # 0.175.0 thread-level notification before the terminal turn frames.
 KNOWN_KEYS = frozenset({
     # JSON-RPC envelope.
     'method', 'params', 'id', 'result', 'error', 'emittedAtMs',
@@ -1015,7 +1016,7 @@ KNOWN_KEYS = frozenset({
     'credits', 'individualLimit', 'limitId', 'limitName', 'primary', 'secondary', 'rateLimitReachedType',
     'spendControlReached', 'thread', 'threadId', 'threadName', 'name', 'failureReason', 'turn', 'turnId',
     'item', 'itemId', 'startedAtMs', 'completedAtMs', 'delta', 'responseId', 'usage', 'tokenUsage', 'metadata',
-    'items',
+    'items', 'contentTokenCount', 'readState',
     # Nested status/item/turn shapes the strict ledger checks (prospective owner:1406-1460).
     'type', 'activeFlags', 'itemsView', 'startedAt', 'completedAt', 'durationMs', 'role', 'content', 'phase',
     'internal_chat_message_metadata_passthrough', 'contentIndex', 'summaryIndex', 'usageMetadata',

@@ -11,6 +11,7 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 _managed_named_fixture = run_path(str(Path(__file__).with_name('managed_named_source_fixture.py')))
+_realhost_0175_fixture = run_path(str(Path(__file__).with_name('realhost_0175_source_fixture.py')))
 
 
 def load(name, path):
@@ -61,12 +62,18 @@ class SourceAdmissionCases(unittest.TestCase):
         assert (len(cls.pre_compatibility_compiler), hashlib.sha256(cls.pre_compatibility_compiler).hexdigest()) == (262316, '3ade38885a7592a32a494f7a6a85c965e00eb170b485fff48ed987df45cbb7d9')
         cls.pre_managed_named_compiler = (ROOT / 'test-support/r5-dg18-managed-named-source-history/77dd1286/skills/implementaudit/scripts/compile-work-graph.py').read_bytes()
         assert (len(cls.pre_managed_named_compiler), hashlib.sha256(cls.pre_managed_named_compiler).hexdigest()) == (262495, 'e6571fee9d11b39930ebdab9dd2e39ee639852cc6c5c541f1b4295d2984d9b05')
-        assert (len(cls.current_compiler), hashlib.sha256(cls.current_compiler).hexdigest()) == (262655, '5ed3c08caf345bdc71d78bb6cdd9d538b8632ce877d993f659d17070aa4498ca')
+        cls.pre_realhost_0175_compiler = (ROOT / 'test-support/r5-dg18-realhost-0175-source-history/1d0c448d/skills/implementaudit/scripts/compile-work-graph.py').read_bytes()
+        assert (len(cls.pre_realhost_0175_compiler), hashlib.sha256(cls.pre_realhost_0175_compiler).hexdigest()) == (262655, '5ed3c08caf345bdc71d78bb6cdd9d538b8632ce877d993f659d17070aa4498ca')
+        assert (len(cls.current_compiler), hashlib.sha256(cls.current_compiler).hexdigest()) == (262815, '99be7be3d8bf116817401ae8feb7dc4837a7d51e054179a6fcd41aa9a1bcaa68')
+        retained1d0 = _realhost_0175_fixture['prime'](ROOT)
+        cls.pre_realhost_0175_reader = retained1d0['scripts/native-join-completion.py'][0]
+        cls.pre_realhost_0175_peer = retained1d0['source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py'][0]
+        assert (len(cls.pre_realhost_0175_reader), hashlib.sha256(cls.pre_realhost_0175_reader).hexdigest()) == (25579, '78a961dc4301ebc08a8e1b883444b80a44ae13347b505bf1b8307939fda4b581')
         retained77 = _managed_named_fixture['prime'](ROOT)
         cls.pre_managed_named_reader = retained77['scripts/native-join-completion.py'][0]
         cls.pre_managed_named_peer = retained77['source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py'][0]
         assert (len(cls.pre_managed_named_reader), hashlib.sha256(cls.pre_managed_named_reader).hexdigest()) == (25579, '43e772243b6106d363245786cd96d671e15e6d02e38ecb23e489351f5ec78866')
-        assert (len(cls.current_reader), hashlib.sha256(cls.current_reader).hexdigest()) == (25579, '78a961dc4301ebc08a8e1b883444b80a44ae13347b505bf1b8307939fda4b581')
+        assert (len(cls.current_reader), hashlib.sha256(cls.current_reader).hexdigest()) == (25579, 'ceab5b7ce350c5121c442187162fc618c7f768679aa0105defd9015783858ce1')
         cls.pre_compatibility_reader = subprocess.check_output(
             ['git', '-C', str(ROOT), 'show', '97c075fac3f28d7056f851ce01fb611369a1f84f' + ':' + cls.reader_path])
         assert hashlib.sha256(cls.pre_compatibility_reader).hexdigest() == 'd206d0170f7d83f464ec1a61f7749e54d329776c277ef30acae58ccdb209f23a'
@@ -150,6 +157,21 @@ class SourceAdmissionCases(unittest.TestCase):
             self.attempt(self.current_compiler, self.pre_managed_named_reader)
         self.assertEqual(self.reached, [])
 
+    def test_pre_realhost_0175_reader_and_compiler_keep_their_exact_subject(self):
+        with self.assertRaises(self.AcquisitionReached):
+            self.attempt(self.pre_realhost_0175_compiler, self.pre_realhost_0175_reader)
+        self.assertEqual(self.reached, [str(self.compiler)])
+        self.reached.clear()
+        with self.assertRaisesRegex(ValueError, 'unqualified native compiler'):
+            self.attempt(self.pre_realhost_0175_compiler)
+        with self.assertRaisesRegex(ValueError, 'unqualified native compiler'):
+            self.attempt(self.current_compiler, self.pre_realhost_0175_reader)
+        with self.assertRaisesRegex(ValueError, 'unqualified native compiler'):
+            self.attempt(self.pre_realhost_0175_peer, self.pre_realhost_0175_reader)
+        with self.assertRaisesRegex(ValueError, 'unqualified native compiler'):
+            self.attempt((ROOT / 'source-peers/route-graph' / self.compiler_path).read_bytes())
+        self.assertEqual(self.reached, [])
+
     def test_current_compiler_reaches_acquisition_without_dispatch(self):
         # Catches a stale current-reader compiler pin before any native operation.
         with self.assertRaises(self.AcquisitionReached):
@@ -218,10 +240,17 @@ class SourceAdmissionCases(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, '^unqualified native compiler$'):
             self.attempt(peer)
         self.assertEqual(self.reached, [])
+        # Preserve the V46 peer/refusal against its exact 1d0 reader.
+        peer = self.pre_realhost_0175_peer
+        self.assertEqual((len(peer), hashlib.sha256(peer).hexdigest()),
+                         (262655, '4a233223cbc0fdddd590205eb77208e8d791a998fb3e09cc4b62acc01bd3fa16'))
+        with self.assertRaisesRegex(ValueError, '^unqualified native compiler$'):
+            self.attempt(peer, self.pre_realhost_0175_reader)
+        self.assertEqual(self.reached, [])
         # The actual current peer cannot acquire either canonical core role.
         peer = (ROOT / 'source-peers/route-graph' / self.compiler_path).read_bytes()
         self.assertEqual((len(peer), hashlib.sha256(peer).hexdigest()),
-                         (262655, '4a233223cbc0fdddd590205eb77208e8d791a998fb3e09cc4b62acc01bd3fa16'))
+                         (262815, '5727fb1474694157bb7a3a420e773995408dd61961e6ff8ab0edbb7129d662a7'))
         with self.assertRaisesRegex(ValueError, '^unqualified native compiler$'):
             self.attempt(peer)
         self.assertEqual(self.reached, [])

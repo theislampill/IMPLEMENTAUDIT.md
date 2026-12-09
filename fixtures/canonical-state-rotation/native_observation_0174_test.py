@@ -383,6 +383,642 @@ class ProfileMechanics(unittest.TestCase):
                 else:del msg['params']['turn']['rootTurnId']
                 with self.assertRaises(OWNER.QuiescenceRefusal):current.native_observation_record_v1(msg)
 
+# These 0.175 controls use FABLE Updates53/55 and the posted d24 sanitized shapes.
+# Neither d6/d7 journals nor the d24 depth-limited shapes retain full nested raw bodies.
+# A passing control is no claim of verbatim native replay or actual host qualification.
+def current_runtime_profile():
+    artifact = {'release': '0.175.0', 'platform': 'windows-x86_64',
+                'bytes': 1, 'sha256': 'f' * 64}
+    receipt_pin = {'path': str((ROOT / 'CONSTRUCTED-NO-INSTALLATION-RECEIPT').resolve()),
+                   'bytes': 1, 'sha256': 'e' * 64}
+    record = OWNER.owned_stdio_runtime_selection_v2(artifact, receipt_pin)
+    return OWNER.require_owned_stdio_release_v1(artifact, record, purpose='health')['observation_profile']
+
+
+def current_runtime_ledger(*, stage='active', on_create=None, ledger_type=None, selected_thread_id=None):
+    ledger_type = ledger_type or OWNER.OwnedStdioQuiescenceV1
+    ledger = ledger_type(queue.Queue(), observation_profile=current_runtime_profile(), selected_thread_id=selected_thread_id)
+    if on_create is not None:
+        on_create(ledger)
+    ledger.before_send({'id': 1, 'method': 'initialize',
+                        'params': {'capabilities': {'experimentalApi': True}}})
+    if stage == 'initializing':
+        return ledger
+    ledger.after_record({'id': 1, 'result': {}})
+    if stage == 'before-initialized':
+        return ledger
+    ledger.before_send({'method': 'initialized'})
+    if stage == 'initialized':
+        return ledger
+    cwd = str(ROOT.resolve())
+    ledger.before_send({'id': 2, 'method': 'config/read', 'params': {'cwd': cwd, 'includeLayers': True}})
+    if stage == 'config-pending':
+        return ledger
+    ledger.after_record({'id': 2, 'result': {'config': {
+        'features': {'hooks': False, 'plugins': False, 'apps': False}, 'notify': [], 'mcp_servers': {}},
+        'origins': {}, 'layers': []}})
+    if stage == 'configured':
+        return ledger
+    ledger.before_send({'id': 3, 'method': 'thread/start', 'params': {'cwd': cwd}})
+    if stage == 'thread-pending':
+        return ledger
+    ledger.after_record({'id': 3, 'result': {'thread': {'id': THREAD}}})
+    if stage == 'thread':
+        return ledger
+    ledger.before_send({'id': 4, 'method': 'turn/start', 'params': {'threadId': THREAD}})
+    if stage == 'turn-pending':
+        return ledger
+    ledger.after_record({'id': 4, 'result': {'turn': turn()}})
+    return ledger
+
+
+def routing_ready():
+    return notification('account/updated', authMode='chatgpt', planType='pro', reason='workspaceRoutingReady')
+
+
+def health_observed_ledger(ledger):
+    # Only loop transport/bookkeeping are represented here. Ledger, observer and
+    # witness are the real owners, and no native process or model is invoked.
+    loop = types.SimpleNamespace(ledger=ledger, source_owner=OWNER, _ordinal=0,
+                                 _state_lock=ledger._lock, _actual_read=None, _raw_epoch=0)
+    observer = HEALTH.HealthOnlyObserverV1()
+    observer.install(types.SimpleNamespace(loop=loop))
+    return loop, observer
+
+
+def health_observe(loop, message):
+    loop._ordinal += 1
+    loop._raw_epoch += 1
+    loop.ledger.after_record(message)
+
+def described_tool_declaration():
+    """Constructed descriptor data matching FABLE53 names, not captured raw payload."""
+    def function(name):
+        return {'type': 'function', 'name': name, 'description': 'Constructed inert declaration.',
+                'parameters': {'type': 'object', 'properties': {}, 'additionalProperties': False}, 'strict': False}
+    return {'type': 'additional_tools', 'id': 'at_constructed_current', 'role': 'developer', 'tools': [
+        {'type': 'namespace', 'name': 'functions', 'tools': [
+            {'type': 'custom', 'name': 'exec', 'description': 'Constructed inert custom grammar.',
+             'format': {'type': 'grammar', 'syntax': 'lark', 'definition': 'start: "constructed"'}},
+            *[function(name) for name in ('wait', 'request_user_input', 'request_user_input_async',
+                                         'send_message_to_user_async')]]},
+        {'type': 'namespace', 'name': 'clock', 'tools': [function('sleep')]},
+        {'type': 'namespace', 'name': 'collaboration', 'tools': [function(name) for name in (
+            'followup_task', 'interrupt_agent', 'list_agents', 'send_message', 'spawn_agent', 'wait_agent')]},
+    ]}
+
+
+def described_message_metadata():
+    """Key names are posted; these positive values are constructed inert data."""
+    return {'turn_id': TURN, 'create_time': 1796834256.0,
+            'content_item_kinds': ['text'], 'content_item_metadata': [{}]}
+
+
+def current_raw_message(metadata):
+    return event('rawResponseItem/completed', item={'type': 'message', 'id': 'msg_constructed_current',
+        'role': 'assistant', 'content': [{'type': 'output_text', 'text': 'OK'}], 'phase': 'final_answer',
+        'internal_chat_message_metadata_passthrough': metadata})
+
+
+def current_read_state(*, identity=TURN, revision='constructed-current-revision'):
+    return notification('thread/readState/changed', threadId=THREAD,
+                        readState={'firstUnread': {'type': 'turn', 'turnId': identity}, 'revision': revision})
+
+
+def posted_0175_health_sequence():
+    """Construct actual event/key/type shapes from d24; values remain synthetic.
+
+    The received source is the sanitized TURN-GRAMMAR-0.175.0.json, SHA256
+    418fbe7eb6837eab4f4cf5e9509abe0bb176cf69dbe96fafe0d63ef4684785f5.
+    Nested list contents and non-enum strings were not retained by that trace.
+    """
+    sequence = [routing_ready(), event('rawResponseItem/completed', item=described_tool_declaration())]
+    for index, (role, count) in enumerate((('developer', 1), ('developer', 2), ('developer', 1),
+                                         ('developer', 1), ('user', 1), ('user', 1))):
+        metadata = described_message_metadata()
+        metadata['content_item_kinds'] = ['text'] * count
+        metadata['content_item_metadata'] = [{} for _ in range(count)]
+        sequence.append(event('rawResponseItem/completed', item={
+            'type': 'message', 'id': 'msg_context_' + str(index), 'role': role,
+            'content': [{'type': 'input_text', 'text': 'Constructed context'} for _ in range(count)],
+            'internal_chat_message_metadata_passthrough': metadata}))
+    user = {'clientId': None, 'startedAtMs': 1000, 'completedAtMs': None,
+            'content': [{'type': 'text', 'text': 'Health check', 'text_elements': []}]}
+    sequence.append(item_event('userMessage', identity='user_current', **user))
+    user['completedAtMs'] = 1001
+    sequence.append(item_event('userMessage', complete=True, identity='user_current', **user))
+    agent = {'startedAtMs': 1002, 'completedAtMs': None, 'text': '', 'phase': 'final_answer',
+             'delivery': None, 'memoryCitation': None, 'moderation': None, 'questions': None}
+    sequence.append(item_event('agentMessage', identity='agent_current', **agent))
+    sequence.append(event('item/agentMessage/delta', itemId='agent_current', delta='OK'))
+    sequence.append(event('turn/moderationMetadata', metadata={}))
+    agent.update(completedAtMs=1003, text='OK')
+    finished = item_event('agentMessage', complete=True, identity='agent_current', **agent)
+    finished['params']['contentTokenCount'] = 1
+    sequence.append(finished)
+    metadata = described_message_metadata(); del metadata['content_item_metadata']
+    sequence.append(event('rawResponseItem/completed', item={'type': 'message', 'id': 'msg_current_final',
+        'role': 'assistant', 'content': [{'type': 'output_text', 'text': 'OK', 'annotations': [], 'logprobs': []}],
+        'status': 'completed', 'phase': 'final_answer', 'internal_chat_message_metadata_passthrough': metadata}))
+    usage = exact()
+    usage['params']['usageMetadata'] = {'amount': None, 'metadata': {
+        'attribution': {'items': {}}, 'input_tokens': 26683,
+        'input_tokens_details': {'cache_write_tokens': 0, 'cache_write_tokens_details': {}, 'cached_tokens': 0},
+        'output_tokens': 5, 'output_tokens_details': {'reasoning_tokens': 0}, 'total_tokens': 26688}}
+    sequence.extend([usage, reported_window(), current_read_state(),
+                     notification('thread/status/changed', threadId=THREAD, status={'type': 'idle'})])
+    done = terminal()
+    done['params']['turn']['items'] = [dict(type='agentMessage', id='agent_current', **agent)]
+    sequence.append(done)
+    return sequence
+
+
+
+class CurrentRuntimeRealHostControls(unittest.TestCase):
+    def test_current_compatibility_selects_actual_0174_record_validator(self):
+        profile = current_runtime_profile()
+        self.assertIs(type(profile), dict)
+        self.assertEqual(profile['grammar_id'], OWNER.OWNED_STDIO_OBSERVATION_0174)
+        self.assertEqual(current_runtime_ledger()._observation_grammar, OWNER.OWNED_STDIO_OBSERVATION_0174)
+
+    def test_delayed_initial_account_routing_is_once_only_and_does_not_mutate_record(self):
+        for stage in ('initialized', 'config-pending', 'configured', 'thread-pending', 'thread', 'turn-pending', 'active'):
+            with self.subTest(stage=stage):
+                ledger = current_runtime_ledger(stage=stage)
+                message = routing_ready(); before = copy.deepcopy(message)
+                ledger.after_record(message)
+                self.assertTrue(ledger._initial_routing_seen)
+                self.assertIsNone(ledger._failure)
+                self.assertFalse(ledger._lifecycle)
+                self.assertEqual(message, before)
+                with self.assertRaises(OWNER.QuiescenceRefusal):
+                    ledger.after_record(message)
+
+    def test_account_update_requires_initial_phase_exact_reason_and_shape(self):
+        for stage in ('initializing', 'before-initialized'):
+            with self.subTest(stage=stage), self.assertRaises(OWNER.QuiescenceRefusal):
+                current_runtime_ledger(stage=stage).after_record(routing_ready())
+        for fields in ({'authMode': 'apiKey'}, {'reason': 'accountChanged'}, {'reason': None},
+                       {'planType': ''}, {'planType': True}, {'planType': 'PRO'},
+                       {'planType': 'p' * 65}, {'unknown': None}):
+            with self.subTest(fields=fields):
+                message = routing_ready(); message['params'].update(fields)
+                with self.assertRaises(OWNER.QuiescenceRefusal):
+                    current_runtime_ledger(stage='initialized').after_record(message)
+        for field in ('authMode', 'planType', 'reason'):
+            with self.subTest(missing=field):
+                message = routing_ready(); del message['params'][field]
+                with self.assertRaises(OWNER.QuiescenceRefusal):
+                    current_runtime_ledger(stage='initialized').after_record(message)
+        for scope in ('selected-resume', 'lifecycle', 'subclass'):
+            with self.subTest(scope=scope):
+                class Derived(OWNER.OwnedStdioQuiescenceV1):
+                    pass
+                ledger = current_runtime_ledger(stage='initialized',
+                    selected_thread_id=THREAD if scope == 'selected-resume' else None,
+                    ledger_type=Derived if scope == 'subclass' else None)
+                if scope == 'lifecycle':
+                    ledger._lifecycle = True
+                with self.assertRaises(OWNER.QuiescenceRefusal):
+                    ledger.after_record(routing_ready())
+        for phase in ('live-item', 'terminal', 'closed-read'):
+            with self.subTest(phase=phase):
+                ledger = current_runtime_ledger()
+                if phase == 'live-item':
+                    ledger.after_record(item_event('reasoning', identity='routing-live-item'))
+                else:
+                    ledger.after_record(terminal())
+                    if phase == 'closed-read':
+                        ledger.before_send({'id': 5, 'method': 'thread/read', 'params': {'threadId': THREAD}})
+                        ledger.after_record({'id': 5, 'result': {'thread': {'id': THREAD}}})
+                ledger.after_record(routing_ready())
+                self.assertIsNone(ledger._failure)
+
+    def test_raw_actual_calls_and_outputs_remain_denied_and_independently_counted(self):
+        calls = [
+            {'type': 'function_call', 'id': 'fc_constructed', 'call_id': 'call_constructed',
+             'name': 'functions.wait', 'arguments': '{}'},
+            {'type': 'function_call_output', 'id': 'fo_constructed', 'call_id': 'call_constructed', 'output': 'done'},
+            {'type': 'custom_tool_call', 'id': 'cc_constructed', 'call_id': 'call_constructed',
+             'name': 'functions.exec', 'input': 'text("constructed")'},
+            {'type': 'custom_tool_call_output', 'id': 'co_constructed', 'call_id': 'call_constructed', 'output': 'done'},
+        ]
+        for item in calls:
+            with self.subTest(kind=item['type']):
+                loop, observer = health_observed_ledger(current_runtime_ledger())
+                message = event('rawResponseItem/completed', item=item)
+                with self.assertRaises(OWNER.QuiescenceRefusal):
+                    health_observe(loop, message)
+                self.assertEqual(observer.tool_calls_observed, 1)
+                self.assertEqual(observer.first_owner_refusal['stage'], 'record')
+                self.assertFalse(loop.ledger._lifecycle)
+                self.assertFalse(loop.ledger._children)
+                with self.assertRaisesRegex(HEALTH.EntryStop, 'TOOL_OR_APPROVAL_FRAME_OBSERVED'):
+                    HEALTH.health_turn_witness_v1(NATIVE, observer, loop, thread_id=THREAD,
+                                                  turn_id=TURN, source_path='/constructed/rollout.jsonl')
+
+    def test_typed_calls_and_server_requests_remain_fail_closed(self):
+        for kind in ('commandExecution', 'dynamicToolCall', 'collabAgentToolCall', 'mcpToolCall'):
+            with self.subTest(kind=kind):
+                loop, observer = health_observed_ledger(current_runtime_ledger())
+                with self.assertRaises(OWNER.QuiescenceRefusal):
+                    health_observe(loop, item_event(kind))
+                self.assertEqual(observer.tool_calls_observed, 1)
+                self.assertFalse(loop.ledger._lifecycle)
+        loop, observer = health_observed_ledger(current_runtime_ledger())
+        with self.assertRaises(OWNER.QuiescenceRefusal):
+            health_observe(loop, {'id': 'approval', 'method': 'item/commandExecution/requestApproval',
+                                 'params': {'threadId': THREAD, 'turnId': TURN}})
+        self.assertEqual(observer.server_requests_observed, 1)
+        with self.assertRaisesRegex(HEALTH.EntryStop, 'TOOL_OR_APPROVAL_FRAME_OBSERVED'):
+            HEALTH.health_turn_witness_v1(NATIVE, observer, loop, thread_id=THREAD,
+                                          turn_id=TURN, source_path='/constructed/rollout.jsonl')
+
+    def completed_health(self, *, declaration=None, metadata=None, closing=True, sequence=None):
+        observed = []
+        ledger = current_runtime_ledger(stage='thread', on_create=lambda q: observed.append(health_observed_ledger(q)))
+        loop, observer = observed[0]
+        loop._ordinal = ledger._revision
+        loop._raw_epoch = ledger._revision
+        ledger.before_send({'id': 4, 'method': 'turn/start', 'params': {'threadId': THREAD}})
+        health_observe(loop, {'id': 4, 'result': {'turn': turn()}})
+        health_observe(loop, notification('turn/started', threadId=THREAD, turn=turn()))
+        sequence = copy.deepcopy(frames()[3:] if sequence is None else sequence)
+        if declaration is not None:
+            sequence.insert(0, event('rawResponseItem/completed', item=declaration))
+        if metadata is not None:
+            for message in sequence:
+                item = message['params'].get('item')
+                if type(item) is dict and item.get('type') == 'message':
+                    item['internal_chat_message_metadata_passthrough'] = copy.deepcopy(metadata)
+        retained = copy.deepcopy(sequence)
+        for message in sequence:
+            health_observe(loop, message)
+        self.assertEqual(sequence, retained)
+        source_path = str(ROOT / 'CONSTRUCTED-NO-NATIVE-ROLLOUT.jsonl')
+        if closing:
+            ledger.before_send({'id': 5, 'method': 'thread/read', 'params': {'threadId': THREAD}})
+            message = {'id': 5, 'result': {'thread': {'id': THREAD, 'path': source_path}}}
+            health_observe(loop, message)
+            loop._actual_read = (message['result'], sha(HEALTH.canonical(message)), loop._ordinal, loop._raw_epoch)
+        return loop, observer, source_path
+
+    def witness(self, loop, observer, source_path):
+        return HEALTH.health_turn_witness_v1(NATIVE, observer, loop, thread_id=THREAD,
+                                             turn_id=TURN, source_path=source_path)
+
+    def final_entry(self, loop, observer, witness):
+        # Constructed custody/retirement facts; the final health classifier itself
+        # executes unchanged. This gives no process-retirement or native credit.
+        driver = object.__new__(HEALTH.NativeHealthEntryV1)
+        driver._observer = observer
+        driver.journal = types.SimpleNamespace(effects={
+            'STAGE_A_STARTUP': {'state': 'OBSERVED'}, HEALTH.HEALTH_TURN_EFFECT: {'state': 'OBSERVED'}}, write_failures=0)
+        driver._health = {'witness': witness}
+        driver._full_scope_steps_entered = []
+        driver._pre_close = {'connection_ended_before_close': False}
+        driver.scope = HEALTH.SCOPE_HEALTH_ONLY
+        driver._health_decision_sha256 = 'a' * 64
+        driver._window = driver._admission = None
+        loop._failure = ValueError('owned stdio interval closed')
+        return driver
+
+    def test_complete_current_health_path_rechecks_terminal_and_final_classifier(self):
+        loop, observer, source_path = self.completed_health()
+        witness = self.witness(loop, observer, source_path)
+        self.assertEqual(witness['response_id'], exact()['params']['responseId'])
+        self.assertEqual(witness['usage'], exact()['params']['usage'])
+        self.assertEqual(witness['ledger_health_handoff']['records'],
+                         ['rawResponse/completed', 'thread/tokenUsage/updated', 'turn/completed'])
+        self.assertEqual(observer.tool_calls_observed, 0)
+        self.assertEqual(observer.server_requests_observed, 0)
+        self.assertTrue(observer.summary()['complete'])
+        driver = self.final_entry(loop, observer, witness)
+        final = driver._health_only_final(HEALTH.HEALTH_ONLY_COMPLETED,
+                                         {'disposition': 'WORKER_EXIT_OBSERVED'}, False)
+        self.assertEqual(final['status'], HEALTH.HEALTH_ONLY_COMPLETED)
+        self.assertFalse(final['full_route_exercised'])
+        self.assertEqual(final['health_turn_classification'], 'HEALTH_TURN_WITNESSED')
+        self.assertEqual(final['rotation'], HEALTH.NOT_EXERCISED)
+        self.assertEqual(final['tool_calls_observed'], 0)
+
+    def test_current_health_witness_refuses_missing_or_changed_closing_read(self):
+        for changed in ('missing', 'path', 'thread', 'epoch'):
+            with self.subTest(changed=changed):
+                loop, observer, source_path = self.completed_health(closing=changed != 'missing')
+                if changed == 'path':
+                    loop._actual_read[0]['thread']['path'] += '.changed'
+                elif changed == 'thread':
+                    loop._actual_read[0]['thread']['id'] = 'foreign'
+                elif changed == 'epoch':
+                    loop._raw_epoch += 1
+                with self.assertRaises(HEALTH.EntryStop):
+                    self.witness(loop, observer, source_path)
+
+    def test_current_health_terminal_revalidation_and_post_witness_call_veto_remain_live(self):
+        for changed in ('foreign-root', 'unknown-field', 'compaction', 'call', 'approval'):
+            with self.subTest(changed=changed):
+                loop, observer, source_path = self.completed_health()
+                witness = self.witness(loop, observer, source_path)
+                if changed in ('foreign-root', 'unknown-field', 'compaction'):
+                    done = next(row['message'] for row in observer.witness_frames
+                                if row['message']['method'] == 'turn/completed')
+                    if changed == 'foreign-root':
+                        done['params']['turn']['rootTurnId'] = 'foreign'
+                    elif changed == 'unknown-field':
+                        done['params']['turn']['authority'] = True
+                    else:
+                        done['params']['turn']['items'].append({'id': 'late-compact', 'type': 'contextCompaction'})
+                    with self.assertRaisesRegex(HEALTH.EntryStop, 'LEDGER_HEALTH_HANDOFF_REFUSED'):
+                        self.witness(loop, observer, source_path)
+                else:
+                    driver = self.final_entry(loop, observer, witness)
+                    message = (event('rawResponseItem/completed', item={
+                        'type': 'function_call', 'id': 'fc_late', 'call_id': 'call_late',
+                        'name': 'functions.wait', 'arguments': '{}'}) if changed == 'call' else
+                        {'id': 'late-approval', 'method': 'item/commandExecution/requestApproval', 'params': {}})
+                    with self.assertRaises(OWNER.QuiescenceRefusal):
+                        health_observe(loop, message)
+                    final = driver._health_only_final(HEALTH.HEALTH_ONLY_COMPLETED,
+                                                     {'disposition': 'WORKER_EXIT_OBSERVED'}, False)
+                    self.assertEqual(final['status'], HEALTH.HEALTH_ONLY_WITNESS_FAILED)
+
+    def test_current_declaration_is_inert_and_does_not_grant_tool_or_lifecycle_authority(self):
+        variants = [described_tool_declaration(),
+                    {'type': 'additional_tools', 'id': 'x' * 128, 'role': 'developer', 'tools': [{'x': None}]},
+                    {'type': 'additional_tools', 'id': 'at_minimum', 'role': 'developer', 'tools': [{'x': None}]},
+                    {'type': 'additional_tools', 'id': 'at_max_entries', 'role': 'developer',
+                     'tools': [{'constructed': index} for index in range(64)]}]
+        # A schema example that resembles a call is still inert descriptor data;
+        # only an actual call record invokes the independent call refusal gates.
+        nested_call = described_tool_declaration()
+        nested_call['tools'][0]['example'] = {'type': 'function_call', 'name': 'functions.wait', 'arguments': '{}'}
+        variants.append(nested_call)
+        for item in variants:
+            with self.subTest(identity=item['id']):
+                loop, observer = health_observed_ledger(current_runtime_ledger())
+                message = event('rawResponseItem/completed', item=item); message['emittedAtMs'] = 1234
+                before = copy.deepcopy(message)
+                health_observe(loop, message)
+                self.assertEqual(message, before)
+                self.assertEqual(observer.tool_calls_observed, 0)
+                self.assertEqual(observer.server_requests_observed, 0)
+                self.assertIsNone(observer.first_owner_refusal)
+                self.assertFalse(loop.ledger._lifecycle)
+                self.assertFalse(loop.ledger._items)
+                self.assertFalse(loop.ledger._children)
+                with self.assertRaises(OWNER.QuiescenceRefusal):
+                    loop.ledger.acquire()  # Declaration cannot create a terminal or quiescence fence.
+
+    def test_current_declaration_exact_outer_shape_and_collection_bound(self):
+        for fields in ({'id': ''}, {'id': 'x' * 129}, {'id': None}, {'id': True}, {'id': []}, {'role': 'assistant'},
+                       {'role': 'user'}, {'role': None}, {'type': 'function_call'}, {'status': 'completed'},
+                       {'tools': None}, {'tools': {}}, {'tools': []}, {'tools': [None]}, {'tools': [[]]},
+                       {'tools': [{}]}, {'tools': [True]}, {'tools': [{'x': 1}] * 65}, {'call_id': 'call'}):
+            with self.subTest(fields=fields):
+                item = described_tool_declaration(); item.update(fields)
+                with self.assertRaises(OWNER.QuiescenceRefusal):
+                    current_runtime_ledger().after_record(event('rawResponseItem/completed', item=item))
+        for missing in ('type', 'id', 'role', 'tools'):
+            with self.subTest(missing=missing):
+                item = described_tool_declaration(); del item[missing]
+                with self.assertRaises(OWNER.QuiescenceRefusal):
+                    current_runtime_ledger().after_record(event('rawResponseItem/completed', item=item))
+
+    def test_current_declaration_bound_checks_and_strict_json_are_fail_closed(self):
+        deep = None
+        for _ in range(40):
+            deep = [deep]
+        cyclic = []; cyclic.append(cyclic)
+        for value in (float('nan'), float('inf'), b'not-json', (1, 2), {1: 'non-string-key'},
+                      deep, cyclic, [None] * 33000, 'x' * 262144):
+            with self.subTest(value_type=type(value).__name__, bound_size=len(value) if hasattr(value, '__len__') else None):
+                item = {'type': 'additional_tools', 'id': 'at_bad_bound', 'role': 'developer', 'tools': [{'data': value}]}
+                with self.assertRaises(OWNER.QuiescenceRefusal):
+                    current_runtime_ledger().after_record(event('rawResponseItem/completed', item=item))
+
+    def test_current_declaration_phase_scope_first_raw_and_once_per_turn(self):
+        for changed in ('no-thread', 'inactive', 'pending', 'item', 'lifecycle', 'first-raw', 'duplicate',
+                        'other-id-duplicate', 'foreign-thread', 'foreign-turn', 'subclass'):
+            with self.subTest(changed=changed):
+                ledger = current_runtime_ledger(stage={'no-thread': 'initialized', 'inactive': 'thread'}.get(changed, 'active'))
+                message = event('rawResponseItem/completed', item=described_tool_declaration())
+                if changed == 'pending':
+                    ledger.before_send({'id': 5, 'method': 'thread/read', 'params': {'threadId': THREAD}})
+                elif changed == 'item':
+                    ledger.after_record(item_event('reasoning', identity='active-reasoning'))
+                elif changed == 'lifecycle':
+                    ledger._lifecycle = True
+                elif changed == 'first-raw':
+                    ledger.after_record(current_raw_message({'turn_id': TURN}))
+                elif changed in ('duplicate', 'other-id-duplicate'):
+                    ledger.after_record(copy.deepcopy(message))
+                    if changed == 'other-id-duplicate':
+                        message['params']['item']['id'] += '_again'
+                elif changed == 'foreign-thread':
+                    message['params']['threadId'] = 'foreign'
+                elif changed == 'foreign-turn':
+                    message['params']['turnId'] = 'foreign'
+                elif changed == 'subclass':
+                    class Derived(OWNER.OwnedStdioQuiescenceV1):
+                        pass
+                    ledger = current_runtime_ledger(ledger_type=Derived)
+                with self.assertRaises(OWNER.QuiescenceRefusal):
+                    ledger.after_record(message)
+
+    def test_declaration_presence_never_permits_a_later_actual_call(self):
+        for kind in ('function_call', 'function_call_output', 'custom_tool_call', 'custom_tool_call_output'):
+            with self.subTest(kind=kind):
+                loop, observer = health_observed_ledger(current_runtime_ledger())
+                health_observe(loop, event('rawResponseItem/completed', item=described_tool_declaration()))
+                item = {'type': kind, 'id': 'call_after_declaration', 'call_id': 'actual_call',
+                        'name': 'functions.exec', 'arguments': '{}', 'input': 'constructed', 'output': 'constructed'}
+                with self.assertRaises(OWNER.QuiescenceRefusal):
+                    health_observe(loop, event('rawResponseItem/completed', item=item))
+                self.assertEqual(observer.tool_calls_observed, 1)
+                self.assertEqual(observer.first_owner_refusal['stage'], 'record')
+                with self.assertRaisesRegex(HEALTH.EntryStop, 'TOOL_OR_APPROVAL_FRAME_OBSERVED'):
+                    self.witness(loop, observer, '/constructed/source')
+
+    def test_current_metadata_is_bounded_inert_data_with_closed_names_and_turn_binding(self):
+        positives = [None, {}, {'turn_id': None}, {'turn_id': TURN}, described_message_metadata(),
+                     {'create_time': None, 'content_item_kinds': {'inert': 'not authority'},
+                      'content_item_metadata': {'type': 'function_call', 'authority': True}}]
+        for metadata in positives:
+            with self.subTest(metadata=metadata):
+                loop, observer = health_observed_ledger(current_runtime_ledger())
+                message = current_raw_message(metadata); before = copy.deepcopy(message)
+                health_observe(loop, message)
+                self.assertEqual(message, before)
+                self.assertEqual(observer.tool_calls_observed, 0)
+                self.assertIsNone(loop.ledger._failure)
+        negatives = [[], '', {'unknown': None}, {'turn_id': 'foreign'}, {'turn_id': True}, {'turn_id': []},
+                     {'turn_id': {}}, {'create_time': float('nan')}, {'content_item_metadata': 'x' * 262144}]
+        deep = None
+        for _ in range(40):
+            deep = [deep]
+        negatives.extend([{'content_item_metadata': deep}, {'content_item_kinds': [None] * 33000}])
+        for metadata in negatives:
+            with self.subTest(kind=type(metadata).__name__, keys=sorted(metadata) if type(metadata) is dict else None), \
+                 self.assertRaises(OWNER.QuiescenceRefusal):
+                current_runtime_ledger().after_record(current_raw_message(metadata))
+
+    def test_historical_0174_and_no_profile_keep_their_existing_raw_contracts(self):
+        for profile in (False, True):
+            with self.subTest(profile=profile), self.assertRaises(OWNER.QuiescenceRefusal):
+                initialized(profile=profile).after_record(event('rawResponseItem/completed', item=described_tool_declaration()))
+        with self.assertRaises(OWNER.QuiescenceRefusal):
+            initialized().after_record(current_raw_message(described_message_metadata()))
+        # The retained no-profile branch did not interpret this metadata. Preserve
+        # its exact prior result instead of silently importing current authority.
+        initialized(profile=False).after_record(current_raw_message(described_message_metadata()))
+        for profile in (None, OWNER.OWNED_STDIO_OBSERVATION_0174):
+            with self.subTest(account_profile=profile):
+                ledger = OWNER.OwnedStdioQuiescenceV1(queue.Queue(), observation_profile=profile)
+                ledger.before_send({'id': 1, 'method': 'initialize', 'params': {}})
+                ledger.after_record({'id': 1, 'result': {}}); ledger.before_send({'method': 'initialized'})
+                with self.assertRaises(OWNER.QuiescenceRefusal):
+                    ledger.after_record(routing_ready())
+
+    def test_declaration_and_extended_metadata_reach_completed_health_and_final_adjudication(self):
+        loop, observer, source_path = self.completed_health(declaration=described_tool_declaration(),
+                                                            metadata=described_message_metadata())
+        witness = self.witness(loop, observer, source_path)
+        self.assertEqual(witness['usage'], exact()['params']['usage'])
+        self.assertEqual(witness['model_context_window'], 475000)
+        self.assertEqual(observer.tool_calls_observed, 0)
+        self.assertEqual(observer.server_requests_observed, 0)
+        self.assertTrue(observer.summary()['complete'])
+        driver = self.final_entry(loop, observer, witness)
+        final = driver._health_only_final(HEALTH.HEALTH_ONLY_COMPLETED, {'disposition': 'WORKER_EXIT_OBSERVED'}, False)
+        self.assertEqual(final['status'], HEALTH.HEALTH_ONLY_COMPLETED)
+        self.assertEqual(final['health_turn']['attempts'], 1)
+        self.assertFalse(final['full_route_exercised'])
+        EVIDENCE.append({'scope': 'CONSTRUCTED_0175_CURRENT_DECLARATION_METADATA_HEALTH_WITNESS',
+                         'native_qualification': False, 'source_shape': 'FABLE53 description; nested values constructed',
+                         'tool_calls_observed': 0, 'server_requests_observed': 0,
+                         'witness': witness, 'final_status': final['status']})
+
+    def test_current_read_state_uses_exact_posted_shape_and_observes_active_or_last_turn(self):
+        for phase in ('active', 'terminal'):
+            with self.subTest(phase=phase):
+                ledger = current_runtime_ledger()
+                if phase == 'terminal':
+                    ledger.after_record(terminal())
+                loop, observer = health_observed_ledger(ledger)
+                message = current_read_state(); message['emittedAtMs'] = 2000
+                before = copy.deepcopy(message)
+                health_observe(loop, message)
+                self.assertEqual(message, before)
+                self.assertIsNone(ledger._failure)
+                self.assertEqual(observer.tool_calls_observed, 0)
+                self.assertFalse(ledger._lifecycle)
+                with self.assertRaises(OWNER.QuiescenceRefusal):
+                    ledger.acquire()
+
+    def test_current_read_state_closes_extra_fields_and_foreign_or_unknown_scope(self):
+        for changed in ('outer-extra', 'missing-state', 'state-null', 'state-extra', 'state-missing-first',
+                        'revision-missing', 'revision-empty', 'revision-int', 'revision-large', 'first-null',
+                        'first-extra', 'first-missing-type', 'first-missing-turn', 'first-other-type',
+                        'first-turn-bool', 'foreign-turn', 'foreign-thread', 'inactive', 'lifecycle', 'subclass'):
+            with self.subTest(changed=changed):
+                ledger = current_runtime_ledger(stage='thread' if changed == 'inactive' else 'active')
+                message = current_read_state(); p = message['params']; state = p['readState']
+                if changed == 'outer-extra': p['turnId'] = TURN
+                elif changed == 'missing-state': del p['readState']
+                elif changed == 'state-null': p['readState'] = None
+                elif changed == 'state-extra': state['authority'] = True
+                elif changed == 'state-missing-first': del state['firstUnread']
+                elif changed == 'revision-missing': del state['revision']
+                elif changed == 'revision-empty': state['revision'] = ''
+                elif changed == 'revision-int': state['revision'] = 1
+                elif changed == 'revision-large': state['revision'] = 'x' * 262144
+                elif changed == 'first-null': state['firstUnread'] = None
+                elif changed == 'first-extra': state['firstUnread']['authority'] = True
+                elif changed == 'first-missing-type': del state['firstUnread']['type']
+                elif changed == 'first-missing-turn': del state['firstUnread']['turnId']
+                elif changed == 'first-other-type': state['firstUnread']['type'] = 'item'
+                elif changed == 'first-turn-bool': state['firstUnread']['turnId'] = True
+                elif changed == 'foreign-turn': state['firstUnread']['turnId'] = 'foreign'
+                elif changed == 'foreign-thread': p['threadId'] = 'foreign'
+                elif changed == 'lifecycle': ledger._lifecycle = True
+                elif changed == 'subclass':
+                    class Derived(OWNER.OwnedStdioQuiescenceV1):
+                        pass
+                    ledger = current_runtime_ledger(ledger_type=Derived)
+                with self.assertRaises(OWNER.QuiescenceRefusal):
+                    ledger.after_record(message)
+        for profile in (False, True):
+            with self.subTest(historical_profile=profile), self.assertRaises(OWNER.QuiescenceRefusal):
+                initialized(profile=profile).after_record(current_read_state())
+
+    def test_current_read_state_invalidates_existing_fence_and_needs_new_closing_read(self):
+        ledger = current_runtime_ledger(); ledger.after_record(terminal())
+        ledger.before_send({'id': 5, 'method': 'thread/read', 'params': {'threadId': THREAD}})
+        ledger.after_record({'id': 5, 'result': {'thread': {'id': THREAD}}})
+        receipt = ledger.acquire(); receipt.verify()
+        ledger.after_record(current_read_state())
+        with self.assertRaises(OWNER.QuiescenceRefusal):
+            receipt.verify()
+        with self.assertRaises(OWNER.QuiescenceRefusal):
+            ledger.acquire()
+        # The valid inbox event is observable, not a permanent owner refusal.
+        self.assertIsNone(ledger._failure)
+        ledger.before_send({'id': 6, 'method': 'thread/read', 'params': {'threadId': THREAD}})
+        ledger.after_record({'id': 6, 'result': {'thread': {'id': THREAD}}})
+        ledger.acquire().verify()
+
+    def test_complete_d24_posted_shapes_reach_witness_and_health_final(self):
+        loop, observer, source_path = self.completed_health(sequence=posted_0175_health_sequence())
+        self.assertTrue(loop.ledger._initial_routing_seen)
+        witness = self.witness(loop, observer, source_path)
+        self.assertEqual(witness['usage'], exact()['params']['usage'])
+        self.assertEqual(observer.tool_calls_observed, 0)
+        self.assertEqual(observer.server_requests_observed, 0)
+        self.assertTrue(observer.summary()['complete'])
+        self.assertIsNone(observer.first_owner_refusal)
+        driver = self.final_entry(loop, observer, witness)
+        final = driver._health_only_final(HEALTH.HEALTH_ONLY_COMPLETED, {'disposition': 'WORKER_EXIT_OBSERVED'}, False)
+        self.assertEqual(final['status'], HEALTH.HEALTH_ONLY_COMPLETED)
+        self.assertFalse(final['full_route_exercised'])
+        EVIDENCE.append({'scope': 'CONSTRUCTED_D24_POSTED_SHAPES_CURRENT_HEALTH',
+                         'native_qualification': False, 'verbatim_payload_replay': False,
+                         'source_shape_sha256': '418fbe7eb6837eab4f4cf5e9509abe0bb176cf69dbe96fafe0d63ef4684785f5',
+                         'source_shapes': 'sanitized depth-limited trace; synthetic values',
+                         'tool_calls_observed': 0, 'server_requests_observed': 0,
+                         'witness': witness, 'final_status': final['status']})
+
+    def test_inert_json_exact_depth_node_and_utf8_byte_boundaries(self):
+        def nested(depth):
+            value = None
+            for _ in range(depth):
+                value = [value]
+            return value
+        for value in (nested(32), [None] * 32767, 'x' * 262142, '\u03bb' * 131071):
+            with self.subTest(accepted_type=type(value).__name__, size=len(value)):
+                current_runtime_ledger()._observation_inert_json_v2(value)
+        for value in (nested(33), [None] * 32768, 'x' * 262143, '\u03bb' * 131072, '\ud800'):
+            with self.subTest(refused_type=type(value).__name__, size=len(value)), \
+                 self.assertRaisesRegex(OWNER.QuiescenceRefusal, 'INERT_JSON_BOUND_OR_SHAPE'):
+                current_runtime_ledger()._observation_inert_json_v2(value)
+
+    def test_next_distinct_turn_has_its_own_first_declaration_gate(self):
+        ledger = current_runtime_ledger()
+        ledger.after_record(event('rawResponseItem/completed', item=described_tool_declaration()))
+        ledger.after_record(terminal())
+        second = 'constructed-current-next-turn'
+        ledger.before_send({'id': 5, 'method': 'turn/start', 'params': {'threadId': THREAD}})
+        ledger.after_record({'id': 5, 'result': {'turn': dict(turn(), id=second, rootTurnId=second)}})
+        declaration = event('rawResponseItem/completed', item=described_tool_declaration())
+        declaration['params']['turnId'] = second
+        declaration['params']['item']['id'] = 'at_next_turn'
+        ledger.after_record(declaration)
+        self.assertIsNone(ledger._failure)
+        self.assertFalse(ledger._lifecycle)
+        with self.assertRaises(OWNER.QuiescenceRefusal):
+            ledger.after_record(declaration)
+
+
 
 CHILD = r'''
 import json,sys,time

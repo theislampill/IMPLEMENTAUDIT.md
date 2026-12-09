@@ -1720,6 +1720,7 @@ class OwnedStdioQuiescenceV1:
         # Wire observations remain useful in a boundary interval. A compaction
         # on the nominated health turn independently vetoes its health handoff.
         self._observation_compacted_turns_0174 = set()
+        self._observation_raw_started_v2 = set()
         self.queue = existing_queue
         self.native_process = native_process
         self._selected_thread_id = selected_thread_id
@@ -1915,6 +1916,40 @@ class OwnedStdioQuiescenceV1:
         if not ok:
             self._deny(reason)
 
+    def _observation_inert_json_v2(self, value):
+        """Bound current-host descriptive data without assigning it authority.
+
+        The exact JSON tree is retained, never interpreted as a request, tool
+        invocation, usage counter or admission fact. The wire frame bound is
+        unchanged; depth and node bounds also apply to direct validator calls.
+        """
+        import json
+        need = self._observation_need
+        reason = 'NATIVE_RUNTIME_INERT_JSON_BOUND_OR_SHAPE'
+        stack = [(value, 0)]; nodes = 0
+        while stack:
+            node, depth = stack.pop(); nodes += 1
+            need(nodes <= 32768 and depth <= 32, reason)
+            kind = type(node)
+            if kind is dict:
+                need(nodes + len(stack) + len(node) <= 32768 and all(type(key) is str for key in node), reason)
+                stack.extend((child, depth + 1) for child in node.values())
+            elif kind is list:
+                need(nodes + len(stack) + len(node) <= 32768, reason)
+                stack.extend((child, depth + 1) for child in node)
+            else:
+                need(node is None or kind in (bool, int, float, str), reason)
+        try:
+            count = 0
+            for part in json.JSONEncoder(ensure_ascii=False, allow_nan=False,
+                    separators=(',', ':')).iterencode(value):
+                count += len(part.encode('utf-8'))
+                need(count <= 256 * 1024, reason)
+        except QuiescenceRefusal:
+            raise
+        except (ValueError, TypeError, UnicodeError, RecursionError) as exc:
+            self._deny(reason)
+
     def _observation_item_0174(self, item, completed=None):
         # Tagged ThreadItem's lifecycle clocks are flattened into the item as
         # well as the notification. They never substitute for receiver clocks.
@@ -2051,10 +2086,28 @@ class OwnedStdioQuiescenceV1:
         need(item.get('id') is None or type(item['id']) is str)
         need(item.get('encrypted_content') is None or type(item['encrypted_content']) is str)
         metadata = item.get('internal_chat_message_metadata_passthrough')
-        need(metadata is None or type(metadata) is dict and set(metadata) <= {'turn_id'}
+        current = type(self._observation_profile) is dict
+        metadata_keys = ({'turn_id','create_time','content_item_kinds','content_item_metadata'}
+                         if current else {'turn_id'})
+        need(metadata is None or type(metadata) is dict and set(metadata) <= metadata_keys
              and (metadata.get('turn_id') is None or metadata['turn_id'] == p['turnId']),
              'OBSERVATION_0174_RAW_TURN_SCOPE')
-        if kind == 'message':
+        if current and metadata is not None:
+            self._observation_inert_json_v2(metadata)
+        if kind == 'additional_tools':
+            # Current-host context declaration, never a call or effect grant.
+            # Historical literal0174/None profiles remain closed to this item.
+            need(current and type(self) is OwnedStdioQuiescenceV1 and not self._lifecycle
+                 and self._turns == {p['turnId']} and not self._pending and not self._items
+                 and p['turnId'] not in self._observation_raw_started_v2
+                 and set(item) == {'type','id','role','tools'}
+                 and type(item['id']) is str and 0 < len(item['id']) <= 128
+                 and item['role'] == 'developer' and type(item['tools']) is list
+                 and 0 < len(item['tools']) <= 64
+                 and all(type(tool) is dict and bool(tool) for tool in item['tools']),
+                 'RAW_TOOLS_OR_UNKNOWN_ITEM')
+            self._observation_inert_json_v2(item)
+        elif kind == 'message':
             need({'type','role','content'} <= set(item) <= common | {'role','content','phase','status'}
                  and item['role'] in ('system','developer','user','assistant') and type(item['content']) is list
                  and item.get('phase') in (None,'commentary','partial_answer','final_answer')
@@ -2077,6 +2130,8 @@ class OwnedStdioQuiescenceV1:
             validate_lifecycle_item_0174_v1(self, item, True, raw=True)
         else:
             self._deny('RAW_TOOLS_OR_UNKNOWN_ITEM')
+        if current:
+            self._observation_raw_started_v2.add(p['turnId'])
         return None
 
     def native_observation_record_v1(self, message):
@@ -2123,10 +2178,16 @@ class OwnedStdioQuiescenceV1:
             self._remote_seen = True
             return
         if method == 'account/updated':
-            # Same-owner initial routing only. Never allow account changes during work.
+            # The current host emits this once on its initialization timer,
+            # including during a turn. It is routing readiness, not authority
+            # to change account, resume a thread or enable a lifecycle tool.
+            current_ready = (type(self._observation_profile) is dict and self._initialized
+                             and self._selected_thread_id is None)
+            historical_ready = (self._routing_open and not self._turns
+                                and not self._items and not self._last_completed)
             need(type(self) is OwnedStdioQuiescenceV1 and self._notified
-                 and self._routing_open and not self._initial_routing_seen and not self._turns
-                 and not self._items and not self._last_completed and not self._lifecycle
+                 and (current_ready or historical_ready) and not self._initial_routing_seen
+                 and not self._lifecycle
                  and set(p) == {'authMode','planType','reason'}
                  and p['reason'] == 'workspaceRoutingReady' and p['authMode'] == 'chatgpt'
                  and type(p['planType']) is str and re.fullmatch('[a-z][a-z0-9_]{0,63}', p['planType']))
@@ -2145,6 +2206,23 @@ class OwnedStdioQuiescenceV1:
             self._announced_thread = identity
             return
         need(self._thread is not None and p.get('threadId') == self._thread, 'FOREIGN_OR_UNKNOWN_NATIVE_SCOPE')
+        if method == 'thread/readState/changed':
+            # A scoped inbox observation has no turnId in its outer params.
+            # Receipt still advances the ledger revision and invalidates any
+            # prior fence; this event cannot establish health or quiescence.
+            state = p.get('readState')
+            need(type(self._observation_profile) is dict and type(self) is OwnedStdioQuiescenceV1
+                 and not self._lifecycle and set(p) == {'threadId','readState'}
+                 and type(state) is dict and set(state) == {'firstUnread','revision'}
+                 and type(state['revision']) is str and bool(state['revision']),
+                 'NATIVE_RUNTIME_READ_STATE_SHAPE')
+            first = state['firstUnread']
+            need(type(first) is dict and set(first) == {'type','turnId'}
+                 and first['type'] == 'turn' and type(first['turnId']) is str
+                 and (first['turnId'] in self._turns or first['turnId'] == self._last_completed),
+                 'NATIVE_RUNTIME_READ_STATE_SCOPE')
+            self._observation_inert_json_v2(state)
+            return
         if method == 'thread/name/updated':
             need(self._startup_name == 'requested' and p == {
                 'threadId': self._thread, 'threadName': 'DG18 owned startup'}, 'UNEXPECTED_STARTUP_NAME')
