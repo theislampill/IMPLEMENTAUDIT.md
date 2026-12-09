@@ -825,6 +825,32 @@ limit. It cannot determine why an author edited packaged text.
   `helpers.header` and `stat()` of `root_source`), reached from
   `native-health-entry.py` `_after_startup` before any turn, opens the file
   and would refuse an unmaterialized 0.175.0 rollout; not changed here.
+- Named managed startup (added 2026-12-09, branch `fable/dg18-hostcompat`).
+  Observed fact (real Codex 0.175.0): `thread/name/set` (fixed name, reply
+  `{}`) materialises the rollout immediately. Before this change only the
+  pre-pointer route could name (`named-initial-v2`); the managed route
+  (`stage-a.v3`) never names, so its full route would still refuse at the
+  physical source seal on 0.175.0. New successor-only grant schema
+  `implementaudit.or-owned-stdio-stage-a.named-v3` (enforced,
+  `owned_stdio_or_start.py` `_NAMED_MANAGED`, its own historical equivalent in
+  `_SUCCESSORS`; no historical named managed form exists): explicit effect
+  `ONE_NAMED_OR_STARTUP_WITHOUT_MODEL_OR_ROTATION`; field population exactly
+  v3's (base + `native_compatibility`, no `initial_guard_sha256`); guards
+  exactly v3's (generation JOIN, `owner.managed(context) == expected_old` at
+  every `check()` -> `OR_STAGE_A_PREIMAGE_ADVANCED`, deadline, one-shot marker,
+  binary/config/producer pins, compatibility admission; never `_check_initial`);
+  wire v3's plus the same naming block as `named-initial-v2` (`named = schema in
+  _NAMED`: same `_STARTUP_NAME`, `{}` reply, notification await, readback name,
+  refusal codes). `stage-a.v3` and `stage-a.v2` are unchanged and cannot name;
+  a schema/effect mismatch either way is `OR_STAGE_A_GRANT_SCOPE`. A named-v3
+  startup reports `source_materialized_at_startup: true` when naming creates the
+  file. Verified offline only (`native_compatibility_start_test`
+  `NamedManagedStartup`, `SuccessorScope`; lazy stub materialises on
+  `thread/name/set` and on the first turn). No NHE/LOOP/BSO switch exists on the
+  grant schema; none changed. Pending: the provisioner counterpart
+  (`scripts/native-entry-provision.py` `--managed-schema named-v3`), owned by
+  the provisioner lane, not this commit; until it lands no tool emits a
+  named-v3 grant. No real Codex image has run the named managed route.
 - The exclusive attempt marker precedes the pre-server requirements check and
   the launch; `config/read` precedes `thread/start` (see
   DG18-NATIVE-RELEASE-ADMISSION). Reconcile an interrupted
@@ -842,7 +868,8 @@ limit. It cannot determine why an author edited packaged text.
   START and BSO select. Authority: the held grant's verbatim
   `native_compatibility` v2 selection
   (`implementaudit.codex-owned-stdio-compatibility.v2`; successor grant schemas
-  `stage-a.v3`, `.initial-v2`, `.named-initial-v2`; see
+  `stage-a.v3`, `.initial-v2`, `.named-initial-v2`, successor-only
+  `.named-v3` (DG18-OR-INITIAL-STARTUP); see
   `../evidence/host-compat/contract/CONTRACT.md` and
   `PROVISIONER-V2-HANDOFF.md` outside this tree), checked by the CSO's pure
   `require_owned_stdio_release_v1`,
@@ -897,6 +924,7 @@ limit. It cannot determine why an author edited packaged text.
   compare the whole descriptor; an unknown release raises.
 - Historical schemas (`stage-a.v2`, `initial-v1`, `named-initial-v1`) still
   parse but refuse pre-attempt with `OR_STAGE_A_COMPATIBILITY_REQUIRED`.
+  `named-v3` has no historical form.
 - CODEX_HOME is the grant's explicit `profile` (provisioner `--codex-home`,
   default `<target>/../profile`): absolute, non-aliased, existing,
   `safe_chain`, config pin at `profile/config.toml`.
@@ -1529,7 +1557,8 @@ code. They are closed by removal, not by repair. See the control equivalence tab
   - The [provisioning tool](scripts/native-entry-provision.py) takes an installation receipt
     (`--installation-receipt`, generating the v2 selection) or an explicit v2 record (`--compatibility-record`), and
     an optional explicit codex home (`--codex-home`); Pro postimage e5a6b6b9 (current templates `initial-v2` /
-    `named-initial-v2`, pointer `stage-a.v3`).
+    `named-initial-v2`, pointer `stage-a.v3`). The launcher also accepts a named managed `stage-a.named-v3`
+    (DG18-OR-INITIAL-STARTUP); its provisioner selection is pending in the provisioner lane.
   - v2 admission (2026-12-09): a launcher `StageAAdmissionRefusal` after the attempt marker settles
     `STAGE_A_STARTUP` as UNKNOWN (the vendor image ran) with `refusal_stage`, `refusal_classification`
     (`ATTEMPT_CONSUMED_PRE_SERVER_POLICY_REFUSED` / `ATTEMPT_CONSUMED_PRE_THREAD_CONFIG_REFUSED`), static reason,

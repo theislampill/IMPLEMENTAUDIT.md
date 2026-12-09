@@ -35,6 +35,8 @@ STUB = Path(__file__).resolve().with_name('native_health_entry_stub_app_server.p
 V3 = 'implementaudit.or-owned-stdio-stage-a.v3'
 INITIAL_V2 = 'implementaudit.or-owned-stdio-stage-a.initial-v2'
 NAMED_V2 = 'implementaudit.or-owned-stdio-stage-a.named-initial-v2'
+NAMED_V3 = 'implementaudit.or-owned-stdio-stage-a.named-v3'  # Managed route, named; successor-only.
+NAMED_EFFECT = 'ONE_NAMED_OR_STARTUP_WITHOUT_MODEL_OR_ROTATION'
 HISTORICAL = ('implementaudit.or-owned-stdio-stage-a.v2', 'implementaudit.or-owned-stdio-stage-a.initial-v1',
               'implementaudit.or-owned-stdio-stage-a.named-initial-v1')
 GRAMMAR = 'codex-app-server-0.174.0-windows-owned-stdio-v1'
@@ -241,7 +243,7 @@ class Harness:
         with contextlib.ExitStack() as stack:
             stack.enter_context(mock.patch.object(m, '_validate_scope', return_value=None))
             stack.enter_context(mock.patch.object(m, '_runner_template', return_value={'constructed': True}))
-            stack.enter_context(mock.patch.object(m, '_check_initial', return_value=None))
+            self.initial = stack.enter_context(mock.patch.object(m, '_check_initial', return_value=None))
             stack.enter_context(mock.patch.object(m, 'subprocess', types.SimpleNamespace(
                 Popen=self.popen, PIPE=subprocess.PIPE, DEVNULL=subprocess.DEVNULL,
                 CREATE_NO_WINDOW=getattr(subprocess, 'CREATE_NO_WINDOW', 0))))
@@ -318,13 +320,13 @@ class Base(unittest.TestCase):
 @unittest.skipUnless(WINDOWS, 'the launcher requires Windows; the strict loop reads Windows pipes')
 class DirectAdmission(Base):
     def test_happy_path_frames_argv_marker_and_sidecar(self):
-        for schema in (V3, INITIAL_V2, NAMED_V2):
+        for schema in (V3, INITIAL_V2, NAMED_V2, NAMED_V3):
             with self.subTest(schema=schema):
                 h = Harness(self, schema=schema)
                 with h.launched() as (producer, facts):
                     self.assertEqual(facts['thread_id'], THREAD)
                     expected = ['initialize', 'initialized', 'config/read', 'thread/start'] + (
-                        ['thread/name/set'] if schema == NAMED_V2 else []) + ['thread/read']
+                        ['thread/name/set'] if schema in (NAMED_V2, NAMED_V3) else []) + ['thread/read']
                     self.assertEqual([m['method'] for m in h.sent], expected)
                     self.assertEqual(h.received(), expected)
                     config = [m for m in h.sent if m['method'] == 'config/read'][0]
@@ -744,6 +746,113 @@ class SourceMaterialization(Base):
         self.assertEqual(h.chained[-1], h.rollout)
 
 
+@unittest.skipUnless(WINDOWS, 'the launcher requires Windows')
+class NamedManagedStartup(Base):
+    """named-v3: the managed (pointer/marker) route's guards with the named-initial route's naming steps. Codex 0.175.0
+    materialises the rollout when the thread is named; the lazy stub mirrors that (and the first turn)."""
+
+    LAZY_NAME = 'rollout-2026-12-09T00-00-00-' + THREAD + '.jsonl'
+
+    def lazy(self, schema):
+        h = Harness(self, schema=schema, materialize='lazy')
+        h.rollout = h.profile / 'sessions' / '2026' / '12' / '09' / self.LAZY_NAME
+        h.managed_calls = 0
+        def managed(context):
+            h.managed_calls += 1
+            return {'pointer': 'P'}
+        h.owner.managed = managed
+        return h
+
+    def test_named_v3_names_once_under_managed_guards_and_materializes_the_rollout(self):
+        h = self.lazy(NAMED_V3)
+        with h.launched() as (_producer, facts):
+            flag = facts['source_materialized_at_startup']
+        self.assertIs(flag, True)
+        self.assertTrue(h.rollout.is_file())
+        names = [m for m in h.sent if m['method'] == 'thread/name/set']
+        self.assertEqual([m['params'] for m in names], [{'threadId': THREAD, 'name': 'DG18 owned startup'}])
+        self.assertEqual(h.received(), ['initialize', 'initialized', 'config/read', 'thread/start',
+                                        'thread/name/set', 'thread/read'])
+        self.assertFalse(h.initial.called)  # Never the initial (pre-pointer) guard.
+        self.assertGreaterEqual(h.managed_calls, 5)  # The managed current-generation guard at every check().
+        sidecar = h.sidecar_value()
+        self.assertEqual((sidecar['stage'], sidecar['thread_id'], sidecar['source_materialized_at_startup']),
+                         ('ADMITTED', THREAD, True))
+
+    def test_unnamed_v3_under_lazy_stub_sends_no_name_and_stays_unmaterialized(self):
+        h = self.lazy(V3)
+        with h.launched() as (_producer, facts):
+            flag = facts['source_materialized_at_startup']
+        self.assertIs(flag, False)
+        self.assertFalse(h.rollout.exists())
+        self.assertNotIn('thread/name/set', [m['method'] for m in h.sent])
+        self.assertNotIn('thread/name/set', h.received())
+        self.assertFalse(h.initial.called)
+        self.assertEqual(h.sidecar_value()['source_materialized_at_startup'], False)
+
+    def test_advanced_managed_preimage_refuses_named_v3_exactly_as_v3(self):
+        for schema in (V3, NAMED_V3):
+            with self.subTest(schema=schema):
+                h = Harness(self, schema=schema)
+                h.owner.managed = lambda context: {'pointer': 'ADVANCED'}
+                self.refused_pre_attempt(h, 'OR_STAGE_A_PREIMAGE_ADVANCED')
+
+    def test_named_refusals_are_those_of_the_named_initial_route(self):
+        for mode, code in (('name_reply_nonempty', 'STARTUP_NAME_REPLY'),
+                           ('name_readback_wrong', 'STARTUP_NAME_READBACK')):
+            outcomes = {}
+            for schema in (NAMED_V2, NAMED_V3):
+                with self.subTest(mode=mode, schema=schema):
+                    h = Harness(self, schema=schema, mode=mode)
+                    denials = []
+                    real = h.factory
+
+                    def recording(process, pins, *, emit, observation_profile=None, real=real):
+                        producer = real(process, pins, emit=emit, observation_profile=observation_profile)
+                        ledger, deny = producer.loop.ledger, producer.loop.ledger._deny
+
+                        def record(reason, *args, deny=deny):
+                            denials.append(reason)
+                            return deny(reason, *args)
+                        ledger._deny = record
+                        return producer
+                    h.source.own_live_stdio_process_v1 = recording
+                    with self.assertRaises(ValueError):
+                        h.run()
+                    self.assertEqual(denials[:1], [code])  # The strict ledger refuses first.
+                    sidecar = h.sidecar_value()
+                    self.assertEqual((sidecar['stage'], sidecar['thread_id']), ('FAILED_AFTER_ATTEMPT', None))
+                    self.assertIn('thread/name/set', h.received())
+                    self.assertTrue(all(child.poll() is not None for child in h.children))
+                    outcomes[schema] = (sidecar['stage'], sidecar['refusal'], h.received())
+            self.assertEqual(outcomes[NAMED_V2], outcomes[NAMED_V3])
+
+    def test_named_reply_and_readback_checks_are_the_launcher_codes(self):
+        """Past a ledger that admitted them, the launcher's own named checks refuse with its existing codes."""
+        for mode, code in (('name_reply_nonempty', 'OR_STAGE_A_NAME_REPLY'),
+                           ('name_readback_wrong', 'OR_STAGE_A_NAME_READBACK')):
+            for schema in (NAMED_V2, NAMED_V3):
+                with self.subTest(mode=mode, schema=schema):
+                    h = Harness(self, schema=schema, mode=mode)
+                    real = h.factory
+
+                    def lenient(process, pins, *, emit, observation_profile=None, real=real):
+                        producer = real(process, pins, emit=emit, observation_profile=observation_profile)
+                        ledger = producer.loop.ledger
+                        deny = ledger._deny
+
+                        def tolerate(reason, *args, **kwargs):
+                            if reason in ('STARTUP_NAME_REPLY', 'STARTUP_NAME_READBACK'):
+                                return None
+                            return deny(reason, *args, **kwargs)
+                        ledger._deny = tolerate
+                        return producer
+                    h.source.own_live_stdio_process_v1 = lenient
+                    with self.assertRaisesRegex(ValueError, code):
+                        h.run()
+                    self.assertEqual(h.sidecar_value()['stage'], 'FAILED_AFTER_ATTEMPT')
+
+
 class SuccessorScope(unittest.TestCase):
     def setUp(self):
         self.module = load(PATH, 'compat_start_scope')
@@ -774,7 +883,7 @@ class SuccessorScope(unittest.TestCase):
                  'subject': dict(controller='c', claim_id='1' * 32, run_root_identity='r', repository=str(self.repo))}
         if 'initial' in schema:
             value['initial_guard_sha256'] = '1' * 64
-        if schema in (V3, INITIAL_V2, NAMED_V2):
+        if schema in (V3, INITIAL_V2, NAMED_V2, NAMED_V3):
             value['native_compatibility'] = copy.deepcopy(RECORD)
         return value
 
@@ -795,9 +904,47 @@ class SuccessorScope(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'OR_STAGE_A_GRANT_SCOPE'):
                     self.validate(dict(self.grant(schema), other=1))
 
+    def test_named_v3_has_exactly_the_v3_population_and_managed_guards(self):
+        self.assertEqual(self.grant(NAMED_V3)['effect'], NAMED_EFFECT)
+        self.assertEqual(set(self.grant(NAMED_V3)), set(self.grant(V3)))
+        initial = self.validate(self.grant(NAMED_V3))
+        self.assertFalse(initial.called)
+        missing = self.grant(NAMED_V3)
+        del missing['native_compatibility']
+        for bad in (missing, dict(self.grant(NAMED_V3), other=1),
+                    dict(self.grant(NAMED_V3), initial_guard_sha256='1' * 64)):
+            with self.subTest(keys=sorted(bad)), self.assertRaisesRegex(ValueError, 'OR_STAGE_A_GRANT_SCOPE'):
+                self.validate(bad)
+
+    def test_named_v3_managed_preconditions_fail_exactly_as_v3(self):
+        def no_pointer(context):
+            raise ValueError('CONSTRUCTED_NO_CURRENT_GENERATION')
+        cases = (('advanced', {'managed': lambda ctx: {'pointer': 'Q', 'marker': 'M'}}, 'OR_STAGE_A_PREIMAGE_CHANGED'),
+                 ('token', {'require_current_generation_join_v1': lambda ctx: {
+                     'receipt_token': 'other', 'pointer_oid': 'P', 'marker_oid': 'M'}}, 'OR_STAGE_A_PREIMAGE_CHANGED'),
+                 ('pre_pointer', {'require_current_generation_join_v1': no_pointer,
+                                  'managed': lambda ctx: {'pointer': None, 'marker': None}},
+                  'CONSTRUCTED_NO_CURRENT_GENERATION'))
+        for name, overrides, code in cases:
+            for schema in (V3, NAMED_V3):
+                with self.subTest(case=name, schema=schema):
+                    owner = types.SimpleNamespace(**vars(self.owner))
+                    for key, value in overrides.items():
+                        setattr(owner, key, value)
+                    grant = self.grant(schema)
+                    if name == 'pre_pointer':  # A subject where the initial guards would apply.
+                        grant['expected_old'] = {'controller': 'c', 'pointer': None, 'marker': None,
+                                                 'invalidation': None}
+                    with mock.patch.object(self.module, '_check_initial',
+                                           side_effect=AssertionError('initial guard used')) as initial:
+                        with self.assertRaisesRegex(ValueError, code):
+                            self.module._validate_scope(owner, self.context, grant)
+                    self.assertFalse(initial.called)
+
     def test_successor_effect_is_bound_to_named_or_unnamed_schema(self):
         for schema, effect in ((V3, 'ONE_NAMED_OR_STARTUP_WITHOUT_MODEL_OR_ROTATION'),
-                               (NAMED_V2, 'ONE_OR_STARTUP_WITHOUT_MODEL_OR_ROTATION')):
+                               (NAMED_V2, 'ONE_OR_STARTUP_WITHOUT_MODEL_OR_ROTATION'),
+                               (NAMED_V3, 'ONE_OR_STARTUP_WITHOUT_MODEL_OR_ROTATION')):
             with self.subTest(schema=schema), self.assertRaisesRegex(ValueError, 'OR_STAGE_A_GRANT_SCOPE'):
                 self.validate(dict(self.grant(schema), effect=effect))
 

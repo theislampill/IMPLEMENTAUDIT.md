@@ -376,11 +376,16 @@ _INITIAL_STAGE = 'implementaudit.or-owned-stdio-stage-a.initial-v1'
 
 
 _NAMED_INITIAL = 'implementaudit.or-owned-stdio-stage-a.named-initial-v1'
+# The managed (pointer/marker) route with the named-initial route's naming steps. Successor-only: no historical
+# named managed form exists, so it is its own equivalent; population, guards and wire are v3's plus the naming.
+_NAMED_MANAGED = 'implementaudit.or-owned-stdio-stage-a.named-v3'
+_NAMED = (_NAMED_INITIAL, _NAMED_MANAGED)
 # Successor schemas: each adds exactly `native_compatibility` to its historical population. Historical
 # schemas keep their parsing (field population and effect) but are refused before any launch attempt.
 _SUCCESSORS = {'implementaudit.or-owned-stdio-stage-a.v3': 'implementaudit.or-owned-stdio-stage-a.v2',
                'implementaudit.or-owned-stdio-stage-a.initial-v2': _INITIAL_STAGE,
-               'implementaudit.or-owned-stdio-stage-a.named-initial-v2': _NAMED_INITIAL}
+               'implementaudit.or-owned-stdio-stage-a.named-initial-v2': _NAMED_INITIAL,
+               _NAMED_MANAGED: _NAMED_MANAGED}
 
 
 def _schema(grant):
@@ -457,9 +462,9 @@ def _validate_scope(owner, context, grant):
     if successor:
         fields.add('native_compatibility')
     require(type(grant) is dict and set(grant) == fields
-            and (initial or schema == 'implementaudit.or-owned-stdio-stage-a.v2')
+            and (initial or schema in ('implementaudit.or-owned-stdio-stage-a.v2', _NAMED_MANAGED))
             and grant['effect'] == ('ONE_NAMED_OR_STARTUP_WITHOUT_MODEL_OR_ROTATION'
-                                    if schema == _NAMED_INITIAL else 'ONE_OR_STARTUP_WITHOUT_MODEL_OR_ROTATION')
+                                    if schema in _NAMED else 'ONE_OR_STARTUP_WITHOUT_MODEL_OR_ROTATION')
             and type(grant['operation']) is str and re.fullmatch('[A-Za-z0-9-]{1,80}', grant['operation'])
             and all(type(grant[key]) is str and grant[key] for key in ('owner_decision_locator', 'operator'))
             and type(grant['expires_at_ms']) is int and type(grant['maximum_seconds']) is int
@@ -873,7 +878,7 @@ def open_owned_or_stage_a_v1(owner, source, context, *, emit):
             require(grant['thread_start']['cwd'] == cwd, 'OR_STAGE_A_RPC_SCOPE')
             start = loop.call('thread/start', grant['thread_start'], check())
             thread = start['thread']['id']
-            named = schema == _NAMED_INITIAL
+            named = schema in _NAMED  # named-initial-v2 or named-v3; never v3/v2 (unnamed).
             if named:
                 loop.ledger.arm_startup_name(thread)
                 require(loop.call('thread/name/set', {'threadId': thread, 'name': _STARTUP_NAME}, check()) == {},

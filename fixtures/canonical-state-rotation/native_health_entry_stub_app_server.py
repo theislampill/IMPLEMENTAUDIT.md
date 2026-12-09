@@ -29,6 +29,8 @@ health_0174 / health_0174_tool: startup as normal; the turn frames use the 0.174
 selects (rootTurnId, item clocks), with a commandExecution item in the _tool variant.
 health_0174_raw_compaction: health_0174 plus one raw rawResponseItem/completed `context_compaction` payload.
 health_0174_summary_compaction: health_0174 whose turn/completed summary items carry one `contextCompaction`.
+name_reply_nonempty: thread/name/set replies {"name": ...} instead of {}. name_readback_wrong: thread/read carries a
+name other than the one set.
 
 Pre-server requirements (the launcher's model-free `... app-server --strict-config --print-startup-config` run; the
 harness appends `--print-startup-config` after ROLLOUT): print the startup-config JSON once and exit 0, with
@@ -50,7 +52,8 @@ import time
 MODE, SIDE, ROLLOUT = sys.argv[1], Path(sys.argv[2]), sys.argv[3]
 # Rollout materialisation, orthogonal to MODE, from SIDE/rollout-materialize: absent = eager (the harness creates the
 # file before launch; the stub never touches it); 'lazy' = Codex 0.175.0 as observed (no file at thread/start or
-# thread/read; created, parents included, when the first turn/start arrives); 'never' = never created.
+# thread/read; created, parents included, when thread/name/set or the first turn/start arrives, as observed on
+# 0.175.0); 'never' = never created.
 MATERIALIZE = ((SIDE / 'rollout-materialize').read_text().strip()
                if (SIDE / 'rollout-materialize').exists() else 'eager')
 if '--print-startup-config' in sys.argv[4:]:
@@ -70,6 +73,14 @@ if '--print-startup-config' in sys.argv[4:]:
     sys.stdout.flush()
     sys.exit(2 if MODE == 'precheck_exit' else 0)
 THREAD = '0193a8d0-0000-7000-8000-00000000c0de'
+
+
+def materialize():
+    if MATERIALIZE == 'lazy' and not Path(ROLLOUT).exists():
+        Path(ROLLOUT).parent.mkdir(parents=True, exist_ok=True)
+        Path(ROLLOUT).write_bytes(b'{"type":"session_meta","payload":{"id":"' + THREAD.encode() + b'"}}\n')
+
+
 TURN = 'turn-stub-1'
 NAME = None
 FRAMES = json.loads((SIDE / 'frames.json').read_text()) if MODE == 'frames' else None
@@ -186,12 +197,13 @@ for line in sys.stdin:
         send({'method': 'thread/started', 'params': {'thread': {'id': THREAD}}})
     elif method == 'thread/name/set':
         NAME = message['params']['name']
-        send({'id': message['id'], 'result': {}})
+        materialize()  # Before the reply: 0.175.0 materialises the rollout when the thread is named.
+        send({'id': message['id'], 'result': {'name': NAME} if MODE == 'name_reply_nonempty' else {}})
         send({'method': 'thread/name/updated', 'params': {'threadId': THREAD, 'threadName': NAME}})
     elif method == 'thread/read':
         thread = {'id': THREAD, 'path': ROLLOUT}
         if NAME is not None:
-            thread['name'] = NAME
+            thread['name'] = NAME + ' (other)' if MODE == 'name_readback_wrong' else NAME
         send({'id': message['id'], 'result': {'thread': thread}})
         if MODE in ('raw_after_read', 'raw_after_read_gate'):
             if MODE == 'raw_after_read_gate':
@@ -207,9 +219,7 @@ for line in sys.stdin:
             sys.stdout.buffer.flush()
     elif method == 'turn/start':
         note('turn-start.count', '1')
-        if MATERIALIZE == 'lazy' and not Path(ROLLOUT).exists():
-            Path(ROLLOUT).parent.mkdir(parents=True, exist_ok=True)
-            Path(ROLLOUT).write_bytes(b'{"type":"session_meta","payload":{"id":"' + THREAD.encode() + b'"}}\n')
+        materialize()
         if MODE == 'silent_turn':
             continue  # Delivered; reply never arrives. The owner must not resend.
         if MODE == 'frames':
