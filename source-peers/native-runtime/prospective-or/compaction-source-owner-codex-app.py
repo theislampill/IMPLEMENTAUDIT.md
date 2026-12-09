@@ -932,12 +932,9 @@ def owned_stdio_observation_profile_v1(cli_version, native_executable):
             'OBSERVATION_0174_RELEASE_IMAGE_REQUIRED')
     return OWNED_STDIO_OBSERVATION_0174
 
-# Data selected by the existing entitled grant/provider, never a grant itself.
-# Stable parsing semantics stay here; exact release knowledge stays in the
-# received record. Historical profiles retain their original interpretation.
-_COMPATIBILITY_PROPERTIES_V1 = ('protocol', 'configuration', 'startup', 'source_identity',
-    'turn_usage', 'quiescence', 'native_boundaries', 'tool_lifecycle')
-_COMPATIBILITY_PURPOSES_V1 = {'startup': 4, 'health': 6, 'maintenance': 8}
+# Exact image selection admits bounded runtime acquisition, never prior support
+# or an effect. The existing entitled grant selects received vendor provenance.
+_COMPATIBILITY_PURPOSES_V1 = ('startup', 'health', 'maintenance')
 
 def owned_stdio_compatibility_digest_v1(record):
     import json
@@ -952,89 +949,162 @@ def owned_stdio_compatibility_digest_v1(record):
 def _compatibility_sha_v1(value):
     return type(value) is str and re.fullmatch('[0-9a-f]{64}', value) is not None
 
-def _compatibility_labels_v1(value, *, nonempty=False):
-    return (type(value) is list and len(value) <= 32 and (value or not nonempty)
-            and all(type(x) is str and 0 < len(x) <= 4096 for x in value))
-
-def _compatibility_refs_v1(value):
-    return (type(value) is list and 0 < len(value) <= 32
-            and all(type(x) is dict and set(x) == {'locator', 'sha256'}
-                    and type(x['locator']) is str and 0 < len(x['locator']) <= 4096
-                    and _compatibility_sha_v1(x['sha256']) for x in value))
-
-def require_owned_stdio_release_v1(native_executable, compatibility, *, purpose='startup'):
-    """Validate selected evidence; no I/O, support issuance or operation authority.
-
-    Entitlement and truthful receiving are premises of the held grant/provider.
-    Names and hashes here cannot establish them. Unknown current scopes refuse.
-    """
-    record = compatibility
-    require(type(purpose) is str and purpose in _COMPATIBILITY_PURPOSES_V1,
-            'NATIVE_COMPATIBILITY_PURPOSE')
-    require(type(record) is dict and set(record) == {'schema', 'artifact', 'origin',
-            'interface', 'observation', 'properties', 'receiving', 'authority_ceiling'}
-            and record['schema'] == 'implementaudit.codex-owned-stdio-compatibility.v1'
-            and record['authority_ceiling'] == 'NONE', 'NATIVE_COMPATIBILITY_RECORD')
-    digest = owned_stdio_compatibility_digest_v1(record)
-    artifact = record['artifact']
+def _runtime_artifact_v2(artifact):
     require(type(artifact) is dict and set(artifact) == {'release', 'platform', 'bytes', 'sha256'}
             and type(artifact['release']) is str and re.fullmatch(r'[0-9]+[.][0-9]+[.][0-9]+', artifact['release'])
             and artifact['platform'] == 'windows-x86_64'
             and type(artifact['bytes']) is int and 0 < artifact['bytes'] <= 512 * 1024 * 1024
-            and _compatibility_sha_v1(artifact['sha256']) and type(native_executable) is dict
-            and type(native_executable.get('bytes')) is int
+            and _compatibility_sha_v1(artifact['sha256']), 'NATIVE_COMPATIBILITY_ARTIFACT')
+
+def _runtime_receipt_pin_v2(pin):
+    from pathlib import PureWindowsPath
+    require(type(pin) is dict and set(pin) == {'path', 'bytes', 'sha256'}
+            and type(pin['path']) is str and 0 < len(pin['path']) <= 4096
+            and all(ord(c) >= 32 for c in pin['path'])
+            and (Path(pin['path']).is_absolute() or PureWindowsPath(pin['path']).is_absolute())
+            and type(pin['bytes']) is int and 0 < pin['bytes'] <= 65536
+            and _compatibility_sha_v1(pin['sha256']), 'NATIVE_INSTALLATION_RECEIPT_PIN')
+
+def require_owned_stdio_installation_receipt_v1(artifact, receipt):
+    """Check received provenance's binding, not its truth or operator entitlement.
+
+    The caller must hold the exact receipt pin and image. No network, credential
+    inspection, installation or behavioral qualification follows from this data.
+    """
+    _runtime_artifact_v2(artifact)
+    require(type(receipt) is dict and set(receipt) == {'schema', 'artifact', 'method', 'evidence', 'authority_ceiling'}
+            and receipt['schema'] == 'implementaudit.codex-vendor-installation-receipt.v1'
+            and receipt['artifact'] == artifact
+            and receipt['method'] == 'OPENAI_VENDOR_MANAGED_INSTALLATION'
+            and receipt['authority_ceiling'] == 'NONE', 'NATIVE_INSTALLATION_RECEIPT_BINDING')
+    _runtime_artifact_v2(receipt['artifact'])  # Dict equality alone equates int/float/bool values.
+    evidence = receipt['evidence']
+    require(type(evidence) is list and 0 < len(evidence) <= 8
+            and all(type(row) is dict and set(row) == {'locator', 'sha256'}
+                    and type(row['locator']) is str and 0 < len(row['locator']) <= 4096
+                    and _compatibility_sha_v1(row['sha256']) for row in evidence),
+            'NATIVE_INSTALLATION_RECEIPT_EVIDENCE')
+    return dict(artifact)
+
+def owned_stdio_runtime_selection_v2(artifact, installation_receipt_pin):
+    _runtime_artifact_v2(artifact)
+    _runtime_receipt_pin_v2(installation_receipt_pin)
+    record = {'schema': 'implementaudit.codex-owned-stdio-compatibility.v2',
+        'artifact': dict(artifact),
+        'origin': {'kind': 'OPENAI_VENDOR_MANAGED_INSTALLATION', 'receipt': dict(installation_receipt_pin)},
+        'observation': {'grammar_id': OWNED_STDIO_OBSERVATION_0174,
+            'config_contract': 'DG18-OWNED-STDIO-CONFIG-V2', 'source_contract': 'DG18-OWNED-STDIO-SOURCE-V1'},
+        'acquisition': 'DIRECT_OWNED_RUNTIME_CHECKS_V1', 'authority_ceiling': 'NONE'}
+    require_owned_stdio_release_v1(artifact, record)
+    return record
+
+def require_owned_stdio_release_v1(native_executable, compatibility, *, purpose='startup'):
+    """Pure acquisition-selection check. Actual scoped runtime checks remain due.
+
+    Stable labels and receipt pins supply no behavioral PASS or effect authority.
+    Startup/health/maintenance use the same implemented grammar with their own
+    actual ordering, source, usage, lifetime, lifecycle and entitlement gates.
+    """
+    record = compatibility
+    require(type(purpose) is str and purpose in _COMPATIBILITY_PURPOSES_V1, 'NATIVE_COMPATIBILITY_PURPOSE')
+    require(type(record) is dict and set(record) == {'schema', 'artifact', 'origin',
+            'observation', 'acquisition', 'authority_ceiling'}
+            and record['schema'] == 'implementaudit.codex-owned-stdio-compatibility.v2'
+            and record['acquisition'] == 'DIRECT_OWNED_RUNTIME_CHECKS_V1'
+            and record['authority_ceiling'] == 'NONE', 'NATIVE_COMPATIBILITY_RECORD')
+    digest = owned_stdio_compatibility_digest_v1(record)
+    artifact = record['artifact']
+    _runtime_artifact_v2(artifact)
+    require(type(native_executable) is dict and type(native_executable.get('bytes')) is int
             and all(native_executable.get(k) == artifact[k] for k in ('bytes', 'sha256')),
             'NATIVE_COMPATIBILITY_ARTIFACT')
     origin = record['origin']
-    require(type(origin) is dict and set(origin) == {'repository', 'tag', 'asset', 'asset_sha256', 'evidence'}
-            and origin['repository'] == 'openai/codex' and origin['tag'] == 'rust-v' + artifact['release']
-            and origin['asset'] == 'codex-x86_64-pc-windows-msvc.exe'
-            and origin['asset_sha256'] == artifact['sha256'] and _compatibility_refs_v1(origin['evidence']),
-            'NATIVE_COMPATIBILITY_ORIGIN')
-    surface = record['interface']
-    require(type(surface) is dict and set(surface) == {'surface', 'experimental', 'projection_sha256',
-            'fingerprint_sha256', 'evidence'} and surface['surface'] == 'DG18-OWNED-STDIO-SURFACE-V1'
-            and surface['experimental'] is True and _compatibility_sha_v1(surface['projection_sha256'])
-            and _compatibility_sha_v1(surface['fingerprint_sha256']) and _compatibility_refs_v1(surface['evidence']),
-            'NATIVE_COMPATIBILITY_INTERFACE')
+    require(type(origin) is dict and set(origin) == {'kind', 'receipt'}
+            and origin['kind'] == 'OPENAI_VENDOR_MANAGED_INSTALLATION', 'NATIVE_COMPATIBILITY_ORIGIN')
+    _runtime_receipt_pin_v2(origin['receipt'])
     require(record['observation'] == {'grammar_id': OWNED_STDIO_OBSERVATION_0174,
-            'config_contract': 'DG18-OWNED-STDIO-CONFIG-V1', 'source_contract': 'DG18-OWNED-STDIO-SOURCE-V1'},
+            'config_contract': 'DG18-OWNED-STDIO-CONFIG-V2', 'source_contract': 'DG18-OWNED-STDIO-SOURCE-V1'},
             'NATIVE_COMPATIBILITY_OBSERVATION')
-    properties = record['properties']
-    require(type(properties) is dict and set(properties) == set(_COMPATIBILITY_PROPERTIES_V1),
-            'NATIVE_COMPATIBILITY_PROPERTY_POPULATION')
-    for name, row in properties.items():
-        require(type(row) is dict and set(row) == {'status', 'basis', 'evidence', 'premises', 'limits'}
-                and row['status'] in ('ESTABLISHED', 'UNRESOLVED', 'REJECTED')
-                and row['basis'] in ('DIRECT', 'CARRYOVER', 'NONE')
-                and (row['evidence'] == [] or _compatibility_refs_v1(row['evidence']))
-                and _compatibility_labels_v1(row['premises']) and _compatibility_labels_v1(row['limits']),
-                'NATIVE_COMPATIBILITY_PROPERTY_SHAPE:' + name)
-        if row['status'] == 'ESTABLISHED':
-            require(row['basis'] in ('DIRECT', 'CARRYOVER') and _compatibility_refs_v1(row['evidence'])
-                    and _compatibility_labels_v1(row['premises'], nonempty=True),
-                    'NATIVE_COMPATIBILITY_PROPERTY_EVIDENCE:' + name)
-    received = record['receiving']
-    require(type(received) is dict and set(received) == {'author', 'receiver', 'disposition', 'purposes',
-            'decision', 'record_body_sha256', 'limits'}
-            and all(type(received[k]) is str and 0 < len(received[k]) <= 256 for k in ('author', 'receiver'))
-            and received['author'] != received['receiver']
-            and received['disposition'] in ('SUPPORTED', 'UNSUPPORTED', 'INDETERMINATE')
-            and type(received['purposes']) is list and len(received['purposes']) <= 3
-            and all(type(p) is str and p in _COMPATIBILITY_PURPOSES_V1 for p in received['purposes'])
-            and len(set(received['purposes'])) == len(received['purposes'])
-            and _compatibility_refs_v1([received['decision']]) and _compatibility_labels_v1(received['limits'])
-            and received['record_body_sha256'] == owned_stdio_compatibility_digest_v1(
-                {k: v for k, v in record.items() if k != 'receiving'}), 'NATIVE_COMPATIBILITY_RECEIVING')
-    require(received['disposition'] == 'SUPPORTED' and purpose in received['purposes'],
-            'NATIVE_COMPATIBILITY_SCOPE_NOT_SUPPORTED')
-    for name in _COMPATIBILITY_PROPERTIES_V1[:_COMPATIBILITY_PURPOSES_V1[purpose]]:
-        require(properties[name]['status'] == 'ESTABLISHED',
-                'NATIVE_COMPATIBILITY_REQUIRED_PROPERTY_UNESTABLISHED:' + name)
     return {'cli_version': artifact['release'], 'compatibility_sha256': digest,
             'config_contract': record['observation']['config_contract'],
             'observation_profile': {'schema': 'implementaudit.codex-observation-selection.v1',
                 'grammar_id': OWNED_STDIO_OBSERVATION_0174, 'compatibility_sha256': digest}}
+
+def owned_stdio_startup_requirements_v2(result, cli_version):
+    """Receive the model-free pre-server requirements probe for this image.
+
+    Managed feature pins outrank CLI disables. Observe them before regular
+    startup can initialize plugins. This is scoped to unchanged configuration
+    through the bounded operation, not an atomic server snapshot token.
+    """
+    import json
+    require(type(result) is dict and set(result) == {'appServerVersion', 'configRequirements'}
+            and type(cli_version) is str and result['appServerVersion'] == cli_version,
+            'NATIVE_STARTUP_REQUIREMENTS_VERSION')
+    wrapper = result['configRequirements']
+    require(type(wrapper) is dict and 'requirements' in wrapper
+            and set(wrapper) <= {'requirements', 'supportsIndependentSpeedModes'},
+            'NATIVE_STARTUP_REQUIREMENTS_SHAPE')
+    requirements = wrapper['requirements']
+    require(requirements is None or type(requirements) is dict and 'featureRequirements' in requirements,
+            'NATIVE_STARTUP_REQUIREMENTS_SHAPE')
+    pins = None if requirements is None else requirements.get('featureRequirements')
+    require(pins is None or type(pins) is dict and all(type(k) is str and type(v) is bool
+                                                     for k, v in pins.items()),
+            'NATIVE_STARTUP_FEATURE_REQUIREMENTS_SHAPE')
+    blocked = {'hooks', 'codex_hooks', 'plugins', 'apps', 'connectors'}
+    require(not any(value and key in blocked for key, value in (pins or {}).items()),
+            'NATIVE_STARTUP_INTEGRATION_FORCED_BY_POLICY')
+    try:
+        raw = json.dumps(result, sort_keys=True, separators=(',', ':'), ensure_ascii=True,
+                         allow_nan=False).encode('ascii')
+    except (ValueError, TypeError, RecursionError) as exc:
+        raise ValueError('NATIVE_STARTUP_REQUIREMENTS_JSON') from exc
+    require(0 < len(raw) <= 256 * 1024, 'NATIVE_STARTUP_REQUIREMENTS_BOUND')
+    return {'schema': 'implementaudit.codex-startup-requirements.v1', 'cli_version': cli_version,
+            'canonical_response_sha256': hashlib.sha256(raw).hexdigest(),
+            'integration_features_forced_on': False, 'authority_ceiling': 'NONE'}
+
+
+def owned_stdio_runtime_configuration_v2(result, cwd):
+    """Project the actual same-cwd pre-thread config/read without private values.
+
+    This load is not an atomic token for thread/start's later reload. The held
+    home config and ordinary controlled-host configuration premise remain.
+    """
+    import json
+    from pathlib import PureWindowsPath
+    require(type(cwd) is str and cwd and (Path(cwd).is_absolute() or PureWindowsPath(cwd).is_absolute()),
+            'NATIVE_RUNTIME_CONFIG_CWD')
+    require(type(result) is dict and set(result) == {'config', 'origins', 'layers'}
+            and type(result['config']) is dict and type(result['origins']) is dict
+            and type(result['layers']) is list, 'NATIVE_RUNTIME_CONFIG_RESPONSE')
+    config = result['config']
+    features = config.get('features')
+    require(type(features) is dict and all(features.get(key) is False for key in ('hooks', 'plugins', 'apps')),
+            'NATIVE_RUNTIME_INTEGRATIONS_ENABLED_OR_UNKNOWN')
+    require(type(config.get('notify')) is list and config['notify'] == [],
+            'NATIVE_RUNTIME_NOTIFY_ENABLED_OR_UNKNOWN')
+    servers = config.get('mcp_servers', {})
+    require(type(servers) is dict and all(type(value) is dict and value.get('enabled') is False
+                                        for value in servers.values()), 'NATIVE_RUNTIME_MCP_ENABLED_OR_UNKNOWN')
+    # Inactive definitions are not effective integrations; do not recursively
+    # reject every unused named profile or disabled provider definition.
+    try:
+        raw = json.dumps(result, sort_keys=True, separators=(',', ':'), ensure_ascii=True,
+                         allow_nan=False).encode('ascii')
+        effective = json.dumps(config, sort_keys=True, separators=(',', ':'), ensure_ascii=True,
+                               allow_nan=False).encode('ascii')
+    except (ValueError, TypeError, RecursionError) as exc:
+        raise ValueError('NATIVE_RUNTIME_CONFIG_JSON') from exc
+    require(0 < len(raw) <= 256 * 1024, 'NATIVE_RUNTIME_CONFIG_FRAME_BOUND')
+    return {'schema': 'implementaudit.codex-runtime-configuration.v1', 'cwd': cwd,
+            'canonical_response_sha256': hashlib.sha256(raw).hexdigest(),
+            'effective_config_sha256': hashlib.sha256(effective).hexdigest(),
+            'disabled_features': ['hooks', 'plugins', 'apps'], 'notify_empty': True,
+            'configured_mcp_count': len(servers), 'active_mcp_count': 0,
+            'layer_count': len(result['layers']), 'authority_ceiling': 'NONE'}
+
 
 def owned_stdio_observation_grammar_v1(profile):
     if profile is None or profile == OWNED_STDIO_OBSERVATION_0174:
@@ -1641,6 +1711,9 @@ class OwnedStdioQuiescenceV1:
         self._mcp, self._remote_seen = {}, False
         self._initial_routing_seen = self._routing_open = False
         self._startup_name = None
+        self._runtime_config_requested = False
+        self._runtime_config_cwd = None
+        self._runtime_config = None
         self._lifecycle = False
         self._lifecycle_validator = None
         self._compaction_expected = 0
@@ -1699,7 +1772,7 @@ class OwnedStdioQuiescenceV1:
             identity_key = (type(identity), identity)
             if identity_key in self._seen_ids:
                 self._deny('DUPLICATE_OR_UNKNOWN_REQUEST_ID')
-            if method not in {'initialize', 'thread/name/set', 'thread/start', 'thread/resume', 'turn/start', 'thread/read'} | ({'thread/compact/start'} if self._lifecycle else set()):
+            if method not in {'initialize', 'thread/name/set', 'thread/start', 'thread/resume', 'turn/start', 'thread/read'} | ({'thread/compact/start'} if self._lifecycle else set()) | ({'config/read'} if type(self._observation_profile) is dict else set()):
                 self._deny('REQUEST_OUTSIDE_CONSERVATIVE_PROFILE')
             if method == 'initialize':
                 if self._initialized or self._pending or self._seen_ids:
@@ -1709,6 +1782,24 @@ class OwnedStdioQuiescenceV1:
             params = message.get('params', {})
             if type(params) is not dict:
                 self._deny('REQUEST_PARAMS_SHAPE')
+            current = type(self._observation_profile) is dict
+            if current and method == 'initialize':
+                capabilities = params.get('capabilities')
+                if (type(capabilities) is not dict or capabilities.get('experimentalApi') is not True
+                        or set(capabilities) - {'experimentalApi', 'optOutNotificationMethods'}
+                        or capabilities.get('optOutNotificationMethods') not in (None, [])):
+                    self._deny('NATIVE_RUNTIME_EXPERIMENTAL_OBSERVATION_REQUIRED')
+            if method == 'config/read':
+                if (self._selected_thread_id is not None or self._thread is not None or self._pending
+                        or self._runtime_config_requested or set(params) != {'cwd', 'includeLayers'}
+                        or params.get('includeLayers') is not True or type(params.get('cwd')) is not str
+                        or not params['cwd']):
+                    self._deny('NATIVE_RUNTIME_CONFIG_REQUEST_SCOPE')
+                self._runtime_config_cwd = params['cwd']
+                self._runtime_config_requested = True
+            if current and method == 'thread/start' and (self._runtime_config is None
+                    or params.get('cwd') != self._runtime_config_cwd):
+                self._deny('NATIVE_RUNTIME_CONFIG_NOT_ADMITTED_FOR_CWD')
             if method in {'thread/start','thread/resume'} and (self._thread is not None
                     or any(value in {'thread/start','thread/resume'} for value in self._pending.values())):
                 self._deny('SECOND_SESSION_OR_THREAD_NOT_ADMITTED')
@@ -1769,6 +1860,11 @@ class OwnedStdioQuiescenceV1:
                     self._observation_turn_0174(result.get('turn'), False)
                 if method == 'initialize':
                     self._initialized = True
+                elif method == 'config/read':
+                    try:
+                        self._runtime_config = owned_stdio_runtime_configuration_v2(result, self._runtime_config_cwd)
+                    except ValueError as exc:
+                        self._deny(str(exc))
                 elif method in {'thread/start','thread/resume'}:
                     thread = result.get('thread', {}).get('id')
                     if not isinstance(thread, str) or not thread or (self._announced_thread and thread != self._announced_thread):

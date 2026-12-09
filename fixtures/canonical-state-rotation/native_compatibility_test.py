@@ -26,37 +26,24 @@ def digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':'),
                                     ensure_ascii=True, allow_nan=False).encode('ascii')).hexdigest()
 
-def reseal(record):
-    record['receiving']['record_body_sha256'] = digest({k: v for k, v in record.items() if k != 'receiving'})
-    return record
+def constructed_record(release='0.175.0'):
+    """Constructed acquisition selection; no native image, installation or PASS."""
+    artifact = {'release': release, 'platform': 'windows-x86_64', 'bytes': 123456,
+                'sha256': hashlib.sha256(('CONSTRUCTED-NO-NATIVE-IMAGE:' + release).encode()).hexdigest()}
+    return SOURCE.owned_stdio_runtime_selection_v2(artifact,
+        {'path': '/constructed/installation-receipt.json', 'bytes': 700, 'sha256': 'b' * 64})
 
-def constructed_record(release='0.175.0', *, purposes=('startup', 'health', 'maintenance')):
-    """Synthetic review data, not official-image or independent receiving evidence."""
-    image = hashlib.sha256(('CONSTRUCTED-NO-NATIVE-IMAGE:' + release).encode()).hexdigest()
-    evidence = {'locator': 'constructed-fixture:no-native-observation', 'sha256': 'b' * 64}
-    record = {
-        'schema': 'implementaudit.codex-owned-stdio-compatibility.v1',
-        'artifact': {'release': release, 'platform': 'windows-x86_64', 'bytes': 123456, 'sha256': image},
-        'origin': {'repository': 'openai/codex', 'tag': 'rust-v' + release,
-                   'asset': 'codex-x86_64-pc-windows-msvc.exe', 'asset_sha256': image,
-                   'evidence': [dict(evidence)]},
-        'interface': {'surface': 'DG18-OWNED-STDIO-SURFACE-V1', 'experimental': True,
-                      'projection_sha256': 'c' * 64, 'fingerprint_sha256': 'd' * 64,
-                      'evidence': [dict(evidence)]},
-        'observation': {'grammar_id': SOURCE.OWNED_STDIO_OBSERVATION_0174,
-                        'config_contract': 'DG18-OWNED-STDIO-CONFIG-V1',
-                        'source_contract': 'DG18-OWNED-STDIO-SOURCE-V1'},
-        'properties': {name: {'status': 'ESTABLISHED', 'basis': 'CARRYOVER',
-                             'evidence': [dict(evidence)], 'premises': ['CONSTRUCTED premise only'],
-                             'limits': ['No actual native evidence or authority']}
-                       for name in ('protocol', 'configuration', 'startup', 'source_identity',
-                                    'turn_usage', 'quiescence', 'native_boundaries', 'tool_lifecycle')},
-        'receiving': {'author': 'fixture-author', 'receiver': 'fixture-receiver',
-                      'disposition': 'SUPPORTED', 'purposes': list(purposes), 'decision': dict(evidence),
-                      'record_body_sha256': '', 'limits': ['Constructed identities only']},
-        'authority_ceiling': 'NONE',
-    }
-    return reseal(record)
+def configuration():
+    return {'config': {'features': {'hooks': False, 'plugins': False, 'apps': False},
+                       'notify': [], 'mcp_servers': {}}, 'origins': {}, 'layers': []}
+
+def initialized_ledger():
+    profile = SOURCE.require_owned_stdio_release_v1(binary(constructed_record()), constructed_record())['observation_profile']
+    ledger = SOURCE.OwnedStdioQuiescenceV1(queue.Queue(), observation_profile=profile)
+    ledger.before_send({'id': 1, 'method': 'initialize', 'params': {'capabilities': {'experimentalApi': True}}})
+    ledger.after_record({'id': 1, 'result': {}})
+    ledger.before_send({'method': 'initialized'})
+    return ledger
 
 def binary(record):
     return {k: record['artifact'][k] for k in ('bytes', 'sha256')}
@@ -86,65 +73,57 @@ class CompatibilityControls(unittest.TestCase):
         self.assertEqual(len({p['compatibility_sha256'] for p in profiles}), 3)
         self.assertEqual(SOURCE_PATH.read_bytes(), source_before)
 
-    def test_release_number_and_matching_schema_do_not_supply_behavior(self):
+    def test_selection_supplies_no_prior_runtime_pass(self):
         record = constructed_record()
-        record['properties']['quiescence'].update(status='UNRESOLVED', basis='NONE', evidence=[], premises=[])
-        reseal(record)
-        SOURCE.require_owned_stdio_release_v1(binary(record), record, purpose='startup')
-        with self.assertRaisesRegex(ValueError, 'UNESTABLISHED:quiescence'):
-            SOURCE.require_owned_stdio_release_v1(binary(record), record, purpose='health')
-        with self.assertRaises(ValueError):
-            SOURCE.owned_stdio_current_window_v1(selected(record), capture(record))
+        for purpose in ('startup', 'health', 'maintenance'):
+            result = SOURCE.require_owned_stdio_release_v1(binary(record), record, purpose=purpose)
+            self.assertEqual(set(result), {'cli_version', 'compatibility_sha256', 'config_contract', 'observation_profile'})
+            ledger = SOURCE.OwnedStdioQuiescenceV1(queue.Queue(), observation_profile=result['observation_profile'])
+            with self.assertRaises(SOURCE.QuiescenceRefusal): ledger.acquire()
+        for added in ('properties', 'receiving', 'supported', 'qualified', 'purposes'):
+            with self.subTest(added=added), self.assertRaises(ValueError):
+                SOURCE.require_owned_stdio_release_v1(binary(record), dict(record, **{added: True}))
 
-    def test_startup_scope_is_not_health_or_maintenance(self):
-        record = constructed_record(purposes=('startup',))
-        SOURCE.require_owned_stdio_release_v1(binary(record), record)
-        for purpose in ('health', 'maintenance', 'probe', 'latest', None, True):
+    def test_purpose_and_old_support_record_cannot_escape_runtime_route(self):
+        record = constructed_record()
+        for purpose in ('probe', 'latest', None, True, 'full'):
             with self.subTest(purpose=purpose), self.assertRaises(ValueError):
                 SOURCE.require_owned_stdio_release_v1(binary(record), record, purpose=purpose)
+        for schema in ('implementaudit.codex-owned-stdio-compatibility.v1', 'unknown'):
+            with self.subTest(schema=schema), self.assertRaises(ValueError):
+                SOURCE.require_owned_stdio_release_v1(binary(record), dict(record, schema=schema))
 
-    def test_missing_native_boundary_does_not_erase_qualified_health(self):
-        record = constructed_record()
-        record['properties']['native_boundaries'].update(status='UNRESOLVED', basis='NONE', evidence=[], premises=[])
-        reseal(record)
-        SOURCE.require_owned_stdio_release_v1(binary(record), record, purpose='health')
-        with self.assertRaisesRegex(ValueError, 'UNESTABLISHED:native_boundaries'):
-            SOURCE.owned_stdio_selected_profile_v1(selected(record), purpose='maintenance')
-
-    def test_identity_authenticity_and_contract_mismatches_refuse(self):
-        mutations = [
-            ('artifact', 'platform', 'linux-x86_64'), ('artifact', 'bytes', True),
-            ('artifact', 'release', '0.175.0-alpha.1'), ('origin', 'tag', 'rust-v0.174.0'),
-            ('origin', 'asset_sha256', '0' * 64), ('origin', 'repository', 'another/codex'),
-            ('origin', 'evidence', []), ('interface', 'experimental', False),
-            ('interface', 'surface', 'MY_REDUCED_SURFACE'), ('interface', 'fingerprint_sha256', 'unknown'),
+    def test_identity_origin_and_implemented_contract_mismatches_refuse(self):
+        mutations = [('artifact', 'platform', 'linux-x86_64'), ('artifact', 'bytes', True),
+            ('artifact', 'release', '0.175.0-alpha.1'), ('origin', 'kind', 'PRINTED_VERSION_ONLY'),
             ('observation', 'grammar_id', 'new-unimplemented-grammar'),
-        ]
+            ('observation', 'config_contract', 'DG18-OWNED-STDIO-CONFIG-V1')]
         for group, key, value in mutations:
-            record = constructed_record()
-            record[group][key] = value
-            reseal(record)
+            record = constructed_record(); record[group][key] = value
             with self.subTest(group=group, key=key), self.assertRaises(ValueError):
                 SOURCE.require_owned_stdio_release_v1(binary(record), record)
         record = constructed_record()
+        for pin in (None, {}, {'path': 'relative', 'bytes': 2, 'sha256': 'b' * 64},
+                    {'path': '/valid', 'bytes': True, 'sha256': 'b' * 64},
+                    {'path': '/valid', 'bytes': 65537, 'sha256': 'b' * 64}):
+            changed = copy.deepcopy(record); changed['origin']['receipt'] = pin
+            with self.subTest(pin=pin), self.assertRaises(ValueError):
+                SOURCE.require_owned_stdio_release_v1(binary(record), changed)
         for image in (None, {}, dict(binary(record), sha256='0' * 64), dict(binary(record), bytes=True)):
             with self.subTest(image=image), self.assertRaises(ValueError):
                 SOURCE.require_owned_stdio_release_v1(image, record)
 
-    def test_receive_body_identity_and_explicit_support_required(self):
-        for value in ('UNSUPPORTED', 'INDETERMINATE'):
-            record = constructed_record()
-            record['receiving']['disposition'] = value
-            with self.subTest(value=value), self.assertRaisesRegex(ValueError, 'SCOPE_NOT_SUPPORTED'):
-                SOURCE.require_owned_stdio_release_v1(binary(record), record)
-        record = constructed_record()
-        record['properties']['startup']['premises'].append('changed after receiving')
-        with self.assertRaisesRegex(ValueError, 'RECEIVING'):
-            SOURCE.require_owned_stdio_release_v1(binary(record), record)
-        record = constructed_record()
-        record['receiving']['receiver'] = record['receiving']['author']
-        with self.assertRaisesRegex(ValueError, 'RECEIVING'):
-            SOURCE.require_owned_stdio_release_v1(binary(record), record)
+    def test_installation_receipt_is_bound_not_a_behavioral_verdict(self):
+        artifact = constructed_record()['artifact']
+        receipt = {'schema': 'implementaudit.codex-vendor-installation-receipt.v1', 'artifact': artifact,
+                   'method': 'OPENAI_VENDOR_MANAGED_INSTALLATION', 'authority_ceiling': 'NONE',
+                   'evidence': [{'locator': 'constructed:no-native-installation', 'sha256': 'a' * 64}]}
+        self.assertEqual(SOURCE.require_owned_stdio_installation_receipt_v1(artifact, receipt), artifact)
+        for key, value in (('method', 'SELF_REPORTED_BINARY'), ('evidence', []),
+                           ('authority_ceiling', 'TURN'), ('artifact', dict(artifact, release='0.1.0')),
+                           ('artifact', dict(artifact, bytes=float(artifact['bytes'])))):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                SOURCE.require_owned_stdio_installation_receipt_v1(artifact, dict(receipt, **{key: value}))
 
     def test_no_authority_can_be_added_to_data(self):
         for key, value in (('authority_ceiling', 'MODEL_TURN'), ('grant', True), ('qualified', True)):
@@ -203,7 +182,7 @@ class CompatibilityControls(unittest.TestCase):
     def test_bound_record_changes_descriptor_even_with_same_grammar(self):
         record = constructed_record()
         first = SOURCE.require_owned_stdio_release_v1(binary(record), record)['observation_profile']
-        record['receiving']['limits'].append('additional retained limit')
+        record['origin']['receipt']['sha256'] = 'c' * 64
         second = SOURCE.require_owned_stdio_release_v1(binary(record), record)['observation_profile']
         self.assertNotEqual(first, second)
         self.assertEqual(SOURCE.owned_stdio_observation_grammar_v1(first),
@@ -215,10 +194,13 @@ class CompatibilityControls(unittest.TestCase):
         outcomes = []
         for chosen in (SOURCE.OWNED_STDIO_OBSERVATION_0174, profile):
             ledger = SOURCE.OwnedStdioQuiescenceV1(queue.Queue(), observation_profile=chosen)
-            ledger.before_send({'id': 1, 'method': 'initialize', 'params': {}})
+            ledger.before_send({'id': 1, 'method': 'initialize', 'params': {'capabilities': {'experimentalApi': True}}})
             ledger.after_record({'id': 1, 'result': {}})
             ledger.before_send({'method': 'initialized'})
-            ledger.before_send({'id': 2, 'method': 'thread/start', 'params': {}})
+            if type(chosen) is dict:
+                ledger.before_send({'id': 9, 'method': 'config/read', 'params': {'cwd': '/constructed', 'includeLayers': True}})
+                ledger.after_record({'id': 9, 'result': configuration()})
+            ledger.before_send({'id': 2, 'method': 'thread/start', 'params': {'cwd': '/constructed'}})
             ledger.after_record({'id': 2, 'result': {'thread': {'id': WIRE.THREAD}}})
             ledger.before_send({'id': 3, 'method': 'turn/start', 'params': {'threadId': WIRE.THREAD}})
             ledger.after_record({'id': 3, 'result': {'turn': WIRE.turn()}})
@@ -249,6 +231,89 @@ class CompatibilityControls(unittest.TestCase):
         for key, value in (('schema', 'unknown'), ('grammar_id', 'unknown'), ('compatibility_sha256', True)):
             with self.subTest(key=key), self.assertRaises(SOURCE.QuiescenceRefusal):
                 SOURCE.OwnedStdioQuiescenceV1(queue.Queue(), observation_profile=dict(original, **{key: value}))
+
+    def test_effective_config_refuses_active_or_unknown_integrations(self):
+        for name in ('hooks', 'plugins', 'apps'):
+            for value in (True, 0, None):
+                result = configuration(); result['config']['features'][name] = value
+                with self.subTest(name=name, value=value), self.assertRaises(ValueError):
+                    SOURCE.owned_stdio_runtime_configuration_v2(result, '/constructed')
+        for servers in (None, [], {'test': {}}, {'test': {'enabled': True}}, {'test': {'enabled': 0}}):
+            result = configuration(); result['config']['mcp_servers'] = servers
+            with self.subTest(servers=servers), self.assertRaises(ValueError):
+                SOURCE.owned_stdio_runtime_configuration_v2(result, '/constructed')
+        for notify in (None, 'none', ['command']):
+            result = configuration(); result['config']['notify'] = notify
+            with self.subTest(notify=notify), self.assertRaises(ValueError):
+                SOURCE.owned_stdio_runtime_configuration_v2(result, '/constructed')
+
+    def test_config_projection_discards_private_values_and_allows_disabled_definitions(self):
+        result = configuration()
+        result['config']['mcp_servers'] = {'disabled': {'enabled': False, 'secret': 'PRIVATE-CONSTRUCTED-VALUE'}}
+        result['config']['profiles'] = {'unused': {'hooks': {'command': 'inactive'}}}
+        projected = SOURCE.owned_stdio_runtime_configuration_v2(result, '/constructed')
+        self.assertNotIn('PRIVATE-CONSTRUCTED-VALUE', json.dumps(projected))
+        self.assertEqual(projected['configured_mcp_count'], 1)
+        self.assertEqual(projected['active_mcp_count'], 0)
+        self.assertEqual(projected['authority_ceiling'], 'NONE')
+        self.assertEqual(projected['canonical_response_sha256'], digest(result))
+        for changed in (dict(result, layers=None), dict(result, unexpected=True)):
+            with self.assertRaises(ValueError):
+                SOURCE.owned_stdio_runtime_configuration_v2(changed, '/constructed')
+
+    def test_current_start_requires_actual_config_reply_for_same_cwd(self):
+        ledger = initialized_ledger()
+        with self.assertRaisesRegex(SOURCE.QuiescenceRefusal, 'CONFIG_NOT_ADMITTED'):
+            ledger.before_send({'id': 2, 'method': 'thread/start', 'params': {'cwd': '/constructed'}})
+        ledger = initialized_ledger()
+        ledger.before_send({'id': 2, 'method': 'config/read', 'params': {'cwd': '/constructed', 'includeLayers': True}})
+        ledger.after_record({'id': 2, 'result': configuration()})
+        with self.assertRaisesRegex(SOURCE.QuiescenceRefusal, 'CONFIG_NOT_ADMITTED'):
+            ledger.before_send({'id': 3, 'method': 'thread/start', 'params': {'cwd': '/different'}})
+
+    def test_config_probe_is_single_prethread_request_and_failure_poisoned(self):
+        for params in ({'includeLayers': True}, {'cwd': '/constructed', 'includeLayers': False},
+                       {'cwd': '/constructed', 'includeLayers': True, 'extra': True}):
+            ledger = initialized_ledger()
+            with self.subTest(params=params), self.assertRaises(SOURCE.QuiescenceRefusal):
+                ledger.before_send({'id': 2, 'method': 'config/read', 'params': params})
+        request = {'id': 2, 'method': 'config/read', 'params': {'cwd': '/constructed', 'includeLayers': True}}
+        ledger = initialized_ledger(); ledger.before_send(request)
+        bad = configuration(); bad['config']['features']['plugins'] = True
+        with self.assertRaises(SOURCE.QuiescenceRefusal): ledger.after_record({'id': 2, 'result': bad})
+        with self.assertRaises(SOURCE.QuiescenceRefusal):
+            ledger.before_send({'id': 3, 'method': 'thread/start', 'params': {'cwd': '/constructed'}})
+        ledger = initialized_ledger(); ledger.before_send(request)
+        ledger.after_record({'id': 2, 'result': configuration()})
+        with self.assertRaises(SOURCE.QuiescenceRefusal): ledger.before_send(dict(request, id=3))
+
+    def test_current_initialize_requires_experimental_notifications(self):
+        profile = SOURCE.require_owned_stdio_release_v1(binary(constructed_record()), constructed_record())['observation_profile']
+        for params in ({}, {'capabilities': {'experimentalApi': False}},
+                       {'capabilities': {'experimentalApi': True, 'optOutNotificationMethods': ['thread/started']}}):
+            ledger = SOURCE.OwnedStdioQuiescenceV1(queue.Queue(), observation_profile=profile)
+            with self.subTest(params=params), self.assertRaises(SOURCE.QuiescenceRefusal):
+                ledger.before_send({'id': 1, 'method': 'initialize', 'params': params})
+
+    def test_policy_probe_refuses_forced_integrations_before_regular_startup(self):
+        base = {'appServerVersion': '0.175.0', 'configRequirements': {'requirements': None,
+                 'supportsIndependentSpeedModes': True}}
+        self.assertFalse(SOURCE.owned_stdio_startup_requirements_v2(base, '0.175.0')['integration_features_forced_on'])
+        for key in ('plugins', 'hooks', 'apps', 'codex_hooks', 'connectors'):
+            changed = copy.deepcopy(base)
+            changed['configRequirements']['requirements'] = {'featureRequirements': {key: True}}
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, 'FORCED_BY_POLICY'):
+                SOURCE.owned_stdio_startup_requirements_v2(changed, '0.175.0')
+            changed['configRequirements']['requirements']['featureRequirements'][key] = False
+            SOURCE.owned_stdio_startup_requirements_v2(changed, '0.175.0')
+        with self.assertRaises(ValueError): SOURCE.owned_stdio_startup_requirements_v2(base, '0.174.0')
+        for requirements in ({}, {'featureRequirements': {'plugins': 0}}, {'featureRequirements': []}):
+            changed = copy.deepcopy(base); changed['configRequirements']['requirements'] = requirements
+            with self.subTest(requirements=requirements), self.assertRaises(ValueError):
+                SOURCE.owned_stdio_startup_requirements_v2(changed, '0.175.0')
+        changed = copy.deepcopy(base)
+        changed['configRequirements']['requirements'] = {'featureRequirements': {'unrelated_feature': True}}
+        SOURCE.owned_stdio_startup_requirements_v2(changed, '0.175.0')
 
     def test_finite_bounded_canonical_record(self):
         for extra in (float('nan'), float('inf'), 'x' * 32769):
