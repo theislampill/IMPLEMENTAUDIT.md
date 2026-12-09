@@ -901,7 +901,8 @@ limit. It cannot determine why an author edited packaged text.
   `initial_guard_reader: {spawned, reads}`. Inside the launcher a reader is
   always bound; an unbound `_check_initial` reads in process only for a
   non-module owner (direct unit stubs) and refuses a module owner. Cost: a
-  named-initial startup performs 13 guard reads (unnamed initial 11), each
+  named-initial startup performs 12 guard reads (unnamed initial 10; the initialize/initialized handshake
+  shares one check so no multi-second read separates the reply from the client's notification), each
   ~6.8 s on the real subject (~88 s of the grant window). Verified offline
   only (`native_compatibility_start_test.InitialGuardReaderChild`, real child
   subprocess over a constructed claim file); no real subject or Codex run has

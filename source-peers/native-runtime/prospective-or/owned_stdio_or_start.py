@@ -1081,8 +1081,13 @@ def open_owned_or_stage_a_v1(owner, source, context, *, emit):
             producer = source.own_live_stdio_process_v1(process, pins, emit=emit, observation_profile=observation_profile)
             require(producer.process_identity['image'] == str(image), 'OR_STAGE_A_LIVE_IMAGE_CHANGED')
             loop = producer.loop
-            loop.call('initialize', grant['initialize'], check())
-            loop.notify('initialized', {}, check())
+            # One guard check bounds the whole handshake. The real host emits its startup notifications
+            # (observed: remoteControl/status/changed, account/updated) on its own clock after the initialize
+            # reply; a multi-second guard read between the reply and 'initialized' let them arrive before the
+            # client had notified, which the source owner rightly refuses (operation dg18-stagea-diag-20261209-1).
+            handshake = check()
+            loop.call('initialize', grant['initialize'], handshake)
+            loop.notify('initialized', {}, handshake)
             # Effective configuration for the EXACT thread/start cwd, through the same sole reader and ledger,
             # before any thread exists. Its projection is required before thread/start is sent.
             try:

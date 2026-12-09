@@ -1136,7 +1136,7 @@ class InitialGuardReaderChild(Base):
         return child
 
     def test_named_initial_startup_reads_through_one_lazy_child(self):
-        for schema, reads in ((NAMED_V2, 13), (INITIAL_V2, 11)):
+        for schema, reads in ((NAMED_V2, 12), (INITIAL_V2, 10)):
             with self.subTest(schema=schema):
                 h = GuardHarness(self, schema=schema)
                 with h.launched() as (producer, facts):
