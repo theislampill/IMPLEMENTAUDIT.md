@@ -56,7 +56,9 @@ class SourceAdmissionCases(unittest.TestCase):
             262082, 'b418381a01bac059427ecb4c14fcb0444a6216341f3f0144f0b788f873cae20b')
         cls.pre_posix_population = (ROOT / 'test-support/r5-commission03-posix-population-history/maine412/skills/implementaudit/scripts/compile-work-graph.py').read_bytes()
         assert (len(cls.pre_posix_population), hashlib.sha256(cls.pre_posix_population).hexdigest()) == (262017, '1295f98bc6989e80061f5d2451f094b43d761828d9d47f20c1942af3f7e0c5a8')
-        assert (len(cls.current_compiler), hashlib.sha256(cls.current_compiler).hexdigest()) == (262144, '4320e7bc58621bd88f484c4fefac2861d32f03d4a1f7943e4f5f7377775f63b7')
+        cls.pre_event_wait = (ROOT / 'test-support/r5-commission03-event-wait-history/candidatecfd7/skills/implementaudit/scripts/compile-work-graph.py').read_bytes()
+        assert (len(cls.pre_event_wait), hashlib.sha256(cls.pre_event_wait).hexdigest()) == (262144, '4320e7bc58621bd88f484c4fefac2861d32f03d4a1f7943e4f5f7377775f63b7')
+        assert (len(cls.current_compiler), hashlib.sha256(cls.current_compiler).hexdigest()) == (262144, '07540e7cb8123dee94ca6a0a03322648f093aedab9ca565f2d07df298ef4d331')
         assert hashlib.sha256(cls.old_compiler).hexdigest() == '4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265'
         assert hashlib.sha256(cls.old_reader).hexdigest() == '63419d0e40f3ec28702f494db3c5fe5656d22b1a097afb6a8f34089317f46229'
         assert (len(cls.former_current), hashlib.sha256(cls.former_current).hexdigest()) == (
@@ -146,11 +148,17 @@ class SourceAdmissionCases(unittest.TestCase):
             self.attempt(self.pre_posix_population)
         self.assertEqual(self.reached, [])
 
+    def test_current_reader_rejects_pre_event_wait_compiler(self):
+        # The exact cfd7 V44 compiler remains historical, not current admission.
+        with self.assertRaisesRegex(ValueError, '^unqualified native compiler$'):
+            self.attempt(self.pre_event_wait)
+        self.assertEqual(self.reached, [])
+
     def test_current_reader_rejects_route_peer_compiler(self):
         # Same-size route-peer bytes do not acquire the core compiler's role.
         peer = (ROOT / 'source-peers/route-graph' / self.compiler_path).read_bytes()
         self.assertEqual((len(peer), hashlib.sha256(peer).hexdigest()),
-                         (262144, 'db6db0a32c5226040ce2988bdede765fe1828a147f6259d32a936b3e02f7f9d8'))
+                         (262144, 'fe49e5f3ae0b009b5ecab76f7173b62d9456a0fcfd74532c71d230f9601834bb'))
         with self.assertRaisesRegex(ValueError, '^unqualified native compiler$'):
             self.attempt(peer)
         self.assertEqual(self.reached, [])

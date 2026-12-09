@@ -103,12 +103,12 @@ def _windows_custody():
         opened = os.fstat(stream.fileno())
         if _claim_load_cross_api_identity_v1(opened) != _claim_load_cross_api_identity_v1(before):
             raise ImportError("canonical custody substrate source identity mismatch")
-        raw = stream.read(36368)
+        raw = stream.read(39947)
         after = os.fstat(stream.fileno())
     current = os.lstat(path)
     if (not _claim_load_capture_unchanged_v1(before, opened, after, current)
-            or len(raw) != 36367
-            or hashlib.sha256(raw).hexdigest() != "d52369e56c9e06d0b10b43ddffbae8f353c37b53aac8f7642bbaea356c31a389"):
+            or len(raw) != 39946
+            or hashlib.sha256(raw).hexdigest() != "0cab14175f5076fd063dde5f8b59f87300ca93ca05dd97c57e492ca63836da99"):
         raise ImportError("canonical custody substrate source identity mismatch")
     module_name = "_canonical_custody_" + hashlib.sha256(raw).hexdigest()
     if module_name in sys.modules:
@@ -146,7 +146,7 @@ POINTER_KEYS = {"schema", "controller", "claim_id", "run_root_identity",
                 "protected_manifest_sha256", "archive_manifest_sha256", "exact_next_action"}
 MAX_BYTES = 64 * 1024 * 1024
 _PROJECTION_MODULE_BYTES = 139564
-_PROJECTION_MODULE_SHA256 = '5d5df3b566313a6d392debfdbe6a589e62164ebb9d502ac5654804f95b5e292f'
+_PROJECTION_MODULE_SHA256 = 'bab5481a93f93a225e264cd2f69585f028e2e13c28cc0a8a6b79020027702829'
 
 
 class RotationError(RuntimeError):

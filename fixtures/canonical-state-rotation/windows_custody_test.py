@@ -3,6 +3,10 @@
 from __future__ import annotations
 
 import ctypes
+import errno
+import signal
+import time
+import types
 import importlib.util
 import os
 import random
@@ -332,6 +336,373 @@ class GitObjectCustody(unittest.TestCase):
             with self.subTest(raw=raw), self.custody.git_scope(self.repo, self.exe, self.env):
                 with self.assertRaises((OSError, ValueError)):
                     self.custody.current_ref(self.repo, ref)
+
+
+    def _owned_wait_child(self, after_eof='raise SystemExit(0)', *, require_pidfd=True):
+        if require_pidfd:
+            if signal.getsignal(signal.SIGCHLD) != signal.SIG_DFL:
+                self.skipTest('actual default Python-managed SIGCHLD profile unavailable')
+            if not callable(getattr(os, 'pidfd_open', None)):
+                self.skipTest('actual Linux pidfd API unavailable')
+            try:
+                descriptor = os.pidfd_open(os.getpid(), 0)
+            except OSError as exc:
+                self.skipTest('actual Linux pidfd capability unavailable: ' + str(exc.errno))
+            else:
+                os.close(descriptor)
+        script = "import sys,time\nprint('READY',flush=True)\nsys.stdin.buffer.read()\n" + after_eof + '\n'
+        child = subprocess.Popen([sys.executable, '-I', '-B', '-c', script],
+                                 stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                 stderr=subprocess.DEVNULL)
+        def cleanup():
+            if child.poll() is None:
+                child.kill()
+            child.wait(timeout=3)
+            for stream in (child.stdin, child.stdout):
+                stream.close()
+        self.addCleanup(cleanup)
+        lines = []
+        reader = threading.Thread(target=lambda: lines.append(child.stdout.readline()), daemon=True)
+        reader.start(); reader.join(3)
+        self.assertFalse(reader.is_alive(), 'owned child did not reach the bounded readiness handshake')
+        self.assertEqual(lines, [b'READY\n'])
+        return child
+
+    def _owned_wait_fd_probe(self):
+        original, opened = os.pidfd_open, []
+        def acquire(*args):
+            descriptor = original(*args)
+            opened.append(descriptor)
+            return descriptor
+        return acquire, opened
+
+    def _assert_owned_wait_fds_closed(self, opened):
+        self.assertTrue(opened, 'control did not reach actual pidfd acquisition')
+        for descriptor in opened:
+            with self.assertRaises(OSError) as error:
+                os.fstat(descriptor)
+            self.assertEqual(error.exception.errno, errno.EBADF)
+
+    def _owned_wait_constructed_process(self):
+        return types.SimpleNamespace(pid=123456789, args=['constructed-owned-wait-control'],
+                                     returncode=None, _waitpid_lock=threading.Lock(),
+                                     _sigint_wait_secs=.25, wait=mock.Mock(return_value=0))
+
+    @unittest.skipUnless(sys.platform.startswith('linux'), 'actual Linux owned-child wait control')
+    def test_owned_wait_fast_exit_uses_readiness_and_popen_reaping(self):
+        child = self._owned_wait_child()
+        acquire, opened = self._owned_wait_fd_probe()
+        original_poll = self.custody.select.poll
+        polls = []
+        def factory():
+            inner = original_poll()
+            class Probe:
+                def register(self, *args):
+                    return inner.register(*args)
+                def poll(self, timeout):
+                    unlocked = child._waitpid_lock.acquire(False)
+                    if unlocked:
+                        child._waitpid_lock.release()
+                    self_outer.assertTrue(unlocked, 'Popen lock survived into readiness wait')
+                    polls.append(timeout)
+                    return inner.poll(timeout)
+            return Probe()
+        self_outer = self
+        child.stdin.close()
+        with mock.patch.object(os, 'pidfd_open', side_effect=acquire), \
+                mock.patch.object(self.custody.select, 'poll', side_effect=factory), \
+                mock.patch.object(child, 'wait', wraps=child.wait) as waited:
+            self.assertEqual(self.custody._wait_owned_git_process(child, 1), 0)
+            self.assertEqual(waited.call_count, 1)
+            self.assertGreater(waited.call_args.kwargs['timeout'], 0)
+            self.assertLessEqual(waited.call_args.kwargs['timeout'], 1)
+        self.assertTrue(polls)
+        self.assertEqual(child.returncode, 0)
+        self._assert_owned_wait_fds_closed(opened)
+
+    @unittest.skipUnless(sys.platform.startswith('linux'), 'actual Linux owned-child wait control')
+    def test_owned_wait_already_collected_and_nonzero_status_are_preserved(self):
+        child = self._owned_wait_child('raise SystemExit(7)')
+        child.stdin.close()
+        self.assertEqual(child.wait(timeout=2), 7)
+        with mock.patch.object(os, 'pidfd_open', side_effect=AssertionError('collected PID must not be reopened')):
+            self.assertEqual(self.custody._wait_owned_git_process(child, 1), 7)
+        fresh = self._owned_wait_child('raise SystemExit(9)')
+        fresh.stdin.close()
+        self.assertEqual(self.custody._wait_owned_git_process(fresh, 1), 9)
+        self.assertEqual(fresh.returncode, 9)
+
+    @unittest.skipUnless(sys.platform.startswith('linux'), 'actual Linux owned-child wait control')
+    def test_owned_wait_cooperating_reaper_after_pidfd_acquisition(self):
+        child = self._owned_wait_child()
+        original_open, original_poll = os.pidfd_open, self.custody.select.poll
+        opened, answers, workers = [], [], []
+        collected = threading.Event()
+        def acquire(*args):
+            unlocked = child._waitpid_lock.acquire(False)
+            if unlocked:
+                child._waitpid_lock.release()
+            self.assertFalse(unlocked, 'PID acquisition did not retain Popen reaper lock')
+            descriptor = original_open(*args)
+            opened.append(descriptor)
+            def collect():
+                try:
+                    answers.append(child.wait(timeout=2))
+                finally:
+                    collected.set()
+            worker = threading.Thread(target=collect, daemon=True)
+            workers.append(worker); worker.start()
+            return descriptor
+        def factory():
+            inner = original_poll()
+            class Probe:
+                def register(self, *args):
+                    return inner.register(*args)
+                def poll(self, timeout):
+                    self_outer.assertTrue(collected.wait(2), 'cooperating collector was blocked by readiness lock')
+                    return inner.poll(timeout)
+            return Probe()
+        self_outer = self
+        child.stdin.close()
+        with mock.patch.object(os, 'pidfd_open', side_effect=acquire), \
+                mock.patch.object(self.custody.select, 'poll', side_effect=factory):
+            self.assertEqual(self.custody._wait_owned_git_process(child, 3), 0)
+        for worker in workers:
+            worker.join(1)
+            self.assertFalse(worker.is_alive())
+        self.assertEqual(answers, [0])
+        self._assert_owned_wait_fds_closed(opened)
+
+    @unittest.skipUnless(sys.platform.startswith('linux'), 'actual Linux owned-child wait control')
+    def test_owned_wait_real_timeout_closes_descriptor_without_reaping_live_child(self):
+        child = self._owned_wait_child()
+        acquire, opened = self._owned_wait_fd_probe()
+        with mock.patch.object(os, 'pidfd_open', side_effect=acquire):
+            with self.assertRaises(subprocess.TimeoutExpired):
+                self.custody._wait_owned_git_process(child, .03)
+        self.assertIsNone(child.poll())
+        self._assert_owned_wait_fds_closed(opened)
+
+    @unittest.skipUnless(sys.platform.startswith('linux'), 'actual Linux owned-child wait control')
+    def test_owned_close_real_five_second_timeout_kills_and_reaps_with_separate_budget(self):
+        child = self._owned_wait_child('time.sleep(30)')
+        scope = self.custody.GitReadScope(self.repo, self.exe, self.env)
+        scope.process = child
+        original, calls = self.custody._wait_owned_git_process, []
+        def observed(process, timeout):
+            row = {'process':process, 'timeout':timeout, 'started':time.monotonic()}
+            calls.append(row)
+            try:
+                row['result'] = original(process, timeout)
+                return row['result']
+            except BaseException as exc:
+                row['exception'] = type(exc).__name__
+                raise
+            finally:
+                row['elapsed'] = time.monotonic() - row['started']
+        with mock.patch.object(self.custody, '_wait_owned_git_process', side_effect=observed):
+            scope.close_process()
+        self.assertEqual([row['timeout'] for row in calls], [5, 5])
+        self.assertTrue(all(row['process'] is child for row in calls))
+        self.assertEqual(calls[0]['exception'], 'TimeoutExpired')
+        self.assertGreaterEqual(calls[0]['elapsed'], 4.9)
+        self.assertEqual(calls[1]['result'], -9)
+        self.assertEqual(child.returncode, -9)
+        self.assertIsNone(scope.process)
+        self.assertIsNone(scope.worker)
+        self.assertTrue(child.stdin.closed and child.stdout.closed)
+
+    @unittest.skipUnless(sys.platform.startswith('linux'), 'actual Linux owned-child wait control')
+    def test_owned_close_active_reader_worker_is_killed_joined_and_cleared(self):
+        child = self._owned_wait_child()
+        scope = self.custody.GitReadScope(self.repo, self.exe, self.env)
+        scope.process = child
+        worker = threading.Thread(target=child.stdout.read, daemon=True)
+        scope.worker = worker
+        worker.start()
+        with mock.patch.object(child, 'kill', wraps=child.kill) as killed:
+            scope.close_process()
+        self.assertEqual(killed.call_count, 1)
+        self.assertEqual(child.returncode, -9)
+        self.assertFalse(worker.is_alive())
+        self.assertIsNone(scope.process)
+        self.assertIsNone(scope.worker)
+        self.assertTrue(child.stdin.closed and child.stdout.closed)
+
+    @unittest.skipUnless(sys.platform.startswith('linux'), 'actual Linux owned-child wait control')
+    def test_owned_wait_missing_capability_retains_original_bounded_wait(self):
+        child = self._owned_wait_child(require_pidfd=False)
+        child.stdin.close()
+        with mock.patch.object(os, 'pidfd_open', None, create=True), \
+                mock.patch.object(self.custody.select, 'poll', side_effect=AssertionError('unsupported poll route')), \
+                mock.patch.object(child, 'wait', wraps=child.wait) as waited:
+            self.assertEqual(self.custody._wait_owned_git_process(child, 1), 0)
+        self.assertEqual(waited.call_count, 1)
+        self.assertGreater(waited.call_args.kwargs['timeout'], 0)
+        self.assertLessEqual(waited.call_args.kwargs['timeout'], 1)
+
+    @unittest.skipUnless(sys.platform.startswith('linux'), 'actual Linux owned-child wait control')
+    def test_owned_wait_ignored_sigchld_uses_original_wait_in_isolated_process(self):
+        driver = '''import importlib.util,signal,subprocess,sys
+from unittest import mock
+spec=importlib.util.spec_from_file_location('owned_custody_control',sys.argv[1])
+custody=importlib.util.module_from_spec(spec);spec.loader.exec_module(custody)
+signal.signal(signal.SIGCHLD,signal.SIG_IGN)
+child=subprocess.Popen([sys.executable,'-I','-B','-c','pass'])
+with mock.patch.object(custody.os,'pidfd_open',side_effect=AssertionError('ignored SIGCHLD must not acquire a pidfd'),create=True):
+ result=custody._wait_owned_git_process(child,2)
+assert result==child.returncode
+print('ignored SIGCHLD: bounded original Popen fallback',flush=True)
+'''
+        result = subprocess.run([sys.executable, '-I', '-B', '-c', driver,
+                                 str(SCRIPTS / 'canonical_custody.py')], capture_output=True, timeout=10)
+        self.assertEqual(result.returncode, 0, result.stderr.decode(errors='replace'))
+        self.assertEqual(result.stdout, b'ignored SIGCHLD: bounded original Popen fallback\n')
+
+    @unittest.skipUnless(sys.platform.startswith('linux'), 'actual Linux owned-child wait control')
+    def test_owned_wait_unsupported_or_changed_python_disposition_falls_back(self):
+        for handler in (signal.SIG_IGN, lambda *args: None):
+            with self.subTest(handler=handler):
+                child = self._owned_wait_constructed_process()
+                with mock.patch.object(self.custody.signal, 'getsignal', return_value=handler), \
+                        mock.patch.object(os, 'pidfd_open', side_effect=AssertionError('unsupported disposition'), create=True):
+                    self.assertEqual(self.custody._wait_owned_git_process(child, 1), 0)
+                self.assertEqual(child.wait.call_count, 1)
+        child = self._owned_wait_constructed_process()
+        descriptor = 987654321
+        with mock.patch.object(self.custody.signal, 'getsignal', side_effect=[signal.SIG_DFL, signal.SIG_DFL, signal.SIG_IGN]), \
+                mock.patch.object(os, 'pidfd_open', return_value=descriptor, create=True), \
+                mock.patch.object(self.custody.select, 'poll', side_effect=AssertionError('changed disposition')), \
+                mock.patch.object(os, 'close') as closed:
+            self.assertEqual(self.custody._wait_owned_git_process(child, 1), 0)
+        self.assertEqual(child.wait.call_count, 1)
+        closed.assert_called_once_with(descriptor)
+
+    @unittest.skipUnless(sys.platform.startswith('linux'), 'actual Linux owned-child wait control')
+    def test_owned_wait_capability_errors_fallback_and_close_acquired_fd(self):
+        for stage in ('open', 'register', 'poll'):
+            with self.subTest(stage=stage):
+                child = self._owned_wait_child()
+                acquire, opened = self._owned_wait_fd_probe()
+                poller = mock.Mock()
+                poller.poll.return_value = []
+                if stage != 'open':
+                    getattr(poller, stage).side_effect = OSError(errno.EPERM, 'constructed capability denial')
+                opener = mock.Mock(side_effect=OSError(errno.ENOSYS, 'constructed unsupported API')) if stage == 'open' else acquire
+                child.stdin.close()
+                with mock.patch.object(os, 'pidfd_open', side_effect=opener), \
+                        mock.patch.object(self.custody.select, 'poll', return_value=poller), \
+                        mock.patch.object(child, 'wait', wraps=child.wait) as waited:
+                    self.assertEqual(self.custody._wait_owned_git_process(child, 1), 0)
+                self.assertEqual(waited.call_count, 1)
+                self.assertGreater(waited.call_args.kwargs['timeout'], 0)
+                self.assertLessEqual(waited.call_args.kwargs['timeout'], 1)
+                if stage != 'open':
+                    self._assert_owned_wait_fds_closed(opened)
+
+    @unittest.skipUnless(sys.platform.startswith('linux'), 'actual Linux owned-child wait control')
+    def test_owned_wait_constructed_eintr_and_fallback_consume_one_deadline(self):
+        child = self._owned_wait_constructed_process()
+        descriptor = 987654321
+        poller = mock.Mock()
+        poller.poll.side_effect = [InterruptedError(), [(descriptor, self.custody.select.POLLIN)]]
+        clock = types.SimpleNamespace(monotonic=mock.Mock(side_effect=[10, 10.25, 10.75, 10.9]))
+        with mock.patch.object(self.custody, 'time', clock), \
+                mock.patch.object(os, 'pidfd_open', return_value=descriptor, create=True), \
+                mock.patch.object(self.custody.select, 'poll', return_value=poller), \
+                mock.patch.object(os, 'close') as closed:
+            self.assertEqual(self.custody._wait_owned_git_process(child, 1), 0)
+        self.assertEqual([call.args[0] for call in poller.poll.call_args_list], [750, 250])
+        self.assertAlmostEqual(child.wait.call_args.kwargs['timeout'], .1)
+        closed.assert_called_once_with(descriptor)
+        child = self._owned_wait_constructed_process()
+        clock = types.SimpleNamespace(monotonic=mock.Mock(side_effect=[20, 22]))
+        with mock.patch.object(self.custody, 'time', clock), \
+                mock.patch.object(os, 'pidfd_open', side_effect=OSError(errno.EPERM, 'probe spent budget'), create=True):
+            self.assertEqual(self.custody._wait_owned_git_process(child, 1), 0)
+        child.wait.assert_called_once_with(timeout=0.0)
+
+    @unittest.skipUnless(sys.platform.startswith('linux'), 'actual Linux owned-child wait control')
+    def test_owned_wait_constructed_error_masks_fallback_without_false_readiness(self):
+        descriptor = 987654321
+        for returned, mask in ((descriptor, self.custody.select.POLLERR),
+                               (descriptor, self.custody.select.POLLNVAL),
+                               (descriptor + 1, self.custody.select.POLLIN)):
+            with self.subTest(returned=returned, mask=mask):
+                child = self._owned_wait_constructed_process()
+                poller = mock.Mock()
+                poller.poll.return_value = [(returned, mask)]
+                with mock.patch.object(os, 'pidfd_open', return_value=descriptor, create=True), \
+                        mock.patch.object(self.custody.select, 'poll', return_value=poller), \
+                        mock.patch.object(os, 'close') as closed:
+                    self.assertEqual(self.custody._wait_owned_git_process(child, 1), 0)
+                self.assertEqual(child.wait.call_count, 1)
+                self.assertLessEqual(child.wait.call_args.kwargs['timeout'], 1)
+                closed.assert_called_once_with(descriptor)
+
+    @unittest.skipUnless(sys.platform.startswith('linux'), 'actual Linux owned-child wait control')
+    def test_owned_wait_interrupt_grace_uses_remaining_budget_and_preserves_interrupt(self):
+        child = self._owned_wait_constructed_process()
+        child.wait.side_effect = subprocess.TimeoutExpired(child.args, .05)
+        descriptor = 987654321
+        poller = mock.Mock()
+        original_interrupt = KeyboardInterrupt('constructed readiness interrupt')
+        poller.poll.side_effect = original_interrupt
+        clock = types.SimpleNamespace(monotonic=mock.Mock(side_effect=[10, 10.8, 10.95]))
+        with mock.patch.object(self.custody, 'time', clock), \
+                mock.patch.object(os, 'pidfd_open', return_value=descriptor, create=True), \
+                mock.patch.object(self.custody.select, 'poll', return_value=poller), \
+                mock.patch.object(os, 'close') as closed:
+            with self.assertRaises(KeyboardInterrupt) as caught:
+                self.custody._wait_owned_git_process(child, 1)
+        self.assertIs(caught.exception, original_interrupt)
+        self.assertAlmostEqual(child.wait.call_args.kwargs['timeout'], .05)
+        self.assertEqual(child._sigint_wait_secs, 0)
+        closed.assert_called_once_with(descriptor)
+
+    @unittest.skipUnless(sys.platform.startswith('linux'), 'actual Linux owned-child wait control')
+    def test_owned_wait_control_flow_and_original_wait_errors_are_not_hidden(self):
+        for exception in (SystemExit(23), OSError(errno.EIO, 'constructed Popen wait failure')):
+            with self.subTest(exception=type(exception).__name__):
+                child = self._owned_wait_child()
+                acquire, opened = self._owned_wait_fd_probe()
+                poller = mock.Mock()
+                child.stdin.close()
+                if isinstance(exception, SystemExit):
+                    poller.poll.side_effect = exception
+                else:
+                    poller.poll.side_effect = lambda timeout: [(opened[-1], self.custody.select.POLLIN)]
+                with mock.patch.object(os, 'pidfd_open', side_effect=acquire), \
+                        mock.patch.object(self.custody.select, 'poll', return_value=poller), \
+                        mock.patch.object(child, 'wait', side_effect=exception) as waited:
+                    with self.assertRaises(type(exception)) as caught:
+                        self.custody._wait_owned_git_process(child, 1)
+                self.assertIs(caught.exception, exception)
+                self.assertEqual(waited.call_count, 0 if isinstance(exception, SystemExit) else 1)
+                self._assert_owned_wait_fds_closed(opened)
+
+    @unittest.skipUnless(sys.platform.startswith('linux'), 'actual Linux owned-child wait control')
+    def test_owned_wait_descriptor_close_error_is_visible_without_losing_primary_failure(self):
+        for original_failure in (None, KeyboardInterrupt('constructed primary interrupt')):
+            with self.subTest(primary=type(original_failure).__name__):
+                child = self._owned_wait_constructed_process()
+                child.wait.return_value = 0
+                descriptor = 987654321
+                poller = mock.Mock()
+                poller.poll.side_effect = original_failure
+                poller.poll.return_value = [(descriptor, self.custody.select.POLLIN)]
+                close_error = OSError(errno.EBADF, 'constructed descriptor close failure')
+                with mock.patch.object(os, 'pidfd_open', return_value=descriptor, create=True), \
+                        mock.patch.object(self.custody.select, 'poll', return_value=poller), \
+                        mock.patch.object(os, 'close', side_effect=close_error):
+                    with self.assertRaises(KeyboardInterrupt if original_failure else OSError) as caught:
+                        self.custody._wait_owned_git_process(child, 1)
+                if original_failure:
+                    self.assertIs(caught.exception, original_failure)
+                    self.assertIs(caught.exception.__cause__, close_error)
+                else:
+                    self.assertIs(caught.exception, close_error)
+
 
 
 if __name__ == "__main__":
