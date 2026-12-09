@@ -5663,7 +5663,10 @@ class ProvisioningControls(unittest.TestCase):
                                             operation='fixture-op', expires_at_ms=2 ** 62, maximum_seconds=600,
                                             model='fixture-model', model_provider='openai',
                                             initialize_json='{"clientInfo":{"name":"fixture"}}')
-            current = dict(facts[False], native_compatibility=_compatibility_record(facts[False]['binary']))
+            receipt_path = _installation_receipt_file(directory, facts[False]['binary'])
+            receipt_pin = self.provision.pin_of(receipt_path, receipt_path.read_bytes())
+            current = dict(facts[False], native_compatibility=_compatibility_record(
+                facts[False]['binary'], receipt_pin=receipt_pin))
             template = self.provision.stage_a_template_v1(*self.provision.stage_a_owner_decisions_v1(options, now_ms=1),
                                                           current)
             template_path = directory / 'template.json'
