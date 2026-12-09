@@ -851,6 +851,63 @@ limit. It cannot determine why an author edited packaged text.
   (`scripts/native-entry-provision.py` `--managed-schema named-v3`), owned by
   the provisioner lane, not this commit; until it lands no tool emits a
   named-v3 grant. No real Codex image has run the named managed route.
+- Initial guard-reader child (added 2026-12-09, branch `fable/dg18-hostcompat`).
+  Observed fact (two real zero-model rehearsals of
+  `scripts/native-health-entry.py --scope stage-a-only`, real subject, real
+  Codex binary, operation ids `dg18-stagea-20261209-1` and
+  `dg18-stagea-20261209-2`; `../evidence/host-compat/health-run/`,
+  `../w/a2/rc/peak-samples.jsonl`): FINAL `STOPPED_OWNER_REFUSAL`, sidecar
+  `FAILED_AFTER_ATTEMPT`, zero wire bytes, `RotationError('process peak memory
+  exceeds frozen bound; no publication authorised')`. `_check_initial` ran
+  `owner.resolve_pre_pointer_guards` in the driver process, whose projection
+  helper `_check_memory_budget` compares THAT process's peak working set with
+  the frozen 64 MiB (67,108,864 B) bound. Loading the producer modules just
+  before spawn spiked the driver to a peak of 66.2-67.0 MiB; peak is monotone,
+  so the next `check()` after the one-shot marker refused and spent the
+  attempt. The same read in a claim-only process peaked at 49.8 MiB, passed,
+  and reproduced the grant's `initial_guard_sha256`
+  (`GUARD-CHILD-PROBE.json`). Fixtures never saw it (stub owner; the health
+  happy path stubs `_check_initial`).
+  Change (enforced, `owned_stdio_or_start.py` `_InitialGuardReaderV1`,
+  `_GUARD_CHILD_CODE`, `_initial_guard_snapshot`): only that read moves into
+  ONE persistent claim-only child per operation; the memory gate is unchanged
+  and is evaluated by the process performing the read. Lifecycle: NONE ->
+  (first `_check_initial`, i.e. `_validate_scope`; never for `.v3`, `named-v3`
+  or `.v2`) CLAIM_PIN_HELD (owner `__file__` equals the grant's claim producer
+  pin location; held with `PinnedFile`, exact bytes, for the operation) ->
+  SPAWNED (`[sys.executable, -I, -B, -c, CODE, <claim>, <controller>]`, cwd
+  `context['repo']`, launcher minimal env updated with the claim's own
+  `git_environment()`, stdin/stdout pipes, stderr DEVNULL, no window; loads
+  the claim bytes under a private module name, `discover` once) -> READING (one
+  `R` line, one reply line `OK <base64 canonical snapshot>` or
+  `ERR R|X <type> <base64 message>`) -> CLOSED (stdin EOF, <= 2 s wait, kill)
+  or FAILED (killed; never restarted). Bounds: per read
+  `min(INITIAL_GUARD_READ_SECONDS = 60, grant expiry, operation end)`, reply
+  line <= 1 MiB, error text <= 2000 chars. Timeout, EOF, exit, malformed,
+  oversize, a non-claim child error, or a snapshot whose predecessor
+  controller/claim_id/run_root_identity differ from the parent context ->
+  `OR_STAGE_A_INITIAL_GUARD_READER`. A child claim refusal (any class named
+  `RotationError` in its MRO) is re-raised as the owner's class of that name
+  (else `owner.RotationError`) with the original message, so the memory
+  refusal and FINAL statuses are unchanged. Still in the parent: both
+  `owner.authorities(context) == expected_old` reads, `_initial_profiles`,
+  every predecessor/grant comparison and `sha256(owner.canonical(snapshot))
+  == initial_guard_sha256` over the decoded, re-canonicalised snapshot.
+  Custody: `close` is registered on the launcher ExitStack before the spawn
+  (every exit of `open_owned_or_stage_a_v1`: completion, refusal, exception,
+  interrupt), and the grant watchdog `expire()` kills it with the host and
+  precheck; it never enters `OrStdioCustodyV1`. The child lives through the
+  with-body and is retired at exit. Sidecar adds value-free
+  `initial_guard_reader: {spawned, reads}`. Inside the launcher a reader is
+  always bound; an unbound `_check_initial` reads in process only for a
+  non-module owner (direct unit stubs) and refuses a module owner. Cost: a
+  named-initial startup performs 13 guard reads (unnamed initial 11), each
+  ~6.8 s on the real subject (~88 s of the grant window). Verified offline
+  only (`native_compatibility_start_test.InitialGuardReaderChild`, real child
+  subprocess over a constructed claim file); no real subject or Codex run has
+  exercised it. OPEN: any later in-process memory-budgeted step in the same
+  driver (the full route's seal/rotation) meets the same exceeded process
+  peak; not changed here.
 - The exclusive attempt marker precedes the pre-server requirements check and
   the launch; `config/read` precedes `thread/start` (see
   DG18-NATIVE-RELEASE-ADMISSION). Reconcile an interrupted

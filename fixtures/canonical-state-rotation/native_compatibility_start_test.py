@@ -181,6 +181,7 @@ class Harness:
         if not real:  # A constructed resolver result; the other CSO functions remain the actual ones.
             self.source.require_owned_stdio_release_v1 = self.resolve
         self.held = []
+        self.context, self.guard, self.after_select, self.guard_children = {'repo': self.repo}, False, None, []
         holder = type('Held', (FixturePinnedFile,), {'active': self.held})
         self.owner = types.SimpleNamespace(
             __file__=str(owners / 'claim-run-rotation.py'), decode_json=json.loads, safe_chain=self.chained.append,
@@ -240,17 +241,25 @@ class Harness:
     def launched(self):
         m = self.module
         self.select()
+        if self.after_select is not None:
+            self.after_select()
         with contextlib.ExitStack() as stack:
-            stack.enter_context(mock.patch.object(m, '_validate_scope', return_value=None))
             stack.enter_context(mock.patch.object(m, '_runner_template', return_value={'constructed': True}))
-            self.initial = stack.enter_context(mock.patch.object(m, '_check_initial', return_value=None))
+            if self.guard:  # The REAL _check_initial and guard-reader child; the scope's own initial read kept.
+                stack.enter_context(mock.patch.object(m, '_validate_scope', side_effect=lambda o, c, g: (
+                    m._check_initial(o, c, g) if g['schema'] in (INITIAL_V2, NAMED_V2) else None)))
+                self.profiles = stack.enter_context(mock.patch.object(m, '_initial_profiles', return_value=None))
+                stack.enter_context(mock.patch.object(m, '_GUARD_POPEN', self.guard_popen))
+            else:
+                stack.enter_context(mock.patch.object(m, '_validate_scope', return_value=None))
+                self.initial = stack.enter_context(mock.patch.object(m, '_check_initial', return_value=None))
             stack.enter_context(mock.patch.object(m, 'subprocess', types.SimpleNamespace(
                 Popen=self.popen, PIPE=subprocess.PIPE, DEVNULL=subprocess.DEVNULL,
                 CREATE_NO_WINDOW=getattr(subprocess, 'CREATE_NO_WINDOW', 0))))
             if not WINDOWS:
                 stack.enter_context(mock.patch.object(m, 'os', types.SimpleNamespace(
                     name='nt', environ=dict(os.environ), getpid=os.getpid, fsync=os.fsync)))
-            with m.open_owned_or_stage_a_v1(self.owner, self.source, {'repo': self.repo},
+            with m.open_owned_or_stage_a_v1(self.owner, self.source, self.context,
                                             emit=lambda value: None) as live:
                 yield live
 
@@ -273,8 +282,13 @@ class Harness:
         head, _, body = self.attempt.read_bytes().partition(b'\n')
         return head.decode(), json.loads(body)
 
+    def guard_popen(self, argv, **options):
+        child = subprocess.Popen(argv, **options)
+        self.guard_children.append((list(argv), dict(options), child))
+        return child
+
     def cleanup(self):
-        for child in self.children:
+        for child in self.children + [entry[2] for entry in self.guard_children]:
             if child.poll() is None:
                 child.kill()
             child.wait(10)
@@ -365,7 +379,10 @@ class DirectAdmission(Base):
                     'schema', 'operation', 'grant_sha256', 'cli_version', 'selection_sha256', 'image',
                     'installation_receipt', 'attempt_receipt', 'cwd', 'codex_home', 'argv', 'startup_requirements',
                     'runtime_configuration', 'thread_id', 'authority_ceiling', 'stage', 'refusal', 'host_process',
-                    'wire_prefix_sha256', 'wire_prefix_bytes', 'source_materialized_at_startup'})
+                    'wire_prefix_sha256', 'wire_prefix_bytes', 'source_materialized_at_startup',
+                    'initial_guard_reader'})
+                # The constructed _check_initial is mocked here: no guard-reader child (see InitialGuardReaderChild).
+                self.assertEqual(sidecar['initial_guard_reader'], {'spawned': False, 'reads': 0})
                 self.assertEqual((sidecar['schema'], sidecar['stage'], sidecar['refusal'], sidecar['authority_ceiling']),
                                  ('implementaudit.or-owned-stdio-admission.v1', 'ADMITTED', None, 'NONE'))
                 self.assertEqual((sidecar['operation'], sidecar['thread_id'], sidecar['cli_version']),
@@ -984,6 +1001,289 @@ class SuccessorScope(unittest.TestCase):
         self.assertEqual(list(self.module.APP_SERVER_ARGUMENTS), SERVER_ARGS)
         for flag in ('--listen', '--stdio', '--startup-oauth', '--startup-sign-out'):
             self.assertNotIn(flag, self.module.STARTUP_REQUIREMENTS_ARGUMENTS)
+
+
+class RotationError(RuntimeError):
+    """The stub owner's claim refusal class (same name as the claim's)."""
+
+
+# A real claim stand-in, loaded by the launcher's guard-reader child from the pinned owner path. Its behaviour is
+# selected by guard-scenario.json beside it (mode, first read it applies from); every call is logged with its pid.
+FAKE_CLAIM = b'''"""Constructed claim stand-in for the guard-reader child; never the real claim module."""
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+READS = 0
+
+
+class RotationError(RuntimeError):
+    pass
+
+
+def canonical(value):
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False,
+                      allow_nan=False).encode("utf-8")
+
+
+def _log(text):
+    with open(HERE / "guard-child.log", "a") as stream:
+        stream.write(text + "\\n")
+
+
+def discover(controller):
+    _log("discover %d %s %s" % (os.getpid(), controller, Path.cwd()))
+    return {"controller": controller}
+
+
+def resolve_pre_pointer_guards(context):
+    global READS
+    READS += 1
+    _log("read %d %d" % (os.getpid(), READS))
+    scenario = json.loads((HERE / "guard-scenario.json").read_text())
+    snapshot, mode = scenario["snapshot"], scenario["mode"] if READS >= scenario["from"] else "ok"
+    raw = sys.__stdout__.buffer
+    if mode == "memory":
+        raise RotationError("process peak memory exceeds frozen bound; no publication authorised")
+    if mode == "other_identity":
+        snapshot["predecessor"]["claim_id"] = "0" * 32
+    if mode == "changed":
+        snapshot["owner_map_sha256"] = "f" * 64
+    if mode == "hang":
+        time.sleep(3600)
+    if mode == "exit":
+        os._exit(3)
+    if mode == "malformed":
+        raw.write(b"NOT A GUARD REPLY\\n")
+        raw.flush()
+    if mode == "oversize":
+        raw.write(b"OK " + b"A" * 20000 + b"\\n")
+        raw.flush()
+        time.sleep(3600)
+    if mode == "lookup":
+        raise LookupError("not a claim refusal")
+    return snapshot
+'''
+
+
+def process_alive(pid):
+    """STILL_ACTIVE through a fresh query handle (the Popen handle keeps the pid from being reused)."""
+    import ctypes
+    kernel = ctypes.WinDLL('kernel32', use_last_error=True)
+    kernel.OpenProcess.restype = ctypes.c_void_p
+    handle = kernel.OpenProcess(0x1000, False, pid)
+    if not handle:
+        return False
+    try:
+        code = ctypes.c_ulong()
+        kernel.GetExitCodeProcess(ctypes.c_void_p(handle), ctypes.byref(code))
+        return code.value == 259
+    finally:
+        kernel.CloseHandle(ctypes.c_void_p(handle))
+
+
+class GuardHarness(Harness):
+    """The REAL _check_initial through the launcher's guard-reader child running FAKE_CLAIM as a subprocess."""
+
+    def __init__(self, test, schema=NAMED_V2, mode='ok', start=1, **options):
+        super().__init__(test, schema=schema, **options)
+        self.guard = True
+        owners = self.dir / 'owners'
+        self.claim_path, self.log = owners / 'claim-run-rotation.py', owners / 'guard-child.log'
+        self.claim_path.write_bytes(FAKE_CLAIM)
+        self.grant['producer_pins']['claim'] = self.pin(self.claim_path)
+        identity = {'controller': 'dg18-controller', 'claim_id': 'b' * 32,
+                    'run_root_identity': '.IMPLEMENTAUDIT/runs/test-Ab12Cd'}
+        self.context = dict(identity, repo=self.repo, controller_oid='a' * 40, run_root=self.repo)
+        self.owner.RotationError = RotationError
+        self.owner.git_environment = lambda: {'GIT_TERMINAL_PROMPT': '0'}
+        if schema in (INITIAL_V2, NAMED_V2):
+            old = {'controller': 'a' * 40, 'pointer': None, 'marker': None, 'invalidation': None}
+            previous = dict(identity, controller_oid='a' * 40, head='c' * 40, tree='d' * 40,
+                            receipt_ref='refs/test/G0001', receipt_oid='e' * 40,
+                            receipt_schema='implementaudit.continuity-receipt.v2', pointer_oid=None,
+                            migration_marker_oid=None, invalidation_oid='none',
+                            state_sha256='1' * 64, roadmap_sha256='2' * 64)
+            self.snapshot = {'schema': 'implementaudit.pre-pointer-guard-read.v1', 'predecessor': previous,
+                             'owner_map_sha256': 'a' * 64, 'artifacts': {'graph': 'f' * 64}}
+            self.grant.update(expected_old=old, candidate=previous['head'], tree=previous['tree'],
+                              receipt_token=previous['receipt_ref'] + '@' + previous['receipt_oid'],
+                              initial_guard_sha256=hashlib.sha256(self.owner.canonical(self.snapshot)).hexdigest())
+            self.owner.authorities = lambda context: dict(old)
+        else:
+            self.snapshot = None
+        self.scenario(mode, start)
+
+    def scenario(self, mode, start=1):
+        (self.dir / 'owners' / 'guard-scenario.json').write_text(json.dumps(
+            {'mode': mode, 'from': start, 'snapshot': self.snapshot}))
+
+    def lines(self, kind):
+        return [line.split() for line in (self.log.read_text().splitlines() if self.log.exists() else [])
+                if line.startswith(kind + ' ')]
+
+
+@unittest.skipUnless(WINDOWS, 'the launcher requires Windows; the guard reader child is a Windows subprocess here')
+class InitialGuardReaderChild(Base):
+    def assert_reader_gone(self, h):
+        self.assertEqual(len(h.guard_children), 1)
+        child = h.guard_children[0][2]
+        self.assertIsNotNone(child.poll(), 'the guard reader outlived the launcher')
+        self.assertFalse(process_alive(child.pid))
+        return child
+
+    def test_named_initial_startup_reads_through_one_lazy_child(self):
+        for schema, reads in ((NAMED_V2, 13), (INITIAL_V2, 11)):
+            with self.subTest(schema=schema):
+                h = GuardHarness(self, schema=schema)
+                with h.launched() as (producer, facts):
+                    self.assertEqual(facts['thread_id'], THREAD)
+                    self.assertEqual(len(h.guard_children), 1)  # One persistent child for every read.
+                    argv, options, child = h.guard_children[0]
+                    self.assertIsNone(child.poll())  # Alive through the with-body; retired at exit.
+                    self.assertEqual(argv[:5], [sys.executable, '-I', '-B', '-c', h.module._GUARD_CHILD_CODE])
+                    self.assertEqual(argv[5:], [str(h.claim_path), 'dg18-controller'])
+                    self.assertEqual((options['cwd'], options['stderr'], options['stdin'], options['stdout']),
+                                     (str(h.repo), subprocess.DEVNULL, subprocess.PIPE, subprocess.PIPE))
+                    self.assertEqual(options['creationflags'], subprocess.CREATE_NO_WINDOW)
+                    self.assertEqual(options['env']['GIT_TERMINAL_PROMPT'], '0')
+                    self.assertNotIn('CODEX_HOME', options['env'])
+                    served = {int(line[1]) for line in h.lines('read')}
+                    self.assertEqual(served, {child.pid})
+                    self.assertEqual(len(h.lines('read')), reads)
+                    self.assertEqual(len(h.lines('discover')), 1)  # The child's context is built once.
+                    self.assertEqual(h.profiles.call_count, reads)  # Profiles still checked in the parent.
+                    sidecar = h.sidecar_value()
+                    self.assertEqual(sidecar['initial_guard_reader'], {'spawned': True, 'reads': reads})
+                    self.assertEqual(sidecar['stage'], 'ADMITTED')
+                self.assert_reader_gone(h)
+                self.assertTrue(all(child.poll() is not None for child in h.children))
+                self.assertEqual([argv[1:] for argv in h.popen_calls], [PRECHECK_ARGS, SERVER_ARGS])
+
+    def test_managed_schemas_never_start_the_reader(self):
+        for schema in (V3, NAMED_V3):
+            with self.subTest(schema=schema):
+                h = GuardHarness(self, schema=schema)
+                h.run()
+                self.assertEqual(h.guard_children, [])
+                self.assertEqual(h.sidecar_value()['initial_guard_reader'], {'spawned': False, 'reads': 0})
+                self.assertFalse(h.log.exists())
+
+    def test_refusal_before_the_first_initial_check_starts_no_reader(self):
+        h = GuardHarness(self)
+
+        def changed():
+            h.module.OR_STAGE_A_GRANT_PIN = dict(h.module.OR_STAGE_A_GRANT_PIN, sha256='0' * 64)
+        h.after_select = changed
+        self.refused_pre_attempt(h, 'OR_STAGE_A_PIN_CHANGED')
+        self.assertEqual(h.guard_children, [])
+
+    def test_claim_bytes_differing_from_the_producer_pin_start_no_reader(self):
+        h = GuardHarness(self)
+        h.claim_path.write_bytes(FAKE_CLAIM + b'# changed after pinning\n')
+        self.refused_pre_attempt(h, 'OR_STAGE_A_PIN_CHANGED')
+        self.assertEqual(h.guard_children, [])
+        self.assertFalse(h.log.exists())
+
+    def test_claim_located_elsewhere_than_the_owner_starts_no_reader(self):
+        h = GuardHarness(self)
+        other = h.dir / 'other-claim.py'
+        other.write_bytes(FAKE_CLAIM)
+        h.grant['producer_pins']['claim'] = h.pin(other)
+        self.refused_pre_attempt(h, 'OR_STAGE_A_DEPENDENCY_LOCATION')
+        self.assertEqual(h.guard_children, [])
+
+    def test_child_memory_refusal_surfaces_unchanged_before_and_after_the_marker(self):
+        h = GuardHarness(self, mode='memory')
+        with self.assertRaises(RotationError) as caught:
+            h.run()
+        self.assertEqual(str(caught.exception),
+                         'process peak memory exceeds frozen bound; no publication authorised')
+        self.assertFalse(h.attempt.exists())
+        self.assert_reader_gone(h)
+        # From the fourth read (the first check after the one-shot marker): a spent attempt, as observed live.
+        h = GuardHarness(self, mode='memory', start=4)
+        with self.assertRaises(RotationError) as caught:
+            h.run()
+        self.assertIs(type(caught.exception), RotationError)
+        self.assertEqual(str(caught.exception),
+                         'process peak memory exceeds frozen bound; no publication authorised')
+        sidecar = h.sidecar_value()
+        self.assertEqual((sidecar['stage'], sidecar['refusal']), ('FAILED_AFTER_ATTEMPT', 'RotationError'))
+        self.assertEqual(sidecar['initial_guard_reader'], {'spawned': True, 'reads': 4})
+        self.assertEqual(h.popen_calls, [])  # Refused before the pre-server read: the image never ran.
+        self.assert_reader_gone(h)
+
+    def test_changed_snapshot_is_the_existing_binding_refusal(self):
+        h = GuardHarness(self, mode='changed')
+        with self.assertRaisesRegex(ValueError, '^OR_STAGE_A_INITIAL_BINDING_CHANGED$'):
+            h.run()
+        self.assert_reader_gone(h)
+
+    def test_snapshot_for_another_claim_identity_refuses(self):
+        h = GuardHarness(self, mode='other_identity')
+        with self.assertRaisesRegex(ValueError, '^OR_STAGE_A_INITIAL_GUARD_READER$'):
+            h.run()
+        self.assertEqual(h.profiles.call_count, 0)  # Refused before the parent used the foreign predecessor.
+        self.assert_reader_gone(h)
+
+    def test_reader_failures_refuse_with_the_static_code_and_kill_the_child(self):
+        for mode, start in (('hang', 1), ('exit', 1), ('malformed', 1), ('oversize', 1), ('lookup', 1),
+                            ('hang', 5), ('exit', 6)):
+            with self.subTest(mode=mode, start=start):
+                h = GuardHarness(self, mode=mode, start=start)
+                started = time.monotonic()
+                with mock.patch.object(h.module, 'INITIAL_GUARD_READ_SECONDS', 1.5), \
+                        mock.patch.object(h.module, 'INITIAL_GUARD_REPLY_BYTES', 4096):
+                    with self.assertRaisesRegex(ValueError, '^OR_STAGE_A_INITIAL_GUARD_READER$'):
+                        h.run()
+                elapsed = time.monotonic() - started
+                self.assertLess(elapsed, 30)
+                if mode == 'hang':
+                    self.assertGreaterEqual(elapsed, 1.5)
+                child = self.assert_reader_gone(h)
+                self.assertEqual({int(line[1]) for line in h.lines('read')}, {child.pid})
+                self.assertEqual(len(h.lines('read')), start)  # Never retried, never restarted.
+                if start > 4:  # After the marker: a spent attempt with the reader's record.
+                    sidecar = h.sidecar_value()
+                    self.assertEqual((sidecar['stage'], sidecar['refusal']), ('FAILED_AFTER_ATTEMPT', 'ValueError'))
+                    self.assertEqual(sidecar['initial_guard_reader'], {'spawned': True, 'reads': start})
+                    self.assertTrue(all(process.poll() is not None for process in h.children))
+                else:
+                    self.assertFalse(h.attempt.exists())
+
+    def test_exception_in_the_with_body_kills_the_child(self):
+        h = GuardHarness(self)
+        with self.assertRaisesRegex(RuntimeError, 'body failed'):
+            with h.launched():
+                self.assertIsNone(h.guard_children[0][2].poll())
+                raise RuntimeError('body failed')
+        self.assert_reader_gone(h)
+
+    def test_grant_watchdog_kills_the_child_inside_the_with_body(self):
+        h = GuardHarness(self)
+        h.source.operation_deadline_v1 = time.monotonic() + 8
+        observed = {}
+        with contextlib.suppress(Exception):  # The host is killed too; only the reader's fact is asserted.
+            with h.launched():
+                child = h.guard_children[0][2]
+                observed['alive_at_yield'] = child.poll() is None
+                deadline = time.monotonic() + 20
+                while child.poll() is None and time.monotonic() < deadline:
+                    time.sleep(0.05)
+                observed['killed_in_body'] = child.poll() is not None
+        self.assertEqual(observed, {'alive_at_yield': True, 'killed_in_body': True})
+        self.assert_reader_gone(h)
+
+    def test_direct_check_without_a_bound_reader_refuses_a_module_owner(self):
+        module = load(PATH, 'compat_start_unbound')
+        owner = types.ModuleType('claim_like')
+        owner.resolve_pre_pointer_guards = lambda context: self.fail('read in process')
+        with self.assertRaisesRegex(ValueError, '^OR_STAGE_A_INITIAL_GUARD_READER$'):
+            module._initial_guard_snapshot(owner, {})
 
 
 if __name__ == '__main__':
