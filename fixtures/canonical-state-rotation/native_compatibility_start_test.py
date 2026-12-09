@@ -136,7 +136,7 @@ class Harness:
         self.rollout = self.profile / 'sessions' / ('rollout-stub-' + THREAD + '.jsonl')
         if materialize == 'eager':
             self.rollout.write_bytes(b'')
-        else:  # The stub reports the path at thread/start without a file (Codex 0.175.0 creates it at the first turn).
+        else:  # The stub reports the path at thread/start without a file (Codex 0.175.0 defers creation).
             (self.side / 'rollout-materialize').write_text(materialize)
         self.chained = []
         owners = self.dir / 'owners'
@@ -663,7 +663,7 @@ class ExplicitHome(Base):
 @unittest.skipUnless(WINDOWS, 'the launcher requires Windows')
 class SourceMaterialization(Base):
     """Codex 0.175.0 (THREADSTART-PROBE.json: path_exists_now/after_1s false, path under <home>/sessions) reports
-    thread.path at thread/start and creates the rollout file only at the first turn. Both cases are admitted and
+    thread.path at thread/start without yet creating the rollout file. Both cases are admitted and
     recorded; every namespace, shape or alias anomaly stays OR_STAGE_A_SOURCE_NAMESPACE."""
 
     LAZY_NAME = 'rollout-2026-12-09T00-00-00-' + THREAD + '.jsonl'
@@ -749,7 +749,7 @@ class SourceMaterialization(Base):
 @unittest.skipUnless(WINDOWS, 'the launcher requires Windows')
 class NamedManagedStartup(Base):
     """named-v3: the managed (pointer/marker) route's guards with the named-initial route's naming steps. Codex 0.175.0
-    materialises the rollout when the thread is named; the lazy stub mirrors that (and the first turn)."""
+    materialises the rollout when the thread is named; the lazy stub mirrors that (first-turn creation is a stub control)."""
 
     LAZY_NAME = 'rollout-2026-12-09T00-00-00-' + THREAD + '.jsonl'
 

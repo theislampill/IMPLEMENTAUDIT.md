@@ -2224,7 +2224,7 @@ class NativeHealthEntryV1:
     def _source_after_turn(self, facts):
         """HEALTH_ONLY: after the witnessed turn, the startup source path must now be a materialized rollout file.
 
-        Codex 0.175.0 creates it only at the first turn. Same launcher check (stage_a_source_path_v1) with
+        Codex 0.175.0 defers creation past thread/start. Same launcher check (stage_a_source_path_v1) with
         require_materialized: regular, strict self-resolution, under <home>/sessions, owner.safe_chain. Size only."""
         try:
             runner, chain_owner, home = self._source_check

@@ -51,9 +51,9 @@ import time
 
 MODE, SIDE, ROLLOUT = sys.argv[1], Path(sys.argv[2]), sys.argv[3]
 # Rollout materialisation, orthogonal to MODE, from SIDE/rollout-materialize: absent = eager (the harness creates the
-# file before launch; the stub never touches it); 'lazy' = Codex 0.175.0 as observed (no file at thread/start or
-# thread/read; created, parents included, when thread/name/set or the first turn/start arrives, as observed on
-# 0.175.0); 'never' = never created.
+# file before launch; the stub never touches it); 'lazy' = no file at thread/start or thread/read (observed on
+# Codex 0.175.0); created, parents included, when thread/name/set arrives (observed on 0.175.0) or when the
+# first turn/start arrives (a stub control, not observed on the real binary); 'never' = never created.
 MATERIALIZE = ((SIDE / 'rollout-materialize').read_text().strip()
                if (SIDE / 'rollout-materialize').exists() else 'eager')
 if '--print-startup-config' in sys.argv[4:]:

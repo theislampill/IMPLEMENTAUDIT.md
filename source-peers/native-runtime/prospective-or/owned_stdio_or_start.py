@@ -327,7 +327,7 @@ def stage_a_source_path_v1(owner, profile, source_path, thread_id, *, require_ma
     """The rollout source namespace: the file's byte size when it exists, None when not yet materialized.
 
     Exists: a regular, non-reparse file that strictly resolves to itself and passes owner.safe_chain. Absent (Codex
-    0.175.0 creates it at the first turn): its lexically normal path, and the deepest existing ancestor (inside
+    0.175.0 defers creation past thread/start): its lexically normal path, and the deepest existing ancestor (inside
     `sessions`, or the home itself while `sessions` is absent) is a non-reparse directory that strictly resolves to
     itself and passes the same owner.safe_chain. Any other shape, alias or reparse is OR_STAGE_A_SOURCE_NAMESPACE."""
     reason = 'OR_STAGE_A_SOURCE_NAMESPACE'
@@ -889,7 +889,7 @@ def open_owned_or_stage_a_v1(owner, source, context, *, emit):
                 require(read['thread']['id'] == thread and read['thread']['name'] == _STARTUP_NAME,
                         'OR_STAGE_A_NAME_READBACK')
             facts = loop.live_acquisition_facts_v1()
-            # 0.175.0 reports the rollout path at thread/start but creates the file only at the first turn.
+            # 0.175.0 reports the rollout path at thread/start but has not yet created the file.
             size = stage_a_source_path_v1(owner, profile, facts['source_path'], facts['thread_id'])
             facts = dict(facts, source_materialized_at_startup=size is not None)
             check()

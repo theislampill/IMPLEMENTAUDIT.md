@@ -3609,7 +3609,7 @@ for path in (repo, profile / 'sessions', side, operator_dir):
     path.mkdir(parents=True)
 (profile / 'config.toml').write_bytes(b'model = "stub-model"\n')
 rollout = profile / 'sessions' / ('rollout-stub-' + THREAD + '.jsonl')
-if scenario.endswith(('_lazy', '_never')):  # Codex 0.175.0: thread.path reported, file created at the first turn.
+if scenario.endswith(('_lazy', '_never')):  # Codex 0.175.0: thread.path reported, file not yet created.
     rollout = profile / 'sessions' / '2026' / '12' / '09' / ('rollout-2026-12-09T00-00-00-' + THREAD + '.jsonl')
     (side / 'rollout-materialize').write_text(scenario.rsplit('_', 1)[1])
 else:
