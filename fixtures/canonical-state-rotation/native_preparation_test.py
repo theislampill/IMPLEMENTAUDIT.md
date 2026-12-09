@@ -207,7 +207,13 @@ class PreparationControls(unittest.TestCase):
             if not named:
                 rollout.touch()
             source = mock.Mock(__file__=str(OR_SOURCE_TEMPLATE))
-            source.owned_stdio_observation_profile_v1.return_value = None
+            descriptor = {'schema': 'implementaudit.codex-observation-selection.v1',
+                          'grammar_id': 'codex-app-server-0.174.0-windows-owned-stdio-v1', 'compatibility_sha256': '5' * 64}
+            # Constructed admission result of the CSO's pure validator (its own controls are separate).
+            source.require_owned_stdio_release_v1.return_value = {
+                'cli_version': '0.175.0', 'compatibility_sha256': '5' * 64, 'observation_profile': descriptor,
+                'config_contract': 'DG18-OWNED-STDIO-CONFIG-V1'}
+            source.owned_stdio_observation_grammar_v1.return_value = descriptor['grammar_id']
             producer = source.own_live_stdio_process_v1.return_value
             binary = {'path': str(root / 'inert.exe'), 'bytes': 123, 'sha256': '3' * 64}
             producer.process_identity = {'image': binary['path']}
@@ -236,9 +242,15 @@ class PreparationControls(unittest.TestCase):
                          'helper': OR_SOURCE_TEMPLATE.with_name('bounded_source_owner.py'),
                          'claim': Path(claim.__file__)}.items()},
                      'initialize': {'clientInfo': {'name': 'inert'}}, 'thread_start': {'cwd': str(root / 'repo')},
-                     'expires_at_ms': time.time_ns() // 1_000_000 + 10000, 'maximum_seconds': 9}
+                     'expires_at_ms': time.time_ns() // 1_000_000 + 10000, 'maximum_seconds': 9,
+                     'schema': 'implementaudit.or-owned-stdio-stage-a.v3',
+                     'native_compatibility': {'constructed': 'record passed verbatim to the CSO'}}
             if named:
-                grant.update(schema=driver._NAMED_INITIAL, effect='ONE_NAMED_OR_STARTUP_WITHOUT_MODEL_OR_ROTATION')
+                grant.update(schema='implementaudit.or-owned-stdio-stage-a.named-initial-v2',
+                             effect='ONE_NAMED_OR_STARTUP_WITHOUT_MODEL_OR_ROTATION')
+            release = {'tag_name': 'rust-v0.175.0', 'draft': False, 'prerelease': False,
+                       'assets': [{'name': 'codex-x86_64-pc-windows-msvc.exe', 'digest': 'sha256:' + '4' * 64,
+                                   'size': binary['bytes']}]}
             claim.decode_json.return_value = grant
             claim.canonical.return_value = b'fixture'
             claim.PinnedFile.return_value.__enter__ = mock.Mock(return_value=mock.Mock())
@@ -246,17 +258,16 @@ class PreparationControls(unittest.TestCase):
             claim.PinnedFile.return_value.__enter__.return_value.read.return_value = Path(driver.__file__).read_bytes()
             with mock.patch.object(driver, 'OR_STAGE_A_GRANT_PIN', {'fixture': True}), \
                     mock.patch.object(driver, '_runner_template', return_value=grant['runner_template']), \
-                    mock.patch.object(driver, '_held_pin', return_value=(mock.Mock(), b'inert')), \
-                    mock.patch.object(driver, '_current_release', return_value={'stable':'0.153.4'}) as latest, \
+                    mock.patch.object(driver, '_held_pin', return_value=(mock.Mock(), b'# inert held config\n')), \
+                    mock.patch.object(driver, '_release_read', return_value=(release, '6' * 64)) as tagged, \
                     mock.patch.object(driver, '_check_initial'), mock.patch.object(driver, '_validate_scope'), \
                     mock.patch.object(driver.subprocess, 'Popen') as start:
-                latest.side_effect = ValueError('OR_STAGE_A_CLI_IDENTITY')
-                with self.assertRaisesRegex(ValueError, 'OR_STAGE_A_CLI_IDENTITY'):
+                with self.assertRaisesRegex(ValueError, 'OR_STAGE_A_CLI_IDENTITY'):  # Official asset digest differs.
                     with driver.open_owned_or_stage_a_v1(claim, source, {'repo': root / 'repo'}, emit=mock.Mock()):
                         self.fail('stale image launched')
                 start.assert_not_called()
                 self.assertFalse((profile / '.or-stage-a-start-fixture').exists())
-                latest.side_effect = None
+                release['assets'][0]['digest'] = 'sha256:' + binary['sha256']
                 with driver.open_owned_or_stage_a_v1(claim, source, {'repo': root / 'repo'}, emit=mock.Mock()) as live:
                     self.assertEqual(live, (producer, facts))
                     self.assertIs(source.own_live_stdio_process_v1.call_args.args[0], start.return_value)
@@ -635,6 +646,10 @@ class ProspectiveOpenReadinessControls(unittest.TestCase):
         route_path = REPO / 'source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py'
         self.selected = dict(root_thread_id='root', root_source=str(self.root / 'constructed-rollout.jsonl'),
             profile_id=self.source.WINDOW_PROFILE_V2,
+            # The explicitly retained historical window route (conservative grammar): the real CSO classifies
+            # only labeled selections, never an unlabeled one as historical.
+            schema='implementaudit.codex-owned-stdio-provider-selection.v2', cli_version='0.166.0',
+            native_version='codex-cli 0.166.0',
             episode_owner=dict(module_pin=_preparation_fixture_pin(route_path), repository=str(self.root),
                                controller='controller'), pending_owner={'store': str(self.root / 'unused-pending')})
         self.runtime = (self.selected, None, None, self.helper, None)

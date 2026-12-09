@@ -42,25 +42,55 @@ def _release_read(host, path, end):
         connection.close()
 
 
-def _current_release(binary, end):
-    npm, npm_sha = _release_read('registry.npmjs.org', '/@openai%2fcodex/latest', end)
-    gh, gh_sha = _release_read('api.github.com', '/repos/openai/codex/releases/latest', end)
-    version = npm.get('version')
-    require(npm.get('name') == '@openai/codex' and type(version) is str
-            and re.fullmatch(r'[0-9]+[.][0-9]+[.][0-9]+', version)
-            and gh.get('draft') is False and gh.get('prerelease') is False
-            and gh.get('tag_name') == 'rust-v' + version
-            and type(gh.get('assets')) is list, 'OR_STAGE_A_STABLE_DISAGREEMENT')
-    assets = [a for a in gh['assets'] if a['name'] == 'codex-x86_64-pc-windows-msvc.exe']
-    require(len(assets) == 1 and assets[0]['digest'] == 'sha256:' + binary['sha256']
-            and assets[0]['size'] == binary['bytes'], 'OR_STAGE_A_CLI_IDENTITY')
-    return dict(stable=version, image_sha256=binary['sha256'], npm_sha256=npm_sha,
-                github_sha256=gh_sha, observed_ns=time.time_ns())
+_RELEASE = r'[0-9]+[.][0-9]+[.][0-9]+'
+_ASSET = 'codex-x86_64-pc-windows-msvc.exe'
 
 
-def _observation_config_0174(source, observation_profile, raw):
-    if observation_profile != source.OWNED_STDIO_OBSERVATION_0174:
-        return
+def _tagged_release(binary, release, end):
+    """Positive official origin for the exact selected release; never a "latest" query.
+
+    Publication of another release is a separate currency observation and does not change this image's
+    evidence. A failed or unreachable read is a pre-spawn refusal, never accepted origin."""
+    import http.client
+    require(type(release) is str and re.fullmatch(_RELEASE, release), 'OR_STAGE_A_COMPATIBILITY_RESULT')
+    tag = 'rust-v' + release
+    try:
+        gh, gh_sha = _release_read('api.github.com', '/repos/openai/codex/releases/tags/' + tag, end)
+    except (OSError, http.client.HTTPException) as exc:
+        raise ValueError('OR_STAGE_A_TAGGED_RELEASE_UNREACHABLE') from exc
+    require(type(gh) is dict and gh.get('draft') is False and gh.get('prerelease') is False
+            and gh.get('tag_name') == tag and type(gh.get('assets')) is list,
+            'OR_STAGE_A_TAGGED_RELEASE_NOT_STABLE')
+    assets = [a for a in gh['assets'] if type(a) is dict and a.get('name') == _ASSET]
+    require(len(assets) == 1 and assets[0].get('digest') == 'sha256:' + binary['sha256']
+            and type(assets[0].get('size')) is int and assets[0]['size'] == binary['bytes'],
+            'OR_STAGE_A_CLI_IDENTITY')
+    return dict(release=release, tag=tag, repository='openai/codex', asset=_ASSET,
+                image_sha256=binary['sha256'], github_sha256=gh_sha, observed_ns=time.time_ns())
+
+
+def _compatibility(source, binary, record):
+    """The CSO's pure release admission; an absent owner or unexpected result refuses (no literal fallback)."""
+    resolve = getattr(source, 'require_owned_stdio_release_v1', None)
+    grammar = getattr(source, 'owned_stdio_observation_grammar_v1', None)
+    require(callable(resolve) and callable(grammar), 'OR_STAGE_A_COMPATIBILITY_OWNER_ABSENT')
+    result = resolve(binary, record, purpose='startup')
+    require(type(result) is dict and set(result) == {'cli_version', 'compatibility_sha256',
+                                                     'observation_profile', 'config_contract'}
+            and type(result['cli_version']) is str and re.fullmatch(_RELEASE, result['cli_version'])
+            and type(result['compatibility_sha256']) is str
+            and re.fullmatch('[0-9a-f]{64}', result['compatibility_sha256'])
+            and result['config_contract'] == 'DG18-OWNED-STDIO-CONFIG-V1'
+            and type(result['observation_profile']) is dict
+            and set(result['observation_profile']) == {'schema', 'grammar_id', 'compatibility_sha256'}
+            and result['observation_profile']['schema'] == 'implementaudit.codex-observation-selection.v1'
+            and result['observation_profile']['compatibility_sha256'] == result['compatibility_sha256'],
+            'OR_STAGE_A_COMPATIBILITY_RESULT')
+    require(grammar(result['observation_profile']) is not None, 'OR_STAGE_A_COMPATIBILITY_RESULT')
+    return result
+
+
+def _conservative_config(raw):
     # Exact tagged ConfigToml/ConfigProfile keys, parsed before the attempt or
     # process start. Traverse all named profiles: no inherited hook/MCP route.
     require(type(raw) is bytes and len(raw) <= 128 * 1024, 'OBSERVATION_0174_CONFIG_BOUND')
@@ -129,6 +159,20 @@ _INITIAL_STAGE = 'implementaudit.or-owned-stdio-stage-a.initial-v1'
 
 
 _NAMED_INITIAL = 'implementaudit.or-owned-stdio-stage-a.named-initial-v1'
+# Successor schemas: each adds exactly `native_compatibility` to its historical population. Historical
+# schemas keep their parsing (field population and effect) but are refused before any launch attempt.
+_SUCCESSORS = {'implementaudit.or-owned-stdio-stage-a.v3': 'implementaudit.or-owned-stdio-stage-a.v2',
+               'implementaudit.or-owned-stdio-stage-a.initial-v2': _INITIAL_STAGE,
+               'implementaudit.or-owned-stdio-stage-a.named-initial-v2': _NAMED_INITIAL}
+
+
+def _schema(grant):
+    """(historical-equivalent schema, successor?) for a grant; unknown values map to themselves."""
+    schema = grant.get('schema') if type(grant) is dict else None
+    successor = type(schema) is str and schema in _SUCCESSORS
+    return (_SUCCESSORS[schema] if successor else schema), successor
+
+
 _STARTUP_NAME = 'DG18 owned startup'
 
 
@@ -189,13 +233,16 @@ def _validate_scope(owner, context, grant):
               'runner_process', 'runner_template', 'subject', 'candidate', 'tree',
               'expected_old', 'receipt_token', 'binary', 'profile', 'profile_config',
               'producer_pins', 'initialize', 'thread_start', 'expires_at_ms', 'maximum_seconds'}
-    initial = type(grant) is dict and grant.get('schema') in (_INITIAL_STAGE, _NAMED_INITIAL)
+    schema, successor = _schema(grant)
+    initial = type(grant) is dict and schema in (_INITIAL_STAGE, _NAMED_INITIAL)
     if initial:
         fields.add('initial_guard_sha256')
+    if successor:
+        fields.add('native_compatibility')
     require(type(grant) is dict and set(grant) == fields
-            and (initial or grant['schema'] == 'implementaudit.or-owned-stdio-stage-a.v2')
+            and (initial or schema == 'implementaudit.or-owned-stdio-stage-a.v2')
             and grant['effect'] == ('ONE_NAMED_OR_STARTUP_WITHOUT_MODEL_OR_ROTATION'
-                                    if grant['schema'] == _NAMED_INITIAL else 'ONE_OR_STARTUP_WITHOUT_MODEL_OR_ROTATION')
+                                    if schema == _NAMED_INITIAL else 'ONE_OR_STARTUP_WITHOUT_MODEL_OR_ROTATION')
             and type(grant['operation']) is str and re.fullmatch('[A-Za-z0-9-]{1,80}', grant['operation'])
             and all(type(grant[key]) is str and grant[key] for key in ('owner_decision_locator', 'operator'))
             and type(grant['expires_at_ms']) is int and type(grant['maximum_seconds']) is int
@@ -223,6 +270,11 @@ def _validate_scope(owner, context, grant):
             and thread['approvalPolicy'] == 'never' and thread['experimentalRawEvents'] is True
             and all(type(thread[key]) is str and thread[key] for key in ('model', 'modelProvider')),
             'OR_STAGE_A_RPC_SCOPE')
+    if successor:
+        # The consumed grammar needs the experimental surface and every notification it consumes.
+        capabilities = grant['initialize'].get('capabilities')
+        require(type(capabilities) is dict and capabilities.get('experimentalApi') is True
+                and capabilities.get('optOutNotificationMethods', []) == [], 'OR_STAGE_A_RPC_SCOPE')
 
 
 class OrStdioCustodyV1:
@@ -439,6 +491,10 @@ def open_owned_or_stage_a_v1(owner, source, context, *, emit):
         grant_handle, raw = _held_pin(owner, stack, OR_STAGE_A_GRANT_PIN, 64 * 1024)
         grant = owner.decode_json(raw)
         _validate_scope(owner, context, grant)
+        schema, successor = _schema(grant)
+        # A historical grant keeps its parsing, but carries no selected compatibility: it is never a route
+        # around current admission. Refused before any image hold, attempt marker or spawn.
+        require(successor, 'OR_STAGE_A_COMPATIBILITY_REQUIRED')
         remaining = (grant['expires_at_ms'] - time.time_ns() // 1_000_000) / 1000
         require(remaining > 0, 'OR_STAGE_A_EXPIRED')
         end = time.monotonic() + min(remaining, grant['maximum_seconds'])
@@ -448,8 +504,10 @@ def open_owned_or_stage_a_v1(owner, source, context, *, emit):
         binary = grant['binary']
         image_handle, _ = _held_pin(owner, stack, binary, 512 * 1024 * 1024, image=True)
         profile = Path(grant['profile'])
-        require(profile.is_absolute() and profile.resolve(strict=True) == profile and profile.is_dir()
-                and profile.parent == context['repo'].parent and profile.name == 'profile',
+        # An explicit, owner-selected existing home (not necessarily the adjacent default): canonical,
+        # nonaliased directory, safe physical chain, held exact config, explicit child CODEX_HOME and the
+        # one-shot attempt marker are the guards; no home is created, selected or authenticated here.
+        require(profile.is_absolute() and profile.resolve(strict=True) == profile and profile.is_dir(),
                 'OR_STAGE_A_PROFILE_ALIAS')
         owner.safe_chain(profile)
         require(Path(grant['profile_config']['path']) == profile / 'config.toml', 'OR_STAGE_A_CONFIG_LOCATION')
@@ -476,7 +534,7 @@ def open_owned_or_stage_a_v1(owner, source, context, *, emit):
         def check():
             for held in handles:
                 held.verify()
-            if grant.get('schema') in (_INITIAL_STAGE, _NAMED_INITIAL):
+            if schema in (_INITIAL_STAGE, _NAMED_INITIAL):
                 _check_initial(owner, context, grant)
                 require(time.time_ns() // 1000000 < grant['expires_at_ms'], 'OR_STAGE_A_EXPIRED')
             else:
@@ -506,9 +564,14 @@ def open_owned_or_stage_a_v1(owner, source, context, *, emit):
         try:
             attempt = profile / ('.or-stage-a-start-' + grant['operation'])
             require(not attempt.exists(), 'OR_STAGE_A_ALREADY_ATTEMPTED')
-            current = _current_release(binary, end)
-            observation_profile = source.owned_stdio_observation_profile_v1(current['stable'], binary)
-            _observation_config_0174(source, observation_profile, config_raw)
+            # Pure CSO admission of the held record, before attempt consumption and spawn. Every selected
+            # successor descriptor gets the conservative config checks; origin is the exact release tag.
+            admitted = _compatibility(source, binary, grant['native_compatibility'])
+            observation_profile = admitted['observation_profile']
+            _conservative_config(config_raw)
+            current = dict(_tagged_release(binary, admitted['cli_version'], end),
+                           cli_version=admitted['cli_version'],
+                           compatibility_sha256=admitted['compatibility_sha256'])
             check()
             require(time.time_ns() // 1000000 < grant['expires_at_ms'], 'OR_STAGE_A_EXPIRED')
             with attempt.open('xb') as receipt:
@@ -531,7 +594,7 @@ def open_owned_or_stage_a_v1(owner, source, context, *, emit):
             loop.notify('initialized', {}, check())
             start = loop.call('thread/start', grant['thread_start'], check())
             thread = start['thread']['id']
-            named = grant.get('schema') == _NAMED_INITIAL
+            named = schema == _NAMED_INITIAL
             if named:
                 loop.ledger.arm_startup_name(thread)
                 require(loop.call('thread/name/set', {'threadId': thread, 'name': _STARTUP_NAME}, check()) == {},

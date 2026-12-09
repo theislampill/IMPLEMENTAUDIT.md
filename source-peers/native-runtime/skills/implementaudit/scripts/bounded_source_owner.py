@@ -906,7 +906,11 @@ class OwnedStdioLiveProducerV1:
         if self._sealed is None:
             return None
         if self.source_owner.selected_source_pin_v1() is None:
-            require(self._sealed.get('native_version') != 'codex-cli 0.174.0' and self._dg18_gate is None,
+            try:
+                current = _dg18_cso_v1(self.source_owner, 'owned_stdio_current_window_v1')(None, self._sealed)
+            except ValueError:
+                current = True
+            require(current is False and self._dg18_gate is None,
                     'DG18_SEALED_CURRENT_CAPTURE_REQUIRES_FIXED_SELECTION')
             return None
         require(self._dg18_runtime is not None, 'DG18_SELECTED_MAINTENANCE_RUNTIME_ABSENT')
@@ -925,6 +929,7 @@ class OwnedStdioLiveProducerV1:
                     profile.get('status') == 'NO_DG18_MAINTENANCE_HOLD' and self._dg18_gate is None,
                     'DG18_MAINTENANCE_HOLD_CANNOT_SELECT_HISTORICAL_PROFILE')
             return None
+        _dg18_profile_v1(self.source_owner, runtime[0], 'maintenance')  # Health never stands in.
         if self._dg18_gate is not None and self._dg18_gate.audit_binding is not None:
             reader = getattr(self._dg18_pending, 'read_selected_dg18_d_audit_v1', None)
             require(callable(reader), 'DG18_POST_ACCEPTANCE_OWNER_READER_ABSENT')
@@ -1033,20 +1038,21 @@ def _load_dg18_pending_owner_v1(runtime, producer, source_owner):
     return load_dg18_pending_owner_v1(runtime, producer.claim, source_owner)
 
 
+def _dg18_cso_v1(owner, name):
+    fn = getattr(owner, name, None)
+    require(callable(fn), 'DG18_COMPATIBILITY_OWNER_ABSENT')
+    return fn
+
+
+def _dg18_profile_v1(owner, selected, purpose):
+    return _dg18_cso_v1(owner, 'owned_stdio_selected_profile_v1')(selected, purpose=purpose)
+
+
 def _dg18_current_window_v1(selected, source_owner, captured):
-    """Only the exact current window participates; historical owners stay closed."""
-    active = (selected.get('cli_version') == '0.174.0' or
-              selected.get('native_version') == 'codex-cli 0.174.0' or
-              captured.get('native_version') == 'codex-cli 0.174.0')
-    if not active:
-        return False
-    require(selected.get('profile_id') == source_owner.WINDOW_PROFILE_V2 and
-            selected.get('cli_version') == '0.174.0' and
-            selected.get('native_version') == captured.get('native_version') == 'codex-cli 0.174.0' and
-            captured.get('native_executable_sha256') == selected.get('native_executable', {}).get('sha256') and
-            source_owner.owned_stdio_observation_profile_v1('0.174.0', selected.get('native_executable')) ==
-            source_owner.OWNED_STDIO_OBSERVATION_0174, 'DG18_CURRENT_WINDOW_PROFILE_OR_IMAGE_CHANGED')
-    return True
+    """CSO classifies (health scope, exact version/image); unknown raises, never historical False."""
+    active = _dg18_cso_v1(source_owner, 'owned_stdio_current_window_v1')(selected, captured)
+    require(type(active) is bool, 'DG18_CURRENT_WINDOW_INDETERMINATE')
+    return active
 
 
 def load_dg18_pending_owner_v1(runtime, claim_owner, source_owner):
@@ -1174,8 +1180,7 @@ def enter_dg18_pre_d_lifecycle_v1(runtime, producer, source_owner, *, deadline):
             'DG18_PRE_D_EXECUTING_SOURCE_OWNER_CHANGED')
     require(_dg18_current_window_v1(runtime[0], source_owner, producer._sealed),
             'DG18_PRE_D_CURRENT_OBSERVATION_PROFILE_REQUIRED')
-    profile = source_owner.owned_stdio_observation_profile_v1(
-        runtime[0]['cli_version'], runtime[0]['native_executable'])
+    profile = _dg18_profile_v1(source_owner, runtime[0], 'maintenance')
     loop = producer.loop
     loop._budget(deadline)
     require(loop._send_lock.acquire(blocking=False), 'DG18_PRE_D_SENDER_ALREADY_OCCUPIED')
@@ -1635,12 +1640,7 @@ def transfer_live_interval_v1(runtime, producer, executing_owner, read_release, 
         require(gate is not None and read_release is None, 'DG18_POST_D_TRANSFER_REQUIRES_SELECTED_HELD_D')
         return _transfer_dg18_interval_v1(runtime, producer, executing_owner, gate, deadline)
     require(gate is None, 'DG18_HELD_INTERVAL_TRANSFER_REQUIRES_OWNER_TRANSITION')
-    def selected_observation_profile():
-        if runtime[0].get('cli_version') != '0.174.0':
-            return None
-        selector = getattr(executing_owner, 'owned_stdio_observation_profile_v1', None)
-        require(callable(selector), 'LIVE_TRANSFER_OBSERVATION_PROFILE_OWNER_REQUIRED')
-        return selector(runtime[0]['cli_version'], runtime[0].get('native_executable'))
+    selected_observation_profile = lambda: _dg18_profile_v1(executing_owner, runtime[0], 'health')
     observation_profile = selected_observation_profile()
     require(getattr(loop.ledger, '_observation_profile', None) == observation_profile,
             'LIVE_TRANSFER_OBSERVATION_PROFILE_CHANGED')
@@ -1727,8 +1727,7 @@ def _transfer_dg18_interval_v1(runtime, producer, executing_owner, gate, deadlin
                         'DG18_POST_D_TRANSFER_REPLAY_OR_UNFINISHED_LIFECYCLE')
                 old = loop.ledger
                 profile = getattr(old, '_observation_profile', None)
-                require(profile == executing_owner.owned_stdio_observation_profile_v1(
-                    runtime[0]['cli_version'], runtime[0]['native_executable']),
+                require(profile == _dg18_profile_v1(executing_owner, runtime[0], 'maintenance'),
                     'DG18_POST_D_TRANSFER_OBSERVATION_PROFILE_CHANGED')
             _require_dg18_post_d_transfer_binding_v1(gate.pending, runtime, gate.held)
             pointer = runtime[0]['pending_owner']

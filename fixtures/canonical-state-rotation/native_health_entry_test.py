@@ -177,6 +177,41 @@ def _sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
+def _compatibility_record(binary, release='0.175.0'):
+    """Constructed compatibility data (as native_compatibility_test): synthetic review, never support or a grant."""
+    ref = {'locator': 'constructed-fixture:no-native-observation', 'sha256': 'b' * 64}
+    record = {'schema': 'implementaudit.codex-owned-stdio-compatibility.v1',
+              'artifact': {'release': release, 'platform': 'windows-x86_64', 'bytes': binary['bytes'],
+                           'sha256': binary['sha256']},
+              'origin': {'repository': 'openai/codex', 'tag': 'rust-v' + release,
+                         'asset': 'codex-x86_64-pc-windows-msvc.exe', 'asset_sha256': binary['sha256'],
+                         'evidence': [dict(ref)]},
+              'interface': {'surface': 'DG18-OWNED-STDIO-SURFACE-V1', 'experimental': True,
+                            'projection_sha256': 'c' * 64, 'fingerprint_sha256': 'd' * 64, 'evidence': [dict(ref)]},
+              'observation': {'grammar_id': 'codex-app-server-0.174.0-windows-owned-stdio-v1',
+                              'config_contract': 'DG18-OWNED-STDIO-CONFIG-V1',
+                              'source_contract': 'DG18-OWNED-STDIO-SOURCE-V1'},
+              'properties': {name: {'status': 'ESTABLISHED', 'basis': 'CARRYOVER', 'evidence': [dict(ref)],
+                                    'premises': ['CONSTRUCTED premise only'], 'limits': ['No actual native evidence']}
+                             for name in ('protocol', 'configuration', 'startup', 'source_identity', 'turn_usage',
+                                          'quiescence', 'native_boundaries', 'tool_lifecycle')},
+              'receiving': {'author': 'fixture-author', 'receiver': 'fixture-receiver', 'disposition': 'SUPPORTED',
+                            'purposes': ['startup', 'health', 'maintenance'], 'decision': dict(ref),
+                            'record_body_sha256': '', 'limits': ['Constructed identities only']},
+              'authority_ceiling': 'NONE'}
+    record['receiving']['record_body_sha256'] = _sha(json.dumps(
+        {k: v for k, v in record.items() if k != 'receiving'}, sort_keys=True, separators=(',', ':'),
+        ensure_ascii=True, allow_nan=False).encode('ascii'))
+    return record
+
+
+def _compatibility_file(directory, binary=None):
+    path = Path(directory) / 'compatibility.json'
+    path.write_bytes(json.dumps(_compatibility_record(binary or {'bytes': 1, 'sha256': 'a' * 64}),
+                                sort_keys=True, ensure_ascii=True).encode('ascii'))
+    return path
+
+
 class _Live:
     """Real loop + real strict ledger over the offline stub child."""
 
@@ -2415,9 +2450,11 @@ class ProvisioningHelperControls(unittest.TestCase):
                     code, result = _provision(*base, *[item for pair in arguments.items() for item in pair])
                     self.assertEqual((code, result), (2, {'status': 'REFUSED', 'reason': reason}))
                     self.assertFalse(out.exists())
-            # With every owner decision present the refusal moves on to the environment checks.
+            # With every owner decision (and the selected compatibility record) present the refusal moves on to
+            # the environment checks.
             base[2] = REPO
-            code, result = _provision(*base, *[item for pair in self.OWNER_ARGUMENTS.items() for item in pair])
+            code, result = _provision(*base, *[item for pair in self.OWNER_ARGUMENTS.items() for item in pair],
+                                      '--compatibility-record', _compatibility_file(temporary))
             self.assertEqual((code, result), (2, {'status': 'REFUSED', 'reason': 'TARGET_MUST_BE_SEPARATE_CHECKOUT'}))
             self.assertFalse(out.exists())
 
@@ -2428,6 +2465,7 @@ class ProvisioningHelperControls(unittest.TestCase):
         decisions, initialize = self.provision.stage_a_owner_decisions_v1(options, now_ms=1)
         repo = REPO.parent / 'fixture-repo'
         facts = {'schema': self.provision.INITIAL_STAGE_A, 'runner_template': {'bytes': 1, 'sha256': '1' * 64},
+                 'native_compatibility': _compatibility_record({'bytes': 1, 'sha256': 'a' * 64}),
                  'subject': {'controller': 'c', 'claim_id': '1' * 32, 'run_root_identity': 'r', 'repository': str(repo)},
                  'candidate': 'h', 'tree': 't', 'expected_old': {}, 'receipt_token': 'x', 'binary': {},
                  'profile': 'p', 'profile_config': {}, 'producer_pins': {}, 'cwd': str(repo),
@@ -2466,9 +2504,11 @@ class ProvisioningHelperControls(unittest.TestCase):
     def test_initial_schema_has_no_platform_default_and_both_forms_are_selectable(self):
         choose = self.provision.stage_a_initial_schema_v1
         self.assertIsNone(choose(None))  # Review 5 n-D: no default on any platform.
-        self.assertEqual(choose('initial-v1'), self.provision.INITIAL_STAGE_A)
-        self.assertEqual(choose('named-initial-v1'), self.provision.NAMED_INITIAL_STAGE_A)
-        for bad in ('v2', 'named', '', 'implementaudit.or-owned-stdio-stage-a.named-initial-v1'):
+        self.assertEqual(choose('initial-v2'), self.provision.INITIAL_STAGE_A)
+        self.assertEqual(choose('named-initial-v2'), self.provision.NAMED_INITIAL_STAGE_A)
+        # Historical choice names are never silently reinterpreted as the successor schemas.
+        for bad in ('v2', 'named', '', 'implementaudit.or-owned-stdio-stage-a.named-initial-v1',
+                    'initial-v1', 'named-initial-v1'):
             with self.subTest(bad=bad):
                 with self.assertRaisesRegex(self.provision.ProvisionRefusal, '^STAGE_A_INITIAL_SCHEMA$'):
                     choose(bad)
@@ -2504,7 +2544,7 @@ class ProvisioningHelperControls(unittest.TestCase):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, text)
         described = text.split('--initial-schema INITIAL_SCHEMA')[-1].split('--out OUT')[0]
-        self.assertIn('named-initial-v1', described)
+        self.assertIn('named-initial-v2', described)
         self.assertNotIn('default', described.lower())
 
     def test_absent_target_is_a_structured_refusal_not_a_traceback(self):
@@ -2513,7 +2553,8 @@ class ProvisioningHelperControls(unittest.TestCase):
             arguments = [item for pair in self.OWNER_ARGUMENTS.items() for item in pair]
             code, result = _provision('stage-a-template', '--target', absent, '--producer-root', absent,
                                       '--out', Path(temporary).resolve() / 't.json', '--execute', *arguments,
-                                      '--initial-schema', 'initial-v1')
+                                      '--initial-schema', 'initial-v2',
+                                      '--compatibility-record', _compatibility_file(temporary))
             self.assertEqual((code, result), (2, {'status': 'REFUSED', 'reason': 'TARGET_ABSENT_OR_RELATIVE'}))
             code, result = _provision('status', '--target', absent)
             self.assertEqual((code, result), (2, {'status': 'REFUSED', 'reason': 'TARGET_ABSENT_OR_RELATIVE'}))
@@ -2532,7 +2573,8 @@ class ProvisioningHelperControls(unittest.TestCase):
             self.assertFalse(out.exists())
             # Control: a valid choice proceeds to the environment checks.
             base[2] = REPO
-            code, result = _provision(*base, *arguments, '--initial-schema', 'initial-v1')
+            code, result = _provision(*base, *arguments, '--initial-schema', 'initial-v2',
+                                      '--compatibility-record', _compatibility_file(temporary))
             self.assertEqual((code, result), (2, {'status': 'REFUSED', 'reason': 'TARGET_MUST_BE_SEPARATE_CHECKOUT'}))
             self.assertFalse(out.exists())
 
@@ -3576,7 +3618,34 @@ unselected = entry.load_module('nhe_sa_unselected_runner', runner_path)
 context = {'repo': repo, 'controller': 'fixture-controller', 'claim_id': '1' * 32,
            'run_root_identity': '.IMPLEMENTAUDIT/runs/fixture-Ab12Cd'}
 now = time.time_ns() // 1_000_000
-grant = {'schema': 'implementaudit.or-owned-stdio-stage-a.initial-v1', 'operation': 'stage-a-fixture',
+def compat_record(binary):
+    # Constructed compatibility data for the held stub image (as native_compatibility_test): synthetic review only.
+    def digest(value):
+        return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':'), ensure_ascii=True,
+                                         allow_nan=False).encode('ascii')).hexdigest()
+    ref = {'locator': 'constructed-fixture:no-native-observation', 'sha256': 'b' * 64}
+    record = {'schema': 'implementaudit.codex-owned-stdio-compatibility.v1',
+              'artifact': {'release': '0.175.0', 'platform': 'windows-x86_64', 'bytes': binary['bytes'],
+                           'sha256': binary['sha256']},
+              'origin': {'repository': 'openai/codex', 'tag': 'rust-v0.175.0',
+                         'asset': 'codex-x86_64-pc-windows-msvc.exe', 'asset_sha256': binary['sha256'],
+                         'evidence': [dict(ref)]},
+              'interface': {'surface': 'DG18-OWNED-STDIO-SURFACE-V1', 'experimental': True,
+                            'projection_sha256': 'c' * 64, 'fingerprint_sha256': 'd' * 64, 'evidence': [dict(ref)]},
+              'observation': {'grammar_id': 'codex-app-server-0.174.0-windows-owned-stdio-v1',
+                              'config_contract': 'DG18-OWNED-STDIO-CONFIG-V1',
+                              'source_contract': 'DG18-OWNED-STDIO-SOURCE-V1'},
+              'properties': {name: {'status': 'ESTABLISHED', 'basis': 'CARRYOVER', 'evidence': [dict(ref)],
+                                    'premises': ['CONSTRUCTED premise only'], 'limits': ['No actual native evidence']}
+                             for name in ('protocol', 'configuration', 'startup', 'source_identity', 'turn_usage',
+                                          'quiescence', 'native_boundaries', 'tool_lifecycle')},
+              'receiving': {'author': 'fixture-author', 'receiver': 'fixture-receiver', 'disposition': 'SUPPORTED',
+                            'purposes': ['startup', 'health', 'maintenance'], 'decision': dict(ref),
+                            'record_body_sha256': '', 'limits': ['Constructed identities only']},
+              'authority_ceiling': 'NONE'}
+    record['receiving']['record_body_sha256'] = digest({k: v for k, v in record.items() if k != 'receiving'})
+    return record
+grant = {'schema': 'implementaudit.or-owned-stdio-stage-a.initial-v2', 'operation': 'stage-a-fixture',
          'effect': 'ONE_OR_STARTUP_WITHOUT_MODEL_OR_ROTATION', 'owner_decision_locator': 'sha256:' + '0' * 64,
          'operator': 'fixture-operator', 'runner_process': identity,
          'runner_template': unselected._runner_template(runner_path.read_bytes()),
@@ -3586,20 +3655,22 @@ grant = {'schema': 'implementaudit.or-owned-stdio-stage-a.initial-v1', 'operatio
          'profile_config': pin(profile / 'config.toml'),
          'producer_pins': {'source_owner': pin(producer / OWNER), 'helper': pin(producer / HELPER),
                            'loop': pin(producer / LOOP), 'claim': pin(claim_path)},
-         'initialize': {'clientInfo': {'name': 'stage-a-fixture', 'version': '0'}},
+         'initialize': {'clientInfo': {'name': 'stage-a-fixture', 'version': '0'},
+                        'capabilities': {'experimentalApi': True}},
          'thread_start': {'cwd': str(repo), 'model': 'stub-model', 'modelProvider': 'openai', 'sandbox': 'read-only',
                           'approvalPolicy': 'never', 'experimentalRawEvents': True},
          'expires_at_ms': now + {'expiry': 3000, 'expiry_hold': 3000, 'expired': -1000}.get(scenario, 120000),
          'maximum_seconds': {'expiry': 2, 'expiry_hold': 2, 'watchdog_after': 3, 'watchdog_hold': 3}.get(scenario, 60)}
+grant['native_compatibility'] = compat_record(grant['binary'])  # Current successor grant (initial-v2).
 if scenario == 'named':
-    # Revision 6: the grant is the provisioning tool's own template (named-initial-v1, chosen explicitly), bound as
+    # Revision 6: the grant is the provisioning tool's own template (named-initial-v2, chosen explicitly), bound as
     # stage-a-bind binds it; nothing is hand-written.
-    schema = provision.stage_a_initial_schema_v1('named-initial-v1')  # Explicit operator choice (n-D).
+    schema = provision.stage_a_initial_schema_v1('named-initial-v2')  # Explicit operator choice (n-D).
     decisions = dict({k: grant[k] for k in ('operation', 'owner_decision_locator', 'operator', 'expires_at_ms',
                                               'maximum_seconds')}, model='stub-model', modelProvider='openai')
     facts = dict({k: grant[k] for k in ('runner_template', 'subject', 'candidate', 'tree', 'expected_old',
                                           'receipt_token', 'binary', 'profile', 'profile_config', 'producer_pins',
-                                          'initial_guard_sha256')}, schema=schema, cwd=str(repo))
+                                          'initial_guard_sha256', 'native_compatibility')}, schema=schema, cwd=str(repo))
     template = provision.stage_a_template_v1(decisions, grant['initialize'], facts)
     grant = dict(template, runner_process=identity)
 grant_path = directory / 'grant.json'
@@ -3628,7 +3699,12 @@ def load_runner():
     # The REAL _validate_scope still checks fields, effect, owner fields, bounds, subject, runner_process, RPC scope.
     module._validate_scope = lambda owner, ctx, value: real_validate(fixture_git, ctx, value)
     module._check_initial = lambda owner, ctx, value: None
-    module._current_release = lambda binary, end: {'stable': 'stub', 'image_sha256': binary['sha256']}
+    def tagged_release(host, path, end):  # The exact official tag endpoint only; no network is touched.
+        assert (host, path) == ('api.github.com', '/repos/openai/codex/releases/tags/rust-v0.175.0'), (host, path)
+        return ({'tag_name': 'rust-v0.175.0', 'draft': False, 'prerelease': False,
+                 'assets': [{'name': 'codex-x86_64-pc-windows-msvc.exe', 'size': grant['binary']['bytes'],
+                             'digest': 'sha256:' + grant['binary']['sha256']}]}, 'f' * 64)
+    module._release_read = tagged_release
     module.subprocess = types.SimpleNamespace(Popen=stub_popen, PIPE=subprocess.PIPE, DEVNULL=subprocess.DEVNULL,
                                               CREATE_NO_WINDOW=subprocess.CREATE_NO_WINDOW)
     return module
@@ -4136,10 +4212,10 @@ class StageAOnlyRunControls(unittest.TestCase):
         self.assertEqual(diagnosis['first_owner_refusal']['method'], marker[0])
 
     def test_named_initial_template_from_provisioning_completes_through_the_driver(self):
-        """Revision 6/7: the tool's named-initial-v1 template (explicitly chosen) runs end to end, naming once."""
+        """Revision 6/7: the tool's named-initial-v2 template (explicitly chosen) runs end to end, naming once."""
         value = self._run('named')
         self.assertEqual((value['grant_schema'], value['grant_effect']),
-                         ('implementaudit.or-owned-stdio-stage-a.named-initial-v1',
+                         ('implementaudit.or-owned-stdio-stage-a.named-initial-v2',
                           'ONE_NAMED_OR_STARTUP_WITHOUT_MODEL_OR_ROTATION'))
         self._assert_no_model_or_rotation(value)
         final = value['final']
@@ -4982,6 +5058,7 @@ class ProvisioningControls(unittest.TestCase):
         return types.SimpleNamespace(
             discover=mock.Mock(side_effect=discover),
             git=real.git, canonical=real.canonical, authorities=lambda value: dict(authorities),
+            safe_chain=real.safe_chain,
             resolve_pre_pointer_guards=lambda value: snapshot, managed=lambda value: dict(authorities),
             require_current_generation_join_v1=lambda value: {'receipt_token': 'refs/fixture/join@' + 'j' * 40}), snapshot
 
@@ -5021,8 +5098,9 @@ class ProvisioningControls(unittest.TestCase):
                                             operation='fixture-op', expires_at_ms=2 ** 62, maximum_seconds=600,
                                             model='fixture-model', model_provider='openai',
                                             initialize_json='{"clientInfo":{"name":"fixture"}}')
+            current = dict(facts[False], native_compatibility=_compatibility_record(facts[False]['binary']))
             template = self.provision.stage_a_template_v1(*self.provision.stage_a_owner_decisions_v1(options, now_ms=1),
-                                                          facts[False])
+                                                          current)
             template_path = directory / 'template.json'
             template_path.write_bytes(self.provision.canonical(template))
             # An unbound template is not selectable.

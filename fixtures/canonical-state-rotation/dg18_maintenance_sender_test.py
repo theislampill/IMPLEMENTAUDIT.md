@@ -45,6 +45,11 @@ OVERLAY = OPTIONS.overlay.resolve(strict=True) if OPTIONS.overlay else None
 PREFIX = 'source-peers/native-runtime/prospective-or/'
 HELPER = 'source-peers/native-runtime/skills/implementaudit/scripts/bounded_source_owner.py'
 CAP = 'source-peers/native-runtime/skills/implementaudit/scripts/compaction-audit-pending.py'
+# Each retained historical route's exact provider schema (the real CSO refuses a mislabeled selection).
+HISTORICAL_SCHEMAS = {
+    'codex-app-server-0.153.4-owned-stdio-candidate-v1': 'implementaudit.codex-owned-stdio-provider-selection.v1',
+    'codex-app-server-0.166.0-linux-fresh-canary-v1': 'implementaudit.codex-fresh-canary-provider-selection.v1',
+    'codex-app-server-0.166.0-linux-prior-mechanical-v1': 'implementaudit.codex0166-mechanical-selection.v1'}
 
 
 def selected(relative):
@@ -188,7 +193,9 @@ runpy.run_path(PEER,run_name='__main__')
                 cap.live['host_process'] = copy.deepcopy(producer.process_identity)
                 cap.live.update(native_version='codex-cli 0.174.0',
                     native_executable_sha256='943ad74573ce3d54e8d052600ce1a43e2aeeba8b9622743915ec4505c94409c4')
-                cap.selected.update(profile_id=source.WINDOW_PROFILE_V2, cli_version='0.174.0',
+                # The real CSO classifies by the selection's schema too: the retained 0.174 window is v2.
+                cap.selected.update(schema='implementaudit.codex-owned-stdio-provider-selection.v2',
+                    profile_id=source.WINDOW_PROFILE_V2, cli_version='0.174.0',
                     native_version='codex-cli 0.174.0',
                     native_executable={'bytes': 377832240, 'sha256': cap.live['native_executable_sha256']},
                     runtime_helpers={'bounded_source_owner.py': copy.deepcopy(producer.pins['helper'])},
@@ -196,7 +203,8 @@ runpy.run_path(PEER,run_name='__main__')
                 cap.provider.WINDOW_PROFILE_V2 = source.WINDOW_PROFILE_V2
                 if historical_profile is not None:
                     profile, version = historical_profile
-                    cap.selected.update(profile_id=profile, cli_version=version, native_version='codex-cli ' + version)
+                    cap.selected.update(schema=HISTORICAL_SCHEMAS[profile], profile_id=profile, cli_version=version,
+                                        native_version='codex-cli ' + version)
                     cap.live['native_version'] = cap.selected['native_version']
                 if hold:
                     prefix.complete()
@@ -732,7 +740,8 @@ runpy.run_path(PEER,run_name='__main__')
     def test_valid_historical_profile_cannot_hide_original_operation_in_same_store(self):
         with self.composed(bind=False) as (prefix, helper, producer, wire, params, view):
             cap = prefix.cap
-            cap.selected.update(profile_id='codex-app-server-0.153.4-owned-stdio-candidate-v1',
+            cap.selected.update(schema=HISTORICAL_SCHEMAS['codex-app-server-0.153.4-owned-stdio-candidate-v1'],
+                                profile_id='codex-app-server-0.153.4-owned-stdio-candidate-v1',
                                 cli_version='0.153.4', native_version='codex-cli 0.153.4')
             cap.selection_pin['sha256'] = 'e' * 64
             cap.live['native_version'] = cap.selected['native_version']

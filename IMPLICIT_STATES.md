@@ -806,6 +806,47 @@ limit. It cannot determine why an author edited packaged text.
   `fixtures/canonical-state-rotation/native_preparation_test.py`. The
   protected grant-to-rotation composition remains unqualified.
 
+## DG18-NATIVE-RELEASE-ADMISSION
+
+- Scope: which Codex release START may launch and which observation grammar
+  START and BSO select. Authority: the held grant's verbatim
+  `native_compatibility` record (successor schemas `stage-a.v3`, `.initial-v2`,
+  `.named-initial-v2`; see
+  `../evidence/host-compat/contract/CONTRACT.md` outside this tree) validated by
+  the CSO's pure `require_owned_stdio_release_v1`. No release literal or
+  latest-release query decides admission on that path.
+- States: UNSELECTED (no grant pin) -> SELECTED_SUPPORTED (record admitted for
+  `startup`, tag-bound official asset digest/size verified, conservative config
+  checked) -> attempt receipt (compatibility digest, release, metadata digest)
+  -> spawn. Any failure before the receipt is REFUSED_PRE_SPAWN with no receipt
+  and no process; the operation stays unconsumed. After the receipt the
+  operation is spent and DISPATCHED_UNKNOWN until reconciled in place (a later
+  guard can still stop before spawn). The existing attempt-once, pending,
+  reconciliation and no-replay obligations apply. Unknown frames never certify
+  zero effects.
+- Guards: an absent CSO function, an unknown descriptor, an unreachable,
+  draft, prerelease or mismatched tag release, or a hook/MCP config refuses.
+  BSO's maintenance, current-window, transfer and pre-D/post-D comparisons
+  call the CSO and compare the whole descriptor. An unknown release raises and
+  never becomes historical False/None.
+- Purposes are explicit and never substitute: START admits `startup`; the
+  current-window check and the initial transfer use `health`; the maintenance
+  hold gate, pre-D and post-D transfer use `maintenance`.
+- Historical schemas (`stage-a.v2`, `initial-v1`, `named-initial-v1`) still
+  parse but refuse pre-attempt and pre-spawn with
+  `OR_STAGE_A_COMPATIBILITY_REQUIRED` (no receipt, marker or process). No live
+  latest-release comparison remains.
+- CODEX_HOME is the grant's explicit `profile` (provisioner `--codex-home`,
+  default `<target>/../profile`). START no longer requires it to be the
+  checkout's sibling named `profile`; it still requires an absolute,
+  non-aliased existing directory, `safe_chain`, the held config pin at
+  `profile/config.toml`, and refuses a colliding one-shot marker.
+- Controls: `fixtures/canonical-state-rotation/native_compatibility_start_test.py`
+  and `native_compatibility_bso_test.py`, with stubs and the received CSO
+  (b5e43fb7). The CSO and provisioner are Pro's (verbatim). Composed
+  package-contract and `SOURCE_MANIFEST.json` pins for the CSO and BSO are
+  stale and belong to another lane; they are not verified here.
+
 ## DG18-OR-OWNED-OBSERVATION
 
 - The selected prospective source owner arms the existing owned stdio reader
@@ -1420,7 +1461,9 @@ code. They are closed by removal, not by repair. See the control equivalence tab
     and writes nothing. Its output schema is `implementaudit.native-owner-join` version 1 (renamed 2026-12-08 from
     `scripts/native-join.py` / `implementaudit.native-join`, which sat next to the unrelated
     `scripts/native-join-completion.py` and the compiler's `implementaudit.native-join.v1`).
-  - The [provisioning tool](scripts/native-entry-provision.py) is unchanged.
+  - The [provisioning tool](scripts/native-entry-provision.py) now takes an explicit compatibility record
+    (`--compatibility-record`) and an optional explicit codex home (`--codex-home`); changed by Pro at postimage
+    13412391 (current templates `initial-v2` / `named-initial-v2`, pointer `stage-a.v3`).
 
 - Owner states (owner record; exit codes):
   - Owner refusal and record-write failure are terminal.

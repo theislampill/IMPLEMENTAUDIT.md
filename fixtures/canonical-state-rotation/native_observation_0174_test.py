@@ -125,6 +125,36 @@ def binding():
             'state_sha256':'3'*64,'roadmap_sha256':'4'*64},
         'source_bytes':1000,'source_tokens':200,'thread_id':THREAD,'turn_id':TURN}
 
+def compat_record(release='0.174.0', image=IMAGE):
+    """Constructed compatibility data (as native_compatibility_test): synthetic review, no authority."""
+    def digest(value):
+        return sha(json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=True,allow_nan=False).encode('ascii'))
+    ref={'locator':'constructed-fixture:no-native-observation','sha256':'b'*64}
+    record={'schema':'implementaudit.codex-owned-stdio-compatibility.v1',
+        'artifact':{'release':release,'platform':'windows-x86_64','bytes':image['bytes'],'sha256':image['sha256']},
+        'origin':{'repository':'openai/codex','tag':'rust-v'+release,'asset':'codex-x86_64-pc-windows-msvc.exe',
+                  'asset_sha256':image['sha256'],'evidence':[dict(ref)]},
+        'interface':{'surface':'DG18-OWNED-STDIO-SURFACE-V1','experimental':True,'projection_sha256':'c'*64,
+                     'fingerprint_sha256':'d'*64,'evidence':[dict(ref)]},
+        'observation':{'grammar_id':'codex-app-server-0.174.0-windows-owned-stdio-v1',
+                       'config_contract':'DG18-OWNED-STDIO-CONFIG-V1','source_contract':'DG18-OWNED-STDIO-SOURCE-V1'},
+        'properties':{name:{'status':'ESTABLISHED','basis':'CARRYOVER','evidence':[dict(ref)],
+                            'premises':['CONSTRUCTED premise only'],'limits':['No actual native evidence']}
+                      for name in ('protocol','configuration','startup','source_identity','turn_usage','quiescence',
+                                   'native_boundaries','tool_lifecycle')},
+        'receiving':{'author':'fixture-author','receiver':'fixture-receiver','disposition':'SUPPORTED',
+                     'purposes':['startup','health','maintenance'],'decision':dict(ref),'record_body_sha256':'',
+                     'limits':['Constructed identities only']},
+        'authority_ceiling':'NONE'}
+    record['receiving']['record_body_sha256']=digest({k:v for k,v in record.items() if k!='receiving'})
+    return record
+
+def legacy_selection(version='0.174.0', image=None):
+    return {'schema':'implementaudit.codex-owned-stdio-provider-selection.v2',
+            'profile_id':'codex-app-server-stable-owned-stdio-window-v2','root_thread_id':THREAD,
+            'cli_version':version,'native_version':'codex-cli '+version,
+            'native_executable':dict(IMAGE if image is None else image)}
+
 def initialized(module= None, *, profile=True, active=True):
     module = module or OWNER
     kwargs = {'observation_profile':module.OWNED_STDIO_OBSERVATION_0174} if profile else {}
@@ -148,7 +178,7 @@ class ProfileMechanics(unittest.TestCase):
         for raw in allowed:
             with self.subTest(raw=raw):
                 before=bytes(raw)
-                START._observation_config_0174(OWNER,OWNER.OWNED_STDIO_OBSERVATION_0174,raw)
+                START._conservative_config(raw)
                 self.assertEqual(raw,before)
         forbidden=[b'mcp_servers={server={command="command"}}',
                    b'[hooks.SessionStart]\ncommand="command"',
@@ -161,9 +191,12 @@ class ProfileMechanics(unittest.TestCase):
                    b'profile="absent"',b'model="one"\nmodel="two"',b'\xff',b'x'*(128*1024+1)]
         for raw in forbidden:
             with self.subTest(raw=raw[:100]),self.assertRaisesRegex(ValueError,'OBSERVATION_0174_'):
-                START._observation_config_0174(OWNER,OWNER.OWNED_STDIO_OBSERVATION_0174,raw)
-        # Historical launch semantics do not acquire a new TOML requirement.
-        START._observation_config_0174(OWNER,None,b'not parsed for historical dialect')
+                START._conservative_config(raw)
+        # No launch path skips the parser any more: historical grants refuse before launch and every
+        # selected successor descriptor is checked (native_compatibility_start_test).
+        self.assertFalse(hasattr(START,'_observation_config_0174'))
+        with self.assertRaisesRegex(ValueError,'OBSERVATION_0174_CONFIG_PARSE'):
+            START._conservative_config(b'not parsed for historical dialect')
 
     def test_selector_requires_exact_official_version_and_release_image(self):
         self.assertEqual(OWNER.owned_stdio_observation_profile_v1('0.174.0', IMAGE), OWNER.OWNED_STDIO_OBSERVATION_0174)
@@ -413,7 +446,9 @@ class ComposedOwner(unittest.TestCase):
                 stage_owner.managed=lambda context:dict(old)
                 stage_owner.native_process_identity_v1=lambda pid:{'pid':pid,'creation_filetime':1,'image':str(image)}
                 template=(colocated/'owned_stdio_or_start.py').read_bytes()
-                grant={'schema':'implementaudit.or-owned-stdio-stage-a.v2','operation':'constructed-start',
+                record=compat_record()
+                grant={'schema':'implementaudit.or-owned-stdio-stage-a.v3','operation':'constructed-start',
+                    'native_compatibility':record,
                     'expected_old':old,'binary':dict(IMAGE,path=str(image)),'profile':str(profile_dir),
                     'profile_config':pin(config),'runner_template':{'bytes':len(template),'sha256':sha(template)},
                     'producer_pins':{k:v for k,v in pins.items() if k!='runner'},'initialize':{},
@@ -480,8 +515,10 @@ class ComposedOwner(unittest.TestCase):
                                 return process
                             stack.enter_context(mock.patch.object(driver,'_held_pin',side_effect=constructed_image_pin))
                             stack.enter_context(mock.patch.object(driver,'_validate_scope',return_value=None))
-                            stack.enter_context(mock.patch.object(driver,'_current_release',return_value={
-                                'stable':'0.174.0','image_sha256':IMAGE['sha256'],'scope':'CONSTRUCTED-NO-FRESH-RELEASE-CLAIM'}))
+                            stack.enter_context(mock.patch.object(driver,'_release_read',return_value=({
+                                'tag_name':'rust-v0.174.0','draft':False,'prerelease':False,'assets':[{
+                                'name':'codex-x86_64-pc-windows-msvc.exe','digest':'sha256:'+IMAGE['sha256'],
+                                'size':IMAGE['bytes']}]},'e'*64)))
                             stack.enter_context(mock.patch.object(driver,'os',types.SimpleNamespace(
                                 name='nt',environ={},getpid=os.getpid,fsync=os.fsync)))
                             stack.enter_context(mock.patch.object(driver,'subprocess',types.SimpleNamespace(
@@ -493,6 +530,7 @@ class ComposedOwner(unittest.TestCase):
                             self.assertEqual(facts['source_path'],str(rollout))
                             self.assertEqual(len(launches),1)
                             producer._fixture_startup_observer=observer
+                            producer._fixture_record=record
                         else:
                             selected=source.owned_stdio_observation_profile_v1('0.174.0',IMAGE) if profile else None
                             producer=source.own_live_stdio_process_v1(process,pins,emit=lambda x:None,observation_profile=selected)
@@ -510,10 +548,20 @@ class ComposedOwner(unittest.TestCase):
                     if process.stderr:process.stderr.close()
 
     def transfer(self, source, helper, producer, *, version='0.174.0', image=None):
-        selected={'root_thread_id':THREAD,'cli_version':version,'native_executable':dict(IMAGE if image is None else image)}
+        record=getattr(producer,'_fixture_record',None)
+        if record is None:  # Direct factory with the retained 0.174 string profile: the legacy v2 selection.
+            selected=legacy_selection(version,image)
+        else:  # Launched through START with a successor grant: the provider-v3 selection of the same record.
+            selected=dict(legacy_selection(),schema='implementaudit.codex-owned-stdio-provider-selection.v3',
+                          native_compatibility=copy.deepcopy(record))
         captured={'schema':'CONSTRUCTED-UNADMITTED-ACQUISITION-NO-NATIVE-CREDIT'}
         producer._sealed=captured
         runtime=(selected,None,None,helper,None)
+        # The constructed capture carries no version label. The real CSO classifies an unlabeled, unselected
+        # capture as unknown and refuses (covered in native_compatibility_bso_test), where the old literal check
+        # returned None. That gate is therefore a seam for this producer (the same None as before, for every
+        # later exchange); the transfer's own selected-profile comparison stays real.
+        producer.dg18_maintenance_gate_v1=lambda *,deadline=None:None
         with mock.patch.object(source,'_as_capture_v1',return_value=captured), \
              mock.patch.object(helper,'read_preopen_route_v1',return_value=b'CONSTRUCTED-CURRENT-PREOPEN'):
             return helper.transfer_live_interval_v1(runtime,producer,source,None)
@@ -533,7 +581,8 @@ class ComposedOwner(unittest.TestCase):
             retained=self.transfer(source,helper,producer)
             self.assertEqual(retained['authority_ceiling'],'NONE')
             self.assertIs(loop._retired_intervals[0][0],original)
-            self.assertEqual(loop.ledger._observation_profile,source.OWNED_STDIO_OBSERVATION_0174)
+            self.assertEqual(loop.ledger._observation_profile,
+                             source.require_owned_stdio_release_v1(IMAGE,producer._fixture_record)['observation_profile'])
             self.assertIs(loop.process,process);self.assertEqual((loop._input,loop._output),pipes)
             self.assertIsNone(loop.ledger._thread)
             loop.call('thread/resume',{'threadId':THREAD},time.monotonic()+10)
@@ -561,7 +610,8 @@ class ComposedOwner(unittest.TestCase):
     def test_actual_startup_wrapper_keeps_profile_and_refuses_model_dispatch(self):
         with self.composed(through_start=True,startup_wrapper=True) as (source,helper,producer,wire,advance):
             observer=producer._fixture_startup_observer
-            self.assertEqual(producer.loop.ledger._observation_profile,source.OWNED_STDIO_OBSERVATION_0174)
+            self.assertEqual(producer.loop.ledger._observation_profile,
+                             source.require_owned_stdio_release_v1(IMAGE,producer._fixture_record)['observation_profile'])
             self.assertEqual(observer.installed_at_revision,0)
             self.assertEqual(observer.requests_by_method(),{'initialize':1,'initialized':1,'thread/start':1,'thread/read':1})
             self.assertEqual(observer.model_turns,0)
@@ -588,7 +638,7 @@ class ComposedOwner(unittest.TestCase):
 
     def test_transfer_bookend_rejects_profile_change_during_current_owner_read(self):
         with self.composed() as (source,helper,producer,_,__):
-            selected={'root_thread_id':THREAD,'cli_version':'0.174.0','native_executable':dict(IMAGE)}
+            selected=legacy_selection()
             capture={'schema':'CONSTRUCTED-UNADMITTED'};producer._sealed=capture
             original=producer.loop.ledger;reads=[]
             def current_route(*args):
@@ -596,6 +646,7 @@ class ComposedOwner(unittest.TestCase):
                 if len(reads)==2:selected['native_executable']['sha256']='0'*64
                 return b'CONSTRUCTED-CURRENT-PREOPEN'
             with mock.patch.object(source,'_as_capture_v1',return_value=capture), \
+                 mock.patch.object(producer,'dg18_maintenance_gate_v1',return_value=None), \
                  mock.patch.object(helper,'read_preopen_route_v1',side_effect=current_route), \
                  self.assertRaisesRegex(ValueError,'RELEASE_IMAGE_REQUIRED'):
                 helper.transfer_live_interval_v1((selected,None,None,helper,None),producer,source,None)
@@ -681,7 +732,8 @@ def main():
             'historical_comparison':'independent supplied baseline' if BASE!=ROOT else 'explicit retained historical outcomes',
             'seams':['Windows native_process_identity_v1 returns constructed identity',
                      'selected acquisition and canonical pre-OPEN record are constructed',
-                     'START grant validation, release read and Windows image identity are constructed',
+                     'START grant validation, tag-bound release read and Windows image identity are constructed',
+                     'compatibility records are constructed synthetic data, not received support',
                      'START Windows launch boundary returns the real fixture Python transport; no Windows API qualification',
                      'Python JSON-lines child replaces Codex; no model or accepting publication']}
     if RECEIPT:
