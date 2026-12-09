@@ -1672,6 +1672,59 @@ code. They are closed by removal, not by repair. See the control equivalence tab
   - Ordering is by catch order in the driver thread. An interrupt delivered while a handler outside these sites
     runs is not covered.
 
+- Health-only scope (`--scope health-only`, added 2026-12-09 on `fable/dg18-hostcompat`; governing decision:
+  owner directive `OWNER_DIRECTIVE_20261209`):
+  - States, in order: pre-journal argument guards → journal opened → admitted → `--operation` equal → decision read
+    and verified (`HEALTH_TURN_DECISION_VERIFIED`) → operator objects, chdir, owner load → `run()`: native input
+    parser loaded (`HEALTH_NATIVE_INPUTS_LOADED`) → Stage-A selection wait → launcher → `STAGE_A_STARTUP` →
+    startup facts → pre-dispatch guards → `HEALTH_TURN_START` intended/attempted/settled → terminal + closing
+    `thread/read` → witness (`HEALTH_TURN_WITNESSED`) or witness failure → launcher close → retirement readback →
+    FINAL. One launcher, one process, one thread, one turn.
+  - Pre-journal refusals (`REFUSED_BEFORE_JOURNAL`, nothing written): `HEALTH_TURN_DECISION_ABSENT` (no
+    `--health-turn-decision`), `HEALTH_ONLY_SCOPE_REFUSES_FULL_ACKNOWLEDGEMENT` (with
+    `--acknowledge-unadopted-model-turn-authority`), `HEALTH_TURN_DECISION_OUTSIDE_HEALTH_ONLY_SCOPE` (the flag with
+    another scope). The constructor repeats all three for library use.
+  - Decision (`read_health_turn_decision_v1`, `verify_health_turn_decision_v1`): absolute, regular, non-aliased,
+    stable, ≤ 4096 bytes; exactly `{schema: implementaudit.dg18-health-only-turn-decision.v1, scope: health-only,
+    attempts: 1 (int), tool_free: true, operation_id: <--operation>, authority: OWNER_DIRECTIVE_20261209,
+    authority_ceiling: ONE_TOOL_FREE_HEALTH_TURN}`, no duplicate keys. A refusal after admission is
+    `REFUSED_BEFORE_RUN` (launched=false) carrying `health_turn_decision_sha256` when the bytes were readable. It is
+    not the full scope's model-turn authority/decision, and the full acknowledgement is neither used nor weakened.
+  - Walls (enforced and tested): journal restricted to `STAGE_A_STARTUP` + `HEALTH_TURN_START`; every full-scope step
+    refuses (`FULL_SCOPE_STEP_REFUSED:<step>:health-only`); the full send site refuses health-only and the health send
+    site (`send_health_turn_once_v1`) refuses every other scope; the ledger send-site allowlist is the Stage-A set
+    plus exactly one `turn/start` (`HealthOnlyObserverV1`; a second is refused before queueing). The owner set adds
+    only `native_inputs` (the claim's existing exact-source `canonical_rotation_inputs` via
+    `projection_helper().native_inputs_module_v1()`); no materialized/selected owner, code pins or observation owner.
+  - Pre-dispatch guards (clean refusal, nothing sent): grant re-read by its pin; the grant's release record admitted for
+    purpose `health` by the source owner's pure `require_owned_stdio_release_v1` (first six properties, exact image);
+    `experimentalRawEvents` true at the actual `thread/start` (else `HEALTH_TURN_EXACT_USAGE_UNAVAILABLE`); model from
+    the actual effective config; work deadline not reached. Turn deadline = min(now + 29 s, owner work deadline).
+  - Witness (`health_turn_witness_v1`): no tool item or server request observed (counted before the ledger decides);
+    exactly one `turn/start`; observer complete; the strict ledger's `acquire()` receipt (no reservation) names this
+    thread/turn; the closing read names this thread and the startup source path with no ingress after it; exactly one
+    `rawResponse/completed`, `thread/tokenUsage/updated` and `turn/completed` for this thread/turn, in that wire
+    order; `parse_exact_usage_v1` and `codex_window_v2` accept them. Receipt clocks are the observer's, taken in the
+    reader thread right after ledger admission; stream revision is the loop's wire ordinal.
+  - After dispatch, any failure is a failed/unknown witness: a CONFIRMED start is reconciled `UNKNOWN` (so FINAL
+    `unknown` names `HEALTH_TURN_START`), status `HEALTH_ONLY_TURN_WITNESS_FAILED_OR_UNKNOWN`; never a clean refusal,
+    never retried. Before dispatch a refusal is `HEALTH_ONLY_REFUSED_BEFORE_TURN_DISPATCH`. Success is
+    `HEALTH_ONLY_COMPLETED`, downgraded like stage-a-only (`HEALTH_ONLY_*`: out-of-scope attempt, owner refusal,
+    connection ended, retirement not verified, observation incomplete, loop failure, journal incomplete).
+  - FINAL also carries `operation_kind: HEALTH_ONLY_ONE_TOOL_FREE_TURN`, `health_turn_classification`
+    (`HEALTH_TURN_WITNESSED` / `HEALTH_TURN_WITNESS_FAILED_OR_UNKNOWN` / `HEALTH_TURN_NOT_DISPATCHED`),
+    `health_turn` (dispatched, attempts, retries 0, effect state, ids, digests, release admission), `usage`, `window`,
+    `tool_calls_observed`, `server_requests_observed`, `full_route_exercised: false`, and `NOT_EXERCISED` for
+    preparation, requester, reservation, native lease, READY publication, consumer and rotation.
+  - Verified offline only: `HealthOnlyScopeControls` (real loop + strict ledger, legacy grammar, stub modes `normal`,
+    `tool_item`, `approval_request`, `no_usage`, `silent_turn`) and `HealthOnlyRunControls` (real launcher copy under
+    the real owner, 0.174 grammar, stub modes `health_0174`, `health_0174_tool`). Never run against a real Codex
+    app-server or model; the 0.174 turn wire shapes are stub assumptions.
+  - Open: the join has not adopted `HEALTH_ONLY_COMPLETED` (`SUCCESS_STATUSES` unchanged), so a clean health-only
+    run joins as `RESULT_NOT_COMPLETED_RETIRED` and never proceeds without reconciliation; adopting it needs a join
+    change and its operation-kind binding. `main()` exits 0 on `HEALTH_ONLY_COMPLETED`, which the join's comment
+    ("main() exits 0 on exactly these") does not yet list.
+
 - Guards kept from earlier rounds (unchanged, enforced and tested):
   - `--scope` is required, with no default.
   - `full` refuses unless `--acknowledge-unadopted-model-turn-authority` is passed. Its decision schema is the

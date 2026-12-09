@@ -3525,7 +3525,9 @@ MODE = {'happy': 'startup', 'turn': 'startup', 'interrupt': 'startup', 'expiry':
         'writer_start_fail': 'hold_pipe', 'observer_interrupt': 'hold_pipe', 'close_interrupt': 'startup',
         'observer_pin_close_fail': 'hold_pipe',
         'watchdog_hold': 'hold_pipe', 'reader_start_interrupt': 'hold_pipe', 'clamp': 'startup',
-        'writer_start_interrupt': 'hold_pipe', 'pin_close_fail': 'hold_pipe'}[scenario]
+        'writer_start_interrupt': 'hold_pipe', 'pin_close_fail': 'hold_pipe',
+        'health': 'health_0174', 'health_tool': 'health_0174_tool'}[scenario]
+HEALTH = scenario.startswith('health')               # --scope health-only: the same startup plus ONE health turn.
 fired = []                                            # The exact fixture interrupt object, for identity checks.
 THREAD = '0193a8d0-0000-7000-8000-00000000c0de'
 OWNER, LOOP, HELPER, RUNNER = ('compaction-source-owner-codex-app.py', 'owned_stdio_loop.py',
@@ -3720,6 +3722,8 @@ def _instrumented_np_module(pin, name, *rest):
 template._np_module = _instrumented_np_module
 owners = types.SimpleNamespace(claim=claim, source_template=template, load_runner=load_runner,
                                context=lambda controller: context)
+if HEALTH:  # As owners_for_scope_v1 adds it: the existing exact-source native input parser, nothing else.
+    owners.native_inputs = lambda: claim.projection_helper().native_inputs_module_v1()
 attempts = {}
 class Operator(entry.OperatorObjectsV1):
     def publish_fact(self, name, value):
@@ -3756,9 +3760,16 @@ class Operator(entry.OperatorObjectsV1):
         return super().publish_fact(name, value)
 operator = Operator(operator_dir, wait_seconds=30, poll=0.02)
 journal = entry.EffectJournalV1(directory / 'journal.jsonl', code=entry.code_identity_v1())
+decision_raw = None
+if HEALTH:
+    decision_raw = claim.canonical({'schema': 'implementaudit.dg18-health-only-turn-decision.v1', 'scope': 'health-only',
+                                    'attempts': 1, 'tool_free': True, 'operation_id': 'stage-a-fixture',
+                                    'authority': 'OWNER_DIRECTIVE_20261209',
+                                    'authority_ceiling': 'ONE_TOOL_FREE_HEALTH_TURN'})
 run = entry.NativeHealthEntryV1(owners=owners, operator=operator, journal=journal, binding=binding,
                                 controller='fixture-controller', operation='stage-a-fixture',
-                                scope=entry.SCOPE_STAGE_A_ONLY)
+                                scope=entry.SCOPE_HEALTH_ONLY if HEALTH else entry.SCOPE_STAGE_A_ONLY,
+                                **({'health_turn_decision': decision_raw} if HEALTH else {}))
 interrupted, started, caught = False, time.monotonic(), None
 try:
     run.run()
@@ -3796,6 +3807,8 @@ print(json.dumps({
     'names_in_facts': [n for n in ('alice.secret', 'example.com', 'victim', 'auth.json', 'acct_9f8e7d',
                                    'config/warning') if facts.exists() and n in facts.read_text()],
     'facts': json.loads(facts.read_bytes()) if facts.exists() else None,
+    'decision_sha256': hashlib.sha256(decision_raw).hexdigest() if decision_raw else None,
+    'repo_files': sorted(str(p.relative_to(repo)) for p in repo.rglob('*')),
     'secret_in_facts': facts.exists() and b'eyJhbGciOiJub25lIn0' in facts.read_bytes(),
     'operator_files': sorted(p.name for p in operator_dir.iterdir())}, default=str))
 sys.stdout.flush()
@@ -4249,6 +4262,458 @@ class StageAOnlyRunControls(unittest.TestCase):
                     self.assertFalse(retirement['pipes_at_close']['retired'])
                     self.assertNotEqual(final['status'], 'STAGE_A_ONLY_COMPLETED')
                     self._assert_holder_left_to_the_owner(value)
+
+
+# ------------------------------------------------------- --scope health-only
+
+HEALTH_OP = 'op-nhe'  # Equal to E2E_OP, so in-process main() admission and the decision name the same operation.
+_ABSENT = object()
+
+
+def _health_decision(**changes):
+    value = {'schema': 'implementaudit.dg18-health-only-turn-decision.v1', 'scope': 'health-only', 'attempts': 1,
+             'tool_free': True, 'operation_id': HEALTH_OP, 'authority': 'OWNER_DIRECTIVE_20261209',
+             'authority_ceiling': 'ONE_TOOL_FREE_HEALTH_TURN'}
+    for key, item in changes.items():
+        if item is _ABSENT:
+            del value[key]
+        else:
+            value[key] = item
+    return _canonical(value)
+
+
+STUB_USAGE = {'inputTokens': 72, 'outputTokens': 3, 'totalTokens': 75, 'cachedInputTokens': 1,
+              'cacheWriteInputTokens': 0, 'reasoningOutputTokens': 1}
+
+
+class HealthOnlyScopeControls(unittest.TestCase):
+    """--scope health-only in-process: the decision gate, the scope walls, and the ONE turn over the REAL loop and
+    strict ledger against the offline stub (legacy grammar). Nothing of the full route exists here."""
+
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix='nhe-health-', ignore_cleanup_errors=True)
+        self.addCleanup(temporary.cleanup)
+        self.directory = Path(temporary.name).resolve()
+        (self.directory / 'operator').mkdir()
+        self.journal = entry.EffectJournalV1(self.directory / 'journal.jsonl')
+        self.addCleanup(lambda: self.journal._stream.closed or self.journal._stream.close())
+
+    def _entry(self, decision=None, *, binding=None, **options):
+        operator = _Operator(self.directory / 'operator', wait_seconds=0.4, poll=0.02)
+        return entry.NativeHealthEntryV1(owners=None, operator=operator, journal=self.journal, binding=binding,
+                                         controller='c', operation=HEALTH_OP, scope=entry.SCOPE_HEALTH_ONLY,
+                                         health_turn_decision=_health_decision() if decision is None else decision,
+                                         **options)
+
+    # ---- the decision: exact, explicit, refused before any owner, launcher or spawn
+
+    def test_decision_is_required_and_validated_exactly(self):
+        cases = [('HEALTH_TURN_DECISION_SHAPE', _health_decision(extra=True)),
+                 ('HEALTH_TURN_DECISION_SHAPE', _health_decision(tool_free=_ABSENT)),
+                 ('HEALTH_TURN_DECISION_SCOPE', _health_decision(attempts=2)),
+                 ('HEALTH_TURN_DECISION_SCOPE', _health_decision(attempts=True)),
+                 ('HEALTH_TURN_DECISION_SCOPE', _health_decision(tool_free=False)),
+                 ('HEALTH_TURN_DECISION_SCOPE', _health_decision(tool_free='true')),
+                 ('HEALTH_TURN_DECISION_SCOPE', _health_decision(schema='implementaudit.native-model-turn-decision.v1')),
+                 ('HEALTH_TURN_DECISION_SCOPE', _health_decision(scope='full')),
+                 ('HEALTH_TURN_DECISION_SCOPE', _health_decision(authority='ANY')),
+                 ('HEALTH_TURN_DECISION_SCOPE', _health_decision(authority_ceiling='ONE_TOOL_FREE_TURN_START_ON_SELECTED_WINDOW_THREAD')),
+                 ('HEALTH_TURN_DECISION_OPERATION_MISMATCH', _health_decision(operation_id='op-other')),
+                 ('HEALTH_TURN_DECISION_OPERATION_MISMATCH', _health_decision(operation_id=None)),
+                 ('HEALTH_TURN_DECISION_NOT_JSON', b'{"schema": '),
+                 ('HEALTH_TURN_DECISION_NOT_JSON', b'{"scope":"health-only","scope":"health-only"}'),
+                 ('HEALTH_TURN_DECISION_SHAPE', b'[]'),
+                 ('HEALTH_TURN_DECISION_ABSENT', None)]
+        for code, raw in cases:
+            with self.subTest(code=code, raw=raw):
+                with self.assertRaisesRegex(entry.EntryStop, '^' + code):
+                    entry.verify_health_turn_decision_v1(raw, operation=HEALTH_OP)
+                with self.assertRaisesRegex(entry.EntryStop, '^' + code):
+                    entry.NativeHealthEntryV1(owners=None, operator=None, journal=self.journal, binding=None,
+                                              controller='c', operation=HEALTH_OP, scope=entry.SCOPE_HEALTH_ONLY,
+                                              health_turn_decision=raw)
+        self.assertEqual(self.journal.effects, {})
+        raw = _health_decision()
+        value, digest = entry.verify_health_turn_decision_v1(raw, operation=HEALTH_OP)
+        self.assertEqual((value['attempts'], value['tool_free'], digest), (1, True, _sha(raw)))
+        runner = self._entry(raw)
+        self.assertEqual(runner._health_decision_sha256, _sha(raw))
+        restricted = [e for e in self.journal.events if e['kind'] == 'EFFECTS_RESTRICTED']
+        self.assertEqual(restricted[-1]['admitted'], ['HEALTH_TURN_START', 'STAGE_A_STARTUP'])
+        # The full-scope model-turn authority/decision objects are NOT this decision.
+        with self.assertRaisesRegex(entry.EntryStop, 'HEALTH_TURN_DECISION_SHAPE'):
+            entry.verify_health_turn_decision_v1(_decision(_authority()), operation=HEALTH_OP)
+
+    def test_scope_cannot_be_combined_with_the_full_acknowledgement_or_reach_the_full_route(self):
+        for acknowledged in (True, 1, 'yes', None):
+            with self.subTest(acknowledged=acknowledged):
+                with self.assertRaisesRegex(entry.EntryStop, 'HEALTH_ONLY_SCOPE_REFUSES_FULL_ACKNOWLEDGEMENT'):
+                    self._entry(acknowledge_unadopted_model_turn_authority=acknowledged)
+        for scope in (entry.SCOPE_FULL, entry.SCOPE_STAGE_A_ONLY):
+            with self.subTest(scope=scope):
+                with self.assertRaisesRegex(entry.EntryStop, 'HEALTH_TURN_DECISION_OUTSIDE_HEALTH_ONLY_SCOPE'):
+                    entry.NativeHealthEntryV1(owners=None, operator=None, journal=self.journal, binding=None,
+                                              controller='c', operation=HEALTH_OP, scope=scope,
+                                              acknowledge_unadopted_model_turn_authority=scope == entry.SCOPE_FULL,
+                                              health_turn_decision=_health_decision())
+        poisoned = mock.Mock(side_effect=AssertionError('full-route owner touched'))
+        owners = types.SimpleNamespace(seal_runtime=poisoned, load_selected_owner=poisoned, selected_runtime=poisoned,
+                                       source_template=mock.Mock(validate_owned_stdio_selection_shape_v1=poisoned))
+        runner = self._entry()
+        runner.owners = owners
+        producer, selected_owner = mock.Mock(), mock.Mock()
+        calls = (('after_startup', lambda: runner._after_startup(claim, {}, None, producer, {'thread_id': THREAD})),
+                 ('prepare_turn_publish', lambda: runner._prepare_turn_publish(claim, {}, (), producer, selected_owner,
+                                                                               None)),
+                 ('transfer', lambda: runner._settle_transfer_and_resume(producer.loop, None)))
+        for step, call in calls:
+            with self.subTest(step=step):
+                with self.assertRaisesRegex(entry.EntryStop, 'FULL_SCOPE_STEP_REFUSED:' + step + ':health-only'):
+                    call()
+        poisoned.assert_not_called()
+        producer.seal.assert_not_called()
+        self.assertEqual(selected_owner.method_calls, [])
+        for effect in ('TURN_START', 'OWNED_INTERVAL_TRANSFER', 'WARM_THREAD_RESUME', 'R0033_OPEN',
+                       'PREPARATION_REGISTER', 'CLAIM_CLI_REQUEST', 'READY_PUBLICATION', 'CLAIM_CONSUMPTION'):
+            with self.subTest(effect=effect):
+                with self.assertRaisesRegex(entry.EntryStop, 'EFFECT_OUTSIDE_SELECTED_SCOPE:' + effect):
+                    self.journal.intend(effect, 'x')
+        self.assertEqual(self.journal.effects, {})
+        loop = mock.Mock()
+        with self.assertRaisesRegex(entry.EntryStop, 'TURN_START_REFUSED_OUTSIDE_FULL_SCOPE:health-only'):
+            entry.send_turn_once_v1(loop, PARAMS, time.monotonic() + 5, self.journal, scope=entry.SCOPE_HEALTH_ONLY)
+        for scope in (entry.SCOPE_FULL, entry.SCOPE_STAGE_A_ONLY):
+            with self.subTest(send_site=scope):
+                with self.assertRaisesRegex(entry.EntryStop, 'HEALTH_TURN_START_REFUSED_OUTSIDE_HEALTH_ONLY_SCOPE'):
+                    entry.send_health_turn_once_v1(loop, PARAMS, time.monotonic() + 5, self.journal, scope=scope)
+        loop.call.assert_not_called()
+
+    def test_owner_set_adds_only_the_native_input_parser(self):
+        absent = self.directory / 'no-such-target'
+        claim_stub = types.SimpleNamespace(discover=lambda controller: {},
+                                           projection_helper=mock.Mock(side_effect=AssertionError('loaded eagerly')))
+        with mock.patch.object(entry, 'code_pins_v1', side_effect=AssertionError('code pins read')), \
+                mock.patch.object(entry, 'observation_owner_v1', side_effect=AssertionError('observation read')):
+            owners = entry.owners_for_scope_v1(entry.SCOPE_HEALTH_ONLY, claim=claim_stub, template='T',
+                                               target=absent, producer_root=self.directory)
+        self.assertEqual(set(vars(owners)), {'claim', 'source_template', 'load_runner', 'context', 'native_inputs'})
+        claim_stub.projection_helper.assert_not_called()
+        native = entry.owners_for_scope_v1(entry.SCOPE_HEALTH_ONLY, claim=claim, template='T', target=absent,
+                                           producer_root=self.directory).native_inputs()
+        self.assertTrue(callable(native.parse_exact_usage_v1) and callable(native.codex_window_v2))
+
+    # ---- main(): pre-journal and pre-spawn refusals
+
+    def _main(self, arguments, admit):
+        journal = self.directory / 'main-journal.jsonl'
+        base = ['--target', str(self.directory / 'absent-target'), '--producer-root', str(self.directory / 'p'),
+                '--controller', 'c', '--operation', HEALTH_OP, '--operator-objects', str(self.directory / 'operator'),
+                '--journal', str(journal)]
+        printed = []
+        with mock.patch('builtins.print', side_effect=lambda text, **k: printed.append(json.loads(text))):
+            code = entry.main(base + list(arguments), admit=admit)
+        records = [json.loads(line) for line in journal.read_text().splitlines()] if journal.exists() else None
+        return code, printed, records
+
+    def test_main_refuses_before_the_journal_without_a_decision_or_with_the_full_acknowledgement(self):
+        decision = self.directory / 'decision.json'
+        decision.write_bytes(_health_decision())
+        never = mock.Mock(side_effect=AssertionError('admission reached'))
+        for arguments, reason in (
+                (['--scope', 'health-only'], 'HEALTH_TURN_DECISION_ABSENT'),
+                (['--scope', 'health-only', '--health-turn-decision', str(decision),
+                  '--acknowledge-unadopted-model-turn-authority'], 'HEALTH_ONLY_SCOPE_REFUSES_FULL_ACKNOWLEDGEMENT'),
+                (['--scope', 'stage-a-only', '--health-turn-decision', str(decision)],
+                 'HEALTH_TURN_DECISION_OUTSIDE_HEALTH_ONLY_SCOPE'),
+                (['--scope', 'full', '--acknowledge-unadopted-model-turn-authority', '--health-turn-decision',
+                  str(decision)], 'HEALTH_TURN_DECISION_OUTSIDE_HEALTH_ONLY_SCOPE')):
+            with self.subTest(reason=reason, arguments=arguments):
+                code, printed, records = self._main(arguments, never)
+                self.assertEqual(code, 2)
+                self.assertEqual((printed[-1]['status'], printed[-1]['reason'], printed[-1]['launched']),
+                                 ('REFUSED_BEFORE_JOURNAL', reason, False))
+                self.assertIsNone(records)
+        never.assert_not_called()
+
+    def test_main_refuses_a_bad_decision_after_admission_and_before_any_owner_or_spawn(self):
+        good = _health_decision()
+        for label, raw, reason in (('operation', _health_decision(operation_id='op-other'),
+                                    'HEALTH_TURN_DECISION_OPERATION_MISMATCH'),
+                                   ('extra', _health_decision(extra=1), 'HEALTH_TURN_DECISION_SHAPE'),
+                                   ('attempts', _health_decision(attempts=2), 'HEALTH_TURN_DECISION_SCOPE'),
+                                   ('missing', None, 'HEALTH_TURN_DECISION_UNREADABLE')):
+            with self.subTest(case=label):
+                (self.directory / 'main-journal.jsonl').unlink(missing_ok=True)
+                path = self.directory / ('decision-' + label + '.json')
+                if raw is not None:
+                    path.write_bytes(raw)
+                operator = mock.Mock(side_effect=AssertionError('operator objects read'))
+                with mock.patch.object(entry, 'OperatorObjectsV1', operator), \
+                        mock.patch.object(entry.os, 'chdir', side_effect=AssertionError('chdir before the decision')):
+                    code, printed, records = self._main(['--scope', 'health-only', '--health-turn-decision', str(path)],
+                                                        lambda environ: _binding(60))
+                operator.assert_not_called()
+                final = records[-1]
+                self.assertEqual(code, 2)
+                self.assertEqual((final['status'], final['launched'], final['receipt_spent'], final['effects']),
+                                 ('REFUSED_BEFORE_RUN', False, False, {}))
+                self.assertTrue(final['reason'].startswith(reason), final['reason'])
+                self.assertEqual(final['scope'], 'health-only')
+                self.assertEqual(final['health_turn_decision_sha256'], _sha(raw) if raw is not None else None)
+                self.assertNotIn('HEALTH_TURN_DECISION_VERIFIED', [r['kind'] for r in records])
+        # Positive control: the exact decision is verified (digest journaled) and the run proceeds to the operator
+        # directory check.
+        (self.directory / 'main-journal.jsonl').unlink()
+        path = self.directory / 'decision-good.json'
+        path.write_bytes(good)
+        code, printed, records = self._main(['--scope', 'health-only', '--health-turn-decision', str(path),
+                                             '--operator-objects', str(self.directory / 'absent-operator')],
+                                            lambda environ: _binding(60))
+        verified = [r for r in records if r['kind'] == 'HEALTH_TURN_DECISION_VERIFIED']
+        self.assertEqual([v['decision_sha256'] for v in verified], [_sha(good)])
+        self.assertEqual(records[-1]['reason'], 'OPERATOR_DIRECTORY_ABSENT_OR_ALIASED')
+        self.assertEqual(records[-1]['health_turn_decision_sha256'], _sha(good))
+
+    # ---- the ONE turn over the REAL loop and strict ledger (offline stub)
+
+    def _live(self, mode, binding=None):
+        """Startup as the launcher drives it, with the health observer installed before the first request."""
+        source = _load('_nhe_health_source_' + mode, OR_SOURCE_TEMPLATE)
+        transport = _load('_nhe_health_loop_' + mode, PROSPECTIVE / 'owned_stdio_loop.py')
+        process = subprocess.Popen([sys.executable, '-I', '-B', str(STUB), mode, str(self.directory),
+                                    str(self.directory / 'rollout.jsonl')], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+        loop = transport.OwnedStdioLoop(process, source, emit=lambda event: None, mode='strict')
+
+        def close():
+            try:
+                loop.close(time.monotonic() + 5)
+            except Exception:
+                pass
+            if process.poll() is None:
+                process.kill()  # Only the stub child this test started.
+            process.wait(5)
+        self.addCleanup(close)
+        observer = entry.HealthOnlyObserverV1()
+        observer.install(types.SimpleNamespace(loop=loop))
+        deadline = time.monotonic() + 10
+        loop.call('initialize', {}, deadline)
+        loop.notify('initialized', {}, deadline)
+        start = {'cwd': str(self.directory), 'experimentalRawEvents': True}
+        loop.call('thread/start', start, deadline)
+        loop.call('thread/read', {'threadId': THREAD, 'includeTurns': False}, deadline)
+        facts = loop.live_acquisition_facts_v1()
+        runner = self._entry(binding=binding)
+        runner._observer = observer
+        runner._native_inputs = claim.projection_helper().native_inputs_module_v1()
+        return types.SimpleNamespace(loop=loop, observer=observer, facts=facts, runner=runner, close=close,
+                                     producer=types.SimpleNamespace(loop=loop), source=source)
+
+    def _count(self, name):
+        path = self.directory / name
+        return len(path.read_text().splitlines()) if path.exists() else 0
+
+    def _received(self, method):
+        path = self.directory / 'received.log'
+        return path.read_text().splitlines().count(method) if path.exists() else 0
+
+    def _final(self, live, status, *, interrupted=False):
+        live.close()
+        return live.runner._health_only_final(status, {'disposition': 'WORKER_EXIT_OBSERVED'}, interrupted)
+
+    def _assert_full_route_not_exercised(self, final):
+        self.assertIs(final['full_route_exercised'], False)
+        for field in ('preparation', 'requester', 'reservation', 'native_lease', 'ready_publication', 'consumer',
+                      'rotation'):
+            self.assertEqual(final[field], 'NOT_EXERCISED', field)
+        self.assertEqual(final['full_scope_steps_entered'], [])
+        self.assertEqual(set(self.journal.effects) - {'STAGE_A_STARTUP', 'HEALTH_TURN_START'}, set())
+
+    def test_one_tool_free_turn_is_witnessed_with_exact_usage_window_and_quiescence(self):
+        live = self._live('normal')
+        params = entry.health_turn_params_v1(live.facts)
+        self.assertEqual(set(params), {'model', 'threadId', 'input'})
+        self.assertEqual((params['model'], params['threadId']), ('stub-model', THREAD))
+        live.runner._health_turn(live.producer, live.facts, params)
+        witness = live.runner._health['witness']
+        self.assertEqual((witness['thread_id'], witness['turn_id']), (THREAD, 'turn-stub-1'))
+        self.assertEqual(witness['usage'], STUB_USAGE)
+        self.assertEqual((witness['model_context_window'], witness['used_tokens']), (272000, 75))
+        self.assertEqual(witness['quiescence'], {'thread_id': THREAD, 'turn_id': 'turn-stub-1'})
+        self.assertEqual(witness['source_path'], live.facts['source_path'])
+        self.assertEqual((witness['tool_calls_observed'], witness['server_requests_observed']), (0, 0))
+        revisions = witness['stream_revisions']
+        self.assertLess(revisions['rawResponse/completed'], revisions['thread/tokenUsage/updated'])
+        self.assertLess(revisions['thread/tokenUsage/updated'], revisions['turn/completed'])
+        self.assertEqual(self.journal.effects['HEALTH_TURN_START']['state'], 'CONFIRMED')
+        self.assertNotIn('reconciled', self.journal.effects['HEALTH_TURN_START'])
+        self.assertIn('HEALTH_TURN_WITNESSED', [e['kind'] for e in self.journal.events])
+        # Exactly one attempt: a second turn/start is refused at the ledger send site and never reaches the child.
+        with self.assertRaisesRegex(live.source.QuiescenceRefusal, 'HEALTH_ONLY_SCOPE_REFUSES_REQUEST:turn/start'):
+            live.loop.call('turn/start', params, time.monotonic() + 5)
+        with self.assertRaisesRegex(entry.EntryStop, 'EFFECT_ALREADY_RECORDED:HEALTH_TURN_START'):
+            live.runner._health_turn(live.producer, live.facts, params)
+        time.sleep(0.3)
+        self.assertEqual((self._count('turn-start.count'), self._received('turn/start')), (1, 1))
+        final = self._final(live, entry.HEALTH_ONLY_COMPLETED)
+        # Refused second request: never a clean completion.
+        self.assertEqual(final['status'], 'HEALTH_ONLY_OUT_OF_SCOPE_ATTEMPT_REFUSED')
+        self.assertEqual(final['health_turn_classification'], 'HEALTH_TURN_WITNESSED')
+
+    def test_clean_turn_final_is_health_only_and_names_what_was_not_exercised(self):
+        live = self._live('normal')
+        live.runner._health_turn(live.producer, live.facts, entry.health_turn_params_v1(live.facts))
+        final = self._final(live, entry.HEALTH_ONLY_COMPLETED)
+        self.assertEqual(final['status'], 'HEALTH_ONLY_COMPLETED')
+        self.assertNotEqual(final['status'], 'COMPLETED_ONE_BOUNDED_ENTRY')
+        self.assertEqual((final['scope'], final['operation_kind']), ('health-only', 'HEALTH_ONLY_ONE_TOOL_FREE_TURN'))
+        self.assertEqual(final['health_turn_classification'], 'HEALTH_TURN_WITNESSED')
+        self.assertIs(final['turn_observed'], True)
+        self.assertEqual(final['usage'], STUB_USAGE)
+        self.assertEqual(final['window']['model_context_window'], 272000)
+        self.assertEqual((final['tool_calls_observed'], final['server_requests_observed']), (0, 0))
+        self.assertEqual(final['health_turn_decision_sha256'], _sha(_health_decision()))
+        turn = final['health_turn']
+        self.assertEqual((turn['dispatched'], turn['attempts'], turn['retries'], turn['effect_state']),
+                         (True, 1, 0, 'CONFIRMED'))
+        self.assertEqual(final['requests_by_method']['turn/start'], 1)
+        self._assert_full_route_not_exercised(final)
+
+    def _assert_witness_failed(self, live, stopped, *, tool_calls=0, server_requests=0):
+        self.assertTrue(stopped.exception.unknown, stopped.exception.code)
+        state = self.journal.effects['HEALTH_TURN_START']
+        self.assertTrue(state['state'] == 'UNKNOWN' or state.get('reconciled') == 'UNKNOWN', state)
+        self.assertEqual((live.observer.tool_calls_observed, live.observer.server_requests_observed),
+                         (tool_calls, server_requests))
+        time.sleep(0.3)
+        self.assertEqual((self._count('turn-start.count'), self._received('turn/start')), (1, 1))  # Never retried.
+        final = self._final(live, 'STOPPED_UNKNOWN')
+        self.assertEqual(final['status'], 'HEALTH_ONLY_TURN_WITNESS_FAILED_OR_UNKNOWN')
+        self.assertEqual(final['health_turn_classification'], 'HEALTH_TURN_WITNESS_FAILED_OR_UNKNOWN')
+        self.assertIs(final['turn_observed'], False)
+        self.assertIsNone(final['usage'])
+        self.assertEqual((final['health_turn']['dispatched'], final['health_turn']['retries']), (True, 0))
+        self.assertTrue(final['health_turn']['witness_failure'])
+        self._assert_full_route_not_exercised(final)
+        closed = self.journal.close(**final)
+        self.assertIn('HEALTH_TURN_START', closed['unknown'])  # The join can never read this as a clean result.
+        return final
+
+    def test_tool_call_frame_is_a_failed_witness_never_success_or_clean_refusal(self):
+        live = self._live('tool_item')
+        with self.assertRaises(entry.EntryStop) as stopped:
+            live.runner._health_turn(live.producer, live.facts, entry.health_turn_params_v1(live.facts))
+        self.assertIn(stopped.exception.code, ('STRICT_LEDGER_FAILED_CLOSED:TOOLS_OR_UNKNOWN_ITEM_NOT_ADMITTED',
+                                               'TURN_START_DELIVERED_REPLY_UNKNOWN'))
+        self._assert_witness_failed(live, stopped, tool_calls=1)
+
+    def test_approval_request_is_a_failed_witness(self):
+        live = self._live('approval_request')
+        with self.assertRaises(entry.EntryStop) as stopped:
+            live.runner._health_turn(live.producer, live.facts, entry.health_turn_params_v1(live.facts))
+        self._assert_witness_failed(live, stopped, server_requests=1)
+
+    def test_missing_token_usage_is_unknown_without_retry(self):
+        live = self._live('no_usage')
+        with self.assertRaises(entry.EntryStop) as stopped:
+            live.runner._health_turn(live.producer, live.facts, entry.health_turn_params_v1(live.facts))
+        self.assertTrue(stopped.exception.code.startswith(
+            'HEALTH_TURN_WITNESS_FAILED:EXACT_USAGE_OR_WINDOW_UNAVAILABLE'), stopped.exception.code)
+        self.assertEqual(self.journal.effects['HEALTH_TURN_START']['state'], 'CONFIRMED')
+        self.assertEqual(self.journal.effects['HEALTH_TURN_START']['reconciled'], 'UNKNOWN')
+        self._assert_witness_failed(live, stopped)
+
+    def test_turn_timeout_is_bounded_by_the_original_owner_deadline(self):
+        # Work deadline = owner deadline - CLEANUP_RESERVE_SECONDS = now + 1.5 s, far below HEALTH_TURN_SECONDS.
+        binding = {'deadline_monotonic_ns': int((time.monotonic() + entry.CLEANUP_RESERVE_SECONDS + 1.5) * 1e9)}
+        live = self._live('silent_turn', binding)
+        self.assertGreater(entry.HEALTH_TURN_SECONDS, 10)
+        started = time.monotonic()
+        with self.assertRaises(entry.EntryStop) as stopped:
+            live.runner._health_turn(live.producer, live.facts, entry.health_turn_params_v1(live.facts))
+        elapsed = time.monotonic() - started
+        self.assertEqual(stopped.exception.code, 'TURN_START_DELIVERED_REPLY_UNKNOWN')
+        self.assertLess(elapsed, 4.0)
+        self.assertLessEqual(time.monotonic(), live.runner._work_deadline + 1.0)
+        self.assertEqual(self.journal.effects['HEALTH_TURN_START']['state'], 'UNKNOWN')
+        self._assert_witness_failed(live, stopped)
+
+    def test_no_turn_is_dispatched_after_the_owner_deadline_or_without_exact_usage(self):
+        binding = {'deadline_monotonic_ns': int((time.monotonic() + entry.CLEANUP_RESERVE_SECONDS - 1) * 1e9)}
+        live = self._live('normal', binding)
+        with self.assertRaisesRegex(entry.EntryStop, 'OWNER_DEADLINE_RESERVE_REACHED'):
+            live.runner._health_turn(live.producer, live.facts, entry.health_turn_params_v1(live.facts))
+        self.assertNotIn('HEALTH_TURN_START', self.journal.effects)
+        for facts, code in ((dict(live.facts, thread_start={'cwd': 'x'}), 'HEALTH_TURN_EXACT_USAGE_UNAVAILABLE'),
+                            (dict(live.facts, effective_config={}), 'HEALTH_TURN_MODEL_UNOBSERVED')):
+            with self.subTest(code=code):
+                with self.assertRaisesRegex(entry.EntryStop, code) as refused:
+                    entry.health_turn_params_v1(facts)
+                self.assertFalse(refused.exception.unknown)
+        time.sleep(0.3)
+        self.assertEqual(self._received('turn/start'), 0)
+        final = self._final(live, 'REFUSED')
+        self.assertEqual(final['status'], 'HEALTH_ONLY_REFUSED_BEFORE_TURN_DISPATCH')
+        self.assertEqual(final['health_turn_classification'], 'HEALTH_TURN_NOT_DISPATCHED')
+        self.assertEqual((final['health_turn']['dispatched'], final['health_turn']['attempts']), (False, 0))
+        self._assert_full_route_not_exercised(final)
+
+
+@unittest.skipUnless(WINDOWS, 'the real launcher, claim process identity and the outside owner are Windows-only')
+class HealthOnlyRunControls(unittest.TestCase):
+    """--scope health-only end to end: REAL launcher copy, producer, loop and strict ledger with the 0.174 grammar the
+    launcher selects, offline stub child, the harness as the DIRECT child of the REAL outside owner."""
+
+    _run = StageAOnlyRunControls._run
+    _assert_joined = StageAOnlyRunControls._assert_joined
+    _assert_observed = StageAOnlyRunControls._assert_observed
+
+    def test_health_happy_path_one_witnessed_turn_and_no_full_route(self):
+        value = self._run('health')
+        final = value['final']
+        self.assertEqual(final['status'], 'HEALTH_ONLY_COMPLETED', final)
+        self.assertEqual((final['scope'], final['health_turn_classification']), ('health-only', 'HEALTH_TURN_WITNESSED'))
+        self.assertEqual(final['effects'], {'STAGE_A_STARTUP': 'CONFIRMED', 'HEALTH_TURN_START': 'CONFIRMED'})
+        self.assertEqual((final['unknown'], final['reconciled']), ([], {}))
+        self.assertEqual(final['health_turn_decision_sha256'], value['decision_sha256'])
+        self.assertEqual(final['usage'], STUB_USAGE)
+        self.assertEqual(final['window']['model_context_window'], 272000)
+        self.assertEqual((final['tool_calls_observed'], final['server_requests_observed']), (0, 0))
+        self.assertIs(final['full_route_exercised'], False)
+        for field in ('preparation', 'requester', 'reservation', 'native_lease', 'ready_publication', 'consumer',
+                      'rotation'):
+            self.assertEqual(final[field], 'NOT_EXERCISED', field)
+        self.assertEqual(final['health_turn']['release_admission']['purpose'], 'health')
+        # One process, one startup, one thread, one turn: no resume, no second thread/start, no consumer launch.
+        self.assertEqual(value['received'], ['initialize', 'initialized', 'thread/start', 'thread/read', 'turn/start',
+                                             'thread/read'])
+        self.assertEqual((value['launches'], value['turn_start_count']), (1, 1))
+        self.assertEqual(final['requests_admitted'], value['received'])
+        self.assertEqual(value['operator_files'], ['driver-identity.json', 'startup-facts.json'])
+        self.assertEqual(value['repo_files'], [])  # No preparation/reservation/READY refs or objects were written.
+        kinds = [r['kind'] for r in value['records']]
+        for absent in ('MODEL_TURN_AUTHORITY_VERIFIED', 'WINDOW_ISSUED', 'AWAIT_SEPARATE_CLAIM_CLI',
+                       'PREPARATION_CLOSED', 'CLAIM_CONSUMER_OBSERVED', 'LIVE_CAPTURE_SEALED'):
+            self.assertNotIn(absent, kinds)
+        self.assertIn('HEALTH_TURN_WITNESSED', kinds)
+        self.assertFalse(value['secret_in_journal'] or value['secret_in_facts'])
+        self._assert_observed(final['retirement'])
+        # The join's SUCCESS_STATUSES do not include HEALTH_ONLY_COMPLETED (not adopted there): a clean health-only
+        # run is never read as a proceed-without-reconciliation result, in particular not as a full completion.
+        self._assert_joined(value, forced=False, result='RESULT_NOT_COMPLETED_RETIRED')
+
+    def test_health_tool_call_is_a_failed_witness_with_unknown_effect(self):
+        value = self._run('health_tool')
+        final = value['final']
+        self.assertEqual(final['status'], 'HEALTH_ONLY_TURN_WITNESS_FAILED_OR_UNKNOWN', final)
+        self.assertEqual(final['health_turn_classification'], 'HEALTH_TURN_WITNESS_FAILED_OR_UNKNOWN')
+        self.assertIn('HEALTH_TURN_START', final['unknown'])
+        self.assertEqual(final['tool_calls_observed'], 1)
+        self.assertIs(final['turn_observed'], False)
+        self.assertEqual(value['turn_start_count'], 1)
+        self.assertEqual(value['received'].count('turn/start'), 1)
+        self.assertIs(final['full_route_exercised'], False)
+        self.assertEqual(value['repo_files'], [])
+        self._assert_joined(value, forced=False, result='RESULT_UNKNOWN_EFFECTS_RETIRED')
 
 
 # ------------------------------------------------------- D7: the driver under the outside owner

@@ -23,6 +23,10 @@ raw_after_read: after the thread/read reply, write SIDE/raw.bin verbatim (malfor
 loop itself refuses), or exit if it holds exactly b'EXIT' (the host ending the connection).
 raw_after_read_gate: the same adverse bytes, released only after SIDE/release-raw exists;
 this gives the control a real clean pre-close snapshot before the adverse event.
+no_usage: normal, but the turn carries no rawResponse/completed and no thread/tokenUsage/updated.
+approval_request: after turn/started, a server-initiated approval request (id + method) the ledger refuses.
+health_0174 / health_0174_tool: startup as normal; the turn frames use the 0.174 observation dialect the launcher
+selects (rootTurnId, item clocks), with a commandExecution item in the _tool variant.
 """
 import json
 from pathlib import Path
@@ -165,6 +169,29 @@ for line in sys.stdin:
             for frame in FRAMES:
                 send(frame)
             continue
+        usage = {'inputTokens': 72, 'outputTokens': 3, 'totalTokens': 75, 'cachedInputTokens': 1,
+                 'cacheWriteInputTokens': 0, 'reasoningOutputTokens': 1}
+        if MODE.startswith('health_0174'):
+            clock = int(time.time() * 1000)
+            turn = {'id': TURN, 'rootTurnId': TURN, 'status': 'inProgress', 'items': []}
+            send({'id': message['id'], 'result': {'turn': turn}})
+            send({'method': 'turn/started', 'params': {'threadId': THREAD, 'turn': turn}})
+            if MODE == 'health_0174_tool':
+                send({'method': 'item/started', 'params': {'threadId': THREAD, 'turnId': TURN, 'startedAtMs': clock,
+                                                             'item': {'type': 'commandExecution', 'id': 'item-forbidden'}}})
+                continue
+            for item in ({'type': 'userMessage', 'id': 'item-user', 'content': []},
+                         {'type': 'agentMessage', 'id': 'item-agent', 'text': 'OK'}):
+                send({'method': 'item/started', 'params': {'threadId': THREAD, 'turnId': TURN, 'item': item,
+                                                             'startedAtMs': clock}})
+                send({'method': 'item/completed', 'params': {'threadId': THREAD, 'turnId': TURN, 'item': item,
+                                                               'completedAtMs': clock}})
+            send({'method': 'rawResponse/completed', 'params': {'threadId': THREAD, 'turnId': TURN,
+                                                                  'responseId': 'resp_stub_1', 'usage': usage}})
+            send({'method': 'thread/tokenUsage/updated', 'params': {'threadId': THREAD, 'turnId': TURN,
+                  'tokenUsage': {'last': usage, 'total': usage, 'modelContextWindow': 272000}}})
+            send({'method': 'turn/completed', 'params': {'threadId': THREAD, 'turn': dict(turn, status='completed')}})
+            continue
         send({'id': message['id'], 'result': {'turn': {'id': TURN, 'status': 'inProgress', 'items': []}}})
         send({'method': 'turn/started', 'params': {'threadId': THREAD, 'turn': {'id': TURN, 'status': 'inProgress'}}})
         if MODE in ('tool_item', 'compaction_item'):
@@ -172,17 +199,20 @@ for line in sys.stdin:
             send({'method': 'item/started', 'params': {'threadId': THREAD, 'turnId': TURN,
                                                          'item': {'type': kind, 'id': 'item-forbidden'}}})
             continue
+        if MODE == 'approval_request':
+            send({'id': 'server-approval-1', 'method': 'item/commandExecution/requestApproval',
+                  'params': {'threadId': THREAD, 'turnId': TURN, 'itemId': 'item-forbidden'}})
+            continue
         for kind, item in (('userMessage', 'item-user'), ('agentMessage', 'item-agent')):
             send({'method': 'item/started', 'params': {'threadId': THREAD, 'turnId': TURN,
                                                          'item': {'type': kind, 'id': item}}})
             send({'method': 'item/completed', 'params': {'threadId': THREAD, 'turnId': TURN,
                                                            'item': {'type': kind, 'id': item}}})
-        usage = {'inputTokens': 72, 'outputTokens': 3, 'totalTokens': 75, 'cachedInputTokens': 1,
-                 'cacheWriteInputTokens': 0, 'reasoningOutputTokens': 1}
-        send({'method': 'rawResponse/completed', 'params': {'threadId': THREAD, 'turnId': TURN,
-                                                              'responseId': 'resp_stub_1', 'usage': usage}})
-        send({'method': 'thread/tokenUsage/updated', 'params': {'threadId': THREAD, 'turnId': TURN,
-              'tokenUsage': {'last': usage, 'total': usage, 'modelContextWindow': 272000}}})
+        if MODE != 'no_usage':
+            send({'method': 'rawResponse/completed', 'params': {'threadId': THREAD, 'turnId': TURN,
+                                                                  'responseId': 'resp_stub_1', 'usage': usage}})
+            send({'method': 'thread/tokenUsage/updated', 'params': {'threadId': THREAD, 'turnId': TURN,
+                  'tokenUsage': {'last': usage, 'total': usage, 'modelContextWindow': 272000}}})
         send({'method': 'turn/completed', 'params': {'threadId': THREAD, 'turn': {'id': TURN, 'status': 'completed'}}})
     else:
         send({'id': message['id'], 'result': {}})

@@ -57,6 +57,21 @@ step refuses. Whenever a producer existed, the observer's diagnosis (frames,
 admitted/refused requests, loop and ledger failure reasons) is journaled before
 FINAL, including when the strict ledger rejected a startup frame.
 
+--scope health-only is the stage-a-only startup in the same launcher, process
+and thread, then exactly ONE tool-free health turn/start (effect
+HEALTH_TURN_START, a fixed one-text-item input) under the operator decision
+named by --health-turn-decision (exact fields; its sha256 is recorded), then the
+terminal, the closing thread/read, the strict witness (ledger quiescence
+receipt, closing-read source, exact raw usage and reported window for that
+thread/turn by the existing pure parsers, no tool or approval frame), and the
+same launcher close and retirement readback. Nothing of the full route runs: no
+seal, selection, transfer, OPEN, preparation, requester, reservation, native
+lease, window issuance, READY, claim CLI or rotation. Its FINAL statuses are
+its own (HEALTH_ONLY_COMPLETED on success; never COMPLETED_ONE_BOUNDED_ENTRY).
+It refuses --acknowledge-unadopted-model-turn-authority. One attempt: after
+dispatch any failure is HEALTH_ONLY_TURN_WITNESS_FAILED_OR_UNKNOWN, never a
+clean refusal and never retried.
+
 Exit paths: once the journal is open every path writes exactly one FINAL
 (setup failures before run(), an owner-admission refusal included, write
 REFUSED_BEFORE_RUN with launched=false and receipt_spent=false). Refusals before the journal opens (invalid arguments,
@@ -67,6 +82,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import copy
 import hashlib
 import hmac
 import importlib.util
@@ -96,7 +112,11 @@ WINDOW_PROFILE_V2 = 'codex-app-server-stable-owned-stdio-window-v2'
 # and nothing else: no seal, selection, transfer, route OPEN, preparation, turn or claim CLI.
 SCOPE_FULL = 'full'
 SCOPE_STAGE_A_ONLY = 'stage-a-only'
-SCOPES = (SCOPE_FULL, SCOPE_STAGE_A_ONLY)
+# HEALTH_ONLY: the STAGE_A_ONLY startup, then exactly ONE tool-free health turn on that thread with its strict
+# observation, then retirement. No seal, selection, transfer, route OPEN, preparation, requester, reservation,
+# native lease, window issuance, READY or claim CLI. Its turn needs an explicit operator decision (below).
+SCOPE_HEALTH_ONLY = 'health-only'
+SCOPES = (SCOPE_FULL, SCOPE_STAGE_A_ONLY, SCOPE_HEALTH_ONLY)
 STAGE_A_ONLY_EFFECTS = frozenset({'STAGE_A_STARTUP'})
 # Requests the launcher itself sends (owned_stdio_or_start.py:275-285); every other method is
 # refused at the ledger send site before the frame is queued for the pipe.
@@ -110,6 +130,36 @@ FULL_COMPLETED_JOURNAL_INCOMPLETE = 'COMPLETED_WITH_INCOMPLETE_JOURNAL'
 FULL_SCOPE_UNACKNOWLEDGED = 'FULL_SCOPE_REFUSED_MODEL_TURN_AUTHORITY_SCHEMA_UNADOPTED'
 STAGE_A_ONLY_FACTS_SCHEMA = 'implementaudit.native-stage-a-only-startup-facts.v1'
 MAX_OBSERVED_FRAMES = 1024
+# HEALTH_ONLY. The turn's authority is an explicit operator decision file (--health-turn-decision), validated
+# exactly before any owner load or spawn; it is NOT the full scope's model-turn authority/decision and does not use
+# or weaken --acknowledge-unadopted-model-turn-authority (which health-only refuses).
+HEALTH_ONLY_EFFECTS = frozenset({'STAGE_A_STARTUP', 'HEALTH_TURN_START'})
+HEALTH_TURN_EFFECT = 'HEALTH_TURN_START'
+HEALTH_ONLY_COMPLETED = 'HEALTH_ONLY_COMPLETED'
+HEALTH_ONLY_REFUSED_BEFORE_DISPATCH = 'HEALTH_ONLY_REFUSED_BEFORE_TURN_DISPATCH'
+HEALTH_ONLY_WITNESS_FAILED = 'HEALTH_ONLY_TURN_WITNESS_FAILED_OR_UNKNOWN'
+HEALTH_ONLY_OPERATION_KIND = 'HEALTH_ONLY_ONE_TOOL_FREE_TURN'
+HEALTH_ONLY_ACKNOWLEDGEMENT_REFUSED = 'HEALTH_ONLY_SCOPE_REFUSES_FULL_ACKNOWLEDGEMENT'
+HEALTH_TURN_DECISION_ABSENT = 'HEALTH_TURN_DECISION_ABSENT'
+HEALTH_TURN_DECISION_OUTSIDE_SCOPE = 'HEALTH_TURN_DECISION_OUTSIDE_HEALTH_ONLY_SCOPE'
+HEALTH_TURN_DECISION_SCHEMA = 'implementaudit.dg18-health-only-turn-decision.v1'
+HEALTH_TURN_DECISION_FIELDS = frozenset({'schema', 'scope', 'attempts', 'tool_free', 'operation_id', 'authority',
+                                         'authority_ceiling'})
+HEALTH_TURN_AUTHORITY = 'OWNER_DIRECTIVE_20261209'
+HEALTH_TURN_AUTHORITY_CEILING = 'ONE_TOOL_FREE_HEALTH_TURN'
+MAX_HEALTH_TURN_DECISION_BYTES = 4096
+# The one bounded input; fixed here, its digest is journaled. Never operator- or model-supplied.
+HEALTH_TURN_INPUT = ({'type': 'text', 'text': 'Health check. Reply with the single word OK. Do not use any tool.'},)
+# Upper bound of the turn wait, as the full route's turn (29 s; the stdio owner refuses any deadline > 30 s ahead,
+# owned_stdio_loop._budget). It is only ever lowered (owner work deadline), never extended.
+HEALTH_TURN_SECONDS = 29
+HEALTH_TOOL_FREE_ITEMS = frozenset({'userMessage', 'agentMessage', 'reasoning'})
+HEALTH_RAW_TOOL_ITEMS = frozenset({'function_call', 'function_call_output', 'custom_tool_call',
+                                   'custom_tool_call_output'})
+HEALTH_WITNESS_METHODS = frozenset({'turn/started', 'rawResponse/completed', 'thread/tokenUsage/updated',
+                                    'turn/completed'})
+MAX_HEALTH_WITNESS_FRAMES = 16
+NOT_EXERCISED = 'NOT_EXERCISED'
 
 
 class EntryStop(RuntimeError):
@@ -569,6 +619,67 @@ def turn_params_v1(authority):
     return {'model': authority['model'], 'threadId': authority['thread_id'], 'input': authority['input']}
 
 
+# ------------------------------------------------------ health-only turn decision
+
+def read_health_turn_decision_v1(path):
+    """The operator's decision file: an absolute, regular, non-aliased, bounded and stable file; never created."""
+    if path is None:
+        raise EntryStop(HEALTH_TURN_DECISION_ABSENT)
+    path = Path(path)
+    try:
+        info = path.lstat()
+        if (not path.is_absolute() or not stat.S_ISREG(info.st_mode)
+                or getattr(info, 'st_file_attributes', 0) & 0x400 or Path(os.path.realpath(path)) != path):
+            raise EntryStop('HEALTH_TURN_DECISION_ALIASED_OR_NOT_REGULAR')
+        raw = path.read_bytes()
+        if not 0 < len(raw) <= MAX_HEALTH_TURN_DECISION_BYTES or len(raw) != info.st_size or path.read_bytes() != raw:
+            raise EntryStop('HEALTH_TURN_DECISION_UNSTABLE_OR_BOUND')
+    except OSError as exc:
+        raise EntryStop('HEALTH_TURN_DECISION_UNREADABLE:' + type(exc).__name__) from exc
+    return raw
+
+
+def verify_health_turn_decision_v1(raw, *, operation):
+    """Exact field set, exact values, this run's operation id; returns (value, sha256 of the raw bytes).
+
+    Authority ceiling ONE_TOOL_FREE_HEALTH_TURN: one attempt, tool-free, on this run's own startup thread. It is not
+    the full scope's model-turn authority and admits nothing of the full route."""
+    if raw is None:
+        raise EntryStop(HEALTH_TURN_DECISION_ABSENT)
+    if type(raw) is not bytes:
+        raise EntryStop('HEALTH_TURN_DECISION_SHAPE')
+    try:
+        value = decode(raw)
+    except EntryStop as exc:
+        raise EntryStop('HEALTH_TURN_DECISION_NOT_JSON:' + exc.code) from exc
+    if type(value) is not dict or set(value) != HEALTH_TURN_DECISION_FIELDS:
+        raise EntryStop('HEALTH_TURN_DECISION_SHAPE')
+    if (value['schema'] != HEALTH_TURN_DECISION_SCHEMA or value['scope'] != SCOPE_HEALTH_ONLY
+            or type(value['attempts']) is not int or value['attempts'] != 1 or value['tool_free'] is not True
+            or value['authority'] != HEALTH_TURN_AUTHORITY
+            or value['authority_ceiling'] != HEALTH_TURN_AUTHORITY_CEILING):
+        raise EntryStop('HEALTH_TURN_DECISION_SCOPE')
+    if (type(value['operation_id']) is not str or type(operation) is not str or not operation
+            or value['operation_id'] != operation):
+        raise EntryStop('HEALTH_TURN_DECISION_OPERATION_MISMATCH')
+    return value, sha(raw)
+
+
+def health_turn_params_v1(facts):
+    """The one health turn/start, from the launcher's ACTUAL startup facts; refuses before dispatch when exact usage
+    cannot be observed (raw events not enabled at thread/start) or the started model is unknown."""
+    start, config = facts.get('thread_start'), facts.get('effective_config')
+    if type(start) is not dict or start.get('experimentalRawEvents') is not True:
+        raise EntryStop('HEALTH_TURN_EXACT_USAGE_UNAVAILABLE:RAW_EVENTS_NOT_ENABLED')
+    model = config.get('model') if type(config) is dict else None
+    if type(model) is not str or not model:
+        raise EntryStop('HEALTH_TURN_MODEL_UNOBSERVED')
+    thread = facts.get('thread_id')
+    if type(thread) is not str or not thread:
+        raise EntryStop('HEALTH_TURN_THREAD_UNOBSERVED')
+    return {'model': model, 'threadId': thread, 'input': [dict(item) for item in HEALTH_TURN_INPUT]}
+
+
 # ------------------------------------------------------------ turn and observe
 
 def classify_send_failure_v1(loop, method):
@@ -586,6 +697,18 @@ def send_turn_once_v1(loop, params, deadline, journal, *, scope, effect='TURN_ST
     # The caller must name its scope (no default). Outside FULL nothing is journaled or sent.
     if scope != SCOPE_FULL:
         raise EntryStop('TURN_START_REFUSED_OUTSIDE_FULL_SCOPE:' + str(scope))
+    return _send_one_turn_v1(loop, params, deadline, journal, effect)
+
+
+def send_health_turn_once_v1(loop, params, deadline, journal, *, scope):
+    """HEALTH_ONLY's own send site (effect HEALTH_TURN_START); the full send site refuses health-only and this one
+    refuses every other scope. One attempt; an uncertain outcome is UNKNOWN and never resent."""
+    if scope != SCOPE_HEALTH_ONLY:
+        raise EntryStop('HEALTH_TURN_START_REFUSED_OUTSIDE_HEALTH_ONLY_SCOPE:' + str(scope))
+    return _send_one_turn_v1(loop, params, deadline, journal, HEALTH_TURN_EFFECT)
+
+
+def _send_one_turn_v1(loop, params, deadline, journal, effect):
     journal.attempted(effect, params_sha256=sha(canonical(params)))
     try:
         result = loop.call('turn/start', params, deadline)
@@ -635,6 +758,78 @@ def check_observation_fresh_v1(state, *, now_wall_ms, now_mono_ns, maximum_age_m
     if any(age < 0 or age > maximum_age_ms for age in ages.values()):
         raise EntryStop('OBSERVATION_STALE_OR_FUTURE')
     return ages
+
+
+def _frame_subject_v1(message):
+    params = message.get('params') if type(message) is dict else None
+    if type(params) is not dict:
+        return None, None
+    turn = params.get('turnId')
+    if turn is None and type(params.get('turn')) is dict:
+        turn = params['turn'].get('id')
+    return params.get('threadId'), turn
+
+
+def health_turn_witness_v1(native, observer, loop, *, thread_id, turn_id, source_path):
+    """HEALTH_ONLY: strict witness of the one turn after its terminal and closing thread/read.
+
+    Uses only actual observations and pure existing owners with their declared inputs: the strict ledger's own
+    quiescence receipt (acquire() with no reservation), the closing-read source check the stdio owner applies
+    (live_acquisition_facts_v1), and canonical_rotation_inputs.parse_exact_usage_v1 / codex_window_v2 (no issuer
+    authority). Any gap, tool/approval frame, foreign or duplicate frame is a failed witness (unknown=True)."""
+    def fail(reason):
+        raise EntryStop('HEALTH_TURN_WITNESS_FAILED:' + reason, unknown=True)
+    if observer.tool_calls_observed or observer.server_requests_observed:
+        fail('TOOL_OR_APPROVAL_FRAME_OBSERVED')
+    if observer.requests_by_method().get('turn/start', 0) != 1 or observer.requests_refused:
+        fail('NOT_EXACTLY_ONE_TURN_REQUEST')
+    if observer.errors or observer.frames_truncated or observer.witness_frames_truncated:
+        fail('OBSERVATION_INCOMPLETE')
+    try:
+        receipt = loop.ledger.acquire()  # No reservation: a read of the ledger's current quiescence fence only.
+    except Exception as exc:
+        fail('NOT_QUIESCENT:' + str(exc)[:120])
+    if (receipt.thread_id, receipt.turn_id) != (thread_id, turn_id):
+        fail('QUIESCENCE_SUBJECT_DIFFERS')
+    with loop._state_lock:
+        read, epoch = loop._actual_read, loop._raw_epoch
+    thread = read[0].get('thread') if type(read) is tuple and type(read[0]) is dict else None
+    if (type(thread) is not dict or read[3] != epoch or thread.get('id') != thread_id
+            or thread.get('path') != source_path):
+        fail('CLOSING_READ_SOURCE_DIFFERS')
+    rows = [row for row in observer.witness_frames if _frame_subject_v1(row['message']) == (thread_id, turn_id)]
+    if len(rows) != len(observer.witness_frames):
+        fail('FOREIGN_TURN_FRAME')
+    by_method = {}
+    for row in rows:
+        by_method.setdefault(row['message']['method'], []).append(row)
+    for method in ('rawResponse/completed', 'thread/tokenUsage/updated', 'turn/completed'):
+        if len(by_method.get(method, ())) != 1:
+            fail('EXACT_USAGE_OR_WINDOW_UNAVAILABLE:' + method + ':' + str(len(by_method.get(method, ()))))
+    if len(by_method.get('turn/started', ())) > 1:
+        fail('DUPLICATE_TURN_STARTED')
+    raw, window, done = (by_method[m][0] for m in ('rawResponse/completed', 'thread/tokenUsage/updated',
+                                                   'turn/completed'))
+    revisions = [row['stream_revision'] for row in (raw, window, done)]
+    if not all(type(r) is int for r in revisions) or not revisions[0] < revisions[1] < revisions[2]:
+        fail('WIRE_ORDER_CHANGED')
+    try:
+        exact = native.parse_exact_usage_v1(raw['message'], thread_id, turn_id, raw['received_at_unix_ms'],
+                                            raw['stream_revision'])
+        reported, used, headroom = native.codex_window_v2(exact['usage'],
+                                                          window['message']['params']['tokenUsage'])
+    except (ValueError, KeyError, TypeError) as exc:
+        fail('EXACT_USAGE_OR_WINDOW_INVALID:' + str(exc)[:120])
+    return {'thread_id': thread_id, 'turn_id': turn_id, 'response_id': exact['response_id'],
+            'usage': exact['usage'], 'model_context_window': reported, 'used_tokens': used,
+            'reported_headroom_bp': headroom,
+            'stream_revisions': {row['message']['method']: row['stream_revision'] for row in rows},
+            'received_at_unix_ms': {row['message']['method']: row['received_at_unix_ms'] for row in rows},
+            'quiescence': {'thread_id': receipt.thread_id, 'turn_id': receipt.turn_id},
+            'closing_read_sha256': read[1], 'source_path': source_path,
+            'tool_calls_observed': observer.tool_calls_observed,
+            'server_requests_observed': observer.server_requests_observed,
+            'native_inputs_module': getattr(native, '__file__', None)}
 
 
 EXECUTOR_KEYS = {'pid', 'creation_filetime', 'image'}
@@ -960,9 +1155,9 @@ class StartupObserverV1:
 
         def guarded_before_send(message):
             method = message.get('method') if type(message) is dict else None
-            if method not in STAGE_A_ONLY_REQUESTS:
+            if not self._admits(method):
                 self.requests_refused.append(method_name_v1(method) if method is not None else '<no-method>')
-                raise refusal('STAGE_A_ONLY_SCOPE_REFUSES_REQUEST:' + str(method_name_v1(method)))
+                raise refusal(self.REFUSAL + str(method_name_v1(method)))
             try:
                 result = before_send(message)
             except BaseException as exc:  # The owner's own refusal: recorded, then propagated unchanged.
@@ -977,14 +1172,27 @@ class StartupObserverV1:
             except Exception:  # Observation never changes the ledger's decision.
                 self.errors += 1
             try:
-                return after_record(message)
+                result = after_record(message)
             except BaseException as exc:
                 self._note_refusal('record', message.get('method') if type(message) is dict else None, exc)
                 raise
+            try:
+                self._admitted_record(message)
+            except Exception:
+                self.errors += 1
+            return result
 
         self.installed_at_revision = ledger._revision
         ledger.before_send, ledger.after_record = guarded_before_send, observed_after_record
         self.producer = producer
+
+    REFUSAL = 'STAGE_A_ONLY_SCOPE_REFUSES_REQUEST:'
+
+    def _admits(self, method):
+        return method in STAGE_A_ONLY_REQUESTS
+
+    def _admitted_record(self, message):
+        """Called after the strict ledger admitted a record; STAGE_A_ONLY keeps nothing more."""
 
     def _observe(self, ledger, message):
         if type(message) is dict:
@@ -1048,6 +1256,78 @@ class StartupObserverV1:
                                                               'reason': str(failure)[:200]},
                 'ledger_failure': None if ledger_failure is None else str(ledger_failure)[:200],
                 'host_before_producer': self.host_before_producer, 'observer': self.summary()}
+
+
+class HealthOnlyObserverV1(StartupObserverV1):
+    """HEALTH_ONLY: the startup observer, plus exactly ONE turn/start admitted at the ledger send site (any further
+    turn/start, and every other method off the startup allowlist, is refused before the frame is queued).
+
+    It counts tool and approval frames before the ledger decides (the ledger refuses them; the count survives), and
+    keeps the ledger-admitted turn/usage/window/terminal frames with the observer's receipt clocks (taken in the
+    loop's reader thread right after ledger admission) and the loop's wire ordinal as stream revision."""
+
+    REFUSAL = 'HEALTH_ONLY_SCOPE_REFUSES_REQUEST:'
+
+    def __init__(self):
+        super().__init__()
+        self.turn_start_requests = 0
+        self.server_requests_observed = 0
+        self._tool_items = set()
+        self.witness_frames, self.witness_frames_truncated = [], 0
+
+    @property
+    def tool_calls_observed(self):
+        return len(self._tool_items)
+
+    def _admits(self, method):
+        if method == 'turn/start':
+            self.turn_start_requests += 1
+            return self.turn_start_requests == 1
+        return method in STAGE_A_ONLY_REQUESTS
+
+    def _observe(self, ledger, message):
+        super()._observe(ledger, message)
+        if type(message) is not dict:
+            return
+        method = message.get('method')
+        if 'id' in message and 'method' in message:  # A server-initiated request (approval and similar).
+            self.server_requests_observed += 1
+            return
+        params = message.get('params')
+        item = params.get('item') if type(params) is dict else None
+        if type(item) is not dict:
+            return
+        if ((method in ('item/started', 'item/completed') and item.get('type') not in HEALTH_TOOL_FREE_ITEMS)
+                or (method == 'rawResponseItem/completed' and item.get('type') in HEALTH_RAW_TOOL_ITEMS)):
+            identity = item.get('id')
+            self._tool_items.add(identity if type(identity) is str else ('unnamed', len(self._tool_items)))
+
+    def _admitted_record(self, message):
+        if type(message) is not dict or 'id' in message or message.get('method') not in HEALTH_WITNESS_METHODS:
+            return
+        if len(self.witness_frames) >= MAX_HEALTH_WITNESS_FRAMES:
+            self.witness_frames_truncated += 1
+            return
+        loop = getattr(self.producer, 'loop', None)
+        self.witness_frames.append({'message': copy.deepcopy(message),
+                                    'received_at_unix_ms': time.time_ns() // 1_000_000,
+                                    'received_monotonic_ns': time.monotonic_ns(),
+                                    'stream_revision': getattr(loop, '_ordinal', None)})
+
+    def summary(self):
+        value = super().summary()
+        value.update(witness_frames_truncated=self.witness_frames_truncated,
+                     complete=value['complete'] and not self.witness_frames_truncated)
+        return value
+
+    def diagnosis(self):
+        value = super().diagnosis()
+        value.update(tool_calls_observed=self.tool_calls_observed,
+                     server_requests_observed=self.server_requests_observed,
+                     turn_start_requests=self.turn_start_requests,
+                     witness_frames=[{'method': row['message'].get('method'), 'stream_revision': row['stream_revision']}
+                                     for row in self.witness_frames])
+        return value
 
 
 class StageAOnlySourceV1:
@@ -1256,11 +1536,21 @@ class NativeHealthEntryV1:
     unit use, where every owner-derived deadline is infinite."""
 
     def __init__(self, *, owners, operator, journal, binding, controller, operation, scope,
-                 consumer_wait_seconds=120, acknowledge_unadopted_model_turn_authority=False):
+                 consumer_wait_seconds=120, acknowledge_unadopted_model_turn_authority=False,
+                 health_turn_decision=None):
         if scope not in SCOPES:
             raise EntryStop('ENTRY_SCOPE_UNKNOWN:' + str(scope))
         if scope == SCOPE_FULL and acknowledge_unadopted_model_turn_authority is not True:
             raise EntryStop(FULL_SCOPE_UNACKNOWLEDGED)
+        self._health_decision_sha256 = None
+        if scope == SCOPE_HEALTH_ONLY:
+            # The full acknowledgement can never be carried into, or widen, this scope.
+            if acknowledge_unadopted_model_turn_authority is not False:
+                raise EntryStop(HEALTH_ONLY_ACKNOWLEDGEMENT_REFUSED)
+            _, self._health_decision_sha256 = verify_health_turn_decision_v1(health_turn_decision,
+                                                                             operation=operation)
+        elif health_turn_decision is not None:
+            raise EntryStop(HEALTH_TURN_DECISION_OUTSIDE_SCOPE)
         self.owners, self.operator, self.journal, self.binding = owners, operator, journal, binding
         self._final_deadline, self._work_deadline = owner_deadlines_v1(binding)
         bound = getattr(operator, 'bound_v1', None)
@@ -1277,8 +1567,11 @@ class NativeHealthEntryV1:
         if journal is not None:  # Round 7: best-effort writes report interrupts at the catch site.
             journal.on_interrupt = self._defer
         self._full_scope_steps_entered = []
+        self._health, self._native_inputs = {}, None  # HEALTH_ONLY: what the one turn did, and its usage parser.
         if scope == SCOPE_STAGE_A_ONLY:
             journal.restrict(STAGE_A_ONLY_EFFECTS)
+        elif scope == SCOPE_HEALTH_ONLY:
+            journal.restrict(HEALTH_ONLY_EFFECTS)
 
     def _require_full_scope(self, step):
         self._full_scope_steps_entered.append(step)  # m5: observed entry, refused or not.
@@ -1301,7 +1594,8 @@ class NativeHealthEntryV1:
         status = 'STOPPED'
         try:
             self._run_stage_a()
-            status = 'COMPLETED_ONE_BOUNDED_ENTRY' if self.scope == SCOPE_FULL else STAGE_A_ONLY_COMPLETED
+            status = ('COMPLETED_ONE_BOUNDED_ENTRY' if self.scope == SCOPE_FULL
+                      else HEALTH_ONLY_COMPLETED if self.scope == SCOPE_HEALTH_ONLY else STAGE_A_ONLY_COMPLETED)
         except EntryStop as stop:
             journal.event_safely('ENTRY_STOP', code=stop.code, unknown=stop.unknown)
             status = 'STOPPED_UNKNOWN' if stop.unknown else 'REFUSED'
@@ -1328,6 +1622,9 @@ class NativeHealthEntryV1:
             if self.scope == SCOPE_FULL:
                 summary = journal.close(status, retirement=retirement, custody=custody, interrupted=interrupted,
                                         **self._identity())
+            elif self.scope == SCOPE_HEALTH_ONLY:
+                summary = journal.close(**self._health_only_final(status, retirement, interrupted), custody=custody,
+                                        interrupted=interrupted, **self._identity())
             else:
                 summary = journal.close(**self._stage_a_only_final(status, retirement), custody=custody,
                                         interrupted=interrupted, **self._identity())
@@ -1381,6 +1678,74 @@ class NativeHealthEntryV1:
                 status = downgraded
         return dict(status=status, retirement=retirement, scope=self.scope, model_turns=model_turns,
                     turn_evidence=evidence, rotation=rotation, full_scope_steps_entered=entered,
+                    requests_admitted=list(observer.requests_admitted) if observer is not None else [],
+                    requests_by_method=observer.requests_by_method() if observer is not None else {},
+                    requests_refused=refused, observation_complete=complete,
+                    first_owner_refusal=owner_refusal, loop_failure=loop_failure,
+                    journal_write_failures=journal.write_failures,
+                    pre_close=self._pre_close, grant_window=self._window)
+
+    def _health_only_final(self, status, retirement, interrupted):
+        """FINAL for HEALTH_ONLY: its own statuses and classification; never a full input/rotation completion.
+
+        Success needs the one turn witnessed AND everything STAGE_A_ONLY requires of the startup/retirement. After the
+        turn/start may have reached the child, every non-success (other than an interrupt) is a failed/unknown
+        witness, never a clean refusal; before that, a refusal is HEALTH_ONLY_REFUSED_BEFORE_TURN_DISPATCH."""
+        observer, journal, health = self._observer, self.journal, dict(self._health)
+        row = journal.effects.get(HEALTH_TURN_EFFECT)
+        turn_state = row['state'] if row is not None else 'NOT_INTENDED'
+        # INTENDED or ATTEMPTED is never presumed absent (as the journal itself treats it).
+        dispatched = turn_state not in ('NOT_INTENDED', 'REFUSED_BEFORE_EFFECT')
+        witness = health.get('witness')
+        evidence = observer.turn_evidence() if observer is not None else {}
+        outside = sorted(set(journal.effects) - HEALTH_ONLY_EFFECTS)
+        entered = list(self._full_scope_steps_entered)
+        refused = list(observer.requests_refused) if observer is not None else []
+        ended = bool(self._pre_close and self._pre_close.get('connection_ended_before_close'))
+        complete = observer.summary()['complete'] if observer is not None else None
+        owner_refusal = observer.first_owner_refusal if observer is not None else None
+        loop_failure = loop_failure_v1(observer)
+        tool_calls = observer.tool_calls_observed if observer is not None else None
+        server_requests = observer.server_requests_observed if observer is not None else None
+        if status == HEALTH_ONLY_COMPLETED:
+            for condition, downgraded in (
+                    (witness is None or evidence.get('turn_start_admitted') != 1, HEALTH_ONLY_WITNESS_FAILED),
+                    (bool(tool_calls or server_requests), HEALTH_ONLY_WITNESS_FAILED),
+                    (bool(refused or entered or outside), 'HEALTH_ONLY_OUT_OF_SCOPE_ATTEMPT_REFUSED'),
+                    (owner_refusal is not None, 'HEALTH_ONLY_OWNER_REFUSAL_OBSERVED'),
+                    (ended, 'HEALTH_ONLY_CONNECTION_ENDED_BEFORE_CLOSE'),
+                    (retirement.get('disposition') != 'WORKER_EXIT_OBSERVED', 'HEALTH_ONLY_RETIREMENT_NOT_VERIFIED'),
+                    (complete is not True, 'HEALTH_ONLY_COMPLETED_OBSERVATION_INCOMPLETE'),
+                    (loop_failure != CLOSE_SENTINEL, 'HEALTH_ONLY_LOOP_FAILURE_OBSERVED'),
+                    (journal.write_failures > 0, 'HEALTH_ONLY_COMPLETED_JOURNAL_INCOMPLETE')):
+                if status == HEALTH_ONLY_COMPLETED and condition:
+                    status = downgraded
+        elif not interrupted and status in ('REFUSED', 'STOPPED_UNKNOWN', 'STOPPED_OWNER_REFUSAL'):
+            if dispatched:
+                status = HEALTH_ONLY_WITNESS_FAILED
+            elif status == 'REFUSED':
+                status = HEALTH_ONLY_REFUSED_BEFORE_DISPATCH
+        classification = ('HEALTH_TURN_WITNESSED' if witness is not None
+                          else 'HEALTH_TURN_WITNESS_FAILED_OR_UNKNOWN' if dispatched else 'HEALTH_TURN_NOT_DISPATCHED')
+        route = NOT_EXERCISED if not entered and not outside else 'ENTERED_AND_REFUSED:' + ','.join(entered + outside)
+        turn = {'dispatched': dispatched, 'effect_state': turn_state, 'attempts': 1 if dispatched else 0,
+                'retries': 0, 'witness_failure': health.get('witness_failure')}
+        turn.update({k: health[k] for k in ('thread_id', 'turn_id', 'model', 'params_sha256', 'input_sha256',
+                                            'deadline_seconds', 'release_admission') if k in health})
+        return dict(status=status, retirement=retirement, scope=self.scope, operation_kind=HEALTH_ONLY_OPERATION_KIND,
+                    health_turn_classification=classification,
+                    health_turn_decision_sha256=self._health_decision_sha256,
+                    health_turn_authority=HEALTH_TURN_AUTHORITY,
+                    health_turn_authority_ceiling=HEALTH_TURN_AUTHORITY_CEILING,
+                    health_turn=turn, health_turn_witness=witness, turn_observed=witness is not None,
+                    usage=witness['usage'] if witness is not None else None,
+                    window=({'model_context_window': witness['model_context_window'],
+                             'used_tokens': witness['used_tokens'],
+                             'reported_headroom_bp': witness['reported_headroom_bp']} if witness is not None else None),
+                    tool_calls_observed=tool_calls, server_requests_observed=server_requests,
+                    turn_evidence=evidence, full_route_exercised=False,
+                    preparation=route, requester=route, reservation=route, native_lease=route,
+                    ready_publication=route, consumer=route, rotation=route, full_scope_steps_entered=entered,
                     requests_admitted=list(observer.requests_admitted) if observer is not None else [],
                     requests_by_method=observer.requests_by_method() if observer is not None else {},
                     requests_refused=refused, observation_complete=complete,
@@ -1576,14 +1941,15 @@ class NativeHealthEntryV1:
                 # MJ1: the one-shot receipt is spent once a producer exists, so the observed frames,
                 # requests and the owners' own failure reasons are journaled on every path.
                 failures = self.journal.write_failures
+                kind = 'HEALTH_ONLY_OBSERVATION' if self.scope == SCOPE_HEALTH_ONLY else 'STAGE_A_ONLY_OBSERVATION'
                 try:
-                    journal_observation_v1(self.journal, 'STAGE_A_ONLY_OBSERVATION', observer.diagnosis())
+                    journal_observation_v1(self.journal, kind, observer.diagnosis())
                 except BaseException as exc:
                     if not isinstance(exc, Exception):
                         self._defer(exc)  # Queued first: a later interrupt in the fallback write never displaces it.
                     # n-C: the observation is missing from the journal even if this fallback is written.
                     self.journal._failed_write(failures)
-                    self.journal.event_safely('STAGE_A_ONLY_OBSERVATION_FAILED', error=repr(exc))
+                    self.journal.event_safely(kind + '_FAILED', error=repr(exc))
 
     def _run_stage_a_inner(self):
         journal, owners, operator = self.journal, self.owners, self.operator
@@ -1591,6 +1957,10 @@ class NativeHealthEntryV1:
         identity = claim.native_process_identity_v1(os.getpid())
         operator.publish_fact('driver-identity.json', {'driver_process': identity, 'operation': self.operation})
         journal.event('DRIVER_IDENTITY', process=identity)
+        if self.scope == SCOPE_HEALTH_ONLY:
+            # Before any launch: the existing exact-source native input module (pure usage/window parsers only).
+            self._native_inputs = owners.native_inputs()
+            journal.event('HEALTH_NATIVE_INPUTS_LOADED', module=getattr(self._native_inputs, '__file__', None))
         runner = self._await_stage_a_selection()
         context = owners.context(self.controller)
         receipt = self._stage_a_receipt(runner)
@@ -1598,8 +1968,8 @@ class NativeHealthEntryV1:
         journal.intend('STAGE_A_STARTUP', 'open_owned_or_stage_a_v1',
                        grant_pin=runner.OR_STAGE_A_GRANT_PIN, scope='WITHOUT_MODEL_OR_ROTATION')
         source = owners.source_template
-        if self.scope == SCOPE_STAGE_A_ONLY:
-            self._observer = StartupObserverV1()
+        if self.scope in (SCOPE_STAGE_A_ONLY, SCOPE_HEALTH_ONLY):
+            self._observer = HealthOnlyObserverV1() if self.scope == SCOPE_HEALTH_ONLY else StartupObserverV1()
             source = StageAOnlySourceV1(source, self._observer, claim.native_process_identity_v1)
             self._window = self._grant_window(runner)
         source = OrCustodySourceV1(source, self._adopt_custody, self._work_deadline)
@@ -1632,6 +2002,10 @@ class NativeHealthEntryV1:
             if self.scope == SCOPE_STAGE_A_ONLY:
                 # Declared exit: record what the launcher yielded, then close through the launcher.
                 self._record_stage_a_only(runner, identity, producer, facts)
+            elif self.scope == SCOPE_HEALTH_ONLY:
+                # The same startup record, then the ONE health turn on this thread, in this process; then close.
+                self._record_stage_a_only(runner, identity, producer, facts)
+                self._health_turn(producer, facts, self._health_preflight(runner, facts))
             else:
                 operator.publish_fact('startup-facts.json', facts)
                 self._after_startup(claim, context, runner, producer, facts)
@@ -1641,9 +2015,10 @@ class NativeHealthEntryV1:
                 self._defer(exc)  # Queued at its first catch, before the pre-close write and the close.
             raise
         finally:
-            if self.scope == SCOPE_STAGE_A_ONLY:
+            if self.scope in (SCOPE_STAGE_A_ONLY, SCOPE_HEALTH_ONLY):
                 self._pre_close = self._pre_close_state(producer)
-                self.journal.event_safely('STAGE_A_ONLY_PRE_CLOSE', **self._pre_close)
+                self.journal.event_safely('HEALTH_ONLY_PRE_CLOSE' if self.scope == SCOPE_HEALTH_ONLY
+                                          else 'STAGE_A_ONLY_PRE_CLOSE', **self._pre_close)
             try:
                 manager.__exit__(*((type(failure), failure, failure.__traceback__) if failure is not None
                                    else (None, None, None)))
@@ -1738,6 +2113,70 @@ class NativeHealthEntryV1:
         # Single redaction point: the journaled and the published record are the same scrubbed value.
         record = journal_observation_v1(self.journal, 'STAGE_A_ONLY_STARTUP_FACTS', record)
         self.operator.publish_fact('startup-facts.json', record)
+
+    def _health_preflight(self, runner, facts):
+        """HEALTH_ONLY pre-dispatch guards; any refusal here sends nothing and journals no turn.
+
+        The grant the launcher started under (re-read by its pin) must carry a release record that the existing
+        source owner's pure require_owned_stdio_release_v1 admits for purpose 'health', for the exact pinned image.
+        """
+        pin = runner.OR_STAGE_A_GRANT_PIN
+        raw = Path(pin['path']).read_bytes()
+        if sha(raw) != pin['sha256'] or len(raw) != pin['bytes']:
+            raise EntryStop('STAGE_A_GRANT_CHANGED_AFTER_START')
+        grant = decode(raw)
+        try:
+            admitted = self.owners.source_template.require_owned_stdio_release_v1(
+                grant.get('binary'), grant.get('native_compatibility'), purpose='health')
+        except Exception as exc:
+            raise EntryStop('HEALTH_TURN_RELEASE_NOT_ADMITTED_FOR_HEALTH:' + str(exc)[:120]) from exc
+        self._health['release_admission'] = {'purpose': 'health', 'cli_version': admitted['cli_version'],
+                                             'compatibility_sha256': admitted['compatibility_sha256'],
+                                             'binary_sha256': grant['binary']['sha256']}
+        return health_turn_params_v1(facts)
+
+    def _health_turn(self, producer, facts, params):
+        """HEALTH_ONLY: exactly one tool-free turn/start on the startup thread, its terminal and closing read, then
+        the strict witness. One attempt; after dispatch, any failure is a failed/unknown witness (reconciled UNKNOWN
+        on a confirmed start), never retried and never a clean refusal."""
+        journal, loop, health = self.journal, producer.loop, self._health
+        thread = facts['thread_id']
+        if params.get('threadId') != thread:
+            raise EntryStop('HEALTH_TURN_THREAD_DIFFERS_FROM_STARTUP')
+        now = time.monotonic()
+        if now >= self._work_deadline:
+            raise EntryStop('OWNER_DEADLINE_RESERVE_REACHED')
+        deadline = min(now + HEALTH_TURN_SECONDS, self._work_deadline)  # Only ever lowered, never extended.
+        health.update(thread_id=thread, model=params['model'], params_sha256=sha(canonical(params)),
+                      input_sha256=sha(canonical(params['input'])), deadline_seconds=round(deadline - now, 3))
+        journal.intend(HEALTH_TURN_EFFECT, 'turn/start', decision_sha256=self._health_decision_sha256,
+                       authority=HEALTH_TURN_AUTHORITY, authority_ceiling=HEALTH_TURN_AUTHORITY_CEILING,
+                       params_sha256=health['params_sha256'], input_sha256=health['input_sha256'], attempts=1)
+        try:
+            turn = send_health_turn_once_v1(loop, params, deadline, journal, scope=self.scope)
+            health['turn_id'] = turn
+            await_terminal_v1(loop, thread, turn, deadline, journal)
+            witness = health_turn_witness_v1(self._native_inputs, self._observer, loop, thread_id=thread,
+                                             turn_id=turn, source_path=facts['source_path'])
+        except BaseException as exc:
+            if not isinstance(exc, Exception):
+                self._defer(exc)
+            self._health_witness_failed(exc.code if isinstance(exc, EntryStop) else safe_repr(exc, 200))
+            raise
+        health['witness'] = witness
+        journal.event('HEALTH_TURN_WITNESSED', **witness)
+
+    def _health_witness_failed(self, code):
+        """Record why the turn was not witnessed; a CONFIRMED start whose turn was not witnessed reconciles UNKNOWN."""
+        self._health['witness_failure'] = code
+        row = self.journal.effects.get(HEALTH_TURN_EFFECT)
+        if row is None or row['state'] != 'CONFIRMED' or 'reconciled' in row:
+            return
+        try:
+            self.journal.reconcile(HEALTH_TURN_EFFECT, 'UNKNOWN', reason='HEALTH_TURN_NOT_WITNESSED', code=code)
+        except BaseException as exc:  # The reconciliation is consumed as UNKNOWN even when its write fails.
+            if not isinstance(exc, Exception):
+                self._defer(exc)
 
     def _after_startup(self, claim, context, runner, producer, facts):
         self._require_full_scope('after_startup')
@@ -2009,6 +2448,12 @@ def owners_for_scope_v1(scope, *, claim, template, target, producer_root):
     if scope == SCOPE_STAGE_A_ONLY:
         return types.SimpleNamespace(claim=claim, source_template=template, load_runner=load_runner,
                                      context=claim.discover)
+    if scope == SCOPE_HEALTH_ONLY:
+        # Stage A's owners plus, lazily, the claim's existing exact-source native input module (its pure usage and
+        # window parsers). No materialized/selected owner, code pins, observation owner, seal or selection runtime.
+        return types.SimpleNamespace(claim=claim, source_template=template, load_runner=load_runner,
+                                     context=claim.discover,
+                                     native_inputs=lambda: claim.projection_helper().native_inputs_module_v1())
     if scope != SCOPE_FULL:
         raise EntryStop('ENTRY_SCOPE_UNKNOWN:' + str(scope))
     scripts = target / 'skills/implementaudit/scripts'
@@ -2036,10 +2481,22 @@ def main(argv=None, *, admit=None):
     parser.add_argument('--operator-wait-seconds', type=float, default=240)
     parser.add_argument('--scope', choices=SCOPES, required=True,
                         help='required, no default. stage-a-only: launcher startup, facts and the driver-observed '
-                             'stdio retirement only (no selection, route, turn or claim CLI). full: the whole '
-                             'composition; refused unless --acknowledge-unadopted-model-turn-authority')
+                             'stdio retirement only (no selection, route, turn or claim CLI). health-only: the same '
+                             'startup, then exactly one tool-free health turn on that thread with its strict '
+                             'witness (usage, window, quiescence, closing read), then retirement; no preparation, '
+                             'requester, reservation, native lease, READY, consumer or rotation; requires '
+                             '--health-turn-decision and refuses --acknowledge-unadopted-model-turn-authority. '
+                             'full: the whole composition; refused unless '
+                             '--acknowledge-unadopted-model-turn-authority')
     parser.add_argument('--acknowledge-unadopted-model-turn-authority', action='store_true',
                         help='acknowledge that the full-scope model-turn authority is an unadopted schema')
+    parser.add_argument('--health-turn-decision', default=None, metavar='PATH',
+                        help='health-only (required there, refused elsewhere): absolute path of the operator '
+                             'decision JSON, exactly {"schema": "' + HEALTH_TURN_DECISION_SCHEMA + '", "scope": '
+                             '"health-only", "attempts": 1, "tool_free": true, "operation_id": <--operation>, '
+                             '"authority": "' + HEALTH_TURN_AUTHORITY + '", "authority_ceiling": "'
+                             + HEALTH_TURN_AUTHORITY_CEILING + '"}; verified after owner admission, before any '
+                             'owner load or spawn')
     try:
         options = parser.parse_args(argv)
     except SystemExit as exc:
@@ -2054,6 +2511,14 @@ def main(argv=None, *, admit=None):
     if options.scope == SCOPE_FULL and not acknowledged:
         _refused_before_journal(FULL_SCOPE_UNACKNOWLEDGED, scope=options.scope)
         return 2
+    health = options.scope == SCOPE_HEALTH_ONLY
+    for refused, reason in ((health and acknowledged, HEALTH_ONLY_ACKNOWLEDGEMENT_REFUSED),
+                            (health and options.health_turn_decision is None, HEALTH_TURN_DECISION_ABSENT),
+                            (not health and options.health_turn_decision is not None,
+                             HEALTH_TURN_DECISION_OUTSIDE_SCOPE)):
+        if refused:
+            _refused_before_journal(reason, scope=options.scope)
+            return 2
     if admit is None:
         try:
             admit = owner_binding_module_v1().admit_owner_operation_v1
@@ -2068,6 +2533,7 @@ def main(argv=None, *, admit=None):
         _refused_before_journal('JOURNAL_NOT_CREATABLE', scope=options.scope, error=type(exc).__name__)
         return 2
     binding = None
+    decision_raw, decision_fields = None, ({'health_turn_decision_sha256': None} if health else {})
     setup_interrupts = []  # Round 7: interrupts caught by best-effort writes during setup, in order.
     journal.on_interrupt = setup_interrupts.append
     try:
@@ -2085,6 +2551,14 @@ def main(argv=None, *, admit=None):
             raise EntryStop('OWNER_OPERATION_ARGUMENT_MISMATCH')
         binding = admitted
         journal.event('OWNER_OPERATION_ADMITTED', operation=binding)
+        if health:
+            # Health-only: the turn decision is read and verified exactly before operator objects, chdir, any owner
+            # load or spawn; a refusal is REFUSED_BEFORE_RUN with the decision's digest when it was readable.
+            decision_raw = read_health_turn_decision_v1(options.health_turn_decision)
+            decision_fields['health_turn_decision_sha256'] = sha(decision_raw)
+            decision, _ = verify_health_turn_decision_v1(decision_raw, operation=options.operation)
+            journal.event('HEALTH_TURN_DECISION_VERIFIED', decision_sha256=sha(decision_raw),
+                          authority=decision['authority'], authority_ceiling=decision['authority_ceiling'])
         # Operator objects next: a bad directory or an over-long wait refuses before any owner load.
         operator = OperatorObjectsV1(Path(options.operator_objects), wait_seconds=options.operator_wait_seconds)
         target, producer_root = Path(options.target), Path(options.producer_root)
@@ -2099,7 +2573,8 @@ def main(argv=None, *, admit=None):
         entry = NativeHealthEntryV1(owners=owners, operator=operator, journal=journal, binding=binding,
                                     controller=options.controller, operation=options.operation,
                                     scope=options.scope,
-                                    acknowledge_unadopted_model_turn_authority=acknowledged)
+                                    acknowledge_unadopted_model_turn_authority=acknowledged,
+                                    **({'health_turn_decision': decision_raw} if health else {}))
     except BaseException as exc:
         code = exc.code if isinstance(exc, EntryStop) else type(exc).__name__
         journal.event_safely('ENTRY_STOP', code='SETUP_FAILED_BEFORE_RUN', reason=str(code)[:200])
@@ -2111,7 +2586,7 @@ def main(argv=None, *, admit=None):
         try:
             summary = journal.close('REFUSED_BEFORE_RUN', reason=str(code)[:200], retirement=retirement,
                                     scope=options.scope, launched=False, receipt_spent=False,
-                                    interrupted=interrupted, **final_identity_v1(binding))
+                                    interrupted=interrupted, **decision_fields, **final_identity_v1(binding))
         except BaseException as failure:  # FINAL's own write failed: it never replaces an earlier interrupt.
             final_failure = failure
         # Exactly one re-raise, after FINAL: the first interrupt in execution order (the setup interrupt, then
@@ -2135,7 +2610,8 @@ def main(argv=None, *, admit=None):
         return 2
     summary = entry.run()
     print(json.dumps(summary, sort_keys=True, default=str))
-    success = 'COMPLETED_ONE_BOUNDED_ENTRY' if options.scope == SCOPE_FULL else STAGE_A_ONLY_COMPLETED
+    success = ('COMPLETED_ONE_BOUNDED_ENTRY' if options.scope == SCOPE_FULL
+               else HEALTH_ONLY_COMPLETED if health else STAGE_A_ONLY_COMPLETED)
     return 0 if summary['status'] == success else 1
 
 
