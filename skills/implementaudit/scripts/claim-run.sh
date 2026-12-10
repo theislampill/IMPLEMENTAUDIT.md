@@ -316,6 +316,7 @@ controller_io() {
           IFS=$'\t' read -r s rc owner rg2 h2 t2 sh2 rh2 io2 b2 e2 next2 <<< "$record"
           [ "$s:$rc:$owner:$rg2:$h2:$t2:$sh2:$rh2:$io2" = "implementaudit.continuity-receipt.v2:$c:$oid:$rg:$h:$t:$sh:$rh:$ioid" ] || return
           [ "$io2" = none ] || [ "$ib" = "$b2" ] || return
+          # V50: progress-check reads the pinned canonical_typed_pair.py intent validator.
           if [ "$b2" = ordinary-progress ]; then
             [ "$io2" != none ] && [[ "$e2" =~ ^G[0-9A-F]{4}$ ]] &&
               rotation_io progress-check "$c" "$token" || return 1

@@ -33,12 +33,14 @@ _compatibility_fixture = run_path(str(Path(__file__).with_name("native_compatibi
 MANAGED_NAMED_PROFILE = 'dg18-managed-named-final-integration-v1'
 _managed_named_fixture = run_path(str(Path(__file__).with_name("managed_named_source_fixture.py")))
 
+TYPED_CONTINUITY_PROFILE = 'dg18-typed-continuity-v1'
 ORDINARY_PROGRESS_PROFILE = 'dg18-ordinary-progress-final-integration-v1'
 FINAL_ADMISSION_PROFILE = 'dg18-final-admission-final-integration-v1'
 REALHOST_0175_PROFILE = 'dg18-realhost-0175-final-integration-v1'
 _realhost_0175_fixture = run_path(str(Path(__file__).with_name("realhost_0175_source_fixture.py")))
 _final_admission_fixture = run_path(str(Path(__file__).with_name("final_admission_source_fixture.py")))
 _ordinary_progress_fixture = run_path(str(Path(__file__).with_name("ordinary_progress_source_fixture.py")))
+_typed_continuity_fixture = run_path(str(Path(__file__).with_name("typed_continuity_source_fixture.py")))
 
 
 def retained_managed_named_subject(method):
@@ -1919,12 +1921,12 @@ class CompositeSourceCases(unittest.TestCase):
             selected = owner.hosted_current_owner(ROOT)
             self.assertTrue(callable(selected.GenuineC5Session))
             self.assertEqual(set(selected.SOURCES),
-                             {live_loader.LOADER, *live_loader.R5_DG18_ORDINARY_PROGRESS_PINS})
+                             {live_loader.LOADER, *live_loader.R5_DG18_TYPED_CONTINUITY_PINS})
             self.assertEqual(selected.SPEC["selection_origins"],
-                             dict(live_loader.R5_DG18_ORDINARY_PROGRESS_ORIGINS))
+                             dict(live_loader.R5_DG18_TYPED_CONTINUITY_ORIGINS))
             for name in (loader.COMPILER, loader.COMPLETION, loader.PREFIX, loader.QUALIFIER, loader.R5_SCAN_REGISTRY, loader.R5_SCAN_FINITE_LEAF,
-                         live_loader.R5_DG18_ORDINARY_PROGRESS_BASE_SELECTION, loader.R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
-                         live_loader.R5_DG18_ORDINARY_PROGRESS_EXECUTION_SELECTION):
+                         live_loader.R5_DG18_TYPED_CONTINUITY_BASE_SELECTION, loader.R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                         live_loader.R5_DG18_TYPED_CONTINUITY_EXECUTION_SELECTION):
                 self.assertEqual(selected.SOURCES[name][0], (ROOT / name).read_bytes())
             retained_host02 = loader._Engine(loader.R5_HOSTED_PROFILE,
                 source_revision=loader.R5_HOST02_RUNTIME_SOURCE_REVISION).load()
@@ -2581,7 +2583,10 @@ class CompositeSourceCases(unittest.TestCase):
 
     def test_ordinary_progress_source_closure(self):
         with tempfile.TemporaryDirectory() as td:
-            prior = _ordinary_progress_fixture["materialize"](ROOT, Path(td), "composite")
+            checkout = ROOT
+            retained = _typed_continuity_fixture["materialize"](checkout, Path(td) / "v49", "composite")
+            self.enterContext(mock.patch.dict(globals(), ROOT=retained, CORE=retained / "skills/implementaudit/scripts"))
+            prior = _ordinary_progress_fixture["materialize"](checkout, Path(td) / "v48", "composite")
             def receive(path, key):
                 return (load(key + str(i), root / path) for i, root in enumerate((ROOT, prior)))
             transport, old = receive("scripts/work-graph-continuity-transport.py", "admission_transport")
@@ -2612,9 +2617,42 @@ class CompositeSourceCases(unittest.TestCase):
                 self.assertEqual(compiler._NATIVE_STATIC_OWNER_PROFILES_V1, dict(history._NATIVE_STATIC_OWNER_PROFILES_V1) | oe)
                 self.assertEqual(compiler._NATIVE_ROUTE_PRODUCER_PROFILES_V1, dict(history._NATIVE_ROUTE_PRODUCER_PROFILES_V1) | pin(route_path))
 
+    def test_typed_continuity_source_closure(self):
+        with tempfile.TemporaryDirectory() as td:
+            prior = _typed_continuity_fixture["materialize"](ROOT, Path(td), "composite")
+            def receive(path, key):
+                return (load(key + str(i), root / path) for i, root in enumerate((ROOT, prior)))
+            transport, old = receive("scripts/work-graph-continuity-transport.py", "admission_transport")
+            profiles = dict(transport.SOURCE_PROFILES_V1)
+            profile = profiles.pop(TYPED_CONTINUITY_PROFILE)
+            self.assertEqual(profiles, old.SOURCE_PROFILES_V1)
+            self.assertEqual(self.selected_core_continuity_profile(transport), TYPED_CONTINUITY_PROFILE)
+            self.assertTrue(transport._windows_core_profile_v1(profile))
+            self.assert_windows_pair_selects_held_contract(TYPED_CONTINUITY_PROFILE)
+            self.assertEqual(profile, tuple((n, (CORE/n).stat().st_size, hashlib.sha256((CORE/n).read_bytes()).hexdigest(),
+                                             (CORE/n).stat().st_mode & 0o777) for n, *_ in profile))
+            receiver, before = receive("scripts/operational-evidence.py", "admission_receiver")
+            self.assertEqual(receiver._NATIVE_CONTINUITY_SOURCE_PROFILES_V1, before._NATIVE_CONTINUITY_SOURCE_PROFILES_V1 + (profile,))
+            route_path = "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py"
+            route, original = receive(route_path, "admission_route")
+            pair = {"claim-run.sh": profile[0][1:3], "claim-run-rotation.py": profile[2][1:3]}
+            self.assertEqual(route._R0039_RETAINED_PREDECESSOR_OWNERS_V1, original._R0039_RETAINED_PREDECESSOR_OWNERS_V1 + (pair,))
+            def pin(path):
+                raw = (ROOT/path).read_bytes()
+                return {hashlib.sha256(raw).hexdigest(): len(raw)}
+            tr = pin("scripts/work-graph-continuity-transport.py")
+            self.assertEqual(receiver._NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1, dict(before._NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1) | tr)
+            for prefix in ("", "source-peers/route-graph/"):
+                compiler, history = receive(prefix + "skills/implementaudit/scripts/compile-work-graph.py", "admission_compiler")
+                oe = pin("scripts/operational-evidence.py")
+                self.assertEqual({compiler._NATIVE_STATIC_OWNER_SHA256: compiler._NATIVE_STATIC_OWNER_BYTES}, oe)
+                self.assertEqual({compiler._NATIVE_CONTINUITY_TRANSPORT_SHA256: compiler._NATIVE_CONTINUITY_TRANSPORT_BYTES}, tr)
+                self.assertEqual(compiler._NATIVE_STATIC_OWNER_PROFILES_V1, dict(history._NATIVE_STATIC_OWNER_PROFILES_V1) | oe)
+                self.assertEqual(compiler._NATIVE_ROUTE_PRODUCER_PROFILES_V1, dict(history._NATIVE_ROUTE_PRODUCER_PROFILES_V1) | pin(route_path))
+
     def selected_core_continuity_profile(self, transport):
         names = (
-            ORDINARY_PROGRESS_PROFILE, FINAL_ADMISSION_PROFILE, REALHOST_0175_PROFILE,
+            TYPED_CONTINUITY_PROFILE, ORDINARY_PROGRESS_PROFILE, FINAL_ADMISSION_PROFILE, REALHOST_0175_PROFILE,
             MANAGED_NAMED_PROFILE,
             NATIVE_COMPATIBILITY_PROFILE,
             COMPLEMENTARY_PROFILE,
@@ -2721,6 +2759,7 @@ class CompositeSourceCases(unittest.TestCase):
         commission03 = "composite-20261208-commission03-closure-binding-v1-core"
         typed_admission = "dg18-typed-admission-20261207"
         retained_profiles = dict(transport.SOURCE_PROFILES_V1)
+        retained_profiles.pop(TYPED_CONTINUITY_PROFILE)
         retained_profiles.pop(ORDINARY_PROGRESS_PROFILE)
         retained_profiles.pop(FINAL_ADMISSION_PROFILE)
         self.assertIn(REALHOST_0175_PROFILE, retained_profiles)
@@ -2816,7 +2855,7 @@ class CompositeSourceCases(unittest.TestCase):
         self.assertEqual(current[1], main_current[1])
         self.assertIn(current, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
         self.assertTrue(transport._windows_core_profile_v1(current))
-        current_profile = transport.SOURCE_PROFILES_V1[ORDINARY_PROGRESS_PROFILE]
+        current_profile = transport.SOURCE_PROFILES_V1[TYPED_CONTINUITY_PROFILE]
         observed = tuple((name, len((CORE / name).read_bytes()),
                           hashlib.sha256((CORE / name).read_bytes()).hexdigest(), mode)
                          for name, _, _, mode in current_profile)
@@ -3633,7 +3672,7 @@ else:
                 adapter, sources, _ = graph._native_six_source_transport_v1(owner, claim, validate)
                 self.assertEqual(Path(adapter.__file__), target / "scripts/work-graph-continuity-transport.py")
                 self.assertEqual(sources[0][1], claim)
-                self.assertEqual(len(sources), 8)
+                self.assertEqual(len(sources), 9)
                 self.assertEqual(graph._NATIVE_CONTINUITY_TRANSPORT_SHA256, hashlib.sha256(transport).hexdigest())
                 self.assertEqual(graph._NATIVE_CONTINUITY_TRANSPORT_BYTES, len(transport))
                 # Constructed comparison metadata only: exercise the independent

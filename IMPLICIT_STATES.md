@@ -2147,3 +2147,18 @@ limitations remain historical evidence. The maintained operator procedure is
 - Source receiving is preparation evidence only. It is not native,
   package-build, host, quota, release or whole-commission qualification.
   Existing compiler, BSO and fixed reader allocations remain unchanged.
+
+## DG18-V50-TYPED-CONTINUITY-ACQUISITION
+
+- Both compile-work-graph.py copies select a source population from held
+  CLAIM and validator bytes through the pinned continuity transport.
+  Only the unique dg18-typed-continuity-v1 tuple receives 1,160,181 bytes.
+  The pre-pointer reader needs canonical_typed_pair.py beside it even
+  before a generation exists. All nine identities, order and applicable
+  modes must match before dispatch. Windows holds the same population.
+- A missing, substituted or over-budget member stops acquisition. Restore
+  the complete selected profile before a new read. Never fall back to an
+  earlier profile or enlarge its bound. V48 and V49 still exceed 1 MiB.
+  Acquisition supplies no controller or native operation authority.
+- See scripts/work-graph-continuity-transport.py source_budget_v1,
+  tests/dg18-transport-v50.py and tests/work-graph-continuity-cases.py.

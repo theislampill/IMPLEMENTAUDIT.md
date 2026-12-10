@@ -1060,7 +1060,7 @@ class CurrentCoreControls(unittest.TestCase):
                                        source_scripts=ROOT / "skills/implementaudit/scripts")
         cls.addClassCleanup(cls.fixture.close)
         cls.source_dir = cls.fixture.scripts
-        cls.names = NAMES + ("canonical_rotation_inputs.py", "read-canonical-pair.py")
+        cls.names = NAMES + ("canonical_rotation_inputs.py", "canonical_typed_pair.py", "read-canonical-pair.py")
         for name in cls.names:
             shutil.copy2(ROOT / "skills/implementaudit/scripts" / name, cls.source_dir / name)
         cls.fixture.write_state("G0001", "new-session")

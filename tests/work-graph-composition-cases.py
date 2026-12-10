@@ -55,7 +55,7 @@ def main():
         current_profile = current_adapter._source_profile(current_sources)
         assert current_profile != current_adapter.SOURCE_PROFILE_V1
         assert current_profile not in current_adapter.ORIGINAL14_SOURCE_PROFILES_V1
-        assert len(current_profile) == 8 and all(row[3] is not None for row in current_profile)
+        assert len(current_profile) == 9 and all(row[3] is not None for row in current_profile)
         assert current_adapter._sources(current_owner, current_sources, ROOT / 'skills/implementaudit/scripts')[1]
         inputs = load(ROOT / 'tests/work-graph-historical-fixture.py', 'composition_historical_inputs')
         historical = tempfile.TemporaryDirectory(prefix='historical-continuity-engine-')

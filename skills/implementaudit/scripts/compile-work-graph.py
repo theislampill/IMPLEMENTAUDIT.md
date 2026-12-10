@@ -1488,8 +1488,8 @@ def _native_document(data, path, schema):
     return obj
 def _pairs(text):
     return zip(*[iter(text.split())] * 2)
-_NATIVE_STATIC_OWNER_SHA256 = 'bf2ee6850e31a7585e0e518532c9dfd05b5b0e11ac120e87f096d2915f508f2d'
-_NATIVE_STATIC_OWNER_BYTES = 463085
+_NATIVE_STATIC_OWNER_SHA256 = '8883e4266c0f746fc5c6291c082466cc6dfaed28241cf0546261c37a48dfa301'
+_NATIVE_STATIC_OWNER_BYTES = 464362
 _NATIVE_STATIC_OWNER_PROFILES_V1 = {
     'e851734f2eefa852096891c1898952861fe67fddea1b89b297c3ab0433f9e9e4': 446781,
     'd6bce82752917ee44569e28d0e9747f1d48547ef41af07869685d0edc87027a0': 457239,
@@ -1511,6 +1511,7 @@ cc9c176794edf6d3aec64ad25a480a5c580109f2961dae87fd4c5138b3ce003a 449237
     '890894d09e74849ac7c6ea394319890681b6d81b0916d4b490e3568b75d3d46d': 460749,
     'cc96ef741c24601af8a71267cc3ba78eee7fac6369d4d86a52c9f33390a24ecc': 461917,
     'bf2ee6850e31a7585e0e518532c9dfd05b5b0e11ac120e87f096d2915f508f2d': 463085,
+    '8883e4266c0f746fc5c6291c082466cc6dfaed28241cf0546261c37a48dfa301': 464362,
 }
 NATIVE_SOURCE_MAX_ENTRIES = 1024
 NATIVE_SOURCE_MAX_FILES = 256
@@ -2065,8 +2066,8 @@ _NATIVE_COMBINED_CURRENT_PAIR_V1 = (
 _NATIVE_SIX_SOURCE_PAIR_V1 = (
     '50e2417a05007b34f38417fb891c8e6f806c7df25d008659939f2dc08b2a0383',
     'd8b046b5417dce13ed66a5ac5fffaf3d18fae40c97d42aef8b38470500d575a6')
-_NATIVE_CONTINUITY_TRANSPORT_SHA256 = 'c199c3cebf0d0e8d5fcc33a8c366ddb315f0baeffef9437c8e8c07885521954b'
-_NATIVE_CONTINUITY_TRANSPORT_BYTES = 134017
+_NATIVE_CONTINUITY_TRANSPORT_SHA256 = '70f79fdbb240f16da7d2eb5770f81489249d4430f5d257d6124d526516411d78'
+_NATIVE_CONTINUITY_TRANSPORT_BYTES = 135709
 
 
 def _native_six_source_transport_v1(owner, claim_raw, validate_raw):
@@ -2088,7 +2089,7 @@ def _native_six_source_transport_v1(owner, claim_raw, validate_raw):
     if not profiles:
         raise WorkGraphError('native continuity helpers are not an explicitly selected source domain')
     sources, identity = [], []
-    budget = dict(remaining=1024 * 1024)
+    budget = dict(remaining=module.source_budget_v1(profiles))
     for index, (name, _, _, _) in enumerate(profiles[0]):
         source = root / name
         data, mode = _native_static_file_v1(owner, source, max(p[index][1] for p in profiles), budget)
@@ -2415,6 +2416,7 @@ LZpcho{ql4Wqj9pZ(ltTKdZ>M2P!sOm?!6}2d<kx 410312
     '6fe62ffb1186e0a2234147335bbd8038017eb8e6a75262c1473896d3f24bd2fc': 411987,
     'ec740eea1bc0fcbdaff245fe6f7b1ff08b7c1dde5cf37ca6cf3e677cf590b7b2': 412228,
     '27524bf37cc5bf89b5c4ca1081352f1f67ac143a9c2f241bb81e2f025c69b262': 412469,
+    '67f8fa0d0fd1dd1ff5908c80ca7cc95dd644c0977b8c7d717fd9fcfdcf8953e8': 412710,
 }
 
 
