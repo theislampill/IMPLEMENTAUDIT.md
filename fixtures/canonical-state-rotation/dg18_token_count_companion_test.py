@@ -212,8 +212,8 @@ class TokenCountCompanion(unittest.TestCase):
              mock.patch.object(M, '_derive', side_effect=derived), \
              mock.patch.object(M, '_blob', side_effect=read_blob), \
              mock.patch.object(M, '_verify_archive_one', side_effect=read_archive), \
-             mock.patch.object(M._hot_projection_module, 'verify_projection_equivalence_v2',
-                               wraps=M._hot_projection_module.verify_projection_equivalence_v2) as oracle:
+             mock.patch.object(M._hot_projection_module, '_v2_verify',
+                               wraps=M._hot_projection_module._v2_verify) as oracle:
             record = {'counts': counts, 'derivations': derivations, 'fresh_blobs': blobs,
                       'archive_outputs': archive_outputs}
             yield record
@@ -366,7 +366,10 @@ class TokenCountCompanion(unittest.TestCase):
                 mutate(kwargs['_draft_out'])
                 return result
             with self.subTest(label=label), mock.patch.object(M, '_archive_retention_evidence_v1', side_effect=altered):
-                self.refused(subject, lambda: self.read(subject, pointer), 'same-read archive draft')
+                # The output-size gate checks the exact byte type before draft hashes.
+                reason = ('successor output requires exact byte components'
+                          if label == 'bytes' else 'same-read archive draft')
+                self.refused(subject, lambda: self.read(subject, pointer), reason)
         with mock.patch.object(M, '_blob', side_effect=AssertionError('untrusted output must refuse before reads')):
             for output in ([], {'caller_supplied_counts': (1, 2, 3, 4)}):
                 with self.subTest(output=type(output).__name__), self.assertRaisesRegex(M.RotationError, 'fresh empty'):
