@@ -99,7 +99,7 @@ class NativeJoinReader:
     def __init__(self, run, repo, custody, *, join, operands, reconcile_node, manifest_node, manifest, session, host_store):
         source = Path(__file__).resolve().parents[1] / 'skills/implementaudit/scripts/compile-work-graph.py'
         raw = ordinary(source, _DG18_COMPILER_ALLOCATION_BYTES_V2)
-        require(digest(raw) == '7cb1b6f0e3685a36ce61ca788c1101ccd6f3cc69c568c0731dc9955f2f5bdd83',
+        require(digest(raw) == '418f958aaeef3f6390d20f557523288197cb54f1bf7c84489acfe701e5e29015',
                 'unqualified native compiler')
         compiler = types.ModuleType('_native_join_compiler')
         compiler.__file__ = str(source)
@@ -170,7 +170,7 @@ class NativeJoinReader:
 
     def _host(self,graph):
         helper=Path(self.compiler.__file__).with_name('host-session-binding.py')
-        seal='19e778563d59f88bab01ae1aecfa9793baede58c9fbd99d37fed24e00c0de59d'
+        seal='e92d131156364fe35f46a7bf0e4a252383feb6e3440d7a13820a0eb5ee40f66d'
         require(digest(ordinary(helper,1024*1024))==seal,'host owner source changed')
         require(self.host_store.resolve(strict=True)==self.host_store and
                 not self.host_store.is_relative_to(self.repo),'unprotected host store')

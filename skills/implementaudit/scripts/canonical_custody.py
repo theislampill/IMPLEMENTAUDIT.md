@@ -537,6 +537,39 @@ def peak_process_memory():
 _GIT_SCOPE = contextvars.ContextVar('canonical_git_read_scope', default=None)
 
 
+WINDOWS_TRUSTED_GIT_PATHS_V1 = (
+    r"C:\Program Files\Git\ucrt64\bin\git.exe",
+    r"C:\Program Files\Git\mingw64\bin\git.exe",
+    r"C:\Program Files\Git\cmd\git.exe",
+    r"C:\Program Files\Git\bin\git.exe",
+)
+
+
+def fixed_git(error):
+    choices = WINDOWS_TRUSTED_GIT_PATHS_V1 if os.name == "nt" else ("/usr/bin/git", "/usr/local/bin/git")
+    for candidate in choices:
+        try:
+            info = os.lstat(candidate)
+        except OSError:
+            continue
+        if stat.S_ISREG(info.st_mode) and not stat.S_ISLNK(info.st_mode):
+            return candidate
+    raise error
+
+
+def git_environment(path_value, sink, windows):
+    # Build from the role's explicit search path, never from ambient Git or loader settings.
+    result = {
+        "PATH": path_value, "LC_ALL": "C", "LANG": "C",
+        "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": sink,
+        "GIT_TERMINAL_PROMPT": "0",
+    }
+    if windows:
+        result.update({"GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": "core.longpaths",
+                       "GIT_CONFIG_VALUE_0": "true"})
+    return result
+
+
 def _wait_owned_git_process(process, timeout):
     """Bounded Linux exit readiness; Popen alone collects this private child.
 
@@ -619,6 +652,65 @@ def _wait_owned_git_process(process, timeout):
                 if failure is not None:
                     raise failure from exc
                 raise
+
+
+def physical_refs(loose, packed):
+    """Parse the captured files once, without splitting the entire packed population."""
+    packed_oids = dict.fromkeys(loose)
+    encoded = {ref.encode('ascii'): ref for ref in loose}
+    if packed is not None:
+        if packed and not packed.endswith(b'\n') or b'\r' in packed:
+            raise OSError('packed ref population is incomplete')
+        can_peel, offset = False, 0
+        peeled_row = re.compile(rb'\^[0-9a-f]{40}')
+        packed_row = re.compile(rb'([0-9a-f]{40}) (refs/[^\x00-\x20\x7f]+)')
+        maximum_name = max(map(len, encoded))
+        while offset < len(packed):
+            end = packed.find(b'\n', offset)
+            if end < 0:
+                raise OSError('packed ref population is incomplete')
+            start, offset = offset, end + 1
+            if packed[start:start + 1] == b'#':
+                can_peel = False
+                continue
+            if peeled_row.fullmatch(packed, start, end):
+                if not can_peel:
+                    raise OSError('packed ref has an orphan or repeated peeled record')
+                can_peel = False
+                continue
+            match = packed_row.fullmatch(packed, start, end)
+            if match is None:
+                raise OSError('packed ref population is malformed')
+            can_peel = True
+            left, right = match.span(2)
+            ref = encoded.get(packed[left:right]) if right - left <= maximum_name else None
+            if ref is not None:
+                if packed_oids[ref] is not None:
+                    raise OSError('packed authority ref is duplicated')
+                packed_oids[ref] = match[1].decode('ascii')
+    result = {}
+    for ref, raw in loose.items():
+        if raw is not None:
+            if re.fullmatch(rb'[0-9a-f]{40}\n', raw) is None:
+                raise OSError('loose authority ref is symbolic, broken or malformed')
+            result[ref] = raw[:-1].decode('ascii')
+        else:
+            result[ref] = packed_oids[ref]
+    return result
+
+
+def verify_show_ref(checked, group, result):
+    found = {}
+    for row in checked.split(b'\n')[:-1]:
+        match = re.fullmatch(rb'([0-9a-f]{40}) (refs/implementaudit/[A-Za-z0-9._/-]+)', row)
+        if match is None:
+            raise OSError('Git returned a malformed authority-ref population')
+        ref = match[2].decode('ascii')
+        if ref not in group or ref in found:
+            raise OSError('Git returned a foreign or duplicate authority ref')
+        found[ref] = match[1].decode('ascii')
+    if found != {ref: result[ref] for ref in group}:
+        raise OSError('Git refused the complete physical authority-ref population')
 
 
 class GitReadScope:
@@ -704,27 +796,47 @@ class GitReadScope:
         return answer[0]
 
     def object(self, oid, maximum):
-        self._require_open()
-        if not isinstance(oid, str) or re.fullmatch(r'[0-9a-f]{40}', oid) is None or type(maximum) is not int or maximum < 0:
-            raise OSError('invalid bounded object request')
+        # A later independent lookup must not see a cached packed delta base.
         try:
-            size = self.exchange('info', oid, maximum)
-            # Check size before requesting content, then check it and the hash
-            # again. Close before any subsequent readback can reuse Git caches.
-            return self.exchange('contents', oid, size, contents=True)
+            return self._contents(oid, maximum)
         finally:
             _cleanup_preserving_error(self.close_process, sys.exc_info()[1])
 
-    def _native_ref_custody(self):
+    def _contents(self, oid, maximum):
+        self._require_open()
+        if not isinstance(oid, str) or not re.fullmatch(r'[0-9a-f]{40}', oid) or type(maximum) is not int or maximum < 0:
+            raise OSError('invalid bounded object request')
+        size = self.exchange('info', oid, maximum)
+        return self.exchange('contents', oid, size, contents=True)
+
+    def _routing(self):
+        return self.read_command('rev-parse', '--path-format=absolute',
+                                 '--git-common-dir', '--git-dir', '--show-object-format', '--show-toplevel')
+
+    def _begin_routes(self, error, role):
         if self.common is not None:
             for held in self.native_handles:
                 held.verify()
-            return
-        result = self.read_command('rev-parse', '--path-format=absolute',
-                                  '--git-common-dir', '--git-dir', '--show-object-format', '--show-toplevel')
+            return None, None
+        result = self._routing()
         rows = result.stdout.decode('utf-8', 'strict').splitlines()
         if result.returncode or len(rows) != 4 or rows[2] != 'sha1' or Path(rows[3]) != self.repo:
-            raise OSError('native ref custody requires the exact SHA-1 repository')
+            raise error(f'{role} ref custody requires the exact SHA-1 repository')
+        return result, rows
+
+    def _finish_routes(self, result, common, error, role, label):
+        storage = self.read_command('config', '--get', 'extensions.refStorage')
+        if storage.returncode not in (0, 1) or (storage.returncode == 0 and storage.stdout.strip() not in (b'', b'files')):
+            raise error(f'{role} ref custody requires the files backend')
+        repeated = self._routing()
+        if repeated.returncode or repeated.stdout != result.stdout:
+            raise error(f'Git routing changed while acquiring {label} custody')
+        self.common = common
+
+    def _native_ref_custody(self):
+        result, rows = self._begin_routes(OSError, 'native')
+        if result is None:
+            return
         common, git_dir = absolute_path(rows[0]), absolute_path(rows[1])
         for path in dict.fromkeys((self.repo, common, git_dir)):
             self.native_handles.append(Directory(path))
@@ -754,27 +866,39 @@ class GitReadScope:
                     raise OSError('Git routing input changed during custody')
                 continue
             self.native_handles.extend((parent, held))
-        storage = self.read_command('config', '--get', 'extensions.refStorage')
-        if storage.returncode not in (0, 1) or (storage.returncode == 0 and storage.stdout.strip() not in (b'', b'files')):
-            raise OSError('native ref custody requires the files backend')
-        repeated = self.read_command('rev-parse', '--path-format=absolute',
-            '--git-common-dir', '--git-dir', '--show-object-format', '--show-toplevel')
-        if repeated.returncode or repeated.stdout != result.stdout:
-            raise OSError('Git routing changed while acquiring native custody')
-        self.common = common
+        self._finish_routes(result, common, OSError, 'native', 'native')
+
+    @staticmethod
+    def _optional_child(parent, name, maximum):
+        try:
+            with File(parent, name, maximum=maximum) as held:
+                return held.read()
+        except FileNotFoundError:
+            parent.verify()
+            return None
 
     @staticmethod
     def optional_file(path, maximum):
         try:
             with Directory(path.parent) as parent:
-                try:
-                    with File(parent, path.name, maximum=maximum) as held:
-                        return held.read()
-                except FileNotFoundError:
-                    parent.verify()
-                    return None
+                return GitReadScope._optional_child(parent, path.name, maximum)
         except FileNotFoundError:
             return None
+
+    def _loose_refs(self, refs):
+        # Release every retained parent before Git and reacquire for the closing pass.
+        parents, result = {}, {}
+        with contextlib.ExitStack() as stack:
+            for ref in refs:
+                folder, name = ref.rsplit("/", 1)
+                if folder not in parents:
+                    try:
+                        parents[folder] = stack.enter_context(Directory(self.common / folder))
+                    except FileNotFoundError:
+                        result[ref] = None
+                        continue
+                result[ref] = self._optional_child(parents[folder], name, 4096)
+        return result
 
     def ref(self, ref):
         return self.refs([ref])[ref]
@@ -804,40 +928,9 @@ class GitReadScope:
                 result.update(self.refs(refs[offset:offset + 64]))
             return result
         self._native_ref_custody()
-        loose = {ref: self.optional_file(self.common.joinpath(*ref.split('/')), 4096) for ref in refs}
+        loose = self._loose_refs(refs)
         packed = self.optional_file(self.common / 'packed-refs', 64 * 1024 * 1024)
-        packed_oids = dict.fromkeys(refs)
-        encoded = {ref.encode('ascii'): ref for ref in refs}
-        if packed is not None:
-            if packed and not packed.endswith(b'\n') or b'\r' in packed:
-                raise OSError('packed ref population is incomplete')
-            can_peel = False
-            for row in packed.split(b'\n')[:-1]:
-                if row.startswith(b'#'):
-                    can_peel = False
-                    continue
-                if re.fullmatch(rb'\^[0-9a-f]{40}', row):
-                    if not can_peel:
-                        raise OSError('packed ref has an orphan or repeated peeled record')
-                    can_peel = False
-                    continue
-                match = re.fullmatch(rb'([0-9a-f]{40}) (refs/[^\x00-\x20\x7f]+)', row)
-                if match is None:
-                    raise OSError('packed ref population is malformed')
-                can_peel = True
-                if match[2] in encoded:
-                    ref = encoded[match[2]]
-                    if packed_oids[ref] is not None:
-                        raise OSError('packed authority ref is duplicated')
-                    packed_oids[ref] = match[1].decode('ascii')
-        result = {}
-        for ref, raw in loose.items():
-            if raw is not None:
-                if re.fullmatch(rb'[0-9a-f]{40}\n', raw) is None:
-                    raise OSError('loose authority ref is symbolic, broken or malformed')
-                result[ref] = raw[:-1].decode('ascii')
-            else:
-                result[ref] = packed_oids[ref]
+        result = physical_refs(loose, packed)
         # Git remains the semantic ref reader: physical grammar alone cannot
         # establish object existence or Git's packed-ref ordering/interpretation.
         present = [ref for ref in refs if result[ref] is not None]
@@ -850,26 +943,16 @@ class GitReadScope:
                 group.append(ref)
                 characters += len(ref) + 1
             checked = self.read_command('show-ref', '--verify', '--', *group)
-            found = {}
             if checked.returncode or not checked.stdout.endswith(b'\n') or b'\r' in checked.stdout:
                 raise OSError('Git refused the physical authority ref or its current object')
-            for row in checked.stdout.split(b'\n')[:-1]:
-                match = re.fullmatch(rb'([0-9a-f]{40}) (refs/implementaudit/[A-Za-z0-9._/-]+)', row)
-                if match is None:
-                    raise OSError('Git returned a malformed authority-ref population')
-                ref = match[2].decode('ascii')
-                if ref not in group or ref in found:
-                    raise OSError('Git returned a foreign or duplicate authority ref')
-                found[ref] = match[1].decode('ascii')
-            if found != {ref: result[ref] for ref in group}:
-                raise OSError('Git refused the complete physical authority-ref population')
+            verify_show_ref(checked.stdout, group, result)
         for ref in refs:
             if result[ref] is not None:
                 continue
             checked = self.read_command('show-ref', '--exists', ref)
             if checked.returncode != 2 or checked.stdout:
                 raise OSError('Git did not confirm exact authority-ref absence')
-        if (any(self.optional_file(self.common.joinpath(*ref.split('/')), 4096) != loose[ref] for ref in refs)
+        if (self._loose_refs(refs) != loose
                 or self.optional_file(self.common / 'packed-refs', 64 * 1024 * 1024) != packed):
             raise OSError('authority ref population changed during Git readback')
         for held in self.native_handles:
@@ -967,3 +1050,46 @@ def current_refs(repo, refs):
     if selected.repo != Path(repo).absolute():
         raise OSError('ref request changed its repository binding')
     return selected.refs(refs)
+
+@contextlib.contextmanager
+def loose_population(repo, entries):
+    """One bounded Windows archive observation with all loose files held."""
+    scope = _GIT_SCOPE.get()
+    if os.name != 'nt' or scope is None or not 2 <= len(entries) <= 64:
+        yield None
+        return
+    scope._require_open()
+    if scope.repo != Path(repo).absolute() or scope.process is not None:
+        raise OSError('archive observation changed Git custody')
+    scope._native_ref_custody()
+    objects = scope.common / 'objects'
+    oids = [e['blob_oid'] for e in entries]
+    if any(not re.fullmatch('[0-9a-f]{40}', oid) for oid in oids):
+        raise OSError('invalid archive object')
+    with contextlib.ExitStack() as stack:
+        hold = stack.enter_context
+        try:
+            pack = hold(Directory(objects / 'pack'))
+        except FileNotFoundError:
+            yield None
+            return
+        def packed():
+            return pack.names() or scope.optional_file(objects / 'info/alternates', 65536) is not None
+        if len(set(oids)) == len(oids) and not packed():
+            for oid in oids:
+                try:
+                    parent = hold(Directory(objects / oid[:2]))
+                    if (parent.path / oid[2:]).lstat().st_nlink != 1:
+                        break
+                    hold(File(parent, oid[2:]))
+                except FileNotFoundError:
+                    break
+            else:
+                try:
+                    yield scope
+                finally:
+                    _cleanup_preserving_error(scope.close_process, sys.exc_info()[1])
+                if packed():
+                    raise OSError('archive storage changed during observation')
+                return
+    yield None

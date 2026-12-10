@@ -136,6 +136,162 @@ class ArchiveQualification(unittest.TestCase):
         self.assertFalse((subject['run'] / 'state-generations').exists())
         self.assertEqual(before, git(subject['repo'], 'for-each-ref', '--format=%(refname) %(objectname)'))
 
+    @unittest.skipUnless(os.name == "nt", "Windows archive read scope")
+    def test_single_member_pass_is_bracketed_and_fresh(self):
+        subject = self.subject()
+        prepared = prepare(subject)
+        repo = subject["repo"]
+        args = repo, prepared["controller"], prepared["archive_ref"], prepared["archive_manifest_sha256"]
+        manifest = M.verify_canonical_archive(*args)
+        entries = manifest["entries"]
+        wanted = [e["blob_oid"] for e in entries]
+        calls = []
+        actual_blob, actual_refs = M._archive_member, M._refs
+
+        def blob(path, entry, *args):
+            oid = entry['blob_oid']
+            if oid in wanted:
+                calls.append(oid)
+            return actual_blob(path, entry, *args)
+
+        def refs(path, names):
+            if set(names.values()) == set(wanted):
+                calls.append("anchors")
+            return actual_refs(path, names)
+
+        with mock.patch.object(M, "_archive_member", blob), mock.patch.object(M, "_refs", refs):
+            for _ in range(2):
+                self.assertEqual(M.verify_canonical_archive(*args), manifest)
+        self.assertEqual(calls, (["anchors"] + wanted + ["anchors"]) * 2)
+
+        ref = M.ARCHIVE_PREFIX + "/" + prepared["controller"] + "/objects/" + wanted[0]
+        def drift(path, entry, *args):
+            oid = entry['blob_oid']
+            raw = actual_blob(path, entry, *args)
+            if oid == wanted[-1]:
+                git(repo, "update-ref", ref, prepared["archive_manifest_oid"], wanted[0])
+            return raw
+        with mock.patch.object(M, "_archive_member", drift), self.assertRaisesRegex(M.RotationError, "retention anchor"):
+            M.verify_canonical_archive(*args)
+        self.assertEqual(git(repo, "rev-parse", ref).decode().strip(), prepared["archive_manifest_oid"])
+
+    @unittest.skipUnless(os.name == "nt", "Windows archive read scope")
+    def test_member_digest_checked_on_consumed_bytes(self):
+        subject = self.subject()
+        prepared = prepare(subject)
+        args = subject["repo"], prepared["controller"], prepared["archive_ref"], prepared["archive_manifest_sha256"]
+        manifest = M.verify_canonical_archive(*args)
+        member = manifest["entries"][0]["blob_oid"]
+        exchange = M._CUSTODY.GitReadScope.exchange
+        def changed(scope, command, oid, *args, **kwargs):
+            raw = exchange(scope, command, oid, *args, **kwargs)
+            return bytes([raw[0] ^ 1]) + raw[1:] if oid == member and command == "contents" else raw
+        with mock.patch.object(M._CUSTODY.GitReadScope, "exchange", changed), self.assertRaisesRegex(M.RotationError, "archive member identity"):
+            M.verify_canonical_archive(*args)
+
+    @unittest.skipUnless(os.name == "nt", "Windows archive read scope")
+    def test_loose_population_one_serial_reader_with_packed_fallback(self):
+        subject = self.subject()
+        prepared = prepare(subject)
+        repo = subject["repo"]
+        args = repo, prepared["controller"], prepared["archive_ref"], prepared["archive_manifest_sha256"]
+        manifest = M.verify_canonical_archive(*args)
+        wanted = {e["blob_oid"] for e in manifest["entries"]}
+        exchange = M._CUSTODY.GitReadScope.exchange
+        processes = set()
+        def observe(scope, command, oid, *args, **kwargs):
+            result = exchange(scope, command, oid, *args, **kwargs)
+            if oid in wanted:
+                processes.add(scope.process)
+            return result
+        for packed in (False, True):
+            if packed:
+                git(repo, "gc", "--prune=now")
+            with mock.patch.object(M._CUSTODY.GitReadScope, "exchange", observe):
+                for _ in range(2):
+                    processes.clear()
+                    self.assertEqual(M.verify_canonical_archive(*args), manifest)
+                    self.assertEqual(len(processes), len(manifest["entries"]) if packed else 1)
+                    self.assertTrue(all(p.returncode == 0 for p in processes))
+
+    @unittest.skipUnless(os.name == "nt", "Windows loose storage")
+    def test_serial_interruption_and_close_error_refuse_and_retire(self):
+        subject = self.subject()
+        prepared = prepare(subject)
+        args = subject["repo"], prepared["controller"], prepared["archive_ref"], prepared["archive_manifest_sha256"]
+        expected = M.verify_canonical_archive(*args)
+        member, close = M._archive_member, M._CUSTODY.GitReadScope.close_process
+        for failure in ("interruption", "close error"):
+            seen = []
+            def read(repo, entry, scope):
+                raw = member(repo, entry, scope)
+                seen.append(scope.process)
+                if failure == "interruption" and len(seen) == 2:
+                    raise InterruptedError(failure)
+                return raw
+            def retire(scope):
+                selected = scope.process is not None and scope.process in seen
+                close(scope)
+                if selected and failure == "close error":
+                    raise OSError(failure)
+            with mock.patch.object(M, "_archive_member", read), mock.patch.object(
+                    M._CUSTODY.GitReadScope, "close_process", retire), self.assertRaisesRegex(M.RotationError, failure):
+                M.verify_canonical_archive(*args)
+            self.assertEqual(len(set(seen)), 1)
+            self.assertEqual(seen[0].returncode, 0)
+            self.assertTrue(seen[0].stdout.closed and seen[0].stdin.closed)
+            self.assertEqual(M.verify_canonical_archive(*args), expected)
+
+    @unittest.skipUnless(os.name == "nt", "Windows loose storage")
+    def test_missing_pack_directory_keeps_independent_lookups(self):
+        subject = self.subject()
+        prepared = prepare(subject)
+        repo = subject["repo"]
+        args = repo, prepared["controller"], prepared["archive_ref"], prepared["archive_manifest_sha256"]
+        expected = M.verify_canonical_archive(*args)
+        pack = repo / ".git/objects/pack"
+        pack.rename(pack.with_name("empty-pack"))
+        with mock.patch.object(M, "_blob", wraps=M._blob) as read:
+            self.assertEqual(M.verify_canonical_archive(*args), expected)
+        self.assertTrue({e["blob_oid"] for e in expected["entries"]}.issubset(
+            {call.args[1] for call in read.call_args_list}))
+        self.assertFalse(pack.exists())
+
+    @unittest.skipUnless(os.name == "nt", "Windows loose storage")
+    def test_storage_change_during_one_pass_refuses(self):
+        for path in ("pack/new-file", "info/alternates"):
+            with self.subTest(path=path):
+                subject = self.subject(name=path.split("/")[0])
+                prepared = prepare(subject)
+                repo = subject["repo"]
+                args = repo, prepared["controller"], prepared["archive_ref"], prepared["archive_manifest_sha256"]
+                row = M.verify_canonical_archive(*args)["entries"][-1]
+                change = repo / ".git/objects" / path
+                original = M._archive_member
+                def replace(repo, entry, *args):
+                    result = original(repo, entry, *args)
+                    if entry == row:
+                        with change.open("xb") as stream:
+                            stream.write(b"")
+                    return result
+                with mock.patch.object(M, "_archive_member", replace), self.assertRaisesRegex(
+                        M.RotationError, "storage changed"):
+                    M.verify_canonical_archive(*args)
+                self.assertTrue(change.is_file())
+
+    def test_prepared_validation_consumes_one_verified_reconstruction_per_call(self):
+        subject = self.subject()
+        prepared = prepare(subject)
+        inputs = subject["repo"], subject["run"], prepared
+        original = M._archive_preimage_with_budget_v1
+        with mock.patch.object(M, "_archive_preimage_with_budget_v1", wraps=original) as reads:
+            first = M._checked_prepared(*inputs)
+            self.assertEqual(reads.call_count, 1)
+            second = M._checked_prepared(*inputs)
+            self.assertEqual(reads.call_count, 2)
+        self.assertEqual(first, second)
+        self.assertIsNot(first[1], second[1])
+
     def test_actual_archive_gc_retention_typed_retrieval_and_no_current_authority(self):
         subject = self.subject()
         prepared = prepare(subject)

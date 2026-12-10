@@ -247,12 +247,12 @@ def verify_windows_reference(parts, wanted):
                 or not stat.S_ISREG(opened.st_mode)
                 or getattr(opened, "st_file_attributes", 0) & 0x400):
             raise ValueError("canonical custody source changed before capture")
-        raw = stream.read(43866)
+        raw = stream.read(48071)
         after = os.fstat(stream.fileno())
     if (file_identity(before) != file_identity(opened)
             or file_identity(opened) != file_identity(after)
-            or len(raw) != 43865
-            or hashlib.sha256(raw).hexdigest() != '31df67211e0f0239093fc82473cfffe0cf43dae19971ab7c0171795aa01838e6'):
+            or len(raw) != 48070
+            or hashlib.sha256(raw).hexdigest() != '1b614ccfec681f8eb4d0b7b3b8815e6edf52ae63516de26b47778fd0514b6b2e'):
         raise ValueError("canonical custody source identity mismatch")
     custody = types.ModuleType("_handoff_canonical_custody")
     custody.__file__ = str(source)

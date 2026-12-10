@@ -35,14 +35,14 @@ def _windows_custody():
         raise ImportError("canonical custody substrate is aliased or nonregular")
     with open(path, "rb") as stream:
         opened = os.fstat(stream.fileno())
-        raw = stream.read(43866)
+        raw = stream.read(48071)
         after = os.fstat(stream.fileno())
     if ((before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns)
             != (opened.st_dev, opened.st_ino, opened.st_size, opened.st_mtime_ns)
             or (opened.st_dev, opened.st_ino, opened.st_size, opened.st_mtime_ns)
             != (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns)
-            or len(raw) != 43865
-            or hashlib.sha256(raw).hexdigest() != '31df67211e0f0239093fc82473cfffe0cf43dae19971ab7c0171795aa01838e6'):
+            or len(raw) != 48070
+            or hashlib.sha256(raw).hexdigest() != '1b614ccfec681f8eb4d0b7b3b8815e6edf52ae63516de26b47778fd0514b6b2e'):
         raise ImportError("canonical custody substrate source identity mismatch")
     module_name = "_canonical_custody_" + hashlib.sha256(raw).hexdigest()
     if module_name in sys.modules:
@@ -259,12 +259,7 @@ def _retained_preparation_runtime_v1(record):
             'preparation_operation_binding': binding}
 
 
-WINDOWS_TRUSTED_GIT_PATHS_V1 = (
-    r"C:\Program Files\Git\ucrt64\bin\git.exe",
-    r"C:\Program Files\Git\mingw64\bin\git.exe",
-    r"C:\Program Files\Git\cmd\git.exe",
-    r"C:\Program Files\Git\bin\git.exe",
-)
+WINDOWS_TRUSTED_GIT_PATHS_V1 = _CUSTODY.WINDOWS_TRUSTED_GIT_PATHS_V1
 
 
 def canonical_bytes(value: object) -> bytes:
@@ -306,15 +301,8 @@ def _fixed_git_environment_v1(executable: str,
         sink = "/dev/null"
     else:
         raise RotationError("trusted Git platform is unsupported")
-    result = {
-        "PATH": path_value, "LC_ALL": "C", "LANG": "C",
-        "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": sink,
-        "GIT_TERMINAL_PROMPT": "0", "GIT_NO_REPLACE_OBJECTS": "1",
-    }
-    if platform_name == "nt":
-        result.update({"GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": "core.longpaths",
-                       "GIT_CONFIG_VALUE_0": "true"})
-    return result
+    return dict(_CUSTODY.git_environment(path_value, sink, platform_name == "nt"),
+                GIT_NO_REPLACE_OBJECTS="1")
 
 
 def git_environment() -> dict[str, str]:
@@ -334,27 +322,19 @@ def _scoped_git(function):
 
 
 def git_executable_v1() -> str:
-    candidates = (tuple(Path(value) for value in WINDOWS_TRUSTED_GIT_PATHS_V1)
-                  if os.name == "nt"
-                  else (Path("/usr/bin/git"), Path("/usr/local/bin/git")))
-    executable = next((candidate for candidate in candidates
-                       if candidate.is_file() and not candidate.is_symlink()), None)
-    if executable is None:
-        raise RotationError("trusted Git executable is unavailable")
-    return str(executable)
+    return _CUSTODY.fixed_git(RotationError("trusted Git executable is unavailable"))
 
 
-def git(repo: Path, *args: str, input_bytes: bytes | None = None) -> bytes:
-    result = subprocess.run(
+def _run_git(repo, args, *, input_bytes=None, stderr=subprocess.PIPE):
+    return subprocess.run(
         [git_executable_v1(), '--no-replace-objects', '-c',
          'core.hooksPath=' + ('NUL' if os.name == 'nt' else '/dev/null'),
          "-C", str(repo), *args],
-        input=input_bytes,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        env=git_environment(),
-        check=False,
-    )
+        input=input_bytes, stdout=subprocess.PIPE, stderr=stderr, env=git_environment(), check=False)
+
+
+def git(repo: Path, *args: str, input_bytes: bytes | None = None) -> bytes:
+    result = _run_git(repo, args, input_bytes=input_bytes)
     if result.returncode != 0:
         detail = result.stderr.decode("utf-8", "replace").strip()
         raise RotationError(f"git {' '.join(args)} failed: {detail or result.returncode}")
@@ -362,15 +342,7 @@ def git(repo: Path, *args: str, input_bytes: bytes | None = None) -> bytes:
 
 
 def git_optional(repo: Path, *args: str) -> tuple[int, bytes]:
-    result = subprocess.run(
-        [git_executable_v1(), '--no-replace-objects', '-c',
-         'core.hooksPath=' + ('NUL' if os.name == 'nt' else '/dev/null'),
-         "-C", str(repo), *args],
-        stdout=subprocess.PIPE,
-        stderr=subprocess.DEVNULL,
-        env=git_environment(),
-        check=False,
-    )
+    result = _run_git(repo, args, stderr=subprocess.DEVNULL)
     return result.returncode, result.stdout
 
 
@@ -1491,62 +1463,13 @@ def read_posix_ref_population(repo: Path, refs) -> dict:
                 raise OSError('ref population requires the files backend')
             loose = {ref: capture(common.joinpath(*ref.split('/')), 4096) for ref in names}
             packed = capture(common / 'packed-refs', maximum)
-            packed_oids = dict.fromkeys(names)
-            encoded = {ref.encode('ascii'): ref for ref in names}
-            if packed is not None:
-                if packed and not packed.endswith(b'\n') or b'\r' in packed:
-                    raise OSError('packed ref population is incomplete')
-                can_peel, offset = False, 0
-                peeled_row = re.compile(rb'\^[0-9a-f]{40}')
-                packed_row = re.compile(rb'([0-9a-f]{40}) (refs/[^\x00-\x20\x7f]+)')
-                maximum_name = max(map(len, encoded))
-                while offset < len(packed):
-                    end = packed.find(b'\n', offset)
-                    if end < 0:
-                        raise OSError('packed ref population is incomplete')
-                    start, offset = offset, end + 1
-                    if packed[start:start + 1] == b'#':
-                        can_peel = False
-                        continue
-                    if peeled_row.fullmatch(packed, start, end):
-                        if not can_peel:
-                            raise OSError('packed ref has an orphan or repeated peeled record')
-                        can_peel = False
-                        continue
-                    match = packed_row.fullmatch(packed, start, end)
-                    if match is None:
-                        raise OSError('packed ref population is malformed')
-                    can_peel = True
-                    left, right = match.span(2)
-                    ref = encoded.get(packed[left:right]) if right - left <= maximum_name else None
-                    if ref is not None:
-                        if packed_oids[ref] is not None:
-                            raise OSError('packed authority ref is duplicated')
-                        packed_oids[ref] = match[1].decode('ascii')
-            result = {}
-            for ref, raw in loose.items():
-                if raw is not None:
-                    if re.fullmatch(rb'[0-9a-f]{40}\n', raw) is None:
-                        raise OSError('loose authority ref is symbolic, broken or malformed')
-                    result[ref] = raw[:-1].decode('ascii')
-                else:
-                    result[ref] = packed_oids[ref]
+            result = _CUSTODY.physical_refs(loose, packed)
             present = [ref for ref in names if result[ref] is not None]
             if present:
                 checked = required('show-ref', '--verify', '--', *present)
-                found = {}
                 if not checked.endswith(b'\n') or b'\r' in checked:
                     raise OSError('Git returned an incomplete authority-ref population')
-                for row in checked.split(b'\n')[:-1]:
-                    match = re.fullmatch(rb'([0-9a-f]{40}) (refs/implementaudit/[A-Za-z0-9._/-]+)', row)
-                    if match is None:
-                        raise OSError('Git returned a malformed authority-ref population')
-                    ref = match[2].decode('ascii')
-                    if ref not in present or ref in found:
-                        raise OSError('Git returned a foreign or duplicate authority ref')
-                    found[ref] = match[1].decode('ascii')
-                if found != {ref: result[ref] for ref in present}:
-                    raise OSError('Git refused the complete physical authority-ref population')
+                _CUSTODY.verify_show_ref(checked, present, result)
             for ref in names:
                 if result[ref] is None:
                     # Preserve the existing POSIX absence command/capability.
@@ -1599,25 +1522,11 @@ def _blob(repo: Path, oid: str) -> bytes:
     _check_memory_budget()
     maximum = min(MAX_SOURCE_BYTES, calibration_contract_v1()['maximum_memory_bytes'] // SOURCE_MEMORY_RESERVE_FACTOR)
     try:
-        observed = _CUSTODY.read_object(repo, oid, maximum)
+        with _CUSTODY.git_scope(repo, git_executable_v1(), git_environment()) as scope:
+            raw = scope.object(oid, maximum)
     except OSError as exc:
         raise RotationError(str(exc)) from exc
-    if observed is not NotImplemented:
-        _check_memory_budget(len(observed))
-        return observed
-    _hex(oid, 40, 'blob OID')
-    if git(repo, 'cat-file', '-t', oid) != b'blob\n':
-        raise RotationError('object is not a blob')
-    size = git(repo, 'cat-file', '-s', oid).decode().strip()
-    if not size.isdecimal() or int(size) > MAX_SOURCE_BYTES:
-        raise RotationError('blob exceeds bounded source allocation')
-    _check_memory_budget(int(size))
-    raw = git(repo, 'cat-file', 'blob', oid)
-    if len(raw) != int(size):
-        raise RotationError('blob size readback mismatch')
-    predicted = hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
-    if predicted != oid:
-        raise RotationError('blob identity readback mismatch')
+    _check_memory_budget(len(raw))
     return raw
 
 
@@ -2051,6 +1960,11 @@ def _archive_entries(repo: Path, controller: str, records: list[tuple[dict, byte
     return entries
 
 
+def _check_expansion_output(output, role):
+    if output is not None and (type(output) is not list or output):
+        raise RotationError(f'{role} expansion output must be a fresh empty list')
+
+
 def _verify_archive_one(repo: Path, controller: str, archive_ref: str,
                         expected_sha256: str, *, _draft_out: dict | None = None,
                         _expansion_out: list | None = None) -> tuple[dict, dict, str]:
@@ -2058,8 +1972,7 @@ def _verify_archive_one(repo: Path, controller: str, archive_ref: str,
     # It cannot supply a count, draft, or authority from an earlier invocation.
     if _draft_out is not None and (type(_draft_out) is not dict or _draft_out):
         raise RotationError('archive draft output must be a fresh empty dictionary')
-    if _expansion_out is not None and (type(_expansion_out) is not list or _expansion_out):
-        raise RotationError('archive expansion output must be a fresh empty list')
+    _check_expansion_output(_expansion_out, 'archive')
     same_read_draft = None
     generation = archive_ref.rsplit('/', 1)[-1]
     if archive_ref != _identity(controller, generation):
@@ -2128,9 +2041,8 @@ def _verify_archive_one(repo: Path, controller: str, archive_ref: str,
         if key in seen:
             raise RotationError('duplicate archive member')
         seen.add(key)
-        member = _blob(repo, entry['blob_oid'])
-        if sha256(member) != entry['sha256'] or len(member) != entry['byte_length']:
-            raise RotationError('archive member identity or retention anchor mismatch')
+        if _WINDOWS is None:
+            _archive_member(repo, entry)
     anchors = {f'{ARCHIVE_PREFIX}/{controller}/objects/{entry["blob_oid"]}': entry['blob_oid'] for entry in entries}
     if _refs(repo, anchors) != anchors:
         raise RotationError('archive member identity or retention anchor mismatch')
@@ -2207,6 +2119,10 @@ def _verify_archive_one(repo: Path, controller: str, archive_ref: str,
             raise RotationError('archive artifact metadata differs from complete source')
         if row['role'] != 'CONTINUITY_RECEIPT':
             safe_relative(row['source_path'], SOURCE_EXCLUSIONS)
+    # Windows brackets the exact checked bytes used for reconstruction.
+    # No Git process or raw member cache crosses observations.
+    if _WINDOWS is not None and _refs(repo, anchors) != anchors:
+        raise RotationError('archive member identity or retention anchor mismatch')
     if _ref(repo, archive_ref) != oid:
         raise RotationError('archive ref changed during verification')
     if same_read_draft is not None:
@@ -2214,6 +2130,14 @@ def _verify_archive_one(repo: Path, controller: str, archive_ref: str,
     if _expansion_out is not None:
         _expansion_out.append(expansion_limit)
     return manifest, preimage, oid
+
+
+def _add_archive_guards(guards, repo, controller, archive_ref, oid, manifest):
+    guards[archive_ref] = oid
+    guards.update({f'{ARCHIVE_PREFIX}/{controller}/objects/{entry["blob_oid"]}': entry['blob_oid']
+                   for entry in manifest['entries']})
+    guards.update(_tokenizer_guard(repo, controller, manifest['calibration']))
+    guards.update(_correction_guard(repo, controller, manifest))
 
 
 def _verify_retained_archives(repo: Path, preimage: dict) -> dict[str, str]:
@@ -2247,11 +2171,7 @@ def _verify_retained_archives(repo: Path, preimage: dict) -> dict[str, str]:
             group_bytes = (canonical_bytes(_declared_group(source, expanded, ref, oid, binding[1], manifest))
                            if _archive_profile(manifest) == 'group-v1' else None)
             verified[ref] = (binding, members, group_bytes)
-            guards[ref] = oid
-            guards.update({f'{ARCHIVE_PREFIX}/{controller}/objects/{entry["blob_oid"]}': entry['blob_oid']
-                           for entry in manifest['entries']})
-            guards.update(_tokenizer_guard(repo, controller, manifest['calibration']))
-            guards.update(_correction_guard(repo, controller, manifest))
+            _add_archive_guards(guards, repo, controller, ref, oid, manifest)
             metadata_bytes += sum(len(row) for row in members)
             _check_memory_budget(metadata_bytes)
             pending.extend((row, source['current_continuity']['projection_generation_id'])
@@ -2272,12 +2192,16 @@ def _verify_retained_archives(repo: Path, preimage: dict) -> dict[str, str]:
 @_scoped_git
 def verify_canonical_archive(repo: Path, controller: str, archive_ref: str,
                              expected_sha256: str) -> dict:
+    return _verified_archive_source(repo, controller, archive_ref, expected_sha256)[0]
+
+
+def _verified_archive_source(repo, controller, archive_ref, expected_sha256):
     repo = require_repo(str(repo))
     manifest, preimage, oid = _verify_archive_one(repo, controller, archive_ref, expected_sha256)
     _verify_retained_archives(repo, preimage)
     if _ref(repo, archive_ref) != oid:
         raise RotationError('archive changed during complete genealogy verification')
-    return manifest
+    return manifest, preimage
 
 
 def _archive_retention_evidence_v1(repo: Path, controller: str, archive_ref: str,
@@ -2286,17 +2210,12 @@ def _archive_retention_evidence_v1(repo: Path, controller: str, archive_ref: str
                                   _expansion_out: list | None = None) -> tuple[dict, dict, str, dict]:
     """One complete archive observation; no evidence survives another readback."""
     repo = require_repo(str(repo))
-    if _expansion_out is not None and (type(_expansion_out) is not list or _expansion_out):
-        raise RotationError('retention expansion output must be a fresh empty list')
+    _check_expansion_output(_expansion_out, 'retention')
     budget = []
     manifest, preimage, oid = _verify_archive_one(repo, controller, archive_ref, expected_sha256,
                                                 _draft_out=_draft_out, _expansion_out=budget)
     guards = _verify_retained_archives(repo, preimage)
-    guards[archive_ref] = oid
-    guards.update({f'{ARCHIVE_PREFIX}/{controller}/objects/{entry["blob_oid"]}': entry['blob_oid']
-                   for entry in manifest['entries']})
-    guards.update(_tokenizer_guard(repo, controller, manifest['calibration']))
-    guards.update(_correction_guard(repo, controller, manifest))
+    _add_archive_guards(guards, repo, controller, archive_ref, oid, manifest)
     if _refs(repo, guards) != guards:
         raise RotationError('retention guard changed before publication handoff')
     if _expansion_out is not None:
@@ -2319,6 +2238,19 @@ def read_archive_retention_for_publication_v1(repo: Path, controller: str, archi
         return _archive_retention_evidence_v1(repo, controller, archive_ref, expected_sha256)[3]
 
 
+def _archive_member(repo, entry, scope=None):
+    oid = entry["blob_oid"]
+    if scope is None:
+        raw = _blob(repo, oid)
+    else:
+        _check_memory_budget()
+        raw = scope._contents(oid, entry["byte_length"])
+        _check_memory_budget(len(raw))
+    if len(raw) != entry['byte_length'] or sha256(raw) != entry['sha256']:
+        raise RotationError('archive member identity or retention anchor mismatch')
+    return raw
+
+
 def _archive_preimage(repo: Path, manifest: dict) -> dict:
     return _archive_preimage_with_budget_v1(repo, manifest)[0]
 
@@ -2326,12 +2258,16 @@ def _archive_preimage(repo: Path, manifest: dict) -> dict:
 def _archive_preimage_with_budget_v1(repo: Path, manifest: dict) -> tuple[dict, int]:
     _check_memory_budget(sum(entry['byte_length'] for entry in manifest['entries']))
     found, artifacts = {}, {}
-    for entry in manifest['entries']:
-        raw = _blob(repo, entry['blob_oid'])
-        if entry['role'] in {'STATE_PREIMAGE', 'ROADMAP_PREIMAGE', 'OWNER_MAP'}:
-            found[entry['role']] = raw
-        else:
-            artifacts[entry['artifact_id']] = raw
+    try:
+        with _CUSTODY.loose_population(repo, manifest["entries"]) as scope:
+            for entry in manifest["entries"]:
+                raw = _archive_member(repo, entry, scope)
+                if entry["role"] in {"STATE_PREIMAGE", "ROADMAP_PREIMAGE", "OWNER_MAP"}:
+                    found[entry["role"]] = raw
+                else:
+                    artifacts[entry["artifact_id"]] = raw
+    except OSError as exc:
+        raise RotationError(str(exc)) from exc
     owner = _json(found['OWNER_MAP'], 'archived owner map')
     if type(owner) is not dict or set(owner) != {'schema', 'owner_map'} or owner['schema'] != 'implementaudit.rotation-owner-map.v2':
         raise RotationError('archived owner map schema mismatch')
@@ -3077,8 +3013,7 @@ def _checked_archive_draft_counts_v1(evidence: dict, manifest: dict, preimage: d
 def _checked_prepared(repo: Path, run_root: Path, prepared: dict, *,
                       _retention_out: dict | None = None,
                       _expansion_out: list | None = None) -> tuple[dict, dict, list]:
-    if _expansion_out is not None and (type(_expansion_out) is not list or _expansion_out):
-        raise RotationError('prepared expansion output must be a fresh empty list')
+    _check_expansion_output(_expansion_out, 'prepared')
     fields = {'schema', 'triggered', 'controller', 'generation_id', 'archive_ref',
               'archive_manifest_oid', 'archive_manifest_sha256', 'draft_path', 'draft_manifest_sha256',
               'source_state_sha256', 'source_roadmap_sha256', 'exact_next_action', 'predecessor',
@@ -3108,19 +3043,18 @@ def _checked_prepared(repo: Path, run_root: Path, prepared: dict, *,
     if (prepared['archive_ref'] != _identity(controller, generation)
             or prepared['draft_path'] != 'state-generations/' + generation + '/draft'):
         raise RotationError('prepared archive scope drift')
-    if _retention_out is None:
-        manifest = verify_canonical_archive(repo, controller, prepared['archive_ref'],
-                                            prepared['archive_manifest_sha256'])
-    else:
-        if type(_retention_out) is not dict or _retention_out:
-            raise RotationError('generation retention output must be a fresh empty dictionary')
-        verified_draft = {}
-        budget = []
-        manifest, verified_preimage, verified_oid, verified_guards = _archive_retention_evidence_v1(
-            repo, controller, prepared['archive_ref'], prepared['archive_manifest_sha256'],
-            _draft_out=verified_draft, _expansion_out=budget)
-        if verified_oid != prepared['archive_manifest_oid']:
-            raise RotationError('prepared archive object drift')
+    if _retention_out is not None and (type(_retention_out) is not dict or _retention_out):
+        raise RotationError('generation retention output must be a fresh empty dictionary')
+    # A single verified reconstruction supplies the exact bytes and expansion
+    # charge for this invocation. The closing reference census is mandatory.
+    verified_draft = {} if _retention_out is not None else None
+    budget = []
+    manifest, preimage, verified_oid, verified_guards = _archive_retention_evidence_v1(
+        repo, controller, prepared['archive_ref'], prepared['archive_manifest_sha256'],
+        _draft_out=verified_draft, _expansion_out=budget)
+    if verified_oid != prepared['archive_manifest_oid']:
+        raise RotationError('prepared archive object drift')
+    expansion_limit, = budget
     kind = {'implementaudit.ordinary-progress-prepared.v1': 'ordinary-progress',
             'implementaudit.native-resume-prepared.v1': 'native-resume',
             'implementaudit.c02-correction-prepared.v1': 'c02-correction'}.get(prepared['schema'])
@@ -3146,10 +3080,6 @@ def _checked_prepared(repo: Path, run_root: Path, prepared: dict, *,
             or manifest['run_root_identity'] != run_root.relative_to(repo).as_posix()
             or prepared['calibration'] != manifest['calibration']):
         raise RotationError('prepared owner/predecessor/calibration drift')
-    if _retention_out is None:
-        preimage, expansion_limit = _archive_preimage_with_budget_v1(repo, manifest)
-    else:
-        preimage, expansion_limit = verified_preimage, budget[0]
     _validate_predecessor_binding(preimage, predecessor)
     if (sha256(preimage['state_bytes']) != prepared['source_state_sha256']
             or sha256(preimage['roadmap_bytes']) != prepared['source_roadmap_sha256']
@@ -3560,13 +3490,12 @@ def resolve_typed_archive_pointer_v2(repo: Path, pointer: dict) -> dict:
     if len(parts) != 5:
         raise RotationError('typed archive scope is invalid')
     controller = parts[3]
-    manifest = verify_canonical_archive(repo, controller, ref, pointer['archive_manifest_sha256'])
+    manifest, preimage = _verified_archive_source(repo, controller, ref, pointer['archive_manifest_sha256'])
     if _ref(repo, ref) != pointer['archive_manifest_oid']:
         raise RotationError('typed archive manifest object mismatch')
     # M1: a group-represented archive is addressed only through its group.
     if _archive_profile(manifest) != 'pointer-v2':
         raise RotationError('expanded v2 pointer cannot address a group-represented archive')
-    preimage = _archive_preimage(repo, manifest)
     expected = _pointers(preimage, ref, pointer['archive_manifest_oid'],
                          pointer['archive_manifest_sha256'], pointer['preparation_generation_id'])
     if pointer not in expected:
@@ -3602,11 +3531,10 @@ def _expand_verified_group(repo: Path, group: dict) -> list:
     parts = ref.split('/') if type(ref) is str else []
     if len(parts) != 5:
         raise RotationError('typed archive scope is invalid')
-    manifest = verify_canonical_archive(repo, parts[3], ref, group.get('archive_manifest_sha256'))
+    manifest, source = _verified_archive_source(repo, parts[3], ref, group.get('archive_manifest_sha256'))
     oid = _ref(repo, ref)
     if oid != group.get('archive_manifest_oid') or _archive_profile(manifest) != 'group-v1':
         raise RotationError('archive group anchor or declared representation mismatch')
-    source = _archive_preimage(repo, manifest)
     expanded = _pointers(source, ref, oid, group['archive_manifest_sha256'], manifest['preparation_generation_id'])
     if canonical_bytes(group) != canonical_bytes(_declared_group(source, expanded, ref, oid,
                                                                  group['archive_manifest_sha256'], manifest)):

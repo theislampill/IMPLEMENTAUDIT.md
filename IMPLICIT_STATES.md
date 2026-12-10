@@ -2183,3 +2183,23 @@ limitations remain historical evidence. The maintained operator procedure is
   compiler. See tests/dg18-transport-v50.py and the SelectedActionReceiving
   tests, plus fixtures/canonical-state-rotation/ordinary_progress_test.py.
   No live, economic or acceptance qualification follows from registration.
+
+## DG18-SERIAL-ARCHIVE-OBSERVATION (V52)
+
+- The archive reader in rotate-canonical-state.py binds each reconstructed
+  member to the bytes checked for size and digest. Its caller still owns
+  genealogy, retention and currentness. No guard replaces the publisher's CAS.
+- canonical_custody.py loose_population admits a single synchronous Windows
+  group under active Git custody. It holds all distinct loose files before
+  reading, closes the child, rechecks storage and releases handles. Packed
+  or inapplicable populations retain independent reads. Interruption or
+  failed cleanup cannot yield validated evidence. Reconcile publication
+  effects separately. No group survives into another observation.
+- Opening and closing physical ref reads flank Git interpretation. Windows
+  retains parent handles only inside a pass. The POSIX current JOIN adapter
+  retains its own file reader. See archive_v2_test.py, windows_custody_test.py
+  and dg18_current_read_ref_batch_test.py under fixtures/canonical-state-rotation.
+- V52 binds the nine measured files through the compiler and transport.
+  V51 remains pinned to its own sources. See tests/dg18-transport-v50.py
+  and tests/serial_archive_source_fixture.py. These controls cannot establish
+  authentic operation, economic benefit or independent sufficiency.

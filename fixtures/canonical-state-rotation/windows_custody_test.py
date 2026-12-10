@@ -304,6 +304,35 @@ class GitObjectCustody(unittest.TestCase):
                 self.custody.read_object(reader, base_oid, 100000)
 
     @unittest.skipUnless(os.name == 'nt', 'Windows files-backend custody control')
+    def test_each_loose_ref_pass_owns_its_own_parent(self):
+        value = self.git("hash-object", "-w", "--stdin", data=b"source").decode().strip()
+        other = self.git("hash-object", "-w", "--stdin", data=b"changed").decode().strip()
+        names = ["refs/implementaudit/test-bank/" + n for n in ("one", "two", "three")]
+        for ref in names:
+            self.git("update-ref", ref, value, "0"*40)
+        opened = []
+        directory = self.custody.Directory
+        def track(path, *args, **kwargs):
+            held = directory(path, *args, **kwargs)
+            if Path(path).name == "test-bank":
+                opened.append(held)
+            return held
+        with self.custody.git_scope(self.repo, self.exe, self.env) as scope:
+            with mock.patch.object(self.custody, "Directory", track):
+                self.assertEqual(scope.refs(names), dict.fromkeys(names, value))
+                self.assertEqual(len(opened), 2)
+                self.assertTrue(all(d.closed for d in opened))
+            read = scope.read_command
+            def drift(*args):
+                got = read(*args)
+                if args[0] == "show-ref" and names[-1] in args:
+                    self.git("update-ref", names[-1], other, value)
+                return got
+            with mock.patch.object(scope, "read_command", drift), self.assertRaises(OSError):
+                scope.refs(names)
+            self.assertEqual(scope.refs(names)[names[-1]], other)
+
+    @unittest.skipUnless(os.name == 'nt', 'Windows files-backend custody control')
     def test_live_loose_packed_and_symbolic_ref_discrimination(self):
         first = self.git('hash-object', '-w', '--stdin', data=b'first').decode().strip()
         second = self.git('hash-object', '-w', '--stdin', data=b'second').decode().strip()
