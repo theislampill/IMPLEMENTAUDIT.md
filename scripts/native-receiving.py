@@ -1,0 +1,402 @@
+#!/usr/bin/env python3
+"""Cooperative receiving and dispatch for the repository's native operation kit.
+
+The commissioning owner supplies the appointment digest independently. This
+module never discovers an entitlement from a successful operation or a lease.
+"""
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import re
+import sys
+import time
+
+
+class Hold(RuntimeError):
+    pass
+
+
+def require(value, reason):
+    if not value:
+        raise Hold(reason)
+
+
+def digest(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def load(path, name):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPTS = ROOT / 'skills/implementaudit/scripts'
+claim = load(SCRIPTS / 'claim-run-rotation.py', '_receiving_claim')
+join = load(ROOT / 'scripts/native-owner-join.py', '_receiving_join')
+INPUTS = ('owner.json', 'journal.jsonl', 'stdout', 'stderr', 'observation.json')
+PUBLICATIONS = ('publish', 'retry')
+
+
+def exact(left, right):
+    return claim.canonical(left) == claim.canonical(right)
+
+
+def identity(context):
+    repo = context['repo']
+    head, tree = claim.git(repo, 'rev-parse', 'HEAD', 'HEAD^{tree}').decode().splitlines()
+    return dict(repo=str(repo), head=head, tree=tree, **{name: context[name] for name in
+                ('controller', 'claim_id', 'controller_oid', 'run_root_identity')})
+
+
+def load_pinned(path, expected):
+    raw = claim.read_regular(path)
+    require(digest(raw) == expected, 'changed authority or operand')
+    return join.parse_object(raw)
+
+
+def corroborate(plan, files):
+    """Require the two-record classifier AND the separate delivery observations."""
+    owner = join.parse_object(files['owner.json'])
+    journal = files['journal.jsonl']
+    result = join.classify_journal(journal, files['owner.json'], plan['run_id'], plan['operation_id'])
+    require(result['proceed_without_reconciliation'] is True, result['classification'])
+    final = join.parse_object(join.journal_final(journal))
+    ack = join.parse_object(files['stdout'])
+    observed = join.parse_object(files['observation.json'])
+    retired = owner['RETIRED']['evidence']
+    require(retired['spawn_closed_by'] == 'DRIVER_EXIT_ACCOUNTING_ZERO'
+            and retired['accounting']['active'] == 0 and retired['pid_list'] == []
+            and retired['pid_list_error'] is None and retired['unsignaled_handles'] == []
+            and retired['handles_waited'] + retired['unheld_members'] == retired['accounting']['total']
+            and owner['driver']['in_job_at_create'] is True and owner['owner']['in_job'] is False
+            and owner['operation']['owner_pid'] == owner['owner']['pid']
+            and owner['job']['limit_flags'] == 8192 and not owner['spawn_error'], 'retirement conflict')
+    require(plan['operation_sha256'] == digest(claim.canonical(owner['operation'])),
+            'wrong instance')
+    require(files['stderr'] == b'' and exact(owner['driver']['exit_code'], 0), 'driver conflict')
+    require(exact(owner['operation'], final['operation']), 'operation binding')
+    require(exact(observed, dict(receiver=plan['receiver'], subject=plan['subject'],
+            candidate=plan['candidate'], operation=owner['operation'], wrapper_exit=0,
+            interruption_reported=False, conflict_reported=False,
+            files={k: digest(files[k]) for k in INPUTS[:-1]})), 'missing or conflicting channel')
+    if plan['role'] == 'rotation':
+        expected = dict(status='CANONICAL_ROTATION_ROTATED', stage=None,
+                        journal=str(Path(plan['directory']) / 'journal.jsonl'))
+        require(result['measured_within_bounds'] is True and owner['operation']['cutoff_ms'] == 60000 and final['stage'] is None
+                and final['status'] == expected['status'] and exact(ack, expected),
+                'rotation acknowledgement or bounds')
+        value = final['claim_result']
+        require(value['status'] == 'ROTATED' and value['receipt_token'] == plan['receipt']
+                and value['pointer_token'] == plan['pointer']
+                and value['marker_oid'] == plan['marker'] and value['continuity_epoch'] == plan['epoch'], 'rotation readback')
+    else:
+        require(plan['role'] == 'health' and final['scope'] == 'health-only'
+                and final['status'] == 'HEALTH_ONLY_COMPLETED'
+                and final['observation_complete'] is True and final['full_route_exercised'] is False
+                and all(final[k] == 'NOT_EXERCISED' for k in
+                        ('native_lease', 'reservation', 'ready_publication', 'rotation'))
+                and exact(ack, {k: v for k, v in final.items() if k != 'wall_ns'}),
+                'health acknowledgement or scope')
+        retired, custody = final['retirement'], final['custody']
+        pipes = retired['pipes']
+        require(retired['disposition'] == 'WORKER_EXIT_OBSERVED'
+                and retired['launch_sealed'] is True and retired['pins_outstanding'] == []
+                and retired['reasons'] == [] and custody['first_interrupt'] is None
+                and custody['cleanup_errors'] == [] and type(pipes['host_pid']) is int
+                and pipes['host_pid'] == custody['host_pid']
+                and type(pipes['host_exit_code']) is int
+                and exact(pipes['host_exit_code'], plan['worker_exit'])
+                and exact(final['loop_failure'], plan['close_observation'])
+                and final['loop_failure'] in (None, {'reason': 'owned stdio interval closed',
+                                                      'type': 'ValueError'}),
+                'worker retirement conflict')
+        require(digest(claim.canonical(final['health_turn_witness'])) == plan['witness_sha256'],
+                'health witness changed')
+    return result['classification']
+
+
+def check_time(limit):
+    require(type(limit) is int and time.time_ns() < limit, 'expired or missing authority')
+
+
+def delivery_identity():
+    paths = [Path(__file__).resolve(), ROOT / 'scripts/native-owner-join.py',
+             ROOT / 'scripts/native-job-owner.py', ROOT / 'scripts/native-health-entry.py',
+             ROOT / 'scripts/native-rotation-entry.py', ROOT / 'scripts/native-owner-binding.py',
+             ROOT / 'docs/maintenance/native-receiving.md',
+             SCRIPTS / 'claim-run-rotation.py', SCRIPTS / 'canonical_custody.py',
+             SCRIPTS / 'claim-run.sh', SCRIPTS / 'rotate-canonical-state.py']
+    return {p.relative_to(ROOT).as_posix(): digest(claim.read_regular(p)) for p in paths}
+
+
+class Receiver:
+    """The named operator owns one controller decision ref; artifacts are immutable blobs."""
+
+    def __init__(self, directory, appointment, receiver):
+        self.directory = Path(directory).absolute()
+        self.appointment = appointment
+        self.plan = plan = load_pinned(self.directory / 'appointment.json', appointment)
+        require(plan['directory'] == str(self.directory) and receiver == plan['receiver']
+                and isinstance(receiver, str) and receiver.strip() and receiver != plan['issuer']
+                and plan['schema'] == 'implementaudit.receiving.v1', 'appointment mismatch')
+        self.context = claim.discover(plan['subject']['controller'])
+        self.repo = self.context['repo']
+        self.ref = claim.receiving_ref(self.context)
+        self.key = digest(claim.canonical([plan['run_id'], plan['operation_id']]))
+        self.prefix = 'refs/implementaudit/receiving-events/' + self.key + '/'
+        self.cancel = self.prefix + 'conflict'
+        require(re.fullmatch('[0-9a-f]{64}', appointment) and
+                all(isinstance(plan[k], str) and plan[k].strip() for k in
+                    ('run_id', 'operation_id', 'issuer', 'receiver')), 'invalid appointment')
+        require(plan['role'] in ('rotation', 'health'), 'unsupported role')
+        self.check_subject()
+
+    def check_subject(self):
+        require(exact(identity(self.context), self.plan['subject']), 'changed subject')
+        require(claim.read_ref(self.repo, self.context['controller_ref']) ==
+                self.context['controller_oid'], 'changed controller')
+        require(claim.git(ROOT, 'rev-parse', 'HEAD').decode().strip() == self.plan['candidate'],
+                'changed product')
+        require(self.plan['kit'] == delivery_identity(), 'kit changed')
+        claim.git(ROOT, 'ls-files', '--error-unmatch', '--', *self.plan['kit'])
+        require(not claim.git(ROOT, 'diff', '--no-ext-diff', '--name-only', 'HEAD', '--',
+                              *self.plan['kit']), 'uncommitted kit')
+        require(load_pinned(self.directory / 'appointment.json', self.appointment) == self.plan,
+                'appointment changed')
+
+    def current(self, oid):
+        require(claim.read_ref(self.repo, self.ref) == oid, 'superseded decision')
+        value = claim.decode_json(claim.read_blob(self.repo, oid))
+        require(value['appointment'] == self.appointment, 'foreign decision')
+        return value
+
+    def record(self, phase, prior, fields, guards, *, recheck=None):
+        context = self.context
+        body = dict(phase=phase, prior=prior, appointment=self.appointment,
+                    receiver=self.plan['receiver'], fields=fields)
+        oid = claim.write_blob(context, claim.canonical(body))
+        updates = {self.ref: (oid, prior), self.prefix + phase: (oid, None)}
+        # The decision head is already checked as the expected old value.
+        guards = dict(guards)
+        require(guards.pop(self.ref, prior) == prior, 'conflicting receiving head')
+        claim.update_refs(context, updates, guards, claim_recheck=recheck)
+        self.current(oid)
+        return oid
+
+    def enroll(self):
+        """Before relying on an operation, reserve its dependency even if receiving fails."""
+        check_time(self.plan['receive_until_ns'])
+        prior = self.plan['previous']
+        if prior is not None:
+            require(claim.read_ref(self.repo, self.ref) == prior, 'stale previous cut')
+            old = claim.decode_json(claim.read_blob(self.repo, prior))
+            require(old['phase'] == 'received' and self.plan['reconciliation'] == prior,
+                    'previous disposition required')
+            for ref in old['fields']['vetoes']:
+                require(claim.read_ref(self.repo, ref) is None, 'prior conflict')
+        vetoes = [] if prior is None else old['fields']['vetoes']
+        require(self.cancel not in vetoes, 'reconcile dependency lineage')
+        return self.record('pending', prior, dict(vetoes=vetoes + [self.cancel]),
+                           dict.fromkeys(vetoes + [self.cancel]))
+
+    def conflict(self, report):
+        """An independent, monotone stop. Never retry or roll back an attempted effect."""
+        require(isinstance(report, str) and report.strip(), 'conflict detail required')
+        oid = claim.write_blob(self.context, claim.canonical(dict(
+            appointment=self.appointment, conflict=report, receiver=self.plan['receiver'])))
+        # Never wait on the publisher's namespace gate to signal cancellation.
+        # A single create-only ref races its expected-absent Git verify directly.
+        claim.git(self.repo, 'update-ref', self.cancel, oid, '0' * 40)
+        require(claim.read_ref(self.repo, self.cancel) == oid, 'unconfirmed conflict')
+        return oid
+
+    def recheck(self, expected):
+        try:
+            require(self.evidence() == expected, 'changed delivery')
+        except BaseException as error:
+            try:
+                if claim.read_ref(self.repo, self.cancel) is None:
+                    self.conflict('supplemental evidence changed or unavailable')
+            except BaseException as failed:
+                raise Hold('STOP: conflict recording uncertain') from failed
+            raise Hold('superseded delivery') from error
+
+    def evidence(self):
+        files = {n: claim.read_regular(self.directory / n) for n in INPUTS}
+        disposition = corroborate(self.plan, files)
+        require(digest(files['observation.json']) == self.plan['observation_sha256'],
+                'unappointed evidence')
+        return dict(join=disposition, files={k: digest(v) for k, v in files.items()})
+
+    def guards(self):
+        self.check_subject()
+        plan = self.plan
+        refs = {self.cancel: None, 'HEAD': plan['subject']['head'],
+                self.context['controller_ref']: self.context['controller_oid'],
+                self.context['marker_ref']: plan['marker'],
+                self.context['invalidation_ref']: plan['invalidation']}
+        for name in ('receipt', 'pointer'):
+            token = plan[name]
+            if name == 'pointer' and token is None:
+                refs[self.context['pointer_ref']] = None
+                continue
+            ref, oid = token.split('@')
+            if name == 'pointer':
+                require(ref == self.context['pointer_ref'], 'foreign pointer')
+            else:
+                require(ref == claim.receipt_ref(self.context, plan['epoch']), 'foreign receipt')
+            require(claim.OID.fullmatch(oid), 'invalid authority oid')
+            refs[ref] = oid
+        if plan['role'] == 'rotation':
+            require(plan['pointer'] and plan['marker'], 'missing rotation endpoint')
+        if plan.get('recovery') is not None:
+            recovery = plan['recovery']
+            target = claim.next_epoch(plan['epoch'])
+            record, oid = claim.read_epoch(self.context, target)
+            intent, intent_oid = claim.read_publication(self.context, record, oid, absent=True)
+            observed = claim.authorities(self.context)
+            phase = claim._pending_progress_phase(record, observed, intent)
+            require(record['prepared']['predecessor']['receipt_oid'] == plan['receipt'].split('@')[1]
+                    and refs[self.context['pointer_ref']] == record['expected_pointer_oid']
+                    and recovery == dict(phase=phase, epoch_oid=oid, intent_oid=intent_oid),
+                    'unreconciled partial progress')
+            refs.update({self.context['pointer_ref']: observed['pointer'],
+                         self.context['invalidation_ref']: observed['invalidation'],
+                         claim.receipt_ref(self.context, target): None,
+                         claim.epoch_ref(self.context, target): oid,
+                         claim.publication_ref(self.context, target): intent_oid})
+        return refs
+
+    def reconcile(self):
+        # No release and no retry. Report partial state even without a FINAL.
+        head = claim.read_ref(self.repo, self.ref)
+        record = self.current(head)
+        vetoes = record['fields'].get('vetoes', [self.cancel])
+        names = list(vetoes) + [self.ref]
+        if record['phase'] in ('attempt', 'received'):
+            target = claim.next_epoch(self.plan['epoch'])
+            names.extend((claim.epoch_ref(self.context, target),
+                          claim.publication_ref(self.context, target),
+                          claim.receipt_ref(self.context, target),
+                          self.context['pointer_ref'], self.context['invalidation_ref']))
+        observed = claim.read_refs(self.repo, names)
+        require(observed[self.ref] == head, 'changed during reconciliation')
+        return dict(head=head, record=record, observed=observed, authority='READ_ONLY')
+
+    def receive(self, pending):
+        require(self.current(pending)['phase'] == 'pending', 'decision already issued')
+        check_time(self.plan['receive_until_ns'])
+        evidence = self.evidence()
+        refs = self.guards()
+        require(claim.read_refs(self.repo, refs) == refs, 'phase or conflict drift')
+        require(self.evidence() == evidence, 'unstable receiving')
+        vetoes = self.current(pending)['fields']['vetoes']
+        refs.update(dict.fromkeys(vetoes))
+        return self.record('affirmed', pending, dict(evidence=evidence, vetoes=vetoes), refs)
+
+    def dispatch(self, decision, permit):
+        """Consume an independent action permit once. No free-form command execution."""
+        approved = self.current(decision)
+        require(approved['phase'] == 'affirmed', 'read-only reconciliation required')
+        vetoes = dict.fromkeys(approved['fields']['vetoes'])
+        require(self.cancel in vetoes, 'missing operation fence')
+        path = self.directory / 'permit.json'
+        detail = load_pinned(path, permit)
+        kind = detail['action']
+        require((kind == 'retry') == (self.plan.get('recovery') is not None),
+                'pending and fresh authorization differ')
+        require(kind in (*PUBLICATIONS, 'promote', 'use-health')
+                and (kind != 'use-health' or self.plan['role'] == 'health')
+                and detail['issuer'] == self.plan['issuer']
+                and detail['appointment'] == self.appointment and detail['decision'] == decision
+                and type(detail['expires_ns']) is int, 'action not authorized')
+        def live():
+            load_pinned(self.directory / 'appointment.json', self.appointment)
+            check_time(self.plan['receive_until_ns'])
+            check_time(detail['expires_ns'])
+            load_pinned(path, permit)
+            self.recheck(approved['fields']['evidence'])
+            require(claim.read_ref(self.repo, self.cancel) is None, 'conflict reported')
+        refs = dict(self.guards(), **vetoes)
+        live()
+        if kind in PUBLICATIONS:
+            facts = self.directory / 'facts.json'
+            target = detail['target']
+            raw = claim.read_regular(facts)
+            require(raw.endswith(b'\n') and digest(raw) == detail['facts_sha256'], 'facts drift')
+            data = claim.decode_json(raw[:-1])
+            require(data['kind'] == 'UPDATE' and data['controller'] == self.plan['subject']['controller']
+                    and data['expected']['boundary'] == 'ordinary-progress'
+                    and data['expected']['target_epoch'] == target
+                    and data['expected']['predecessor_receipt'] == self.plan['receipt'],
+                    'action is not the authorized ordinary successor')
+            epoch = claim.epoch_ref(self.context, target)
+            require(target == claim.next_epoch(self.plan['epoch'])
+                    and refs.get(epoch) == detail['pending_epoch'], 'unbound epoch')
+            refs[epoch] = detail['pending_epoch']
+            require((kind == 'retry') == (refs[epoch] is not None), 'incorrect retry phase')
+            require(detail['reconciled_refs'] == digest(claim.git(self.repo, 'show-ref')),
+                    'fresh reconciliation required')
+        ticket = self.record('attempt', decision, dict(permit=permit, action=kind, vetoes=list(vetoes)), refs, recheck=live)
+        def guarded():
+            live()
+            require(claim.read_ref(self.repo, self.ref) == ticket, 'attempt superseded')
+            if kind in PUBLICATIONS:
+                require(digest(claim.read_regular(facts)) == detail['facts_sha256'], 'changed facts')
+            return {self.ref: ticket, **vetoes}
+        try:
+            guarded()
+            if kind in PUBLICATIONS:
+                context = dict(self.context, _receiving=guarded)
+                result = claim.publish_typed_pair_v1(context, facts, detail['manifest_sha256'])
+            else:
+                result = dict(action=kind, evidence=approved['fields']['evidence'], decision=decision,
+                              authority='OBSERVATION_ONLY', subject=self.plan['subject'])
+            final = self.record('received', ticket, dict(permit=permit, result=result, vetoes=list(vetoes)),
+                                {**(refs if kind not in PUBLICATIONS else {}), **guarded()}, recheck=live)
+            live()
+            require(claim.read_refs(self.repo, vetoes) == vetoes, 'superseded after dispatch')
+            return dict(record=final, result=result)
+        except (KeyboardInterrupt, SystemExit):
+            raise
+        except Exception as error:
+            raise Hold('attempted effect uncertain; reconcile before any further action') from error
+
+
+    def inspect(self, oid):
+        record = self.current(oid)
+        require(record['phase'] == 'received', 'no completed action')
+        result = record['fields']['result']
+        if 'evidence' in result:
+            self.recheck(result['evidence'])
+            check_time(self.plan['receive_until_ns'])
+            permit = load_pinned(self.directory / 'permit.json', record['fields']['permit'])
+            check_time(permit['expires_ns'])
+        guards = dict.fromkeys(record['fields']['vetoes'])
+        if 'evidence' in result:
+            guards.update(self.guards())
+        guards[self.ref] = oid
+        require(claim.read_refs(self.repo, guards) == guards, 'superseded; reconcile effects')
+        return record
+
+
+def main():
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('directory')
+    parser.add_argument('appointment')
+    parser.add_argument('receiver')
+    parser.add_argument('action', choices=['enroll', 'receive', 'conflict', 'dispatch', 'inspect', 'reconcile'])
+    parser.add_argument('operands', nargs='*')
+    args = parser.parse_args()
+    receiver = Receiver(args.directory, args.appointment, args.receiver)
+    print(json.dumps(getattr(receiver, args.action)(*args.operands)))
+
+
+if __name__ == '__main__':
+    main()

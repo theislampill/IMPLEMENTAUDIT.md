@@ -2203,3 +2203,34 @@ limitations remain historical evidence. The maintained operator procedure is
   V51 remains pinned to its own sources. See tests/dg18-transport-v50.py
   and tests/serial_archive_source_fixture.py. These controls cannot establish
   authentic operation, economic benefit or independent sufficiency.
+
+## DG18-OPERATION-RECEIVING
+
+The repository CLI/headless operation kit includes the [receiving procedure](docs/maintenance/native-receiving.md)
+and [dispatcher](scripts/native-receiving.py). The existing native-owner-join.py
+two-record decision is necessary but cannot observe the supplemental channels.
+The driver writes RESULT, the lifetime owner records FORCED and RETIRED, and
+the appointed receiver alone owns receiving decisions. The issuer separately
+authorizes each action. These identities are cooperative operating assignments.
+
+- Enroll an exact controller before relying on delivery. Its exclusive
+  refs/implementaudit/receiving/<controller> head advances by expected-old
+  transaction from pending to affirmed to attempt to received. Per-operation
+  event refs retain the decisions. Only received permits current evidence
+  inspection. It never grants a new action.
+- Absent, uncertain or conflicting evidence withholds progression. A conflict
+  creates a permanent veto ref. A later claim must not erase it. Preserve
+  ambiguous attempts for read-only reconciliation, including receiver loss.
+  No automatic compensation or retry. Technical retry guards alone do not
+  grant an effect. A reported conflict supersedes prior reliance. Entirely
+  unseen interruptions remain outside positive knowledge.
+- claim-run-rotation.py checks ordinary publication at admission and verifies
+  the receiving head and vetoes in its existing Git transactions. The default
+  direct path requires absence of enrollment. Exact completed readback remains
+  distinct. Publication can have irreversible earlier phases if the veto wins
+  later. Do not equate any one CAS failure with no prior effect.
+- The dedicated operation kit must travel with the exact supported source.
+  Plugin or skill installations alone do not provide this operational role.
+  V53's nine-member acquisition allocation and earlier profiles are separately
+  bound. See fixtures/canonical-state-rotation/receiving_test.py and
+  tests/dg18-transport-v50.py. These controls do not award acceptance.

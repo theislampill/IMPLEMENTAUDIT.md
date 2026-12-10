@@ -1,0 +1,358 @@
+"""Real claim repositories, Git CAS and receiver. Constructed delivery channels only."""
+import contextlib
+import importlib.util
+import json
+import os
+import subprocess
+from pathlib import Path
+import sys
+import tempfile
+import time
+import unittest
+from unittest.mock import patch
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import claim_transaction_test as fixtures
+CONTROLLER = fixtures.CONTROLLER
+import native_job_owner_test as records
+
+ROOT = HERE.parents[1]
+spec = importlib.util.spec_from_file_location("receiving", ROOT / "scripts/native-receiving.py")
+gate = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(gate)
+c = gate.claim
+
+
+def create(folder, context, role, token, op="constructed-v53"):
+    subject = gate.identity(context)
+    heads = c.authorities(context)
+    worker = dict(host_pid=3, host_exit_code=1)
+    h = role == "health"
+    owner = records.owner_record() if h else records.profiled_owner()
+    owner["operation"].update(operation_id=op)
+    owner.update(operation_id=op)
+    if not h:
+        owner["operation"].update(cutoff_ms=60000, deadline_monotonic_ns=60000000005)
+    owner["RETIRED"]["evidence"] = dict(spawn_closed_by="DRIVER_EXIT_ACCOUNTING_ZERO",
+        accounting=dict(active=0,total=1),pid_list=[],pid_list_error=None,unsignaled_handles=[],
+        handles_waited=1,unheld_members=0)
+    status = "HEALTH_ONLY_COMPLETED" if h else "CANONICAL_ROTATION_ROTATED"
+    final = records.result_fields(op=op, status=status, operation=owner["operation"], kind="FINAL")
+    witness = dict(used_tokens=31,model_context_window=200)
+    closed = dict(type="ValueError",reason="owned stdio interval closed")
+    pointer = None if not heads["pointer"] else context["pointer_ref"]+"@"+heads["pointer"]
+    plan = dict(schema="implementaudit.receiving.v1",directory=str(folder),run_id=owner["run_id"],
+                operation_id=op,candidate=c.git(ROOT,"rev-parse","HEAD").decode().strip(),
+                operation_sha256=gate.digest(c.canonical(owner["operation"])),
+                kit=gate.delivery_identity(),receiver="fixture-receiver",issuer="fixture-issuer",
+                subject=subject,role=role,receipt=token,marker=heads["marker"],pointer=pointer,
+                epoch=token.split("@")[0].split("/")[-1],invalidation=heads["invalidation"],
+                previous=None,receive_until_ns=time.time_ns()+300_000_000_000)
+    if h:
+        final.update(scope="health-only",health_turn_witness=witness,observation_complete=True,
+            full_route_exercised=False,native_lease="NOT_EXERCISED",reservation="NOT_EXERCISED",
+            rotation="NOT_EXERCISED",ready_publication="NOT_EXERCISED",loop_failure=closed,
+            retirement=dict(disposition="WORKER_EXIT_OBSERVED",launch_sealed=True,pins_outstanding=[],
+                            reasons=[],pipes=worker),
+            custody=dict(first_interrupt=None,cleanup_errors=[],host_pid=3))
+        plan.update(worker_exit=1,close_observation=closed,witness_sha256=gate.digest(c.canonical(witness)))
+        ack = final
+    else:
+        final.update(stage=None,claim_result=dict(status="ROTATED",receipt_token=token,
+                     pointer_token=pointer,marker_oid=heads["marker"],continuity_epoch=plan["epoch"]))
+        ack = dict(status=status,stage=None,journal=str(folder/"journal.jsonl"))
+    inputs = {"owner.json":records.canon(owner),"journal.jsonl":records.canon(final),
+              "stdout":records.canon(ack),"stderr":b""}
+    obs = dict(receiver=plan["receiver"],subject=subject,candidate=plan["candidate"],
+               operation=owner["operation"],wrapper_exit=0,interruption_reported=False,
+               conflict_reported=False,files={k:gate.digest(b) for k,b in inputs.items()})
+    inputs["observation.json"] = c.canonical(obs)
+    plan["observation_sha256"] = gate.digest(inputs["observation.json"])
+    inputs["appointment.json"] = c.canonical(plan)
+    for name,b in inputs.items():
+        with (folder/name).open("xb") as f:
+            f.write(b)
+    return gate.Receiver(folder,gate.digest(inputs["appointment.json"]),plan["receiver"])
+
+
+def permit(receiver, decision, action, **kwargs):
+    detail = dict(issuer=receiver.plan["issuer"],appointment=receiver.appointment,
+                  decision=decision,action=action,expires_ns=time.time_ns()+180_000_000_000,**kwargs)
+    raw = c.canonical(detail)
+    with (receiver.directory/"permit.json").open("xb") as f:
+        f.write(raw)
+    return gate.digest(raw)
+
+
+class Receiving(unittest.TestCase):
+    def setup_case(self, role):
+        subject = fixtures.RealHelperIntegration()
+        self.addCleanup(subject.doCleanups)
+        if os.name == 'nt':
+            # The fixture's two different console producers use LF and CRLF.
+            # Normalize only that comparison, never source or evidence bytes.
+            check = subject.assertEqual
+            def compare(first, second, *args):
+                if (isinstance(first, bytes) and first.startswith(b'refs/implementaudit/continuity-receipts/')
+                        and first.endswith(b'\n') and second == first[:-1] + b'\r\n'):
+                    second = first
+                check(first, second, *args)
+            subject.assertEqual = compare
+        subject.setUp()
+        token = (subject.rotate()["receipt_token"] if role == "rotation" else subject.fixture.receipt)
+        self.context = c.discover(CONTROLLER)
+        self.folder = Path(self.enterContext(tempfile.TemporaryDirectory())).resolve()
+        self.receiver = create(self.folder,self.context,role,token)
+        self.pending = self.receiver.enroll()
+
+    def ref(self, name):
+        return c.read_ref(self.context["repo"],self.receiver.prefix+name)
+
+    def check_role(self, role):
+        self.setup_case(role)
+        r = self.receiver
+        rejected = []
+        def refused(name, fn):
+            with self.assertRaises((gate.Hold, OSError, c.RotationError, gate.join.Invalid)):
+                fn()
+            self.assertIsNone(self.ref("received"))
+            self.assertIsNone(self.ref("attempt"))
+            rejected.append(name)
+        refused("no-decision",lambda:r.dispatch(self.pending,"0"*64))
+        refused("wrong actor",lambda:gate.Receiver(self.folder,r.appointment,"different"))
+        for name in gate.INPUTS:
+            p=self.folder/name
+            b=p.read_bytes()
+            p.unlink()
+            try:
+                refused("missing "+name,lambda:r.receive(self.pending))
+            finally:
+                p.write_bytes(b)
+        def alter(name,value,reason):
+            p=self.folder/name
+            b=p.read_bytes()
+            p.write_bytes(value)
+            try:
+                refused(reason,lambda:r.receive(self.pending))
+            finally:
+                p.write_bytes(b)
+        alter("stderr",b"conflict","stderr")
+        alter("stdout",b"{}","ack")
+        for k,v in [("interruption_reported",True),("interruption_reported",None),
+                    ("conflict_reported",True),("wrapper_exit",1),("subject",{}),("operation",{})]:
+            obj=json.loads((self.folder/"observation.json").read_bytes())
+            obj[k]=v
+            alter("observation.json",c.canonical(obj),str((k,v)))
+        obj=json.loads((self.folder/"owner.json").read_bytes())
+        obj["driver"]["exit_code"]=1
+        alter("owner.json",records.canon(obj),"driver")
+        approved=r.receive(self.pending)
+        action="use-health" if role=="health" else "promote"
+        key=permit(r,approved,action)
+        refused("stale-decision",lambda:r.dispatch(self.pending,key))
+        out=r.dispatch(approved,key)
+        self.assertEqual(out["record"],self.ref("received"))
+        self.assertEqual(r.inspect(out["record"])["fields"]["result"]["action"],action)
+        with self.assertRaises(gate.Hold):
+            r.dispatch(approved,key)
+        r.conflict("reported after dispatch")
+        with self.assertRaises(gate.Hold):
+            r.inspect(out["record"])
+        self.assertEqual(out["record"],self.ref("received"))
+        print(json.dumps(dict(role=role,held=rejected,release=out["record"],late="superseded")),flush=True)
+
+    def test_supersession_survives_restored_bytes(self):
+        self.setup_case("health")
+        r=self.receiver
+        decision=r.receive(self.pending)
+        key=permit(r,decision,"use-health")
+        path=self.folder/"observation.json"
+        original=path.read_bytes()
+        path.write_bytes(c.canonical(dict(json.loads(original),interruption_reported=True)))
+        with self.assertRaises(gate.Hold):
+            r.dispatch(decision,key)
+        self.assertTrue(self.ref("conflict"))
+        self.assertTrue(r.reconcile()["observed"][r.cancel])
+        path.write_bytes(original)
+        with self.assertRaises(gate.Hold):
+            r.dispatch(decision,key)
+        self.assertIsNone(self.ref("attempt"))
+        self.assertIsNone(self.ref("received"))
+
+    def test_health(self):
+        self.check_role("health")
+
+    def test_rotation(self):
+        self.check_role("rotation")
+
+
+
+class Publication(unittest.TestCase):
+    def setUp(self):
+        import typed_publication_test as typed
+        self.folder = Path(self.enterContext(tempfile.TemporaryDirectory())).resolve()
+        self.enterContext(patch.object(typed, "HERE", self.folder))
+        self.addCleanup(typed.tearDownModule)
+        s = typed.TypedRepo(self)
+        self.addCleanup(s.close)
+        self.enterContext(contextlib.chdir(s.repo))
+        self.subject = s
+        history = {"STATE":[typed.history_record("fixture-1","Historical observation. "*6400)],"ROADMAP":[]}
+        initial = s.initial_facts(history=history)
+        initial["groups"]["ROADMAP"]["planning"]["action_selection"]["selected"] = [
+            initial["groups"]["STATE"]["continuation"]["next_action"]]
+        s.publish_initial(initial)
+        self.ctx = context = c.discover(typed.CONTROLLER)
+        result = c.run_canonical_rotation_v1(context, s.run/"owner-map.json",
+                 c.projection_helper().calibration_contract_v1(),successor_output_profile="pooled-pair-v1")
+        self.assertEqual(result["status"],"ROTATED")
+        pred = c.resolve_predecessor(context)
+        expected = {k:pred[k] for k in ("head","tree","controller_oid","run_root_identity","claim_id","invalidation_oid")}
+        expected.update(target_epoch="G0003",boundary="ordinary-progress",predecessor_receipt=result["receipt_token"])
+        edit = dict(op="replace",pointer="/STATE/payload/continuation/value/next_action",
+                    expected_sha256=gate.digest(c.canonical(pred["exact_next_action"])),
+                    value="Review the outstanding test observation.")
+        mirror = dict(edit,pointer="/ROADMAP/payload/planning/value/action_selection/selected/0")
+        facts = dict(schema="implementaudit.typed-pair-facts.v1",controller=typed.CONTROLLER,
+                     kind="UPDATE",expected=expected,changes=[edit,mirror],work_graph="UNCHANGED",evidence="UNCHANGED")
+        self.path=self.folder/"facts.json"
+        self.path.write_bytes(typed.raw_facts(facts))
+        preview=self.folder/"preview"
+        preview.mkdir()
+        self.manifest=c.prepare_typed_pair_v1(context,self.path,preview)["manifest_sha256"]
+        self.epoch=c.epoch_ref(context,"G0003")
+        self.receipt=c.receipt_ref(context,"G0003")
+        self.predecessor=result["receipt_token"]
+        self.next_action=edit["value"]
+
+    def ready(self, role="rotation"):
+        r=create(self.folder,self.ctx,role,self.predecessor)
+        self.r=r
+        self.pending=r.enroll()
+        self.assertIsNone(self.ref(self.epoch))
+        self.decision=r.receive(self.pending)
+        self.key=permit(r,self.decision,"publish",facts_sha256=gate.digest(self.path.read_bytes()),
+                        target="G0003",pending_epoch=None,manifest_sha256=self.manifest,
+                        reconciled_refs=gate.digest(c.git(r.repo,"show-ref")))
+
+    def ref(self,name):
+        return c.read_ref(self.ctx["repo"],name)
+
+    def dispatch(self):
+        return self.r.dispatch(self.decision,self.key)
+
+    def test_receiver_loss_after_attempt(self):
+        self.ready()
+        original=self.r.record
+        def stop(phase,*args,**kwargs):
+            result=original(phase,*args,**kwargs)
+            if phase=="attempt":
+                raise SystemExit(73)
+            return result
+        with patch.object(self.r,"record",stop),self.assertRaises(SystemExit):
+            self.dispatch()
+        self.assertIsNotNone(self.ref(self.r.prefix+"attempt"))
+        self.assertEqual(self.r.reconcile()["record"]["phase"],"attempt")
+        self.assertIsNone(self.ref(self.epoch))
+        with self.assertRaises(gate.Hold):
+            self.dispatch()
+        self.assertIsNone(self.ref(self.epoch))
+
+    def test_fresh_recovery_requires_reconciliation(self):
+        class Interrupted(BaseException):
+            pass
+        original=c.update_refs
+        def stop(ctx,updates,*args,**kw):
+            value=original(ctx,updates,*args,**kw)
+            if self.epoch in updates:
+                raise Interrupted()
+            return value
+        with patch.object(c,"update_refs",stop),self.assertRaises(Interrupted):
+            c.publish_typed_pair_v1(self.ctx,self.path,self.manifest)
+        oid=self.ref(self.epoch)
+        self.assertTrue(oid)
+        self.assertIsNone(self.ref(self.receipt))
+        r=create(self.folder,self.ctx,"health",self.predecessor)
+        plan=dict(r.plan,recovery=dict(phase="ALLOCATED",epoch_oid=oid,intent_oid=None))
+        raw=c.canonical(plan)
+        (self.folder/"appointment.json").write_bytes(raw)
+        r=gate.Receiver(self.folder,gate.digest(raw),plan["receiver"])
+        decision=r.receive(r.enroll())
+        with self.assertRaises(c.TypedPublicationRefusal):
+            c.publish_typed_pair_v1(self.ctx,self.path,self.manifest)
+        self.assertIsNone(self.ref(self.receipt))
+        key=permit(r,decision,"retry",facts_sha256=gate.digest(self.path.read_bytes()),
+                   target="G0003",pending_epoch=oid,manifest_sha256=self.manifest,
+                   reconciled_refs=gate.digest(c.git(r.repo,"show-ref")))
+        result=r.dispatch(decision,key)
+        self.assertEqual(self.ref(self.epoch),oid)
+        self.assertEqual(result["result"]["receipt_token"],c.require_current_generation_join_v1(self.ctx)["receipt_token"])
+
+    def test_success(self):
+        self.ready()
+        with self.assertRaises(c.TypedPublicationRefusal):
+            c.publish_typed_pair_v1(self.ctx,self.path,self.manifest)
+        self.assertIsNone(self.ref(self.epoch))
+        result=self.dispatch()
+        joined=c.require_current_generation_join_v1(self.ctx)
+        self.assertEqual(joined["receipt_token"],result["result"]["receipt_token"])
+        self.assertEqual(joined["pointer"]["exact_next_action"],self.next_action)
+        self.assertEqual(result["record"],self.ref(self.r.prefix+"received"))
+        print("real ordinary receipt and exact action verified",flush=True)
+
+    def test_cancel_at_git(self):
+        self.ready()
+        original=c.git_process
+        observed=[]
+        def race(repo,*args,**kw):
+            if args[:2]==("update-ref","--stdin") and (b"update "+self.epoch.encode()+b"\0") in kw["input_bytes"] and not observed:
+                observed.append(self.r.conflict("delivered after local check, before Git commit"))
+            return original(repo,*args,**kw)
+        with patch.object(c,"git_process",race),self.assertRaises(gate.Hold):
+            self.dispatch()
+        self.assertEqual(len(observed),1)
+        self.assertIsNone(self.ref(self.epoch))
+        self.assertIsNone(self.ref(self.receipt))
+        self.assertIsNone(self.ref(self.r.prefix+"received"))
+        self.assertIsNotNone(self.ref(self.r.prefix+"attempt"))
+        self.assertEqual(self.r.reconcile()["record"]["phase"],"attempt")
+
+    def test_conflict_after_effect(self):
+        self.ready("health")
+        original=c.update_refs
+        observed=[]
+        def race(ctx,updates,*args,**kw):
+            result=original(ctx,updates,*args,**kw)
+            if self.receipt in updates:
+                observed.append(self.r.conflict("received after terminal receipt CAS"))
+            return result
+        with patch.object(c,"update_refs",race),self.assertRaises(gate.Hold):
+            self.dispatch()
+        self.assertEqual(len(observed),1)
+        self.assertIsNotNone(self.ref(self.receipt))
+        self.assertEqual(self.r.reconcile()["observed"][self.receipt],self.ref(self.receipt))
+        self.assertIsNone(self.ref(self.r.prefix+"received"))
+        before=c.git(self.ctx["repo"],"show-ref")
+        self.assertEqual(c.require_current_generation_join_v1(self.ctx)["pointer"]["exact_next_action"],self.next_action)
+        with self.assertRaises(gate.Hold):
+            self.dispatch()
+        self.assertEqual(before,c.git(self.ctx["repo"],"show-ref"))
+
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1:
+        unittest.main(verbosity=2)
+    # Each case owns its original process lifetime and unmodified peak bound.
+    # Do not accumulate unrelated fixtures or reset a running operation.
+    tests = [suite.__name__ + "." + method for suite in (Receiving, Publication)
+             for method in unittest.defaultTestLoader.getTestCaseNames(suite)]
+    failures = []
+    for name in tests:
+        rc = subprocess.run([sys.executable, "-X", "utf8", "-B",
+                             str(Path(__file__).resolve()), name], timeout=600).returncode
+        if rc:
+            failures.append(name)
+    print(json.dumps(dict(attempted=tests, failures=failures)))
+    raise SystemExit(bool(failures))

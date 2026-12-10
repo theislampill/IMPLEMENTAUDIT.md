@@ -86,7 +86,7 @@ class OrdinaryProgress(unittest.TestCase):
             ctx = dict(controller="test", repo=repo)
             ref = "refs/implementaudit/dg18-maintenance-denials/test"
             guards = claim._progress_maintenance(ctx)
-            self.assertEqual(guards, {ref: None})
+            self.assertEqual(guards, {ref: None, "refs/implementaudit/receiving/test": None})
             oid = git("hash-object", "-w", "--stdin", data=b"constructed preemption")
             git("update-ref", ref, oid)
             target = "refs/implementaudit/continuity-invalidations/test"

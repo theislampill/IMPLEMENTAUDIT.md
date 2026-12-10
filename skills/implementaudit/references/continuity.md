@@ -77,6 +77,11 @@ pending intent and no intervening event, present the original facts and digest
 to finish. A newer event requires reconciliation. Verify the returned receipt
 and require current continuity before continuing. A migrated pair uses the distinct route below.
 
+For work dependent on a native Job, require the matching repository
+operation kit and its native-receiving.py dispatch before effect. Missing
+or disputed delivery blocks progression. Never use matching facts, a JOIN
+or a lease as permission to retry. Unrelated work needs no kit.
+
 For a current migrated pair, use the same prepare and publish commands
 with UPDATE and `expected.boundary` set to `ordinary-progress`. Bind the
 exact predecessor receipt, controller, claim, run, candidate, tree, current
