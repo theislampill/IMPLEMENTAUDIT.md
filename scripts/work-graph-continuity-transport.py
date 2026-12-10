@@ -715,6 +715,7 @@ SOURCE_PROFILES_V1['dg18-realhost-0175-final-integration-v1'] = (('claim-run.sh'
 SOURCE_PROFILES_V1['dg18-final-admission-final-integration-v1'] = (('claim-run.sh', 31252, '32800a014a1f0e7cb6cedca9be98fa9b75c7126e9b1cfa1fd2cd4e323854aedd', 420), ('validate-run-root.sh', 128888, 'fffefcbdea963b5f7d057748247344085b8cef23d8e200322c9eb7dd9cdb049f', 420), ('claim-run-rotation.py', 405537, 'f67699a5ad58d4fe1bfe94b4a9fa4ed91551b12b5bf504c83bb96343cfb85b41', 420), ('rotate-canonical-state.py', 198016, '3708e860033834f643b7e719536af43d43726da4621272a56e065a2f9c8f09c0', 493), ('canonical_hot_projection.py', 144711, '5e9835369f9f5ea45557654771c85bdd220616cae0ee0caf1f2db84f775e5a16', 493), ('canonical_custody.py', 43865, '31df67211e0f0239093fc82473cfffe0cf43dae19971ab7c0171795aa01838e6', 493), ('canonical_rotation_inputs.py', 66829, '949aa1de721fb6e151aa490692682a903a22385761716c47155729a07ae29be5', 420), ('read-canonical-pair.py', 33954, '4cd0a53d4a86789514046f12a528f9b6159bfe9afde8a3ff2f5c76eafca8143b', 493))
 SOURCE_PROFILES_V1['dg18-ordinary-progress-final-integration-v1'] = (('claim-run.sh', 31524, 'ec0815ae344b4c7b636304b2a570c0e667605db1ab92d99d7e198f0411957d78', 420), ('validate-run-root.sh', 129117, '0a4d924300577efdb172fe4589b1057d8ffd8094d5c1dea43ce6d259679ede1c', 420), ('claim-run-rotation.py', 421479, '6895aa23e8407b9950e1e605d3404ae7794d42815091ce1ede458044370ad400', 420), ('rotate-canonical-state.py', 210978, 'a1f2341b84175206c7c53c42041da6d35186f1367f04f1f92352eccaf60e3472', 493), ('canonical_hot_projection.py', 152832, '2d8a6835e56d83a32f1c866a9418cf5c0b4f6b1594cee8632a3962afc185618f', 493), ('canonical_custody.py', 43865, '31df67211e0f0239093fc82473cfffe0cf43dae19971ab7c0171795aa01838e6', 493), ('canonical_rotation_inputs.py', 66829, '949aa1de721fb6e151aa490692682a903a22385761716c47155729a07ae29be5', 420), ('read-canonical-pair.py', 31958, 'e3ad048dfb6b128800edc62ba9cd8c41fa9d5fe1bd8d917f9fb82c6fc9f8be70', 493))
 SOURCE_PROFILES_V1['dg18-typed-continuity-v1'] = (('claim-run.sh', 31615, '53805e3858931051f2ae68b7af1b81059eb5a8ad7eb006efa837734e773eaaed', 420), ('validate-run-root.sh', 129117, '0a4d924300577efdb172fe4589b1057d8ffd8094d5c1dea43ce6d259679ede1c', 420), ('claim-run-rotation.py', 421479, '6895aa23e8407b9950e1e605d3404ae7794d42815091ce1ede458044370ad400', 420), ('rotate-canonical-state.py', 210978, 'a1f2341b84175206c7c53c42041da6d35186f1367f04f1f92352eccaf60e3472', 493), ('canonical_hot_projection.py', 152832, '2d8a6835e56d83a32f1c866a9418cf5c0b4f6b1594cee8632a3962afc185618f', 493), ('canonical_custody.py', 43865, '31df67211e0f0239093fc82473cfffe0cf43dae19971ab7c0171795aa01838e6', 493), ('canonical_rotation_inputs.py', 66829, '949aa1de721fb6e151aa490692682a903a22385761716c47155729a07ae29be5', 420), ('canonical_typed_pair.py', 71508, '1f76dd75deace01d6ab94821961b0e668edf4a2203c067d64814f4c37d91a92f', 420), ('read-canonical-pair.py', 31958, 'e3ad048dfb6b128800edc62ba9cd8c41fa9d5fe1bd8d917f9fb82c6fc9f8be70', 493))
+SOURCE_PROFILES_V1['dg18-selected-action-v1'] = (('claim-run.sh', 31615, '8618d823492b656c2341a0e4fe0e02c9b9666470b4434686836dcac9775424ea', 420), ('validate-run-root.sh', 129117, '0a4d924300577efdb172fe4589b1057d8ffd8094d5c1dea43ce6d259679ede1c', 420), ('claim-run-rotation.py', 420237, '706bee8a3ea02e6e50d785d5ae5c604038486fd8cc8c3eb2f6750dc0de8f8e3e', 420), ('rotate-canonical-state.py', 210978, 'cc2e7c73856537b6fc937af14f33ad3cb64d873b3f7d3ca59d69bcbb02aa56fb', 493), ('canonical_hot_projection.py', 153550, '0eb66a7fed96bfa8c7b313ed03f1f6ffef5f9337e178d2cf6e28fab647d318d1', 493), ('canonical_custody.py', 43865, '31df67211e0f0239093fc82473cfffe0cf43dae19971ab7c0171795aa01838e6', 493), ('canonical_rotation_inputs.py', 66829, '949aa1de721fb6e151aa490692682a903a22385761716c47155729a07ae29be5', 420), ('canonical_typed_pair.py', 71508, '1f76dd75deace01d6ab94821961b0e668edf4a2203c067d64814f4c37d91a92f', 420), ('read-canonical-pair.py', 31958, '5af86013c884168016f8c5eba0a7c93a684109ef5a8685c61fac69517d1abdff', 493))
 
 ORIGINAL14_SOURCE_PROFILES_V1 = tuple(rows for rows in SOURCE_PROFILES_V1.values() if rows[0][3] is None)
 ORIGINAL14_SOURCE_PROFILE_V1 = SOURCE_PROFILES_V1["r0039-original14-windows"]
@@ -856,24 +857,28 @@ _WINDOWS_DG18_REALHOST_0175_PAIR_V1 = ('4b5a36bb92bfd3159c25b27876ca2765cf83ffd1
 _WINDOWS_DG18_FINAL_ADMISSION_PAIR_V1 = ('32800a014a1f0e7cb6cedca9be98fa9b75c7126e9b1cfa1fd2cd4e323854aedd', 'fffefcbdea963b5f7d057748247344085b8cef23d8e200322c9eb7dd9cdb049f')
 _WINDOWS_DG18_ORDINARY_PROGRESS_PAIR_V1 = ('ec0815ae344b4c7b636304b2a570c0e667605db1ab92d99d7e198f0411957d78', '0a4d924300577efdb172fe4589b1057d8ffd8094d5c1dea43ce6d259679ede1c')
 
-_TYPED_CONTINUITY_V50 = SOURCE_PROFILES_V1["dg18-typed-continuity-v1"]
-_TYPED_CONTINUITY_BYTES_V50 = 1160181
+_TYPED_BUDGETS = (
+    (SOURCE_PROFILES_V1["dg18-typed-continuity-v1"], 1160181),
+    (SOURCE_PROFILES_V1["dg18-selected-action-v1"], 1159657),
+)
 
 
-def _typed_profile_v50(profile):
-    return profile == _TYPED_CONTINUITY_V50 or (os.name == "nt" and
-        profile == tuple((*row[:3], None) for row in _TYPED_CONTINUITY_V50))
+def _typed_budget(profile):
+    for exact, allocation in _TYPED_BUDGETS:
+        if profile == exact or (os.name == "nt" and profile == tuple((*row[:3], None) for row in exact)):
+            return allocation
+    return None
 
 
 def source_budget_v1(profiles):
-    """Only the exact, unambiguous nine-member V50 tuple has a new allocation."""
-    if len(profiles) == 1 and _typed_profile_v50(profiles[0]):
-        return _TYPED_CONTINUITY_BYTES_V50
+    """Each distinct typed profile gets only its own exact measured allocation."""
+    if len(profiles) == 1:
+        return _typed_budget(profiles[0]) or 1024 * 1024
     return 1024 * 1024
 
 
 def _windows_core_profile_v1(profile):
-    if _typed_profile_v50(profile):
+    if _typed_budget(profile):
         return True
     return len(profile)==8 and tuple(row[2] for row in profile[:2]) in (
         _WINDOWS_CORE8_PAIR_V1, _WINDOWS_DG18_CORE8_PAIR_V1,
@@ -1386,7 +1391,7 @@ def call_canonical_native_snapshot_v1(owner, *, repository, run_root, sources, r
     Returned data remains provisional until the enclosing compiler closes use.
     """
     profile=_source_profile(sources)
-    if not _typed_profile_v50(profile) and (len(profile)!=8 or profile[-1][0]!='read-canonical-pair.py' or
+    if not _typed_budget(profile) and (len(profile)!=8 or profile[-1][0]!='read-canonical-pair.py' or
             tuple(row[0] for row in profile)!=('claim-run.sh','validate-run-root.sh',
               'claim-run-rotation.py','rotate-canonical-state.py','canonical_hot_projection.py',
               'canonical_custody.py','canonical_rotation_inputs.py','read-canonical-pair.py')):
@@ -1449,7 +1454,7 @@ for row in request['members']:
 @contextlib.contextmanager
 def _windows_held_source_context_v1(owner,sources,*,closed=False):
     profile=_source_profile(sources)
-    if os.name!='nt' or (len(profile)!=8 and not _typed_profile_v50(profile)):
+    if os.name!='nt' or (len(profile)!=8 and not _typed_budget(profile)):
         _refuse('UNSUPPORTED_HOST','NTFS canonical source hold requires eight selected Windows sources')
     raw_by_name={Path(path).name:raw for path,raw in sources}
     source_dir=_path(sources[0][0]).parent

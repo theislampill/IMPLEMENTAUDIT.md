@@ -2162,3 +2162,24 @@ limitations remain historical evidence. The maintained operator procedure is
   Acquisition supplies no controller or native operation authority.
 - See scripts/work-graph-continuity-transport.py source_budget_v1,
   tests/dg18-transport-v50.py and tests/work-graph-continuity-cases.py.
+
+## DG18-V51-SELECTED-ACTION-PROGRESS
+
+- A migrated v3 next action may also be listed in the selected plan. The
+  ordinary author can explicitly replace that matching selected item by
+  index in the same UPDATE as the continuation action. Both edits require
+  the expected old leaf digest. An unrelated item, mismatched replacement,
+  duplicate, stale digest, or selected/omitted collision refuses. A legacy
+  request without this edit still leaves the plan untouched. Authors must
+  reconcile outstanding obligations and the actual work graph separately.
+- In canonical_hot_projection.py, migrated_progress_payload checks both
+  leaves before rendering. Existing progress-review and publication guards
+  in claim-run-rotation.py own the transition. Scoped Git reads bracket
+  review and publication without holding a ref value across a CAS. Reconcile
+  any uncertain allocation, publication or close before dependent work.
+  Retained facts do not authorize another effect.
+- The exact dg18-selected-action-v1 profile adds its own measured nine-member
+  budget of 1,159,657 bytes. V50 retains its own allocation and physical
+  compiler. See tests/dg18-transport-v50.py and the SelectedActionReceiving
+  tests, plus fixtures/canonical-state-rotation/ordinary_progress_test.py.
+  No live, economic or acceptance qualification follows from registration.

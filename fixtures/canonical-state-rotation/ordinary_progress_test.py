@@ -249,6 +249,30 @@ class MigratedProgress(unittest.TestCase):
     def derive(self, facts):
         return T.migrated_progress_payload(self.source, facts, self.chp)
 
+    def test_selected_action_requires_explicit_matching_pair(self):
+        plan = self.source["payload"]["ROADMAP"]["planning"]["value"]["action_selection"]
+        plan["selected"].append(self.old)
+        path = "/ROADMAP/payload/planning/value/action_selection/selected/"
+        mirror = dict(self.edit, pointer=path + "1")
+        changed = self.derive(dict(self.facts, changes=[mirror, self.edit]))
+        selection = changed["ROADMAP"]["planning"]["value"]["action_selection"]
+        self.assertEqual(selection, dict(plan, selected=[plan["selected"][0], self.edit["value"]]))
+        self.assertEqual(plan["selected"][1], self.old)
+        self.assertEqual(self.derive(self.facts)["ROADMAP"], self.source["payload"]["ROADMAP"])
+        def replace(value):
+            return [dict(self.edit, value=value), dict(mirror, value=value)]
+        unrelated = dict(mirror, pointer=path + "0",
+                         expected_sha256=T.sha256(self.chp._v2_canonical(plan["selected"][0])))
+        for changes in ([mirror], [self.edit, unrelated], [self.edit, mirror, mirror],
+                        [self.edit, dict(mirror, value="Different action")],
+                        [self.edit, dict(mirror, expected_sha256="f" * 64)],
+                        [self.edit, dict(mirror, pointer=path + "01")],
+                        [self.edit, dict(mirror, pointer=path + "2")],
+                        [self.edit, dict(mirror, pointer=path.replace("selected", "omitted") + "0")],
+                        replace(plan["omitted"][0]), replace(plan["selected"][0])):
+            with self.subTest(changes=changes), self.assertRaises(T.TypedPairRefusal):
+                self.derive(dict(self.facts, changes=changes))
+
     def test_edit_rebinds_mirror_without_mutating_archive(self):
         result = self.derive(self.facts)
         state = result["STATE"]

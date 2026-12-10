@@ -74,10 +74,12 @@ def main():
         c5._final_admission_fixture["prime"](c5.CHECKOUT)
         c5._ordinary_progress_fixture["prime"](c5.CHECKOUT)
         c5._typed_continuity_fixture["prime"](c5.CHECKOUT)
+        c5._selected_action_fixture["prime"](c5.CHECKOUT)
         composite._realhost_0175_fixture["prime"](composite.ROOT)
         composite._final_admission_fixture["prime"](composite.ROOT)
         composite._ordinary_progress_fixture["prime"](composite.ROOT)
         composite._typed_continuity_fixture["prime"](composite.ROOT)
+        composite._selected_action_fixture["prime"](composite.ROOT)
         c5._managed_named_fixture["prime"](c5.CHECKOUT)
         composite._managed_named_fixture["prime"](composite.ROOT)
         suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(c5.ComplementaryCurrentReceiving))
@@ -87,6 +89,7 @@ def main():
         suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(c5.FinalAdmissionReceiving))
         suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(c5.OrdinaryProgressReceiving))
         suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(c5.TypedContinuityReceiving))
+        suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(c5.SelectedActionReceiving))
         composite_names += [
             'test_complementary_current_tuple_closes_actual_sources_and_preserves_the_union',
             'test_native_compatibility_tuple_closes_actual_sources_and_preserves_all_predecessors',
@@ -94,6 +97,7 @@ def main():
             'test_final_admission_source_closure',
             'test_ordinary_progress_source_closure',
             'test_typed_continuity_source_closure',
+            'test_selected_action_source_closure',
             'test_realhost_0175_tuple_closes_actual_sources_and_preserves_all_predecessors',
             'test_retained_native_dependency_and_new_core_profiles_are_distinct',
             'test_engineered_profiles_select_current_bytes_and_preserve_every_historical_domain',

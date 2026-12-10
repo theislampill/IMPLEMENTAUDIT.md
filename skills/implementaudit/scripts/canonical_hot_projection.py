@@ -1929,29 +1929,42 @@ def migrated_progress_payload(preimage, facts):
           and (expected["head"], expected["tree"]) == (identity["candidate"], identity["tree"]),
           "PROGRESS_PREDECESSOR_DRIFT")
     payload = _v2_clone(source)
+    old = source["STATE"]["continuation"]["value"]
+    new = payload["STATE"]["continuation"]["value"]
+    selected = payload["ROADMAP"]["planning"]["value"]["action_selection"]["selected"]
+    mirror = None
     seen = set()
     for change in facts["changes"]:
         path, value = change["pointer"], change["value"]
         match = _v2_re.fullmatch(
             r"/(?:STATE/payload/continuation/value/(next_action|last_check|status|phase)"
-            r"|ROADMAP/payload/(obligations|deferrals)/value/(0|[1-9][0-9]*)/(status|description))", path)
+            r"|ROADMAP/payload/(obligations|deferrals)/value/(0|[1-9][0-9]*)/(status|description)"
+            r"|ROADMAP/payload/planning/value/action_selection/selected/(0|[1-9][0-9]*))", path)
         _v2_require(match and change["op"] == "replace" and path not in seen, "PROGRESS_SCOPE")
         _v2_require(type(value) is str and not _v2_re.search(r"[|\t\r\n\x00\ud800-\udfff]|current\s+epoch\s*:", value, _v2_re.I),
                     "NATIVE_LINE_FORBIDDEN")
         seen.add(path)
-        key, group, index, field = match.groups()
-        if group:
+        key, group, index, field, slot = match.groups()
+        if slot is not None:
+            # Only an explicitly reviewed mirror can follow the changed action.
+            _v2_require(old["next_action"] in selected and str(selected.index(old["next_action"])) == slot,
+                        "CAS_LEAF_MISMATCH")
+            parent, key = selected, int(slot)
+            mirror = value
+        elif group:
             rows = payload["ROADMAP"][group]["value"]
             _v2_require(len(index) <= len(str(len(rows))) and int(index) < len(rows), "CAS_LEAF_MISMATCH")
             parent, key = rows[int(index)], field
+            _v2_require(key in parent, "CAS_LEAF_MISMATCH")
         else:
-            parent = payload["STATE"]["continuation"]["value"]
-        _v2_require(key in parent and _v2_sha(_v2_canonical(parent[key])) == change["expected_sha256"],
+            parent = new
+            _v2_require(key in parent, "CAS_LEAF_MISMATCH")
+        _v2_require(_v2_sha(_v2_canonical(parent[key])) == change["expected_sha256"],
                     "CAS_LEAF_MISMATCH")
         parent[key] = value
     _v2_require(payload != source, "PROGRESS_UNCHANGED")
-    old = source["STATE"]["continuation"]["value"]
-    new = payload["STATE"]["continuation"]["value"]
+    if mirror is not None:
+        _v2_require(mirror == new["next_action"] != old["next_action"], "PROGRESS_SCOPE")
     if "native_guards" in payload["STATE"]:
         lines = payload["STATE"]["native_guards"]["value"]["lines"]
         for key, label in (("next_action", "Next action"), ("status", "Status"),

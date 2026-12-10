@@ -149,7 +149,7 @@ POINTER_KEYS = {"schema", "controller", "claim_id", "run_root_identity",
                 "protected_manifest_sha256", "archive_manifest_sha256", "exact_next_action"}
 MAX_BYTES = 64 * 1024 * 1024
 _PROJECTION_MODULE_BYTES = 210978
-_PROJECTION_MODULE_SHA256 = 'a1f2341b84175206c7c53c42041da6d35186f1367f04f1f92352eccaf60e3472'
+_PROJECTION_MODULE_SHA256 = 'cc2e7c73856537b6fc937af14f33ad3cb64d873b3f7d3ca59d69bcbb02aa56fb'
 _TYPED_PAIR_MODULE_BYTES = 71508
 _TYPED_PAIR_MODULE_SHA256 = '1f76dd75deace01d6ab94821961b0e668edf4a2203c067d64814f4c37d91a92f'
 
@@ -2078,9 +2078,7 @@ class _CurrentGenerationReadV1:
         if self._joined is not None and self._identity_v1() != self._seal:
             raise RotationError('provisional current generation observation was mutated')
         held = {item.path: digest.hex() for item, digest in self._retained.items}
-        required = set(retained_owner_paths(self._context)) | {
-            self._generation / name for name in ('STATE.md', 'ROADMAP.md', 'protected-state.json',
-                                                'archive-manifest.json', 'generation-manifest.json')}
+        required = set(retained_generation_paths(self._context, self._generation))
         if (not required.issubset(held)
                 or held.get(Path(__file__).absolute()) != _CLAIM_LOAD_IDENTITY_V1[2]
                 or held.get(Path(__file__).absolute().with_name('canonical_custody.py'))
@@ -2199,8 +2197,7 @@ def current_generation_observation_v1(context):
         raise RotationError('current generation observation has no original14 pointer')
     pointer = validate_pointer(context, decode_json(read_blob(context['repo'], observed['pointer'])))
     generation = context['run_root'] / 'state-generations' / pointer['projection_generation_id']
-    paths = [*retained_owner_paths(context), *(generation / name for name in
-        ('STATE.md', 'ROADMAP.md', 'protected-state.json', 'archive-manifest.json', 'generation-manifest.json'))]
+    paths = retained_generation_paths(context, generation)
     with RetainedInputs(paths) as retained:
         view = _CurrentGenerationReadV1(_CURRENT_GENERATION_ISSUER_V1, context, retained, generation)
         token = _CURRENT_GENERATION_READ_V1.set(view)
@@ -4691,10 +4688,17 @@ def verify_custody(context):
         raise CustodyError("controller custody changed during the operation")
 
 
+_GENERATION_FILES = ('STATE.md', 'ROADMAP.md', 'protected-state.json', 'archive-manifest.json', 'generation-manifest.json')
+
+
 def retained_owner_paths(context):
     return [context["run_root"] / ".claimed", *(Path(__file__).absolute().with_name(name) for name in
             ("claim-run.sh", "claim-run-rotation.py", "rotate-canonical-state.py", "canonical_hot_projection.py",
              "canonical_custody.py"))]
+
+
+def retained_generation_paths(context, generation):
+    return retained_owner_paths(context) + [generation / name for name in _GENERATION_FILES]
 
 
 def predecessor_guards(context, predecessor):
@@ -5212,8 +5216,7 @@ def resume_native_generation_v1(context, boundary, epoch, pointer_token, invalid
                (epoch_ref(context, epoch), publication_ref(context, epoch), receipt_ref(context, epoch))):
             raise RotationError("NATIVE_RESUME_ALLOCATION_EXISTS: retained partial publication requires inspection")
         generation_dir = context["run_root"] / "state-generations" / predecessor["projection_generation_id"]
-        paths = [*retained_owner_paths(context), *(generation_dir / name for name in
-                 ("STATE.md", "ROADMAP.md", "protected-state.json", "archive-manifest.json", "generation-manifest.json"))]
+        paths = retained_generation_paths(context, generation_dir)
         with RetainedInputs(paths) as observation:
             prepared = projection_helper().prepare_native_resume_draft(context["repo"], context["run_root"],
                         context["controller"], next_epoch(predecessor["projection_generation_id"]), predecessor,
@@ -5274,8 +5277,7 @@ def run_c02_correction_v1(context, correction_record_oid):
                (epoch_ref(context, epoch), publication_ref(context, epoch), receipt_ref(context, epoch))):
             raise RotationError('C02_TRANSITION_ALLOCATION_EXISTS: retained partial publication requires inspection')
         generation = context['run_root'] / 'state-generations' / predecessor['projection_generation_id']
-        paths = [*retained_owner_paths(context), *(generation / name for name in
-                 ('STATE.md', 'ROADMAP.md', 'protected-state.json', 'archive-manifest.json', 'generation-manifest.json'))]
+        paths = retained_generation_paths(context, generation)
         with RetainedInputs(paths) as observation:
             observation = _c02_compose_live_inputs_v1(context, observation)
             helper = projection_helper()
@@ -5408,17 +5410,21 @@ def read_component(context, component, expected_pointer=None, *, model_view=Fals
     return joined[component.lower() + "_bytes"]
 
 
-@_scoped_git
-def resolve_generation(context):
-    joined = require_current_generation_join_v1(context)
+def _generation_outputs(context, joined):
     generation = context["run_root"] / "state-generations" / joined["pointer"]["projection_generation_id"]
-    return {"schema": "implementaudit.canonical-generation-resolution.v1", "controller": context["controller"],
-            "claim_id": context["claim_id"], "run_root_identity": context["run_root_identity"],
-            "pointer_token": context["pointer_ref"] + "@" + joined["pointer_oid"],
-            "receipt_token": joined["receipt_token"], "marker_oid": joined["marker_oid"],
+    return {"receipt_token": joined["receipt_token"], "marker_oid": joined["marker_oid"],
             "state_path": str(joined["state_path"]), "roadmap_path": str(joined["roadmap_path"]),
             "protected_manifest_path": str(generation / "protected-state.json"),
             "archive_manifest_path": str(generation / "archive-manifest.json"), "pointer": joined["pointer"]}
+
+
+@_scoped_git
+def resolve_generation(context):
+    joined = require_current_generation_join_v1(context)
+    return {"schema": "implementaudit.canonical-generation-resolution.v1", "controller": context["controller"],
+            "claim_id": context["claim_id"], "run_root_identity": context["run_root_identity"],
+            "pointer_token": context["pointer_ref"] + "@" + joined["pointer_oid"],
+            **_generation_outputs(context, joined)}
 
 
 @_scoped_git
@@ -5471,9 +5477,7 @@ def resolve_retained_predecessor_v1(context, receipt_token, expected_current):
         def hold_generation(generation):
             if generation not in held_generations:
                 directory = context['run_root'] / 'state-generations' / generation
-                generation_custody.enter_context(RetainedInputs([directory / name for name in
-                    ('STATE.md', 'ROADMAP.md', 'protected-state.json', 'archive-manifest.json',
-                     'generation-manifest.json')]))
+                generation_custody.enter_context(RetainedInputs([directory / name for name in _GENERATION_FILES]))
                 held_generations.add(generation)
 
         # A failed first-migration receipt may predate the permanent marker.
@@ -5590,7 +5594,6 @@ def resolve_retained_predecessor_v1(context, receipt_token, expected_current):
 def resolve_resume_generation(context):
     source = native_resume_source(context)
     joined, observed = source["joined"], source["observed"]
-    generation = context["run_root"] / "state-generations" / joined["pointer"]["projection_generation_id"]
     return {"schema": "implementaudit.native-resume-source.v1", "status": "PRE_RESUME_EVIDENCE",
             "controller": context["controller"], "claim_id": context["claim_id"],
             "run_root_identity": context["run_root_identity"],
@@ -5599,10 +5602,7 @@ def resolve_resume_generation(context):
             "boundary": source["invalidation"]["boundary"],
             "next_continuity_epoch": next_epoch(joined["pointer"]["continuity_epoch"]),
             "next_projection_generation_id": next_epoch(joined["pointer"]["projection_generation_id"]),
-            "receipt_token": joined["receipt_token"], "marker_oid": joined["marker_oid"],
-            "state_path": str(joined["state_path"]), "roadmap_path": str(joined["roadmap_path"]),
-            "protected_manifest_path": str(generation / "protected-state.json"),
-            "archive_manifest_path": str(generation / "archive-manifest.json"), "pointer": joined["pointer"]}
+            **_generation_outputs(context, joined)}
 
 
 @_scoped_git
@@ -6608,6 +6608,7 @@ def _progress_slots(context, target):
                                     receipt_ref(context, target), _typed_publication_ref(context, target))}
 
 
+@_scoped_git
 def _progress_review(context, facts, raw, identity):
     pred = resolve_predecessor(context)
     target = facts['expected']['target_epoch']
@@ -6635,6 +6636,12 @@ def _allocate_progress(context, prepared, review, observation):
                                     tr['boundary'], tr['invalidation_oid'], observation, review=review)
 
 
+def _typed_result(target, digest, **fields):
+    return dict(fields, schema='implementaudit.typed-pair-publication-result.v1',
+                target_epoch=target, manifest_sha256=digest, authority_ceiling='NO_CURRENTNESS_AUTHORITY')
+
+
+@_scoped_git
 def _publish_progress(context, facts, raw, expected, stack):
     target = facts['expected']['target_epoch']
     if read_ref(context['repo'], receipt_ref(context, target)) is not None:
@@ -6644,9 +6651,8 @@ def _publish_progress(context, facts, raw, expected, stack):
         if (joined['pointer']['continuity_epoch'] != target or not review
                 or review['manifest_sha256'] != expected or read_blob(context['repo'], review['facts_oid']) != raw):
             raise TypedPublicationRefusal('EPOCH_ALREADY_RECEIPTED', target)
-        return dict(status='EXACT_RETRY_NO_EFFECT', target_epoch=target, receipt_token=joined['receipt_token'],
-                    manifest_sha256=expected, authority_ceiling='NO_CURRENTNESS_AUTHORITY',
-                    schema='implementaudit.typed-pair-publication-result.v1', warnings=[])
+        return _typed_result(target, expected, status='EXACT_RETRY_NO_EFFECT',
+                             receipt_token=joined['receipt_token'], warnings=[])
     _dg18_unheld_effect_v1(context)
     admission = stack.enter_context(_typed_compiler_admission(context))
     typed, compiler, identity = typed_pair_helper(context, admission)
@@ -6669,7 +6675,7 @@ def _publish_progress(context, facts, raw, expected, stack):
     _, loaded = _typed_closure(identity, helper)
     paths = _typed_owner_sources(dict(loaded_sources=loaded, sources=manifest['sources']))
     folder = context['run_root'] / 'state-generations' / pred['projection_generation_id']
-    for name in ('STATE.md', 'ROADMAP.md', 'protected-state.json', 'archive-manifest.json', 'generation-manifest.json'):
+    for name in _GENERATION_FILES:
         path = folder / name
         paths[path] = hashlib.sha256(read_regular(path)).hexdigest()
     observation = stack.enter_context(_typed_retained(context, {}, paths))
@@ -6690,9 +6696,7 @@ def _publish_progress(context, facts, raw, expected, stack):
         review = dict(manifest=manifest, manifest_sha256=expected, facts_oid=write_blob(context, raw))
         record, oid = _allocate_progress(context, prepared, review, observation)
         result = complete_epoch(context, record, oid, observation=observation)
-    result.update(schema='implementaudit.typed-pair-publication-result.v1', target_epoch=target,
-                  manifest_sha256=expected, authority_ceiling='NO_CURRENTNESS_AUTHORITY', warnings=[])
-    return result
+    return _typed_result(target, expected, **dict(result, warnings=[]))
 
 
 def _typed_progress_guards(context, guards, updates, raw, expected, intent_oid):
@@ -6760,11 +6764,9 @@ def publish_typed_pair_v1(context, facts_path, expected_candidate):
                 _typed_retained(context, {}, _typed_owner_sources(
                     {'loaded_sources': loaded, 'sources': intent['sources']})).close()
                 _typed_clear_orphans(context)
-                return {'schema': 'implementaudit.typed-pair-publication-result.v1',
-                        'status': 'EXACT_RETRY_NO_EFFECT', 'target_epoch': target,
-                        'receipt_token': receipt_ref(context, target) + '@' + landed,
-                        'intent_token': _typed_publication_ref(context, target) + '@' + intent_oid,
-                        'manifest_sha256': expected_candidate, 'authority_ceiling': 'NO_CURRENTNESS_AUTHORITY'}
+                return _typed_result(target, expected_candidate, status='EXACT_RETRY_NO_EFFECT',
+                        receipt_token=receipt_ref(context, target) + '@' + landed,
+                        intent_token=_typed_publication_ref(context, target) + '@' + intent_oid)
             if facts['kind'] == 'INITIAL' and intent is None:
                 raise TypedPublicationRefusal('RECEIPT_EXISTS', receipt_ref(context, target))
             raise TypedPublicationRefusal('EPOCH_ALREADY_RECEIPTED', target)
@@ -6879,10 +6881,9 @@ def publish_typed_pair_v1(context, facts_path, expected_candidate):
         # T5: exact readback and structural validation of the published native view.
         _typed_readback(context, candidate)
         _typed_validate_native_view(context, candidate['native_views'], _typed_files(context))
-        return {'schema': 'implementaudit.typed-pair-publication-result.v1', 'status': 'PUBLISHED',
-                'target_epoch': target, 'receipt_token': receipt_ref(context, target) + '@' + receipt_oid,
-                'intent_token': intent_ref + '@' + intent_oid, 'manifest_sha256': candidate['manifest_sha256'],
-                'warnings': candidate['warnings'], 'authority_ceiling': 'NO_CURRENTNESS_AUTHORITY'}
+        return _typed_result(target, candidate['manifest_sha256'], status='PUBLISHED',
+                receipt_token=receipt_ref(context, target) + '@' + receipt_oid,
+                intent_token=intent_ref + '@' + intent_oid, warnings=candidate['warnings'])
 
 
 def prepare_typed_pair_v1(context, facts_path, output):

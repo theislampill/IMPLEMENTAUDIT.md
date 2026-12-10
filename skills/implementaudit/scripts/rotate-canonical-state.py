@@ -60,8 +60,8 @@ _WINDOWS = _CUSTODY if os.name == "nt" else None
 
 # The controller's existing source identity transitively binds this new owner.
 # Rebind both reviewed files together; missing, aliased or changed bytes fail closed.
-_HOT_PROJECTION_MODULE_SHA256 = '2d8a6835e56d83a32f1c866a9418cf5c0b4f6b1594cee8632a3962afc185618f'
-_HOT_PROJECTION_MODULE_BYTES = 152832
+_HOT_PROJECTION_MODULE_SHA256 = '0eb66a7fed96bfa8c7b313ed03f1f6ffef5f9337e178d2cf6e28fab647d318d1'
+_HOT_PROJECTION_MODULE_BYTES = 153550
 def _load_hot_projection_module():
     import hashlib as _hashlib
     import os as _os

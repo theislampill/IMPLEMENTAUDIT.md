@@ -15,6 +15,7 @@ _realhost_0175_fixture = run_path(str(Path(__file__).with_name('realhost_0175_so
 _final_admission_fixture = run_path(str(Path(__file__).with_name('final_admission_source_fixture.py')))
 _ordinary_progress_fixture = run_path(str(Path(__file__).with_name('ordinary_progress_source_fixture.py')))
 _typed_continuity_fixture = run_path(str(Path(__file__).with_name('typed_continuity_source_fixture.py')))
+_selected_action_fixture = run_path(str(Path(__file__).with_name('selected_action_source_fixture.py')))
 
 CHECKOUT=Path(__file__).resolve().parents[1]
 ROOT=CHECKOUT
@@ -2495,6 +2496,10 @@ class OrdinaryProgressReceiving(unittest.TestCase):
 @unittest.skipUnless(os.name=='posix','C5 source custody needs POSIX descriptor/mode controls')
 class TypedContinuityReceiving(unittest.TestCase):
  def test_v50_held_selection_and_frozen_v49(self):
+  retained_temp=tempfile.TemporaryDirectory(prefix='c5-v50-retained-context-')
+  self.addCleanup(retained_temp.cleanup)
+  retained=_selected_action_fixture['materialize'](CHECKOUT,Path(retained_temp.name),'c5')
+  self.enterContext(mock.patch.dict(globals(),ROOT=retained))
   L=load(ROOT/LOADER,'typed_continuity_loader')
   S=load(ROOT/'scripts/qualify-work-graph-c5-setup.py','typed_continuity_setup')
   with tempfile.TemporaryDirectory() as td:
@@ -2519,11 +2524,39 @@ class TypedContinuityReceiving(unittest.TestCase):
    current.CHECK();frozen.CHECK()
 
 
+@unittest.skipUnless(os.name=='posix','C5 source custody needs POSIX descriptor/mode controls')
+class SelectedActionReceiving(unittest.TestCase):
+ def test_v51_held_selection_and_frozen_v50(self):
+  L=load(ROOT/LOADER,'selected_action_loader')
+  S=load(ROOT/'scripts/qualify-work-graph-c5-setup.py','selected_action_setup')
+  with tempfile.TemporaryDirectory() as td:
+   prior=_selected_action_fixture['materialize'](CHECKOUT,Path(td)/'prior','c5')
+   old=load(prior/LOADER,'selected_action_prior')
+   for key in vars(old):
+    if key.isupper() and key!='ROOT':
+     self.assertEqual(literal(getattr(L,key)),literal(getattr(old,key)),key)
+   revision=L.R5_DG18_SELECTED_ACTION_SOURCE_REVISION
+   previous=L.R5_DG18_TYPED_CONTINUITY_SOURCE_REVISION
+   selection=L._selection(L.R5_HOSTED_PROFILE,revision)
+   held=L._selection(L.R5_HOSTED_PROFILE,previous)
+   self.assertEqual(set(selection[0])-set(held[0]),{selection[1],selection[3]})
+   self.assertEqual(set(held[0])-set(selection[0]),{held[1],held[3]})
+   self.assertEqual({k for k in selection[0].keys() & held[0].keys() if selection[0][k]!=held[0][k]},{COMPILER})
+   with self.assertRaises(ValueError):L._selection('foreign',revision)
+   current=S.hosted_current_owner(ROOT)
+   frozen=L._Engine(L.R5_HOSTED_PROFILE,source_revision=previous).load()
+   self.assertEqual(current.Q.LOADED_COMPILER,(ROOT/COMPILER).read_bytes())
+   self.assertEqual(frozen.Q.LOADED_COMPILER,(prior/COMPILER).read_bytes())
+   self.assertNotEqual(current.Q.LOADED_COMPILER,frozen.Q.LOADED_COMPILER)
+   current.CHECK();frozen.CHECK()
+
+
 if __name__=='__main__':
  _realhost_0175_fixture['prime'](CHECKOUT)
  _final_admission_fixture['prime'](CHECKOUT)
  _ordinary_progress_fixture['prime'](CHECKOUT)
  _typed_continuity_fixture['prime'](CHECKOUT)
+ _selected_action_fixture['prime'](CHECKOUT)
  _managed_named_fixture['prime'](CHECKOUT)
  _compatibility_fixture['prime'](CHECKOUT)
  fixture=load(ROOT/'tests/c5-selected-source-fixture.py','pre_f_selected_fixture')
