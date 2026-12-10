@@ -53,8 +53,8 @@ _WINDOWS = _CUSTODY if os.name == "nt" else None
 
 sys.dont_write_bytecode = True
 OWNER = Path(__file__).resolve().with_name("claim-run.sh")
-_HOT_PROJECTION_MODULE_BYTES = 144711
-_HOT_PROJECTION_MODULE_SHA256 = '5e9835369f9f5ea45557654771c85bdd220616cae0ee0caf1f2db84f775e5a16'
+_HOT_PROJECTION_MODULE_BYTES = 152832
+_HOT_PROJECTION_MODULE_SHA256 = '2d8a6835e56d83a32f1c866a9418cf5c0b4f6b1594cee8632a3962afc185618f'
 
 
 class ReaderError(ValueError):
@@ -358,24 +358,11 @@ def guard_profiles(pair, *, pre_pointer=False):
             pair['STATE.md'], pair['ROADMAP.md'], projection.PROTECTED_EXPANSION_LIMIT)
     except ValueError as exc:
         raise ReaderError(str(exc)) from exc
-    profiles = {}
-    for role in ("STATE", "ROADMAP"):
-        body = bodies[role]
-        group = payload[role].get("native_guards")
-        require(group is not None, "CANONICAL_NATIVE_GUARD_PROFILE_UNSUPPORTED: paired native source profile is required")
-        require(type(group) is dict and set(group) == {"owner", "value"} and group["owner"] == role + ".md",
-                "native guard owner mismatch")
-        profile = group["value"]
-        require(type(profile) is dict and set(profile) == {"schema_version", "lines"}
-                and profile["schema_version"] == "implementaudit.native-guard-profile.v1",
-                "unsupported native guard profile")
-        rows = profile["lines"]
-        require(type(rows) is list and bool(rows) and all(type(line) is str and not any(c in line for c in "\r\n\0") for line in rows),
-                "native guard lines must preserve exact LF-free source lines")
-        require(not any(re.match(r"^\s*Current epoch\s*:", line, re.I) for line in rows),
-                "native guard profile cannot substitute the live epoch")
-        profiles[role] = rows
-    require(bodies["STATE"]["pair_id"] == bodies["ROADMAP"]["pair_id"], "native guard pair identity mismatch")
+    # The pinned whole-pair parser checks both owner/schema tuples, nonempty
+    # LF-free lines, epoch substitution, status vocabulary and exact mirrors.
+    require("native_guards" in payload["STATE"],
+            "CANONICAL_NATIVE_GUARD_PROFILE_UNSUPPORTED: paired native source profile is required")
+    profiles = {role: payload[role]["native_guards"]["value"]["lines"] for role in ("STATE", "ROADMAP")}
     grouped_pair(bodies, pre_pointer)
     state = payload["STATE"]
     continuation = state["continuation"]["value"]
@@ -400,11 +387,10 @@ def guard_profiles(pair, *, pre_pointer=False):
         for name, value in fields:
             require(bound[name] == ["| " + name + " | " + value + " |"],
                     "Current phase " + name + " differs from the protected continuation")
-    for field, value in fields:
-        found = [line for line in profiles["STATE"] if re.match(r"^\|\s*" + field + r"\s*\|", line, re.I)]
-        require(found == ["| " + field + " | " + value + " |"], "native " + field + " must equal the exact protected continuation")
-    require(continuation["status"] in {"open", "READY_TO_DISPATCH", "IN_PHASE", "PAUSED", "BLOCKED", "INTERRUPTED", "DONE"},
-            "native status cannot be normalized from a different vocabulary")
+        # Phase is the only additional mirror required for the pre-pointer view.
+        phase = [line for line in profiles["STATE"] if re.match(r"^\|\s*Phase\s*\|", line, re.I)]
+        require(phase == ["| Phase | " + continuation["phase"] + " |"],
+                "native Phase must equal the exact protected continuation")
     return bodies, profiles
 
 
@@ -424,19 +410,9 @@ def native_guard_views(run, pair, resolution):
     for key in ("continuity_epoch", "projection_generation_id", "invalidation_oid", "predecessor_receipt_ref_oid"):
         require(effective[key] == pointer[key], "native guard effective " + key + " differs from the native pointer")
     require(continuation["next_action"] == pointer["exact_next_action"], "native next action differs from the native pointer")
-    rotation = (effective.get("schema_version") == "implementaudit.canonical-state-transition.v2"
-                and effective.get("transition_kind") in {"rotation", "recovery"}
-                and effective["boundary"] == "canonical-state-rotation")
-    resume = (effective.get("schema_version") == "implementaudit.native-resume-transition.v1"
-              and effective.get("transition_kind") == "native-resume"
-              and effective["boundary"] in {"host-reported-compaction", "new-session", "handoff-resume", "manual-resume", "inferred-context-gap"}
-              and all(effective.get(key) is None for key in ("failed_transition_epoch", "failed_projection_generation_id", "failed_transition_receipt_ref_oid")))
-    correction = (effective.get("schema_version") == "implementaudit.c02-correction-transition.v1"
-                  and effective.get("transition_kind") == "c02-correction"
-                  and effective["boundary"] == "erroneous-invalidation-correction"
-                  and all(key in effective and effective[key] is None for key in
-                          ("failed_transition_epoch", "failed_projection_generation_id", "failed_transition_receipt_ref_oid")))
-    require((rotation or resume or correction) and effective["reconciled"] is True,
+    # _v2_wire_pair binds both transitions and runs _v2_transition on each.
+    # A pre-pointer continuity record alone never supplies a live envelope.
+    require(bodies["STATE"]["transition"] is not None and effective["reconciled"] is True,
             "native guard live envelope is not an admitted owner-bound transition")
     for rows in profiles.values():
         require(not any(re.match(r"^\s*\|\s*" + re.escape(effective["continuity_epoch"]) + r"\s*\|", line) for line in rows),

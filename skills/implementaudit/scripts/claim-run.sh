@@ -265,7 +265,9 @@ controller_io() {
     [ "$ioid" = none ] && return 0
     IFS=$'\t' read -r is ic io irg ib ie <<< "$(git cat-file blob "$ioid")"
     [ "$is:$ic:$io:$irg" = "implementaudit.continuity-invalidation.v1:$c:$oid:$rg" ] &&
-      case "$ib" in host-reported-compaction|new-session|handoff-resume|manual-resume|inferred-context-gap) true;; *) false;; esac &&
+      case "$ib" in host-reported-compaction|new-session|handoff-resume|manual-resume|inferred-context-gap) true;;
+        ordinary-progress) [[ "$ie" =~ ^progress-[0-9a-f]{64}$ ]];;
+        *) false;; esac &&
       [ -n "$ie" ]
   }
   case "$a" in
@@ -314,6 +316,10 @@ controller_io() {
           IFS=$'\t' read -r s rc owner rg2 h2 t2 sh2 rh2 io2 b2 e2 next2 <<< "$record"
           [ "$s:$rc:$owner:$rg2:$h2:$t2:$sh2:$rh2:$io2" = "implementaudit.continuity-receipt.v2:$c:$oid:$rg:$h:$t:$sh:$rh:$ioid" ] || return
           [ "$io2" = none ] || [ "$ib" = "$b2" ] || return
+          if [ "$b2" = ordinary-progress ]; then
+            [ "$io2" != none ] && [[ "$e2" =~ ^G[0-9A-F]{4}$ ]] &&
+              rotation_io progress-check "$c" "$token" || return 1
+          fi
           state_next="$(awk -F'|' -v e="$e2" -v b="$b2" -v h="$h" -v t="$t" 'function q(x){gsub(/^[ \t`]+|[ \t`]+$/, "", x);return x} /^Current epoch:/{ce=$0} q($2)=="Next action"{n=q($3)} q($2)==e&&q($3)==b&&q($6)=="yes"&&index($5,h)&&index($5,t){ok=1} END{if(ce=="Current epoch: "e&&ok&&n!=""&&n!="-"&&tolower(n)!="none"&&tolower(n)!="pending")print n;else exit 1}' "$state")" || return
           [ "$state_next" = "$next2" ] || return ;;
         *) return 1;;
@@ -348,8 +354,8 @@ import types
 
 argument_path = sys.argv[1]
 path = Path(os.path.abspath(argument_path))
-expected_bytes = 405537
-expected_sha256 = "f67699a5ad58d4fe1bfe94b4a9fa4ed91551b12b5bf504c83bb96343cfb85b41"
+expected_bytes = 421479
+expected_sha256 = "6895aa23e8407b9950e1e605d3404ae7794d42815091ce1ede458044370ad400"
 nodes = []
 descriptor = None
 def identity(info):

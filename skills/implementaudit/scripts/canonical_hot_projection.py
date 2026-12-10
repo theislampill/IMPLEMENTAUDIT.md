@@ -542,7 +542,15 @@ def _v2_continuity(value: object, controller: str) -> None:
     _v2_digest(value["invalidation_oid"], "predecessor invalidation", oid=True, nullable=number == 1)
     previous = _v2_receipt_token(value["predecessor_receipt_ref_oid"], controller, nullable=number == 1)
     _v2_require(previous is None or _v2_epoch(previous) < number, "predecessor receipt does not precede source epoch")
-    _v2_enum(value["boundary"], _V2_BOUNDARIES, "source continuity boundary")
+    if value["boundary"] == "ordinary-progress":
+        # A receipted edit is not a native event or an admissible pending boundary.
+        _v2_require(previous is not None and _v2_epoch(previous) + 1 == number
+                    and (value["expected_receipt_schema"] == "implementaudit.continuity-receipt.v2"
+                         or number >= 3)  # G0001 is initial; G0002 is the earliest migration.
+                    and value["projection_generation_id"] == value["continuity_epoch"],
+                    "ordinary progress requires an immediate typed predecessor")
+    else:
+        _v2_enum(value["boundary"], _V2_BOUNDARIES, "source continuity boundary")
     _v2_require(value["reconciled"] is True, "source reconciliation must be an explicit true fact")
     _v2_enum(value["expected_receipt_schema"], {"implementaudit.continuity-receipt.v2", "implementaudit.continuity-receipt.v3"}, "receipt schema")
     _v2_require(value["expected_receipt_ref"] == _v2_receipt_ref(controller, value["continuity_epoch"]), "receipt ref scope mismatch")
@@ -551,7 +559,12 @@ def _v2_continuity(value: object, controller: str) -> None:
 def _v2_transition(value: object, current: Mapping[str, object], controller: str,
                     receipt_oid: str | None = None) -> None:
     _v2_object(value, _V2_TRANSITION_KEYS, "successor transition")
-    if value["transition_kind"] == "c02-correction":
+    if value["transition_kind"] == "ordinary-progress":
+        _v2_require(value["schema_version"] == "implementaudit.ordinary-progress-transition.v1"
+                    and value["boundary"] == "ordinary-progress"
+                    and current["expected_receipt_schema"] == "implementaudit.continuity-receipt.v3",
+                    "ordinary progress requires a migrated predecessor and distinct provenance")
+    elif value["transition_kind"] == "c02-correction":
         _v2_require(value["schema_version"] == _V2_C02_SCHEMA
                     and value["boundary"] == "erroneous-invalidation-correction"
                     and current["expected_receipt_schema"] == "implementaudit.continuity-receipt.v3",
@@ -1831,6 +1844,8 @@ def _v2_derive(preimage, transition, archive_pointers, max_state_bytes, max_road
     current = preimage["current_continuity"]
     if transition is not None:
         _v2_transition(transition, current, controller, preimage["current_receipt_ref_oid"])
+        _v2_require(transition["transition_kind"] != "ordinary-progress",
+                    "ordinary progress must be derived from its retained typed edits")
     preparation = _v2_next(current["projection_generation_id"])
     supplied = _v2_list(archive_pointers, "new archive pointer population")
     expected = {(row["source_role"], row["source_pointer"]): row for row in preimage["archive_population"]}
@@ -1863,9 +1878,116 @@ def _v2_derive(preimage, transition, archive_pointers, max_state_bytes, max_road
                     "grouped pair cannot be re-expanded into v2 pointers")
         archives, body_schema = existing + new_pointers, _V2_BODY_SCHEMA
     bodies = _v2_clone(preimage["bodies"])
-    effective = transition if transition is not None else current
     for body in bodies.values():
         body["schema_version"] = body_schema
+    return _emit_pair(preimage, bodies, transition, archives, preimage["payload"], max_state_bytes, max_roadmap_bytes)
+
+
+def _progress_fields(value, names, label):
+    _v2_require(type(value) is dict, "FACTS_SCHEMA")
+    return _v2_object(value, set(names), label)
+
+
+def migrated_event(facts):
+    """Canonical fact binding for replay by the immutable generation reader."""
+    _progress_fields(facts, ("schema", "controller", "kind", "expected", "changes", "work_graph", "evidence"), "progress")
+    e = _progress_fields(facts["expected"], ("claim_id", "controller_oid", "head", "tree", "run_root_identity",
+                                  "predecessor_receipt", "invalidation_oid", "target_epoch", "boundary"), "expected")
+    _v2_require(type(e["controller_oid"]) is str and _v2_re.fullmatch("[0-9a-f]{40}", e["controller_oid"])
+          and type(facts["changes"]) is list, "PROGRESS_SCOPE")
+    for change in facts["changes"]:
+        _progress_fields(change, ("op", "pointer", "expected_sha256", "value"), "progress change")
+        _v2_require(type(change["pointer"]) is str and change["pointer"].startswith("/"), "PROGRESS_SCOPE")
+    raw = _v2_canonical(facts)
+    _v2_require(len(raw) <= 1024 * 1024, "FACTS_TOO_LARGE")
+    return ("\t".join(("implementaudit.continuity-invalidation.v1", facts["controller"],
+                      e["controller_oid"], e["claim_id"], "ordinary-progress", "managed-" + _v2_sha(raw))) + "\n").encode()
+
+
+def migrated_progress_payload(preimage, facts):
+    """Apply explicit leaf edits to a verified v3 source without changing its custody.
+
+    The claim owner checks controller_oid and live refs. No grant, native
+    observation, graph transition or artifact replacement is derived here.
+    """
+    current = preimage["current_continuity"]
+    source = preimage["payload"]
+    identity = source["STATE"]["identity"]["value"]
+    expected = facts["expected"]
+    _v2_require(facts["schema"] == "implementaudit.typed-pair-facts.v1" and facts["kind"] == "UPDATE"
+          and facts["controller"] == identity["controller_id"]
+          and current["expected_receipt_schema"] == "implementaudit.continuity-receipt.v3"
+          and expected["boundary"] == "ordinary-progress" and facts["changes"]
+          and facts["work_graph"] == facts["evidence"] == "UNCHANGED"
+          and "native_episode" not in facts and "native_line_edits" not in facts,
+          "PROGRESS_SCOPE")
+    _v2_require(expected["predecessor_receipt"] == preimage["current_receipt_ref_oid"]
+          and expected["invalidation_oid"] == current["invalidation_oid"]
+          and expected["target_epoch"] == _v2_next(current["continuity_epoch"])
+          and expected["claim_id"] == identity["claim_id"]
+          and expected["run_root_identity"] == identity["run_root_identity"]
+          and (expected["head"], expected["tree"]) == (identity["candidate"], identity["tree"]),
+          "PROGRESS_PREDECESSOR_DRIFT")
+    payload = _v2_clone(source)
+    seen = set()
+    for change in facts["changes"]:
+        path, value = change["pointer"], change["value"]
+        match = _v2_re.fullmatch(
+            r"/(?:STATE/payload/continuation/value/(next_action|last_check|status|phase)"
+            r"|ROADMAP/payload/(obligations|deferrals)/value/(0|[1-9][0-9]*)/(status|description))", path)
+        _v2_require(match and change["op"] == "replace" and path not in seen, "PROGRESS_SCOPE")
+        _v2_require(type(value) is str and not _v2_re.search(r"[|\t\r\n\x00\ud800-\udfff]|current\s+epoch\s*:", value, _v2_re.I),
+                    "NATIVE_LINE_FORBIDDEN")
+        seen.add(path)
+        key, group, index, field = match.groups()
+        if group:
+            rows = payload["ROADMAP"][group]["value"]
+            _v2_require(len(index) <= len(str(len(rows))) and int(index) < len(rows), "CAS_LEAF_MISMATCH")
+            parent, key = rows[int(index)], field
+        else:
+            parent = payload["STATE"]["continuation"]["value"]
+        _v2_require(key in parent and _v2_sha(_v2_canonical(parent[key])) == change["expected_sha256"],
+                    "CAS_LEAF_MISMATCH")
+        parent[key] = value
+    _v2_require(payload != source, "PROGRESS_UNCHANGED")
+    old = source["STATE"]["continuation"]["value"]
+    new = payload["STATE"]["continuation"]["value"]
+    if "native_guards" in payload["STATE"]:
+        lines = payload["STATE"]["native_guards"]["value"]["lines"]
+        for key, label in (("next_action", "Next action"), ("status", "Status"),
+                           ("phase", "Phase"), ("last_check", "Last check")):
+            if old[key] == new[key]:
+                continue
+            rows = [i for i, line in enumerate(lines) if _v2_re.match(r"^\|\s*" + label + r"\s*\|", line, _v2_re.I)]
+            if rows or key in ("next_action", "status"):
+                _v2_require(len(rows) == 1 and lines[rows[0]] == "| " + label + " | " + old[key] + " |",
+                            "MIRROR_ROW_NOT_UNIQUE")
+                lines[rows[0]] = "| " + label + " | " + new[key] + " |"
+    _v2_payload_schema(payload)
+    return payload
+
+
+def render_migrated_progress(preimage, draft, transition, facts, limit):
+    """Reconstruct an edited successor from the verified, unchanged archival draft."""
+    _v2_require(draft["transition"] is None and transition["transition_kind"] == "ordinary-progress"
+                and transition["invalidation_oid"] == _v2_blob(migrated_event(facts)), "PROGRESS_BINDING_MISMATCH")
+    _v2_verify(preimage, draft, limit)
+    current = preimage["current_continuity"]
+    _v2_transition(transition, current, facts["controller"], preimage["current_receipt_ref_oid"])
+    payload = migrated_progress_payload(preimage, facts)
+    _, bodies, _ = _v2_wire_pair(draft["state_bytes"], draft["roadmap_bytes"], limit)
+    encoded = encode_protected_rows_v1(payload) if _V4_KEY in bodies["STATE"] else payload
+    for role, body in bodies.items():
+        body["payload"] = encoded[role]
+    return _emit_pair(preimage, bodies, transition, draft["archive_pointers"], payload,
+                      **draft["limits"], edit_limit=limit)
+
+
+def _emit_pair(preimage, bodies, transition, archives, payload, max_state_bytes, max_roadmap_bytes, *, edit_limit=None):
+    current = preimage["current_continuity"]
+    controller = payload["STATE"]["identity"]["value"]["controller_id"]
+    effective = transition if transition is not None else current
+    for body in bodies.values():
         body["history"] = []
         body["archive_pointers"] = _v2_clone(archives)
         body["continuity"] = _v2_clone(current)
@@ -1873,19 +1995,30 @@ def _v2_derive(preimage, transition, archive_pointers, max_state_bytes, max_road
         for ref in body["artifact_refs"]:
             if ref["role"] == "CONTINUITY_RECEIPT":
                 ref["locator"] = effective["expected_receipt_ref"]
-    action = preimage["payload"]["STATE"]["continuation"]["value"]["next_action"]
-    identity = preimage["payload"]["STATE"]["identity"]["value"]
+    action = payload["STATE"]["continuation"]["value"]["next_action"]
+    identity = payload["STATE"]["identity"]["value"]
     raw = {role: _v2_render(body, action, identity) for role, body in bodies.items()}
     _v2_require(len(raw["STATE"]) <= max_state_bytes and len(raw["ROADMAP"]) <= max_roadmap_bytes,
                 "complete protected projection exceeds caller/calibration byte limits")
     refs = _v2_artifact_refs(bodies, controller, effective)
     output_hashes = {role: _v2_sha(data) for role, data in raw.items()}
+    rows, hashes = preimage["owner_map"], preimage["source_hashes"]
+    if edit_limit is not None:
+        _, _, decoded = _v2_wire_pair(raw["STATE"], raw["ROADMAP"], edit_limit)
+        _v2_require(_v2_same(payload, decoded), "PROGRESS_ROUNDTRIP")
+        hashes, rows = output_hashes, _v2_clone(rows)
+        values = dict(_v2_leaves({k: {"payload": v} for k, v in payload.items()}, ""))
+        for row in rows:
+            if row["source_kind"] == "PAIR":
+                row["source_sha256"] = hashes[row["source_id"]]
+                row["value_sha256"] = _v2_sha(_v2_canonical(values[row["field"]]))
+        validate_protected_payload_v2(payload, [r for r in rows if r["source_kind"] == "PAIR"])
     return {"schema_version": "implementaudit.canonical-pair-candidate.v2", "authority_ceiling": _V2_AUTHORITY,
-            "state_bytes": raw["STATE"], "roadmap_bytes": raw["ROADMAP"], "payload": _v2_clone(preimage["payload"]),
-            "source_hashes": _v2_clone(preimage["source_hashes"]), "owner_map": _v2_clone(preimage["owner_map"]),
+            "state_bytes": raw["STATE"], "roadmap_bytes": raw["ROADMAP"], "payload": _v2_clone(payload),
+            "source_hashes": _v2_clone(hashes), "owner_map": _v2_clone(rows),
             "artifact_refs": refs, "predecessor_continuity": _v2_clone(current), "transition": _v2_clone(transition),
             "archive_pointers": archives,
-            "protected_manifest": _v2_manifest(preimage["payload"], preimage["owner_map"], preimage["source_hashes"], current,
+            "protected_manifest": _v2_manifest(payload, rows, hashes, current,
                                                 preimage["current_receipt_ref_oid"], transition, refs, output_hashes, archives,
                                                 preimage["protected_manifest"]["PRESERVED_PAYLOAD"].get("native_episode")),
             "limits": {"max_state_bytes": max_state_bytes, "max_roadmap_bytes": max_roadmap_bytes}}

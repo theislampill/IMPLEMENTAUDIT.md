@@ -830,11 +830,18 @@ into an empty directory outside `.IMPLEMENTAUDIT/runs/`, and prints the
 candidate manifest digest. `--prepare-typed-pair <controller> --check-native <run-root>`
 checks authored native mirrors before activation.
 `claim-run.sh --publish-typed-pair <controller> --facts <facts-file> --expected-candidate <manifest-sha256>`
-is the typed-pair-publication: it re-derives the candidate under the rotation
+is the typed-pair-publication. Before migration it re-derives the candidate under the rotation
 lease, refuses `STALE_CANDIDATE` unless the digest is exact, retains an intent,
 replaces only owned run files from their allowed set, and makes the pair current
 only through the expected-zero v2 receipt CAS (INITIAL at G0001 after
-activation; UPDATE at the next epoch after a fresh native boundary only).
+activation; UPDATE at the next epoch after a fresh native boundary or with
+the distinct `ordinary-progress` provenance described in `continuity.md`).
+The latter binds the prior invalidation and derives a private replacement
+from the exact authored facts at intent publication. It supplies no native
+occurrence, recovery entitlement or semantic completeness proof.
+After migration, ordinary-progress uses the current v3 receipt, immutable
+generation, pointer and permanent marker under the same owner. See the
+migrated input restrictions and interruption rules in `continuity.md`.
 
 helper-mode: claim-run.sh|--prepare-typed-pair|<controller> --facts <facts-file> --output <empty-directory>|typed-candidate-preview
 helper-mode: claim-run.sh|--publish-typed-pair|<controller> --facts <facts-file> --expected-candidate <manifest-sha256>|typed-pair-publication

@@ -60,8 +60,8 @@ _WINDOWS = _CUSTODY if os.name == "nt" else None
 
 # The controller's existing source identity transitively binds this new owner.
 # Rebind both reviewed files together; missing, aliased or changed bytes fail closed.
-_HOT_PROJECTION_MODULE_SHA256 = '5e9835369f9f5ea45557654771c85bdd220616cae0ee0caf1f2db84f775e5a16'
-_HOT_PROJECTION_MODULE_BYTES = 144711
+_HOT_PROJECTION_MODULE_SHA256 = '2d8a6835e56d83a32f1c866a9418cf5c0b4f6b1594cee8632a3962afc185618f'
+_HOT_PROJECTION_MODULE_BYTES = 152832
 def _load_hot_projection_module():
     import hashlib as _hashlib
     import os as _os
@@ -246,7 +246,7 @@ def _retained_preparation_runtime_v1(record):
         return {}
     if (present != _PREPARATION_RUNTIME_FIELDS_V1 or record.get('preparation_kind') is not None
             or record.get('schema') in {'implementaudit.native-resume-prepared.v1',
-                                       'implementaudit.c02-correction-prepared.v1'}
+                                       'implementaudit.c02-correction-prepared.v1', 'implementaudit.ordinary-progress-prepared.v1'}
             or canonical_bytes(record['preparation_runtime_policy']) != canonical_bytes(_preparation_runtime_policy_v1())):
         raise RotationError('retained preparation runtime policy differs from the exact selected profile')
     try:
@@ -936,8 +936,17 @@ def _check_calibration(contract: dict) -> None:
     if contract not in (calibration_contract_v1(), token_calibration_contract_v1(),
                         *_historical_or_calibrations_v1(),
                         native_resume_preparation_policy_v1('windows'),
+                        progress_preparation_policy_v1('windows'), progress_preparation_policy_v1('other'),
                         c02_preparation_policy_v1('windows'), c02_preparation_policy_v1('other')):
         raise RotationError('unknown calibration or observation admission contract')
+
+
+def progress_preparation_policy_v1(host=None):
+    """Reuse existing host ceilings without claiming a resume or a rotation."""
+    policy = dict(native_resume_preparation_policy_v1(host))
+    policy.update(schema="implementaudit.ordinary-progress-preparation-policy.v1",
+                  admission_route="EXACT_MIGRATED_PREIMAGE_ORDINARY_PROGRESS")
+    return policy
 
 
 def native_resume_preparation_policy_v1(host: str | None = None) -> dict:
@@ -1999,6 +2008,30 @@ def _derive(preimage: dict, transition: dict | None, pointers: list,
     return result
 
 
+def _generation_candidate(preimage, transition, pointers, manifest, prepared, limit):
+    """Finalization and immutable readback independently derive the same exact bytes."""
+    profile = _archive_profile(manifest)
+    output = _successor_output_profile(manifest)
+    progress = transition['transition_kind'] == 'ordinary-progress'
+    if progress != (prepared['schema'] == 'implementaudit.ordinary-progress-prepared.v1'):
+        raise RotationError('ordinary progress preparation mismatch')
+    base = _derive(preimage, None if progress else transition, pointers, profile=profile,
+                   expansion_limit=limit, successor_output_profile=output)
+    if not progress:
+        return base
+    try:
+        facts = prepared['progress_facts']
+        if facts['expected']['controller_oid'] != prepared['predecessor']['controller_oid']:
+            raise RotationError('ordinary progress controller changed')
+        result = _hot_projection_module.render_migrated_progress(preimage, base, transition, facts, limit)
+        if result['payload']['STATE']['continuation']['value']['next_action'] != prepared['exact_next_action']:
+            raise RotationError('ordinary progress action differs from derived payload')
+        _check_successor_output_bytes(output, result['state_bytes'], result['roadmap_bytes'])
+        return result
+    except (ValueError, KeyError, TypeError, IndexError, RecursionError) as exc:
+        raise RotationError('invalid retained ordinary progress edits: ' + str(exc)) from exc
+
+
 def _archive_entry_descriptors_v1(records: list[tuple[dict, bytes]]) -> list:
     entries = []
     for metadata, raw in records:
@@ -2037,7 +2070,7 @@ def _verify_archive_one(repo: Path, controller: str, archive_ref: str,
         raise RotationError('archive manifest hash mismatch')
     manifest = _canonical_json(raw, 'archive manifest')
     kind = manifest.get('preparation_kind')
-    native = kind in {'native-resume', 'c02-correction'}
+    native = kind in {'native-resume', 'c02-correction', 'ordinary-progress'}
     correction = kind == 'c02-correction'
     full_or = manifest.get('calibration') in _historical_or_calibrations_v1()
     if (set(manifest) != {'schema', 'controller', 'claim_id', 'run_root_identity',
@@ -2045,6 +2078,7 @@ def _verify_archive_one(repo: Path, controller: str, archive_ref: str,
                          'projection_schema', 'owner_map_schema', 'discovery',
                          'retention', 'authority_ceiling', 'calibration'} | ({'preparation_kind'} if native else set())
                          | ({'correction_record_oid'} if correction else set())
+                         | ({'progress_facts_sha256'} if kind == 'ordinary-progress' else set())
                          | ({'native_input'} if full_or else set())
                          | ({'hot_archive_representation'} if 'hot_archive_representation' in manifest else set())
                          | ({'successor_output_profile'} if 'successor_output_profile' in manifest else set())
@@ -2068,6 +2102,11 @@ def _verify_archive_one(repo: Path, controller: str, archive_ref: str,
     if (manifest['calibration'] == native_resume_preparation_policy_v1('windows')
             and kind != 'native-resume'):
         raise RotationError('native resume policy cannot be selected by another operation')
+    if ((kind == 'ordinary-progress') != (manifest['calibration'] in
+            (progress_preparation_policy_v1('windows'), progress_preparation_policy_v1('other')))):
+        raise RotationError('ordinary progress archive policy mismatch')
+    if kind == 'ordinary-progress':
+        _hex(manifest['progress_facts_sha256'], 64, 'progress facts')
     if full_or and native:
         raise RotationError('native input OR policy cannot substitute a preserved-preimage operation')
     _tokenizer_guard(repo, controller, manifest['calibration'])
@@ -2380,9 +2419,84 @@ def prepare_c02_correction_draft(repo: Path, run_root: Path, controller: str,
                                            preservation_kind='c02-correction', correction_record=correction_record)
 
 
+@_scoped_git
+def prepare_progress_draft(repo, run_root, controller, generation, predecessor, facts, *, preview=False, owner_guards=None):
+    """Archive the immutable prior pair. Edits are replayed only on the successor."""
+    return _prepare_preserved_preimage_draft(repo, run_root, controller, generation, predecessor,
+                                             preservation_kind="ordinary-progress", progress_facts=facts, preview=preview,
+                                             progress_guards=owner_guards)
+
+
+def _successor_transition(predecessor, kind, boundary, invalidation_oid):
+    epoch = _hot_projection_module._v2_next(predecessor["continuity_epoch"])
+    generation = _hot_projection_module._v2_next(predecessor["projection_generation_id"])
+    transition = {k: predecessor[k] for k in ("controller", "claim_id", "run_root_identity", "head", "tree")}
+    transition.update(schema="implementaudit." + kind + "-transition.v1",
+                      projection_generation_id=generation, continuity_epoch=epoch,
+                      boundary=boundary, invalidation_oid=invalidation_oid,
+                      predecessor_receipt_ref_oid=predecessor["receipt_ref"] + "@" + predecessor["receipt_oid"],
+                      expected_receipt_ref_schema={"ref": _hot_projection_module._v2_receipt_ref(predecessor["controller"], epoch),
+                                                   "schema": "implementaudit.continuity-receipt.v3"},
+                      transition_kind=kind, payload_source="draft" if kind == "rotation" else "preimage",
+                      failed_transition_epoch=None, failed_transition_generation=None,
+                      failed_transition_receipt_ref_oid=None)
+    return transition
+
+
+def progress_transition(predecessor, facts):
+    event = _hot_projection_module.migrated_event(facts)
+    transition = _successor_transition(predecessor, "ordinary-progress", "ordinary-progress",
+                                       _hot_projection_module._v2_blob(event))
+    return transition, event
+
+
+def _progress_size_preview(preimage, predecessor, facts, action, profile, output, limit):
+    """Only the two fixed-width archive hashes are unknown. Never emit provisional authority."""
+    transition, _ = progress_transition(predecessor, facts)
+    generation = transition["projection_generation_id"]
+    archive_ref = _identity(predecessor["controller"], generation)
+    pointers = _pointers(preimage, archive_ref, "1" * 40, "2" * 64, generation)
+    prepared = dict(schema="implementaudit.ordinary-progress-prepared.v1", generation_id=generation,
+                    predecessor=predecessor, progress_facts=facts, exact_next_action=action)
+    manifest = {}
+    if profile == "group-v1":
+        manifest["hot_archive_representation"] = GROUP_REPRESENTATION
+    if output is not None:
+        manifest["successor_output_profile"] = _successor_output_record(output)
+    pure = _pure_transition(preimage, prepared, transition)
+    result = _generation_candidate(preimage, pure, pointers, manifest, prepared, limit)
+    return [len(result[k]) for k in ("state_bytes", "roadmap_bytes")]
+
+
+def _progress_archive_guards(predecessor, extra):
+    controller = predecessor['controller']
+    guards = {predecessor['pointer_ref']: predecessor['pointer_oid'],
+              predecessor['receipt_ref']: predecessor['receipt_oid'],
+              'refs/implementaudit/current-generation-migrations/' + controller: predecessor['migration_marker_oid'],
+              'refs/implementaudit/continuity-invalidations/' + controller: predecessor['invalidation_oid']}
+    for name, expected in (extra or {}).items():
+        if name in guards and guards[name] != expected:
+            raise RotationError('conflicting progress archive guard')
+        guards[name] = expected
+    return guards
+
+
+def _publish_progress_archive(repo, predecessor, ref, oid, extra):
+    guards = _progress_archive_guards(predecessor, extra)
+    commands = [b'start\0']
+    for name, expected in sorted(guards.items()):
+        if not (name == 'HEAD' or re.fullmatch(r'refs/implementaudit/[A-Za-z0-9._/-]+', name)):
+            raise RotationError('invalid progress archive guard')
+        old = ZERO_OID if expected is None else _hex(expected, 40, 'progress guard')
+        commands.append(b'verify ' + name.encode() + b'\0' + old.encode() + b'\0')
+    commands.extend((b'create ' + ref.encode() + b'\0' + oid.encode() + b'\0', b'prepare\0commit\0'))
+    git(repo, 'update-ref', '--stdin', '-z', input_bytes=b''.join(commands))
+
+
 def _prepare_preserved_preimage_draft(repo: Path, run_root: Path, controller: str,
                                       generation: str, predecessor: dict, *,
-                                      preservation_kind='native-resume', correction_record=None, native_boundary=None) -> dict:
+                                      preservation_kind='native-resume', correction_record=None, native_boundary=None,
+                                      progress_facts=None, preview=False, progress_guards=None) -> dict:
     """Preserve an exact migrated preimage after a native owner boundary.
 
     No caller owner map or protected updates are accepted. Only current source
@@ -2398,10 +2512,15 @@ def _prepare_preserved_preimage_draft(repo: Path, run_root: Path, controller: st
     preparation_policy = (c02_preparation_policy_v1() if preservation_kind == 'c02-correction'
                           else native_resume_preparation_policy_v1())
     correction_oid = None
+    progress = preservation_kind == 'ordinary-progress'
+    if progress != (progress_facts is not None):
+        raise RotationError('ordinary progress requires explicit facts')
+    if progress:
+        preparation_policy = progress_preparation_policy_v1()
     if preservation_kind == 'c02-correction':
         raw = canonical_bytes(correction_record)[:-1]
         correction_oid = hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
-    elif preservation_kind != 'native-resume' or correction_record is not None:
+    elif preservation_kind not in {'native-resume', 'ordinary-progress'} or correction_record is not None:
         raise RotationError('unknown preserved-preimage preparation kind')
     if (predecessor['controller'] != controller
             or predecessor['run_root_identity'] != run_root.relative_to(repo).as_posix()
@@ -2411,6 +2530,8 @@ def _prepare_preserved_preimage_draft(repo: Path, run_root: Path, controller: st
     guards = {predecessor['pointer_ref']: predecessor['pointer_oid'],
               predecessor['receipt_ref']: predecessor['receipt_oid'],
               'refs/implementaudit/current-generation-migrations/' + controller: predecessor['migration_marker_oid']}
+    if progress:
+        guards['refs/implementaudit/continuity-invalidations/' + controller] = predecessor['invalidation_oid']
     if correction_oid is not None:
         guards.update(_correction_guard(repo, controller, {'preparation_kind': preservation_kind,
             'correction_record_oid': correction_oid, 'predecessor': predecessor}))
@@ -2456,10 +2577,31 @@ def _prepare_preserved_preimage_draft(repo: Path, run_root: Path, controller: st
     if preimage['payload'] != protected['payload']:
         raise RotationError('native resume changed a protected source value or owner')
     _verify_retained_archives(repo, preimage)
+    if progress:
+        try:
+            _hot_projection_module.migrated_event(progress_facts)
+            if progress_facts['expected']['controller_oid'] != predecessor['controller_oid']:
+                raise RotationError('ordinary progress controller changed')
+            edited = _hot_projection_module.migrated_progress_payload(preimage, progress_facts)
+            action = edited['STATE']['continuation']['value']['next_action']
+            del edited
+        except (ValueError, KeyError, TypeError, IndexError, RecursionError) as exc:
+            raise RotationError('invalid ordinary progress facts: ' + str(exc)) from exc
     # Representation follows the preserved predecessor; decided before any effect.
     profile = _select_archive_profile(preimage, None)
     output_profile = _successor_output_profile(resolved['archive_manifest'])
     check_guards()
+    progress_digest = progress_sizes = None
+    if progress:
+        progress_digest = sha256(_hot_projection_module._v2_canonical(progress_facts))
+        progress_sizes = _progress_size_preview(preimage, predecessor, progress_facts, action,
+                                                profile, output_profile, expansion_limit)
+        check_guards()
+    if preview:
+        if not progress:
+            raise RotationError('preview requires ordinary progress')
+        _check_memory_budget()
+        return {'exact_next_action': action, 'pair_bytes': progress_sizes, 'facts_digest': progress_digest}
     owner_map_path = run_root / 'state-generations' / generation / (preservation_kind + '-owner-map.json')
     _check_memory_budget(sum(map(len, source.values())) + len(owner_raw) + sum(map(len, artifacts.values())))
     archive_oid = _ref(repo, archive_ref, absent=True)
@@ -2469,36 +2611,47 @@ def _prepare_preserved_preimage_draft(repo: Path, run_root: Path, controller: st
     if archive_oid is not None:
         retained = _json(_blob(repo, archive_oid), 'native archive manifest')
         if (type(retained) is not dict or _archive_profile(retained) != profile
+                or retained.get('progress_facts_sha256') != progress_digest
                 or _successor_output_profile(retained) != output_profile):
             raise RotationError('retained native preparation differs from the predecessor-selected representation')
-        _exact_preparation_file_v1(owner_map_path, owner_raw, run_root)
+        if not (progress and not names):
+            _exact_preparation_file_v1(owner_map_path, owner_raw, run_root)
         if len(draft_names) == 4:
             # Completed historical preparation keeps its original interpretation.
             prepared = _read_native_preparation(repo, run_root, controller, generation, predecessor,
                                                 source, owner_raw, archive_oid,
                                                 preservation_kind=preservation_kind, correction_record_oid=correction_oid,
-                                                native_boundary=native_boundary)
+                                                native_boundary=native_boundary, progress_sizes=progress_sizes)
         else:
             prepared = None
     else:
         if 'draft' in names:
             raise RotationError('unanchored native preparation draft cannot be adopted')
-        _mkdir(owner_map_path.parent, run_root)
-        if owner_map_path.name in names:
-            _exact_preparation_file_v1(owner_map_path, owner_raw, run_root)
-        else:
-            _write_verified(owner_map_path, owner_raw, run_root)
+        if progress and names:
+            raise RotationError('ordinary progress refuses an unanchored generation')
+        if not progress:
+            _mkdir(owner_map_path.parent, run_root)
+            if owner_map_path.name in names:
+                _exact_preparation_file_v1(owner_map_path, owner_raw, run_root)
+            else:
+                _write_verified(owner_map_path, owner_raw, run_root)
         prepared = None
     if prepared is None:
         prepared = _prepare_canonical_draft(repo, run_root, controller, generation, owner_map_path,
                                             predecessor, preparation_policy, native_resume=True,
                                             started=started, preservation_kind=preservation_kind, native_boundary=native_boundary,
                                             correction_record_oid=correction_oid, profile=profile,
+                                            progress_digest=progress_digest, progress_sizes=progress_sizes,
+                                            progress_map=owner_raw if progress and not names else None,
+                                            progress_guards=progress_guards,
                                             successor_output_profile=output_profile)
     check_guards()
     _check_memory_budget()
     if (time.monotonic() - started) * 1000 > preparation_policy['maximum_runtime_ms']:
         raise RotationError('native preparation readback exceeds frozen runtime bound')
+    if progress:
+        prepared = dict(prepared, progress_facts=_json(canonical_bytes(progress_facts), 'progress facts'),
+                        exact_next_action=action)
     return prepared
 
 
@@ -2519,7 +2672,7 @@ def _draft_manifest(controller: str, generation: str, archive_ref: str,
 def _read_native_preparation(repo: Path, run_root: Path, controller: str,
                               generation: str, predecessor: dict, source: dict,
                               owner_raw: bytes, archive_oid: str, *, preservation_kind='native-resume',
-                              correction_record_oid=None, native_boundary=None) -> dict:
+                              correction_record_oid=None, native_boundary=None, progress_sizes=None) -> dict:
     """Reuse only a complete identical F2; never repair or overwrite a generation."""
     generation_dir = run_root / 'state-generations' / generation
     draft_dir = generation_dir / 'draft'
@@ -2572,7 +2725,7 @@ def _read_native_preparation(repo: Path, run_root: Path, controller: str,
         run_root, preimage, pointers, prepared, _archive_profile(manifest), expansion_limit=budget[0])
     _check_preparation_final_output(preimage, predecessor, generation, state_size, roadmap_size,
                                     output_profile=output_profile, preparation_kind=preservation_kind, native_boundary=native_boundary,
-                                    retained_archive=True)
+                                    retained_archive=True, progress_sizes=progress_sizes)
     return prepared
 
 
@@ -2581,7 +2734,8 @@ def _prepare_canonical_draft(repo: Path, run_root: Path, controller: str,
                              calibration: dict, *, native_resume: bool,
                              started: float | None = None, tokenizer_bytes: bytes | None = None,
                              preservation_kind='native-resume', correction_record_oid=None, native_boundary=None,
-                             native_observation=None, profile: str | None = None,
+                             native_observation=None, profile: str | None = None, progress_digest=None, progress_sizes=None,
+                             progress_map=None, progress_guards=None,
                              successor_output_profile: str | None = None, _before_archive=None,
                              _complete_read=False, _owner_operation_v1=None) -> dict:
     import time
@@ -2596,7 +2750,12 @@ def _prepare_canonical_draft(repo: Path, run_root: Path, controller: str,
     if not full_or and calibration in _historical_or_calibrations_v1():
         raise RotationError('historical native input policy is interpretation-only, not current admission')
     tokens_selected = calibration in (token_calibration_contract_v1(), *_live_or_calibrations_v1())
-    if (preservation_kind not in {'native-resume', 'c02-correction'}
+    if (preservation_kind == 'ordinary-progress') != (calibration in
+            (progress_preparation_policy_v1('windows'), progress_preparation_policy_v1('other'))):
+        raise RotationError('ordinary progress cannot substitute another preparation')
+    if preservation_kind == 'ordinary-progress' and calibration != progress_preparation_policy_v1():
+        raise RotationError('ordinary progress requires the current host policy')
+    if (preservation_kind not in {'native-resume', 'c02-correction', 'ordinary-progress'}
             or (preservation_kind == 'c02-correction') != (correction_record_oid is not None)
             or (not native_resume and preservation_kind != 'native-resume')):
         raise RotationError('preserved-preimage preparation cannot substitute an operation')
@@ -2688,7 +2847,13 @@ def _prepare_canonical_draft(repo: Path, run_root: Path, controller: str,
     if native_resume and (predecessor['receipt_schema'] != 'implementaudit.continuity-receipt.v3'
                           or owner_map_path != run_root / 'state-generations' / generation / (preservation_kind + '-owner-map.json')):
         raise RotationError('native resume map must be the exact derived successor input')
-    owner_raw, owner_info = read_regular(owner_map_path, run_root, 'owner map', require_owner_write=False)
+    if progress_map is None:
+        owner_raw, owner_info = read_regular(owner_map_path, run_root, 'owner map', require_owner_write=False)
+        owner_mode = stat.S_IMODE(owner_info.st_mode)
+    else:
+        if preservation_kind != 'ordinary-progress' or generation_names:
+            raise RotationError('deferred progress map requires an empty generation')
+        owner_raw, owner_mode = progress_map, effective_mode(0o444)
     _check_memory_budget(live_bytes + len(owner_raw))
     owner = _json(owner_raw, 'owner map')
     if type(owner) is not dict or set(owner) != {'schema', 'owner_map'} or owner['schema'] != 'implementaudit.rotation-owner-map.v2':
@@ -2720,7 +2885,7 @@ def _prepare_canonical_draft(repo: Path, run_root: Path, controller: str,
     records.append(({'role': 'OWNER_MAP', 'artifact_id': 'OWNER_MAP',
                      'source_path': owner_map_path.relative_to(run_root).as_posix(),
                      'owner': 'COMPLETE_PAIR_OWNER_MAP', 'sha256': sha256(owner_raw),
-                     'byte_length': len(owner_raw), 'mode': f'{stat.S_IMODE(owner_info.st_mode):04o}'}, owner_raw))
+                     'byte_length': len(owner_raw), 'mode': f'{owner_mode:04o}'}, owner_raw))
     records.extend((entry, artifacts[entry['artifact_id']]) for entry in artifact_entries)
     if full_or and _verify_live_native_lease(native_observation, predecessor, live_bytes, source_tokens) != native_input['observation']:
         raise RotationError('native input changed before archive preparation')
@@ -2755,6 +2920,8 @@ def _prepare_canonical_draft(repo: Path, run_root: Path, controller: str,
         manifest['native_input'] = native_input
     if native_resume:
         manifest['preparation_kind'] = preservation_kind
+        if preservation_kind == 'ordinary-progress':
+            manifest['progress_facts_sha256'] = _hex(progress_digest, 64, 'progress facts')
     if correction_record_oid is not None:
         manifest['correction_record_oid'] = correction_record_oid
         _correction_guard(repo, controller, manifest)
@@ -2770,12 +2937,33 @@ def _prepare_canonical_draft(repo: Path, run_root: Path, controller: str,
         if _archive_entries(repo, controller, records, recheck=check_write) != manifest['entries']:
             raise RotationError('archive preparation input changed')
         archive_oid = _checked_archive_write(check_write, lambda: _store_blob(repo, archive_raw))
-        _checked_archive_write(check_write, lambda: git(repo, 'update-ref', archive_ref, archive_oid, ZERO_OID))
+        if preservation_kind == 'ordinary-progress':
+            # Fence the same physical source tuple in the archive CAS. Do not
+            # occupy a generation directory before winning that transaction.
+            _publish_progress_archive(repo, predecessor, archive_ref, archive_oid, progress_guards)
+        else:
+            _checked_archive_write(check_write, lambda: git(repo, 'update-ref', archive_ref, archive_oid, ZERO_OID))
     else:
         archive_oid = retained_archive_oid
         if _blob(repo, archive_oid) != archive_raw:
             raise RotationError('retained preparation differs from exact source, profile or admission')
     verify_canonical_archive(repo, controller, archive_ref, sha256(archive_raw))
+    if progress_map is not None:
+        # The retained branch above required exact reconstructed manifest bytes,
+        # including the map blob, predecessor, policy, and reviewed facts digest.
+        # Only create an absent file. Never replace a torn map or replay a CAS.
+        expected = _progress_archive_guards(predecessor, progress_guards)
+        expected[archive_ref] = archive_oid
+        def check_map_custody():
+            for name, old in expected.items():
+                actual = (git(repo, 'rev-parse', 'HEAD').decode().strip() if name == 'HEAD'
+                          else _ref(repo, name, absent=True))
+                if actual != old:
+                    raise RotationError('progress owner map preempted')
+        check_map_custody()
+        _mkdir(generation_root, run_root)
+        _write_verified(owner_map_path, owner_raw, run_root)
+        check_map_custody()
     pointers = _pointers(preimage, archive_ref, archive_oid, sha256(archive_raw), generation)
     draft = _derive(preimage, None, pointers, profile=profile, expansion_limit=expansion_limit,
                       successor_output_profile=successor_output_profile)
@@ -2795,7 +2983,7 @@ def _prepare_canonical_draft(repo: Path, run_root: Path, controller: str,
                                     len(draft['state_bytes']), len(draft['roadmap_bytes']),
                                     output_profile=successor_output_profile,
                                     preparation_kind=preservation_kind if native_resume else None, native_boundary=native_boundary,
-                                    retained_archive=retained_archive_oid is not None)
+                                    retained_archive=retained_archive_oid is not None, progress_sizes=progress_sizes)
     draft_dir = generation_root / 'draft'
     draft_manifest = _draft_manifest(controller, generation, archive_ref, archive_oid, sha256(archive_raw), draft)
     _write_preparation_draft_v1(run_root, generation,
@@ -2897,6 +3085,9 @@ def _checked_prepared(repo: Path, run_root: Path, prepared: dict, *,
               'calibration', 'measurement', 'authority_ceiling'}
     correction = type(prepared) is dict and prepared.get('schema') == 'implementaudit.c02-correction-prepared.v1'
     full_or = type(prepared) is dict and prepared.get('calibration') in _historical_or_calibrations_v1()
+    progress = type(prepared) is dict and prepared.get('schema') == 'implementaudit.ordinary-progress-prepared.v1'
+    if progress and 'progress_facts' in prepared:
+        fields.add('progress_facts')
     if correction:
         fields.add('correction_record_oid')
     if full_or:
@@ -2907,7 +3098,7 @@ def _checked_prepared(repo: Path, run_root: Path, prepared: dict, *,
         fields.update(_PREPARATION_RUNTIME_FIELDS_V1 & set(prepared))
     if (type(prepared) is not dict or set(prepared) != fields
             or prepared.get('schema') not in {'implementaudit.canonical-prepared.v2', 'implementaudit.native-resume-prepared.v1',
-                                             'implementaudit.c02-correction-prepared.v1'}
+                                             'implementaudit.c02-correction-prepared.v1', 'implementaudit.ordinary-progress-prepared.v1'}
             or prepared.get('triggered') is not True
             or prepared.get('authority_ceiling') != 'NO_CURRENTNESS_AUTHORITY'):
         raise RotationError('invalid prepared descriptor')
@@ -2930,8 +3121,12 @@ def _checked_prepared(repo: Path, run_root: Path, prepared: dict, *,
             _draft_out=verified_draft, _expansion_out=budget)
         if verified_oid != prepared['archive_manifest_oid']:
             raise RotationError('prepared archive object drift')
-    kind = {'implementaudit.native-resume-prepared.v1': 'native-resume',
+    kind = {'implementaudit.ordinary-progress-prepared.v1': 'ordinary-progress',
+            'implementaudit.native-resume-prepared.v1': 'native-resume',
             'implementaudit.c02-correction-prepared.v1': 'c02-correction'}.get(prepared['schema'])
+    if progress and 'progress_facts' in prepared:
+        if sha256(_hot_projection_module._v2_canonical(prepared['progress_facts'])) != manifest['progress_facts_sha256']:
+            raise RotationError('ordinary progress facts differ from anchored archive')
     if kind != manifest.get('preparation_kind') or (correction
             and prepared['correction_record_oid'] != manifest.get('correction_record_oid')):
         raise RotationError('prepared operation differs from anchored archive kind')
@@ -2958,7 +3153,7 @@ def _checked_prepared(repo: Path, run_root: Path, prepared: dict, *,
     _validate_predecessor_binding(preimage, predecessor)
     if (sha256(preimage['state_bytes']) != prepared['source_state_sha256']
             or sha256(preimage['roadmap_bytes']) != prepared['source_roadmap_sha256']
-            or prepared['exact_next_action'] != predecessor['exact_next_action']):
+            or (not progress and prepared['exact_next_action'] != predecessor['exact_next_action'])):
         raise RotationError('prepared source or continuation drift')
     pointers = _pointers(preimage, prepared['archive_ref'], prepared['archive_manifest_oid'],
                          prepared['archive_manifest_sha256'], generation)
@@ -3017,19 +3212,18 @@ def _pure_transition(preimage: dict, prepared: dict, transition: dict) -> dict:
     if (type(transition) is not dict or not expected_keys.issubset(transition)
             or not set(transition).issubset(allowed)):
         raise RotationError('invalid or cyclic transition envelope')
-    native = transition['transition_kind'] == 'native-resume'
-    correction = transition['transition_kind'] == 'c02-correction'
-    if correction:
-        if (set(transition) != allowed or transition['schema'] != 'implementaudit.c02-correction-transition.v1'
-                or transition['boundary'] != 'erroneous-invalidation-correction'
-                or prepared['schema'] != 'implementaudit.c02-correction-prepared.v1'):
-            raise RotationError('C02 transition schema, boundary or preparation mismatch')
-    elif native:
-        if (set(transition) != allowed or transition['schema'] != 'implementaudit.native-resume-transition.v1'
-                or type(transition['boundary']) is not str
-                or transition['boundary'] not in _hot_projection_module._V2_NATIVE_BOUNDARIES
-                or prepared['schema'] != 'implementaudit.native-resume-prepared.v1'):
-            raise RotationError('native resume transition schema, boundary or preparation mismatch')
+    kind = transition['transition_kind']
+    boundaries = {'native-resume': _hot_projection_module._V2_NATIVE_BOUNDARIES,
+                  'ordinary-progress': {'ordinary-progress'},
+                  'c02-correction': {'erroneous-invalidation-correction'}}
+    if kind in boundaries:
+        if (set(transition) != allowed or type(transition['boundary']) is not str
+                or transition['boundary'] not in boundaries[kind]
+                or transition['schema'] != 'implementaudit.' + kind + '-transition.v1'
+                or prepared['schema'] != 'implementaudit.' + kind + '-prepared.v1'):
+            raise RotationError({'native-resume': 'native resume transition schema, boundary or preparation mismatch',
+                                 'ordinary-progress': 'ordinary progress transition schema or preparation mismatch',
+                                 'c02-correction': 'C02 transition schema, boundary or preparation mismatch'}[kind])
     elif (transition['schema'] != 'implementaudit.rotation-transition.v1'
           or transition['boundary'] != 'canonical-state-rotation'
           or prepared['schema'] != 'implementaudit.canonical-prepared.v2'):
@@ -3050,10 +3244,9 @@ def _pure_transition(preimage: dict, prepared: dict, transition: dict) -> dict:
             or receipt['schema'] != 'implementaudit.continuity-receipt.v3'
             or receipt['ref'] != f'refs/implementaudit/continuity-receipts/{transition["controller"]}/{transition["continuity_epoch"]}'):
         raise RotationError('successor receipt ref/schema mismatch')
-    kind = transition['transition_kind']
     failed_generation = transition.get('failed_transition_generation')
-    if kind in {'rotation', 'native-resume', 'c02-correction'}:
-        if (transition['payload_source'] != ('preimage' if native or correction else 'draft')
+    if kind in {'rotation', 'native-resume', 'c02-correction', 'ordinary-progress'}:
+        if (transition['payload_source'] != ('preimage' if kind in boundaries else 'draft')
                 or transition['failed_transition_epoch'] is not None
                 or failed_generation is not None or failed_receipt is not None
                 or generation != prepared['generation_id']):
@@ -3066,8 +3259,7 @@ def _pure_transition(preimage: dict, prepared: dict, transition: dict) -> dict:
         raise RotationError('unknown rotation transition kind')
     prior = preimage['current_continuity']
     return {
-        'schema_version': ('implementaudit.c02-correction-transition.v1' if correction else
-                          'implementaudit.native-resume-transition.v1' if native else 'implementaudit.canonical-state-transition.v2'),
+        'schema_version': transition['schema'] if kind in boundaries else 'implementaudit.canonical-state-transition.v2',
         'boundary': transition['boundary'],
         'reconciled': True,
         'predecessor_generation_id': prior['projection_generation_id'],
@@ -3086,10 +3278,17 @@ def _pure_transition(preimage: dict, prepared: dict, transition: dict) -> dict:
 def _check_preparation_final_output(preimage: dict, predecessor: dict, generation: str,
                                     state_size: int, roadmap_size: int, *,
                                     output_profile: str | None, preparation_kind: str | None,
-                                    retained_archive: bool, native_boundary: str | None) -> None:
+                                    retained_archive: bool, native_boundary: str | None, progress_sizes=None) -> None:
     """Check final sizes before allocation. Refusal leaves the archive slot occupied."""
     renderer = _hot_projection_module
     kind = preparation_kind or 'rotation'
+    if kind == 'ordinary-progress':
+        # Edited mirrors can shrink as well as grow. Draft envelope arithmetic
+        # alone does not bound either role after the requested changes.
+        if type(progress_sizes) is not list or len(progress_sizes) != 2:
+            raise RotationError('ordinary progress requires edited form sizing')
+        _check_successor_output_lengths(output_profile, *progress_sizes)
+        return
     controller = predecessor['controller']
     current = preimage['current_continuity']
     try:
@@ -3101,27 +3300,15 @@ def _check_preparation_final_output(preimage: dict, predecessor: dict, generatio
             # Two quoted IDs replace nulls, adding six bytes. A failed receipt
             # adds another 85 plus the ASCII controller width to each role.
             recovery_reserve = 91 + len(controller.encode('ascii'))
-            schema = 'implementaudit.rotation-transition.v1'
             prepared_schema = 'implementaudit.canonical-prepared.v2'
             boundary = 'canonical-state-rotation'
         else:
-            schema = 'implementaudit.' + kind + '-transition.v1'
             prepared_schema = 'implementaudit.' + kind + '-prepared.v1'
             boundary = native_boundary if kind == 'native-resume' else 'erroneous-invalidation-correction'
-        transition = {key: predecessor[key] for key in
-                      ('controller', 'claim_id', 'run_root_identity', 'head', 'tree')}
-        transition.update(
-            schema=schema, projection_generation_id=generation, continuity_epoch=epoch,
-            boundary=boundary, invalidation_oid=('2' if current['invalidation_oid'] == '1' * 40 else '1') * 40,
-            predecessor_receipt_ref_oid=preimage['current_receipt_ref_oid'],
-            expected_receipt_ref_schema={
-                'ref': renderer._v2_receipt_ref(controller, epoch),
-                'schema': 'implementaudit.continuity-receipt.v3',
-            },
-            transition_kind=kind, payload_source='draft' if kind == 'rotation' else 'preimage',
-            failed_transition_epoch=None, failed_transition_generation=None,
-            failed_transition_receipt_ref_oid=None,
-        )
+        provisional = ('2' if current['invalidation_oid'] == '1' * 40 else '1') * 40
+        transition = _successor_transition(predecessor, kind, boundary, provisional)
+        if transition['projection_generation_id'] != generation or transition['continuity_epoch'] != epoch:
+            raise RotationError('successor allocation differs from the predecessor')
         pure = _pure_transition(preimage, {'schema': prepared_schema, 'predecessor': predecessor,
                                           'generation_id': generation}, transition)
         renderer._v2_transition(pure, current, controller, preimage['current_receipt_ref_oid'])
@@ -3219,7 +3406,7 @@ def check_recovery_output(repo: Path, run_root: Path, prepared: dict, transition
 
 @_scoped_git
 def finalize_canonical_projection(repo: Path, run_root: Path, prepared: dict,
-                                  transition: dict) -> dict:
+                                  transition: dict, *, resume_progress=False) -> dict:
     """Finalize immutable bytes after native owner allocation, never publish them."""
     repo = require_repo(str(repo))
     run_root = require_run_root(str(run_root), repo)
@@ -3230,11 +3417,10 @@ def finalize_canonical_projection(repo: Path, run_root: Path, prepared: dict,
     # Existence and exact bytes are necessary; claim-run separately proves the
     # invalidation's native controller/epoch provenance and currentness.
     _blob(repo, transition['invalidation_oid'])
-    if transition['transition_kind'] in {'rotation', 'native-resume', 'c02-correction'}:
+    if transition['transition_kind'] in {'rotation', 'native-resume', 'c02-correction', 'ordinary-progress'}:
         _verify_projection_draft(run_root, preimage, pointers, prepared, _archive_profile(manifest),
                                  expansion_limit=budget[0])
-    candidate = _derive(preimage, pure_transition, pointers, profile=_archive_profile(manifest),
-                        expansion_limit=budget[0], successor_output_profile=_successor_output_profile(manifest))
+    candidate = _generation_candidate(preimage, pure_transition, pointers, manifest, prepared, budget[0])
     generation = transition['projection_generation_id']
     generation_dir = run_root / 'state-generations' / generation
     _mkdir(generation_dir, run_root)
@@ -3246,10 +3432,26 @@ def finalize_canonical_projection(repo: Path, run_root: Path, prepared: dict,
         'limits': _successor_output_limits(_successor_output_profile(manifest)),
         'authority_ceiling': 'NO_CURRENTNESS_AUTHORITY',
     }
-    for name, raw in [('STATE.md', candidate['state_bytes']), ('ROADMAP.md', candidate['roadmap_bytes']),
-                      ('protected-state.json', protected_raw), ('archive-manifest.json', archive_raw),
-                      ('generation-manifest.json', canonical_bytes(generation_manifest))]:
-        _write_verified(generation_dir / name, raw, run_root)
+    outputs = {'STATE.md': candidate['state_bytes'], 'ROADMAP.md': candidate['roadmap_bytes'],
+               'protected-state.json': protected_raw, 'archive-manifest.json': archive_raw,
+               'generation-manifest.json': canonical_bytes(generation_manifest)}
+    retained = {}
+    if resume_progress:
+        if transition['transition_kind'] != 'ordinary-progress':
+            raise RotationError('only a reconciled progress allocation can finish missing files')
+        names = _preparation_names_v1(generation_dir, run_root,
+                                      set(outputs) | {'draft', 'ordinary-progress-owner-map.json'})
+        existing = set(outputs) & names
+        if existing != set(list(outputs)[:len(existing)]):
+            raise RotationError('interrupted progress files are not an exact prefix')
+        retained = {name: _exact_preparation_file_v1(generation_dir / name, outputs[name], run_root)
+                    for name in existing}
+    for name, raw in outputs.items():
+        if name not in retained:
+            _write_verified(generation_dir / name, raw, run_root)
+    for name, identity in retained.items():
+        if _exact_preparation_file_v1(generation_dir / name, outputs[name], run_root) != identity:
+            raise RotationError('retained progress file changed during completion')
     pointer = {
         'schema': POINTER_SCHEMA, 'controller': transition['controller'],
         'claim_id': transition['claim_id'], 'run_root_identity': transition['run_root_identity'],
@@ -3317,8 +3519,7 @@ def _read_canonical_generation_v1(repo: Path, run_root: Path, pointer: dict, *,
     if pointer['exact_next_action'] != prepared['exact_next_action']:
         raise RotationError('pointer continuation mismatch')
     _blob(repo, transition['invalidation_oid'])
-    candidate = _derive(preimage, pure_transition, pointers, profile=_archive_profile(manifest),
-                        expansion_limit=budget[0], successor_output_profile=_successor_output_profile(manifest))
+    candidate = _generation_candidate(preimage, pure_transition, pointers, manifest, prepared, budget[0])
     if (files['STATE.md'] != candidate['state_bytes'] or files['ROADMAP.md'] != candidate['roadmap_bytes']
             or files['protected-state.json'] != canonical_bytes(candidate['protected_manifest'])
             or files['archive-manifest.json'] != canonical_bytes(manifest)):

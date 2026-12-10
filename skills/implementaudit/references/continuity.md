@@ -60,10 +60,50 @@ visibility point, and a pending typed intent refuses legacy resume.
 
 ## Boundary contract
 
-A typed pre-pointer root changes its protected facts only as a typed UPDATE at
-the next real native boundary: invalidate, then `--publish-typed-pair` for the
-next epoch. Without a fresh boundary it refuses `BOUNDARY_ALREADY_CONSUMED`;
-after a pointer or marker exists it refuses `POINTER_OR_MARKER_PRESENT`.
+For a typed pre-pointer root at a real native boundary, invalidate first,
+then publish a typed UPDATE at the next epoch. Without a fresh boundary
+that route refuses `BOUNDARY_ALREADY_CONSUMED`.
+
+For pre-pointer ordinary progress, the entitled author uses the same prepare and publish
+commands with UPDATE facts. Set `expected.boundary` to `ordinary-progress`,
+bind the current predecessor receipt and its invalidation (null for none),
+and name the next epoch. Supply actual protected edits, evidence or graph
+changes and matching native line edits including the new epoch row. Do not
+request a native episode or call invalidate or resume for ordinary progress.
+Review the prepared digest before publishing. The owner atomically retains
+the intent and invalidates the predecessor. Currentness returns only at the
+receipt CAS. After interruption inspect the live refs first. With that exact
+pending intent and no intervening event, present the original facts and digest
+to finish. A newer event requires reconciliation. Verify the returned receipt
+and require current continuity before continuing. A migrated pair uses the distinct route below.
+
+For a current migrated pair, use the same prepare and publish commands
+with UPDATE and `expected.boundary` set to `ordinary-progress`. Bind the
+exact predecessor receipt, controller, claim, run, candidate, tree, current
+invalidation and next epoch. Supply old-value SHA-256 guarded replacements
+of continuation next_action, phase, status or last_check, or status or
+description on existing ROADMAP obligations or deferrals. Keep evidence and
+work_graph `UNCHANGED`. Omit native_line_edits and native_episode. The owner
+derives mirrors. This route cannot alter an existing grant, consume a pending
+boundary, amend an evidence ceiling or select a new graph.
+
+Review progress-facts.json and candidate-manifest.json from the empty
+preview directory. The manifest binds the current pair, edited action,
+sizes, facts and compiler sources. Publish the same facts and reviewed
+digest. The owner archives the original pair, allocates a progress epoch
+and invalidation together, then publishes an immutable pair through intent,
+pointer and v3 receipt. The first migration marker stays fixed. Verify the
+receipt and current continuity. A completed exact retry reads back the
+same current receipt without another publication. If interrupted, retain
+the archive, files and refs and reconcile the actual phase before another
+effect. An allocated but unreceipted generation is not current. Neither a
+new native boundary nor a rotation qualification follows from progress.
+
+After interruption, present the original facts and reviewed digest only
+under unchanged authority. The owner checks retained evidence and finishes
+only missing steps. It accepts an exact immutable file prefix, reuses a
+landed intent and skips a committed pointer. Changed evidence, a newer
+event or an ambiguous effect requires reconciliation, never blind replay.
 
 A boundary starts a CONTEXT EPOCH in STATE.md with provenance
 `host-reported-compaction`, `new-session`, `handoff-resume`, `manual-resume`, or

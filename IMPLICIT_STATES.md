@@ -549,12 +549,40 @@ limit. It cannot determine why an author edited packaged text.
 
 - States. INITIAL: activated native root, then retained intent (T2), then
   owned files replaced while non-current (T3), then receipted G0001 (T4,
-  current), then read back (T5). UPDATE: receipted E, then a fresh native
+  current), then read back (T5). Native UPDATE: receipted E, then a fresh native
   invalidation, then intent, files and receipted E+1. Without an invalidation
   newer than R(E)'s it refuses `BOUNDARY_ALREADY_CONSUMED` (several newer
   boundaries are accepted; the latest is bound); with a pointer or marker,
   `POINTER_OR_MARKER_PRESENT`. INITIAL refuses `RECEIPT_EXISTS` over a native
   receipt and `HEAD_DRIFT` unless HEAD and tree equal the initialization record (G7).
+- Ordinary UPDATE (pre-pointer only). The entitled author binds E, its current
+  invalidation and explicit changes. The same claim owner installs the private
+  facts-bound invalidation with the intent at T2. No native event is created.
+  T2 also anchors the exact intent object in the existing retention namespace.
+  T3 checks the anchor and T4 guards it. The receipt reader checks the intent,
+  object anchor, immediately prior receipt, invalidation event and published
+  pair digests. A different intent ref alone cannot substitute new metadata.
+  This remains cooperative custody, not protection against arbitrary Git writers.
+  Pending files cannot confer currentness. Only the exact facts and retained
+  intent may resume this ordinary transaction. A superseding native invalidation
+  blocks the old receipt CAS. T4/T5 and completed retry use the existing owner.
+  See `fixtures/canonical-state-rotation/ordinary_progress_test.py`.
+- Migrated ordinary UPDATE. Existing claim owner only. Exact preview and
+  reviewed facts, then a predecessor-guarded archive, atomic private
+  invalidation plus epoch, immutable files, publication intent, pointer CAS,
+  v3 receipt and terminal JOIN under the existing marker. Changes are limited
+  to the typed leaves in `migrated_progress_payload`. No native occurrence.
+  Retain any partial effects and reconcile before proceeding. A superseding
+  event can prevent completion. The archive is inert without the owner JOIN.
+  Recovery under the same lease protocol verifies the reviewed input and
+  retained compiler, event, receipt and authority tuple. ALLOCATED accepts
+  only an exact immutable prefix. INTENT requires full generation readback.
+  POINTER skips the landed CAS. A receipt requires a fresh terminal JOIN.
+  Missing retention anchors block readback. Every publication CAS fences
+  the observed maintenance denial ref. See _resume_progress in the owner
+  and the isolated ordinary_progress_test.py controls.
+  A claimed native source with no triggered
+  publication may remain spent and unresolved independently of this route.
 - Owner: `publish_typed_pair_v1` in `skills/implementaudit/scripts/claim-run-rotation.py`
   under `rotation_lease`; effects only through `update_refs` and
   `_typed_replace_run_file`. Pure derivation: `canonical_typed_pair.py`.

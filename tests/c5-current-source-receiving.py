@@ -13,6 +13,7 @@ _compatibility_fixture = run_path(str(Path(__file__).with_name('native_compatibi
 _managed_named_fixture = run_path(str(Path(__file__).with_name('managed_named_source_fixture.py')))
 _realhost_0175_fixture = run_path(str(Path(__file__).with_name('realhost_0175_source_fixture.py')))
 _final_admission_fixture = run_path(str(Path(__file__).with_name('final_admission_source_fixture.py')))
+_ordinary_progress_fixture = run_path(str(Path(__file__).with_name('ordinary_progress_source_fixture.py')))
 
 CHECKOUT=Path(__file__).resolve().parents[1]
 ROOT=CHECKOUT
@@ -665,6 +666,7 @@ class SourceReceiving(unittest.TestCase):
    target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
    shutil.copyfile(ROOT/name,target);target.chmod((ROOT/name).stat().st_mode&0o777)
   # V42 remains its exact frozen loader/compiler/release-wrapper context.
+  (root/BUILDER).write_bytes(SUBJECT_BYTES("40935d69320e16aa7ec1e487df41bc7e3fdad272",BUILDER))
   for name,raw in V42_SOURCE_BYTES.items():(root/name).write_bytes(raw)
   return root,load(root/LOADER,'release_identity_current_loader'),load(root/setup,'release_identity_current_receiver')
 
@@ -1789,6 +1791,9 @@ class DG18FinalComposedReceiving(unittest.TestCase):
   if self.REVISION == 'R5_HOSTED_UBUNTU24_DG18_FINAL_COMPOSED_SOURCE_20261206_V39':
    for logical,member in ((COMPILER,'r5-dg18-compiler-v39.py.txt'),(LOADER,'r5-load-work-graph-c5-executor-dg18-v39.py.txt')):
     (self.root/logical).write_bytes((self.root/'fixtures/work-graph-c5-inputs'/member).read_bytes())
+  # These producer files belong to the frozen selector, not today's working tree.
+  for logical in (WRAPPER,BUILDER):
+   (self.root/logical).write_bytes(SUBJECT_BYTES(self.SUBJECT_COMMIT or '262475a05bd0ce422cfb37e84edb3e4cc26f774a',logical))
   if self.SUBJECT_COMMIT:
    for logical in (COMPILER,LOADER):
     (self.root/logical).write_bytes(SUBJECT_BYTES(self.SUBJECT_COMMIT,logical))
@@ -1953,7 +1958,7 @@ class DG18R0007CombinedReceiving(DG18ClaimScopeReceiving):
  REVISION='R5_HOSTED_UBUNTU24_DG18_R0007_COMBINED_SOURCE_20261207_V42'
  COMPILER_SHA='f30a5551d4edef57fcd642fbc0c784b17dcf76bdba447d870008e7090bf240c4'
  COMPILER_BYTES=261836
- SUBJECT_COMMIT=None
+ SUBJECT_COMMIT='bd92073f4e1cf79edddea2f3079c27eb8b892d91'
  PARENTS=(('5e4f639a3b4e15fa457f4b7ec91295e1dc1a2985',109486,'4aa9c44c49d758eb4d7542ed1d2bda76b826066eaefe790578d1894144a185b0',
            262037,'0c236b6238df7c98edf3ec6a3f16522dbf3c63e8a041677a999949cb8cd44567'),
           ('1d0c64bf25bd2b01094f64353e06713198288133',99442,'be48712c7c40aa54e39936d0edca8bf8a63f8fe599320814391cbb3b392bd217',
@@ -2427,6 +2432,10 @@ class Realhost0175CurrentReceiving(unittest.TestCase):
 @unittest.skipUnless(os.name=='posix','C5 source custody needs POSIX descriptor/mode controls')
 class FinalAdmissionReceiving(unittest.TestCase):
  def test_v48_held_selection_and_frozen_v47(self):
+  retained_temp=tempfile.TemporaryDirectory(prefix='c5-v48-retained-context-')
+  self.addCleanup(retained_temp.cleanup)
+  retained=_ordinary_progress_fixture['materialize'](CHECKOUT,Path(retained_temp.name),'c5')
+  self.enterContext(mock.patch.dict(globals(),ROOT=retained))
   L=load(ROOT/LOADER,'final_admission_loader')
   S=load(ROOT/'scripts/qualify-work-graph-c5-setup.py','final_admission_setup')
   with tempfile.TemporaryDirectory() as td:
@@ -2451,9 +2460,37 @@ class FinalAdmissionReceiving(unittest.TestCase):
    current.CHECK();frozen.CHECK()
 
 
+@unittest.skipUnless(os.name=='posix','C5 source custody needs POSIX descriptor/mode controls')
+class OrdinaryProgressReceiving(unittest.TestCase):
+ def test_v49_held_selection_and_frozen_v48(self):
+  L=load(ROOT/LOADER,'ordinary_progress_loader')
+  S=load(ROOT/'scripts/qualify-work-graph-c5-setup.py','ordinary_progress_setup')
+  with tempfile.TemporaryDirectory() as td:
+   prior=_ordinary_progress_fixture['materialize'](CHECKOUT,Path(td)/'prior','c5')
+   old=load(prior/LOADER,'ordinary_progress_prior')
+   for key in vars(old):
+    if key.isupper() and key!='ROOT':
+     self.assertEqual(literal(getattr(L,key)),literal(getattr(old,key)),key)
+   revision=L.R5_DG18_ORDINARY_PROGRESS_SOURCE_REVISION
+   previous=L.R5_DG18_FINAL_ADMISSION_SOURCE_REVISION
+   selection=L._selection(L.R5_HOSTED_PROFILE,revision)
+   held=L._selection(L.R5_HOSTED_PROFILE,previous)
+   self.assertEqual(set(selection[0])-set(held[0]),{selection[1],selection[3]})
+   self.assertEqual(set(held[0])-set(selection[0]),{held[1],held[3]})
+   self.assertEqual({k for k in selection[0].keys() & held[0].keys() if selection[0][k]!=held[0][k]},{COMPILER})
+   with self.assertRaises(ValueError):L._selection('foreign',revision)
+   current=S.hosted_current_owner(ROOT)
+   frozen=L._Engine(L.R5_HOSTED_PROFILE,source_revision=previous).load()
+   self.assertEqual(current.Q.LOADED_COMPILER,(ROOT/COMPILER).read_bytes())
+   self.assertEqual(frozen.Q.LOADED_COMPILER,(prior/COMPILER).read_bytes())
+   self.assertNotEqual(current.Q.LOADED_COMPILER,frozen.Q.LOADED_COMPILER)
+   current.CHECK();frozen.CHECK()
+
+
 if __name__=='__main__':
  _realhost_0175_fixture['prime'](CHECKOUT)
  _final_admission_fixture['prime'](CHECKOUT)
+ _ordinary_progress_fixture['prime'](CHECKOUT)
  _managed_named_fixture['prime'](CHECKOUT)
  _compatibility_fixture['prime'](CHECKOUT)
  fixture=load(ROOT/'tests/c5-selected-source-fixture.py','pre_f_selected_fixture')
@@ -2503,8 +2540,9 @@ if __name__=='__main__':
  for _name in sorted({LOADER,_prefetch.R5_HOSTED_ACL_NAMESPACE_EXECUTOR_MEMBER,*_pins,
                       *_selected['programs'],*_selected['payload_sources']}-{'scripts/qualify-work-graph-c5-setup.py'}):
   V41_SUBJECT_BYTES(_name)
- for _commit in ('5e4f639a3b4e15fa457f4b7ec91295e1dc1a2985','1d0c64bf25bd2b01094f64353e06713198288133'):
-  for _name in (COMPILER,LOADER,'scripts/qualify-work-graph-c5-setup.py'):SUBJECT_BYTES(_commit,_name)
+ SUBJECT_BYTES('40935d69320e16aa7ec1e487df41bc7e3fdad272',BUILDER)
+ for _commit in ('262475a05bd0ce422cfb37e84edb3e4cc26f774a','bd92073f4e1cf79edddea2f3079c27eb8b892d91','5e4f639a3b4e15fa457f4b7ec91295e1dc1a2985','1d0c64bf25bd2b01094f64353e06713198288133'):
+  for _name in (WRAPPER,BUILDER,COMPILER,LOADER,'scripts/qualify-work-graph-c5-setup.py'):SUBJECT_BYTES(_commit,_name)
  assert (lambda raw:(len(raw),sha(raw)))(V41_SUBJECT_BYTES(LOADER))==(99442,'be48712c7c40aa54e39936d0edca8bf8a63f8fe599320814391cbb3b392bd217')
  assert (len(V38_QUALIFIER_BYTES),sha(V38_QUALIFIER_BYTES))==(92522,'25214656b50c5c8a1529f624e54f7af8d5d7f8efa2858a0eaf3a36615d4c9267')
  V41_SOURCE_BYTES={}

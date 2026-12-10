@@ -15,6 +15,7 @@ import json
 import re
 
 FACTS_SCHEMA = "implementaudit.typed-pair-facts.v1"
+PROGRESS = "ordinary-progress"
 CANDIDATE_SCHEMA = "implementaudit.typed-pair-candidate.v1"
 INTENT_SCHEMA = "implementaudit.typed-pair-publication.v2"
 LEGACY_INTENT_SCHEMA = "implementaudit.typed-pair-publication.v1"
@@ -190,7 +191,11 @@ def parse_facts(raw, compiler):
           and OID_RE.fullmatch(expected["invalidation_oid"]) is not None), "FACTS_SCHEMA", "expected invalidation")
     _need(type(expected["target_epoch"]) is str and EPOCH_RE.fullmatch(expected["target_epoch"]) is not None,
           "FACTS_SCHEMA", "expected target_epoch")
-    _need(expected["boundary"] in NATIVE_BOUNDARIES, "FACTS_SCHEMA", "expected boundary is not native")
+    if expected["boundary"] == PROGRESS:
+        _need(kind == "UPDATE" and "native_episode" not in value and _has_progress_input(value),
+              "PROGRESS_SCOPE", "requires explicit changes without a native episode")
+    else:
+        _need(expected["boundary"] in NATIVE_BOUNDARIES, "FACTS_SCHEMA", "expected boundary is not native")
     if kind == "INITIAL":
         _need(expected["target_epoch"] == "G0001", "TARGET_EPOCH_NOT_NEXT", "INITIAL publishes G0001")
         _need(type(value["pair_id"]) is str and value["pair_id"], "FACTS_SCHEMA", "pair_id")
@@ -675,6 +680,64 @@ def _parse_predecessor(obs, pred, rcs):
     return parsed, index["owner_map"]
 
 
+def _has_progress_input(facts):
+    return bool(facts.get("changes") or isinstance(facts.get("work_graph"), dict)
+                or (isinstance(facts.get("evidence"), list) and facts["evidence"]))
+
+
+def require_progress_change(before, after, old_artifacts, artifacts):
+    _need(before != after or old_artifacts != artifacts, "PROGRESS_UNCHANGED")
+
+
+def _progress_call(fn, *args):
+    try:
+        return fn(*args)
+    except ValueError as exc:
+        raise TypedPairRefusal(str(exc)) from exc
+
+
+def migrated_event(facts, chp):
+    return _progress_call(chp.migrated_event, facts)
+
+
+def render_migrated_progress(preimage, draft, transition, facts, chp, limit):
+    return _progress_call(chp.render_migrated_progress, preimage, draft, transition, facts, limit)
+
+
+def migrated_progress_payload(preimage, facts, chp):
+    return _progress_call(chp.migrated_progress_payload, preimage, facts)
+
+
+def progress_invalidation(facts, obs):
+    """Derive claim-owned publication provenance, never a native occurrence.
+
+    Called after strict facts decoding. A retry still presents the original
+    predecessor and invalidation. Only its own T2 intent can explain drift.
+    """
+    expected, pred = facts["expected"], obs.get("predecessor")
+    _need(facts["kind"] == "UPDATE" and expected["boundary"] == PROGRESS
+          and facts["controller"] == obs["controller"] and "native_episode" not in facts
+          and _has_progress_input(facts), "PROGRESS_SCOPE")
+    _need(pred is not None and pred["receipt_token"] == expected["predecessor_receipt"]
+          and next_epoch(pred["receipt"]["continuity_epoch"]) == expected["target_epoch"],
+          "PROGRESS_PREDECESSOR_DRIFT")
+    prior = pred["receipt"]["invalidation_oid"]
+    prior = None if prior == "none" else prior
+    _need(expected["invalidation_oid"] == prior, "INVALIDATION_DRIFT", "progress predecessor")
+    digest = sha256(obs["facts_raw"])
+    raw = ("\t".join(("implementaudit.continuity-invalidation.v1", obs["controller"],
+                      obs["controller_oid"], obs["claim_id"], PROGRESS, "progress-" + digest)) + "\n").encode()
+    live, pending = obs["invalidation"], obs["pending_intent"]
+    if pending is None:
+        _need((None if live is None else live["oid"]) == prior, "INVALIDATION_DRIFT", "progress preempted")
+    else:
+        _need(live is not None and live["boundary"] == pending["boundary"] == PROGRESS
+              and live["oid"] == pending["invalidation_oid"] == blob_oid(raw)
+              and pending["candidate"]["facts_sha256"] == digest,
+              "INVALIDATION_DRIFT", "unresolved publication or superseding event")
+    return raw
+
+
 def _update(facts, obs, chp, rcs, compiler):
     pred = obs.get("predecessor")
     code = "PREDECESSOR_NOT_CURRENT_OR_NOT_STALE_BY_ONE_INVALIDATION"
@@ -685,11 +748,14 @@ def _update(facts, obs, chp, rcs, compiler):
     _need(receipt["controller_oid"] == obs["controller_oid"], "CONTROLLER_DRIFT", "predecessor controller")
     _need(sha256(pred["state"]) == receipt["state_sha256"] and sha256(pred["roadmap"]) == receipt["roadmap_sha256"],
           code, "predecessor bytes differ from their receipt")
-    invalidation = obs["invalidation"]
-    _need(invalidation is not None and receipt["invalidation_oid"] != invalidation["oid"],
-          "BOUNDARY_ALREADY_CONSUMED", "no fresh native invalidation after the predecessor receipt")
-    _need(invalidation["boundary"] in NATIVE_BOUNDARIES
-          and facts["expected"]["boundary"] == invalidation["boundary"], "INVALIDATION_DRIFT", "boundary")
+    if facts["expected"]["boundary"] == PROGRESS:
+        invalidation = {"boundary": PROGRESS, "oid": blob_oid(progress_invalidation(facts, obs))}
+    else:
+        invalidation = obs["invalidation"]
+        _need(invalidation is not None and receipt["invalidation_oid"] != invalidation["oid"],
+              "BOUNDARY_ALREADY_CONSUMED", "no fresh native invalidation after the predecessor receipt")
+        _need(invalidation["boundary"] in NATIVE_BOUNDARIES
+              and facts["expected"]["boundary"] == invalidation["boundary"], "INVALIDATION_DRIFT", "boundary")
     epoch = next_epoch(receipt["continuity_epoch"])
     _need(facts["expected"]["target_epoch"] == epoch, "TARGET_EPOCH_NOT_NEXT", epoch)
     _need(obs["target_receipt_oid"] is None, "EPOCH_ALREADY_RECEIPTED", epoch)
@@ -701,7 +767,12 @@ def _update(facts, obs, chp, rcs, compiler):
     _need(identity["controller_id"] == obs["controller"] and identity["claim_id"] == obs["claim_id"]
           and identity["run_root_identity"] == obs["run_root_identity"], "CONTROLLER_DRIFT", "predecessor identity")
     old_continuation = _clone(bodies["STATE"]["payload"]["continuation"]["value"])
+    progress = invalidation["boundary"] == PROGRESS
+    if progress:
+        before = sha256(_canonical(chp, bodies))
     changed = apply_changes(bodies, facts["changes"], chp)
+    if progress:
+        after = sha256(_canonical(chp, bodies))
     identity = bodies["STATE"]["payload"]["identity"]["value"]
     if (identity["candidate"], identity["tree"]) != (obs["head"], obs["tree"]):
         identity.update(candidate=obs["head"], tree=obs["tree"])
@@ -710,6 +781,8 @@ def _update(facts, obs, chp, rcs, compiler):
     by_locator = {row["locator"]: row for row in old_ids.values() if row["role"] != "CONTINUITY_RECEIPT"}
     old_digest = {row["source_id"]: row["source_sha256"] for row in old_rows if row["source_kind"] == "ARTIFACT"}
     artifacts = {key: value for key, value in pred["artifacts"].items() if old_ids[key]["role"] != "CONTINUITY_RECEIPT"}
+    if progress:
+        prior_artifacts = dict(artifacts)
     declared = {row["locator"]: {old_digest[row["artifact_id"]]} for row in by_locator.values()
                 if row["role"] == "EVIDENCE"}
     graph_ref = next(row for row in old_ids.values() if row["role"] == "WORK_GRAPH")
@@ -770,6 +843,8 @@ def _update(facts, obs, chp, rcs, compiler):
         graph_raw, frontier, _ = work_graph(facts["work_graph"], compiler)
         changed.append("/ROADMAP/payload/frontier")
     artifacts[graph_ref["artifact_id"]] = graph_raw
+    if progress:
+        require_progress_change(before, after, prior_artifacts, artifacts)
     edits = facts.get("native_line_edits", {})
     profiles = {}
     for role in ("STATE", "ROADMAP"):
@@ -977,7 +1052,8 @@ def prepare(facts_raw, observed, *, projection, compiler):
                              ("run_root_identity", obs["run_root_identity"], "CONTROLLER_DRIFT"),
                              ("head", obs["head"], "HEAD_DRIFT"), ("tree", obs["tree"], "HEAD_DRIFT"),
                              ("invalidation_oid", live, "INVALIDATION_DRIFT")):
-        if facts["kind"] == "INITIAL" and key == "invalidation_oid":
+        # Ordinary publication checks the pre-T2 revision or its exact retained intent in _update.
+        if key == "invalidation_oid" and (facts["kind"] == "INITIAL" or expected["boundary"] == PROGRESS):
             continue
         _need(expected[key] == value, code, key)
     if facts["kind"] == "INITIAL":
@@ -1093,6 +1169,25 @@ def check_intent_record(record, controller, claim_id, run_root_identity, epoch):
               all("dg18-native-" + name.lower() in candidate["artifact_blobs"] for name in NATIVE_CHECKPOINT_NAMES),
               "INTENT_MALFORMED", "incomplete native derived file population")
     return record
+
+
+def check_progress_binding(intent, receipt, receipt_oid, predecessor, invalidation):
+    """Join an already schema-checked intent to its actual v2 receipt and event."""
+    code = "PROGRESS_BINDING_MISMATCH"
+    _need(intent is not None and intent["schema"] == INTENT_SCHEMA and intent["kind"] == "UPDATE"
+          and intent["boundary"] == receipt["boundary"] == PROGRESS
+          and all(intent[k] == receipt[k] for k in ("head", "tree", "controller_oid", "invalidation_oid"))
+          and intent["predecessor"]["kind"] == "RECEIPT"
+          and intent["predecessor"]["reference"] == predecessor, code)
+    candidate = intent["candidate"]
+    _need(candidate["predicted_receipt_oid"] == receipt_oid
+          and SHA_RE.fullmatch(candidate["facts_sha256"])
+          and invalidation == {"boundary": PROGRESS, "oid": receipt["invalidation_oid"],
+                               "event": "progress-" + candidate["facts_sha256"]}, code)
+    files = {row["path"]: row["sha256"] for row in candidate["files"]}
+    _need(len(files) == len(candidate["files"]) and set(OWNED_FILES) <= files.keys()
+          and files["STATE.md"] == receipt["state_sha256"]
+          and files["ROADMAP.md"] == receipt["roadmap_sha256"], code)
 
 
 def intent_oids(record):
