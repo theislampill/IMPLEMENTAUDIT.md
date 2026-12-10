@@ -186,15 +186,14 @@ verify_receiver_reference() {
   [ "$receiver_requires_reproduction" = yes ] || return 0
   [ "$packet_hash_verified" = yes ] || \
     fail "RECEIVER_INCOMPLETE: reproduction requires a verified SHA-256 packet binding"
-  local claimed_commit current_ref live_commit provenance
-  claimed_commit="$(get claimed_tree)"
-  printf '%s' "$claimed_commit" | grep -qiE '^[0-9a-f]{40}$' || \
+  local current_ref live_commit provenance
+  printf '%s' "$claimed_tree" | grep -qiE '^[0-9a-f]{40}$' || \
     fail "RECEIVER_INCOMPLETE: current_state_ref requires a full claimed_tree commit identity"
   current_ref="$(get current_state_ref)"
   case "$current_ref" in
     git:HEAD) : ;;
     git:*)
-      [ "${current_ref,,}" = "git:${claimed_commit,,}" ] || \
+      [ "${current_ref,,}" = "git:${claimed_tree,,}" ] || \
         fail "RECEIVER_INCOMPLETE: current_state_ref must name the exact claimed commit"
       ;;
     file:*)
@@ -335,7 +334,7 @@ PY
   esac
   live_commit="$(git -C "$repo_root" rev-parse --verify HEAD 2>/dev/null)" || \
     fail "RECEIVER_INCOMPLETE: current repository commit is unavailable"
-  [ "${claimed_commit,,}" = "$live_commit" ] || \
+  [ "${claimed_tree,,}" = "$live_commit" ] || \
     fail "RECEIVER_INCOMPLETE: current_state_ref commit is stale"
   provenance="$(get provenance_ref)"
   case "$provenance" in
@@ -347,59 +346,58 @@ PY
   printf 'check-handoff-packet: RECEIVER_ACCEPTANCE_STATE=COMPLETE — current-state identity verified; semantic/authority acceptance remains receiver-owned\n'
 }
 
+claimed_repo="$(get subject_repo)"
+claimed_branch="$(get claimed_branch)"
+claimed_tree="$(get claimed_tree)"
+claimed_clean="$(get claimed_clean)"
 has_claims="$(get has_state_claims)"
 # A sender's denial cannot erase a populated Class-1 claim. Only a genuinely
 # empty claim population may skip the existing live comparisons below.
 if [ "${has_claims,,}" = "no" ] &&
-   [ -z "$(get subject_repo)$(get claimed_branch)$(get claimed_tree)$(get claimed_clean)" ]; then
+   [ -z "$claimed_repo$claimed_branch$claimed_tree$claimed_clean" ]; then
   verify_receiver_reference
   printf 'check-handoff-packet: nothing mechanical to verify (no Class-1 state claims)\n'
   exit 0
 fi
 
 # Class 1: recompute continuation-critical state and compare.
-contradicted=0
 note=""
 
-claimed_repo="$(get subject_repo)"
 if [ -n "$claimed_repo" ]; then
   live_repo="$(git -C "$repo_root" rev-parse --show-toplevel 2>/dev/null)" || unverifiable subject_repo
   live_repo="$(basename "$live_repo")"
   case "$claimed_repo" in
     */"$live_repo"|"$live_repo") : ;;
-    *) contradicted=1; note="$note subject_repo(claimed=$claimed_repo live=$live_repo)";;
+    *) note+=" subject_repo(claimed=$claimed_repo live=$live_repo)";;
   esac
 fi
 
-claimed_branch="$(get claimed_branch)"
 if [ -n "$claimed_branch" ]; then
   live_branch="$(git -C "$repo_root" rev-parse --abbrev-ref HEAD 2>/dev/null)" || unverifiable claimed_branch
-  [ "$claimed_branch" = "$live_branch" ] || { contradicted=1; note="$note branch(claimed=$claimed_branch live=$live_branch)"; }
+  [ "$claimed_branch" = "$live_branch" ] || note+=" branch(claimed=$claimed_branch live=$live_branch)"
 fi
 
-claimed_tree="$(get claimed_tree)"
 if [ -n "$claimed_tree" ]; then
   # Full-SHA equality only: a prefix (even 39 chars) is never confirmed
   # tree identity — short tokens are display, not authority (#4; Fable
   # review of PR #30 found a 4-char prefix was accepted).
   if ! printf '%s' "$claimed_tree" | grep -qiE '^[0-9a-f]{40}$'; then
-    contradicted=1; note="$note tree(claimed=$claimed_tree — not a full 40-hex SHA; short identity is never confirmed)"
+    note+=" tree(claimed=$claimed_tree — not a full 40-hex SHA; short identity is never confirmed)"
   else
     live_tree="$(git -C "$repo_root" rev-parse HEAD 2>/dev/null)" || unverifiable claimed_tree
     if [ "${claimed_tree,,}" != "$live_tree" ]; then
-      contradicted=1; note="$note tree(claimed=$claimed_tree live=$live_tree)"
+      note+=" tree(claimed=$claimed_tree live=$live_tree)"
     fi
   fi
 fi
 
-claimed_clean="$(get claimed_clean)"
 if [ -n "$claimed_clean" ]; then
   live_status="$(git -C "$repo_root" status --porcelain 2>/dev/null)" || unverifiable claimed_clean
   if [ -z "$live_status" ]; then live_clean=yes; else live_clean=no; fi
-  [ "${claimed_clean,,}" = "$live_clean" ] || { contradicted=1; note="$note clean(claimed=$claimed_clean live=$live_clean)"; }
+  [ "${claimed_clean,,}" = "$live_clean" ] || note+=" clean(claimed=$claimed_clean live=$live_clean)"
 fi
 
-if [ "$contradicted" -eq 1 ]; then
+if [ -n "$note" ]; then
   printf 'check-handoff-packet: CONTRADICTED Class-1 claim(s):%s\n' "$note" >&2
   printf 'check-handoff-packet: abnormality class evidence-mismatch — receiver re-derivation WINS; dependent execution BLOCKS until acknowledged (audit NOT restarted)\n' >&2
   exit 1

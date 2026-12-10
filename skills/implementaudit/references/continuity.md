@@ -84,7 +84,9 @@ invalidation and next epoch. Supply old-value SHA-256 guarded replacements
 of continuation next_action, phase, status or last_check, or status or
 description on existing ROADMAP obligations or deferrals. Keep evidence and
 work_graph `UNCHANGED`. Omit native_line_edits and native_episode. The owner
-derives mirrors. This route cannot alter an existing grant, consume a pending
+derives native mirrors. A matching `/ROADMAP/payload/planning/value/action_selection/selected/<index>`
+stays unchanged unless replaced too with the same old SHA-256 and new next_action.
+This route cannot alter an existing grant, consume a pending
 boundary, amend an evidence ceiling or select a new graph.
 
 Review progress-facts.json and candidate-manifest.json from the empty
