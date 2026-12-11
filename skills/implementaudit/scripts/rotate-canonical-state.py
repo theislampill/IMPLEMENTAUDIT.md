@@ -1534,12 +1534,12 @@ def _checked_archive_write(recheck, operation):
         raise RotationError('archive effect uncertain, reconcile objects and refs before retry') from exc
 
 
-def _anchor_object(repo: Path, controller: str, raw: bytes, *, recheck=None) -> str:
+def _anchor_object(repo: Path, controller: str, raw: bytes, *, recheck=None, guards=None) -> str:
     oid = _checked_archive_write(recheck, lambda: _store_blob(repo, raw))
     ref = f'{ARCHIVE_PREFIX}/{controller}/objects/{oid}'
     old = _ref(repo, ref, absent=True)
     if old is None:
-        _checked_archive_write(recheck, lambda: git(repo, 'update-ref', ref, oid, ZERO_OID))
+        _checked_archive_write(recheck, lambda: _publish_progress_archive(repo, None, ref, oid, guards))
     elif old != oid:
         raise RotationError('retained object anchor drifted')
     if _ref(repo, ref) != oid or _blob(repo, oid) != raw:
@@ -1937,10 +1937,10 @@ def _archive_entry_descriptors_v1(records: list[tuple[dict, bytes]]) -> list:
     return entries
 
 
-def _archive_entries(repo: Path, controller: str, records: list[tuple[dict, bytes]], *, recheck=None) -> list:
+def _archive_entries(repo: Path, controller: str, records: list[tuple[dict, bytes]], *, recheck=None, guards=None) -> list:
     entries = _archive_entry_descriptors_v1(records)
     for item, (_, raw) in zip(entries, records):
-        if _anchor_object(repo, controller, raw, recheck=recheck) != item['blob_oid']:
+        if _anchor_object(repo, controller, raw, recheck=recheck, guards=guards) != item['blob_oid']:
             raise RotationError('archive object differs from the complete proposed input')
     return entries
 
@@ -2297,7 +2297,7 @@ def prepare_canonical_draft(repo: Path, run_root: Path, controller: str,
                             predecessor: dict, calibration: dict, *, tokenizer_bytes: bytes | None = None,
                             native_observation=None, profile: str | None = None,
                             successor_output_profile: str | None = None, _before_archive=None,
-                            _owner_operation_v1=None) -> dict:
+                            _owner_operation_v1=None, owner_guards=None) -> dict:
     """Called only after claim-run admission; creates no currentness authority.
 
     profile None follows the predecessor: grouped stays grouped, v2 stays v2.
@@ -2307,7 +2307,7 @@ def prepare_canonical_draft(repo: Path, run_root: Path, controller: str,
                                     predecessor, calibration, native_resume=False, tokenizer_bytes=tokenizer_bytes,
                                     native_observation=native_observation, profile=profile,
                                     successor_output_profile=successor_output_profile, _before_archive=_before_archive,
-                                    _owner_operation_v1=_owner_operation_v1)
+                                    _owner_operation_v1=_owner_operation_v1, owner_guards=owner_guards)
 
 
 @_scoped_git
@@ -2325,19 +2325,19 @@ def _read_complete_preparation_v1(repo: Path, run_root: Path, controller: str,
 
 @_scoped_git
 def prepare_native_resume_draft(repo: Path, run_root: Path, controller: str,
-                                generation: str, predecessor: dict, *, native_boundary: str) -> dict:
+                                generation: str, predecessor: dict, *, native_boundary: str, owner_guards=None) -> dict:
     if type(native_boundary) is not str or native_boundary not in _hot_projection_module._V2_NATIVE_BOUNDARIES:
         raise RotationError('native resume requires the validated invalidation boundary')
     return _prepare_preserved_preimage_draft(repo, run_root, controller, generation, predecessor,
-                                             native_boundary=native_boundary)
+                                             native_boundary=native_boundary, owner_guards=owner_guards)
 
 
 @_scoped_git
 def prepare_c02_correction_draft(repo: Path, run_root: Path, controller: str,
-                                  generation: str, predecessor: dict, correction_record: dict) -> dict:
+                                  generation: str, predecessor: dict, correction_record: dict, *, owner_guards=None) -> dict:
     """Prepare only; the claim owner must separately admit fresh C02 semantics."""
     return _prepare_preserved_preimage_draft(repo, run_root, controller, generation, predecessor,
-                                           preservation_kind='c02-correction', correction_record=correction_record)
+                                           preservation_kind='c02-correction', correction_record=correction_record, owner_guards=owner_guards)
 
 
 @_scoped_git
@@ -2345,7 +2345,7 @@ def prepare_progress_draft(repo, run_root, controller, generation, predecessor, 
     """Archive the immutable prior pair. Edits are replayed only on the successor."""
     return _prepare_preserved_preimage_draft(repo, run_root, controller, generation, predecessor,
                                              preservation_kind="ordinary-progress", progress_facts=facts, preview=preview,
-                                             progress_guards=owner_guards)
+                                             owner_guards=owner_guards)
 
 
 def _successor_transition(predecessor, kind, boundary, invalidation_oid):
@@ -2390,13 +2390,15 @@ def _progress_size_preview(preimage, predecessor, facts, action, profile, output
 
 
 def _progress_archive_guards(predecessor, extra):
+    if callable(extra):
+        extra = extra()
+    if predecessor is None:
+        return extra or {}
     controller = predecessor['controller']
     guards = {predecessor['pointer_ref']: predecessor['pointer_oid'],
               predecessor['receipt_ref']: predecessor['receipt_oid'],
               'refs/implementaudit/current-generation-migrations/' + controller: predecessor['migration_marker_oid'],
               'refs/implementaudit/continuity-invalidations/' + controller: predecessor['invalidation_oid']}
-    if callable(extra):
-        extra = extra()
     for name, expected in (extra or {}).items():
         if name in guards and guards[name] != expected:
             raise RotationError('conflicting progress archive guard')
@@ -2404,8 +2406,17 @@ def _progress_archive_guards(predecessor, extra):
     return guards
 
 
+def _verify_preparation_cut(repo, guards):
+    for name, old in guards.items():
+        actual = git(repo, 'rev-parse', 'HEAD').decode().strip() if name == 'HEAD' else _ref(repo, name, absent=True)
+        if actual != old:
+            raise RotationError('progress owner map preempted')
+
+
 def _publish_progress_archive(repo, predecessor, ref, oid, extra):
     guards = _progress_archive_guards(predecessor, extra)
+    if not guards:
+        return git(repo, 'update-ref', ref, oid, ZERO_OID)
     commands = [b'start\0']
     for name, expected in sorted(guards.items()):
         if not (name == 'HEAD' or re.fullmatch(r'refs/implementaudit/[A-Za-z0-9._/-]+', name)):
@@ -2419,7 +2430,7 @@ def _publish_progress_archive(repo, predecessor, ref, oid, extra):
 def _prepare_preserved_preimage_draft(repo: Path, run_root: Path, controller: str,
                                       generation: str, predecessor: dict, *,
                                       preservation_kind='native-resume', correction_record=None, native_boundary=None,
-                                      progress_facts=None, preview=False, progress_guards=None) -> dict:
+                                      progress_facts=None, preview=False, owner_guards=None) -> dict:
     """Preserve an exact migrated preimage after a native owner boundary.
 
     No caller owner map or protected updates are accepted. Only current source
@@ -2553,10 +2564,12 @@ def _prepare_preserved_preimage_draft(repo: Path, run_root: Path, controller: st
         if progress and names:
             raise RotationError('ordinary progress refuses an unanchored generation')
         if not progress:
+            _verify_preparation_cut(repo, owner_guards or {})
             _mkdir(owner_map_path.parent, run_root)
             if owner_map_path.name in names:
                 _exact_preparation_file_v1(owner_map_path, owner_raw, run_root)
             else:
+                _verify_preparation_cut(repo, owner_guards or {})
                 _write_verified(owner_map_path, owner_raw, run_root)
         prepared = None
     if prepared is None:
@@ -2566,7 +2579,7 @@ def _prepare_preserved_preimage_draft(repo: Path, run_root: Path, controller: st
                                             correction_record_oid=correction_oid, profile=profile,
                                             progress_digest=progress_digest, progress_sizes=progress_sizes,
                                             progress_map=owner_raw if progress and not names else None,
-                                            progress_guards=progress_guards,
+                                            owner_guards=owner_guards,
                                             successor_output_profile=output_profile)
     check_guards()
     _check_memory_budget()
@@ -2658,7 +2671,7 @@ def _prepare_canonical_draft(repo: Path, run_root: Path, controller: str,
                              started: float | None = None, tokenizer_bytes: bytes | None = None,
                              preservation_kind='native-resume', correction_record_oid=None, native_boundary=None,
                              native_observation=None, profile: str | None = None, progress_digest=None, progress_sizes=None,
-                             progress_map=None, progress_guards=None,
+                             progress_map=None, owner_guards=None,
                              successor_output_profile: str | None = None, _before_archive=None,
                              _complete_read=False, _owner_operation_v1=None) -> dict:
     import time
@@ -2855,17 +2868,15 @@ def _prepare_canonical_draft(repo: Path, run_root: Path, controller: str,
     manifest.update(runtime_metadata)
     archive_raw = canonical_bytes(manifest)
     if retained_archive_oid is None:
-        if tokens_selected and _anchor_object(repo, controller, tokenizer_bytes, recheck=check_write) != TOKENIZER_OID:
+        if tokens_selected and _anchor_object(repo, controller, tokenizer_bytes, recheck=check_write, guards=owner_guards) != TOKENIZER_OID:
             raise RotationError('tokenizer retention identity mismatch')
-        if _archive_entries(repo, controller, records, recheck=check_write) != manifest['entries']:
+        if _archive_entries(repo, controller, records, recheck=check_write, guards=owner_guards) != manifest['entries']:
             raise RotationError('archive preparation input changed')
         archive_oid = _checked_archive_write(check_write, lambda: _store_blob(repo, archive_raw))
-        if preservation_kind == 'ordinary-progress':
-            # Fence the same physical source tuple in the archive CAS. Do not
-            # occupy a generation directory before winning that transaction.
-            _publish_progress_archive(repo, predecessor, archive_ref, archive_oid, progress_guards)
-        else:
-            _checked_archive_write(check_write, lambda: git(repo, 'update-ref', archive_ref, archive_oid, ZERO_OID))
+        # The original progress predecessor and the current receiving cut fence
+        # this create. Other mutations bind their separately captured receiving cut.
+        pred = predecessor if preservation_kind == 'ordinary-progress' else None
+        _checked_archive_write(check_write, lambda: _publish_progress_archive(repo, pred, archive_ref, archive_oid, owner_guards))
     else:
         archive_oid = retained_archive_oid
         if _blob(repo, archive_oid) != archive_raw:
@@ -2875,16 +2886,13 @@ def _prepare_canonical_draft(repo: Path, run_root: Path, controller: str,
         # The retained branch above required exact reconstructed manifest bytes,
         # including the map blob, predecessor, policy, and reviewed facts digest.
         # Only create an absent file. Never replace a torn map or replay a CAS.
-        expected = _progress_archive_guards(predecessor, progress_guards)
-        expected[archive_ref] = archive_oid
         def check_map_custody():
-            for name, old in expected.items():
-                actual = (git(repo, 'rev-parse', 'HEAD').decode().strip() if name == 'HEAD'
-                          else _ref(repo, name, absent=True))
-                if actual != old:
-                    raise RotationError('progress owner map preempted')
+            expected = _progress_archive_guards(predecessor, owner_guards)
+            expected[archive_ref] = archive_oid
+            _verify_preparation_cut(repo, expected)
         check_map_custody()
         _mkdir(generation_root, run_root)
+        check_map_custody()
         _write_verified(owner_map_path, owner_raw, run_root)
         check_map_custody()
     pointers = _pointers(preimage, archive_ref, archive_oid, sha256(archive_raw), generation)

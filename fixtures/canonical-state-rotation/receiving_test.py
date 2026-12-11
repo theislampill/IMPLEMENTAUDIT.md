@@ -468,6 +468,28 @@ class Publication(unittest.TestCase):
         self.assertTrue(self.ref(c._typed_publication_ref(self.ctx, self.target)))
         self.assertIsNone(self.ref(self.receipt))
 
+    def test_pre_pointer_superseding_rotation_conflict(self):
+        r = create(self.folder, self.ctx, 'health', self.predecessor)
+        decision = r.receive(r.enroll())
+        key = permit(r, decision, 'use-health')
+        r.inspect(r.dispatch(decision, key)['record'])
+        original = c._dg18_maintenance_effect_v1
+        reports = []
+        def before_archive(ctx, method, *args, **kwargs):
+            result = original(ctx, method, *args, **kwargs)
+            if method == 'read_selected_dg18_rotation_hold_v1' and not reports:
+                reports.append(r.conflict('report received before superseding archive'))
+            return result
+        def archives():
+            return c.git(r.repo, 'for-each-ref', '--format=%(refname) %(objectname)', 'refs/implementaudit/state-archives/')
+        before = archives()
+        with patch.object(c, '_dg18_maintenance_effect_v1', before_archive), self.assertRaises(c.RotationError):
+            c.run_canonical_rotation_v1(self.ctx, self.subject.run / 'owner-map.json',
+                                        c.projection_helper().calibration_contract_v1())
+        self.assertEqual(len(reports), 1)
+        self.assertEqual(archives(), before)
+        self.assertIsNone(self.ref(self.receipt))
+
     def test_pre_pointer_fresh(self):
         self.ready(role='health')
         result = self.dispatch()
@@ -491,6 +513,8 @@ class Publication(unittest.TestCase):
         original = helper._publish_progress_archive
         captured = []
         def expire(repo, pred, ref, oid, extra):
+            if pred is None:
+                return original(repo, pred, ref, oid, extra)
             captured.append(ref)
             with patch.object(gate, 'check_time', side_effect=gate.Hold('expired')):
                 original(repo, pred, ref, oid, extra)

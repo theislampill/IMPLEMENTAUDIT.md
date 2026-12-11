@@ -148,8 +148,8 @@ POINTER_KEYS = {"schema", "controller", "claim_id", "run_root_identity",
                 "projection_schema", "state_sha256", "roadmap_sha256",
                 "protected_manifest_sha256", "archive_manifest_sha256", "exact_next_action"}
 MAX_BYTES = 64 * 1024 * 1024
-_PROJECTION_MODULE_BYTES = 205808
-_PROJECTION_MODULE_SHA256 = '51d21a15a6cf8f509a1b0d0b4d218b213bea8a203a869e5bc1f8b63e32274377'
+_PROJECTION_MODULE_BYTES = 206296
+_PROJECTION_MODULE_SHA256 = 'cb1922587bec170f72eae075648a90c59e575f211e44e941645875841d3d9cfc'
 _TYPED_PAIR_MODULE_BYTES = 71508
 _TYPED_PAIR_MODULE_SHA256 = '1f76dd75deace01d6ab94821961b0e668edf4a2203c067d64814f4c37d91a92f'
 
@@ -5095,7 +5095,7 @@ def run_canonical_rotation_v1(context, owner_map_path, calibration, *, tokenizer
                 token_input['native_observation'] = native_lease
             preparation_args = (context['repo'], context['run_root'], context['controller'], generation,
                                 owner_map_path, predecessor, calibration)
-            preparation_options = dict(token_input, _before_archive=lambda: _dg18_maintenance_effect_v1(
+            preparation_options = dict(token_input, owner_guards=context['_dependency_refs'], _before_archive=lambda: _dg18_maintenance_effect_v1(
                 context, 'read_selected_dg18_rotation_hold_v1'))
             try:
                 prepared = helper.prepare_canonical_draft(*preparation_args, **preparation_options)
@@ -5197,7 +5197,7 @@ def resume_native_generation_v1(context, boundary, epoch, pointer_token, invalid
         with RetainedInputs(paths) as observation:
             prepared = projection_helper().prepare_native_resume_draft(context['repo'], context['run_root'],
                         context['controller'], next_epoch(predecessor['projection_generation_id']), predecessor,
-                        native_boundary=source['invalidation']['boundary'])
+                        native_boundary=source['invalidation']['boundary'], owner_guards=context['_dependency_refs'])
             observation.verify()
             validate_prepared(context, prepared, predecessor)
             if authorities(context) != source['observed']:
@@ -5259,7 +5259,7 @@ def run_c02_correction_v1(context, correction_record_oid):
             if not callable(prepare):
                 raise RotationError('C02 projection preparation interface is unavailable')
             prepared = prepare(context['repo'], context['run_root'], context['controller'],
-                               next_epoch(predecessor['projection_generation_id']), predecessor, correction)
+                               next_epoch(predecessor['projection_generation_id']), predecessor, correction, owner_guards=context['_dependency_refs'])
             observation.verify()
             validate_prepared(context, prepared, predecessor)
             if authorities(context) != source['observed']:

@@ -218,7 +218,11 @@ class Receiver:
                         and interrupted == dict(appointment=old['appointment'], phase=old['phase'])
                         and old['phase'] in ('pending', 'affirmed', 'attempt'),
                         'unrelated or resolved interruption')
-                if old['phase'] == 'attempt':
+                if old['phase'] == 'attempt' and old['fields']['action'] in ('use-health', 'promote'):
+                    # These actions return a release only after the received CAS.
+                    # Winning enrollment against this exact attempt supersedes that CAS.
+                    require(self.plan.get('recovery') is None, 'observation confers no publication retry')
+                elif old['phase'] == 'attempt':
                     recovery = self.plan.get('recovery')
                     require(old['fields']['action'] in PUBLICATIONS and recovery is not None,
                             'no established recoverable partial publication')
@@ -388,6 +392,8 @@ class Receiver:
         require(observed[self.ref] == head, 'changed during reconciliation')
         status = {'pending': 'NO_DISPATCH', 'affirmed': 'NO_DISPATCH',
                   'received': 'RECEIVED', 'attempt': 'EFFECT_UNCERTAIN'}[record['phase']]
+        if record['phase'] == 'attempt' and record['fields']['action'] in ('promote', 'use-health'):
+            status = 'NO_RECEIVED_RELEASE_AT_THIS_CUT'
         binding = record['fields'].get('publication')
         if record['phase'] == 'attempt' and binding:
             if self.completed(binding, observed):
@@ -470,6 +476,7 @@ class Receiver:
             require(claim.read_ref(self.repo, self.ref) == ticket, 'attempt superseded')
             if kind in PUBLICATIONS:
                 require(digest(claim.read_regular(facts)) == detail['facts_sha256'], 'changed facts')
+            deadline()
             return {self.ref: ticket, **vetoes}
         try:
             guarded()

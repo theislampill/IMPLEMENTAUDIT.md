@@ -2257,3 +2257,11 @@ persist a conflict after evidence drift. Reconciliation reads retained state
 without granting or spending authority. See scripts/native-receiving.py,
 the claim owner's receiving guards and fixtures/canonical-state-rotation/receiving_test.py.
 Qualification scope is recorded separately for each exercised route.
+
+A superseding rotation can start on a clean received cut and encounter a
+later report before publishing its archive. The earlier c13 checkpoint
+withheld the final controller update but still created the generation archive.
+The successor passes the captured cut to the existing archive producer for
+object-anchor and generation-ref creation. Each creation verifies the guard
+refs in its own Git transaction. Nothing reverses earlier landed references.
+The regression is test_pre_pointer_superseding_rotation_conflict.

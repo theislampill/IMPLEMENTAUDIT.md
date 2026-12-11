@@ -1486,7 +1486,7 @@ def _native_document(data, path, schema):
     if obj.get('schema') != schema:
         raise WorkGraphError(f'{path}: unknown native metadata schema')
     return obj
-_NATIVE_STATIC_OWNER_SHA256 = '5b162ebf09057dbbccb0fd2411463784b06d6cb189cf44d634ee8de40805959c'
+_NATIVE_STATIC_OWNER_SHA256 = 'fa4c5629c2bcf839e4c5a580a5c8379e35cc9492bfa784f26b029134174fee6d'
 _NATIVE_STATIC_OWNER_BYTES = 469470
 _NATIVE_STATIC_OWNER_PROFILES_V1 = {
     'e851734f2eefa852096891c1898952861fe67fddea1b89b297c3ab0433f9e9e4': 446781,
@@ -1511,7 +1511,7 @@ _NATIVE_STATIC_OWNER_PROFILES_V1 = {
     '1b47e79b7255858cc3f1e5eafdfa8b63b7a83172ed022442e1eb25dda2419bb3': 465639,
     'bcc4e08e8b7dec1392ed53f78b97480c81d1d2ebd673a94d97d37881ee82865f': 466916,
     'fa4e67f567bac30e17b88fcb7185c42afe595ec90bf7c9ab8ce45350f6f3c12e': 468193,
-    '5b162ebf09057dbbccb0fd2411463784b06d6cb189cf44d634ee8de40805959c': 469470,
+    'fa4c5629c2bcf839e4c5a580a5c8379e35cc9492bfa784f26b029134174fee6d': 469470,
 }
 NATIVE_SOURCE_MAX_ENTRIES = 1024
 NATIVE_SOURCE_MAX_FILES = 256
@@ -2066,7 +2066,7 @@ _NATIVE_COMBINED_CURRENT_PAIR_V1 = (
 _NATIVE_SIX_SOURCE_PAIR_V1 = (
     '50e2417a05007b34f38417fb891c8e6f806c7df25d008659939f2dc08b2a0383',
     'd8b046b5417dce13ed66a5ac5fffaf3d18fae40c97d42aef8b38470500d575a6')
-_NATIVE_CONTINUITY_TRANSPORT_SHA256 = 'c21a3bb223459f106069866c654153b7a6fec2686cac760929f840591ca80aa8'
+_NATIVE_CONTINUITY_TRANSPORT_SHA256 = 'b81c10fbd6aadfa78dedc3ecadf2ed3c3077ed0468716ca7bef0698aceaa0f75'
 _NATIVE_CONTINUITY_TRANSPORT_BYTES = 140017
 
 
@@ -2413,7 +2413,7 @@ _NATIVE_ROUTE_PRODUCER_PROFILES_V1 = {
     '7ecab75ac5be430104252ca1f9cafe3f8bd18bd39e3b1633bf49ae9684a7edec': 412951,
     '2b7ff48b45d8b6c858e34f3930049abcf2e6e1dfb6b4ca143f66ec88e9cfd5c9': 413192,
     'a3481380128f9f8e79269652afb1929162d35f6095bccccd4addb2bbcfdd34ec': 413433,
-    'beadeb712045653d9520a5c9b1739b9502abdafed4aed7b5d542d2094bf5d25f': 413674,
+    '0c7a8942bd161c8193c63ada6efde3866e4dc49a3efd5e2de06ae4eb260ec8fa': 413674,
 }
 
 
@@ -3752,51 +3752,43 @@ def _native_operation_output_v1(operation, run_root, repo_root, operands):
     return output
 
 def main(argv: list[str]) -> int:
-    if len(argv) > 1 and argv[1] in {'--select-native', '--recursive-native', '--reconcile-native'}:
+    mode = argv[1] if len(argv) > 1 else ''
+    native = {'--select-native': 4, '--recursive-native': 5, '--reconcile-native': 8}
+    if mode in native or mode in ('--inspect-native', '--native-run'):
         try:
-            expected = {'--select-native': 4, '--recursive-native': 5, '--reconcile-native': 8}[argv[1]]
-            if len(argv) != expected:
-                raise WorkGraphError('native operation requires RUN_ROOT REPO_ROOT and its exact contract inputs')
-            output = _native_operation_output_v1(argv[1], argv[2], argv[3], argv[4:])
+            if mode in native:
+                if len(argv) != native[mode]:
+                    raise WorkGraphError('native operation requires RUN_ROOT REPO_ROOT and its exact contract inputs')
+                output = _native_operation_output_v1(mode, argv[2], argv[3], argv[4:])
+            else:
+                expected = 3 if mode == '--inspect-native' else 4
+                if len(argv) != expected:
+                    raise WorkGraphError('usage: --inspect-native RUN_ROOT or --native-run RUN_ROOT REPO_ROOT')
+                output = canonical_json_v1(read_native_run_v1(argv[2], None if expected == 3 else argv[3]))
             sys.stdout.buffer.write(output)
             return 0
         except (OSError, WorkGraphError) as exc:
             print(f'compile-work-graph: {exc}', file=sys.stderr)
             return 2
-    if len(argv) > 1 and argv[1] in {'--inspect-native', '--native-run'}:
-        try:
-            expected = 3 if argv[1] == '--inspect-native' else 4
-            if len(argv) != expected:
-                raise WorkGraphError('usage: --inspect-native RUN_ROOT or --native-run RUN_ROOT REPO_ROOT')
-            graph = read_native_run_v1(argv[2], None if expected == 3 else argv[3])
-            sys.stdout.buffer.write(canonical_json_v1(graph))
-            return 0
-        except (OSError, WorkGraphError) as exc:
-            print(f'compile-work-graph: {exc}', file=sys.stderr)
-            return 2
-    proximal_mode = argv[1] if len(argv) > 1 and argv[1].startswith('--proximal-') else None
-    native_mode = len(argv) > 1 and argv[1] == '--native-a-g'
-    supported_modes = {'--proximal-schedule': {3}, '--proximal-advance': {5}, '--proximal-action-selection': {3, 6}, '--proximal-reconcile': {5}}
-    invalid_mode = proximal_mode is not None and proximal_mode not in supported_modes
-    invalid_arity = proximal_mode is not None and (not invalid_mode) and (len(argv) not in supported_modes[proximal_mode])
-    if invalid_mode or invalid_arity or (native_mode and len(argv) != 3) or (proximal_mode is None and (not native_mode) and (len(argv) not in {2, 3})):
+    modes = {
+        '--proximal-schedule': ((3,), compile_proximal_schedule_v1),
+        '--proximal-advance': ((5,), issue_proximal_advance_v1),
+        '--proximal-reconcile': ((5,), reconcile_proximal_results_v1),
+        '--proximal-action-selection': ((3, 6), compile_proximal_action_selection_v1),
+        '--native-a-g': ((3,), compile_native_a_g_v1),
+    }
+    selected = mode in modes
+    arities = modes[mode][0] if selected else () if mode.startswith('--proximal-') else (2, 3)
+    if len(argv) not in arities:
         print('usage: compile-work-graph.py WORK_GRAPH.json [PRODUCT_AUTHORITY.json]\n   or: compile-work-graph.py --proximal-schedule REQUEST.json\n   or: compile-work-graph.py --proximal-advance CONTEXT.json REQUEST.json PROJECTION.json\n   or: compile-work-graph.py --proximal-action-selection CONTEXT.json [REQUEST.json PROJECTION.json ADVANCE_TOKEN.json]\n   or: compile-work-graph.py --proximal-reconcile REQUEST.json PROJECTION.json RESULTS.json\n   or: compile-work-graph.py --native-a-g REQUEST.json', file=sys.stderr)
         return 2
-    path = pathlib.Path(argv[2] if proximal_mode or native_mode else argv[1])
+    path = pathlib.Path(argv[2] if selected else argv[1])
     try:
-        if native_mode:
-            projection = compile_native_a_g_v1(path.read_bytes())
-        elif proximal_mode == '--proximal-schedule':
-            projection = compile_proximal_schedule_v1(path.read_bytes())
-        elif proximal_mode == '--proximal-advance':
-            projection = issue_proximal_advance_v1(path.read_bytes(), pathlib.Path(argv[3]).read_bytes(), pathlib.Path(argv[4]).read_bytes())
-        elif proximal_mode == '--proximal-action-selection':
-            context_bytes = path.read_bytes()
-            token_path = None if len(argv) == 3 else pathlib.Path(argv[5])
-            inputs = (None, None, None) if token_path is None else (pathlib.Path(argv[3]).read_bytes(), pathlib.Path(argv[4]).read_bytes(), token_path.read_bytes())
-            projection = compile_proximal_action_selection_v1(context_bytes, *inputs)
-        elif proximal_mode == '--proximal-reconcile':
-            projection = reconcile_proximal_results_v1(path.read_bytes(), pathlib.Path(argv[3]).read_bytes(), pathlib.Path(argv[4]).read_bytes())
+        if selected:
+            inputs = [pathlib.Path(name).read_bytes() for name in argv[2:]]
+            if mode == '--proximal-action-selection' and len(inputs) == 1:
+                inputs.extend((None, None, None))
+            projection = modes[mode][1](*inputs)
         else:
             raw = path.read_bytes()
             authority_path = pathlib.Path(argv[2]) if len(argv) == 3 else None
