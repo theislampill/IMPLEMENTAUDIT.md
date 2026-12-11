@@ -494,34 +494,37 @@ class Receiver:
                 return 'BOUND_ARCHIVE_PREPARATION'
         return 'EFFECT_UNCERTAIN'
 
+    def _run_members(self):
+        root = self.context['run_root']
+        files = {}
+        def scan(path):
+            with claim.DirectoryPin(path) as pin:
+                names = pin.native.names() if pin.native is not None else os.listdir(pin.fd)
+                for name in sorted(names):
+                    leaf = path / name
+                    info = os.lstat(leaf)
+                    require(not claim.unsafe(info), 'aliased run member')
+                    key = leaf.relative_to(root).as_posix()
+                    if stat.S_ISDIR(info.st_mode):
+                        files[key] = dict(kind='directory', identity=[info.st_dev, info.st_ino])
+                        scan(leaf)
+                    else:
+                        require(stat.S_ISREG(info.st_mode) and info.st_nlink == 1, 'unsupported run member')
+                        raw = claim.read_regular(leaf)
+                        require(claim.snapshot(os.lstat(leaf)) == claim.snapshot(info), 'unstable run member')
+                        files[key] = dict(kind='file', identity=[info.st_dev, info.st_ino], size=len(raw),
+                                          sha256=digest(raw))
+                pin.verify()
+        scan(root)
+        return files
+
     def effects(self):
         """Read the physical run and the repository's authority refs on two matching cuts."""
-        root = self.context['run_root']
         def capture():
             authorities = claim.git(self.repo, 'for-each-ref', '--format=%(objectname) %(refname)',
                                     'refs/implementaudit/').decode().splitlines()
             refs = {name: oid for oid, name in (line.split(' ', 1) for line in authorities)}
-            files = {}
-            def scan(path):
-                with claim.DirectoryPin(path) as pin:
-                    names = pin.native.names() if pin.native is not None else os.listdir(pin.fd)
-                    for name in sorted(names):
-                        leaf = path / name
-                        info = os.lstat(leaf)
-                        require(not claim.unsafe(info), 'aliased run member')
-                        key = leaf.relative_to(root).as_posix()
-                        if stat.S_ISDIR(info.st_mode):
-                            files[key] = dict(kind='directory', identity=[info.st_dev, info.st_ino])
-                            scan(leaf)
-                        else:
-                            require(stat.S_ISREG(info.st_mode) and info.st_nlink == 1, 'unsupported run member')
-                            raw = claim.read_regular(leaf)
-                            require(claim.snapshot(os.lstat(leaf)) == claim.snapshot(info), 'unstable run member')
-                            files[key] = dict(kind='file', identity=[info.st_dev, info.st_ino], size=len(raw),
-                                              sha256=digest(raw))
-                    pin.verify()
-            scan(root)
-            return dict(subject=identity(self.context), refs=refs, run_members=files)
+            return dict(subject=identity(self.context), refs=refs, run_members=self._run_members())
         before = self.reconcile()
         first = capture()
         require(capture() == first and self.reconcile() == before, 'unstable effect census')
@@ -641,6 +644,13 @@ class Receiver:
                 fields['publication'].update(
                     archive_ref='refs/implementaudit/state-archives/' + self.context['controller'] + '/' + generation,
                     canonical_facts_sha256=digest(claim.canonical(data)))
+        expected_run_members = None
+        if kind == 'retry' and self.plan.get('prior_disposition_sha256') is not None:
+            ruling = load_pinned(self.directory / 'prior-disposition.json', self.plan['prior_disposition_sha256'])
+            require(ruling.get('disposition') == 'RECONCILED_PARTIAL_PUBLICATION', 'unexpected retry disposition')
+            basis = claim.read_regular(self.directory / 'prior-disposition-evidence')
+            require(digest(basis) == ruling['basis_sha256'], 'changed prior disposition evidence')
+            expected_run_members = claim.decode_json(basis)['population']['run_members']
         ticket = self.record('attempt', decision, fields, refs, recheck=live)
         def guarded():
             live()
@@ -654,6 +664,18 @@ class Receiver:
             if kind in PUBLICATIONS:
                 claim.update_refs(self.context, {fields['entry_ref']: (ticket, None)}, guarded(), claim_recheck=live)
                 context = dict(self.context, _receiving=guarded, _receiving_deadline=deadline, _publication_cut=refs)
+                if expected_run_members is not None:
+                    def admit_recovery():
+                        guards = guarded()
+                        lease = claim._RECEIVING_LEASE.get()
+                        require(lease is not None and lease[0] is context, 'recovery admission outside its publication lease')
+                        require(self._run_members() == expected_run_members,
+                                'partial-effect physical state drifted before retry admission')
+                        deadline()
+                        # Subsequent guards cover the publisher's own newly landed bytes.
+                        context['_receiving'] = guarded
+                        return guards
+                    context['_receiving'] = admit_recovery
                 result = claim.publish_typed_pair_v1(context, facts, detail['manifest_sha256'])
             else:
                 result = dict(action=kind, evidence=approved['fields']['evidence'], decision=decision,
