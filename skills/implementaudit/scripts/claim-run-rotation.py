@@ -149,7 +149,7 @@ POINTER_KEYS = {"schema", "controller", "claim_id", "run_root_identity",
                 "protected_manifest_sha256", "archive_manifest_sha256", "exact_next_action"}
 MAX_BYTES = 64 * 1024 * 1024
 _PROJECTION_MODULE_BYTES = 206922
-_PROJECTION_MODULE_SHA256 = '6fbca51802a7b85f124402c97c17b6103eb29736a88728261a63f65cb67f45be'
+_PROJECTION_MODULE_SHA256 = '465df938dca1ce6e189e859c5af7a5d61aa2ad68485c817105bb6e188b94964f'
 _TYPED_PAIR_MODULE_BYTES = 71508
 _TYPED_PAIR_MODULE_SHA256 = '1f76dd75deace01d6ab94821961b0e668edf4a2203c067d64814f4c37d91a92f'
 
@@ -1683,6 +1683,8 @@ def update_refs(context, updates, guards, *, observation=None, claim_recheck=Non
     """
     _check_forwarded_owner_operation_v1()
     repo = context['repo']
+    if '_dependency_refs' in context:
+        guards = dict(guards, **context['_dependency_refs'])
     if set(updates) & set(guards):
         raise RotationError("transaction contains overlapping guard and mutation refs")
     for ref, (new, old) in updates.items():
@@ -4025,6 +4027,7 @@ def materialize_c02_owner_revisions_v1(context, invalidation_token, decision, *,
     if operation.token != invalidation_token or operation.decision_bytes != canonical(decision):
         raise RotationError('C02 materialization substituted its selected operation')
     with rotation_lease(context):
+        context = _superseding_action(context)
         source = native_resume_source(context)
         predecessor, observed = source['predecessor'], source['observed']
         event_oid = exact_authority_token(context, 'invalidation', invalidation_token)
@@ -4368,6 +4371,7 @@ def publish_c02_correction_v1(context, prepared):
             or prepared['authority_ceiling'] != 'INERT_PREPARATION_NO_EFFECT_AUTHORITY'):
         raise RotationError("C02 publication requires one exact inert preparation")
     with rotation_lease(context), RetainedInputs(retained_owner_paths(context)) as observation:
+        context = _superseding_action(context)
         observation = _c02_compose_live_inputs_v1(context, observation)
         fresh = prepare_c02_correction_v1(context, prepared['invalidation_token'], prepared['decision'])
         # Local append evidence can appear after a crashed call; source/grant and
@@ -5053,6 +5057,7 @@ def run_canonical_rotation_v1(context, owner_map_path, calibration, *, tokenizer
     if successor_output_profile is not None and successor_output_profile != 'pooled-pair-v1':
         raise RotationError('unknown successor output profile')
     with rotation_lease(context):
+        context = _superseding_action(context)
         predecessor_read = _NativePredecessorReadV1(context) if native_input else None
         predecessor = predecessor_read.predecessor() if predecessor_read is not None else resolve_predecessor(context)
         owner_map_path = Path(owner_map_path)
@@ -5197,6 +5202,7 @@ def resume_native_generation_v1(context, boundary, epoch, pointer_token, invalid
                         "pointer_token": context['pointer_ref'] + "@" + joined['pointer_oid'],
                         "continuity_epoch": epoch, "marker_oid": joined['marker_oid']}
             raise RotationError("native resume tokens do not identify one exact completed native successor")
+        context = _superseding_action(context)
         _dg18_unheld_effect_v1(context)
         source = bound_native_resume_source(context, pointer_token, invalidation_token)
         predecessor = source['predecessor']
@@ -5252,6 +5258,7 @@ def run_c02_correction_v1(context, correction_record_oid):
             return {'status': 'ALREADY_CORRECTED', 'receipt_token': joined['receipt_token'],
                     'pointer_token': context['pointer_ref'] + '@' + joined['pointer_oid'],
                     'continuity_epoch': joined['pointer']['continuity_epoch'], 'marker_oid': joined['marker_oid']}
+        context = _superseding_action(context)
         _dg18_unheld_effect_v1(context)
         source = native_resume_source(context)
         predecessor = source['predecessor']
@@ -5295,6 +5302,7 @@ def recover_rotation_v1(context):
             return {"status": "ALREADY_CURRENT", "receipt_token": joined['receipt_token'],
                     "pointer_token": context['pointer_ref'] + "@" + joined['pointer_oid'],
                     "marker_oid": joined['marker_oid']}
+        context = _superseding_action(context)
         invalidation = invalidation_record(context, observed['invalidation'])
         if invalidation is None or invalidation['boundary'] != "canonical-state-rotation":
             raise RotationError("no recoverable owned rotation invalidation; native boundary remains authoritative")
@@ -6441,13 +6449,22 @@ def _typed_replace_run_file(context, name, allowed, raw):
             finally:
                 os.close(descriptor)
         try:
-            pin.verify()
-            if _typed_leaf(pin, name) != before:
-                raise TypedPublicationRefusal('FOREIGN_RUN_FILE', name + ' changed before replacement')
-            if pin.native is not None:
-                os.replace(root / temporary, root / name)
-            else:
-                os.replace(temporary, name, src_dir_fd=pin.fd, dst_dir_fd=pin.fd)
+            with contextlib.ExitStack() as stack:
+                if context.get('_progress_leaves'):
+                    stack.enter_context(namespace_gate(context))
+                    refs = _receiving_guard(context)
+                    stack.enter_context(receiving_leaf_gate(context))
+                    if read_refs(context['repo'], refs) != refs:
+                        raise TypedPublicationRefusal('RECEIVING_REQUIRED')
+                pin.verify()
+                if _typed_leaf(pin, name) != before:
+                    raise TypedPublicationRefusal('FOREIGN_RUN_FILE', name + ' changed before replacement')
+                if '_receiving_deadline' in context:
+                    context['_receiving_deadline']()
+                if pin.native is not None:
+                    os.replace(root / temporary, root / name)
+                else:
+                    os.replace(temporary, name, src_dir_fd=pin.fd, dst_dir_fd=pin.fd)
         finally:
             left = _typed_leaf(pin, temporary)
             if left is not None and left[1] == created:
@@ -6570,13 +6587,32 @@ def _progress_evidence(review):
             selection['source_blob'], *([selection['manifest']['blob_oid']] if selection['manifest'] is not None else [])]
 
 
+def receiving_leaf_gate(context):
+    return native_lock(context['repo'] / '.IMPLEMENTAUDIT/.r36-locks/receiving-leaf.gate', blocking=True)
+
+
 def receiving_ref(context):
     return 'refs/implementaudit/receiving/' + context['controller']
 
 
 def _receiving_guard(context):
     check = context.get('_receiving')
-    return check() if check else {receiving_ref(context): None}
+    return check() if check else context.get('_dependency_refs', {receiving_ref(context): None})
+
+
+def _superseding_action(context):
+    """Fence independent authority-changing work against the enrolled operation."""
+    ref = receiving_ref(context)
+    oid = read_ref(context['repo'], ref)
+    refs = {ref: oid}
+    if oid:
+        record = _json_blob(context['repo'], oid)
+        if record['phase'] != 'received':
+            raise TypedPublicationRefusal('RECEIVING_REQUIRED')
+        refs.update(dict.fromkeys(record['fields']['vetoes']))
+        if read_refs(context['repo'], refs) != refs:
+            raise TypedPublicationRefusal('RECEIVING_REQUIRED')
+    return dict(context, _dependency_refs=refs)
 
 
 def _check_receiving(context):
@@ -6682,7 +6718,7 @@ def _publish_progress(context, facts, raw, expected, stack):
         archive_guards.update({context['controller_ref']: context['controller_oid'], 'HEAD': pred['head']})
         prepared = helper.prepare_progress_draft(context['repo'], context['run_root'], context['controller'],
                                                  next_epoch(pred['projection_generation_id']), pred, facts,
-                                                 owner_guards=archive_guards)
+                                                 owner_guards=lambda: dict(archive_guards, **_receiving_guard(context)))
         validate_prepared(context, prepared, pred, progress_action=manifest['preview']['exact_next_action'])
         for body in (admission['raw'], admission['owner_raw']):
             write_blob(context, body)
@@ -6733,8 +6769,13 @@ def publish_typed_pair_v1(context, facts_path, expected_candidate):
         except (RotationError, TypeError, KeyError, RecursionError) as exc:
             raise TypedPublicationRefusal('FACTS_SCHEMA', str(exc)) from exc
         if _progress_route(context, facts):
+            if '_appointed_typed_slot' in context:
+                raise TypedPublicationRefusal('RECEIVING_REQUIRED', 'publication route changed')
             return _publish_progress(context, facts, raw, expected_candidate, stack)
         intent_oid, intent, _ = _typed_read_intent(context, typed, target)
+        slot = context.get('_appointed_typed_slot')
+        if slot is not None and slot != (_typed_publication_ref(context, target), intent_oid):
+            raise TypedPublicationRefusal('RECEIVING_REQUIRED', 'typed intent changed after appointment')
         landed = read_ref(context['repo'], receipt_ref(context, target))
         if landed is not None:  # T4 already happened for this epoch
             if (intent is not None and intent['candidate']['manifest_sha256'] == expected_candidate
@@ -6763,6 +6804,8 @@ def publish_typed_pair_v1(context, facts_path, expected_candidate):
             if facts['kind'] == 'INITIAL' and intent is None:
                 raise TypedPublicationRefusal('RECEIPT_EXISTS', receipt_ref(context, target))
             raise TypedPublicationRefusal('EPOCH_ALREADY_RECEIPTED', target)
+        if facts['expected']['boundary'] != typed.PROGRESS:
+            context = _superseding_action(context)
         admission = stack.enter_context(_typed_compiler_admission(context))
         if intent is not None and intent['candidate']['manifest_sha256'] == expected_candidate:
             if (intent['schema'] != typed.INTENT_SCHEMA
@@ -6839,6 +6882,7 @@ def publish_typed_pair_v1(context, facts_path, expected_candidate):
             guards[anchor_ref(context, intent_oid)] = intent_oid
             if read_refs(context['repo'], guards) != guards:
                 raise TypedPublicationRefusal('STALE_CANDIDATE', 'progress custody changed before replacement')
+        context = dict(context, _progress_leaves=True)
         # T3: owned files in fixed order; never over bytes outside the allowed set.
         for name in candidate['write_order']:
             for selected in admission['retained']:
@@ -6964,6 +7008,7 @@ def resume_legacy_continuity_v1(context, boundary, epoch):
                    observed['invalidation'] or 'none', boundary, epoch, action]
             raw = ('\t'.join(row) + '\n').encode('utf-8')
             ref = receipt_ref(context, epoch)
+            context = _superseding_action(context)
             _dg18_unheld_effect_v1(context)
             oid = write_blob(context, raw)
             guards = {context[name + '_ref']: observed[name]

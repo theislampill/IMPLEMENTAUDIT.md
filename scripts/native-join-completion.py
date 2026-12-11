@@ -99,7 +99,7 @@ class NativeJoinReader:
     def __init__(self, run, repo, custody, *, join, operands, reconcile_node, manifest_node, manifest, session, host_store):
         source = Path(__file__).resolve().parents[1] / 'skills/implementaudit/scripts/compile-work-graph.py'
         raw = ordinary(source, _DG18_COMPILER_ALLOCATION_BYTES_V2)
-        require(digest(raw) == 'c280188150b4550c29dcce593fc45e54d7c1525c6eafe685b5b27b9b5d95b7c2',
+        require(digest(raw) == '5ead4f67c6cca3c0402ecf8b8bfd76d9ccbe11742bffc091bf2ef846d495b82e',
                 'unqualified native compiler')
         compiler = types.ModuleType('_native_join_compiler')
         compiler.__file__ = str(source)

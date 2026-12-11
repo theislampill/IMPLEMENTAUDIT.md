@@ -2410,6 +2410,8 @@ def _progress_archive_guards(predecessor, extra):
               predecessor['receipt_ref']: predecessor['receipt_oid'],
               'refs/implementaudit/current-generation-migrations/' + controller: predecessor['migration_marker_oid'],
               'refs/implementaudit/continuity-invalidations/' + controller: predecessor['invalidation_oid']}
+    if callable(extra):
+        extra = extra()
     for name, expected in (extra or {}).items():
         if name in guards and guards[name] != expected:
             raise RotationError('conflicting progress archive guard')

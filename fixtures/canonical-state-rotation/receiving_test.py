@@ -188,6 +188,39 @@ class Receiving(unittest.TestCase):
 
 
 
+class PrePointerLeaf(unittest.TestCase):
+    """The claim owner receives real refs and replaces only eligible physical leaves."""
+    def test_landed_leaf_and_cancelled_remainder(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            subprocess.run(['git', 'init', '-q', str(root)], check=True)
+            ctx = dict(repo=root, run_root=root, controller='leaf', _progress_leaves=True)
+            (root / '.IMPLEMENTAUDIT').mkdir()
+            expected = {None}
+            write = lambda name: c._typed_replace_run_file(ctx, name, expected, b'new')
+            self.assertEqual(write('first'), 'WRITTEN')
+            ref = c.receiving_ref(ctx)
+            oid = c.write_blob(ctx, b'pending')
+            c.git(root, 'update-ref', ref, oid, '0' * 40)
+            with self.assertRaises(c.TypedPublicationRefusal):
+                write('second')
+            self.assertEqual((root / 'first').read_bytes(), b'new')
+            self.assertFalse((root / 'second').exists())
+            self.assertFalse(list(root.glob('.typed-pair-*.tmp')))
+            ctx['_receiving'] = lambda: {ref: oid}
+            def expired():
+                self.assertTrue(list(root.glob('.typed-pair-*.tmp')))
+                raise gate.Hold('expired')
+            ctx['_receiving_deadline'] = expired
+            with self.assertRaisesRegex(gate.Hold, 'expired'):
+                write('second')
+            self.assertFalse((root / 'second').exists())
+            self.assertFalse(list(root.glob('.typed-pair-*.tmp')))
+            ctx['_receiving_deadline'] = lambda: None
+            self.assertEqual(write('second'), 'WRITTEN')
+            self.assertEqual((root / 'second').read_bytes(), b'new')
+
+
 class Publication(unittest.TestCase):
     def setUp(self):
         import typed_publication_test as typed
@@ -288,6 +321,45 @@ class Publication(unittest.TestCase):
         result=r.dispatch(decision,key)
         self.assertEqual(self.ref(self.epoch),oid)
         self.assertEqual(result["result"]["receipt_token"],c.require_current_generation_join_v1(self.ctx)["receipt_token"])
+
+    def test_enrolled_allocation_recovery(self):
+        self.ready(role='health')
+        original = c.update_refs
+        class Interrupted(BaseException):
+            pass
+        def interrupt(ctx, updates, *args, **kwargs):
+            result = original(ctx, updates, *args, **kwargs)
+            if self.epoch in updates:
+                raise Interrupted()
+            return result
+        with patch.object(c, 'update_refs', interrupt), self.assertRaises(Interrupted):
+            self.dispatch()
+        attempt = self.ref(self.r.prefix + 'attempt')
+        self.assertEqual(self.r.reconcile()['head'], attempt)
+        self.assertIsNone(self.ref(self.receipt))
+        allocation = self.ref(self.epoch)
+        self.assertTrue(allocation)
+        folder = self.folder / 'recovery'
+        folder.mkdir()
+        for name in (*gate.INPUTS, 'facts.json'):
+            (folder / name).write_bytes((self.folder / name).read_bytes())
+        plan = dict(self.r.plan, directory=str(folder), previous=attempt, reconciliation=attempt,
+                    interrupted=dict(appointment=self.r.appointment, phase='attempt'),
+                    recovery=dict(phase='ALLOCATED', epoch_oid=allocation, intent_oid=None))
+        raw = c.canonical(plan)
+        (folder / 'appointment.json').write_bytes(raw)
+        r = gate.Receiver(folder, gate.digest(raw), plan['receiver'])
+        decision = r.receive(r.enroll())
+        self.assertNotEqual(r.prefix, self.r.prefix)
+        key = permit(r, decision, 'retry', facts_sha256=gate.digest(self.path.read_bytes()),
+                     target='G0003', pending_epoch=allocation, manifest_sha256=self.manifest,
+                     reconciled_refs=gate.digest(c.git(r.repo, 'show-ref')))
+        result = r.dispatch(decision, key)
+        self.assertEqual(result['result']['receipt_token'], c.require_current_generation_join_v1(self.ctx)['receipt_token'])
+        self.assertEqual(self.ref(self.epoch), allocation)
+        self.assertEqual(self.ref(self.r.prefix + 'attempt'), attempt)
+        with self.assertRaises(gate.Hold):
+            r.dispatch(decision, key)
 
     def test_success(self):
         self.ready()

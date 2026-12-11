@@ -149,6 +149,8 @@ class Receiver:
         self.ref = claim.receiving_ref(self.context)
         self.key = digest(claim.canonical([plan['run_id'], plan['operation_id']]))
         self.prefix = 'refs/implementaudit/receiving-events/' + self.key + '/'
+        if plan.get('interrupted') is not None:
+            self.prefix += 'reappointments/' + appointment + '/'
         self.cancel = self.prefix + 'conflict'
         require(re.fullmatch('[0-9a-f]{64}', appointment) and
                 all(isinstance(plan[k], str) and plan[k].strip() for k in
@@ -178,7 +180,8 @@ class Receiver:
     def record(self, phase, prior, fields, guards, *, recheck=None):
         context = self.context
         body = dict(phase=phase, prior=prior, appointment=self.appointment,
-                    receiver=self.plan['receiver'], fields=fields)
+                    receiver=self.plan['receiver'], operation=self.key,
+                    observation=self.plan['observation_sha256'], fields=fields)
         oid = claim.write_blob(context, claim.canonical(body))
         updates = {self.ref: (oid, prior), self.prefix + phase: (oid, None)}
         # The decision head is already checked as the expected old value.
@@ -195,14 +198,43 @@ class Receiver:
         if prior is not None:
             require(claim.read_ref(self.repo, self.ref) == prior, 'stale previous cut')
             old = claim.decode_json(claim.read_blob(self.repo, prior))
-            require(old['phase'] == 'received' and self.plan['reconciliation'] == prior,
-                    'previous disposition required')
+            require(self.plan['reconciliation'] == prior, 'previous disposition required')
+            interrupted = self.plan.get('interrupted')
+            if interrupted is None:
+                require(old['phase'] == 'received', 'previous disposition required')
+            else:
+                require(old.get('operation') == self.key
+                        and old.get('observation') == self.plan['observation_sha256']
+                        and interrupted == dict(appointment=old['appointment'], phase=old['phase'])
+                        and old['phase'] in ('pending', 'affirmed', 'attempt'),
+                        'unrelated or resolved interruption')
+                if old['phase'] == 'attempt':
+                    recovery = self.plan.get('recovery')
+                    require(old['fields']['action'] in PUBLICATIONS and recovery is not None,
+                            'no established recoverable partial publication')
+                    binding = old['fields']['publication']
+                    require(binding['target'] == claim.next_epoch(self.plan['epoch'])
+                            and binding['predecessor'] == self.plan['receipt']
+                            and digest(claim.read_regular(self.directory / 'facts.json')) == binding['facts_sha256'],
+                            'changed interrupted publication')
+                    refs = self.guards()
+                    require(claim.read_refs(self.repo, refs) == refs, 'changed partial publication')
+                    if self.plan['pointer'] is None:
+                        _, intent, _ = claim._typed_read_intent(self.context, claim._load_typed_pair_module(), binding['target'])
+                        review = intent['candidate']
+                    else:
+                        epoch, _ = claim.read_epoch(self.context, binding['target'])
+                        review = epoch['progress_review']
+                    require(review['manifest_sha256'] == binding['manifest_sha256'], 'different partial publication')
             for ref in old['fields']['vetoes']:
                 require(claim.read_ref(self.repo, ref) is None, 'prior conflict')
+        require(prior is not None or self.plan.get('interrupted') is None, 'missing interrupted head')
         vetoes = [] if prior is None else old['fields']['vetoes']
         require(self.cancel not in vetoes, 'reconcile dependency lineage')
-        return self.record('pending', prior, dict(vetoes=vetoes + [self.cancel]),
-                           dict.fromkeys(vetoes + [self.cancel]))
+        # Superseding writers hold this lease across preparation and publication.
+        with claim.rotation_lease(self.context):
+            return self.record('pending', prior, dict(vetoes=vetoes + [self.cancel]),
+                               dict.fromkeys(vetoes + [self.cancel]))
 
     def conflict(self, report):
         """An independent, monotone stop. Never retry or roll back an attempted effect."""
@@ -211,7 +243,8 @@ class Receiver:
             appointment=self.appointment, conflict=report, receiver=self.plan['receiver'])))
         # Never wait on the publisher's namespace gate to signal cancellation.
         # A single create-only ref races its expected-absent Git verify directly.
-        claim.git(self.repo, 'update-ref', self.cancel, oid, '0' * 40)
+        with claim.receiving_leaf_gate(self.context):
+            claim.git(self.repo, 'update-ref', self.cancel, oid, '0' * 40)
         require(claim.read_ref(self.repo, self.cancel) == oid, 'unconfirmed conflict')
         return oid
 
@@ -257,6 +290,17 @@ class Receiver:
         if plan.get('recovery') is not None:
             recovery = plan['recovery']
             target = claim.next_epoch(plan['epoch'])
+            if plan['pointer'] is None:
+                ref = claim._typed_publication_ref(self.context, target)
+                oid, pending, _ = claim._typed_read_intent(self.context, claim._load_typed_pair_module(), target)
+                require(pending and pending['kind'] == 'UPDATE' and pending['boundary'] == 'ordinary-progress'
+                        and pending['predecessor']['reference'] == plan['receipt']
+                        and pending['invalidation_oid'] == plan['invalidation']
+                        and recovery == dict(phase='TYPED_INTENT', intent_oid=oid),
+                        'unreconciled typed publication')
+                refs.update({ref: oid, claim.anchor_ref(self.context, oid): oid,
+                             claim.receipt_ref(self.context, target): None})
+                return refs
             record, oid = claim.read_epoch(self.context, target)
             intent, intent_oid = claim.read_publication(self.context, record, oid, absent=True)
             observed = claim.authorities(self.context)
@@ -282,6 +326,7 @@ class Receiver:
             target = claim.next_epoch(self.plan['epoch'])
             names.extend((claim.epoch_ref(self.context, target),
                           claim.publication_ref(self.context, target),
+                          claim._typed_publication_ref(self.context, target),
                           claim.receipt_ref(self.context, target),
                           self.context['pointer_ref'], self.context['invalidation_ref']))
         observed = claim.read_refs(self.repo, names)
@@ -315,10 +360,11 @@ class Receiver:
                 and detail['issuer'] == self.plan['issuer']
                 and detail['appointment'] == self.appointment and detail['decision'] == decision
                 and type(detail['expires_ns']) is int, 'action not authorized')
+        def deadline():
+            check_time(min(self.plan['receive_until_ns'], detail['expires_ns']))
         def live():
             load_pinned(self.directory / 'appointment.json', self.appointment)
-            check_time(self.plan['receive_until_ns'])
-            check_time(detail['expires_ns'])
+            deadline()
             load_pinned(path, permit)
             self.recheck(approved['fields']['evidence'])
             require(claim.read_ref(self.repo, self.cancel) is None, 'conflict reported')
@@ -339,10 +385,24 @@ class Receiver:
             require(target == claim.next_epoch(self.plan['epoch'])
                     and refs.get(epoch) == detail['pending_epoch'], 'unbound epoch')
             refs[epoch] = detail['pending_epoch']
-            require((kind == 'retry') == (refs[epoch] is not None), 'incorrect retry phase')
+            if self.plan['pointer'] is None:
+                ref = claim._typed_publication_ref(self.context, target)
+                oid, pending, _ = claim._typed_read_intent(self.context, claim._load_typed_pair_module(), target)
+                require((kind == 'retry') == (pending is not None), 'incorrect typed retry phase')
+                if pending is not None:
+                    require(refs[ref] == oid and pending['candidate']['manifest_sha256'] == detail['manifest_sha256']
+                            and pending['candidate']['facts_sha256'] == digest(raw), 'changed typed candidate')
+                refs[ref] = oid
+                refs[claim.receipt_ref(self.context, target)] = None
+            else:
+                require((kind == 'retry') == (refs[epoch] is not None), 'incorrect retry phase')
             require(detail['reconciled_refs'] == digest(claim.git(self.repo, 'show-ref')),
                     'fresh reconciliation required')
-        ticket = self.record('attempt', decision, dict(permit=permit, action=kind, vetoes=list(vetoes)), refs, recheck=live)
+        fields = dict(permit=permit, action=kind, vetoes=list(vetoes))
+        if kind in PUBLICATIONS:
+            fields['publication'] = dict(target=target, predecessor=self.plan['receipt'],
+                                         facts_sha256=digest(raw), manifest_sha256=detail['manifest_sha256'])
+        ticket = self.record('attempt', decision, fields, refs, recheck=live)
         def guarded():
             live()
             require(claim.read_ref(self.repo, self.ref) == ticket, 'attempt superseded')
@@ -352,7 +412,9 @@ class Receiver:
         try:
             guarded()
             if kind in PUBLICATIONS:
-                context = dict(self.context, _receiving=guarded)
+                context = dict(self.context, _receiving=guarded, _receiving_deadline=deadline)
+                if self.plan['pointer'] is None:
+                    context['_appointed_typed_slot'] = (ref, oid)
                 result = claim.publish_typed_pair_v1(context, facts, detail['manifest_sha256'])
             else:
                 result = dict(action=kind, evidence=approved['fields']['evidence'], decision=decision,
