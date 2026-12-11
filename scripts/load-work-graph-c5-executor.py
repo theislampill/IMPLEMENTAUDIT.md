@@ -878,7 +878,7 @@ R5_COMMISSION03_EVENT_WAIT_PINS = types.MappingProxyType({
 R5_PRE_EVENT_WAIT_COMPILER_PHYSICAL_HISTORY = types.MappingProxyType({'skills/implementaudit/scripts/compile-work-graph.py': ('test-support/r5-commission03-event-wait-history/candidatecfd7/skills/implementaudit/scripts/compile-work-graph.py', '4320e7bc58621bd88f484c4fefac2861d32f03d4a1f7943e4f5f7377775f63b7')})
 
 R5_DG21_COMPOSED_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG21_COMPOSED_V55'
-R5_DG21_COMPOSED_PINS = types.MappingProxyType({**R5_DG18_LIFECYCLE_PINS, COMPILER: '792b3ad6600f13f0a7769fa55a1ba9df99799bca6f9bef19568a51c8f2556339'})
+R5_DG21_COMPOSED_PINS = types.MappingProxyType({**R5_DG18_LIFECYCLE_PINS, COMPILER: '78face24e860c49634c2b5dd6d9b7434510b699d5f87a4a7f05a35b75897302e'})
 
 def _selection(profile,source_revision=None):
     if source_revision == R5_DG21_COMPOSED_SOURCE_REVISION:

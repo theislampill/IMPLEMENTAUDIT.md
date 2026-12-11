@@ -161,8 +161,8 @@
     },
     {
       "path": "source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py",
-      "bytes": 258664,
-      "sha256": "fc33f3993cd8d7bda9f2b221e10f0d9331aac11d2c9506f72458720abc4276ce",
+      "bytes": 258042,
+      "sha256": "c42d8b905c523dd1c7b865dccb4be320e4fa8ae41ef46df0c94fb5a8bb0c67a7",
       "semantic_owner": "R0035",
       "state": "SOURCE_PROPOSAL_NOT_NATIVE_ADMISSION",
       "materialized_path": "skills/implementaudit/scripts/compile-work-graph.py",

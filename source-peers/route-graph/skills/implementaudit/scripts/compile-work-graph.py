@@ -117,15 +117,16 @@ def _require_string_array(value: JSONValue, path: str) -> list[str]:
     if len(result) != len(set(result)):
         raise WorkGraphError(f'{path}: duplicate value')
     return result
-def _require_hex(value, path, pattern, description):
-    text = _require_string(value, path)
-    if not pattern.fullmatch(text):
-        raise WorkGraphError(f'{path}: {description} required')
-    return text
 def _require_digest(value: JSONValue, path: str) -> str:
-    return _require_hex(value, path, DIGEST_RE, '64-hex digest')
+    result = _require_string(value, path)
+    if not DIGEST_RE.fullmatch(result):
+        raise WorkGraphError(f'{path}: 64-hex digest required')
+    return result
 def _require_commit(value: JSONValue, path: str) -> str:
-    return _require_hex(value, path, COMMIT_RE, '40-hex identity')
+    result = _require_string(value, path)
+    if not COMMIT_RE.fullmatch(result):
+        raise WorkGraphError(f'{path}: 40-hex identity required')
+    return result
 def _require_bool(value: JSONValue, path: str) -> bool:
     if type(value) is not bool:
         raise WorkGraphError(f'{path}: boolean required')
@@ -133,6 +134,22 @@ def _require_bool(value: JSONValue, path: str) -> bool:
 def _require_exact_members(value: dict[str, JSONValue], expected: set[str], path: str) -> None:
     if set(value) != expected:
         raise WorkGraphError(f'{path}: exact members required')
+def _dependency_order(keys, dependencies, cycle_error):
+    visiting, visited, order = set(), set(), []
+    def visit(key):
+        if key in visiting:
+            raise WorkGraphError(cycle_error.format(key))
+        if key not in visited:
+            visiting.add(key)
+            for dep in dependencies(key):
+                visit(dep)
+            visiting.remove(key)
+            visited.add(key)
+            order.append(key)
+    for key in sorted(keys):
+        visit(key)
+    return order
+
 def _check_product_binding(result, binding, dispositions, label, adjective):
     product = result['product']
     if product != {key: binding[key] for key in ('commit', 'tree', 'review_sha256')}:
@@ -299,21 +316,10 @@ def _validate_product_contract_v1(graph: dict[str, JSONValue], cells: list[dict[
         if kind == 'INTEGRATED':
             _require_commit(target, 'product disposition integration head')
         dispositions[product_commit] = disposition
-    visiting_products: set[str] = set()
-    visited_products: set[str] = set()
-    def visit_product(commit: str) -> None:
-        if commit in visiting_products:
-            raise WorkGraphError(f'qualified product composition cycle includes {commit}')
-        if commit in visited_products:
-            return
-        visiting_products.add(commit)
-        disposition = dispositions[commit]
-        if disposition['kind'] == 'COMPOSED':
-            visit_product(str(disposition['target']))
-        visiting_products.remove(commit)
-        visited_products.add(commit)
-    for commit in sorted(commits):
-        visit_product(commit)
+    def components(commit):
+        item = dispositions[commit]
+        return (str(item['target']),) if item['kind'] == 'COMPOSED' else ()
+    _dependency_order(commits, components, 'qualified product composition cycle includes {}')
     for commit, disposition in dispositions.items():
         if disposition['kind'] == 'COMPOSED':
             target_disposition = dispositions[str(disposition['target'])]
@@ -498,20 +504,7 @@ def _validate_graph(graph: dict[str, JSONValue], product_authority_bytes: bytes 
         for dep in cell['deps']:
             if dep not in by_id:
                 raise WorkGraphError(f'cell {cell_id}: unknown dependency {dep}')
-    visiting: set[str] = set()
-    visited: set[str] = set()
-    def visit(cell_id: str) -> None:
-        if cell_id in visiting:
-            raise WorkGraphError(f'dependency cycle includes {cell_id}')
-        if cell_id in visited:
-            return
-        visiting.add(cell_id)
-        for dep in by_id[cell_id]['deps']:
-            visit(str(dep))
-        visiting.remove(cell_id)
-        visited.add(cell_id)
-    for cell_id in sorted(by_id):
-        visit(cell_id)
+    _dependency_order(by_id, lambda key: map(str, by_id[key]['deps']), 'dependency cycle includes {}')
     groups = graph.get('serialization_groups')
     if type(groups) is not dict:
         raise WorkGraphError('$.serialization_groups: writer/resource holds required')
@@ -1441,16 +1434,14 @@ def _replay_native_graph_v1(graph, completion=None):
     # Replay cannot issue a native acquisition witness.
     replay = None if 'route_scope' not in graph else _RouteScopeObservation(graph['route_scope'], _CAPTURED_ROUTE_REPLAY_KEY, receiver_binding=graph.get('receiver_binding'))
     return _compile_native_documents_v1({k: v.encode('utf-8') for k, v in graph['source_documents'].items()}, {k: v for k, v in graph['binding'].items() if k != 'source_digest'}, _route_observation=replay, _completion=completion, _canonical_work_graph=None if 'canonical_work_graph' not in graph else graph['canonical_work_graph'].encode('utf-8'))
-def _printable_name(text):
-    return bool(text.strip()) and all(ord(char) >= 32 for char in text)
 def _native_strings(value, label):
     result = _require_string_array(value, label)
-    if not all(map(_printable_name, result)):
+    if any((not item.strip() or any((ord(c) < 32 for c in item)) for item in result)):
         raise WorkGraphError(f'{label}: non-empty printable strings required')
     return result
 def _native_name(value, label):
     value = _require_string(value, label)
-    if not _printable_name(value):
+    if not value.strip() or any((ord(c) < 32 for c in value)):
         raise WorkGraphError(f'{label}: non-empty printable string required')
     return value
 def _native_int(value, label, minimum=0):
@@ -2826,22 +2817,9 @@ def _compile_native_documents_v1(snapshot, binding, *, acquire_only=False, _rout
         future = node['future_consumer']
         if future is not None and (future['node'] not in nodes or future['node'] == node['id']):
             raise WorkGraphError('native future consumer missing or self-cycle')
-    visiting, visited, order = (set(), set(), [])
-
-    def visit(name):
-        if name in visiting:
-            raise WorkGraphError('native dependency cycle')
-        if name in visited:
-            return
-        visiting.add(name)
-        for dep in nodes[name]['requires'] + nodes[name]['optional']:
-            visit(dep)
-        visiting.remove(name)
-        visited.add(name)
-        order.append(name)
     try:
-        for name in sorted(nodes):
-            visit(name)
+        order = _dependency_order(nodes, lambda key: nodes[key]['requires'] + nodes[key]['optional'],
+                                  'native dependency cycle')
     except RecursionError as exc:
         raise WorkGraphError('native graph traversal depth exceeded') from exc
     if _canonical_work_graph is not None:
