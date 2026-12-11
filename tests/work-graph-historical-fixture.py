@@ -79,9 +79,10 @@ ORIGINAL96_CLAIM_CHECKER = dict(
 BOUNDED_HISTORICAL_PORTAL = dict(
     specimen="composite-prefix23-before-evolved-docs/portal-source.tar.gz",
     bytes=150273, sha256="fb484664547f782b2bf50e48facf07b7c75780fe781ea0dfbe21158c5b222d21")
-# The complete original117 fixtures Git tree is selected only by TerminalAdmission.
-# Other operands/current engines remain separately selected; this is no checkout
-# reconstruction or current-source acceptance.
+# The complete original117 fixtures Git tree is selected explicitly by
+# TerminalAdmission and native-integration AdmissionCases. Artifact names and
+# validation remain unchanged. Other operands/current engines stay separately
+# selected; this is no checkout reconstruction or current-source acceptance.
 ORIGINAL117_TERMINAL_FIXTURES = dict(
     manifest=dict(specimen="original117-terminal-fixtures-manifest.json", bytes=187407,
                   sha256="cd0f17b447d922368f8f50b750c91bef2df9e83e0214ac727cda04333822a288"),
@@ -247,8 +248,8 @@ def _terminal_fixture_population(manifest, body):
     return directories, files, contents
 
 
-def copy_original117_terminal_fixtures(destination):
-    """Construct a fresh complete historical tree, never repair an acquired one."""
+def copy_original117_admission_fixtures(destination):
+    """Construct the complete tree for explicit source-admission consumers only."""
     destination = Path(destination)
     target = destination / "fixtures"
     if destination.is_symlink() or not destination.is_dir() or target.exists() or target.is_symlink():
@@ -264,6 +265,11 @@ def copy_original117_terminal_fixtures(destination):
         with path.open("xb") as stream:
             stream.write(raw)
         path.chmod(int(files[name]["mode"], 8) & 0o777)
+
+
+def copy_original117_terminal_fixtures(destination):
+    """Preserve the existing terminal construction entry and all its guards."""
+    return copy_original117_admission_fixtures(destination)
 
 
 def selected_input_bytes(name, expected):

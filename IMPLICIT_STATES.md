@@ -379,6 +379,82 @@ limit. It cannot determine why an author edited packaged text.
   it preserves a retry. The protected-projection retry control verifies both
   refusals and the existing positive, without admitting a live retry.
 
+## DG18-HOT-ARCHIVE-REPRESENTATION
+
+- Sources: `canonical_hot_projection.py` (`_v2_existing_archives`, `_v2_derive`,
+  `_expand_archive_group_v1`), `rotate-canonical-state.py` (`_archive_profile`,
+  `_select_archive_profile`, `_verify_retained_archives`, `_expand_verified_group`),
+  and both `read-canonical-pair.py` copies (`grouped_pair`).
+- Dimensions: pair body schema (`canonical-pair.v2` / `.v3`) and the per-archive
+  manifest flag `hot_archive_representation` (absent / `typed-archive-group.v1`).
+- Transitions: keyed v2 to v2 by default; keyed v2 to v3 by the claim owner's
+  explicit `--archive-profile group-v1` selection. Compact v2 selects group-v1;
+  v3 to v3 always (ordinary, native resume, C02). v3 to v2 refuses before any
+  archive effect. The flag is immutable per archive, and readers take the profile
+  from the archive, never the caller.
+- Guards: the paired references must be identical and include a group. A group
+  must be byte-equal to its archive's declared group. A v2 pointer cannot address
+  a flagged archive. An unflagged archive of a v3 source refuses.
+  A present null or unknown manifest flag refuses; only absence denotes the
+  incumbent pointer profile. Explicit downgrade requests are checked even on
+  the cheap no-trigger path. The pure expansion routine is private; public
+  retrieval verifies the complete archive before returning a selected member.
+- Verified by `fixtures/canonical-state-rotation/archive_group_v3_test.py` and the
+  `v3/expand-golden.json` Expand freeze.
+- Owner transition controls: `protected_row_owner_test.py` invokes the actual
+  claim owner for first rotation, a post-pointer-CAS recovery, native resume and
+  configured C02. Constructed source/boundary/issuer stimuli are identified;
+  these controls create no authentic native qualification or acceptance.
+- An exact retained pre-epoch partial preparation may complete only missing
+  members after full source/archive/profile rederivation, closed population and
+  byte/mode/link/identity checks. A complete ordinary inert preparation is read only by the
+  claim owner with absent successor epoch/publication/receipt and fresh held
+  guards; that reader cannot create a missing file or directory. The direct helper
+  duplicate still refuses. An archive retained after payoff refusal is not a
+  successful or resumable preparation. Existing admission and lease checks apply.
+
+## DG18-PROTECTED-ROW-ENCODING
+
+- Sources: `canonical_typed_pair.py` (`parse_facts`, `_initial`, `_update`,
+  `render_frames`, `_finish`); `canonical_hot_projection.py` (`_v4_intake`,
+  `_v2_wire_pair`, `_v2_parse`, `_v2_revalidate`, `_v2_model_view_pair`);
+  `rotate-canonical-state.py` (`_protected_expansion_limit_v1`, `_parse`,
+  `_select_archive_profile`, `_archive_preimage_with_budget_v1`, `_derive`);
+  `claim-run-rotation.py` (`read_component`, `read_resume_component`,
+  `resolve_pre_pointer_guards`, `_typed_closure`); paired reader `guard_profiles`.
+- Independent dimensions: row profile (member absent / `columns-v1` / `columns-v2`), archive
+  profile (pointer-v2 / group-v1), and native currentness. Encoding changes no
+  owner, receipt, pointer, boundary, source entitlement or resource ceiling.
+- INITIAL facts may select exactly `protected_row_encoding: "columns-v1"` or
+  `"columns-v2"`. V2 retains v1 rows and losslessly packs the eight continuity and
+  fifteen transition fields in the literal `_V5_ENVELOPES` order; model intake
+  restores the full semantic maps. V1 wire bytes remain unchanged. UPDATE facts
+  cannot select a row profile; they inherit the fully verified predecessor.
+  Rotation, recovery, native resume and C02 likewise inherit it. Both roles must
+  agree. A present null, unknown value, mixed profile or compact downgrade refuses
+  before publication effects and during retained preparation verification.
+- Authority: complete wire hashes bind the actual Markdown pair. The independent
+  owner map binds semantic leaves, including enum strings, and exact artifact
+  bytes. A rotated protected manifest preserves the preimage map; only the
+  existing owner may rebind those source hashes to a verified current/resume pair.
+  CTP/compiler descriptor rows join typed derivation custody outside CORE8; the
+  initialization validator retains its own exact executable source population.
+- Memory admission charges exact wire bytes plus the expansion before cloning,
+  with actual retained owner-map and artifact byte lengths subtracted from the
+  existing aggregate budget. Live, archived, derived-map, derivation and independent
+  equivalence paths carry that same lexical residual. Canonicalizing an input map
+  is not a substitute for charging its actual bytes.
+- Model role reads use `--model-view` after the existing owner check. The canonical
+  JSON-plus-LF derivative binds the selected wire hash and says
+  `NO_CURRENTNESS_AUTHORITY`; nonempty eligible lists have local column headers
+  and spelled-out enum strings. Current/resume rendering preserves the completed
+  owner read's snapshot cutoff. Pre-pointer rendering verifies both wire hashes
+  and a second complete owner guard. Raw and native-validator snapshots remain
+  exact wire; their existing closing verification is unchanged.
+- Controls: transferred `columns_v1_test.py` and `columns-v1-golden.json`,
+  `protected_row_owner_test.py`, and the current source-bound qualification
+  receipts. Native/Windows accepting execution remains separately owned.
+
 ## DG18-OWNED-STDIO-INTERVAL
 
 - Sources: `owned_stdio_loop.py`, `OwnedStdioQuiescenceV1`, and
@@ -402,6 +478,576 @@ limit. It cannot determine why an author edited packaged text.
   a circular dependency. Both checks precede the first launch attempt.
 - The unselected launch refusal is verified. The selected real capture driver,
   native terminal record and actual correction remain unproved.
+
+## DG18-SUSTAINED-CUSTODY
+
+- Scope and owners. The prospective OR startup driver owns the bounded
+  launch. The original producer owns its pipes. The selected provider owns
+  interval transfer. Only the claim owner can consume a fresh rotation input.
+  These are separate transitions on one process, thread and subject.
+- Startup does not grant ongoing operation. In
+  `source-peers/native-runtime/prospective-or/owned_stdio_or_start.py`,
+  `open_owned_or_stage_a_v1` keeps the expiry watchdog active across its
+  yield (at most 600 seconds) and closes on exit. A separate model decision
+  alone cannot extend this lifetime. The prospective `owned_stdio_loop.py`
+  limits each caller wait checked by `_budget` to 30 seconds and the
+  cumulative wire prefix to 2 MiB. Its reader can remain blocked after a
+  caller timeout. Neither bound is a native compaction trigger.
+- The initial transfer in the native peer's
+  `bounded_source_owner.py::transfer_live_interval_v1` checks REQUIRED,
+  UNSATISFIED on the current session twice before switching ledgers.
+  `initial_transfer_and_open_v1` resumes on the same pipes, reads the
+  thread, checks pre-OPEN again and verifies the canonical OPEN after CAS.
+  Its successful transport state is `OPEN_VERIFIED`. Reconcile uncertain
+  OPEN effects through the route owner before considering further work.
+- The prospective loop's `verify_selected_window_v2` admits
+  `SELECTED_RESUMED`, `FRESH_RESUMED` and `OPEN_VERIFIED`. The initial driver's
+  verified OPEN can therefore reach the existing observation arm hook without
+  assigning a transport flag. The hook rereads the canonical episode through
+  `_np_episode` on both sides of issuance, and the loop still checks the
+  original and resumed source, thread, model and effective configuration.
+  The actual arm refuses lifecycle intervals and outstanding transport work.
+  Arming retains the nominated request; it does not send it or grant operation.
+- The route owner emits `binding_digest` as `sha256:` followed by 64 lowercase
+  hexadecimal characters. The prospective source's
+  `_canonical_episode_sha256_v1` requires that exact ordinary string form and
+  passes its unchanged hexadecimal suffix to the window issuer, reservation
+  grant comparison and emitted `episode_binding_sha256`. Both current
+  prospective reservation profiles use those existing hexadecimal fields.
+  Bare, foreign, padded or malformed tags refuse. The full tagged canonical
+  binding remains internal for repeated episode equality and currentness
+  checks; the route schema and receiver validation are unchanged.
+- The preparation fixture composes the actual initial driver, interval
+  transfer, reply transitions, canonical OPEN lineage/read-fence validators
+  and arm hook with constructed IO and issuer seams. It also checks failed
+  OPEN readback, episode drift, resume/configuration drift and transport vetoes.
+  A separate actual-issuer first-guard control receives that canonical digest.
+  The window fixture exercises actual issuer, reservation and receiver
+  composition with constructed held custody, request storage and measurement
+  seams. These are offline controls, not native execution, token measurement
+  or issuer authority.
+  `FRESH_RESUMED` still requires another transfer from `C5_LIFECYCLE` with
+  verified C5 terminal release, JOIN and child population. No writer of that
+  stage was found in the tracked peer; the new readiness case does not supply it.
+- The ordinary `OwnedStdioQuiescenceV1` ledger refuses a
+  `contextCompaction` item outside a lifecycle interval. The prospective
+  loop refuses to arm a window observation during a lifecycle interval.
+  The historical fresh-canary ledger is separately scoped. A sustained
+  work interval and subsequent fresh measurement therefore need a verified
+  transfer that preserves occurrence identities, pending coverage and the
+  original reader. This composition remains open.
+- Failure and recovery. A timed-out send may have reached its consumer.
+  Preserve the attempt and reconcile delivery without resending. The
+  direct process can exit while a descendant retains stdout. The owner may
+  still have a blocked reader. In the Windows diagnostic
+  [Job harness](scripts/r0039-windows-job.py), terminal zero bounds the
+  Job only. Containment following timeout retains incomplete status.
+  See the [CP04 diagnosis](docs/integration/dg18-harness-qualification-20261203/CP04-CUSTODY-DIAGNOSIS.md)
+  and [Windows receiving limits](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329#issuecomment-7404594221).
+
+## DG18-TYPED-PAIR-PUBLICATION
+
+- States. INITIAL: activated native root, then retained intent (T2), then
+  owned files replaced while non-current (T3), then receipted G0001 (T4,
+  current), then read back (T5). Native UPDATE: receipted E, then a fresh native
+  invalidation, then intent, files and receipted E+1. Without an invalidation
+  newer than R(E)'s it refuses `BOUNDARY_ALREADY_CONSUMED` (several newer
+  boundaries are accepted; the latest is bound); with a pointer or marker,
+  `POINTER_OR_MARKER_PRESENT`. INITIAL refuses `RECEIPT_EXISTS` over a native
+  receipt and `HEAD_DRIFT` unless HEAD and tree equal the initialization record (G7).
+- Ordinary UPDATE (pre-pointer only). The entitled author binds E, its current
+  invalidation and explicit changes. The same claim owner installs the private
+  facts-bound invalidation with the intent at T2. No native event is created.
+  T2 also anchors the exact intent object in the existing retention namespace.
+  T3 checks the anchor and T4 guards it. The receipt reader checks the intent,
+  object anchor, immediately prior receipt, invalidation event and published
+  pair digests. A different intent ref alone cannot substitute new metadata.
+  This remains cooperative custody, not protection against arbitrary Git writers.
+  Pending files cannot confer currentness. Only the exact facts and retained
+  intent may resume this ordinary transaction. A superseding native invalidation
+  blocks the old receipt CAS. T4/T5 and completed retry use the existing owner.
+  See `fixtures/canonical-state-rotation/ordinary_progress_test.py`.
+- Migrated ordinary UPDATE. Existing claim owner only. Exact preview and
+  reviewed facts, then a predecessor-guarded archive, atomic private
+  invalidation plus epoch, immutable files, publication intent, pointer CAS,
+  v3 receipt and terminal JOIN under the existing marker. Changes are limited
+  to the typed leaves in `migrated_progress_payload`. No native occurrence.
+  Retain any partial effects and reconcile before proceeding. A superseding
+  event can prevent completion. The archive is inert without the owner JOIN.
+  Recovery under the same lease protocol verifies the reviewed input and
+  retained compiler, event, receipt and authority tuple. ALLOCATED accepts
+  only an exact immutable prefix. INTENT requires full generation readback.
+  POINTER skips the landed CAS. A receipt requires a fresh terminal JOIN.
+  Missing retention anchors block readback. Every publication CAS fences
+  the observed maintenance denial ref. See _resume_progress in the owner
+  and the isolated ordinary_progress_test.py controls.
+  A claimed native source with no triggered
+  publication may remain spent and unresolved independently of this route.
+- Owner: `publish_typed_pair_v1` in `skills/implementaudit/scripts/claim-run-rotation.py`
+  under `rotation_lease`; effects only through `update_refs` and
+  `_typed_replace_run_file`. Pure derivation: `canonical_typed_pair.py`.
+- Compiler admission precedes derivation. The existing pre-start owner
+  `scripts/native-entry-provision.py select-typed-compiler` verifies an explicit
+  reviewed commit and `canonical` or `route-materialized` compiler variant,
+  then fills its fixed `TYPED_COMPILER_SELECTION_PIN` in the separate target
+  checkout. CLAIM admits only that normalized owner template and exact record;
+  ambient compiler-manifest variables have no authority. The owner domain must
+  be protected from the compiler caller, as with the existing native selectors;
+  this is not a signature against arbitrary writes to the entitled owner.
+  CLAIM holds the owner and admission under existing custody, validates the
+  committed source, and executes its single captured compiler buffer. Missing,
+  foreign or altered selection refuses; there is no ambient or legacy fallback.
+- New v2 intents retain the compiler, admission and selected-owner blobs through
+  the existing retention refs, with the selected source commit/tree and variant.
+  Historical v1 intents remain readable at their original evidence ceiling;
+  they do not supply independently admitted current retry authority. Exact
+  pending and landed retries compare facts bytes and complete retained source
+  identity before compiler execution. Landed exact retry executes no compiler.
+  A newly reviewed candidate can still supersede a pending old intent. Controls:
+  `CompilerAdmission` and the real-Git publication controls in
+  `fixtures/canonical-state-rotation/typed_publication_test.py`. The operator
+  interface amendment in `references/continuity.md` remains Fable's integration
+  responsibility; no native qualification follows from these portable controls.
+- Guards: controller, absent pointer/marker, invalidation, HEAD, activation
+  binding or predecessor receipt, intent oid, absent target receipt and pinned
+  run-file bytes. The expected-zero v2 receipt CAS is the only visibility point.
+  A pending intent of the current claim refuses legacy `--resume-controller`.
+  The intent ref is keyed by controller and epoch; an intent written by a
+  superseded claim is historical (never pending, replayed or allowed-set
+  input), and the successor's intent CASes over it and names it in
+  `supersedes_intent_oid`.
+- Recovery is forward-only over this claim's intent chain allowed set; a newer
+  boundary means re-prepare. Never restore over newer bytes. Publish removes
+  orphaned `.typed-pair-<32 hex>.tmp` files under the lease only after its
+  guards pass (on publish: T0 re-derivation, manifest and source comparison;
+  on exact retry: intent, landed receipt, guard preview and source
+  comparison), holding the run-root chain (`DirectoryPin`) through the
+  handle-relative scan, the exact-object checks and the unlink, and only a
+  regular, single-link object whose identity is unchanged across the chain
+  recheck; a refused publication leaves them in place, look-alike names are
+  never deleted, and prepare ignores exact names. Ownership
+  is by exact name under the Git-common lease, not by intent record. The
+  native-view gate (T0 pre-intent and T5) compares the validator helper
+  sources it re-reads by pathname with the rows captured at T0
+  (`_initialization_source_rows`); the compared closure includes
+  `claim-run.sh` and `canonical_custody.py`. Enforced and verified by
+  `fixtures/canonical-state-rotation/typed_publication_test.py`
+  (`Controls`, `ReviewControls`, `PureCodes`).
+- Historical legacy resume race (design Q4), corrected by the separate DG18
+  secondary offload: the public legacy route now remains in CLAIM's
+  `resume_legacy_continuity_v1` under the shared Git-common `rotation_lease`.
+  It retains the exact pair and source objects through authority guards,
+  original v2 receipt construction, expected-zero CAS and actual readback.
+  The shell's unlocked `controller_io resume` writer and fallback are removed.
+  Legacy eN aliases and readonly v1/v2 receipt compatibility remain. It does
+  not acquire compiler admission. Executed controls in
+  `fixtures/canonical-state-rotation/legacy_resume_lease_test.py` cover both
+  real lease orderings, invalidation preemption, landed lost replies, no-effect
+  failure, exact receipt bytes and retained-pair mutation. Windows qualification
+  remains distinct from those constructed portable subjects.
+- Historical combined-successor requirement: the supplied d1 source-profile
+  allowlists named only prior owners. The bounded compiler-admission offload's
+  generated native closure adds the exact new CORE8 profile and Windows pair
+  in `scripts/operational-evidence.py` and
+  `scripts/work-graph-continuity-transport.py`, plus the shell/CLAIM pair in
+  `source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py`.
+  It preserves all historical rows. This closes those source pins for the
+  delivered corrected bytes; it does not claim Windows or native execution.
+  Fable's later combined source requires a fresh coordinated closure only
+  if its input bytes change. These edits are authorized by the bounded
+  offload commission; CP04/G1 and codec implementation remain separate.
+- Historical blockage (successor pass 1): that change had no fixed point. CLAIM pinned
+  `canonical_typed_pair.py` (`_TYPED_PAIR_MODULE_SHA256`), which pins
+  `compile-work-graph.py` (`_COMPILER_SHA256`), which admits
+  `scripts/operational-evidence.py` only by exact (sha256, bytes)
+  (`_NATIVE_STATIC_OWNER_PROFILES_V1`); admitting a CLAIM profile in
+  `operational-evidence.py` therefore changes the CLAIM it admits. Executed
+  three rounds in a scratch copy: no round reached a fixed point
+  (`evidence/successor/logs/step5-d1-cycle.log`, DG18 work folder). Closing
+  it needs an owner decision on which pin edge is not by exact digest.
+  Cut (D-1, owner ruling), with admission correction: `canonical_typed_pair.py`
+  no longer carries a compiler digest. CLAIM pins the normalized pre-start
+  provisioner template; that template contains no CLAIM/compiler digest. Its
+  independently filled slot selects the committed compiler admission at run
+  time. The source pin graph is acyclic;
+  the delivered generated native closure completes the coordinated repin
+  for this correction. If Fable integrates different leaves, reverse only
+  that exact generated closure, freeze the combined inputs and regenerate
+  once; do not repeat it over an already-added successor profile.
+- Custody: before any ref or run-file effect (and again under the T2 and T4 CAS observations)
+  every retained source capture must equal the identity the derivation loaded
+  (`SOURCE_PIN_MISMATCH`). T3 holds the run root and its ancestors
+  (`DirectoryPin`) from the preimage read through temp creation, replacement,
+  cleanup and readback; temp creation is handle- or dir_fd-relative and the
+  preimage is the exact object read (device/inode/size/mtime), rechecked
+  immediately before replacement.
+- T3 writer domain: the Git-common `rotation_lease` serializes the named
+  rotation, recover, C02 materialize/publish/run, native resume, legacy resume
+  and typed publication owners. Typed prepare writes outside the run roots;
+  validators run on copies; initialization and native invalidation write refs
+  checked at the transaction boundaries. This is not a universal lock over
+  arbitrary same-principal filesystem mutation.
+  `scripts/work-graph-reentry.py` is a separate actual ROADMAP/phase writer
+  with its own lock. Its normal legacy raw STATE baseline/ROADMAP grammar
+  cannot be the exact typed UPDATE frame. Its required existing current
+  receipt excludes INITIAL in the current public activation flow. Historical
+  readonly receipt compatibility does not prepare activation in an old root.
+  This is input/ownership separation, not shared-lease serialization.
+- Preserved T3 adverse result: a direct edit before the last identity recheck
+  refuses `FOREIGN_RUN_FILE`; a changed destination after replacement refuses
+  the T4 recompute. A direct `os.replace` injected between the last recheck and
+  pathname replacement is overwritten without detection. The expected-failure
+  `test_t3_destination_changed_after_the_last_identity_check_is_detected`
+  remains. The legacy-resume correction does not close or reclassify this
+  interval. If concurrent direct legacy authoring is admitted during typed
+  replacement, exact displaced-object retention/reconciliation remains needed;
+  an extra precheck, earlier backup or blind rollback does not provide it.
+  Cleanup remains bound to the exact temporary object created by the owner.
+- Compared closure (m-3): the explicitly compared loaded-source closure is
+  CLAIM, `claim-run.sh`, `canonical_custody.py`, RCS, CHP, TP and the
+  compiler, matching `retained_owner_paths` plus the typed modules; `.claimed`
+  and `.controller` are run files already pinned by the run-file population.
+  The native-view validator helper rows are captured at every T0 (INITIAL,
+  UPDATE, pending-intent retry), cross-checked against the loaded identities,
+  validated before any effect on every path and again at T5; an absent
+  closure refuses `SOURCE_PIN_MISMATCH`. The legacy initialization path still
+  self-compares in `_initialization_record` before its record comparison
+  (pre-existing, not edited). Design questions Q1-Q12 stay in
+  `evidence/route/PUBLICATION-SEAM-DESIGN.md` (DG18 work folder).
+
+## DG18-SECONDARY-OBSERVATION-AND-CHECKPOINTS
+
+- The prospective owned-stdio CSO/loop/START owners and existing bounded source
+  owner admit the additive exact `codex-app-server-0.174.0-windows-owned-stdio-v1`
+  observation profile. Version, binary and release identities remain checked.
+  Optional rootTurnId is checked against the current turn; only an observation
+  copy is adapted for the earlier native-input consumer. Raw wire bytes/digests
+  remain unchanged. Constructed Python-pipe observations grant no authentic
+  native event, issuer, governor identity, child acceptance or natural compaction.
+- CAP alone retains W0/K1/K2/K3 in its existing HSB-owned store under its lock.
+  Checkpoint names express caller intent; process/source/currentness/pending and
+  accepted-export facts come from existing owners. Retained objects are
+  write-once; exact retry is historical readback. K2's accepted C closure survives
+  K3; D and every unrelated pending observation remain present. Historical reads
+  invoke no native RPC and establish no current route authority.
+- Typed UPDATE may request `native_episode: "DERIVE"`. CLAIM captures four fixed
+  CAP checkpoints from the selected owner store. CHP/TP derive three further
+  documents; the existing T1-T5 path publishes all seven exact Git objects and
+  their protected reference profile. Both paired readers admit v1 and v2.
+  Production v2 derives fixed artifact IDs instead of repeating the 192-byte
+  map; all seven ordinary references and owner-map leaves remain. Earlier v1
+  arbitrary-map semantics and episode profiles are preserved. A closed table
+  admits exact historical checkpoint writer identities for historical reading;
+  a fresh DERIVE still requires the current selected writer. Native store JSON
+  uses the duplicate-rejecting native decoder; selected provider records retain
+  their separate canonical decoder.
+- `DG18-POST-D-MAINTENANCE` owns ARMED, C_JOINED, D_HELD and sticky STOPPED in
+  pending.json. Original source, H0, lifetime, checkpoints and the complete
+  pending census bind each transition. CLAIM retains the original denial in
+  actual Git custody before ARM can become effective. Fresh typed publication,
+  native resume, C02 and legacy resume consult the discovery floor before their
+  first effect. An absent optional owner never erases an active denial. Existing
+  completed retries and already bound recovery remain distinct from fresh work.
+- The existing CSO and bounded helper implement the pre-D observation lifecycle
+  on the original owned pipes. Entry and closing checks bind the exact source
+  profile and actual W0/C scope. The C-only child observation/RETURN/JOIN path
+  reconciles its complete pending census before accepting D. The retired ledger
+  remains retained; a later health ledger begins empty. This observation route
+  supplies no post-boundary permission, model turn, manual compaction or native
+  authority, and it changes no G1/process-family retirement body.
+- CAP's later effect cells bind B1 publication, durable health spend and exact
+  health proof, READY-to-CLAIMED rotation spend, actual canonical rotation,
+  separate-process receiving and the later D audit/discharge. Source-owned
+  private entitlement checks remain fail-closed for unreceived Q1-Q4 semantics;
+  a syntactically valid window-issuer record cannot supply those decisions.
+  Constructed controls replace only their declared observation/entitlement seams.
+  This implemented mechanism is not itself an entitled native execution.
+- The post-D sender keeps the HSB/CAP request scope through the actual reply.
+  It records a one-shot health spend before queue delivery; uncertain outcomes
+  stay UNKNOWN and reconcile through the existing owners. The five-second HSB
+  lock-acquisition/helper bound does not shorten the separately bounded native
+  reply window. An unassigned D does not prove a child never started; a current
+  REQUIRED/OPEN route does not establish the missing D-to-O2 association.
+- Later D auditing is separate from rotation acceptance. Its retained terminal
+  form preserves the original denial and proves the exact accepted-D closure,
+  reentry, original R2 and all seven ordered effect cells. The canonical
+  historical reader validates retained Git objects, anchors and generation
+  files after optional native source/store retirement. Its result has no native
+  effect entitlement or canonical currentness; every ordinary fresh writer still
+  passes its own admission, retained-input, lease, invalidation and CAS guards.
+- The health-entry journal drains positive short writes and records in-memory
+  success only after durable settlement. Unknown writes close admission and
+  remain UNKNOWN for reconciliation. Source-specific portable controls exercise
+  actual owners, real files/locks/Git/CAS and fresh-process readers with explicit
+  constructed native seams. Current full composition, supported Windows
+  qualification and exact-F independent acceptance are separate evidence scopes.
+
+## CAPCRO-EXPORT-CODE-PIN-POPULATION
+
+- Scope: CURRENT admission of a frozen native episode export's
+  `owner.code_pins` by the owner validator
+  (`source-peers/native-runtime/.../compaction-result-observation.py`,
+  `_episode_export_code_pins`) and its AST-identical generated copies in both
+  `canonical_hot_projection.py` files (`_v2_validate_native_export`).
+- State: strict fifteen-pin admission. The population equals the collector's
+  `nonprotected_code_identity()` (`compaction-audit-pending.py`), including
+  `compaction-prior-protocol.py` and `compaction-prior-mcp.py`; any other
+  count refuses `EPISODE_EXPORT_CODE_PIN_SHAPE`, a same-count foreign key
+  refuses `EPISODE_EXPORT_CODE_PIN_POPULATION`. There is no thirteen-key
+  fallback, dispatcher or retained validator copy in the hot path.
+- `NATIVE_EPISODE_CONTRACT_SHA256` is regenerated from the owner AST
+  (`17a0b4f6...88bb`, replacing `a5ada93e...04d2`). Protected STATE recorded
+  under the old digest deliberately refuses in current code with
+  `ProjectionV2Error: unknown native episode profile or owner contract`.
+  Historical reading of such STATE is by the original pinned reader closure
+  selected by full original source identity, outside the product hot path,
+  never by current code.
+- Verified by `fixtures/canonical-state-rotation/native_episode_projection_test.py`
+  (`FifteenPinAdmissionControls` and the generated-contract AST test) and the
+  real-collector control in `evidence/successor/logs/` (DG18 work folder).
+- Open: the source-profile allowlists in `scripts/operational-evidence.py` and
+  `scripts/work-graph-continuity-transport.py` keep only the prior
+  hot-projection/rotation identities (inherited rows, unchanged). A successor
+  profile set bundles the core CLAIM, so it inherits the D-1 hash cycle
+  recorded under DG18-TYPED-PAIR-PUBLICATION; consumers admitting installed
+  sources by these profiles refuse the successor closure until that is decided.
+
+## DG18-OR-INITIAL-STARTUP
+
+- The prospective caller in `source-peers/native-runtime/prospective-or/owned_stdio_or_start.py`
+  defaults to unselected. The managed route keeps its generation JOIN. An
+  initial grant binds an actual typed v2 predecessor, absent pointer and marker,
+  controller, invalidation state, receipt and complete pre-pointer guard digest.
+  The pinned canonical reader checks both role hashes and native profiles,
+  including Current phase. This check alone does not validate the full run root.
+- On Windows, a new thread can report a path before any rollout exists.
+  Only the distinct named initial effect permits the startup caller to name
+  its own newly created thread once. The prospective source ledger requires
+  arming, the fixed name, an empty result, the matching notification and a
+  matching readback. The sole reader can observe the notification before or
+  after the result. The caller waits under one deadline and still requires
+  the physical path under the selected profile.
+- Rollout materialisation (updated 2026-12-09, branch `fable/dg18-hostcompat`).
+  Observed fact (real Codex 0.175.0 app-server, model-free probe,
+  `../evidence/host-compat/health-run/THREADSTART-PROBE.json`:
+  `path_exists_now: false`, `path_exists_after_1s: false`,
+  `path_under_home_sessions: true`): `thread/start` and the closing
+  `thread/read {includeTurns:false}` report a `thread.path` under
+  `<home>\sessions` whose file does not exist yet; it is created at the first
+  turn. Before this change `resolve(strict=True)` raised after the attempt
+  marker, spending every real 0.175.0 startup. Now
+  `stage_a_source_path_v1` (enforced, `owned_stdio_or_start.py`) admits both:
+  file present -> regular non-reparse file, strict self-resolution, under
+  `sessions`, `-<thread>.jsonl` suffix, `owner.safe_chain(file)` (a present
+  non-regular path such as a directory now refuses); file absent -> lexically
+  normal path (no `..`), same namespace and suffix, absent components plain
+  names, and the deepest existing ancestor (inside `sessions`, or the home
+  while `sessions` is absent) a non-reparse directory that strictly resolves
+  to itself and passes the same `owner.safe_chain`. Any other shape, alias or
+  reparse is `OR_STAGE_A_SOURCE_NAMESPACE`. The yielded startup facts and the
+  ADMITTED sidecar carry the value-free boolean
+  `source_materialized_at_startup`. Verified offline only
+  (`native_compatibility_start_test.SourceMaterialization`: lazy/eager
+  admitted, outside/suffix/`..`/directory/trailing-dot/junction refused).
+  Open: the full route's `producer.seal` (`bounded_source_owner.py` `_seal`:
+  `helpers.header` and `stat()` of `root_source`), reached from
+  `native-health-entry.py` `_after_startup` before any turn, opens the file
+  and would refuse an unmaterialized 0.175.0 rollout; not changed here.
+- Named managed startup (added 2026-12-09, branch `fable/dg18-hostcompat`).
+  Observed fact (real Codex 0.175.0): `thread/name/set` (fixed name, reply
+  `{}`) materialises the rollout immediately. Before this change only the
+  pre-pointer route could name (`named-initial-v2`); the managed route
+  (`stage-a.v3`) never names, so its full route would still refuse at the
+  physical source seal on 0.175.0. New successor-only grant schema
+  `implementaudit.or-owned-stdio-stage-a.named-v3` (enforced,
+  `owned_stdio_or_start.py` `_NAMED_MANAGED`, its own historical equivalent in
+  `_SUCCESSORS`; no historical named managed form exists): explicit effect
+  `ONE_NAMED_OR_STARTUP_WITHOUT_MODEL_OR_ROTATION`; field population exactly
+  v3's (base + `native_compatibility`, no `initial_guard_sha256`); guards
+  exactly v3's (generation JOIN, `owner.managed(context) == expected_old` at
+  every `check()` -> `OR_STAGE_A_PREIMAGE_ADVANCED`, deadline, one-shot marker,
+  binary/config/producer pins, compatibility admission; never `_check_initial`);
+  wire v3's plus the same naming block as `named-initial-v2` (`named = schema in
+  _NAMED`: same `_STARTUP_NAME`, `{}` reply, notification await, readback name,
+  refusal codes). `stage-a.v3` and `stage-a.v2` are unchanged and cannot name;
+  a schema/effect mismatch either way is `OR_STAGE_A_GRANT_SCOPE`. A named-v3
+  startup reports `source_materialized_at_startup: true` when naming creates the
+  file. Verified offline only (`native_compatibility_start_test`
+  `NamedManagedStartup`, `SuccessorScope`; lazy stub materialises on
+  `thread/name/set` and on the first turn). No NHE/LOOP/BSO switch exists on the
+  grant schema; none changed. Pending: the provisioner counterpart
+  (`scripts/native-entry-provision.py` `--managed-schema named-v3`), owned by
+  the provisioner lane, not this commit; until it lands no tool emits a
+  named-v3 grant. No real Codex image has run the named managed route.
+- Initial guard-reader child (added 2026-12-09, branch `fable/dg18-hostcompat`).
+  Observed fact (two real zero-model rehearsals of
+  `scripts/native-health-entry.py --scope stage-a-only`, real subject, real
+  Codex binary, operation ids `dg18-stagea-20261209-1` and
+  `dg18-stagea-20261209-2`; `../evidence/host-compat/health-run/`,
+  `../w/a2/rc/peak-samples.jsonl`): FINAL `STOPPED_OWNER_REFUSAL`, sidecar
+  `FAILED_AFTER_ATTEMPT`, zero wire bytes, `RotationError('process peak memory
+  exceeds frozen bound; no publication authorised')`. `_check_initial` ran
+  `owner.resolve_pre_pointer_guards` in the driver process, whose projection
+  helper `_check_memory_budget` compares THAT process's peak working set with
+  the frozen 64 MiB (67,108,864 B) bound. Loading the producer modules just
+  before spawn spiked the driver to a peak of 66.2-67.0 MiB; peak is monotone,
+  so the next `check()` after the one-shot marker refused and spent the
+  attempt. The same read in a claim-only process peaked at 49.8 MiB, passed,
+  and reproduced the grant's `initial_guard_sha256`
+  (`GUARD-CHILD-PROBE.json`). Fixtures never saw it (stub owner; the health
+  happy path stubs `_check_initial`).
+  Change (enforced, `owned_stdio_or_start.py` `_InitialGuardReaderV1`,
+  `_GUARD_CHILD_CODE`, `_initial_guard_snapshot`): only that read moves into
+  ONE persistent claim-only child per operation; the memory gate is unchanged
+  and is evaluated by the process performing the read. Lifecycle: NONE ->
+  (first `_check_initial`, i.e. `_validate_scope`; never for `.v3`, `named-v3`
+  or `.v2`) CLAIM_PIN_HELD (owner `__file__` equals the grant's claim producer
+  pin location; held with `PinnedFile`, exact bytes, for the operation) ->
+  SPAWNED (`[sys.executable, -I, -B, -c, CODE, <claim>, <controller>,
+  <sha256 of the held claim bytes>]`, cwd
+  `context['repo']`, launcher minimal env updated with the claim's own
+  `git_environment()`, stdin/stdout pipes, stderr DEVNULL, no window; the
+  child hashes the bytes it read and, if they differ from the argv digest,
+  never compiles them and answers every request with a non-claim `ERR X`;
+  otherwise loads them under a private module name, `discover` once) ->
+  READING (one numbered request `R <n>` with `n` strictly increasing, one
+  reply line echoing it: `OK <n> <base64 canonical snapshot>` or
+  `ERR <n> R|X <type> <base64 message>`) -> CLOSED (stdin EOF, <= 2 s wait,
+  kill, drain thread joined <= 2 s; stdout closed only if the drain has
+  finished, so a descendant holding the pipe cannot block close)
+  or FAILED (killed; never restarted). Bounds: ONE absolute monotonic
+  deadline per read, fixed before spawn and request write,
+  `min(INITIAL_GUARD_READ_SECONDS = 60, grant expiry, operation end)`; the
+  outside owner's `operation_deadline_v1` (int/float monotonic instant) is
+  the reader's end from construction, so the first read inside
+  `_validate_scope` is bounded by it; an already-expired window refuses
+  before any spawn. Reply line <= 1 MiB, error text <= 2000 chars. Timeout,
+  EOF, exit, malformed, oversize, a queued line before a request, an echo
+  other than `n`, an `OK` whose JSON is not an object, a non-claim child
+  error, or a snapshot whose predecessor
+  controller/claim_id/run_root_identity differ from the parent context ->
+  `OR_STAGE_A_INITIAL_GUARD_READER`. A child claim refusal (any class named
+  `RotationError` in its MRO) is re-raised as the owner's class of that name
+  (else `owner.RotationError`) with the original message, so the memory
+  refusal and FINAL statuses are unchanged. Still in the parent: both
+  `owner.authorities(context) == expected_old` reads, `_initial_profiles`,
+  every predecessor/grant comparison and `sha256(owner.canonical(snapshot))
+  == initial_guard_sha256` over the decoded, re-canonicalised snapshot.
+  Custody: `close` is registered on the launcher ExitStack before the spawn
+  (every exit of `open_owned_or_stage_a_v1`: completion, refusal, exception,
+  interrupt), and the grant watchdog `expire()` kills it with the host and
+  precheck, each kill independently (a failure killing one never skips the
+  others); it never enters `OrStdioCustodyV1`. RESIDUAL (accepted, not
+  fixed): an asynchronous interrupt landing between OS process creation and
+  the assignment of `self.process` leaves the launcher no reference to that
+  child; only the outside owner's Job retires it. The child lives through the
+  with-body and is retired at exit. Sidecar adds value-free
+  `initial_guard_reader: {spawned, reads}`. Inside the launcher a reader is
+  always bound; an unbound `_check_initial` reads in process only for a
+  non-module owner (direct unit stubs) and refuses a module owner. Cost: a
+  named-initial startup performs 12 guard reads (unnamed initial 10; the initialize/initialized handshake
+  shares one check so no multi-second read separates the reply from the client's notification), each
+  ~6.8 s on the real subject (~88 s of the grant window). Hardened after an
+  independent review (`../w/review1/REVIEW2.md`: findings 1, 3, 5, 6; finding
+  2's watchdog part (its interrupt gap is the RESIDUAL above); finding 7's
+  `OK null` part only (non-RotationError translation to `ERR X` unchanged);
+  finding 4: `stage_a_source_path_v1` returns the size from its one
+  validated `lstat`).
+  Verified offline
+  only (`native_compatibility_start_test.InitialGuardReaderChild`, real child
+  subprocess over a constructed claim file, and
+  `SourceMaterialization.test_materialized_size_comes_from_the_one_validated_lstat`);
+  no real subject or Codex run has exercised it. OPEN: any later in-process memory-budgeted step in the same
+  driver (the full route's seal/rotation) meets the same exceeded process
+  peak; not changed here.
+- The exclusive attempt marker precedes the pre-server requirements check and
+  the launch; `config/read` precedes `thread/start` (see
+  DG18-NATIVE-RELEASE-ADMISSION). Reconcile an interrupted
+  attempt in place, including a possible persisted name even after refusal.
+  Never repeat a spent operation. Startup confers no model, issuer, rotation
+  or acceptance authority. See the stage controls in
+  `fixtures/canonical-state-rotation/native_preparation_test.py`. The
+  protected grant-to-rotation composition remains unqualified.
+
+## DG18-NATIVE-RELEASE-ADMISSION
+
+- Updated 2026-12-09 for v2 direct runtime admission (branch
+  `fable/dg18-hostcompat`). Scope: which Codex image START may launch, how it
+  is held and checked before any thread exists, and which observation grammar
+  START and BSO select. Authority: the held grant's verbatim
+  `native_compatibility` v2 selection
+  (`implementaudit.codex-owned-stdio-compatibility.v2`; successor grant schemas
+  `stage-a.v3`, `.initial-v2`, `.named-initial-v2`, successor-only
+  `.named-v3` (DG18-OR-INITIAL-STARTUP); see
+  `../evidence/host-compat/contract/CONTRACT.md` and
+  `PROVISIONER-V2-HANDOFF.md` outside this tree), checked by the CSO's pure
+  `require_owned_stdio_release_v1`,
+  `require_owned_stdio_installation_receipt_v1`,
+  `owned_stdio_startup_requirements_v2` and
+  `owned_stdio_runtime_configuration_v2`. The selection carries no support or
+  purpose verdict; v1 property/receiving records refuse. START has no network
+  read: the tag lookup (`_release_read`/`_tagged_release`) is removed.
+- States (enforced in `owned_stdio_or_start.py`):
+  UNSELECTED (no grant pin) -> IMAGE_HELD (configured path resolved to its
+  final executable, held with `PinnedFile`, measured with
+  `native_held_image_sha256_v1`, equal to the grant pin) -> SELECTED (CSO
+  resolver, descriptor, held installation receipt: absolute non-aliased pin,
+  exact bytes/sha256, strict JSON, CSO receipt check, image equals the
+  receipt artifact; conservative config) -> ATTEMPT_CONSUMED (exclusive marker
+  `implementaudit.or-owned-stdio-attempt.v2`: selection digest, final image
+  path/bytes/sha256, receipt pin, both argv) -> PRECHECKED (one bounded
+  `--print-startup-config` run: <=256 KiB stdout, exit 0, retired, strict JSON,
+  CSO projection) -> SERVER_SPAWNED (exactly the held final path) -> CONFIG_READ
+  (`config/read {cwd, includeLayers: true}` admitted by the ledger and
+  projected by the CSO) -> THREAD_STARTED -> [named] -> READ -> ADMITTED.
+- Any failure before the marker is REFUSED_PRE_ATTEMPT: no marker, sidecar or
+  process; the operation stays unconsumed. After the marker the operation is
+  spent and never retried (`OR_STAGE_A_ALREADY_ATTEMPTED`, also when only the
+  sidecar exists). Pre-thread refusals are `StageAAdmissionRefusal` with stage
+  `PRE_SERVER_POLICY_REFUSED` (precheck) or `PRE_THREAD_CONFIG_REFUSED`
+  (config/read); both send no `thread/start`.
+- Admission sidecar `<profile>/.or-stage-a-admission-<operation>.json`
+  (`implementaudit.or-owned-stdio-admission.v1`, exclusive create, fsync):
+  written once on ADMITTED or on any failure after the marker. It binds grant,
+  selection, image, receipt pin, attempt-marker digest, cwd, codex home, argv,
+  stage, static refusal code, the precheck observation (stdout count/sha256,
+  exit, retired, projection) and the config projection. It holds no raw
+  config, provider, auth or requirement values and no free stderr/error text.
+  The sealed capture is not widened.
+- Guards: an absent CSO function, an unknown descriptor, a historical or v1
+  record, a missing/changed/foreign receipt, an image differing from pin or
+  artifact, a hook/MCP config, a forced integration requirement, a precheck
+  timeout/overflow/non-zero exit/unretired child, enabled hooks/plugins/apps,
+  non-empty notify or an enabled MCP server refuses. The precheck's read bound
+  ends a 0.5 s kill-and-reap reserve before the grant window's end (else
+  `OR_STAGE_A_STARTUP_REQUIREMENTS_DEADLINE`); its finite cleanup grace may
+  complete just after the grant expiry, so this is not a strict pre-expiry
+  guarantee. The subsequent `check()` still refuses any regular server launch
+  after expiry, and the watchdog and the outside owner are unchanged (no new
+  timing ceiling or scheduler guarantee). BSO `_seal` compares the live
+  process argv with the CSO's `owned_stdio_launch_argv_v1(selected)` (v3: the
+  restricted vector; recognised historical: the old vector; unknown refuses),
+  keeping its image/process/dependency conjunction
+  (`LIVE_PRODUCER_OR_LAUNCH_DIFFERS`; `SealLaunchVector` controls). BSO's maintenance,
+  current-window, transfer and pre-D/post-D comparisons call the CSO and
+  compare the whole descriptor; an unknown release raises.
+- Historical schemas (`stage-a.v2`, `initial-v1`, `named-initial-v1`) still
+  parse but refuse pre-attempt with `OR_STAGE_A_COMPATIBILITY_REQUIRED`.
+  `named-v3` has no historical form.
+- CODEX_HOME is the grant's explicit `profile` (provisioner `--codex-home`,
+  default `<target>/../profile`): absolute, non-aliased, existing,
+  `safe_chain`, config pin at `profile/config.toml`.
+- Controls: `fixtures/canonical-state-rotation/native_compatibility_start_test.py`
+  (actual CSO, loop, ledger and offline stub), `native_compatibility_bso_test.py`,
+  `native_observation_0174_test.py`, `native_preparation_test.py` and the
+  end-to-end `native_health_entry_test.py` admission controls. CSO and
+  provisioner are Pro's verbatim (CSO ce563fab, provisioner e5a6b6b9).
+- Unverified / open: no real Codex image has run this path; the vendor
+  receipt's provenance is the operator's; Windows sharing of the held image
+  while it executes is qualified only through the fixture's interpreter
+  image. Pro's `native_compatibility_test.py` uses POSIX absolute paths and
+  errors on Windows (receipt pin, config cwd). Package-contract and
+  `SOURCE_MANIFEST.json` pins are stale and belong to another lane.
 
 ## DG18-OR-OWNED-OBSERVATION
 
@@ -551,6 +1197,16 @@ limit. It cannot determine why an author edited packaged text.
   builder/wrapper substitutions in both directions and captured/held-source
   drift refuse. This is source preparation only; AMA final delivery, canonical
   qualification and independent receiving remain separate gates.
+
+- Merge V42 (`R5_DG18_R0007_COMBINED_SOURCE_20261207_V42`) composes DG18 V40
+  with delivered main's R0007 V41. It derives V40 and changes only the compiler
+  pin, so V39 base/execution selectors and producer bytes stay bound. V40 and
+  V41 keep distinct selections and held-loader pairs; neither lineage is folded
+  into the other. Their tests receive parent compiler and loader bytes from the
+  merge-parent commits; no new in-repo specimen or physical-history mapping is
+  added. Both compilers end 3 bytes under the unchanged 256-KiB reader bound
+  after an AST-identical re-indent of the Base85 route rows. Source receiving
+  only; hosted C5 qualification, JOIN and native admission remain open.
 
 ## FINITE-REGISTRY-HISTORICAL-INPUTS
 
@@ -891,3 +1547,736 @@ compiler bytes do not become current through an old/current allowlist.
 Source-admission controls stop before native acquisition, host receiving,
 custody or workers. The constructed-graph refusal control must reach the
 native-acquisition predicate; a broad earlier exception does not establish it.
+
+## CANONICAL-CUSTODY-FAILED-RELEASE
+
+- Owner: `skills/implementaudit/scripts/canonical_custody.py`. A retained
+  directory handle, file descriptor, Git process, reader thread or native member
+  remains represented until its release operation succeeds. Successful partial
+  release removes only the completed member. A failed or interrupted release
+  latches `close_error`; `closed` is true only after all owned members retire.
+- An ambiguous close cannot be repeated as a raw descriptor/handle operation:
+  the numeric identity may already belong to a different resource. Repeated
+  close, verification and context entry refuse unresolved custody. A failed Git
+  scope remains in its context binding and prevents a later body from running.
+- Ordinary acquisition and cleanup failures escape as `CustodyCleanupError`,
+  preserving their original fault objects. A `FileNotFoundError` primary cannot
+  convert failed cleanup into optional absence. Interrupts retain their terminal
+  character and the related fault; nested cleanup paths may retain a graph of
+  compound exceptions rather than a single immediate cause.
+- Portable regression controls are `PortableCloseFailures` in
+  `fixtures/canonical-state-rotation/windows_custody_test.py`. They cover partial
+  directory release, actual descriptor reuse, optional-file absence with failed
+  parent cleanup, poisoned-scope reentry, successful close and real POSIX Git
+  worker/cleanup faults. Injected API identifiers give no Windows kernel credit.
+- The active prospective-OR materializer retains the candidate's root core
+  scripts. The native peer's `frozen_core_dependencies` describe its historical
+  materialized sibling and do not select that old custody body for the current
+  prospective-OR core. Root custody loaders and their transitive consumers must
+  bind both exact size and digest after the repaired body is selected. Current
+  composition/source admission and actual Windows qualification remain distinct.
+
+## DG18-CAPTURE-SELECTION
+
+- scripts/native-health-entry.py full scope publishes a fresh sealed capture.
+  The external native-entry-provision.py select-owner action can only bind its
+  nonce-bearing bytes after publication. An unselected template may wait,
+  bounded by operator time and the outer work deadline. The driver checks
+  producer custody during the wait. Changed code, cancellation and expiry
+  stop the operation before transfer. It never reseals or reopens on timeout.
+- The selected runtime still verifies the selection. bounded_source_owner.py
+  transfer_live_interval_v1 requires the exact sealed capture. Selection is
+  neither a route decision nor a grant. OPEN still requires the genuine
+  current pre-open record and host binding. After interruption reconcile
+  the journal and route owner without retry. See OrchestratorRefusalControls
+  in fixtures/canonical-state-rotation/native_health_entry_test.py. Actual
+  live transfer and consumption remain independent qualification questions.
+
+## DG18-FINAL-ADMISSION
+
+- Extends DG18-POOLED-SUCCESSOR-OUTPUT. In rotate-canonical-state.py,
+  preparation checks the final wire delta after archive anchoring and payoff,
+  before draft write or epoch allocation. An exact retained native draft is
+  checked again with the owner-validated invalidation boundary. Ordinary
+  rotation reserves two counter values and room for failed-receipt recovery.
+  Unavailable capacity refuses. Retained refs do not authorize reuse.
+- claim-run-rotation.py allocate_epoch rechecks recovery using archived input
+  before publishing the second allocation. A failed check can leave an
+  unreferenced invalidation blob and the original failed epoch unresolved.
+  Only the claim owner can publish and JOIN. No automatic second recovery.
+- Byte fit, subsequent source OR predicates and current native health are
+  independent. See references/canonical-state-rotation.md and
+  fixtures/canonical-state-rotation/final_admission_test.py. Constructed
+  checks do not establish native release readiness.
+- V48 selects the new compiler and preserves V47 at 3b6bb0ce. See
+  tests/dg18-complementary-source-controls.py. The Windows outer owner
+  can attest retirement separately from RESULT or clean worker exit.
+  On owner loss, named process signals do not establish whole-Job retirement.
+
+## DG18-POOLED-SUCCESSOR-OUTPUT
+
+- The explicit `pooled-pair-v1` successor output profile binds a combined
+  131072-byte STATE/ROADMAP ceiling through preparation, archive descriptors,
+  generation limits and immutable receiving. Neither role may exceed the total.
+  Missing selection retains the historical independent 65536-byte role limits;
+  it never silently upgrades an old completed preparation.
+- CLAIM forwards the explicit selector into the existing preparation owners.
+  A received native preparation inherits its verified preimage selection. The
+  new profile's generation limit record is compared by canonical bytes, so a
+  numerically equal floating representation is not the selected integer record.
+- Existing trigger authenticity, the 32768-byte/8192-token closing payoff, the
+  parser/expansion bounds, columns-v1 history and the 67108864-byte helper
+  allocation are unchanged. The native closing caller must explicitly select
+  this profile. A passing portable receiving control is not an actual native,
+  complete helper-lifetime or final equal-information benefit measurement.
+
+## DG18-FINITE-ALLOCATION-SUCCESSORS
+
+- Prospective typed compiler admission v3 permits at most 524288 bytes for
+  each selected canonical or route-materialized compiler copy. Historical v2
+  remains at 262144 bytes, with its original retained records and consumers.
+  Issuance, held capture and retained intent receiving use the selected version;
+  unknown schemas, invalid numeric types and changed source/issuer/caller
+  identities refuse. No ambient compiler input gains admission.
+- Current operational compiler reads and native JOIN compiler acquisition have
+  the finite 524288-byte limit. Unrelated input and graph read ceilings remain
+  unchanged. Source closure must propagate actual current compiler identities
+  while retaining every historical producer/consumer map and physical specimen.
+- Composite package revision 7 selects 720896 bytes per contractual artifact
+  with a separate mandatory 2000-byte reserve (718896 usable). The actual full
+  final plugin and standalone Zopfli artifacts and their member growth remain
+  required. Historical package failures and previous budget records are intact;
+  this source policy change is not a measured fit claim.
+
+## DG18-PROSPECTIVE-WINDOWS-PERFORMANCE
+
+- The adopted complete-operation profile allows 60000 ms elapsed and
+  201326592 bytes peak aggregate Job committed memory, without subtraction.
+  Its interval begins before the suspended root is created and ends only after
+  root exit and independently verified empty Job. This is a performance profile,
+  not a universal native lifetime or hard memory safety limit.
+- The portable CLAIM/RCS adapter receives the exact admitted outside-owner
+  binding through the private in-process `_owner_operation_v1` argument. It
+  uses the original published `time.monotonic_ns()` start/deadline and does not
+  read ambient owner JSON. Only the explicitly selected Windows profile
+  replaces the separate preparation performance gate. No stage receives a new
+  allowance. Entitlement expiry, native safety, I/O bounds, non-Windows
+  calibration and the 67108864-byte helper lifetime bound remain separate.
+- Deadline checks guard directory creation, archive/draft/final writes and
+  publication, including time spent in native pre-effect callbacks. A deadline
+  veto still reconciles its owned checkpoint. Earlier effects and unresolved
+  cleanup remain recorded; expiry never proves that no effect occurred.
+- Retained preparation policy and original operation records are inert. A
+  completed preparation keeps its original metadata; receiving it grants no
+  live allowance and performs no new publication.
+- Actual Windows caller/owner composition, final pins and full operation/helper
+  measurements remain open at this source checkpoint. Historical five-second
+  failures retain their original outcome. Portable source controls establish
+  neither Windows performance nor native retirement.
+
+## NHE-01 native health/input entry driver
+
+Rewritten 2026-12-08 for D7 (branch `fable/dg18-d7`). The driver no longer contains the family. That job, and
+retirement of the Job's members, moved to the outside owner. The seven prior repair rounds (G1/H2 rounds 1-7, including
+the guardian, census, per-PID termination and their open containment findings) are recorded in this entry as it
+stood at `a08a7ad7` (`git show a08a7ad7:IMPLICIT_STATES.md`, section NHE-01). The evidence for them is
+`evidence/cp04-qual/G1-REPAIR-AUTHOR-REPORT.md` and the review answers under `evidence/codex-work/g1review5/`
+and `g1review6/`. The guardian-specific findings there (1, 2, 3, 7, 8 and review findings 6, 7) apply to deleted
+code. They are closed by removal, not by repair. See the control equivalence table at
+`evidence/cp04-qual/D7-CONTROL-EQUIVALENCE.md`.
+
+- Scope and owners:
+  - Three processes and one pure reader.
+  - The [outside owner](scripts/native-job-owner.py) creates the only Job. It creates the driver as its direct child
+    inside that Job at creation (CreateProcessW with a Job list), enforces one cutoff and retires the Job's
+    members. It writes one canonical owner record.
+  - RETIRED covers Job members only. Processes started outside the Job through brokers (services, WMI, COM,
+    Task Scheduler and similar) are not members, are not retired and are not covered by any class here.
+  - The repo-only [driver](scripts/native-health-entry.py) sequences existing owners once: the Stage-A launcher,
+    then the sealed producer, the R0033 OPEN helper, claim preparation, window issuance, one turn, READY and
+    consumer observation. It owns no protocol, grant, ref, currentness writer, Job or process termination.
+  - The [binding module](scripts/native-owner-binding.py) is the admission check the driver executes.
+  - The [join](scripts/native-owner-join.py) classifies the driver journal against the owner record. It is pure
+    and writes nothing. Its output schema is `implementaudit.native-owner-join` version 1 (renamed 2026-12-08 from
+    `scripts/native-join.py` / `implementaudit.native-join`, which sat next to the unrelated
+    `scripts/native-join-completion.py` and the compiler's `implementaudit.native-join.v1`).
+  - The [provisioning tool](scripts/native-entry-provision.py) takes an installation receipt
+    (`--installation-receipt`, generating the v2 selection) or an explicit v2 record (`--compatibility-record`), and
+    an optional explicit codex home (`--codex-home`); Pro postimage e5a6b6b9 (current templates `initial-v2` /
+    `named-initial-v2`, pointer `stage-a.v3`). The launcher also accepts a named managed `stage-a.named-v3`
+    (DG18-OR-INITIAL-STARTUP); its provisioner selection is pending in the provisioner lane.
+  - v2 admission (2026-12-09): a launcher `StageAAdmissionRefusal` after the attempt marker settles
+    `STAGE_A_STARTUP` as UNKNOWN (the vendor image ran) with `refusal_stage`, `refusal_classification`
+    (`ATTEMPT_CONSUMED_PRE_SERVER_POLICY_REFUSED` / `ATTEMPT_CONSUMED_PRE_THREAD_CONFIG_REFUSED`), static reason,
+    `attempt_consumed`, `thread_created: false`, `retried: false`, `regular_server_spawned`; the run stops with
+    `STAGE_A_ADMISSION_REFUSED:<classification>:<reason>` (health-only: `HEALTH_ONLY_REFUSED_BEFORE_TURN_DISPATCH`).
+    FINAL (stage-a-only and health-only) carries `admission` {path, present, bytes, sha256, schema, stage, refusal,
+    selection_sha256} read back from the sidecar. Controls: `StageAOnlyRunControls` /
+    `HealthOnlyRunControls` admission tests in `native_health_entry_test.py`.
+
+- Owner states (owner record; exit codes):
+  - Owner refusal and record-write failure are terminal.
+  - The other outcomes are: RETIRED attested, not forced (0); RETIRED attested after FORCED (10); INCOMPLETE (20);
+    REFUSED (30); RECORD_WRITE_FAILED (40).
+  - FORCED is an action record with three reasons: `CUTOFF`, with trigger `DEADLINE` or `INTERRUPT`;
+    `RESIDUAL_MEMBERS_AFTER_DRIVER_EXIT`; or `DRIVER_NOT_IN_JOB` (TerminateProcess on the driver, then
+    TerminateJobObject; RETIRED stays INCOMPLETE with that reason). Enforced in `run()` (owner:634-770) and
+    tested at the `run()` level over a simulated kernel (`RunUnitTests`); the real-process path to it is not
+    reachable on demand.
+  - RETIRED rests on two kinds of evidence. Members the owner held a creation-bound handle to are waited for
+    (accounting reaches zero 5-29 ms before handles signal on the reference host). Members it never held (exited
+    between polls, could not be opened, past the member cap) are not waited for: for them RETIRED rests on Job
+    accounting and the PID list alone. `RETIRED.evidence.unheld_members` (TotalProcesses − handles held; null when
+    accounting failed) states how many. The join does not gate on it. Documented and recorded; the lag for unheld
+    members is a residual, not verified away.
+  - The owner publishes `IMPLEMENTAUDIT_OWNER_OPERATION_V1` (run_id, operation_id, owner pid and creation time,
+    profile, original monotonic deadline) to the driver.
+  - The owner was verified at Stage 1 and Stage 2 A/addendum by `native_job_owner_test` (logs `g2-logs/s1-*`,
+    `s2-A-*`, `s2-AD-*`).
+
+- Driver states:
+  - The driver states run in this order: journal opened, then admitted or refused, then setup, then `run()`.
+  - `run()` steps: Stage-A selection wait, launcher, startup effect, scope steps, launcher close, stdio
+    retirement readback, FINAL.
+  - Enforced:
+    - Before admission the driver parses arguments, runs the platform and full-scope checks, executes
+      `native-owner-binding.py` from its exact bytes, and creates and fsyncs the journal (`JOURNAL_OPENED`).
+      Admission is the first step after that (`main`, driver:1962). It comes before operator objects, chdir or
+      any owner load.
+    - `--operation` must equal the admitted binding's `operation_id` (the driver has no run-id argument), else
+      `OWNER_OPERATION_ARGUMENT_MISMATCH`, handled as a refusal (driver:2020-2023).
+    - A refusal of any kind (absent, not canonical, schema, expired, not in a Job, parent mismatch, module
+      unavailable, argument mismatch) writes FINAL `REFUSED_BEFORE_RUN` with the refusal code, `launched=false`,
+      null `run_id`/`operation_id`/`operation`/`operation_sha256`, and retirement `{scope: DRIVER_OBSERVED,
+      disposition: INCOMPLETE, reasons: [NOTHING_LAUNCHED]}`. A setup failure after admission writes the same
+      status with the binding's ids.
+    - Every FINAL (from `run()` and from the setup path) carries the full admitted binding as `operation` and the
+      sha256 of its canonical bytes (`canonical_v1` of the binding module) as `operation_sha256`
+      (`final_identity_v1`, driver:382), plus `unknown` and `interrupted`.
+    - No test bypass exists. Tests run the real driver under the real owner, or inject `admit` into an
+      in-process `main()`.
+    - Deadlines (driver:341-385): work = owner deadline − `CLEANUP_RESERVE_SECONDS` (10 s); final = owner
+      deadline − `FINAL_RESERVE_SECONDS` (2 s). Both use the `time.monotonic` clock, matching the binding's
+      `time.monotonic_ns`.
+    - The operator object waits and the Stage-A selection wait (`OWNER_DEADLINE_RESERVE_REACHED`) are lowered to
+      the work deadline, and so are transfer, turn and consumer deadlines.
+    - The launcher bound is lowered too, via `OrCustodySourceV1.operation_deadline_v1`; see
+      owned_stdio_or_start.py:445.
+    - No stdio finalization or rejoin starts at or after the final deadline. Its deadline is
+      min(now + 3 s, final).
+    - Nothing extends a deadline.
+  - Stdio custody stays with the driver: the launcher's `OrStdioCustodyV1`, the bounded finalizer and readback,
+    and the strict EOF cutoff.
+  - Full scope (review 2 finding 7): `journal_write_failures > 0` downgrades `COMPLETED_ONE_BOUNDED_ENTRY` to
+    `COMPLETED_WITH_INCOMPLETE_JOURNAL`, checked after the RETIREMENT write. This mirrors
+    `STAGE_A_ONLY_COMPLETED_JOURNAL_INCOMPLETE`, and the join independently refuses to proceed on any count > 0.
+    Enforced and verified (`test_full_scope_journal_write_failure_is_never_clean_completion`).
+  - Journal lines are ASCII JSON (`journal_bytes_v1`), so a lone surrogate cannot stop FINAL, and an unencodable
+    value is replaced by a guarded repr. `canonical()` keeps its UTF-8 form for the decision, input and params
+    digests.
+
+- Driver-observed retirement (FINAL `retirement`, driver:1342-1462):
+  - Scope is always `DRIVER_OBSERVED`.
+  - `WORKER_EXIT_OBSERVED` requires no reason at all. Otherwise the disposition is `INCOMPLETE` with reasons
+    from: `NO_WORKER_OBSERVED`, `WORKER_EXIT_NOT_OBSERVED`, `CLOSE_FAILED`, `PINS_OUTSTANDING`, `LAUNCH_NOT_SEALED`,
+    `CLOSE_NOT_STARTED_AFTER_DEADLINE`, `RETIREMENT_READBACK_FAILED`, `NOTHING_LAUNCHED`.
+  - It says nothing about descendants. A descendant that holds none of the driver's pipes is invisible to the
+    driver, and only the owner record shows it.
+  - FINAL never contains a whole-family status.
+
+- Join classes (`validate_result`, `validate_owner`, `validate_measured`, `classify_journal`, `_classify` in the
+  join):
+  - The single FINAL line of the driver journal is the RESULT.
+  - Absent or empty journal, or no FINAL among whole lines: the result is absent.
+  - A torn or unparseable line, a non-object, a duplicate key, non-UTF-8, a missing final newline, more than one
+    FINAL, or a FINAL that is not last: `RECORD_INVALID`.
+  - FINAL must carry non-empty string `run_id`/`operation_id`/`status`, a list-of-strings `unknown`, a bool
+    `interrupted`, an object `operation` and a lowercase sha256 hex `operation_sha256`; any missing or mistyped:
+    `RECORD_INVALID`.
+  - Binding to the owner instance: FINAL's `operation` must equal the owner record's `operation` in canonical
+    bytes, and `operation_sha256` must be the sha256 of the owner's canonical binding, else `IDENTITY_MISMATCH`.
+    A journal of one owner attempt therefore never joins with another attempt's record that reused the same
+    run/operation ids (owner pid, creation time and start differ).
+  - Binding to the owner operation KIND (review 2 finding 3): a success status proceeds only under its own
+    kind's owner record. `CANONICAL_ROTATION_ROTATED` needs the deterministic performance profile;
+    `COMPLETED_ONE_BOUNDED_ENTRY` and `STAGE_A_ONLY_COMPLETED` need a null profile. Otherwise
+    `IDENTITY_MISMATCH`. Non-success statuses keep their classes under either kind.
+  - Optional FINAL fields, typed when present (else `RECORD_INVALID`): `journal_write_failures` (non-negative
+    integer) and `setup_uncertain` (list of strings).
+  - Measured results (review 2 finding 2): under a profile, `measured_operation` must be internally consistent.
+    Every field is typed and non-negative, `bounds` equals the profile constants (60000 ms, 201326592,
+    67108864), and `peak_job_memory_bytes` equals the record's. `within_time`, `within_memory` (false when the
+    Job peak is unknown) and `within_helper_memory` (null exactly when the driver peak is null) must equal
+    their recomputation from the recorded numbers. Any inconsistency is `RECORD_INVALID`.
+  - DECISION (review 2 finding 2): the measured results are performance evidence, not a containment or
+    reconciliation gate. A consistent `within_*: false` does not change the class or
+    `proceed_without_reconciliation`. The join output carries `measured_within_bounds` separately: true or
+    false, or null when there is no valid profiled owner record or a measured value is unknown. A proceed is
+    never a performance pass.
+  - Content never raises (review 2 finding 1): wrong types, deep nesting (RecursionError) and oversized numbers
+    are `RECORD_INVALID`. A named safety net (`UNEXPECTED_CONTENT_EXCEPTION:`) would report any escaped type;
+    the fuzz test asserts it is never reached.
+  - Nothing is reconstructed.
+  - Classes, first match wins: `RECORD_INVALID`, `IDENTITY_MISMATCH`, `UNKNOWN_NO_OWNER_RECORD`,
+    `RETIREMENT_INCOMPLETE`, `RETIRED_RESULT_MISSING`, `RESULT_PRESENT_FORCED_RETIRED`, then for a retired,
+    unforced run with a result: `RESULT_UNKNOWN_EFFECTS_RETIRED` (`unknown` or `setup_uncertain` non-empty,
+    or `interrupted` true), `RESULT_NOT_COMPLETED_RETIRED` (`journal_write_failures` > 0, or status not a
+    successful completion), `RESULT_PRESENT_RETIRED`.
+  - `RESULT_PRESENT_RETIRED` is the only class that proceeds without reconciliation. It needs status in
+    `SUCCESS_STATUSES` = {`COMPLETED_ONE_BOUNDED_ENTRY`, `STAGE_A_ONLY_COMPLETED`, `CANONICAL_ROTATION_ROTATED`}
+    (the statuses on which each driver kind's `main()` exits 0) matching the owner's operation kind,
+    `unknown == []`, `setup_uncertain == []`, `journal_write_failures` 0 or absent, and `interrupted` false.
+  - Enforced in the join and verified by `JoinTests`/`JoinJournalTests` (owner test), including the two review
+    counterexamples (STOPPED_UNKNOWN/unknown/interrupted with RETIRED; attempt A's result with attempt B's record).
+    Review 2 additions are verified by `JoinMeasuredResultsTests`, `JoinOperationKindTests`,
+    `JoinOptionalResultFieldTests` and `JoinNeverRaisesFuzzTests`. The fuzz puts wrong-typed values into every
+    validated owner, result and journal-line field. It asserts a class every time, never the safety net, and
+    never a proceed except for schema-valid substitutions.
+
+- Second driver kind: the deterministic rotation caller ([native-rotation-entry.py](scripts/native-rotation-entry.py),
+  added 2026-12-08). Same owner, binding and join machine; it is the owner's Job root under
+  `--profile windows-deterministic-canonical-operation-v1`.
+  - States, in order: journal opened → admitted (direct parent, in a Job) → `--operation` equal → profile is the
+    deterministic one → forwarded str → chdir to `--target` → physical root CLAIM loaded → discovered →
+    calibration selected by CLAIM's own functions as its rotate CLI does → `CLAIM_CALL_ENTERING` → one call →
+    FINAL.
+  - Loader (composer Update 19): `sys.dont_write_bytecode = True` is set before any other import of the caller.
+    The CLAIM module is registered in `sys.modules` as `_native_rotation_claim` BEFORE its body runs, because
+    CLAIM's `_native_predecessor_scope_v1` requires `sys.modules[__name__]` to be the executing module. A
+    preexisting binding of that name is refused at `CLAIM_LOAD`, never replaced. The registration is kept for
+    the whole call, and only this invocation's registration is removed afterwards, also on load failure.
+    FINAL records `claim_module_registration`.
+  - Setup scope (Update 19): `REFUSED_BEFORE_CLAIM_CALL` is used only for a positively identified ordinary
+    refusal: this caller's own checks; at `CLAIM_LOAD` an ImportError; at `DISCOVER` CLAIM's `RotationError`;
+    at `CALIBRATION` CLAIM's or the selected helper's `RotationError`. Each must be the exact type, raised
+    directly, with no `__cause__`/`__context__`. Any other setup exception is
+    `SETUP_FAILED_RESOURCES_UNCERTAIN`: an unclassified type, a chained subprocess error (as CLAIM's
+    `git_process` raises), any failure of `_selected_or_contract` (it can retain producer/provider/release
+    handles), or a caller failure such as a journal write. That status carries a non-empty `setup_uncertain`
+    and joins as `RESULT_UNKNOWN_EFFECTS_RETIRED`. An interrupt during load, discover or calibration names the
+    stage in `setup_uncertain`. Every FINAL says `unknown_scope: CANONICAL_ROTATION_MUTATIONS`. `unknown: []`
+    before the call asserts only that no canonical rotation mutation was attempted; it says nothing about
+    process, import, cache or handle activity. The positively identified types are this caller's DECISION.
+    The handoff names no list; the choice rests on CLAIM's source (load-identity ImportErrors,
+    `RotationError` validations), read and not executed.
+  - Pre-call refusals keep `exception_record` (type, module, qualname), so a helper `RotationError` and CLAIM's
+    are distinct. FINAL is always encodable: ASCII JSON, guarded `str()`/`repr()`, and an unencodable field
+    replaced by a guarded repr (`final_fields_unencodable`).
+  - CSR-01 (2026-12-09): a `str()`/`repr()`/attribute of the recorded exception that raises an interrupt leaves a
+    `<str() raised KeyboardInterrupt>`-style marker. The interrupt joins `_run`'s ordered `interrupts` list after any
+    original one, FINAL becomes the `INTERRUPTED_*` status of that place (never a clean refusal) and the first
+    interrupt is re-raised after it. Verified in-process and under the real owner + join against the stand-in only.
+    Follow-up: one decision after FINAL encoding sees every queued interrupt (one conservative re-encoding, else
+    no FINAL); an interrupt in the FINAL write/fsync/close truncates the journal back (absent FINAL). Open: a
+    failed truncation after a whole line, and an interrupt after FINAL is closed, leave a whole FINAL.
+  - `archive_profile` is never passed. The stand-in asserts this through a sentinel default.
+  - Exactly one `run_canonical_rotation_v1` call. The caller has no retry, no deadline of its own, no Job handle,
+    and writes no FORCED or RETIRED.
+  - FINAL statuses and their classes under a retired, unforced, deterministic-profile owner record:
+    `CANONICAL_ROTATION_ROTATED` proceeds. `_NOT_TRIGGERED`, `_RECOVERED_PRIOR`, `_VERIFIED_WINNER` and
+    `REFUSED_BEFORE_CLAIM_CALL` give `RESULT_NOT_COMPLETED_RETIRED`. A refusal before admission has null ids and
+    gives `RECORD_INVALID`. These give `RESULT_UNKNOWN_EFFECTS_RETIRED`: `_RETURNED_UNRECOGNISED`,
+    `_RAISED_EFFECTS_UNKNOWN` (any exception after entry), `SETUP_FAILED_RESOURCES_UNCERTAIN`, and the interrupt
+    statuses (`interrupted: true`, re-raised after FINAL).
+  - Verified only against a stand-in CLAIM (`native_rotation_entry_test.py`): in-process, and under the real
+    owner (clean ROTATED → proceed; no profile → refused; blocked past the real 60 s cutoff → no FINAL →
+    `RETIRED_RESULT_MISSING`). Never run against the real `claim-run-rotation.py`, whose pins are pre-closure.
+    The registration, bytecode and setup-scope behaviour is verified against the stand-in only. Whether the real
+    CLAIM's native-input path then passes `_native_predecessor_scope_v1` is not determined.
+  - The health driver's own CLAIM load (`main`, `spec_from_file_location` + `module_from_spec` + `exec_module`
+    as `_native_entry_claim`) is unregistered. Left unchanged because none of its in-process paths reaches
+    `run_canonical_rotation_v1`, the only caller of `_native_predecessor_scope_v1` (claim-run-rotation.py
+    `run_canonical_rotation_v1`). It calls only discover, process identity, ref/blob readers and JSON decode.
+    Preparation runs in the producer's own claim instance, and the rotate CLI is a separate, observed process.
+  - With the profile, the owner's `measured_operation` measures from the operation start on its perf_counter
+    clock and decides `within_time` on exact nanoseconds. It also records the driver's own lifetime peak
+    (`driver_process_peak`, `within_helper_memory` ≤ 64 MiB, measured only).
+
+- Pins (helper = bounded_source_owner.py):
+  - Each producer pin gets exactly one close attempt (`_close_pin_v1`, helper:982), in `finish()` and in the
+    constructor's cleanup.
+  - A failed or interrupted close is never retried: under R2 a second close refuses, and under the old custody
+    it could falsely report release.
+  - The pin stays outstanding with its close error (`pin_close_error_v1`; the R2 `CustodyCleanupError` is
+    recognised by its `primary_error`/`cleanup_error` attributes).
+  - The launcher custody only reports it (`outstanding_pins_v1`) and stays short of `RELEASED`. The driver
+    reports `PINS_OUTSTANDING`.
+  - The named files contain no absence handler around a custody operation that could swallow that error.
+
+- Interrupts:
+  - Each is queued at its first catch site, before any diagnostic write: run's catch, the startup body, the
+    launcher `__enter__` (whose receipt lookup is itself guarded), the launcher close, the observation write,
+    the pre-close poll, custody report and finalization, and the legacy rejoin (interrupts only).
+  - Review 2 finding 6 adds the full-scope handlers that do journal or settlement work: turn send, terminal
+    wait, the R0033 transfer/open handler, episode readback, preparation register, window issuance, READY
+    publication, and the preparation source readback, which used to swallow the interrupt outright. Each now
+    queues the interrupt first, so an `EntryStop` from closed admission cannot displace it. Verified by fault
+    injection (`test_interrupt_in_transfer_after_admission_closed_is_not_displaced`, red at `a0a0a83a`).
+  - Still not covered: three handlers that do no journal work swallow an interrupt without queuing it. They are
+    the process creation-time reader (`except BaseException: return None`) and the two pid/identity reads in
+    `note_host_before_producer`, which runs while the launcher factory's own exception propagates.
+  - Any queued interrupt makes the status `STOPPED_UNKNOWN` with `interrupted=true`. FINAL is attempted once,
+    then the first interrupt is raised by identity.
+  - `main()`'s setup path keeps a pending interrupt over a stdout failure.
+  - Ordering is by catch order in the driver thread. An interrupt delivered while a handler outside these sites
+    runs is not covered.
+
+- Health-only scope (`--scope health-only`, added 2026-12-09 on `fable/dg18-hostcompat`; governing decision:
+  owner directive `OWNER_DIRECTIVE_20261209`):
+  - States, in order: pre-journal argument guards → journal opened → admitted → `--operation` equal → decision read
+    and verified (`HEALTH_TURN_DECISION_VERIFIED`) → operator objects, chdir, owner load → `run()`: native input
+    parser loaded (`HEALTH_NATIVE_INPUTS_LOADED`) → Stage-A selection wait → launcher → `STAGE_A_STARTUP` →
+    startup facts → pre-dispatch guards → `HEALTH_TURN_START` intended/attempted/settled → terminal + closing
+    `thread/read` → witness (`HEALTH_TURN_WITNESSED`) or witness failure → launcher close → retirement readback →
+    FINAL. One launcher, one process, one thread, one turn.
+  - Pre-journal refusals (`REFUSED_BEFORE_JOURNAL`, nothing written): `HEALTH_TURN_DECISION_ABSENT` (no
+    `--health-turn-decision`), `HEALTH_ONLY_SCOPE_REFUSES_FULL_ACKNOWLEDGEMENT` (with
+    `--acknowledge-unadopted-model-turn-authority`), `HEALTH_TURN_DECISION_OUTSIDE_HEALTH_ONLY_SCOPE` (the flag with
+    another scope). The constructor repeats all three for library use.
+  - Decision (`read_health_turn_decision_v1`, `verify_health_turn_decision_v1`): absolute, regular, non-aliased,
+    stable, ≤ 4096 bytes; exactly `{schema: implementaudit.dg18-health-only-turn-decision.v1, scope: health-only,
+    attempts: 1 (int), tool_free: true, operation_id: <--operation>, authority: OWNER_DIRECTIVE_20261209,
+    authority_ceiling: ONE_TOOL_FREE_HEALTH_TURN}`, no duplicate keys. A refusal after admission is
+    `REFUSED_BEFORE_RUN` (launched=false) carrying `health_turn_decision_sha256` when the bytes were readable. It is
+    not the full scope's model-turn authority/decision, and the full acknowledgement is neither used nor weakened.
+  - Walls (enforced and tested): journal restricted to `STAGE_A_STARTUP` + `HEALTH_TURN_START`; every full-scope step
+    refuses (`FULL_SCOPE_STEP_REFUSED:<step>:health-only`); the full send site refuses health-only and the health send
+    site (`send_health_turn_once_v1`) refuses every other scope; the ledger send-site allowlist is the Stage-A set
+    plus exactly one `turn/start` (`HealthOnlyObserverV1`; a second is refused before queueing). The owner set adds
+    only `native_inputs` (the claim's existing exact-source `canonical_rotation_inputs` via
+    `projection_helper().native_inputs_module_v1()`); no materialized/selected owner, code pins or observation owner.
+  - Pre-dispatch guards (clean refusal, nothing sent): grant re-read by its pin; the grant's release record admitted for
+    purpose `health` by the source owner's pure `require_owned_stdio_release_v1` (first six properties, exact image);
+    `experimentalRawEvents` true at the actual `thread/start` (else `HEALTH_TURN_EXACT_USAGE_UNAVAILABLE`); model from
+    the actual effective config; work deadline not reached. Turn deadline = min(now + 29 s, owner work deadline).
+  - Witness (`health_turn_witness_v1`): no tool item or server request observed (counted before the ledger decides);
+    exactly one `turn/start`; observer complete; the strict ledger's `acquire()` receipt (no reservation) names this
+    thread/turn; the closing read names this thread and the startup source path with no ingress after it; exactly one
+    `rawResponse/completed`, `thread/tokenUsage/updated` and `turn/completed` for this thread/turn, in that wire
+    order; the strict ledger's existing terminal-health handoff guard `native_observation_record_v1` (called under
+    the ledger lock on exactly those three actual frames, in wire order, as the loop's own health handoff feeds it)
+    accepts them; `parse_exact_usage_v1` and `codex_window_v2` accept them. Receipt clocks are the observer's, taken
+    in the reader thread right after ledger admission; stream revision is the loop's wire ordinal.
+  - Compaction veto (added 2026-12-09 after independent review): under the 0.174 grammar the ledger admits and
+    records raw `compaction`/`context_compaction` payloads and a terminal-summary `contextCompaction` (neither counts
+    as a tool item), and the handoff guard refuses that turn with `OBSERVATION_0174_COMPACTION_DURING_HEALTH` (it
+    also revalidates the terminal: `OBSERVATION_0174_TERMINAL_NOT_RECEIVED`). Any refusal is the failed/unknown witness
+    below, with zero retries; FINAL `health_turn` keeps `witness_refusal_code` and the actual frames'
+    `observation_digests` (sha256 of the canonical raw/window/terminal messages). On success the witness carries
+    `ledger_health_handoff` (method, grammar, records, `terminal_record_sha256` of the projected terminal). Under the
+    legacy grammar the guard returns the record unchanged (no veto exists there). No profile was added, the guard
+    was not relaxed, and the 29 s/30 s bounds and the join are unchanged.
+  - Rollout materialisation (added 2026-12-09). Observed facts: Codex 0.175.0 reports `thread.path` at startup but
+    has not created the file at the `thread/start` reply nor one second later
+    (`../evidence/host-compat/health-run/THREADSTART-PROBE.json`); it exists at the `thread/name/set` reply
+    (`NAMED-THREADSTART-PROBE.json`, same directory). Creation at the first turn is a stub control, not yet
+    observed on the real binary (see DG18-OR-INITIAL-STARTUP). Startup facts (`startup-facts.json`) and FINAL `admission` carry
+    `source_materialized_at_startup` (false is admitted; stage-a-only completes with it false). After the witness
+    (closing `thread/read` already validated) the driver applies the launcher's own `stage_a_source_path_v1` with
+    `require_materialized=True`, the claim's `safe_chain` and the grant's pinned `profile` (recorded at the pre-dispatch
+    grant re-read; no new input): the source path must now be a regular file, strictly self-resolving, under
+    `<home>\sessions`, chain-safe. Success adds `source_materialized_after_turn: true` and `source_bytes_after_turn`
+    (size only) to the witness; failure (or the check never armed) is
+    `HEALTH_TURN_WITNESS_FAILED:SOURCE_NOT_MATERIALIZED_AFTER_TURN`, a failed/unknown witness, zero retries. Verified
+    offline only (stub `SIDE/rollout-materialize` = `lazy`/`never`; `HealthOnlyScopeControls`,
+    `HealthOnlyRunControls`, `StageAOnlyRunControls`).
+  - After dispatch, any failure is a failed/unknown witness: a CONFIRMED start is reconciled `UNKNOWN` (so FINAL
+    `unknown` names `HEALTH_TURN_START`), status `HEALTH_ONLY_TURN_WITNESS_FAILED_OR_UNKNOWN`; never a clean refusal,
+    never retried. Before dispatch a refusal is `HEALTH_ONLY_REFUSED_BEFORE_TURN_DISPATCH`. Success is
+    `HEALTH_ONLY_COMPLETED`, downgraded like stage-a-only (`HEALTH_ONLY_*`: out-of-scope attempt, owner refusal,
+    connection ended, retirement not verified, observation incomplete, loop failure, journal incomplete).
+  - FINAL also carries `operation_kind: HEALTH_ONLY_ONE_TOOL_FREE_TURN`, `health_turn_classification`
+    (`HEALTH_TURN_WITNESSED` / `HEALTH_TURN_WITNESS_FAILED_OR_UNKNOWN` / `HEALTH_TURN_NOT_DISPATCHED`),
+    `health_turn` (dispatched, attempts, retries 0, effect state, ids, digests, release admission), `usage`, `window`,
+    `tool_calls_observed`, `server_requests_observed`, `full_route_exercised: false`, and `NOT_EXERCISED` for
+    preparation, requester, reservation, native lease, READY publication, consumer and rotation.
+  - Verified offline only: `HealthOnlyScopeControls` (real loop + strict ledger, legacy grammar, stub modes `normal`,
+    `tool_item`, `approval_request`, `no_usage`, `silent_turn`; 0.174 grammar for `health_0174`,
+    `health_0174_raw_compaction`, `health_0174_summary_compaction`) and `HealthOnlyRunControls` (real launcher copy under
+    the real owner, 0.174 grammar, stub modes `health_0174`, `health_0174_tool`). Never run against a real Codex
+    app-server or model; the 0.174 turn wire shapes are stub assumptions.
+  - Open: the join has not adopted `HEALTH_ONLY_COMPLETED` (`SUCCESS_STATUSES` unchanged), so a clean health-only
+    run joins as `RESULT_NOT_COMPLETED_RETIRED` and never proceeds without reconciliation; adopting it needs a join
+    change and its operation-kind binding. `main()` exits 0 on `HEALTH_ONLY_COMPLETED`, which the join's comment
+    ("main() exits 0 on exactly these") does not yet list.
+
+- Guards kept from earlier rounds (unchanged, enforced and tested):
+  - `--scope` is required, with no default.
+  - `full` refuses unless `--acknowledge-unadopted-model-turn-authority` is passed. Its decision schema is the
+    driver's own and has not been adopted.
+  - In `stage-a-only`, four independent send-side refusals apply: the turn/start send site, the journal
+    restriction to `STAGE_A_STARTUP`, refusal of every full-scope step, and the ledger request allowlist.
+  - Frame names off the fixed allowlist are HMAC-marked per run.
+  - The journal is best-effort before FINAL, with every failed write counted. A failed write permanently
+    closes new effect admission (`_failed_write`/`_require_admission`); a settlement or reconciliation whose
+    write fails is UNKNOWN.
+  - There is exactly one FINAL on every `run()` exit and on the setup path.
+  - Exits before the journal opens print `REFUSED_BEFORE_JOURNAL`.
+
+- Verification:
+  - Logs are in `g2-logs/s2-C-red-*` and `s2-D-green-*`.
+  - Correction pass 2026-12-08 (join classes, binding in FINAL, `unheld_members`, `DRIVER_NOT_IN_JOB` action):
+    verified by the owner and health-entry suites at the commit that introduced them.
+  - Review 2 correction pass (findings 1-9 and Update 19) was verified by the owner, rotation-entry and
+    health-entry suites at its commits. The maintenance order is recorded with the no-maintenance fakes, which
+    still return None. The verified order is post-D interval preparation → preparation → bind after
+    `MODEL_TURN_AUTHORITY_VERIFIED` → arm → publish. `verify_interval_v1` before publish is source-only: no gate
+    is bound without an accepting maintenance fake, and none was invented.
+  - `ProvisioningControls` now fails, rather than skips, on a materializer refusal. It stays red until the
+    stale `SOURCE_MANIFEST.json` pins are closed.
+  - End to end under the real owner:
+    - a real admission refusal (e.g. `--operation` differing from the binding) → FINAL with null ids →
+      `RECORD_INVALID`;
+    - setup failure after admission, nothing left → owner exit 0 → `RESULT_NOT_COMPLETED_RETIRED`;
+    - setup failure with a lingering member → owner exit 10 `RESIDUAL…` → `RESULT_PRESENT_FORCED_RETIRED`;
+    - driver blocked past the cutoff → owner exit 10 `CUTOFF/DEADLINE`, no FINAL → `RETIRED_RESULT_MISSING`;
+    - the real launcher in Stage-A scenarios, including the work-deadline clamp and a cutoff while the product
+      driver is blocked.
+
+- Open, not verified, or not claimed:
+  - Not run against a real Codex app-server. The rollout-file, registration-window and stub wire assumptions
+    remain host facts.
+  - The driver is safe to run only as the owner's direct child. Nothing in the driver can contain a family if
+    the owner itself is killed (the owner test `test_owner_killed_leaves_no_record_and_family_dies` shows the
+    Job's KILL_ON_JOB_CLOSE ending the family, with no record).
+  - Reserves are fixed constants. There is no measured margin on the qualification host for a slow fsync.
+  - The FINAL write itself is not bounded. A FINAL stuck past the owner cutoff is cut by the owner and joins as
+    `RETIRED_RESULT_MISSING` or `RECORD_INVALID`.
+  - Review round-7 finding 5 (the EOF snapshot in `owned_stdio_loop.py`) is deferred: that file is outside the
+    D7 scope.
+  - Stale pins:
+    - `SOURCE_MANIFEST.json` rows for `bounded_source_owner.py` and `owned_stdio_or_start.py` were already stale
+      before D7 and are more so now.
+    - The Stage-A grant `runner_template` and the producer pins computed at run time follow the new bytes.
+    - All are left for a single later repin, so materialization and provisioning refuse the changed bytes until
+      then.
+  - `canonical_custody.py` and its identity gates are unchanged (commit B was reverted).
+  - The POSIX path is unqualified: the driver refuses before the journal opens on non-Windows.
+
+
+## DG18 current v2 admission and receiving reconciliation (2026-12-09)
+
+This entry supersedes the stated currentness of the earlier DG18 release and
+health checkpoints above. Their source identities, adverse results and scoped
+limitations remain historical evidence. The maintained operator procedure is
+`docs/maintenance/codex-native-compatibility.md`.
+
+- Current admission uses the v2 selection, an exact held executable and received
+  installation receipt, bounded startup requirements, effective configuration
+  and the existing strict runtime observation controls. The earlier health
+  phrase “first six properties” describes the superseded property-record
+  proposal; no release-specific property dossier or prior native PASS is an
+  admission prerequisite. The numeric release identifies the actual image; it
+  neither establishes compatibility nor supplies execution authority. A new
+  published release does not itself invalidate unchanged-binary evidence.
+- The current CSO is the independently received 248884-byte `a0ee1dd00dc45ffc275105cccdbbbae7f6dab06f2dc6b48af9697eaf9d2b93fd`
+  postimage. It supersedes the earlier `ce563fab` checkpoint. Its shared argv
+  validator preserves the exact restricted current launch and recognized
+  historical vectors and refuses unknown or substituted selections. The native
+  BSO uses that validator while retaining its image, process and dependency
+  conjunction. The corrected BSO is 130043 bytes within its unchanged 131072-byte
+  ceiling. No historical source or accepted observation grammar is replaced.
+- The earlier Windows POSIX-path fixture errors remain adverse evidence. The
+  corrected 26317-byte `31d5426e62f6197831d086dda2311351831ab6dbf209b7351bcf445561ae83f1`
+  central fixture subsequently passed all 22 methods on Windows. The received
+  provisioner pass retains its two privilege-dependent skips. The native health
+  and preparation logs still contain their recorded unclosed source-pin
+  failures; composition is not a passing substitute for those affected controls.
+- The corrected health witness feeds its three retained raw, usage and terminal
+  frames to the existing ledger health-handoff guard under lock. Independent
+  checks accept the ordinary input and refuse both retained compaction
+  counterexamples. The 29-second turn wait, 30-second loop bound, one-shot
+  authority, UNKNOWN reconciliation after an uncertain dispatch and no-retry
+  treatment remain unchanged. These source checks establish no actual Codex
+  health result.
+- For the current route, “one process” in the earlier health inventory means the
+  ordinary app-server child; admission also runs and retires one bounded policy
+  probe before that child. Successful startup may persist one thread. Only the
+  separate exact health decision authorizes the single tool-free model turn.
+  Model-free acquisition, thread creation, protected turns and rotation retain
+  their distinct authorities.
+- The health-only join remains intentionally non-proceeding:
+  `RESULT_NOT_COMPLETED_RETIRED` with `proceed=false`. A health FINAL and actual
+  owner-retirement evidence are received at their own scopes; they do not earn
+  full-route completion or rotation. No join change is selected here.
+- Exact d14 native source receiving accepted head
+  `1d7b656d986c21a1fc85f4a8371ea8b0f3cf6b83`. Its preparation fixture now names
+  the recognized historical selection already modeled by its constructed host
+  and retains the original reservation/cutoff assertions; the thin unversioned
+  stand-in is explicitly refused. This does not authorize operation of an old
+  installed release. Actual current-host health, authentic export/rotation and
+  final acceptance remain separate pending evidence.
+
+
+## DG18-NATIVE-COMPATIBILITY-SOURCE-CLOSURE
+
+- The additive `dg18-native-compatibility-v1` CORE8 profile binds the actual
+  compatibility-aware CLAIM, held shell, route owner, transport and evidence
+  receiver. Every prior tuple and physical historical source stays intact.
+- C5 V45 (`R5_HOSTED_UBUNTU24_DG18_NATIVE_COMPATIBILITY_SOURCE_20261209_V45`)
+  adds exact compiler and package-builder selection with the current payload
+  population. V44 keeps its exact compiler through the explicit 97c075fa
+  physical member; original V44 controls receive their exact Git context.
+- Source receiving supplies no compatibility qualification, native operation,
+  controller, auth, provider, original C5 or JOIN authority. Existing source
+  allocations and package revision 7 cap/reserve remain unchanged. The final
+  native handback and single generated closure must be frozen together.
+
+
+## DG18-MANAGED-NAMED-FINAL-INTEGRATION-CLOSURE
+
+- The additive `dg18-managed-named-final-integration-v1` CORE8 profile binds the received
+  root custody, HOT, RCS, unselected provisioner, CLAIM and held shell.
+  Its transport, evidence and distinct route-peer compiler remain exact
+  source domains; prior profiles and physical history are retained.
+- START's initial reader capture and the stop/JOIN host-binding seals
+  bind their actual final root sources. The managed named-v3 interface
+  supplies no authority to execute a model turn or rotation.
+- This composed successor implements `--managed-schema v3|named-v3`.
+  Its current unselected provisioner is 60764 bytes /
+  SHA256 `1ac6ac7dea8249706efbc646ab879a5f1b1d86c28b32825367889ea46d27020f`.
+  Named-v3 retains 21 fields and managed JOIN/preimage currentness without
+  an initial guard. Earlier pending-counterpart and e5a6b6b9 provisioner
+  prose is retained native-delivery history, superseded only for current
+  provisioner availability and identity. No real-host or operation
+  qualification is claimed by this source composition.
+- C5 V46 (`R5_HOSTED_UBUNTU24_DG18_MANAGED_NAMED_SOURCE_20261209_V46`)
+  inherits the exact V45 selectors, provider and origins, changing only
+  the current compiler pin. V45 retains its exact 77dd1286 compiler
+  through an explicit digest-conditioned physical history mapping.
+- Source receiving is preparation evidence only. It is not native,
+  package-build, host, quota, release or whole-commission qualification.
+  Existing compiler, BSO and fixed reader allocations remain unchanged.
+
+## DG18-V50-TYPED-CONTINUITY-ACQUISITION
+
+- Both compile-work-graph.py copies select a source population from held
+  CLAIM and validator bytes through the pinned continuity transport.
+  Only the unique dg18-typed-continuity-v1 tuple receives 1,160,181 bytes.
+  The pre-pointer reader needs canonical_typed_pair.py beside it even
+  before a generation exists. All nine identities, order and applicable
+  modes must match before dispatch. Windows holds the same population.
+- A missing, substituted or over-budget member stops acquisition. Restore
+  the complete selected profile before a new read. Never fall back to an
+  earlier profile or enlarge its bound. V48 and V49 still exceed 1 MiB.
+  Acquisition supplies no controller or native operation authority.
+- See scripts/work-graph-continuity-transport.py source_budget_v1,
+  tests/dg18-transport-v50.py and tests/work-graph-continuity-cases.py.
+
+## DG18-V51-SELECTED-ACTION-PROGRESS
+
+- A migrated v3 next action may also be listed in the selected plan. The
+  ordinary author can explicitly replace that matching selected item by
+  index in the same UPDATE as the continuation action. Both edits require
+  the expected old leaf digest. An unrelated item, mismatched replacement,
+  duplicate, stale digest, or selected/omitted collision refuses. A legacy
+  request without this edit still leaves the plan untouched. Authors must
+  reconcile outstanding obligations and the actual work graph separately.
+- In canonical_hot_projection.py, migrated_progress_payload checks both
+  leaves before rendering. Existing progress-review and publication guards
+  in claim-run-rotation.py own the transition. Scoped Git reads bracket
+  review and publication without holding a ref value across a CAS. Reconcile
+  any uncertain allocation, publication or close before dependent work.
+  Retained facts do not authorize another effect.
+- The exact dg18-selected-action-v1 profile adds its own measured nine-member
+  budget of 1,159,657 bytes. V50 retains its own allocation and physical
+  compiler. See tests/dg18-transport-v50.py and the SelectedActionReceiving
+  tests, plus fixtures/canonical-state-rotation/ordinary_progress_test.py.
+  No live, economic or acceptance qualification follows from registration.
+
+## DG18-SERIAL-ARCHIVE-OBSERVATION (V52)
+
+- The archive reader in rotate-canonical-state.py binds each reconstructed
+  member to the bytes checked for size and digest. Its caller still owns
+  genealogy, retention and currentness. No guard replaces the publisher's CAS.
+- canonical_custody.py loose_population admits a single synchronous Windows
+  group under active Git custody. It holds all distinct loose files before
+  reading, closes the child, rechecks storage and releases handles. Packed
+  or inapplicable populations retain independent reads. Interruption or
+  failed cleanup cannot yield validated evidence. Reconcile publication
+  effects separately. No group survives into another observation.
+- Opening and closing physical ref reads flank Git interpretation. Windows
+  retains parent handles only inside a pass. The POSIX current JOIN adapter
+  retains its own file reader. See archive_v2_test.py, windows_custody_test.py
+  and dg18_current_read_ref_batch_test.py under fixtures/canonical-state-rotation.
+- V52 binds the nine measured files through the compiler and transport.
+  V51 remains pinned to its own sources. See tests/dg18-transport-v50.py
+  and tests/serial_archive_source_fixture.py. These controls cannot establish
+  authentic operation, economic benefit or independent sufficiency.
+
+## DG18-OPERATION-RECEIVING
+
+The repository CLI/headless operation kit includes the [receiving procedure](docs/maintenance/native-receiving.md)
+and [dispatcher](scripts/native-receiving.py). The existing native-owner-join.py
+two-record decision is necessary but cannot observe the supplemental channels.
+The driver writes RESULT, the lifetime owner records FORCED and RETIRED, and
+the appointed receiver alone owns receiving decisions. The issuer separately
+authorizes each action. These identities are cooperative operating assignments.
+
+- Enroll an exact controller before relying on delivery. Its exclusive
+  refs/implementaudit/receiving/<controller> head advances by expected-old
+  transaction from pending to affirmed to attempt to received. Per-operation
+  event refs retain the decisions. Only received permits current evidence
+  inspection. It never grants a new action.
+- Absent, uncertain or conflicting evidence withholds progression. A conflict
+  creates a permanent veto ref. A later claim must not erase it. Preserve
+  ambiguous attempts for read-only reconciliation, including receiver loss.
+  No automatic compensation or retry. Technical retry guards alone do not
+  grant an effect. A reported conflict supersedes prior reliance. Entirely
+  unseen interruptions remain outside positive knowledge.
+- claim-run-rotation.py checks ordinary publication at admission and verifies
+  the receiving head and vetoes in its existing Git transactions. The default
+  direct path requires absence of enrollment. Exact completed readback remains
+  distinct. Publication can have irreversible earlier phases if the veto wins
+  later. Do not equate any one CAS failure with no prior effect.
+- The dedicated operation kit must travel with the exact supported source.
+  Plugin or skill installations alone do not provide this operational role.
+  V53's nine-member acquisition allocation and earlier profiles are separately
+  bound. See fixtures/canonical-state-rotation/receiving_test.py and
+  tests/dg18-transport-v50.py. These controls do not award acceptance.
+
+### Successor receiving lifecycle
+
+The claim publisher owns typed intents before migration and epoch/publication
+records after migration. A receipt can establish an already-completed effect.
+Absence of the target receipt alone cannot establish that no effect occurred.
+The receiving operator owns an observation and each appointed attempt. Its
+immutable events and independent conflict ref survive process loss. A fresh
+appointment for an interrupted cut names the original operation, observation,
+prior head and exact phase. An attempted partial publication additionally
+requires exact original facts and manifest and fresh effect authority.
+A later report can withhold remaining effects after an earlier leaf has landed.
+The namespace gate excludes concurrent enrollment during a replacement. The
+short leaf gate orders the conflict ref write and the physical replacement.
+The receipt transaction cannot undo prior replacements.
+
+Rotation, resume, typed publication and C02 authority mutations can supersede
+the enrolled authority cut. Inert checks and already-current observation have
+different effects. Inspection of a released health or promotion result can
+persist a conflict after evidence drift. Reconciliation reads retained state
+without granting or spending authority. See scripts/native-receiving.py,
+the claim owner's receiving guards and fixtures/canonical-state-rotation/receiving_test.py.
+Qualification scope is recorded separately for each exercised route.
+
+A superseding rotation can start on a clean received cut and encounter a
+later report before publishing its archive. The earlier c13 checkpoint
+withheld the final controller update but still created the generation archive.
+The successor passes the captured cut to the existing archive producer for
+object-anchor and generation-ref creation. Each creation verifies the guard
+refs in its own Git transaction. Nothing reverses earlier landed references.
+The regression is test_pre_pointer_superseding_rotation_conflict.
+
+The receiver now preserves the original cut across reappointment and separately
+records publication entry. The typed T2 transition may change invalidation on
+its own subject. Recognition requires the retained intent and facts binding.
+See the enrolled pre-pointer, completed-readback and interrupted observation
+controls in receiving_test.py. The effects command observes linked authority
+and physical state. Absence of selected refs alone proves no general no-effect
+outcome. Unknown or conflicted entered effects require further reconciliation.
+
+Projection directories and immutable files can themselves occupy a future
+generation. Within an active receiving cut their physical creation shares the
+short cooperative conflict gate. Archive and retention ref creation use Git
+verification. Superseding actions retain the exact original C02 context
+object across the existing lease. See receiving_routes_test.py for the
+effectful-recovery, protective-invalidation, peer and separate-authority cases.

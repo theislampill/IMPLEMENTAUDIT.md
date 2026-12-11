@@ -1,0 +1,1294 @@
+{
+ "artifact_texts": {
+  "evidence": "bad\nok!\nOriginal owner-bounded evidence remains exact.\n",
+  "work_graph": "{\"schema_version\":\"implementaudit.work-graph-fixture.v2\",\"frontier\":{\"DONE\":[\"phase-0\"],\"ACTIVE\":[\"phase-1\"],\"READY\":[\"phase-2\"],\"BLOCKED\":[\"phase-3\"]}}\n"
+ },
+ "authority": "NONE; fixture qualification only",
+ "base_commit": "47c530492528a6f14b0188ce8a0277f5ec2db2f7",
+ "cases": {
+  "empty": {
+   "compact_owner_leaf_count": 142,
+   "compact_owner_map_samples": [
+    {
+     "field": "/STATE/payload/instructions/value",
+     "owner": "STATE.md",
+     "source_id": "STATE",
+     "source_kind": "PAIR",
+     "source_pointer": "/payload/instructions/value",
+     "source_sha256": "29d77fff73123d9cb39ccbc0b227954165fa1dc5dbd6e6b2ede4057b4543cd69",
+     "value_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+     "field": "/artifacts/evidence",
+     "owner": "R0033/continuity",
+     "source_id": "evidence",
+     "source_kind": "ARTIFACT",
+     "source_pointer": "",
+     "source_sha256": "bf83ceac1b4e331a301d517922ce24180ed1bd0e63747007d6934916f11587a3",
+     "value_sha256": "bf83ceac1b4e331a301d517922ce24180ed1bd0e63747007d6934916f11587a3"
+    },
+    {
+     "field": "/artifacts/receipt",
+     "owner": "claim-run.sh",
+     "source_id": "receipt",
+     "source_kind": "ARTIFACT",
+     "source_pointer": "",
+     "source_sha256": "cf41c12877c10f0a21d386b07af9c9a85b1f0c9846fbc0b028fd236a12c504eb",
+     "value_sha256": "cf41c12877c10f0a21d386b07af9c9a85b1f0c9846fbc0b028fd236a12c504eb"
+    },
+    {
+     "field": "/artifacts/work_graph",
+     "owner": "WORK_GRAPH.json",
+     "source_id": "work_graph",
+     "source_kind": "ARTIFACT",
+     "source_pointer": "",
+     "source_sha256": "c54e8304096639853a474ede1b72622c62ada42a108c82c53cd81e22fc7155e8",
+     "value_sha256": "c54e8304096639853a474ede1b72622c62ada42a108c82c53cd81e22fc7155e8"
+    }
+   ],
+   "compact_owner_map_sha256": "e05d0f89b63379cd8661f0e95b3a48fdb5e8531a5136a1c3c26aa686ae8f8e59",
+   "expanded_payload": "{\"ROADMAP\":{\"compensations\":{\"owner\":\"ROADMAP.md\",\"value\":[]},\"deferrals\":{\"owner\":\"ROADMAP.md\",\"value\":[]},\"dependencies\":{\"owner\":\"ROADMAP.md\",\"value\":[{\"evidence_refs\":[\"work_graph\"],\"record_id\":\"dependency-1\",\"source\":\"phase-2\",\"status\":\"OPEN\",\"target\":\"phase-1\"}]},\"frontier\":{\"owner\":\"WORK_GRAPH.json\",\"value\":{\"ACTIVE\":[\"phase-1\"],\"BLOCKED\":[\"phase-3\"],\"DONE\":[\"phase-0\"],\"READY\":[\"phase-2\"]}},\"obligations\":{\"owner\":\"ROADMAP.md\",\"value\":[]},\"planning\":{\"owner\":\"ROADMAP.md\",\"value\":{\"action_selection\":{\"omitted\":[\"Public lifecycle operations\"],\"rationale\":\"Only the bounded source change is authorized\",\"selected\":[\"Pure deterministic projection\"]},\"baseline_ref\":\"fixture-baseline\",\"goal\":\"Preserve complete canonical protected state\",\"scope_boundaries\":[\"No native currentness authority\",\"Unsupported legacy bytes fail closed\"]}}},\"STATE\":{\"andons\":{\"owner\":\"STATE.md\",\"value\":[]},\"authorisations\":{\"owner\":\"STATE.md\",\"value\":[]},\"continuation\":{\"owner\":\"STATE.md\",\"value\":{\"last_check\":\"Recorded fixture baseline\",\"next_action\":\"Verify the exact candidate after archive custody\",\"phase\":\"F2\",\"route\":\"ordinary\",\"status\":\"BLOCKED\"}},\"evidence_ceilings\":{\"owner\":\"STATE.md\",\"value\":[]},\"identity\":{\"owner\":\"claim-run.sh\",\"value\":{\"audit_object\":\"R0039/#215 schema qualification\",\"candidate\":\"cccccccccccccccccccccccccccccccccccccccc\",\"claim_id\":\"claim-r0039\",\"controller_id\":\"r0039-fixture\",\"package\":\"fixture-package\",\"pull_request\":null,\"release\":null,\"run_root_identity\":\".IMPLEMENTAUDIT/runs/r0039-fixture\",\"tree\":\"dddddddddddddddddddddddddddddddddddddddd\"}},\"instructions\":{\"owner\":\"STATE.md\",\"value\":[]},\"non_verdicts\":{\"owner\":\"STATE.md\",\"value\":[]},\"original_reds\":{\"owner\":\"STATE.md\",\"value\":[]},\"pending_boundaries\":{\"owner\":\"R0033/continuity\",\"value\":[{\"audit_state_required\":true,\"boundary_id\":\"boundary-1\",\"boundary_kind\":\"host-reported-compaction\",\"completed\":true,\"consumption\":{\"covered_boundary_ids\":[],\"state\":\"PENDING\",\"witness\":null},\"currentness\":{\"epoch\":null,\"state\":\"UNRESOLVED\"},\"historical_refusal\":{\"evidence_ref\":\"evidence\",\"original_prefix_cutoff\":4,\"state\":\"ORIGINAL_PREFIX_REQUIRED\"},\"observation\":{\"boundary_ids\":[\"boundary-1\",\"boundary-2\"],\"cutoff\":4,\"scope\":\"H0 bounded observation\"},\"original_evidence_locator\":\"fixtures/boundary-evidence.txt\",\"original_evidence_ref\":\"evidence\",\"owner\":\"R0033/continuity\",\"physical_source\":{\"byte_length\":3,\"file_identity\":\"fixtures/boundary-evidence.txt\",\"offset\":0,\"ordinal\":1,\"sha256\":\"2f05d4b689d270cafb02285f35f44866f7dc8a2d368a3f9d1124373eeab31fb1\",\"source_binding\":\"bf83ceac1b4e331a301d517922ce24180ed1bd0e63747007d6934916f11587a3\"},\"prior_occurrence_ids\":[],\"reservation\":{\"owner_ref\":\"R0033/reservation/boundary-1\",\"state\":\"RESERVED\"},\"result\":{\"original_response_sha256\":null,\"returned_response_sha256\":null,\"state\":\"FAILED\"},\"retry\":{\"original_occurrence_id\":null,\"state\":\"NONE\",\"supported_evidence_ref\":null},\"selected_occurrence_id\":\"boundary-1\",\"uncovered_successors\":[\"boundary-2\"]},{\"audit_state_required\":true,\"boundary_id\":\"boundary-2\",\"boundary_kind\":\"host-reported-compaction\",\"completed\":true,\"consumption\":{\"covered_boundary_ids\":[],\"state\":\"PENDING\",\"witness\":null},\"currentness\":{\"epoch\":null,\"state\":\"UNRESOLVED\"},\"historical_refusal\":{\"evidence_ref\":\"evidence\",\"original_prefix_cutoff\":4,\"state\":\"ORIGINAL_PREFIX_REQUIRED\"},\"observation\":{\"boundary_ids\":[\"boundary-1\",\"boundary-2\"],\"cutoff\":4,\"scope\":\"H0 bounded observation\"},\"original_evidence_locator\":\"fixtures/boundary-evidence.txt\",\"original_evidence_ref\":\"evidence\",\"owner\":\"R0033/continuity\",\"physical_source\":{\"byte_length\":3,\"file_identity\":\"fixtures/boundary-evidence.txt\",\"offset\":4,\"ordinal\":2,\"sha256\":\"56c82365edb1088db0c0c18905e3b5f9392582a05bb8372be1b7a78926ad4a1f\",\"source_binding\":\"bf83ceac1b4e331a301d517922ce24180ed1bd0e63747007d6934916f11587a3\"},\"prior_occurrence_ids\":[\"boundary-1\"],\"reservation\":{\"owner_ref\":\"R0033/reservation/boundary-2\",\"state\":\"RESERVED\"},\"result\":{\"original_response_sha256\":null,\"returned_response_sha256\":null,\"state\":\"FAILED\"},\"retry\":{\"original_occurrence_id\":null,\"state\":\"NONE\",\"supported_evidence_ref\":null},\"selected_occurrence_id\":\"boundary-2\",\"uncovered_successors\":[]}]},\"rollback\":{\"owner\":\"STATE.md\",\"value\":{\"conditions\":[\"Reconcile native currentness before rollback\"],\"evidence_refs\":[\"evidence\"],\"status\":\"AVAILABLE\",\"target\":\"G0000\"}},\"runtime_artifacts\":{\"owner\":\"STATE.md\",\"value\":[\"receipt\",\"work_graph\",\"evidence\"]},\"steers\":{\"owner\":\"STATE.md\",\"value\":[]},\"terminal\":{\"owner\":\"STATE.md\",\"value\":{\"external_effects\":[],\"handoffs\":[],\"markers\":[],\"one_shots\":[]}}}}",
+   "expanded_payload_sha256": "0bc069eea3f077015780d45b0069970230f8d9f4813f7722147ae47796847185",
+   "expansion_charge": 8085,
+   "frame_sha256": {
+    "compact_group-v1": {
+     "ROADMAP": "18b1ede26982ba35a30d6a9e88dbef493a5902942c9bbf86180eab26e4fa3b9c",
+     "STATE": "bc11d964a486fc6fdc7371af3aa017d5f53ec318368fd2dce8249ce927ca20fa"
+    },
+    "compact_pointer-v2": {
+     "ROADMAP": "789e02bb89f464dab4c95ff76b05c550541170bdfde92da0d733cf1132381902",
+     "STATE": "fc24bd8b6e653a56c2279ff480bc3c4dbde71cf88f24e17825f68976ac39cc13"
+    },
+    "compact_v2": {
+     "ROADMAP": "12ae50e9b4a8dc7eae01cdb454d541cb0cb9db91cb03d8f17ba9df19f5c3fd8a",
+     "STATE": "29d77fff73123d9cb39ccbc0b227954165fa1dc5dbd6e6b2ede4057b4543cd69"
+    },
+    "keyed_group-v1": {
+     "ROADMAP": "b1c16e8a3f5876225180dd0171eaea05d05617b7bfb7096509bad8c56889516e",
+     "STATE": "1d35d02c58bec1b831ae7c8190d7f2ca11cecd814399c3383b81f1a15d3bf0f0"
+    },
+    "keyed_pointer-v2": {
+     "ROADMAP": "dfe2471d0d34ab063fb8867f489e701c519b57e3efed50959bac78b87ac14311",
+     "STATE": "86db4d22b738debab47ec7e3ff5367219b2ca2caf4bf6abf4f86cc2f5009f50e"
+    },
+    "keyed_v2": {
+     "ROADMAP": "748c51e2663d5145ea5d7f6eaa49262d6f7fb6ed39b1ec1ed14d8b5108d89f09",
+     "STATE": "14e871c2f565fab6b341d3396a31758ba27c51204879685f21a56be95d5623bc"
+    }
+   },
+   "frames": {
+    "compact_group-v1": {
+     "ROADMAP": "# IMPLEMENTAUDIT Roadmap\n\nCurrent epoch: G0001\nCanonical projection generation: G0001\n\n| Field | Value |\n|---|---|\n| Next action | Verify the exact candidate after archive custody |\n\n## Context epochs and instruction applicability\n\n| Epoch | Boundary provenance | Established at | Repo identity | Reconciled | Notes |\n|---|---|---|---|---|---|\n| G0001 | handoff-resume | not measured | `cccccccccccccccccccccccccccccccccccccccc` / `dddddddddddddddddddddddddddddddddddddddd` | yes | exact source facts |\n\n```json\n{\"archive_pointers\":[{\"archive_manifest_oid\":\"7777777777777777777777777777777777777777\",\"archive_manifest_sha256\":\"6666666666666666666666666666666666666666666666666666666666666666\",\"archive_ref\":\"refs/implementaudit/state-archives/r0039-fixture/G0002\",\"authority\":\"ARCHIVED_ONLY_HISTORY\",\"population\":\"WHOLE_PAIR_AND_ALL_TYPED_HISTORY\",\"preparation_generation_id\":\"G0002\",\"record_count\":4,\"schema_version\":\"implementaudit.typed-archive-group.v1\"}],\"artifact_refs\":[{\"artifact_id\":\"work_graph\",\"locator\":\"WORK_GRAPH.json\",\"object_format\":\"sha1\",\"owner\":\"WORK_GRAPH.json\",\"role\":\"WORK_GRAPH\"}],\"continuity\":{\"boundary\":\"handoff-resume\",\"continuity_epoch\":\"G0001\",\"expected_receipt_ref\":\"refs/implementaudit/continuity-receipts/r0039-fixture/G0001\",\"expected_receipt_schema\":\"implementaudit.continuity-receipt.v2\",\"invalidation_oid\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"predecessor_receipt_ref_oid\":null,\"projection_generation_id\":\"G0001\",\"reconciled\":true},\"history\":[],\"pair_id\":\"R0039-qualified-pair\",\"payload\":{\"compensations\":{\"owner\":\"ROADMAP.md\",\"value\":[]},\"deferrals\":{\"owner\":\"ROADMAP.md\",\"value\":[]},\"dependencies\":{\"owner\":\"ROADMAP.md\",\"value\":[{\"evidence_refs\":[\"work_graph\"],\"record_id\":\"dependency-1\",\"source\":\"phase-2\",\"status\":\"OPEN\",\"target\":\"phase-1\"}]},\"frontier\":{\"owner\":\"WORK_GRAPH.json\",\"value\":{\"ACTIVE\":[\"phase-1\"],\"BLOCKED\":[\"phase-3\"],\"DONE\":[\"phase-0\"],\"READY\":[\"phase-2\"]}},\"obligations\":{\"owner\":\"ROADMAP.md\",\"value\":[]},\"planning\":{\"owner\":\"ROADMAP.md\",\"value\":{\"action_selection\":{\"omitted\":[\"Public lifecycle operations\"],\"rationale\":\"Only the bounded source change is authorized\",\"selected\":[\"Pure deterministic projection\"]},\"baseline_ref\":\"fixture-baseline\",\"goal\":\"Preserve complete canonical protected state\",\"scope_boundaries\":[\"No native currentness authority\",\"Unsupported legacy bytes fail closed\"]}}},\"protected_row_encoding\":\"columns-v1\",\"role\":\"ROADMAP\",\"schema_version\":\"implementaudit.canonical-pair.v3\",\"transition\":null}\n```\n",
+     "STATE": "# IMPLEMENTAUDIT State\n\nCurrent epoch: G0001\nCanonical projection generation: G0001\n\n| Field | Value |\n|---|---|\n| Next action | Verify the exact candidate after archive custody |\n\n## Context epochs and instruction applicability\n\n| Epoch | Boundary provenance | Established at | Repo identity | Reconciled | Notes |\n|---|---|---|---|---|---|\n| G0001 | handoff-resume | not measured | `cccccccccccccccccccccccccccccccccccccccc` / `dddddddddddddddddddddddddddddddddddddddd` | yes | exact source facts |\n\n```json\n{\"archive_pointers\":[{\"archive_manifest_oid\":\"7777777777777777777777777777777777777777\",\"archive_manifest_sha256\":\"6666666666666666666666666666666666666666666666666666666666666666\",\"archive_ref\":\"refs/implementaudit/state-archives/r0039-fixture/G0002\",\"authority\":\"ARCHIVED_ONLY_HISTORY\",\"population\":\"WHOLE_PAIR_AND_ALL_TYPED_HISTORY\",\"preparation_generation_id\":\"G0002\",\"record_count\":4,\"schema_version\":\"implementaudit.typed-archive-group.v1\"}],\"artifact_refs\":[{\"artifact_id\":\"receipt\",\"locator\":\"refs/implementaudit/continuity-receipts/r0039-fixture/G0001\",\"object_format\":\"sha1\",\"owner\":\"claim-run.sh\",\"role\":\"CONTINUITY_RECEIPT\"},{\"artifact_id\":\"evidence\",\"locator\":\"fixtures/boundary-evidence.txt\",\"object_format\":\"sha1\",\"owner\":\"R0033/continuity\",\"role\":\"EVIDENCE\"}],\"continuity\":{\"boundary\":\"handoff-resume\",\"continuity_epoch\":\"G0001\",\"expected_receipt_ref\":\"refs/implementaudit/continuity-receipts/r0039-fixture/G0001\",\"expected_receipt_schema\":\"implementaudit.continuity-receipt.v2\",\"invalidation_oid\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"predecessor_receipt_ref_oid\":null,\"projection_generation_id\":\"G0001\",\"reconciled\":true},\"history\":[],\"pair_id\":\"R0039-qualified-pair\",\"payload\":{\"andons\":{\"owner\":\"STATE.md\",\"value\":[]},\"authorisations\":{\"owner\":\"STATE.md\",\"value\":[]},\"continuation\":{\"owner\":\"STATE.md\",\"value\":{\"last_check\":\"Recorded fixture baseline\",\"next_action\":\"Verify the exact candidate after archive custody\",\"phase\":\"F2\",\"route\":\"ordinary\",\"status\":\"BLOCKED\"}},\"evidence_ceilings\":{\"owner\":\"STATE.md\",\"value\":[]},\"identity\":{\"owner\":\"claim-run.sh\",\"value\":{\"audit_object\":\"R0039/#215 schema qualification\",\"candidate\":\"cccccccccccccccccccccccccccccccccccccccc\",\"claim_id\":\"claim-r0039\",\"controller_id\":\"r0039-fixture\",\"package\":\"fixture-package\",\"pull_request\":null,\"release\":null,\"run_root_identity\":\".IMPLEMENTAUDIT/runs/r0039-fixture\",\"tree\":\"dddddddddddddddddddddddddddddddddddddddd\"}},\"instructions\":{\"owner\":\"STATE.md\",\"value\":[]},\"non_verdicts\":{\"owner\":\"STATE.md\",\"value\":[]},\"original_reds\":{\"owner\":\"STATE.md\",\"value\":[]},\"pending_boundaries\":{\"owner\":\"R0033/continuity\",\"value\":[{\"audit_state_required\":true,\"boundary_id\":\"boundary-1\",\"boundary_kind\":\"host-reported-compaction\",\"completed\":true,\"consumption\":{\"covered_boundary_ids\":[],\"state\":\"PENDING\",\"witness\":null},\"currentness\":{\"epoch\":null,\"state\":\"UNRESOLVED\"},\"historical_refusal\":{\"evidence_ref\":\"evidence\",\"original_prefix_cutoff\":4,\"state\":\"ORIGINAL_PREFIX_REQUIRED\"},\"observation\":{\"boundary_ids\":[\"boundary-1\",\"boundary-2\"],\"cutoff\":4,\"scope\":\"H0 bounded observation\"},\"original_evidence_locator\":\"fixtures/boundary-evidence.txt\",\"original_evidence_ref\":\"evidence\",\"owner\":\"R0033/continuity\",\"physical_source\":{\"byte_length\":3,\"file_identity\":\"fixtures/boundary-evidence.txt\",\"offset\":0,\"ordinal\":1,\"sha256\":\"2f05d4b689d270cafb02285f35f44866f7dc8a2d368a3f9d1124373eeab31fb1\",\"source_binding\":\"bf83ceac1b4e331a301d517922ce24180ed1bd0e63747007d6934916f11587a3\"},\"prior_occurrence_ids\":[],\"reservation\":{\"owner_ref\":\"R0033/reservation/boundary-1\",\"state\":\"RESERVED\"},\"result\":{\"original_response_sha256\":null,\"returned_response_sha256\":null,\"state\":\"FAILED\"},\"retry\":{\"original_occurrence_id\":null,\"state\":\"NONE\",\"supported_evidence_ref\":null},\"selected_occurrence_id\":\"boundary-1\",\"uncovered_successors\":[\"boundary-2\"]},{\"audit_state_required\":true,\"boundary_id\":\"boundary-2\",\"boundary_kind\":\"host-reported-compaction\",\"completed\":true,\"consumption\":{\"covered_boundary_ids\":[],\"state\":\"PENDING\",\"witness\":null},\"currentness\":{\"epoch\":null,\"state\":\"UNRESOLVED\"},\"historical_refusal\":{\"evidence_ref\":\"evidence\",\"original_prefix_cutoff\":4,\"state\":\"ORIGINAL_PREFIX_REQUIRED\"},\"observation\":{\"boundary_ids\":[\"boundary-1\",\"boundary-2\"],\"cutoff\":4,\"scope\":\"H0 bounded observation\"},\"original_evidence_locator\":\"fixtures/boundary-evidence.txt\",\"original_evidence_ref\":\"evidence\",\"owner\":\"R0033/continuity\",\"physical_source\":{\"byte_length\":3,\"file_identity\":\"fixtures/boundary-evidence.txt\",\"offset\":4,\"ordinal\":2,\"sha256\":\"56c82365edb1088db0c0c18905e3b5f9392582a05bb8372be1b7a78926ad4a1f\",\"source_binding\":\"bf83ceac1b4e331a301d517922ce24180ed1bd0e63747007d6934916f11587a3\"},\"prior_occurrence_ids\":[\"boundary-1\"],\"reservation\":{\"owner_ref\":\"R0033/reservation/boundary-2\",\"state\":\"RESERVED\"},\"result\":{\"original_response_sha256\":null,\"returned_response_sha256\":null,\"state\":\"FAILED\"},\"retry\":{\"original_occurrence_id\":null,\"state\":\"NONE\",\"supported_evidence_ref\":null},\"selected_occurrence_id\":\"boundary-2\",\"uncovered_successors\":[]}]},\"rollback\":{\"owner\":\"STATE.md\",\"value\":{\"conditions\":[\"Reconcile native currentness before rollback\"],\"evidence_refs\":[\"evidence\"],\"status\":\"AVAILABLE\",\"target\":\"G0000\"}},\"runtime_artifacts\":{\"owner\":\"STATE.md\",\"value\":[\"receipt\",\"work_graph\",\"evidence\"]},\"steers\":{\"owner\":\"STATE.md\",\"value\":[]},\"terminal\":{\"owner\":\"STATE.md\",\"value\":{\"external_effects\":[],\"handoffs\":[],\"markers\":[],\"one_shots\":[]}}},\"protected_row_encoding\":\"columns-v1\",\"role\":\"STATE\",\"schema_version\":\"implementaudit.canonical-pair.v3\",\"transition\":null}\n```\n"
+    },
+    "compact_v2": {
+     "ROADMAP": "# IMPLEMENTAUDIT Roadmap\n\nCurrent epoch: G0001\nCanonical projection generation: G0001\n\n| Field | Value |\n|---|---|\n| Next action | Verify the exact candidate after archive custody |\n\n## Context epochs and instruction applicability\n\n| Epoch | Boundary provenance | Established at | Repo identity | Reconciled | Notes |\n|---|---|---|---|---|---|\n| G0001 | handoff-resume | not measured | `cccccccccccccccccccccccccccccccccccccccc` / `dddddddddddddddddddddddddddddddddddddddd` | yes | exact source facts |\n\n```json\n{\"archive_pointers\":[],\"artifact_refs\":[{\"artifact_id\":\"work_graph\",\"locator\":\"WORK_GRAPH.json\",\"object_format\":\"sha1\",\"owner\":\"WORK_GRAPH.json\",\"role\":\"WORK_GRAPH\"}],\"continuity\":{\"boundary\":\"handoff-resume\",\"continuity_epoch\":\"G0001\",\"expected_receipt_ref\":\"refs/implementaudit/continuity-receipts/r0039-fixture/G0001\",\"expected_receipt_schema\":\"implementaudit.continuity-receipt.v2\",\"invalidation_oid\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"predecessor_receipt_ref_oid\":null,\"projection_generation_id\":\"G0001\",\"reconciled\":true},\"history\":[{\"owner\":\"ROADMAP.md\",\"payload\":{\"current_applicability\":\"INVALIDATED_CURRENT_USE\",\"evidence_refs\":[\"evidence\"],\"historical_refusal\":\"TC11 original scope remains; current use refused\",\"original_scope\":\"Original admission prefix before later invalidation\",\"text\":\"Exact historical narrative. Current-use refusal never erases original scope.\"},\"record_id\":\"TC06-retained-history\",\"record_kind\":\"phase.completed\",\"status\":\"PRESERVED\"}],\"pair_id\":\"R0039-qualified-pair\",\"payload\":{\"compensations\":{\"owner\":\"ROADMAP.md\",\"value\":[]},\"deferrals\":{\"owner\":\"ROADMAP.md\",\"value\":[]},\"dependencies\":{\"owner\":\"ROADMAP.md\",\"value\":[{\"evidence_refs\":[\"work_graph\"],\"record_id\":\"dependency-1\",\"source\":\"phase-2\",\"status\":\"OPEN\",\"target\":\"phase-1\"}]},\"frontier\":{\"owner\":\"WORK_GRAPH.json\",\"value\":{\"ACTIVE\":[\"phase-1\"],\"BLOCKED\":[\"phase-3\"],\"DONE\":[\"phase-0\"],\"READY\":[\"phase-2\"]}},\"obligations\":{\"owner\":\"ROADMAP.md\",\"value\":[]},\"planning\":{\"owner\":\"ROADMAP.md\",\"value\":{\"action_selection\":{\"omitted\":[\"Public lifecycle operations\"],\"rationale\":\"Only the bounded source change is authorized\",\"selected\":[\"Pure deterministic projection\"]},\"baseline_ref\":\"fixture-baseline\",\"goal\":\"Preserve complete canonical protected state\",\"scope_boundaries\":[\"No native currentness authority\",\"Unsupported legacy bytes fail closed\"]}}},\"protected_row_encoding\":\"columns-v1\",\"role\":\"ROADMAP\",\"schema_version\":\"implementaudit.canonical-pair.v2\",\"transition\":null}\n```\n",
+     "STATE": "# IMPLEMENTAUDIT State\n\nCurrent epoch: G0001\nCanonical projection generation: G0001\n\n| Field | Value |\n|---|---|\n| Next action | Verify the exact candidate after archive custody |\n\n## Context epochs and instruction applicability\n\n| Epoch | Boundary provenance | Established at | Repo identity | Reconciled | Notes |\n|---|---|---|---|---|---|\n| G0001 | handoff-resume | not measured | `cccccccccccccccccccccccccccccccccccccccc` / `dddddddddddddddddddddddddddddddddddddddd` | yes | exact source facts |\n\n```json\n{\"archive_pointers\":[],\"artifact_refs\":[{\"artifact_id\":\"receipt\",\"locator\":\"refs/implementaudit/continuity-receipts/r0039-fixture/G0001\",\"object_format\":\"sha1\",\"owner\":\"claim-run.sh\",\"role\":\"CONTINUITY_RECEIPT\"},{\"artifact_id\":\"evidence\",\"locator\":\"fixtures/boundary-evidence.txt\",\"object_format\":\"sha1\",\"owner\":\"R0033/continuity\",\"role\":\"EVIDENCE\"}],\"continuity\":{\"boundary\":\"handoff-resume\",\"continuity_epoch\":\"G0001\",\"expected_receipt_ref\":\"refs/implementaudit/continuity-receipts/r0039-fixture/G0001\",\"expected_receipt_schema\":\"implementaudit.continuity-receipt.v2\",\"invalidation_oid\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"predecessor_receipt_ref_oid\":null,\"projection_generation_id\":\"G0001\",\"reconciled\":true},\"history\":[{\"owner\":\"STATE.md\",\"payload\":{\"current_applicability\":\"INVALIDATED_CURRENT_USE\",\"evidence_refs\":[\"evidence\"],\"historical_refusal\":\"TC11 original scope remains; current use refused\",\"original_scope\":\"Original admission prefix before later invalidation\",\"text\":\"Exact historical narrative. Current-use refusal never erases original scope.\"},\"record_id\":\"TC11-admission-history\",\"record_kind\":\"instruction.satisfied\",\"status\":\"PRESERVED\"}],\"pair_id\":\"R0039-qualified-pair\",\"payload\":{\"andons\":{\"owner\":\"STATE.md\",\"value\":[]},\"authorisations\":{\"owner\":\"STATE.md\",\"value\":[]},\"continuation\":{\"owner\":\"STATE.md\",\"value\":{\"last_check\":\"Recorded fixture baseline\",\"next_action\":\"Verify the exact candidate after archive custody\",\"phase\":\"F2\",\"route\":\"ordinary\",\"status\":\"BLOCKED\"}},\"evidence_ceilings\":{\"owner\":\"STATE.md\",\"value\":[]},\"identity\":{\"owner\":\"claim-run.sh\",\"value\":{\"audit_object\":\"R0039/#215 schema qualification\",\"candidate\":\"cccccccccccccccccccccccccccccccccccccccc\",\"claim_id\":\"claim-r0039\",\"controller_id\":\"r0039-fixture\",\"package\":\"fixture-package\",\"pull_request\":null,\"release\":null,\"run_root_identity\":\".IMPLEMENTAUDIT/runs/r0039-fixture\",\"tree\":\"dddddddddddddddddddddddddddddddddddddddd\"}},\"instructions\":{\"owner\":\"STATE.md\",\"value\":[]},\"non_verdicts\":{\"owner\":\"STATE.md\",\"value\":[]},\"original_reds\":{\"owner\":\"STATE.md\",\"value\":[]},\"pending_boundaries\":{\"owner\":\"R0033/continuity\",\"value\":[{\"audit_state_required\":true,\"boundary_id\":\"boundary-1\",\"boundary_kind\":\"host-reported-compaction\",\"completed\":true,\"consumption\":{\"covered_boundary_ids\":[],\"state\":\"PENDING\",\"witness\":null},\"currentness\":{\"epoch\":null,\"state\":\"UNRESOLVED\"},\"historical_refusal\":{\"evidence_ref\":\"evidence\",\"original_prefix_cutoff\":4,\"state\":\"ORIGINAL_PREFIX_REQUIRED\"},\"observation\":{\"boundary_ids\":[\"boundary-1\",\"boundary-2\"],\"cutoff\":4,\"scope\":\"H0 bounded observation\"},\"original_evidence_locator\":\"fixtures/boundary-evidence.txt\",\"original_evidence_ref\":\"evidence\",\"owner\":\"R0033/continuity\",\"physical_source\":{\"byte_length\":3,\"file_identity\":\"fixtures/boundary-evidence.txt\",\"offset\":0,\"ordinal\":1,\"sha256\":\"2f05d4b689d270cafb02285f35f44866f7dc8a2d368a3f9d1124373eeab31fb1\",\"source_binding\":\"bf83ceac1b4e331a301d517922ce24180ed1bd0e63747007d6934916f11587a3\"},\"prior_occurrence_ids\":[],\"reservation\":{\"owner_ref\":\"R0033/reservation/boundary-1\",\"state\":\"RESERVED\"},\"result\":{\"original_response_sha256\":null,\"returned_response_sha256\":null,\"state\":\"FAILED\"},\"retry\":{\"original_occurrence_id\":null,\"state\":\"NONE\",\"supported_evidence_ref\":null},\"selected_occurrence_id\":\"boundary-1\",\"uncovered_successors\":[\"boundary-2\"]},{\"audit_state_required\":true,\"boundary_id\":\"boundary-2\",\"boundary_kind\":\"host-reported-compaction\",\"completed\":true,\"consumption\":{\"covered_boundary_ids\":[],\"state\":\"PENDING\",\"witness\":null},\"currentness\":{\"epoch\":null,\"state\":\"UNRESOLVED\"},\"historical_refusal\":{\"evidence_ref\":\"evidence\",\"original_prefix_cutoff\":4,\"state\":\"ORIGINAL_PREFIX_REQUIRED\"},\"observation\":{\"boundary_ids\":[\"boundary-1\",\"boundary-2\"],\"cutoff\":4,\"scope\":\"H0 bounded observation\"},\"original_evidence_locator\":\"fixtures/boundary-evidence.txt\",\"original_evidence_ref\":\"evidence\",\"owner\":\"R0033/continuity\",\"physical_source\":{\"byte_length\":3,\"file_identity\":\"fixtures/boundary-evidence.txt\",\"offset\":4,\"ordinal\":2,\"sha256\":\"56c82365edb1088db0c0c18905e3b5f9392582a05bb8372be1b7a78926ad4a1f\",\"source_binding\":\"bf83ceac1b4e331a301d517922ce24180ed1bd0e63747007d6934916f11587a3\"},\"prior_occurrence_ids\":[\"boundary-1\"],\"reservation\":{\"owner_ref\":\"R0033/reservation/boundary-2\",\"state\":\"RESERVED\"},\"result\":{\"original_response_sha256\":null,\"returned_response_sha256\":null,\"state\":\"FAILED\"},\"retry\":{\"original_occurrence_id\":null,\"state\":\"NONE\",\"supported_evidence_ref\":null},\"selected_occurrence_id\":\"boundary-2\",\"uncovered_successors\":[]}]},\"rollback\":{\"owner\":\"STATE.md\",\"value\":{\"conditions\":[\"Reconcile native currentness before rollback\"],\"evidence_refs\":[\"evidence\"],\"status\":\"AVAILABLE\",\"target\":\"G0000\"}},\"runtime_artifacts\":{\"owner\":\"STATE.md\",\"value\":[\"receipt\",\"work_graph\",\"evidence\"]},\"steers\":{\"owner\":\"STATE.md\",\"value\":[]},\"terminal\":{\"owner\":\"STATE.md\",\"value\":{\"external_effects\":[],\"handoffs\":[],\"markers\":[],\"one_shots\":[]}}},\"protected_row_encoding\":\"columns-v1\",\"role\":\"STATE\",\"schema_version\":\"implementaudit.canonical-pair.v2\",\"transition\":null}\n```\n"
+    },
+    "keyed_v2": {
+     "ROADMAP": "# IMPLEMENTAUDIT Roadmap\n\nCurrent epoch: G0001\nCanonical projection generation: G0001\n\n| Field | Value |\n|---|---|\n| Next action | Verify the exact candidate after archive custody |\n\n## Context epochs and instruction applicability\n\n| Epoch | Boundary provenance | Established at | Repo identity | Reconciled | Notes |\n|---|---|---|---|---|---|\n| G0001 | handoff-resume | not measured | `cccccccccccccccccccccccccccccccccccccccc` / `dddddddddddddddddddddddddddddddddddddddd` | yes | exact source facts |\n\n```json\n{\"archive_pointers\":[],\"artifact_refs\":[{\"artifact_id\":\"work_graph\",\"locator\":\"WORK_GRAPH.json\",\"object_format\":\"sha1\",\"owner\":\"WORK_GRAPH.json\",\"role\":\"WORK_GRAPH\"}],\"continuity\":{\"boundary\":\"handoff-resume\",\"continuity_epoch\":\"G0001\",\"expected_receipt_ref\":\"refs/implementaudit/continuity-receipts/r0039-fixture/G0001\",\"expected_receipt_schema\":\"implementaudit.continuity-receipt.v2\",\"invalidation_oid\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"predecessor_receipt_ref_oid\":null,\"projection_generation_id\":\"G0001\",\"reconciled\":true},\"history\":[{\"owner\":\"ROADMAP.md\",\"payload\":{\"current_applicability\":\"INVALIDATED_CURRENT_USE\",\"evidence_refs\":[\"evidence\"],\"historical_refusal\":\"TC11 original scope remains; current use refused\",\"original_scope\":\"Original admission prefix before later invalidation\",\"text\":\"Exact historical narrative. Current-use refusal never erases original scope.\"},\"record_id\":\"TC06-retained-history\",\"record_kind\":\"phase.completed\",\"status\":\"PRESERVED\"}],\"pair_id\":\"R0039-qualified-pair\",\"payload\":{\"compensations\":{\"owner\":\"ROADMAP.md\",\"value\":[]},\"deferrals\":{\"owner\":\"ROADMAP.md\",\"value\":[]},\"dependencies\":{\"owner\":\"ROADMAP.md\",\"value\":[{\"evidence_refs\":[\"work_graph\"],\"record_id\":\"dependency-1\",\"source\":\"phase-2\",\"status\":\"OPEN\",\"target\":\"phase-1\"}]},\"frontier\":{\"owner\":\"WORK_GRAPH.json\",\"value\":{\"ACTIVE\":[\"phase-1\"],\"BLOCKED\":[\"phase-3\"],\"DONE\":[\"phase-0\"],\"READY\":[\"phase-2\"]}},\"obligations\":{\"owner\":\"ROADMAP.md\",\"value\":[]},\"planning\":{\"owner\":\"ROADMAP.md\",\"value\":{\"action_selection\":{\"omitted\":[\"Public lifecycle operations\"],\"rationale\":\"Only the bounded source change is authorized\",\"selected\":[\"Pure deterministic projection\"]},\"baseline_ref\":\"fixture-baseline\",\"goal\":\"Preserve complete canonical protected state\",\"scope_boundaries\":[\"No native currentness authority\",\"Unsupported legacy bytes fail closed\"]}}},\"role\":\"ROADMAP\",\"schema_version\":\"implementaudit.canonical-pair.v2\",\"transition\":null}\n```\n",
+     "STATE": "# IMPLEMENTAUDIT State\n\nCurrent epoch: G0001\nCanonical projection generation: G0001\n\n| Field | Value |\n|---|---|\n| Next action | Verify the exact candidate after archive custody |\n\n## Context epochs and instruction applicability\n\n| Epoch | Boundary provenance | Established at | Repo identity | Reconciled | Notes |\n|---|---|---|---|---|---|\n| G0001 | handoff-resume | not measured | `cccccccccccccccccccccccccccccccccccccccc` / `dddddddddddddddddddddddddddddddddddddddd` | yes | exact source facts |\n\n```json\n{\"archive_pointers\":[],\"artifact_refs\":[{\"artifact_id\":\"receipt\",\"locator\":\"refs/implementaudit/continuity-receipts/r0039-fixture/G0001\",\"object_format\":\"sha1\",\"owner\":\"claim-run.sh\",\"role\":\"CONTINUITY_RECEIPT\"},{\"artifact_id\":\"evidence\",\"locator\":\"fixtures/boundary-evidence.txt\",\"object_format\":\"sha1\",\"owner\":\"R0033/continuity\",\"role\":\"EVIDENCE\"}],\"continuity\":{\"boundary\":\"handoff-resume\",\"continuity_epoch\":\"G0001\",\"expected_receipt_ref\":\"refs/implementaudit/continuity-receipts/r0039-fixture/G0001\",\"expected_receipt_schema\":\"implementaudit.continuity-receipt.v2\",\"invalidation_oid\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"predecessor_receipt_ref_oid\":null,\"projection_generation_id\":\"G0001\",\"reconciled\":true},\"history\":[{\"owner\":\"STATE.md\",\"payload\":{\"current_applicability\":\"INVALIDATED_CURRENT_USE\",\"evidence_refs\":[\"evidence\"],\"historical_refusal\":\"TC11 original scope remains; current use refused\",\"original_scope\":\"Original admission prefix before later invalidation\",\"text\":\"Exact historical narrative. Current-use refusal never erases original scope.\"},\"record_id\":\"TC11-admission-history\",\"record_kind\":\"instruction.satisfied\",\"status\":\"PRESERVED\"}],\"pair_id\":\"R0039-qualified-pair\",\"payload\":{\"andons\":{\"owner\":\"STATE.md\",\"value\":[]},\"authorisations\":{\"owner\":\"STATE.md\",\"value\":[]},\"continuation\":{\"owner\":\"STATE.md\",\"value\":{\"last_check\":\"Recorded fixture baseline\",\"next_action\":\"Verify the exact candidate after archive custody\",\"phase\":\"F2\",\"route\":\"ordinary\",\"status\":\"BLOCKED\"}},\"evidence_ceilings\":{\"owner\":\"STATE.md\",\"value\":[]},\"identity\":{\"owner\":\"claim-run.sh\",\"value\":{\"audit_object\":\"R0039/#215 schema qualification\",\"candidate\":\"cccccccccccccccccccccccccccccccccccccccc\",\"claim_id\":\"claim-r0039\",\"controller_id\":\"r0039-fixture\",\"package\":\"fixture-package\",\"pull_request\":null,\"release\":null,\"run_root_identity\":\".IMPLEMENTAUDIT/runs/r0039-fixture\",\"tree\":\"dddddddddddddddddddddddddddddddddddddddd\"}},\"instructions\":{\"owner\":\"STATE.md\",\"value\":[]},\"non_verdicts\":{\"owner\":\"STATE.md\",\"value\":[]},\"original_reds\":{\"owner\":\"STATE.md\",\"value\":[]},\"pending_boundaries\":{\"owner\":\"R0033/continuity\",\"value\":[{\"audit_state_required\":true,\"boundary_id\":\"boundary-1\",\"boundary_kind\":\"host-reported-compaction\",\"completed\":true,\"consumption\":{\"covered_boundary_ids\":[],\"state\":\"PENDING\",\"witness\":null},\"currentness\":{\"epoch\":null,\"state\":\"UNRESOLVED\"},\"historical_refusal\":{\"evidence_ref\":\"evidence\",\"original_prefix_cutoff\":4,\"state\":\"ORIGINAL_PREFIX_REQUIRED\"},\"observation\":{\"boundary_ids\":[\"boundary-1\",\"boundary-2\"],\"cutoff\":4,\"scope\":\"H0 bounded observation\"},\"original_evidence_locator\":\"fixtures/boundary-evidence.txt\",\"original_evidence_ref\":\"evidence\",\"owner\":\"R0033/continuity\",\"physical_source\":{\"byte_length\":3,\"file_identity\":\"fixtures/boundary-evidence.txt\",\"offset\":0,\"ordinal\":1,\"sha256\":\"2f05d4b689d270cafb02285f35f44866f7dc8a2d368a3f9d1124373eeab31fb1\",\"source_binding\":\"bf83ceac1b4e331a301d517922ce24180ed1bd0e63747007d6934916f11587a3\"},\"prior_occurrence_ids\":[],\"reservation\":{\"owner_ref\":\"R0033/reservation/boundary-1\",\"state\":\"RESERVED\"},\"result\":{\"original_response_sha256\":null,\"returned_response_sha256\":null,\"state\":\"FAILED\"},\"retry\":{\"original_occurrence_id\":null,\"state\":\"NONE\",\"supported_evidence_ref\":null},\"selected_occurrence_id\":\"boundary-1\",\"uncovered_successors\":[\"boundary-2\"]},{\"audit_state_required\":true,\"boundary_id\":\"boundary-2\",\"boundary_kind\":\"host-reported-compaction\",\"completed\":true,\"consumption\":{\"covered_boundary_ids\":[],\"state\":\"PENDING\",\"witness\":null},\"currentness\":{\"epoch\":null,\"state\":\"UNRESOLVED\"},\"historical_refusal\":{\"evidence_ref\":\"evidence\",\"original_prefix_cutoff\":4,\"state\":\"ORIGINAL_PREFIX_REQUIRED\"},\"observation\":{\"boundary_ids\":[\"boundary-1\",\"boundary-2\"],\"cutoff\":4,\"scope\":\"H0 bounded observation\"},\"original_evidence_locator\":\"fixtures/boundary-evidence.txt\",\"original_evidence_ref\":\"evidence\",\"owner\":\"R0033/continuity\",\"physical_source\":{\"byte_length\":3,\"file_identity\":\"fixtures/boundary-evidence.txt\",\"offset\":4,\"ordinal\":2,\"sha256\":\"56c82365edb1088db0c0c18905e3b5f9392582a05bb8372be1b7a78926ad4a1f\",\"source_binding\":\"bf83ceac1b4e331a301d517922ce24180ed1bd0e63747007d6934916f11587a3\"},\"prior_occurrence_ids\":[\"boundary-1\"],\"reservation\":{\"owner_ref\":\"R0033/reservation/boundary-2\",\"state\":\"RESERVED\"},\"result\":{\"original_response_sha256\":null,\"returned_response_sha256\":null,\"state\":\"FAILED\"},\"retry\":{\"original_occurrence_id\":null,\"state\":\"NONE\",\"supported_evidence_ref\":null},\"selected_occurrence_id\":\"boundary-2\",\"uncovered_successors\":[]}]},\"rollback\":{\"owner\":\"STATE.md\",\"value\":{\"conditions\":[\"Reconcile native currentness before rollback\"],\"evidence_refs\":[\"evidence\"],\"status\":\"AVAILABLE\",\"target\":\"G0000\"}},\"runtime_artifacts\":{\"owner\":\"STATE.md\",\"value\":[\"receipt\",\"work_graph\",\"evidence\"]},\"steers\":{\"owner\":\"STATE.md\",\"value\":[]},\"terminal\":{\"owner\":\"STATE.md\",\"value\":{\"external_effects\":[],\"handoffs\":[],\"markers\":[],\"one_shots\":[]}}},\"role\":\"STATE\",\"schema_version\":\"implementaudit.canonical-pair.v2\",\"transition\":null}\n```\n"
+    }
+   },
+   "keyed_bodies": {
+    "ROADMAP": {
+     "archive_pointers": [],
+     "artifact_refs": [
+      {
+       "artifact_id": "work_graph",
+       "locator": "WORK_GRAPH.json",
+       "object_format": "sha1",
+       "owner": "WORK_GRAPH.json",
+       "role": "WORK_GRAPH"
+      }
+     ],
+     "continuity": {
+      "boundary": "handoff-resume",
+      "continuity_epoch": "G0001",
+      "expected_receipt_ref": "refs/implementaudit/continuity-receipts/r0039-fixture/G0001",
+      "expected_receipt_schema": "implementaudit.continuity-receipt.v2",
+      "invalidation_oid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "predecessor_receipt_ref_oid": null,
+      "projection_generation_id": "G0001",
+      "reconciled": true
+     },
+     "history": [
+      {
+       "owner": "ROADMAP.md",
+       "payload": {
+        "current_applicability": "INVALIDATED_CURRENT_USE",
+        "evidence_refs": [
+         "evidence"
+        ],
+        "historical_refusal": "TC11 original scope remains; current use refused",
+        "original_scope": "Original admission prefix before later invalidation",
+        "text": "Exact historical narrative. Current-use refusal never erases original scope."
+       },
+       "record_id": "TC06-retained-history",
+       "record_kind": "phase.completed",
+       "status": "PRESERVED"
+      }
+     ],
+     "pair_id": "R0039-qualified-pair",
+     "payload": {
+      "compensations": {
+       "owner": "ROADMAP.md",
+       "value": []
+      },
+      "deferrals": {
+       "owner": "ROADMAP.md",
+       "value": []
+      },
+      "dependencies": {
+       "owner": "ROADMAP.md",
+       "value": [
+        {
+         "evidence_refs": [
+          "work_graph"
+         ],
+         "record_id": "dependency-1",
+         "source": "phase-2",
+         "status": "OPEN",
+         "target": "phase-1"
+        }
+       ]
+      },
+      "frontier": {
+       "owner": "WORK_GRAPH.json",
+       "value": {
+        "ACTIVE": [
+         "phase-1"
+        ],
+        "BLOCKED": [
+         "phase-3"
+        ],
+        "DONE": [
+         "phase-0"
+        ],
+        "READY": [
+         "phase-2"
+        ]
+       }
+      },
+      "obligations": {
+       "owner": "ROADMAP.md",
+       "value": []
+      },
+      "planning": {
+       "owner": "ROADMAP.md",
+       "value": {
+        "action_selection": {
+         "omitted": [
+          "Public lifecycle operations"
+         ],
+         "rationale": "Only the bounded source change is authorized",
+         "selected": [
+          "Pure deterministic projection"
+         ]
+        },
+        "baseline_ref": "fixture-baseline",
+        "goal": "Preserve complete canonical protected state",
+        "scope_boundaries": [
+         "No native currentness authority",
+         "Unsupported legacy bytes fail closed"
+        ]
+       }
+      }
+     },
+     "role": "ROADMAP",
+     "schema_version": "implementaudit.canonical-pair.v2",
+     "transition": null
+    },
+    "STATE": {
+     "archive_pointers": [],
+     "artifact_refs": [
+      {
+       "artifact_id": "receipt",
+       "locator": "refs/implementaudit/continuity-receipts/r0039-fixture/G0001",
+       "object_format": "sha1",
+       "owner": "claim-run.sh",
+       "role": "CONTINUITY_RECEIPT"
+      },
+      {
+       "artifact_id": "evidence",
+       "locator": "fixtures/boundary-evidence.txt",
+       "object_format": "sha1",
+       "owner": "R0033/continuity",
+       "role": "EVIDENCE"
+      }
+     ],
+     "continuity": {
+      "boundary": "handoff-resume",
+      "continuity_epoch": "G0001",
+      "expected_receipt_ref": "refs/implementaudit/continuity-receipts/r0039-fixture/G0001",
+      "expected_receipt_schema": "implementaudit.continuity-receipt.v2",
+      "invalidation_oid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "predecessor_receipt_ref_oid": null,
+      "projection_generation_id": "G0001",
+      "reconciled": true
+     },
+     "history": [
+      {
+       "owner": "STATE.md",
+       "payload": {
+        "current_applicability": "INVALIDATED_CURRENT_USE",
+        "evidence_refs": [
+         "evidence"
+        ],
+        "historical_refusal": "TC11 original scope remains; current use refused",
+        "original_scope": "Original admission prefix before later invalidation",
+        "text": "Exact historical narrative. Current-use refusal never erases original scope."
+       },
+       "record_id": "TC11-admission-history",
+       "record_kind": "instruction.satisfied",
+       "status": "PRESERVED"
+      }
+     ],
+     "pair_id": "R0039-qualified-pair",
+     "payload": {
+      "andons": {
+       "owner": "STATE.md",
+       "value": []
+      },
+      "authorisations": {
+       "owner": "STATE.md",
+       "value": []
+      },
+      "continuation": {
+       "owner": "STATE.md",
+       "value": {
+        "last_check": "Recorded fixture baseline",
+        "next_action": "Verify the exact candidate after archive custody",
+        "phase": "F2",
+        "route": "ordinary",
+        "status": "BLOCKED"
+       }
+      },
+      "evidence_ceilings": {
+       "owner": "STATE.md",
+       "value": []
+      },
+      "identity": {
+       "owner": "claim-run.sh",
+       "value": {
+        "audit_object": "R0039/#215 schema qualification",
+        "candidate": "cccccccccccccccccccccccccccccccccccccccc",
+        "claim_id": "claim-r0039",
+        "controller_id": "r0039-fixture",
+        "package": "fixture-package",
+        "pull_request": null,
+        "release": null,
+        "run_root_identity": ".IMPLEMENTAUDIT/runs/r0039-fixture",
+        "tree": "dddddddddddddddddddddddddddddddddddddddd"
+       }
+      },
+      "instructions": {
+       "owner": "STATE.md",
+       "value": []
+      },
+      "non_verdicts": {
+       "owner": "STATE.md",
+       "value": []
+      },
+      "original_reds": {
+       "owner": "STATE.md",
+       "value": []
+      },
+      "pending_boundaries": {
+       "owner": "R0033/continuity",
+       "value": [
+        {
+         "audit_state_required": true,
+         "boundary_id": "boundary-1",
+         "boundary_kind": "host-reported-compaction",
+         "completed": true,
+         "consumption": {
+          "covered_boundary_ids": [],
+          "state": "PENDING",
+          "witness": null
+         },
+         "currentness": {
+          "epoch": null,
+          "state": "UNRESOLVED"
+         },
+         "historical_refusal": {
+          "evidence_ref": "evidence",
+          "original_prefix_cutoff": 4,
+          "state": "ORIGINAL_PREFIX_REQUIRED"
+         },
+         "observation": {
+          "boundary_ids": [
+           "boundary-1",
+           "boundary-2"
+          ],
+          "cutoff": 4,
+          "scope": "H0 bounded observation"
+         },
+         "original_evidence_locator": "fixtures/boundary-evidence.txt",
+         "original_evidence_ref": "evidence",
+         "owner": "R0033/continuity",
+         "physical_source": {
+          "byte_length": 3,
+          "file_identity": "fixtures/boundary-evidence.txt",
+          "offset": 0,
+          "ordinal": 1,
+          "sha256": "2f05d4b689d270cafb02285f35f44866f7dc8a2d368a3f9d1124373eeab31fb1",
+          "source_binding": "bf83ceac1b4e331a301d517922ce24180ed1bd0e63747007d6934916f11587a3"
+         },
+         "prior_occurrence_ids": [],
+         "reservation": {
+          "owner_ref": "R0033/reservation/boundary-1",
+          "state": "RESERVED"
+         },
+         "result": {
+          "original_response_sha256": null,
+          "returned_response_sha256": null,
+          "state": "FAILED"
+         },
+         "retry": {
+          "original_occurrence_id": null,
+          "state": "NONE",
+          "supported_evidence_ref": null
+         },
+         "selected_occurrence_id": "boundary-1",
+         "uncovered_successors": [
+          "boundary-2"
+         ]
+        },
+        {
+         "audit_state_required": true,
+         "boundary_id": "boundary-2",
+         "boundary_kind": "host-reported-compaction",
+         "completed": true,
+         "consumption": {
+          "covered_boundary_ids": [],
+          "state": "PENDING",
+          "witness": null
+         },
+         "currentness": {
+          "epoch": null,
+          "state": "UNRESOLVED"
+         },
+         "historical_refusal": {
+          "evidence_ref": "evidence",
+          "original_prefix_cutoff": 4,
+          "state": "ORIGINAL_PREFIX_REQUIRED"
+         },
+         "observation": {
+          "boundary_ids": [
+           "boundary-1",
+           "boundary-2"
+          ],
+          "cutoff": 4,
+          "scope": "H0 bounded observation"
+         },
+         "original_evidence_locator": "fixtures/boundary-evidence.txt",
+         "original_evidence_ref": "evidence",
+         "owner": "R0033/continuity",
+         "physical_source": {
+          "byte_length": 3,
+          "file_identity": "fixtures/boundary-evidence.txt",
+          "offset": 4,
+          "ordinal": 2,
+          "sha256": "56c82365edb1088db0c0c18905e3b5f9392582a05bb8372be1b7a78926ad4a1f",
+          "source_binding": "bf83ceac1b4e331a301d517922ce24180ed1bd0e63747007d6934916f11587a3"
+         },
+         "prior_occurrence_ids": [
+          "boundary-1"
+         ],
+         "reservation": {
+          "owner_ref": "R0033/reservation/boundary-2",
+          "state": "RESERVED"
+         },
+         "result": {
+          "original_response_sha256": null,
+          "returned_response_sha256": null,
+          "state": "FAILED"
+         },
+         "retry": {
+          "original_occurrence_id": null,
+          "state": "NONE",
+          "supported_evidence_ref": null
+         },
+         "selected_occurrence_id": "boundary-2",
+         "uncovered_successors": []
+        }
+       ]
+      },
+      "rollback": {
+       "owner": "STATE.md",
+       "value": {
+        "conditions": [
+         "Reconcile native currentness before rollback"
+        ],
+        "evidence_refs": [
+         "evidence"
+        ],
+        "status": "AVAILABLE",
+        "target": "G0000"
+       }
+      },
+      "runtime_artifacts": {
+       "owner": "STATE.md",
+       "value": [
+        "receipt",
+        "work_graph",
+        "evidence"
+       ]
+      },
+      "steers": {
+       "owner": "STATE.md",
+       "value": []
+      },
+      "terminal": {
+       "owner": "STATE.md",
+       "value": {
+        "external_effects": [],
+        "handoffs": [],
+        "markers": [],
+        "one_shots": []
+       }
+      }
+     },
+     "role": "STATE",
+     "schema_version": "implementaudit.canonical-pair.v2",
+     "transition": null
+    }
+   }
+  },
+  "full": {
+   "compact_owner_leaf_count": 353,
+   "compact_owner_map_samples": [
+    {
+     "field": "/STATE/payload/instructions/value/1/status",
+     "owner": "STATE.md",
+     "source_id": "STATE",
+     "source_kind": "PAIR",
+     "source_pointer": "/payload/instructions/value/1/status",
+     "source_sha256": "b388b8973d7f270888b3ba6dc34c01dcf11b7ea0235ceed821b5cec5da06e3c0",
+     "value_sha256": "77ff42a3ee266d7bdd15afca0b44c7ae71d875464026dcf96b158e450c797a93"
+    },
+    {
+     "field": "/artifacts/evidence",
+     "owner": "R0033/continuity",
+     "source_id": "evidence",
+     "source_kind": "ARTIFACT",
+     "source_pointer": "",
+     "source_sha256": "bf83ceac1b4e331a301d517922ce24180ed1bd0e63747007d6934916f11587a3",
+     "value_sha256": "bf83ceac1b4e331a301d517922ce24180ed1bd0e63747007d6934916f11587a3"
+    },
+    {
+     "field": "/artifacts/receipt",
+     "owner": "claim-run.sh",
+     "source_id": "receipt",
+     "source_kind": "ARTIFACT",
+     "source_pointer": "",
+     "source_sha256": "997210a9cdf4be3461d27e2e7e4fb61f7fecd4f5513f94aa17817250d8764563",
+     "value_sha256": "997210a9cdf4be3461d27e2e7e4fb61f7fecd4f5513f94aa17817250d8764563"
+    },
+    {
+     "field": "/artifacts/work_graph",
+     "owner": "WORK_GRAPH.json",
+     "source_id": "work_graph",
+     "source_kind": "ARTIFACT",
+     "source_pointer": "",
+     "source_sha256": "c54e8304096639853a474ede1b72622c62ada42a108c82c53cd81e22fc7155e8",
+     "value_sha256": "c54e8304096639853a474ede1b72622c62ada42a108c82c53cd81e22fc7155e8"
+    }
+   ],
+   "compact_owner_map_sha256": "5656122c0be33469a27cdfc2781b7e89917ec0b63c61bd285a6c46e37a074f41",
+   "expanded_payload": "{\"ROADMAP\":{\"compensations\":{\"owner\":\"ROADMAP.md\",\"value\":[{\"description\":\"Owner reconciliation remains pending\",\"evidence_refs\":[\"evidence\"],\"for_record\":\"oneshot-1\",\"record_id\":\"compensation-1\",\"status\":\"PENDING\"}]},\"deferrals\":{\"owner\":\"ROADMAP.md\",\"value\":[{\"description\":\"Retain revisit condition\",\"evidence_refs\":[\"evidence\"],\"record_id\":\"deferral-1\",\"revisit_trigger\":\"Exact native evidence arrives\",\"scope\":\"R0039/#215 qualification fixture\",\"status\":\"DEFERRED\"},{\"description\":\"Ready\",\"evidence_refs\":[\"evidence\"],\"record_id\":\"deferral-2\",\"revisit_trigger\":\"cafe\u0301 arrives\",\"scope\":\"R0039 fixture\",\"status\":\"READY\"},{\"description\":\"Done\",\"evidence_refs\":[],\"record_id\":\"deferral-3\",\"revisit_trigger\":\"never\",\"scope\":\"R0039 fixture\",\"status\":\"DONE\"},{\"description\":\"Blocked\",\"evidence_refs\":[\"evidence\"],\"record_id\":\"deferral-4\",\"revisit_trigger\":\"caf\u00e9\",\"scope\":\"R0039 fixture\",\"status\":\"BLOCKED\"}]},\"dependencies\":{\"owner\":\"ROADMAP.md\",\"value\":[{\"evidence_refs\":[\"work_graph\"],\"record_id\":\"dependency-1\",\"source\":\"phase-2\",\"status\":\"OPEN\",\"target\":\"phase-1\"}]},\"frontier\":{\"owner\":\"WORK_GRAPH.json\",\"value\":{\"ACTIVE\":[\"phase-1\"],\"BLOCKED\":[\"phase-3\"],\"DONE\":[\"phase-0\"],\"READY\":[\"phase-2\"]}},\"obligations\":{\"owner\":\"ROADMAP.md\",\"value\":[{\"description\":\"Retain unresolved continuation obligation\",\"evidence_refs\":[\"evidence\"],\"record_id\":\"obligation-1\",\"scope\":\"R0039/#215 qualification fixture\",\"status\":\"BLOCKED\"},{\"description\":\"Keep \\\\*literal\\\\* \\\\| pipe \\\\_ \\\\`tick\\\\` \\\\[x\\\\](y) # not a heading \\\"quoted\\\" back\\\\\\\\slash\",\"evidence_refs\":[\"evidence\"],\"record_id\":\"obligation-2\",\"scope\":\"R0039 \ud835\udd18\",\"status\":\"OPEN\"}]},\"planning\":{\"owner\":\"ROADMAP.md\",\"value\":{\"action_selection\":{\"omitted\":[\"Public lifecycle operations\"],\"rationale\":\"Only the bounded source change is authorized\",\"selected\":[\"Pure deterministic projection\"]},\"baseline_ref\":\"fixture-baseline\",\"goal\":\"Preserve complete canonical protected state\",\"scope_boundaries\":[\"No native currentness authority\",\"Unsupported legacy bytes fail closed\"]}}},\"STATE\":{\"andons\":{\"owner\":\"STATE.md\",\"value\":[{\"description\":\"Unresolved cause remains explicit\",\"evidence_refs\":[\"evidence\"],\"record_id\":\"andon-1\",\"scope\":\"R0039/#215 qualification fixture\",\"status\":\"OPEN\"},{\"description\":\"Blocked andon\",\"evidence_refs\":[\"evidence\"],\"record_id\":\"andon-2\",\"scope\":\"R0039 fixture\",\"status\":\"BLOCKED\"},{\"description\":\"Closed andon\",\"evidence_refs\":[],\"record_id\":\"andon-3\",\"scope\":\"R0039 fixture\",\"status\":\"DONE\"}]},\"authorisations\":{\"owner\":\"STATE.md\",\"value\":[{\"applicability\":\"APPLIES\",\"evidence_refs\":[\"evidence\"],\"expires_at\":null,\"issued_epoch\":\"G0001\",\"issuer\":\"user\",\"record_id\":\"authorisation-1\",\"scope\":\"R0039/#215\",\"status\":\"ACTIVE\",\"subject\":\"Preserve exact audit instructions\",\"supersedes\":[]},{\"applicability\":\"DOES_NOT_APPLY\",\"evidence_refs\":[\"work_graph\"],\"expires_at\":\"2026-12-31\",\"issued_epoch\":\"G0001\",\"issuer\":\"owner\",\"record_id\":\"authorisation-2\",\"scope\":\"R0039\",\"status\":\"REVOKED\",\"subject\":\"Revoked grant\",\"supersedes\":[\"authorisation-1\"]}]},\"continuation\":{\"owner\":\"STATE.md\",\"value\":{\"last_check\":\"Recorded fixture baseline\",\"next_action\":\"Verify the exact candidate after archive custody\",\"phase\":\"F2\",\"route\":\"ordinary\",\"status\":\"BLOCKED\"}},\"evidence_ceilings\":{\"owner\":\"STATE.md\",\"value\":[{\"description\":\"Fixture schema qualification only\",\"evidence_refs\":[\"evidence\"],\"record_id\":\"ceiling-1\",\"scope\":\"R0039/#215 qualification fixture\",\"status\":\"ACTIVE\"},{\"description\":\"Satisfied ceiling\",\"evidence_refs\":[\"evidence\"],\"record_id\":\"ceiling-2\",\"scope\":\"R0039 fixture\",\"status\":\"SATISFIED\"},{\"description\":\"Expired ceiling\",\"evidence_refs\":[\"evidence\",\"work_graph\"],\"record_id\":\"ceiling-3\",\"scope\":\"R0039 fixture\",\"status\":\"EXPIRED\"}]},\"identity\":{\"owner\":\"claim-run.sh\",\"value\":{\"audit_object\":\"R0039/#215 schema qualification\",\"candidate\":\"cccccccccccccccccccccccccccccccccccccccc\",\"claim_id\":\"claim-r0039\",\"controller_id\":\"r0039-fixture\",\"package\":\"fixture-package\",\"pull_request\":null,\"release\":null,\"run_root_identity\":\".IMPLEMENTAUDIT/runs/r0039-fixture\",\"tree\":\"dddddddddddddddddddddddddddddddddddddddd\"}},\"instructions\":{\"owner\":\"STATE.md\",\"value\":[{\"applicability\":\"APPLIES\",\"evidence_refs\":[\"evidence\"],\"expires_at\":null,\"issued_epoch\":\"G0001\",\"issuer\":\"user\",\"record_id\":\"instruction-1\",\"scope\":\"R0039/#215\",\"status\":\"SUPERSEDED\",\"subject\":\"Preserve exact audit instructions\",\"supersedes\":[]},{\"applicability\":\"APPLIES\",\"evidence_refs\":[\"evidence\",\"receipt\"],\"expires_at\":\"2027-01-31T00:00:00Z\",\"issued_epoch\":\"G0001\",\"issuer\":\"owner \u2014 caf\u00e9 / cafe\u0301\",\"record_id\":\"instruction-2\",\"scope\":\"R0039/#215 \u0645\u0644\u0641 \ud835\udd18\",\"status\":\"ACTIVE\",\"subject\":\"Keep \\\\*literal\\\\* \\\\| pipe \\\\_ \\\\`tick\\\\` \\\\[x\\\\](y) # not a heading \\\"quoted\\\" back\\\\\\\\slash\",\"supersedes\":[\"instruction-1\"]},{\"applicability\":\"APPLIES\",\"evidence_refs\":[],\"expires_at\":null,\"issued_epoch\":\"G0001\",\"issuer\":\"user\",\"record_id\":\"instruction-expired\",\"scope\":\"R0039/#215\",\"status\":\"EXPIRED\",\"subject\":\"Expired instruction\",\"supersedes\":[]},{\"applicability\":\"DOES_NOT_APPLY\",\"evidence_refs\":[],\"expires_at\":null,\"issued_epoch\":\"G0001\",\"issuer\":\"user\",\"record_id\":\"instruction-satisfied\",\"scope\":\"R0039\",\"status\":\"SATISFIED\",\"subject\":\"Satisfied\\nacross\\tlines\",\"supersedes\":[]},{\"applicability\":\"UNRESOLVED\",\"evidence_refs\":[],\"expires_at\":null,\"issued_epoch\":\"G0001\",\"issuer\":\"relay\",\"record_id\":\"instruction-ambiguous\",\"scope\":\"R0039\",\"status\":\"AMBIGUOUS\",\"subject\":\"Unclear applicability\",\"supersedes\":[]}]},\"non_verdicts\":{\"owner\":\"STATE.md\",\"value\":[{\"description\":\"Custody is not correctness proof\",\"evidence_refs\":[\"evidence\"],\"record_id\":\"non-verdict-1\",\"scope\":\"R0039/#215 qualification fixture\",\"status\":\"PRESERVED\"},{\"description\":\"Unverified claim\",\"evidence_refs\":[\"evidence\"],\"record_id\":\"non-verdict-2\",\"scope\":\"R0039 fixture\",\"status\":\"UNVERIFIED\"}]},\"original_reds\":{\"owner\":\"STATE.md\",\"value\":[{\"description\":\"Original root-only RED remains RED evidence\",\"evidence_refs\":[\"evidence\"],\"record_id\":\"red-1\",\"scope\":\"R0039/#215 qualification fixture\",\"status\":\"PRESERVED\"},{\"description\":\"Unresolved RED caf\u00e9cafe\u0301\",\"evidence_refs\":[\"evidence\"],\"record_id\":\"red-2\",\"scope\":\"R0039 fixture\",\"status\":\"UNRESOLVED\"}]},\"pending_boundaries\":{\"owner\":\"R0033/continuity\",\"value\":[{\"audit_state_required\":true,\"boundary_id\":\"boundary-1\",\"boundary_kind\":\"host-reported-compaction\",\"completed\":true,\"consumption\":{\"covered_boundary_ids\":[\"boundary-1\"],\"state\":\"ACCEPTED\",\"witness\":{\"boundary_ids\":[\"boundary-1\"],\"cutoff\":4,\"evidence_ref\":\"evidence\",\"observation_scope\":\"H0 bounded observation\",\"sha256\":\"bf83ceac1b4e331a301d517922ce24180ed1bd0e63747007d6934916f11587a3\"}},\"currentness\":{\"epoch\":null,\"state\":\"UNRESOLVED\"},\"historical_refusal\":{\"evidence_ref\":\"evidence\",\"original_prefix_cutoff\":4,\"state\":\"ORIGINAL_PREFIX_REQUIRED\"},\"observation\":{\"boundary_ids\":[\"boundary-1\",\"boundary-2\"],\"cutoff\":4,\"scope\":\"H0 bounded observation\"},\"original_evidence_locator\":\"fixtures/boundary-evidence.txt\",\"original_evidence_ref\":\"evidence\",\"owner\":\"R0033/continuity\",\"physical_source\":{\"byte_length\":3,\"file_identity\":\"fixtures/boundary-evidence.txt\",\"offset\":0,\"ordinal\":1,\"sha256\":\"2f05d4b689d270cafb02285f35f44866f7dc8a2d368a3f9d1124373eeab31fb1\",\"source_binding\":\"bf83ceac1b4e331a301d517922ce24180ed1bd0e63747007d6934916f11587a3\"},\"prior_occurrence_ids\":[],\"reservation\":{\"owner_ref\":\"R0033/reservation/boundary-1\",\"state\":\"RESERVED\"},\"result\":{\"original_response_sha256\":\"2f05d4b689d270cafb02285f35f44866f7dc8a2d368a3f9d1124373eeab31fb1\",\"returned_response_sha256\":\"15a596e3c98c407e043751ff3b21ff0358a1bdfdf3fe948b1523893a8e5de2e8\",\"state\":\"SUCCEEDED\"},\"retry\":{\"original_occurrence_id\":null,\"state\":\"NONE\",\"supported_evidence_ref\":null},\"selected_occurrence_id\":\"boundary-1\",\"uncovered_successors\":[\"boundary-2\"]},{\"audit_state_required\":true,\"boundary_id\":\"boundary-2\",\"boundary_kind\":\"host-reported-compaction\",\"completed\":true,\"consumption\":{\"covered_boundary_ids\":[],\"state\":\"PENDING\",\"witness\":null},\"currentness\":{\"epoch\":null,\"state\":\"UNRESOLVED\"},\"historical_refusal\":{\"evidence_ref\":\"evidence\",\"original_prefix_cutoff\":4,\"state\":\"ORIGINAL_PREFIX_REQUIRED\"},\"observation\":{\"boundary_ids\":[\"boundary-1\",\"boundary-2\"],\"cutoff\":4,\"scope\":\"H0 bounded observation\"},\"original_evidence_locator\":\"fixtures/boundary-evidence.txt\",\"original_evidence_ref\":\"evidence\",\"owner\":\"R0033/continuity\",\"physical_source\":{\"byte_length\":3,\"file_identity\":\"fixtures/boundary-evidence.txt\",\"offset\":4,\"ordinal\":2,\"sha256\":\"56c82365edb1088db0c0c18905e3b5f9392582a05bb8372be1b7a78926ad4a1f\",\"source_binding\":\"bf83ceac1b4e331a301d517922ce24180ed1bd0e63747007d6934916f11587a3\"},\"prior_occurrence_ids\":[\"boundary-1\"],\"reservation\":{\"owner_ref\":\"R0033/reservation/boundary-2\",\"state\":\"RESERVED\"},\"result\":{\"original_response_sha256\":null,\"returned_response_sha256\":null,\"state\":\"FAILED\"},\"retry\":{\"original_occurrence_id\":null,\"state\":\"NONE\",\"supported_evidence_ref\":null},\"selected_occurrence_id\":\"boundary-2\",\"uncovered_successors\":[]}]},\"rollback\":{\"owner\":\"STATE.md\",\"value\":{\"conditions\":[\"Reconcile native currentness before rollback\"],\"evidence_refs\":[\"evidence\"],\"status\":\"AVAILABLE\",\"target\":\"G0000\"}},\"runtime_artifacts\":{\"owner\":\"STATE.md\",\"value\":[\"receipt\",\"work_graph\",\"evidence\"]},\"steers\":{\"owner\":\"STATE.md\",\"value\":[{\"description\":\"Preserve the user's exact instruction\",\"evidence_refs\":[\"evidence\"],\"record_id\":\"steer-1\",\"scope\":\"R0039/#215 qualification fixture\",\"status\":\"ACTIVE\"},{\"description\":\"Superseded steer\",\"evidence_refs\":[\"evidence\"],\"record_id\":\"steer-2\",\"scope\":\"R0039 fixture\",\"status\":\"SUPERSEDED\"},{\"description\":\"Revoked steer\",\"evidence_refs\":[\"evidence\"],\"record_id\":\"steer-3\",\"scope\":\"R0039 fixture\",\"status\":\"REVOKED\"},{\"description\":\"Deferred steer\",\"evidence_refs\":[\"evidence\"],\"record_id\":\"steer-4\",\"scope\":\"R0039 fixture\",\"status\":\"DEFERRED\"}]},\"terminal\":{\"owner\":\"STATE.md\",\"value\":{\"external_effects\":[{\"evidence_refs\":[\"evidence\"],\"kind\":\"EXTERNAL_EFFECT\",\"record_id\":\"effect-1\",\"scope\":\"No public mutation\",\"status\":\"NOT_GRANTED\"},{\"evidence_refs\":[\"evidence\"],\"kind\":\"EXTERNAL_EFFECT\",\"record_id\":\"effect-2\",\"scope\":\"cancelled publication\",\"status\":\"CANCELLED\"},{\"evidence_refs\":[\"evidence\"],\"kind\":\"EXTERNAL_EFFECT\",\"record_id\":\"effect-3\",\"scope\":\"Keep \\\\*literal\\\\* \\\\| pipe \\\\_ \\\\`tick\\\\` \\\\[x\\\\](y) # not a heading \\\"quoted\\\" back\\\\\\\\slash\",\"status\":\"BLOCKED\"}],\"handoffs\":[{\"evidence_refs\":[\"evidence\"],\"kind\":\"HANDOFF\",\"record_id\":\"handoff-1\",\"scope\":\"bounded handoff\",\"status\":\"PENDING\"},{\"evidence_refs\":[\"evidence\"],\"kind\":\"HANDOFF\",\"record_id\":\"handoff-2\",\"scope\":\"refused handoff\",\"status\":\"NOT_GRANTED\"}],\"markers\":[{\"evidence_refs\":[\"evidence\"],\"kind\":\"MARKER\",\"record_id\":\"marker-1\",\"scope\":\"original terminal history remains visible\",\"status\":\"ISSUED\"}],\"one_shots\":[{\"evidence_refs\":[\"evidence\"],\"kind\":\"ONE_SHOT\",\"record_id\":\"oneshot-1\",\"scope\":\"exact local fixture\",\"status\":\"CONSUMED\"},{\"evidence_refs\":[],\"kind\":\"ONE_SHOT\",\"record_id\":\"oneshot-2\",\"scope\":\"planned cafe\u0301\",\"status\":\"PLANNED\"}]}}}}",
+   "expanded_payload_sha256": "a98ac387262ae151b19a5aa0517eea1ceee3ece1d1ce5b3f8f1dac570b23e190",
+   "expansion_charge": 14500,
+   "frame_sha256": {
+    "compact_group-v1": {
+     "ROADMAP": "f53c839e2ae4462a18b70601d2733c9abd3da1456735a1e4880124671bc9ea98",
+     "STATE": "2a8545357dffb08e97efb3c356be3e2a16c5c46359365f47f40ec0b2128260b2"
+    },
+    "compact_pointer-v2": {
+     "ROADMAP": "e857506fbe0e9052d9183222a1785702e6f366d26e51c9707e9845b3273a5f65",
+     "STATE": "1b90fe53f9bdeda6279328dee40b569aa28687dc880cbc493668b773c727689e"
+    },
+    "compact_v2": {
+     "ROADMAP": "190c18d18f316437a02d412da80fa4faf772d9d4d8472427e5c7f54863e38458",
+     "STATE": "b388b8973d7f270888b3ba6dc34c01dcf11b7ea0235ceed821b5cec5da06e3c0"
+    },
+    "keyed_group-v1": {
+     "ROADMAP": "12b88f33df343f32d73488d5605bd5bf38072028a89a26c81f3d5d1c4cbe5dcf",
+     "STATE": "42b6835664be1172adab70a1607f2ab6bfe64b2f66cf8d5eaf17afe3cbf0dff6"
+    },
+    "keyed_pointer-v2": {
+     "ROADMAP": "a800a89ee743f0dd7cef3119f737f21c36ec38c640bc7f688221348fbbefae68",
+     "STATE": "c26016c8cc0a7d850ad027ff03dafb519f834e9a3d172422740c813fdde13adc"
+    },
+    "keyed_v2": {
+     "ROADMAP": "0130cef10d596de7048bb6ebf508745bce7afcdabfca41f7360f920927fcfea5",
+     "STATE": "1d196801b8a481e1112a6b7d91d4e32260b7aff523dccc16477b0068dbb77b49"
+    }
+   },
+   "frames": {
+    "compact_group-v1": {
+     "ROADMAP": "# IMPLEMENTAUDIT Roadmap\n\nCurrent epoch: G0001\nCanonical projection generation: G0001\n\n| Field | Value |\n|---|---|\n| Next action | Verify the exact candidate after archive custody |\n\n## Context epochs and instruction applicability\n\n| Epoch | Boundary provenance | Established at | Repo identity | Reconciled | Notes |\n|---|---|---|---|---|---|\n| G0001 | handoff-resume | not measured | `cccccccccccccccccccccccccccccccccccccccc` / `dddddddddddddddddddddddddddddddddddddddd` | yes | exact source facts |\n\n```json\n{\"archive_pointers\":[{\"archive_manifest_oid\":\"7777777777777777777777777777777777777777\",\"archive_manifest_sha256\":\"6666666666666666666666666666666666666666666666666666666666666666\",\"archive_ref\":\"refs/implementaudit/state-archives/r0039-fixture/G0002\",\"authority\":\"ARCHIVED_ONLY_HISTORY\",\"population\":\"WHOLE_PAIR_AND_ALL_TYPED_HISTORY\",\"preparation_generation_id\":\"G0002\",\"record_count\":4,\"schema_version\":\"implementaudit.typed-archive-group.v1\"}],\"artifact_refs\":[{\"artifact_id\":\"work_graph\",\"locator\":\"WORK_GRAPH.json\",\"object_format\":\"sha1\",\"owner\":\"WORK_GRAPH.json\",\"role\":\"WORK_GRAPH\"}],\"continuity\":{\"boundary\":\"handoff-resume\",\"continuity_epoch\":\"G0001\",\"expected_receipt_ref\":\"refs/implementaudit/continuity-receipts/r0039-fixture/G0001\",\"expected_receipt_schema\":\"implementaudit.continuity-receipt.v2\",\"invalidation_oid\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"predecessor_receipt_ref_oid\":null,\"projection_generation_id\":\"G0001\",\"reconciled\":true},\"history\":[],\"pair_id\":\"R0039-qualified-pair\",\"payload\":{\"compensations\":{\"owner\":\"ROADMAP.md\",\"value\":[{\"description\":\"Owner reconciliation remains pending\",\"evidence_refs\":[\"evidence\"],\"for_record\":\"oneshot-1\",\"record_id\":\"compensation-1\",\"status\":\"PENDING\"}]},\"deferrals\":{\"owner\":\"ROADMAP.md\",\"value\":[[\"deferral-1\",0,\"Retain revisit condition\",\"R0039/#215 qualification fixture\",[\"evidence\"],\"Exact native evidence arrives\"],[\"deferral-2\",1,\"Ready\",\"R0039 fixture\",[\"evidence\"],\"cafe\u0301 arrives\"],[\"deferral-3\",2,\"Done\",\"R0039 fixture\",[],\"never\"],[\"deferral-4\",3,\"Blocked\",\"R0039 fixture\",[\"evidence\"],\"caf\u00e9\"]]},\"dependencies\":{\"owner\":\"ROADMAP.md\",\"value\":[{\"evidence_refs\":[\"work_graph\"],\"record_id\":\"dependency-1\",\"source\":\"phase-2\",\"status\":\"OPEN\",\"target\":\"phase-1\"}]},\"frontier\":{\"owner\":\"WORK_GRAPH.json\",\"value\":{\"ACTIVE\":[\"phase-1\"],\"BLOCKED\":[\"phase-3\"],\"DONE\":[\"phase-0\"],\"READY\":[\"phase-2\"]}},\"obligations\":{\"owner\":\"ROADMAP.md\",\"value\":[[\"obligation-1\",1,\"Retain unresolved continuation obligation\",\"R0039/#215 qualification fixture\",[\"evidence\"]],[\"obligation-2\",0,\"Keep \\\\*literal\\\\* \\\\| pipe \\\\_ \\\\`tick\\\\` \\\\[x\\\\](y) # not a heading \\\"quoted\\\" back\\\\\\\\slash\",\"R0039 \ud835\udd18\",[\"evidence\"]]]},\"planning\":{\"owner\":\"ROADMAP.md\",\"value\":{\"action_selection\":{\"omitted\":[\"Public lifecycle operations\"],\"rationale\":\"Only the bounded source change is authorized\",\"selected\":[\"Pure deterministic projection\"]},\"baseline_ref\":\"fixture-baseline\",\"goal\":\"Preserve complete canonical protected state\",\"scope_boundaries\":[\"No native currentness authority\",\"Unsupported legacy bytes fail closed\"]}}},\"protected_row_encoding\":\"columns-v1\",\"role\":\"ROADMAP\",\"schema_version\":\"implementaudit.canonical-pair.v3\",\"transition\":null}\n```\n",
+     "STATE": "# IMPLEMENTAUDIT State\n\nCurrent epoch: G0001\nCanonical projection generation: G0001\n\n| Field | Value |\n|---|---|\n| Next action | Verify the exact candidate after archive custody |\n\n## Context epochs and instruction applicability\n\n| Epoch | Boundary provenance | Established at | Repo identity | Reconciled | Notes |\n|---|---|---|---|---|---|\n| G0001 | handoff-resume | not measured | `cccccccccccccccccccccccccccccccccccccccc` / `dddddddddddddddddddddddddddddddddddddddd` | yes | exact source facts |\n\n```json\n{\"archive_pointers\":[{\"archive_manifest_oid\":\"7777777777777777777777777777777777777777\",\"archive_manifest_sha256\":\"6666666666666666666666666666666666666666666666666666666666666666\",\"archive_ref\":\"refs/implementaudit/state-archives/r0039-fixture/G0002\",\"authority\":\"ARCHIVED_ONLY_HISTORY\",\"population\":\"WHOLE_PAIR_AND_ALL_TYPED_HISTORY\",\"preparation_generation_id\":\"G0002\",\"record_count\":4,\"schema_version\":\"implementaudit.typed-archive-group.v1\"}],\"artifact_refs\":[{\"artifact_id\":\"receipt\",\"locator\":\"refs/implementaudit/continuity-receipts/r0039-fixture/G0001\",\"object_format\":\"sha1\",\"owner\":\"claim-run.sh\",\"role\":\"CONTINUITY_RECEIPT\"},{\"artifact_id\":\"evidence\",\"locator\":\"fixtures/boundary-evidence.txt\",\"object_format\":\"sha1\",\"owner\":\"R0033/continuity\",\"role\":\"EVIDENCE\"}],\"continuity\":{\"boundary\":\"handoff-resume\",\"continuity_epoch\":\"G0001\",\"expected_receipt_ref\":\"refs/implementaudit/continuity-receipts/r0039-fixture/G0001\",\"expected_receipt_schema\":\"implementaudit.continuity-receipt.v2\",\"invalidation_oid\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"predecessor_receipt_ref_oid\":null,\"projection_generation_id\":\"G0001\",\"reconciled\":true},\"history\":[],\"pair_id\":\"R0039-qualified-pair\",\"payload\":{\"andons\":{\"owner\":\"STATE.md\",\"value\":[[\"andon-1\",0,\"Unresolved cause remains explicit\",\"R0039/#215 qualification fixture\",[\"evidence\"]],[\"andon-2\",1,\"Blocked andon\",\"R0039 fixture\",[\"evidence\"]],[\"andon-3\",2,\"Closed andon\",\"R0039 fixture\",[]]]},\"authorisations\":{\"owner\":\"STATE.md\",\"value\":[[\"authorisation-1\",\"user\",\"Preserve exact audit instructions\",\"R0039/#215\",0,0,[\"evidence\"],\"G0001\",null,[]],[\"authorisation-2\",\"owner\",\"Revoked grant\",\"R0039\",1,3,[\"work_graph\"],\"G0001\",\"2026-12-31\",[\"authorisation-1\"]]]},\"continuation\":{\"owner\":\"STATE.md\",\"value\":{\"last_check\":\"Recorded fixture baseline\",\"next_action\":\"Verify the exact candidate after archive custody\",\"phase\":\"F2\",\"route\":\"ordinary\",\"status\":\"BLOCKED\"}},\"evidence_ceilings\":{\"owner\":\"STATE.md\",\"value\":[[\"ceiling-1\",6,\"Fixture schema qualification only\",\"R0039/#215 qualification fixture\",[\"evidence\"]],[\"ceiling-2\",7,\"Satisfied ceiling\",\"R0039 fixture\",[\"evidence\"]],[\"ceiling-3\",8,\"Expired ceiling\",\"R0039 fixture\",[\"evidence\",\"work_graph\"]]]},\"identity\":{\"owner\":\"claim-run.sh\",\"value\":{\"audit_object\":\"R0039/#215 schema qualification\",\"candidate\":\"cccccccccccccccccccccccccccccccccccccccc\",\"claim_id\":\"claim-r0039\",\"controller_id\":\"r0039-fixture\",\"package\":\"fixture-package\",\"pull_request\":null,\"release\":null,\"run_root_identity\":\".IMPLEMENTAUDIT/runs/r0039-fixture\",\"tree\":\"dddddddddddddddddddddddddddddddddddddddd\"}},\"instructions\":{\"owner\":\"STATE.md\",\"value\":[[\"instruction-1\",\"user\",\"Preserve exact audit instructions\",\"R0039/#215\",0,2,[\"evidence\"],\"G0001\",null,[]],[\"instruction-2\",\"owner \u2014 caf\u00e9 / cafe\u0301\",\"Keep \\\\*literal\\\\* \\\\| pipe \\\\_ \\\\`tick\\\\` \\\\[x\\\\](y) # not a heading \\\"quoted\\\" back\\\\\\\\slash\",\"R0039/#215 \u0645\u0644\u0641 \ud835\udd18\",0,0,[\"evidence\",\"receipt\"],\"G0001\",\"2027-01-31T00:00:00Z\",[\"instruction-1\"]],[\"instruction-expired\",\"user\",\"Expired instruction\",\"R0039/#215\",0,4,[],\"G0001\",null,[]],[\"instruction-satisfied\",\"user\",\"Satisfied\\nacross\\tlines\",\"R0039\",1,1,[],\"G0001\",null,[]],[\"instruction-ambiguous\",\"relay\",\"Unclear applicability\",\"R0039\",2,5,[],\"G0001\",null,[]]]},\"non_verdicts\":{\"owner\":\"STATE.md\",\"value\":[[\"non-verdict-1\",5,\"Custody is not correctness proof\",\"R0039/#215 qualification fixture\",[\"evidence\"]],[\"non-verdict-2\",4,\"Unverified claim\",\"R0039 fixture\",[\"evidence\"]]]},\"original_reds\":{\"owner\":\"STATE.md\",\"value\":[[\"red-1\",5,\"Original root-only RED remains RED evidence\",\"R0039/#215 qualification fixture\",[\"evidence\"]],[\"red-2\",11,\"Unresolved RED caf\u00e9cafe\u0301\",\"R0039 fixture\",[\"evidence\"]]]},\"pending_boundaries\":{\"owner\":\"R0033/continuity\",\"value\":[{\"audit_state_required\":true,\"boundary_id\":\"boundary-1\",\"boundary_kind\":\"host-reported-compaction\",\"completed\":true,\"consumption\":{\"covered_boundary_ids\":[\"boundary-1\"],\"state\":\"ACCEPTED\",\"witness\":{\"boundary_ids\":[\"boundary-1\"],\"cutoff\":4,\"evidence_ref\":\"evidence\",\"observation_scope\":\"H0 bounded observation\",\"sha256\":\"bf83ceac1b4e331a301d517922ce24180ed1bd0e63747007d6934916f11587a3\"}},\"currentness\":{\"epoch\":null,\"state\":\"UNRESOLVED\"},\"historical_refusal\":{\"evidence_ref\":\"evidence\",\"original_prefix_cutoff\":4,\"state\":\"ORIGINAL_PREFIX_REQUIRED\"},\"observation\":{\"boundary_ids\":[\"boundary-1\",\"boundary-2\"],\"cutoff\":4,\"scope\":\"H0 bounded observation\"},\"original_evidence_locator\":\"fixtures/boundary-evidence.txt\",\"original_evidence_ref\":\"evidence\",\"owner\":\"R0033/continuity\",\"physical_source\":{\"byte_length\":3,\"file_identity\":\"fixtures/boundary-evidence.txt\",\"offset\":0,\"ordinal\":1,\"sha256\":\"2f05d4b689d270cafb02285f35f44866f7dc8a2d368a3f9d1124373eeab31fb1\",\"source_binding\":\"bf83ceac1b4e331a301d517922ce24180ed1bd0e63747007d6934916f11587a3\"},\"prior_occurrence_ids\":[],\"reservation\":{\"owner_ref\":\"R0033/reservation/boundary-1\",\"state\":\"RESERVED\"},\"result\":{\"original_response_sha256\":\"2f05d4b689d270cafb02285f35f44866f7dc8a2d368a3f9d1124373eeab31fb1\",\"returned_response_sha256\":\"15a596e3c98c407e043751ff3b21ff0358a1bdfdf3fe948b1523893a8e5de2e8\",\"state\":\"SUCCEEDED\"},\"retry\":{\"original_occurrence_id\":null,\"state\":\"NONE\",\"supported_evidence_ref\":null},\"selected_occurrence_id\":\"boundary-1\",\"uncovered_successors\":[\"boundary-2\"]},{\"audit_state_required\":true,\"boundary_id\":\"boundary-2\",\"boundary_kind\":\"host-reported-compaction\",\"completed\":true,\"consumption\":{\"covered_boundary_ids\":[],\"state\":\"PENDING\",\"witness\":null},\"currentness\":{\"epoch\":null,\"state\":\"UNRESOLVED\"},\"historical_refusal\":{\"evidence_ref\":\"evidence\",\"original_prefix_cutoff\":4,\"state\":\"ORIGINAL_PREFIX_REQUIRED\"},\"observation\":{\"boundary_ids\":[\"boundary-1\",\"boundary-2\"],\"cutoff\":4,\"scope\":\"H0 bounded observation\"},\"original_evidence_locator\":\"fixtures/boundary-evidence.txt\",\"original_evidence_ref\":\"evidence\",\"owner\":\"R0033/continuity\",\"physical_source\":{\"byte_length\":3,\"file_identity\":\"fixtures/boundary-evidence.txt\",\"offset\":4,\"ordinal\":2,\"sha256\":\"56c82365edb1088db0c0c18905e3b5f9392582a05bb8372be1b7a78926ad4a1f\",\"source_binding\":\"bf83ceac1b4e331a301d517922ce24180ed1bd0e63747007d6934916f11587a3\"},\"prior_occurrence_ids\":[\"boundary-1\"],\"reservation\":{\"owner_ref\":\"R0033/reservation/boundary-2\",\"state\":\"RESERVED\"},\"result\":{\"original_response_sha256\":null,\"returned_response_sha256\":null,\"state\":\"FAILED\"},\"retry\":{\"original_occurrence_id\":null,\"state\":\"NONE\",\"supported_evidence_ref\":null},\"selected_occurrence_id\":\"boundary-2\",\"uncovered_successors\":[]}]},\"rollback\":{\"owner\":\"STATE.md\",\"value\":{\"conditions\":[\"Reconcile native currentness before rollback\"],\"evidence_refs\":[\"evidence\"],\"status\":\"AVAILABLE\",\"target\":\"G0000\"}},\"runtime_artifacts\":{\"owner\":\"STATE.md\",\"value\":[\"receipt\",\"work_graph\",\"evidence\"]},\"steers\":{\"owner\":\"STATE.md\",\"value\":[[\"steer-1\",6,\"Preserve the user's exact instruction\",\"R0039/#215 qualification fixture\",[\"evidence\"]],[\"steer-2\",9,\"Superseded steer\",\"R0039 fixture\",[\"evidence\"]],[\"steer-3\",10,\"Revoked steer\",\"R0039 fixture\",[\"evidence\"]],[\"steer-4\",3,\"Deferred steer\",\"R0039 fixture\",[\"evidence\"]]]},\"terminal\":{\"owner\":\"STATE.md\",\"value\":{\"external_effects\":[[\"effect-1\",3,6,\"No public mutation\",[\"evidence\"]],[\"effect-2\",3,5,\"cancelled publication\",[\"evidence\"]],[\"effect-3\",3,4,\"Keep \\\\*literal\\\\* \\\\| pipe \\\\_ \\\\`tick\\\\` \\\\[x\\\\](y) # not a heading \\\"quoted\\\" back\\\\\\\\slash\",[\"evidence\"]]],\"handoffs\":[[\"handoff-1\",2,1,\"bounded handoff\",[\"evidence\"]],[\"handoff-2\",2,6,\"refused handoff\",[\"evidence\"]]],\"markers\":[[\"marker-1\",1,2,\"original terminal history remains visible\",[\"evidence\"]]],\"one_shots\":[[\"oneshot-1\",0,3,\"exact local fixture\",[\"evidence\"]],[\"oneshot-2\",0,0,\"planned cafe\u0301\",[]]]}}},\"protected_row_encoding\":\"columns-v1\",\"role\":\"STATE\",\"schema_version\":\"implementaudit.canonical-pair.v3\",\"transition\":null}\n```\n"
+    },
+    "compact_v2": {
+     "ROADMAP": "# IMPLEMENTAUDIT Roadmap\n\nCurrent epoch: G0001\nCanonical projection generation: G0001\n\n| Field | Value |\n|---|---|\n| Next action | Verify the exact candidate after archive custody |\n\n## Context epochs and instruction applicability\n\n| Epoch | Boundary provenance | Established at | Repo identity | Reconciled | Notes |\n|---|---|---|---|---|---|\n| G0001 | handoff-resume | not measured | `cccccccccccccccccccccccccccccccccccccccc` / `dddddddddddddddddddddddddddddddddddddddd` | yes | exact source facts |\n\n```json\n{\"archive_pointers\":[],\"artifact_refs\":[{\"artifact_id\":\"work_graph\",\"locator\":\"WORK_GRAPH.json\",\"object_format\":\"sha1\",\"owner\":\"WORK_GRAPH.json\",\"role\":\"WORK_GRAPH\"}],\"continuity\":{\"boundary\":\"handoff-resume\",\"continuity_epoch\":\"G0001\",\"expected_receipt_ref\":\"refs/implementaudit/continuity-receipts/r0039-fixture/G0001\",\"expected_receipt_schema\":\"implementaudit.continuity-receipt.v2\",\"invalidation_oid\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"predecessor_receipt_ref_oid\":null,\"projection_generation_id\":\"G0001\",\"reconciled\":true},\"history\":[{\"owner\":\"ROADMAP.md\",\"payload\":{\"current_applicability\":\"INVALIDATED_CURRENT_USE\",\"evidence_refs\":[\"evidence\"],\"historical_refusal\":\"TC11 original scope remains; current use refused\",\"original_scope\":\"Original admission prefix before later invalidation\",\"text\":\"Exact historical narrative. Current-use refusal never erases original scope.\"},\"record_id\":\"TC06-retained-history\",\"record_kind\":\"phase.completed\",\"status\":\"PRESERVED\"}],\"pair_id\":\"R0039-qualified-pair\",\"payload\":{\"compensations\":{\"owner\":\"ROADMAP.md\",\"value\":[{\"description\":\"Owner reconciliation remains pending\",\"evidence_refs\":[\"evidence\"],\"for_record\":\"oneshot-1\",\"record_id\":\"compensation-1\",\"status\":\"PENDING\"}]},\"deferrals\":{\"owner\":\"ROADMAP.md\",\"value\":[[\"deferral-1\",0,\"Retain revisit condition\",\"R0039/#215 qualification fixture\",[\"evidence\"],\"Exact native evidence arrives\"],[\"deferral-2\",1,\"Ready\",\"R0039 fixture\",[\"evidence\"],\"cafe\u0301 arrives\"],[\"deferral-3\",2,\"Done\",\"R0039 fixture\",[],\"never\"],[\"deferral-4\",3,\"Blocked\",\"R0039 fixture\",[\"evidence\"],\"caf\u00e9\"]]},\"dependencies\":{\"owner\":\"ROADMAP.md\",\"value\":[{\"evidence_refs\":[\"work_graph\"],\"record_id\":\"dependency-1\",\"source\":\"phase-2\",\"status\":\"OPEN\",\"target\":\"phase-1\"}]},\"frontier\":{\"owner\":\"WORK_GRAPH.json\",\"value\":{\"ACTIVE\":[\"phase-1\"],\"BLOCKED\":[\"phase-3\"],\"DONE\":[\"phase-0\"],\"READY\":[\"phase-2\"]}},\"obligations\":{\"owner\":\"ROADMAP.md\",\"value\":[[\"obligation-1\",1,\"Retain unresolved continuation obligation\",\"R0039/#215 qualification fixture\",[\"evidence\"]],[\"obligation-2\",0,\"Keep \\\\*literal\\\\* \\\\| pipe \\\\_ \\\\`tick\\\\` \\\\[x\\\\](y) # not a heading \\\"quoted\\\" back\\\\\\\\slash\",\"R0039 \ud835\udd18\",[\"evidence\"]]]},\"planning\":{\"owner\":\"ROADMAP.md\",\"value\":{\"action_selection\":{\"omitted\":[\"Public lifecycle operations\"],\"rationale\":\"Only the bounded source change is authorized\",\"selected\":[\"Pure deterministic projection\"]},\"baseline_ref\":\"fixture-baseline\",\"goal\":\"Preserve complete canonical protected state\",\"scope_boundaries\":[\"No native currentness authority\",\"Unsupported legacy bytes fail closed\"]}}},\"protected_row_encoding\":\"columns-v1\",\"role\":\"ROADMAP\",\"schema_version\":\"implementaudit.canonical-pair.v2\",\"transition\":null}\n```\n",
+     "STATE": "# IMPLEMENTAUDIT State\n\nCurrent epoch: G0001\nCanonical projection generation: G0001\n\n| Field | Value |\n|---|---|\n| Next action | Verify the exact candidate after archive custody |\n\n## Context epochs and instruction applicability\n\n| Epoch | Boundary provenance | Established at | Repo identity | Reconciled | Notes |\n|---|---|---|---|---|---|\n| G0001 | handoff-resume | not measured | `cccccccccccccccccccccccccccccccccccccccc` / `dddddddddddddddddddddddddddddddddddddddd` | yes | exact source facts |\n\n```json\n{\"archive_pointers\":[],\"artifact_refs\":[{\"artifact_id\":\"receipt\",\"locator\":\"refs/implementaudit/continuity-receipts/r0039-fixture/G0001\",\"object_format\":\"sha1\",\"owner\":\"claim-run.sh\",\"role\":\"CONTINUITY_RECEIPT\"},{\"artifact_id\":\"evidence\",\"locator\":\"fixtures/boundary-evidence.txt\",\"object_format\":\"sha1\",\"owner\":\"R0033/continuity\",\"role\":\"EVIDENCE\"}],\"continuity\":{\"boundary\":\"handoff-resume\",\"continuity_epoch\":\"G0001\",\"expected_receipt_ref\":\"refs/implementaudit/continuity-receipts/r0039-fixture/G0001\",\"expected_receipt_schema\":\"implementaudit.continuity-receipt.v2\",\"invalidation_oid\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"predecessor_receipt_ref_oid\":null,\"projection_generation_id\":\"G0001\",\"reconciled\":true},\"history\":[{\"owner\":\"STATE.md\",\"payload\":{\"current_applicability\":\"INVALIDATED_CURRENT_USE\",\"evidence_refs\":[\"evidence\"],\"historical_refusal\":\"TC11 original scope remains; current use refused\",\"original_scope\":\"Original admission prefix before later invalidation\",\"text\":\"Exact historical narrative. Current-use refusal never erases original scope.\"},\"record_id\":\"TC11-admission-history\",\"record_kind\":\"instruction.satisfied\",\"status\":\"PRESERVED\"}],\"pair_id\":\"R0039-qualified-pair\",\"payload\":{\"andons\":{\"owner\":\"STATE.md\",\"value\":[[\"andon-1\",0,\"Unresolved cause remains explicit\",\"R0039/#215 qualification fixture\",[\"evidence\"]],[\"andon-2\",1,\"Blocked andon\",\"R0039 fixture\",[\"evidence\"]],[\"andon-3\",2,\"Closed andon\",\"R0039 fixture\",[]]]},\"authorisations\":{\"owner\":\"STATE.md\",\"value\":[[\"authorisation-1\",\"user\",\"Preserve exact audit instructions\",\"R0039/#215\",0,0,[\"evidence\"],\"G0001\",null,[]],[\"authorisation-2\",\"owner\",\"Revoked grant\",\"R0039\",1,3,[\"work_graph\"],\"G0001\",\"2026-12-31\",[\"authorisation-1\"]]]},\"continuation\":{\"owner\":\"STATE.md\",\"value\":{\"last_check\":\"Recorded fixture baseline\",\"next_action\":\"Verify the exact candidate after archive custody\",\"phase\":\"F2\",\"route\":\"ordinary\",\"status\":\"BLOCKED\"}},\"evidence_ceilings\":{\"owner\":\"STATE.md\",\"value\":[[\"ceiling-1\",6,\"Fixture schema qualification only\",\"R0039/#215 qualification fixture\",[\"evidence\"]],[\"ceiling-2\",7,\"Satisfied ceiling\",\"R0039 fixture\",[\"evidence\"]],[\"ceiling-3\",8,\"Expired ceiling\",\"R0039 fixture\",[\"evidence\",\"work_graph\"]]]},\"identity\":{\"owner\":\"claim-run.sh\",\"value\":{\"audit_object\":\"R0039/#215 schema qualification\",\"candidate\":\"cccccccccccccccccccccccccccccccccccccccc\",\"claim_id\":\"claim-r0039\",\"controller_id\":\"r0039-fixture\",\"package\":\"fixture-package\",\"pull_request\":null,\"release\":null,\"run_root_identity\":\".IMPLEMENTAUDIT/runs/r0039-fixture\",\"tree\":\"dddddddddddddddddddddddddddddddddddddddd\"}},\"instructions\":{\"owner\":\"STATE.md\",\"value\":[[\"instruction-1\",\"user\",\"Preserve exact audit instructions\",\"R0039/#215\",0,2,[\"evidence\"],\"G0001\",null,[]],[\"instruction-2\",\"owner \u2014 caf\u00e9 / cafe\u0301\",\"Keep \\\\*literal\\\\* \\\\| pipe \\\\_ \\\\`tick\\\\` \\\\[x\\\\](y) # not a heading \\\"quoted\\\" back\\\\\\\\slash\",\"R0039/#215 \u0645\u0644\u0641 \ud835\udd18\",0,0,[\"evidence\",\"receipt\"],\"G0001\",\"2027-01-31T00:00:00Z\",[\"instruction-1\"]],[\"instruction-expired\",\"user\",\"Expired instruction\",\"R0039/#215\",0,4,[],\"G0001\",null,[]],[\"instruction-satisfied\",\"user\",\"Satisfied\\nacross\\tlines\",\"R0039\",1,1,[],\"G0001\",null,[]],[\"instruction-ambiguous\",\"relay\",\"Unclear applicability\",\"R0039\",2,5,[],\"G0001\",null,[]]]},\"non_verdicts\":{\"owner\":\"STATE.md\",\"value\":[[\"non-verdict-1\",5,\"Custody is not correctness proof\",\"R0039/#215 qualification fixture\",[\"evidence\"]],[\"non-verdict-2\",4,\"Unverified claim\",\"R0039 fixture\",[\"evidence\"]]]},\"original_reds\":{\"owner\":\"STATE.md\",\"value\":[[\"red-1\",5,\"Original root-only RED remains RED evidence\",\"R0039/#215 qualification fixture\",[\"evidence\"]],[\"red-2\",11,\"Unresolved RED caf\u00e9cafe\u0301\",\"R0039 fixture\",[\"evidence\"]]]},\"pending_boundaries\":{\"owner\":\"R0033/continuity\",\"value\":[{\"audit_state_required\":true,\"boundary_id\":\"boundary-1\",\"boundary_kind\":\"host-reported-compaction\",\"completed\":true,\"consumption\":{\"covered_boundary_ids\":[\"boundary-1\"],\"state\":\"ACCEPTED\",\"witness\":{\"boundary_ids\":[\"boundary-1\"],\"cutoff\":4,\"evidence_ref\":\"evidence\",\"observation_scope\":\"H0 bounded observation\",\"sha256\":\"bf83ceac1b4e331a301d517922ce24180ed1bd0e63747007d6934916f11587a3\"}},\"currentness\":{\"epoch\":null,\"state\":\"UNRESOLVED\"},\"historical_refusal\":{\"evidence_ref\":\"evidence\",\"original_prefix_cutoff\":4,\"state\":\"ORIGINAL_PREFIX_REQUIRED\"},\"observation\":{\"boundary_ids\":[\"boundary-1\",\"boundary-2\"],\"cutoff\":4,\"scope\":\"H0 bounded observation\"},\"original_evidence_locator\":\"fixtures/boundary-evidence.txt\",\"original_evidence_ref\":\"evidence\",\"owner\":\"R0033/continuity\",\"physical_source\":{\"byte_length\":3,\"file_identity\":\"fixtures/boundary-evidence.txt\",\"offset\":0,\"ordinal\":1,\"sha256\":\"2f05d4b689d270cafb02285f35f44866f7dc8a2d368a3f9d1124373eeab31fb1\",\"source_binding\":\"bf83ceac1b4e331a301d517922ce24180ed1bd0e63747007d6934916f11587a3\"},\"prior_occurrence_ids\":[],\"reservation\":{\"owner_ref\":\"R0033/reservation/boundary-1\",\"state\":\"RESERVED\"},\"result\":{\"original_response_sha256\":\"2f05d4b689d270cafb02285f35f44866f7dc8a2d368a3f9d1124373eeab31fb1\",\"returned_response_sha256\":\"15a596e3c98c407e043751ff3b21ff0358a1bdfdf3fe948b1523893a8e5de2e8\",\"state\":\"SUCCEEDED\"},\"retry\":{\"original_occurrence_id\":null,\"state\":\"NONE\",\"supported_evidence_ref\":null},\"selected_occurrence_id\":\"boundary-1\",\"uncovered_successors\":[\"boundary-2\"]},{\"audit_state_required\":true,\"boundary_id\":\"boundary-2\",\"boundary_kind\":\"host-reported-compaction\",\"completed\":true,\"consumption\":{\"covered_boundary_ids\":[],\"state\":\"PENDING\",\"witness\":null},\"currentness\":{\"epoch\":null,\"state\":\"UNRESOLVED\"},\"historical_refusal\":{\"evidence_ref\":\"evidence\",\"original_prefix_cutoff\":4,\"state\":\"ORIGINAL_PREFIX_REQUIRED\"},\"observation\":{\"boundary_ids\":[\"boundary-1\",\"boundary-2\"],\"cutoff\":4,\"scope\":\"H0 bounded observation\"},\"original_evidence_locator\":\"fixtures/boundary-evidence.txt\",\"original_evidence_ref\":\"evidence\",\"owner\":\"R0033/continuity\",\"physical_source\":{\"byte_length\":3,\"file_identity\":\"fixtures/boundary-evidence.txt\",\"offset\":4,\"ordinal\":2,\"sha256\":\"56c82365edb1088db0c0c18905e3b5f9392582a05bb8372be1b7a78926ad4a1f\",\"source_binding\":\"bf83ceac1b4e331a301d517922ce24180ed1bd0e63747007d6934916f11587a3\"},\"prior_occurrence_ids\":[\"boundary-1\"],\"reservation\":{\"owner_ref\":\"R0033/reservation/boundary-2\",\"state\":\"RESERVED\"},\"result\":{\"original_response_sha256\":null,\"returned_response_sha256\":null,\"state\":\"FAILED\"},\"retry\":{\"original_occurrence_id\":null,\"state\":\"NONE\",\"supported_evidence_ref\":null},\"selected_occurrence_id\":\"boundary-2\",\"uncovered_successors\":[]}]},\"rollback\":{\"owner\":\"STATE.md\",\"value\":{\"conditions\":[\"Reconcile native currentness before rollback\"],\"evidence_refs\":[\"evidence\"],\"status\":\"AVAILABLE\",\"target\":\"G0000\"}},\"runtime_artifacts\":{\"owner\":\"STATE.md\",\"value\":[\"receipt\",\"work_graph\",\"evidence\"]},\"steers\":{\"owner\":\"STATE.md\",\"value\":[[\"steer-1\",6,\"Preserve the user's exact instruction\",\"R0039/#215 qualification fixture\",[\"evidence\"]],[\"steer-2\",9,\"Superseded steer\",\"R0039 fixture\",[\"evidence\"]],[\"steer-3\",10,\"Revoked steer\",\"R0039 fixture\",[\"evidence\"]],[\"steer-4\",3,\"Deferred steer\",\"R0039 fixture\",[\"evidence\"]]]},\"terminal\":{\"owner\":\"STATE.md\",\"value\":{\"external_effects\":[[\"effect-1\",3,6,\"No public mutation\",[\"evidence\"]],[\"effect-2\",3,5,\"cancelled publication\",[\"evidence\"]],[\"effect-3\",3,4,\"Keep \\\\*literal\\\\* \\\\| pipe \\\\_ \\\\`tick\\\\` \\\\[x\\\\](y) # not a heading \\\"quoted\\\" back\\\\\\\\slash\",[\"evidence\"]]],\"handoffs\":[[\"handoff-1\",2,1,\"bounded handoff\",[\"evidence\"]],[\"handoff-2\",2,6,\"refused handoff\",[\"evidence\"]]],\"markers\":[[\"marker-1\",1,2,\"original terminal history remains visible\",[\"evidence\"]]],\"one_shots\":[[\"oneshot-1\",0,3,\"exact local fixture\",[\"evidence\"]],[\"oneshot-2\",0,0,\"planned cafe\u0301\",[]]]}}},\"protected_row_encoding\":\"columns-v1\",\"role\":\"STATE\",\"schema_version\":\"implementaudit.canonical-pair.v2\",\"transition\":null}\n```\n"
+    },
+    "keyed_v2": {
+     "ROADMAP": "# IMPLEMENTAUDIT Roadmap\n\nCurrent epoch: G0001\nCanonical projection generation: G0001\n\n| Field | Value |\n|---|---|\n| Next action | Verify the exact candidate after archive custody |\n\n## Context epochs and instruction applicability\n\n| Epoch | Boundary provenance | Established at | Repo identity | Reconciled | Notes |\n|---|---|---|---|---|---|\n| G0001 | handoff-resume | not measured | `cccccccccccccccccccccccccccccccccccccccc` / `dddddddddddddddddddddddddddddddddddddddd` | yes | exact source facts |\n\n```json\n{\"archive_pointers\":[],\"artifact_refs\":[{\"artifact_id\":\"work_graph\",\"locator\":\"WORK_GRAPH.json\",\"object_format\":\"sha1\",\"owner\":\"WORK_GRAPH.json\",\"role\":\"WORK_GRAPH\"}],\"continuity\":{\"boundary\":\"handoff-resume\",\"continuity_epoch\":\"G0001\",\"expected_receipt_ref\":\"refs/implementaudit/continuity-receipts/r0039-fixture/G0001\",\"expected_receipt_schema\":\"implementaudit.continuity-receipt.v2\",\"invalidation_oid\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"predecessor_receipt_ref_oid\":null,\"projection_generation_id\":\"G0001\",\"reconciled\":true},\"history\":[{\"owner\":\"ROADMAP.md\",\"payload\":{\"current_applicability\":\"INVALIDATED_CURRENT_USE\",\"evidence_refs\":[\"evidence\"],\"historical_refusal\":\"TC11 original scope remains; current use refused\",\"original_scope\":\"Original admission prefix before later invalidation\",\"text\":\"Exact historical narrative. Current-use refusal never erases original scope.\"},\"record_id\":\"TC06-retained-history\",\"record_kind\":\"phase.completed\",\"status\":\"PRESERVED\"}],\"pair_id\":\"R0039-qualified-pair\",\"payload\":{\"compensations\":{\"owner\":\"ROADMAP.md\",\"value\":[{\"description\":\"Owner reconciliation remains pending\",\"evidence_refs\":[\"evidence\"],\"for_record\":\"oneshot-1\",\"record_id\":\"compensation-1\",\"status\":\"PENDING\"}]},\"deferrals\":{\"owner\":\"ROADMAP.md\",\"value\":[{\"description\":\"Retain revisit condition\",\"evidence_refs\":[\"evidence\"],\"record_id\":\"deferral-1\",\"revisit_trigger\":\"Exact native evidence arrives\",\"scope\":\"R0039/#215 qualification fixture\",\"status\":\"DEFERRED\"},{\"description\":\"Ready\",\"evidence_refs\":[\"evidence\"],\"record_id\":\"deferral-2\",\"revisit_trigger\":\"cafe\u0301 arrives\",\"scope\":\"R0039 fixture\",\"status\":\"READY\"},{\"description\":\"Done\",\"evidence_refs\":[],\"record_id\":\"deferral-3\",\"revisit_trigger\":\"never\",\"scope\":\"R0039 fixture\",\"status\":\"DONE\"},{\"description\":\"Blocked\",\"evidence_refs\":[\"evidence\"],\"record_id\":\"deferral-4\",\"revisit_trigger\":\"caf\u00e9\",\"scope\":\"R0039 fixture\",\"status\":\"BLOCKED\"}]},\"dependencies\":{\"owner\":\"ROADMAP.md\",\"value\":[{\"evidence_refs\":[\"work_graph\"],\"record_id\":\"dependency-1\",\"source\":\"phase-2\",\"status\":\"OPEN\",\"target\":\"phase-1\"}]},\"frontier\":{\"owner\":\"WORK_GRAPH.json\",\"value\":{\"ACTIVE\":[\"phase-1\"],\"BLOCKED\":[\"phase-3\"],\"DONE\":[\"phase-0\"],\"READY\":[\"phase-2\"]}},\"obligations\":{\"owner\":\"ROADMAP.md\",\"value\":[{\"description\":\"Retain unresolved continuation obligation\",\"evidence_refs\":[\"evidence\"],\"record_id\":\"obligation-1\",\"scope\":\"R0039/#215 qualification fixture\",\"status\":\"BLOCKED\"},{\"description\":\"Keep \\\\*literal\\\\* \\\\| pipe \\\\_ \\\\`tick\\\\` \\\\[x\\\\](y) # not a heading \\\"quoted\\\" back\\\\\\\\slash\",\"evidence_refs\":[\"evidence\"],\"record_id\":\"obligation-2\",\"scope\":\"R0039 \ud835\udd18\",\"status\":\"OPEN\"}]},\"planning\":{\"owner\":\"ROADMAP.md\",\"value\":{\"action_selection\":{\"omitted\":[\"Public lifecycle operations\"],\"rationale\":\"Only the bounded source change is authorized\",\"selected\":[\"Pure deterministic projection\"]},\"baseline_ref\":\"fixture-baseline\",\"goal\":\"Preserve complete canonical protected state\",\"scope_boundaries\":[\"No native currentness authority\",\"Unsupported legacy bytes fail closed\"]}}},\"role\":\"ROADMAP\",\"schema_version\":\"implementaudit.canonical-pair.v2\",\"transition\":null}\n```\n",
+     "STATE": "# IMPLEMENTAUDIT State\n\nCurrent epoch: G0001\nCanonical projection generation: G0001\n\n| Field | Value |\n|---|---|\n| Next action | Verify the exact candidate after archive custody |\n\n## Context epochs and instruction applicability\n\n| Epoch | Boundary provenance | Established at | Repo identity | Reconciled | Notes |\n|---|---|---|---|---|---|\n| G0001 | handoff-resume | not measured | `cccccccccccccccccccccccccccccccccccccccc` / `dddddddddddddddddddddddddddddddddddddddd` | yes | exact source facts |\n\n```json\n{\"archive_pointers\":[],\"artifact_refs\":[{\"artifact_id\":\"receipt\",\"locator\":\"refs/implementaudit/continuity-receipts/r0039-fixture/G0001\",\"object_format\":\"sha1\",\"owner\":\"claim-run.sh\",\"role\":\"CONTINUITY_RECEIPT\"},{\"artifact_id\":\"evidence\",\"locator\":\"fixtures/boundary-evidence.txt\",\"object_format\":\"sha1\",\"owner\":\"R0033/continuity\",\"role\":\"EVIDENCE\"}],\"continuity\":{\"boundary\":\"handoff-resume\",\"continuity_epoch\":\"G0001\",\"expected_receipt_ref\":\"refs/implementaudit/continuity-receipts/r0039-fixture/G0001\",\"expected_receipt_schema\":\"implementaudit.continuity-receipt.v2\",\"invalidation_oid\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"predecessor_receipt_ref_oid\":null,\"projection_generation_id\":\"G0001\",\"reconciled\":true},\"history\":[{\"owner\":\"STATE.md\",\"payload\":{\"current_applicability\":\"INVALIDATED_CURRENT_USE\",\"evidence_refs\":[\"evidence\"],\"historical_refusal\":\"TC11 original scope remains; current use refused\",\"original_scope\":\"Original admission prefix before later invalidation\",\"text\":\"Exact historical narrative. Current-use refusal never erases original scope.\"},\"record_id\":\"TC11-admission-history\",\"record_kind\":\"instruction.satisfied\",\"status\":\"PRESERVED\"}],\"pair_id\":\"R0039-qualified-pair\",\"payload\":{\"andons\":{\"owner\":\"STATE.md\",\"value\":[{\"description\":\"Unresolved cause remains explicit\",\"evidence_refs\":[\"evidence\"],\"record_id\":\"andon-1\",\"scope\":\"R0039/#215 qualification fixture\",\"status\":\"OPEN\"},{\"description\":\"Blocked andon\",\"evidence_refs\":[\"evidence\"],\"record_id\":\"andon-2\",\"scope\":\"R0039 fixture\",\"status\":\"BLOCKED\"},{\"description\":\"Closed andon\",\"evidence_refs\":[],\"record_id\":\"andon-3\",\"scope\":\"R0039 fixture\",\"status\":\"DONE\"}]},\"authorisations\":{\"owner\":\"STATE.md\",\"value\":[{\"applicability\":\"APPLIES\",\"evidence_refs\":[\"evidence\"],\"expires_at\":null,\"issued_epoch\":\"G0001\",\"issuer\":\"user\",\"record_id\":\"authorisation-1\",\"scope\":\"R0039/#215\",\"status\":\"ACTIVE\",\"subject\":\"Preserve exact audit instructions\",\"supersedes\":[]},{\"applicability\":\"DOES_NOT_APPLY\",\"evidence_refs\":[\"work_graph\"],\"expires_at\":\"2026-12-31\",\"issued_epoch\":\"G0001\",\"issuer\":\"owner\",\"record_id\":\"authorisation-2\",\"scope\":\"R0039\",\"status\":\"REVOKED\",\"subject\":\"Revoked grant\",\"supersedes\":[\"authorisation-1\"]}]},\"continuation\":{\"owner\":\"STATE.md\",\"value\":{\"last_check\":\"Recorded fixture baseline\",\"next_action\":\"Verify the exact candidate after archive custody\",\"phase\":\"F2\",\"route\":\"ordinary\",\"status\":\"BLOCKED\"}},\"evidence_ceilings\":{\"owner\":\"STATE.md\",\"value\":[{\"description\":\"Fixture schema qualification only\",\"evidence_refs\":[\"evidence\"],\"record_id\":\"ceiling-1\",\"scope\":\"R0039/#215 qualification fixture\",\"status\":\"ACTIVE\"},{\"description\":\"Satisfied ceiling\",\"evidence_refs\":[\"evidence\"],\"record_id\":\"ceiling-2\",\"scope\":\"R0039 fixture\",\"status\":\"SATISFIED\"},{\"description\":\"Expired ceiling\",\"evidence_refs\":[\"evidence\",\"work_graph\"],\"record_id\":\"ceiling-3\",\"scope\":\"R0039 fixture\",\"status\":\"EXPIRED\"}]},\"identity\":{\"owner\":\"claim-run.sh\",\"value\":{\"audit_object\":\"R0039/#215 schema qualification\",\"candidate\":\"cccccccccccccccccccccccccccccccccccccccc\",\"claim_id\":\"claim-r0039\",\"controller_id\":\"r0039-fixture\",\"package\":\"fixture-package\",\"pull_request\":null,\"release\":null,\"run_root_identity\":\".IMPLEMENTAUDIT/runs/r0039-fixture\",\"tree\":\"dddddddddddddddddddddddddddddddddddddddd\"}},\"instructions\":{\"owner\":\"STATE.md\",\"value\":[{\"applicability\":\"APPLIES\",\"evidence_refs\":[\"evidence\"],\"expires_at\":null,\"issued_epoch\":\"G0001\",\"issuer\":\"user\",\"record_id\":\"instruction-1\",\"scope\":\"R0039/#215\",\"status\":\"SUPERSEDED\",\"subject\":\"Preserve exact audit instructions\",\"supersedes\":[]},{\"applicability\":\"APPLIES\",\"evidence_refs\":[\"evidence\",\"receipt\"],\"expires_at\":\"2027-01-31T00:00:00Z\",\"issued_epoch\":\"G0001\",\"issuer\":\"owner \u2014 caf\u00e9 / cafe\u0301\",\"record_id\":\"instruction-2\",\"scope\":\"R0039/#215 \u0645\u0644\u0641 \ud835\udd18\",\"status\":\"ACTIVE\",\"subject\":\"Keep \\\\*literal\\\\* \\\\| pipe \\\\_ \\\\`tick\\\\` \\\\[x\\\\](y) # not a heading \\\"quoted\\\" back\\\\\\\\slash\",\"supersedes\":[\"instruction-1\"]},{\"applicability\":\"APPLIES\",\"evidence_refs\":[],\"expires_at\":null,\"issued_epoch\":\"G0001\",\"issuer\":\"user\",\"record_id\":\"instruction-expired\",\"scope\":\"R0039/#215\",\"status\":\"EXPIRED\",\"subject\":\"Expired instruction\",\"supersedes\":[]},{\"applicability\":\"DOES_NOT_APPLY\",\"evidence_refs\":[],\"expires_at\":null,\"issued_epoch\":\"G0001\",\"issuer\":\"user\",\"record_id\":\"instruction-satisfied\",\"scope\":\"R0039\",\"status\":\"SATISFIED\",\"subject\":\"Satisfied\\nacross\\tlines\",\"supersedes\":[]},{\"applicability\":\"UNRESOLVED\",\"evidence_refs\":[],\"expires_at\":null,\"issued_epoch\":\"G0001\",\"issuer\":\"relay\",\"record_id\":\"instruction-ambiguous\",\"scope\":\"R0039\",\"status\":\"AMBIGUOUS\",\"subject\":\"Unclear applicability\",\"supersedes\":[]}]},\"non_verdicts\":{\"owner\":\"STATE.md\",\"value\":[{\"description\":\"Custody is not correctness proof\",\"evidence_refs\":[\"evidence\"],\"record_id\":\"non-verdict-1\",\"scope\":\"R0039/#215 qualification fixture\",\"status\":\"PRESERVED\"},{\"description\":\"Unverified claim\",\"evidence_refs\":[\"evidence\"],\"record_id\":\"non-verdict-2\",\"scope\":\"R0039 fixture\",\"status\":\"UNVERIFIED\"}]},\"original_reds\":{\"owner\":\"STATE.md\",\"value\":[{\"description\":\"Original root-only RED remains RED evidence\",\"evidence_refs\":[\"evidence\"],\"record_id\":\"red-1\",\"scope\":\"R0039/#215 qualification fixture\",\"status\":\"PRESERVED\"},{\"description\":\"Unresolved RED caf\u00e9cafe\u0301\",\"evidence_refs\":[\"evidence\"],\"record_id\":\"red-2\",\"scope\":\"R0039 fixture\",\"status\":\"UNRESOLVED\"}]},\"pending_boundaries\":{\"owner\":\"R0033/continuity\",\"value\":[{\"audit_state_required\":true,\"boundary_id\":\"boundary-1\",\"boundary_kind\":\"host-reported-compaction\",\"completed\":true,\"consumption\":{\"covered_boundary_ids\":[\"boundary-1\"],\"state\":\"ACCEPTED\",\"witness\":{\"boundary_ids\":[\"boundary-1\"],\"cutoff\":4,\"evidence_ref\":\"evidence\",\"observation_scope\":\"H0 bounded observation\",\"sha256\":\"bf83ceac1b4e331a301d517922ce24180ed1bd0e63747007d6934916f11587a3\"}},\"currentness\":{\"epoch\":null,\"state\":\"UNRESOLVED\"},\"historical_refusal\":{\"evidence_ref\":\"evidence\",\"original_prefix_cutoff\":4,\"state\":\"ORIGINAL_PREFIX_REQUIRED\"},\"observation\":{\"boundary_ids\":[\"boundary-1\",\"boundary-2\"],\"cutoff\":4,\"scope\":\"H0 bounded observation\"},\"original_evidence_locator\":\"fixtures/boundary-evidence.txt\",\"original_evidence_ref\":\"evidence\",\"owner\":\"R0033/continuity\",\"physical_source\":{\"byte_length\":3,\"file_identity\":\"fixtures/boundary-evidence.txt\",\"offset\":0,\"ordinal\":1,\"sha256\":\"2f05d4b689d270cafb02285f35f44866f7dc8a2d368a3f9d1124373eeab31fb1\",\"source_binding\":\"bf83ceac1b4e331a301d517922ce24180ed1bd0e63747007d6934916f11587a3\"},\"prior_occurrence_ids\":[],\"reservation\":{\"owner_ref\":\"R0033/reservation/boundary-1\",\"state\":\"RESERVED\"},\"result\":{\"original_response_sha256\":\"2f05d4b689d270cafb02285f35f44866f7dc8a2d368a3f9d1124373eeab31fb1\",\"returned_response_sha256\":\"15a596e3c98c407e043751ff3b21ff0358a1bdfdf3fe948b1523893a8e5de2e8\",\"state\":\"SUCCEEDED\"},\"retry\":{\"original_occurrence_id\":null,\"state\":\"NONE\",\"supported_evidence_ref\":null},\"selected_occurrence_id\":\"boundary-1\",\"uncovered_successors\":[\"boundary-2\"]},{\"audit_state_required\":true,\"boundary_id\":\"boundary-2\",\"boundary_kind\":\"host-reported-compaction\",\"completed\":true,\"consumption\":{\"covered_boundary_ids\":[],\"state\":\"PENDING\",\"witness\":null},\"currentness\":{\"epoch\":null,\"state\":\"UNRESOLVED\"},\"historical_refusal\":{\"evidence_ref\":\"evidence\",\"original_prefix_cutoff\":4,\"state\":\"ORIGINAL_PREFIX_REQUIRED\"},\"observation\":{\"boundary_ids\":[\"boundary-1\",\"boundary-2\"],\"cutoff\":4,\"scope\":\"H0 bounded observation\"},\"original_evidence_locator\":\"fixtures/boundary-evidence.txt\",\"original_evidence_ref\":\"evidence\",\"owner\":\"R0033/continuity\",\"physical_source\":{\"byte_length\":3,\"file_identity\":\"fixtures/boundary-evidence.txt\",\"offset\":4,\"ordinal\":2,\"sha256\":\"56c82365edb1088db0c0c18905e3b5f9392582a05bb8372be1b7a78926ad4a1f\",\"source_binding\":\"bf83ceac1b4e331a301d517922ce24180ed1bd0e63747007d6934916f11587a3\"},\"prior_occurrence_ids\":[\"boundary-1\"],\"reservation\":{\"owner_ref\":\"R0033/reservation/boundary-2\",\"state\":\"RESERVED\"},\"result\":{\"original_response_sha256\":null,\"returned_response_sha256\":null,\"state\":\"FAILED\"},\"retry\":{\"original_occurrence_id\":null,\"state\":\"NONE\",\"supported_evidence_ref\":null},\"selected_occurrence_id\":\"boundary-2\",\"uncovered_successors\":[]}]},\"rollback\":{\"owner\":\"STATE.md\",\"value\":{\"conditions\":[\"Reconcile native currentness before rollback\"],\"evidence_refs\":[\"evidence\"],\"status\":\"AVAILABLE\",\"target\":\"G0000\"}},\"runtime_artifacts\":{\"owner\":\"STATE.md\",\"value\":[\"receipt\",\"work_graph\",\"evidence\"]},\"steers\":{\"owner\":\"STATE.md\",\"value\":[{\"description\":\"Preserve the user's exact instruction\",\"evidence_refs\":[\"evidence\"],\"record_id\":\"steer-1\",\"scope\":\"R0039/#215 qualification fixture\",\"status\":\"ACTIVE\"},{\"description\":\"Superseded steer\",\"evidence_refs\":[\"evidence\"],\"record_id\":\"steer-2\",\"scope\":\"R0039 fixture\",\"status\":\"SUPERSEDED\"},{\"description\":\"Revoked steer\",\"evidence_refs\":[\"evidence\"],\"record_id\":\"steer-3\",\"scope\":\"R0039 fixture\",\"status\":\"REVOKED\"},{\"description\":\"Deferred steer\",\"evidence_refs\":[\"evidence\"],\"record_id\":\"steer-4\",\"scope\":\"R0039 fixture\",\"status\":\"DEFERRED\"}]},\"terminal\":{\"owner\":\"STATE.md\",\"value\":{\"external_effects\":[{\"evidence_refs\":[\"evidence\"],\"kind\":\"EXTERNAL_EFFECT\",\"record_id\":\"effect-1\",\"scope\":\"No public mutation\",\"status\":\"NOT_GRANTED\"},{\"evidence_refs\":[\"evidence\"],\"kind\":\"EXTERNAL_EFFECT\",\"record_id\":\"effect-2\",\"scope\":\"cancelled publication\",\"status\":\"CANCELLED\"},{\"evidence_refs\":[\"evidence\"],\"kind\":\"EXTERNAL_EFFECT\",\"record_id\":\"effect-3\",\"scope\":\"Keep \\\\*literal\\\\* \\\\| pipe \\\\_ \\\\`tick\\\\` \\\\[x\\\\](y) # not a heading \\\"quoted\\\" back\\\\\\\\slash\",\"status\":\"BLOCKED\"}],\"handoffs\":[{\"evidence_refs\":[\"evidence\"],\"kind\":\"HANDOFF\",\"record_id\":\"handoff-1\",\"scope\":\"bounded handoff\",\"status\":\"PENDING\"},{\"evidence_refs\":[\"evidence\"],\"kind\":\"HANDOFF\",\"record_id\":\"handoff-2\",\"scope\":\"refused handoff\",\"status\":\"NOT_GRANTED\"}],\"markers\":[{\"evidence_refs\":[\"evidence\"],\"kind\":\"MARKER\",\"record_id\":\"marker-1\",\"scope\":\"original terminal history remains visible\",\"status\":\"ISSUED\"}],\"one_shots\":[{\"evidence_refs\":[\"evidence\"],\"kind\":\"ONE_SHOT\",\"record_id\":\"oneshot-1\",\"scope\":\"exact local fixture\",\"status\":\"CONSUMED\"},{\"evidence_refs\":[],\"kind\":\"ONE_SHOT\",\"record_id\":\"oneshot-2\",\"scope\":\"planned cafe\u0301\",\"status\":\"PLANNED\"}]}}},\"role\":\"STATE\",\"schema_version\":\"implementaudit.canonical-pair.v2\",\"transition\":null}\n```\n"
+    }
+   },
+   "keyed_bodies": {
+    "ROADMAP": {
+     "archive_pointers": [],
+     "artifact_refs": [
+      {
+       "artifact_id": "work_graph",
+       "locator": "WORK_GRAPH.json",
+       "object_format": "sha1",
+       "owner": "WORK_GRAPH.json",
+       "role": "WORK_GRAPH"
+      }
+     ],
+     "continuity": {
+      "boundary": "handoff-resume",
+      "continuity_epoch": "G0001",
+      "expected_receipt_ref": "refs/implementaudit/continuity-receipts/r0039-fixture/G0001",
+      "expected_receipt_schema": "implementaudit.continuity-receipt.v2",
+      "invalidation_oid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "predecessor_receipt_ref_oid": null,
+      "projection_generation_id": "G0001",
+      "reconciled": true
+     },
+     "history": [
+      {
+       "owner": "ROADMAP.md",
+       "payload": {
+        "current_applicability": "INVALIDATED_CURRENT_USE",
+        "evidence_refs": [
+         "evidence"
+        ],
+        "historical_refusal": "TC11 original scope remains; current use refused",
+        "original_scope": "Original admission prefix before later invalidation",
+        "text": "Exact historical narrative. Current-use refusal never erases original scope."
+       },
+       "record_id": "TC06-retained-history",
+       "record_kind": "phase.completed",
+       "status": "PRESERVED"
+      }
+     ],
+     "pair_id": "R0039-qualified-pair",
+     "payload": {
+      "compensations": {
+       "owner": "ROADMAP.md",
+       "value": [
+        {
+         "description": "Owner reconciliation remains pending",
+         "evidence_refs": [
+          "evidence"
+         ],
+         "for_record": "oneshot-1",
+         "record_id": "compensation-1",
+         "status": "PENDING"
+        }
+       ]
+      },
+      "deferrals": {
+       "owner": "ROADMAP.md",
+       "value": [
+        {
+         "description": "Retain revisit condition",
+         "evidence_refs": [
+          "evidence"
+         ],
+         "record_id": "deferral-1",
+         "revisit_trigger": "Exact native evidence arrives",
+         "scope": "R0039/#215 qualification fixture",
+         "status": "DEFERRED"
+        },
+        {
+         "description": "Ready",
+         "evidence_refs": [
+          "evidence"
+         ],
+         "record_id": "deferral-2",
+         "revisit_trigger": "cafe\u0301 arrives",
+         "scope": "R0039 fixture",
+         "status": "READY"
+        },
+        {
+         "description": "Done",
+         "evidence_refs": [],
+         "record_id": "deferral-3",
+         "revisit_trigger": "never",
+         "scope": "R0039 fixture",
+         "status": "DONE"
+        },
+        {
+         "description": "Blocked",
+         "evidence_refs": [
+          "evidence"
+         ],
+         "record_id": "deferral-4",
+         "revisit_trigger": "caf\u00e9",
+         "scope": "R0039 fixture",
+         "status": "BLOCKED"
+        }
+       ]
+      },
+      "dependencies": {
+       "owner": "ROADMAP.md",
+       "value": [
+        {
+         "evidence_refs": [
+          "work_graph"
+         ],
+         "record_id": "dependency-1",
+         "source": "phase-2",
+         "status": "OPEN",
+         "target": "phase-1"
+        }
+       ]
+      },
+      "frontier": {
+       "owner": "WORK_GRAPH.json",
+       "value": {
+        "ACTIVE": [
+         "phase-1"
+        ],
+        "BLOCKED": [
+         "phase-3"
+        ],
+        "DONE": [
+         "phase-0"
+        ],
+        "READY": [
+         "phase-2"
+        ]
+       }
+      },
+      "obligations": {
+       "owner": "ROADMAP.md",
+       "value": [
+        {
+         "description": "Retain unresolved continuation obligation",
+         "evidence_refs": [
+          "evidence"
+         ],
+         "record_id": "obligation-1",
+         "scope": "R0039/#215 qualification fixture",
+         "status": "BLOCKED"
+        },
+        {
+         "description": "Keep \\*literal\\* \\| pipe \\_ \\`tick\\` \\[x\\](y) # not a heading \"quoted\" back\\\\slash",
+         "evidence_refs": [
+          "evidence"
+         ],
+         "record_id": "obligation-2",
+         "scope": "R0039 \ud835\udd18",
+         "status": "OPEN"
+        }
+       ]
+      },
+      "planning": {
+       "owner": "ROADMAP.md",
+       "value": {
+        "action_selection": {
+         "omitted": [
+          "Public lifecycle operations"
+         ],
+         "rationale": "Only the bounded source change is authorized",
+         "selected": [
+          "Pure deterministic projection"
+         ]
+        },
+        "baseline_ref": "fixture-baseline",
+        "goal": "Preserve complete canonical protected state",
+        "scope_boundaries": [
+         "No native currentness authority",
+         "Unsupported legacy bytes fail closed"
+        ]
+       }
+      }
+     },
+     "role": "ROADMAP",
+     "schema_version": "implementaudit.canonical-pair.v2",
+     "transition": null
+    },
+    "STATE": {
+     "archive_pointers": [],
+     "artifact_refs": [
+      {
+       "artifact_id": "receipt",
+       "locator": "refs/implementaudit/continuity-receipts/r0039-fixture/G0001",
+       "object_format": "sha1",
+       "owner": "claim-run.sh",
+       "role": "CONTINUITY_RECEIPT"
+      },
+      {
+       "artifact_id": "evidence",
+       "locator": "fixtures/boundary-evidence.txt",
+       "object_format": "sha1",
+       "owner": "R0033/continuity",
+       "role": "EVIDENCE"
+      }
+     ],
+     "continuity": {
+      "boundary": "handoff-resume",
+      "continuity_epoch": "G0001",
+      "expected_receipt_ref": "refs/implementaudit/continuity-receipts/r0039-fixture/G0001",
+      "expected_receipt_schema": "implementaudit.continuity-receipt.v2",
+      "invalidation_oid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "predecessor_receipt_ref_oid": null,
+      "projection_generation_id": "G0001",
+      "reconciled": true
+     },
+     "history": [
+      {
+       "owner": "STATE.md",
+       "payload": {
+        "current_applicability": "INVALIDATED_CURRENT_USE",
+        "evidence_refs": [
+         "evidence"
+        ],
+        "historical_refusal": "TC11 original scope remains; current use refused",
+        "original_scope": "Original admission prefix before later invalidation",
+        "text": "Exact historical narrative. Current-use refusal never erases original scope."
+       },
+       "record_id": "TC11-admission-history",
+       "record_kind": "instruction.satisfied",
+       "status": "PRESERVED"
+      }
+     ],
+     "pair_id": "R0039-qualified-pair",
+     "payload": {
+      "andons": {
+       "owner": "STATE.md",
+       "value": [
+        {
+         "description": "Unresolved cause remains explicit",
+         "evidence_refs": [
+          "evidence"
+         ],
+         "record_id": "andon-1",
+         "scope": "R0039/#215 qualification fixture",
+         "status": "OPEN"
+        },
+        {
+         "description": "Blocked andon",
+         "evidence_refs": [
+          "evidence"
+         ],
+         "record_id": "andon-2",
+         "scope": "R0039 fixture",
+         "status": "BLOCKED"
+        },
+        {
+         "description": "Closed andon",
+         "evidence_refs": [],
+         "record_id": "andon-3",
+         "scope": "R0039 fixture",
+         "status": "DONE"
+        }
+       ]
+      },
+      "authorisations": {
+       "owner": "STATE.md",
+       "value": [
+        {
+         "applicability": "APPLIES",
+         "evidence_refs": [
+          "evidence"
+         ],
+         "expires_at": null,
+         "issued_epoch": "G0001",
+         "issuer": "user",
+         "record_id": "authorisation-1",
+         "scope": "R0039/#215",
+         "status": "ACTIVE",
+         "subject": "Preserve exact audit instructions",
+         "supersedes": []
+        },
+        {
+         "applicability": "DOES_NOT_APPLY",
+         "evidence_refs": [
+          "work_graph"
+         ],
+         "expires_at": "2026-12-31",
+         "issued_epoch": "G0001",
+         "issuer": "owner",
+         "record_id": "authorisation-2",
+         "scope": "R0039",
+         "status": "REVOKED",
+         "subject": "Revoked grant",
+         "supersedes": [
+          "authorisation-1"
+         ]
+        }
+       ]
+      },
+      "continuation": {
+       "owner": "STATE.md",
+       "value": {
+        "last_check": "Recorded fixture baseline",
+        "next_action": "Verify the exact candidate after archive custody",
+        "phase": "F2",
+        "route": "ordinary",
+        "status": "BLOCKED"
+       }
+      },
+      "evidence_ceilings": {
+       "owner": "STATE.md",
+       "value": [
+        {
+         "description": "Fixture schema qualification only",
+         "evidence_refs": [
+          "evidence"
+         ],
+         "record_id": "ceiling-1",
+         "scope": "R0039/#215 qualification fixture",
+         "status": "ACTIVE"
+        },
+        {
+         "description": "Satisfied ceiling",
+         "evidence_refs": [
+          "evidence"
+         ],
+         "record_id": "ceiling-2",
+         "scope": "R0039 fixture",
+         "status": "SATISFIED"
+        },
+        {
+         "description": "Expired ceiling",
+         "evidence_refs": [
+          "evidence",
+          "work_graph"
+         ],
+         "record_id": "ceiling-3",
+         "scope": "R0039 fixture",
+         "status": "EXPIRED"
+        }
+       ]
+      },
+      "identity": {
+       "owner": "claim-run.sh",
+       "value": {
+        "audit_object": "R0039/#215 schema qualification",
+        "candidate": "cccccccccccccccccccccccccccccccccccccccc",
+        "claim_id": "claim-r0039",
+        "controller_id": "r0039-fixture",
+        "package": "fixture-package",
+        "pull_request": null,
+        "release": null,
+        "run_root_identity": ".IMPLEMENTAUDIT/runs/r0039-fixture",
+        "tree": "dddddddddddddddddddddddddddddddddddddddd"
+       }
+      },
+      "instructions": {
+       "owner": "STATE.md",
+       "value": [
+        {
+         "applicability": "APPLIES",
+         "evidence_refs": [
+          "evidence"
+         ],
+         "expires_at": null,
+         "issued_epoch": "G0001",
+         "issuer": "user",
+         "record_id": "instruction-1",
+         "scope": "R0039/#215",
+         "status": "SUPERSEDED",
+         "subject": "Preserve exact audit instructions",
+         "supersedes": []
+        },
+        {
+         "applicability": "APPLIES",
+         "evidence_refs": [
+          "evidence",
+          "receipt"
+         ],
+         "expires_at": "2027-01-31T00:00:00Z",
+         "issued_epoch": "G0001",
+         "issuer": "owner \u2014 caf\u00e9 / cafe\u0301",
+         "record_id": "instruction-2",
+         "scope": "R0039/#215 \u0645\u0644\u0641 \ud835\udd18",
+         "status": "ACTIVE",
+         "subject": "Keep \\*literal\\* \\| pipe \\_ \\`tick\\` \\[x\\](y) # not a heading \"quoted\" back\\\\slash",
+         "supersedes": [
+          "instruction-1"
+         ]
+        },
+        {
+         "applicability": "APPLIES",
+         "evidence_refs": [],
+         "expires_at": null,
+         "issued_epoch": "G0001",
+         "issuer": "user",
+         "record_id": "instruction-expired",
+         "scope": "R0039/#215",
+         "status": "EXPIRED",
+         "subject": "Expired instruction",
+         "supersedes": []
+        },
+        {
+         "applicability": "DOES_NOT_APPLY",
+         "evidence_refs": [],
+         "expires_at": null,
+         "issued_epoch": "G0001",
+         "issuer": "user",
+         "record_id": "instruction-satisfied",
+         "scope": "R0039",
+         "status": "SATISFIED",
+         "subject": "Satisfied\nacross\tlines",
+         "supersedes": []
+        },
+        {
+         "applicability": "UNRESOLVED",
+         "evidence_refs": [],
+         "expires_at": null,
+         "issued_epoch": "G0001",
+         "issuer": "relay",
+         "record_id": "instruction-ambiguous",
+         "scope": "R0039",
+         "status": "AMBIGUOUS",
+         "subject": "Unclear applicability",
+         "supersedes": []
+        }
+       ]
+      },
+      "non_verdicts": {
+       "owner": "STATE.md",
+       "value": [
+        {
+         "description": "Custody is not correctness proof",
+         "evidence_refs": [
+          "evidence"
+         ],
+         "record_id": "non-verdict-1",
+         "scope": "R0039/#215 qualification fixture",
+         "status": "PRESERVED"
+        },
+        {
+         "description": "Unverified claim",
+         "evidence_refs": [
+          "evidence"
+         ],
+         "record_id": "non-verdict-2",
+         "scope": "R0039 fixture",
+         "status": "UNVERIFIED"
+        }
+       ]
+      },
+      "original_reds": {
+       "owner": "STATE.md",
+       "value": [
+        {
+         "description": "Original root-only RED remains RED evidence",
+         "evidence_refs": [
+          "evidence"
+         ],
+         "record_id": "red-1",
+         "scope": "R0039/#215 qualification fixture",
+         "status": "PRESERVED"
+        },
+        {
+         "description": "Unresolved RED caf\u00e9cafe\u0301",
+         "evidence_refs": [
+          "evidence"
+         ],
+         "record_id": "red-2",
+         "scope": "R0039 fixture",
+         "status": "UNRESOLVED"
+        }
+       ]
+      },
+      "pending_boundaries": {
+       "owner": "R0033/continuity",
+       "value": [
+        {
+         "audit_state_required": true,
+         "boundary_id": "boundary-1",
+         "boundary_kind": "host-reported-compaction",
+         "completed": true,
+         "consumption": {
+          "covered_boundary_ids": [
+           "boundary-1"
+          ],
+          "state": "ACCEPTED",
+          "witness": {
+           "boundary_ids": [
+            "boundary-1"
+           ],
+           "cutoff": 4,
+           "evidence_ref": "evidence",
+           "observation_scope": "H0 bounded observation",
+           "sha256": "bf83ceac1b4e331a301d517922ce24180ed1bd0e63747007d6934916f11587a3"
+          }
+         },
+         "currentness": {
+          "epoch": null,
+          "state": "UNRESOLVED"
+         },
+         "historical_refusal": {
+          "evidence_ref": "evidence",
+          "original_prefix_cutoff": 4,
+          "state": "ORIGINAL_PREFIX_REQUIRED"
+         },
+         "observation": {
+          "boundary_ids": [
+           "boundary-1",
+           "boundary-2"
+          ],
+          "cutoff": 4,
+          "scope": "H0 bounded observation"
+         },
+         "original_evidence_locator": "fixtures/boundary-evidence.txt",
+         "original_evidence_ref": "evidence",
+         "owner": "R0033/continuity",
+         "physical_source": {
+          "byte_length": 3,
+          "file_identity": "fixtures/boundary-evidence.txt",
+          "offset": 0,
+          "ordinal": 1,
+          "sha256": "2f05d4b689d270cafb02285f35f44866f7dc8a2d368a3f9d1124373eeab31fb1",
+          "source_binding": "bf83ceac1b4e331a301d517922ce24180ed1bd0e63747007d6934916f11587a3"
+         },
+         "prior_occurrence_ids": [],
+         "reservation": {
+          "owner_ref": "R0033/reservation/boundary-1",
+          "state": "RESERVED"
+         },
+         "result": {
+          "original_response_sha256": "2f05d4b689d270cafb02285f35f44866f7dc8a2d368a3f9d1124373eeab31fb1",
+          "returned_response_sha256": "15a596e3c98c407e043751ff3b21ff0358a1bdfdf3fe948b1523893a8e5de2e8",
+          "state": "SUCCEEDED"
+         },
+         "retry": {
+          "original_occurrence_id": null,
+          "state": "NONE",
+          "supported_evidence_ref": null
+         },
+         "selected_occurrence_id": "boundary-1",
+         "uncovered_successors": [
+          "boundary-2"
+         ]
+        },
+        {
+         "audit_state_required": true,
+         "boundary_id": "boundary-2",
+         "boundary_kind": "host-reported-compaction",
+         "completed": true,
+         "consumption": {
+          "covered_boundary_ids": [],
+          "state": "PENDING",
+          "witness": null
+         },
+         "currentness": {
+          "epoch": null,
+          "state": "UNRESOLVED"
+         },
+         "historical_refusal": {
+          "evidence_ref": "evidence",
+          "original_prefix_cutoff": 4,
+          "state": "ORIGINAL_PREFIX_REQUIRED"
+         },
+         "observation": {
+          "boundary_ids": [
+           "boundary-1",
+           "boundary-2"
+          ],
+          "cutoff": 4,
+          "scope": "H0 bounded observation"
+         },
+         "original_evidence_locator": "fixtures/boundary-evidence.txt",
+         "original_evidence_ref": "evidence",
+         "owner": "R0033/continuity",
+         "physical_source": {
+          "byte_length": 3,
+          "file_identity": "fixtures/boundary-evidence.txt",
+          "offset": 4,
+          "ordinal": 2,
+          "sha256": "56c82365edb1088db0c0c18905e3b5f9392582a05bb8372be1b7a78926ad4a1f",
+          "source_binding": "bf83ceac1b4e331a301d517922ce24180ed1bd0e63747007d6934916f11587a3"
+         },
+         "prior_occurrence_ids": [
+          "boundary-1"
+         ],
+         "reservation": {
+          "owner_ref": "R0033/reservation/boundary-2",
+          "state": "RESERVED"
+         },
+         "result": {
+          "original_response_sha256": null,
+          "returned_response_sha256": null,
+          "state": "FAILED"
+         },
+         "retry": {
+          "original_occurrence_id": null,
+          "state": "NONE",
+          "supported_evidence_ref": null
+         },
+         "selected_occurrence_id": "boundary-2",
+         "uncovered_successors": []
+        }
+       ]
+      },
+      "rollback": {
+       "owner": "STATE.md",
+       "value": {
+        "conditions": [
+         "Reconcile native currentness before rollback"
+        ],
+        "evidence_refs": [
+         "evidence"
+        ],
+        "status": "AVAILABLE",
+        "target": "G0000"
+       }
+      },
+      "runtime_artifacts": {
+       "owner": "STATE.md",
+       "value": [
+        "receipt",
+        "work_graph",
+        "evidence"
+       ]
+      },
+      "steers": {
+       "owner": "STATE.md",
+       "value": [
+        {
+         "description": "Preserve the user's exact instruction",
+         "evidence_refs": [
+          "evidence"
+         ],
+         "record_id": "steer-1",
+         "scope": "R0039/#215 qualification fixture",
+         "status": "ACTIVE"
+        },
+        {
+         "description": "Superseded steer",
+         "evidence_refs": [
+          "evidence"
+         ],
+         "record_id": "steer-2",
+         "scope": "R0039 fixture",
+         "status": "SUPERSEDED"
+        },
+        {
+         "description": "Revoked steer",
+         "evidence_refs": [
+          "evidence"
+         ],
+         "record_id": "steer-3",
+         "scope": "R0039 fixture",
+         "status": "REVOKED"
+        },
+        {
+         "description": "Deferred steer",
+         "evidence_refs": [
+          "evidence"
+         ],
+         "record_id": "steer-4",
+         "scope": "R0039 fixture",
+         "status": "DEFERRED"
+        }
+       ]
+      },
+      "terminal": {
+       "owner": "STATE.md",
+       "value": {
+        "external_effects": [
+         {
+          "evidence_refs": [
+           "evidence"
+          ],
+          "kind": "EXTERNAL_EFFECT",
+          "record_id": "effect-1",
+          "scope": "No public mutation",
+          "status": "NOT_GRANTED"
+         },
+         {
+          "evidence_refs": [
+           "evidence"
+          ],
+          "kind": "EXTERNAL_EFFECT",
+          "record_id": "effect-2",
+          "scope": "cancelled publication",
+          "status": "CANCELLED"
+         },
+         {
+          "evidence_refs": [
+           "evidence"
+          ],
+          "kind": "EXTERNAL_EFFECT",
+          "record_id": "effect-3",
+          "scope": "Keep \\*literal\\* \\| pipe \\_ \\`tick\\` \\[x\\](y) # not a heading \"quoted\" back\\\\slash",
+          "status": "BLOCKED"
+         }
+        ],
+        "handoffs": [
+         {
+          "evidence_refs": [
+           "evidence"
+          ],
+          "kind": "HANDOFF",
+          "record_id": "handoff-1",
+          "scope": "bounded handoff",
+          "status": "PENDING"
+         },
+         {
+          "evidence_refs": [
+           "evidence"
+          ],
+          "kind": "HANDOFF",
+          "record_id": "handoff-2",
+          "scope": "refused handoff",
+          "status": "NOT_GRANTED"
+         }
+        ],
+        "markers": [
+         {
+          "evidence_refs": [
+           "evidence"
+          ],
+          "kind": "MARKER",
+          "record_id": "marker-1",
+          "scope": "original terminal history remains visible",
+          "status": "ISSUED"
+         }
+        ],
+        "one_shots": [
+         {
+          "evidence_refs": [
+           "evidence"
+          ],
+          "kind": "ONE_SHOT",
+          "record_id": "oneshot-1",
+          "scope": "exact local fixture",
+          "status": "CONSUMED"
+         },
+         {
+          "evidence_refs": [],
+          "kind": "ONE_SHOT",
+          "record_id": "oneshot-2",
+          "scope": "planned cafe\u0301",
+          "status": "PLANNED"
+         }
+        ]
+       }
+      }
+     },
+     "role": "STATE",
+     "schema_version": "implementaudit.canonical-pair.v2",
+     "transition": null
+    }
+   }
+  }
+ },
+ "encoding": "columns-v1",
+ "generator": "columns_v1_test.py --write-golden: independent oracle + base projection; never the codec",
+ "schema": "dg18.columns-v1-golden.v1"
+}

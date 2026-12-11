@@ -2088,10 +2088,12 @@ if [ -f "$state" ] && grep -qi '^## Context epochs and instruction applicability
                       (e != native_epoch || note == "native pointer JOIN"))
       bound_correction=(native_epoch != "" && p == "erroneous-invalidation-correction" &&
                         e == native_epoch && note == "native pointer JOIN")
-      if (p !~ /^(host-reported-compaction|new-session|handoff-resume|manual-resume|inferred-context-gap)$/ && !bound_rotation && !bound_correction) print e
+      # Structural validation only. Claim owns the progress intent and receipt.
+      progress=(p == "ordinary-progress" && e ~ /^G[0-9A-F]{4}$/ && e != "G0000" && e != "G0001")
+      if (!progress && p !~ /^(host-reported-compaction|new-session|handoff-resume|manual-resume|inferred-context-gap)$/ && !bound_rotation && !bound_correction) print e
     }' "$state")"
   if [ -n "$bad_prov" ]; then
-    err "STATE.md epoch row(s) with invalid boundary provenance: $(printf '%s' "$bad_prov" | tr '\n' ' ') (allowed: host-reported-compaction / new-session / handoff-resume / manual-resume / inferred-context-gap; never fabricate a compaction)"
+    err "STATE.md epoch row(s) with invalid boundary provenance: $(printf '%s' "$bad_prov" | tr '\n' ' ') (allowed: host-reported-compaction / new-session / handoff-resume / manual-resume / inferred-context-gap / ordinary-progress for typed updates; never fabricate a compaction)"
   fi
   bad_instr="$(awk -F'|' '
     /^## Context epochs and instruction applicability/ { f=1; next }

@@ -273,7 +273,7 @@ def consume_proximal_selection(
     return value
 
 
-BINDING_CORE_SHA256 = '6d2dac08a1d9454483bc3881b90ad65afb13b9e2a0f3c9c5f972f14ae591e487'
+BINDING_CORE_SHA256 = 'e92d131156364fe35f46a7bf0e4a252383feb6e3440d7a13820a0eb5ee40f66d'
 MAX_CORE_BYTES = 131072
 
 
@@ -512,7 +512,7 @@ def selected_codex_stop(policy_path, expected_digest):
         raise InterlockUnavailable("selected native qualification requires the Windows custody owner")
     custody_path = Path(__file__).absolute().with_name("canonical_custody.py")
     custody = load_pinned_owner(custody_path, custody_path,
-        "0cab14175f5076fd063dde5f8b59f87300ca93ca05dd97c57e492ca63836da99", 39946)
+        '1b614ccfec681f8eb4d0b7b3b8815e6edf52ae63516de26b47778fd0514b6b2e', 48070)
     event_digest = hashlib.sha256(json.dumps(event, sort_keys=True, separators=(",", ":"),
         ensure_ascii=False).encode("utf-8")).hexdigest()
     response_dir = run_root / "evidence" / "native-stop-responses"

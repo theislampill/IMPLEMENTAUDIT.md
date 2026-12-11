@@ -1,0 +1,128 @@
+test_all_and_missing (__main__.JoinCases.test_all_and_missing) ... ERROR
+test_changed_join (__main__.JoinCases.test_changed_join) ... ERROR
+test_duplicate_owner_after_shutdown (__main__.JoinCases.test_duplicate_owner_after_shutdown) ... ERROR
+test_extra_whitespace (__main__.JoinCases.test_extra_whitespace) ... ERROR
+test_native_entry_refuses_unclaimed_run (__main__.JoinCases.test_native_entry_refuses_unclaimed_run) ... ok
+test_stale_duplicate_foreign (__main__.JoinCases.test_stale_duplicate_foreign) ... ERROR
+test_truncated (__main__.JoinCases.test_truncated) ... ERROR
+test_worker_failure (__main__.JoinCases.test_worker_failure) ... ERROR
+
+======================================================================
+ERROR: test_all_and_missing (__main__.JoinCases.test_all_and_missing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<task>/dg18/tests/native-join-completion-cases.py", line 87, in test_all_and_missing
+    r,(a,b)=self.dispatch()
+            ^^^^^^^^^^^^^^^
+  File "<task>/dg18/tests/native-join-completion-cases.py", line 78, in dispatch
+    r=OfflineReader(*self.args, **self.kw)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<task>/dg18/scripts/native-join-completion.py", line 98, in __init__
+    require(digest(raw) == '4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265',
+  File "<task>/dg18/scripts/native-join-completion.py", line 35, in require
+    raise ValueError(message)
+ValueError: unqualified native compiler
+
+======================================================================
+ERROR: test_changed_join (__main__.JoinCases.test_changed_join)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<task>/dg18/tests/native-join-completion-cases.py", line 148, in test_changed_join
+    self.damaged(lambda b:b.replace(b'"join":"JOIN"',b'"join":"OTHER"'))
+  File "<task>/dg18/tests/native-join-completion-cases.py", line 138, in damaged
+    r,rows=self.dispatch()
+           ^^^^^^^^^^^^^^^
+  File "<task>/dg18/tests/native-join-completion-cases.py", line 78, in dispatch
+    r=OfflineReader(*self.args, **self.kw)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<task>/dg18/scripts/native-join-completion.py", line 98, in __init__
+    require(digest(raw) == '4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265',
+  File "<task>/dg18/scripts/native-join-completion.py", line 35, in require
+    raise ValueError(message)
+ValueError: unqualified native compiler
+
+======================================================================
+ERROR: test_duplicate_owner_after_shutdown (__main__.JoinCases.test_duplicate_owner_after_shutdown)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<task>/dg18/tests/native-join-completion-cases.py", line 120, in test_duplicate_owner_after_shutdown
+    r,rows=self.dispatch()
+           ^^^^^^^^^^^^^^^
+  File "<task>/dg18/tests/native-join-completion-cases.py", line 78, in dispatch
+    r=OfflineReader(*self.args, **self.kw)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<task>/dg18/scripts/native-join-completion.py", line 98, in __init__
+    require(digest(raw) == '4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265',
+  File "<task>/dg18/scripts/native-join-completion.py", line 35, in require
+    raise ValueError(message)
+ValueError: unqualified native compiler
+
+======================================================================
+ERROR: test_extra_whitespace (__main__.JoinCases.test_extra_whitespace)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<task>/dg18/tests/native-join-completion-cases.py", line 151, in test_extra_whitespace
+    self.damaged(lambda b:b+b' ')
+  File "<task>/dg18/tests/native-join-completion-cases.py", line 138, in damaged
+    r,rows=self.dispatch()
+           ^^^^^^^^^^^^^^^
+  File "<task>/dg18/tests/native-join-completion-cases.py", line 78, in dispatch
+    r=OfflineReader(*self.args, **self.kw)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<task>/dg18/scripts/native-join-completion.py", line 98, in __init__
+    require(digest(raw) == '4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265',
+  File "<task>/dg18/scripts/native-join-completion.py", line 35, in require
+    raise ValueError(message)
+ValueError: unqualified native compiler
+
+======================================================================
+ERROR: test_stale_duplicate_foreign (__main__.JoinCases.test_stale_duplicate_foreign)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<task>/dg18/tests/native-join-completion-cases.py", line 107, in test_stale_duplicate_foreign
+    r,(a,b)=self.dispatch()
+            ^^^^^^^^^^^^^^^
+  File "<task>/dg18/tests/native-join-completion-cases.py", line 78, in dispatch
+    r=OfflineReader(*self.args, **self.kw)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<task>/dg18/scripts/native-join-completion.py", line 98, in __init__
+    require(digest(raw) == '4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265',
+  File "<task>/dg18/scripts/native-join-completion.py", line 35, in require
+    raise ValueError(message)
+ValueError: unqualified native compiler
+
+======================================================================
+ERROR: test_truncated (__main__.JoinCases.test_truncated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<task>/dg18/tests/native-join-completion-cases.py", line 154, in test_truncated
+    self.damaged(lambda b:b[:-1])
+  File "<task>/dg18/tests/native-join-completion-cases.py", line 138, in damaged
+    r,rows=self.dispatch()
+           ^^^^^^^^^^^^^^^
+  File "<task>/dg18/tests/native-join-completion-cases.py", line 78, in dispatch
+    r=OfflineReader(*self.args, **self.kw)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<task>/dg18/scripts/native-join-completion.py", line 98, in __init__
+    require(digest(raw) == '4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265',
+  File "<task>/dg18/scripts/native-join-completion.py", line 35, in require
+    raise ValueError(message)
+ValueError: unqualified native compiler
+
+======================================================================
+ERROR: test_worker_failure (__main__.JoinCases.test_worker_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<task>/dg18/tests/native-join-completion-cases.py", line 131, in test_worker_failure
+    r=OfflineReader(*self.args,**self.kw)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<task>/dg18/scripts/native-join-completion.py", line 98, in __init__
+    require(digest(raw) == '4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265',
+  File "<task>/dg18/scripts/native-join-completion.py", line 35, in require
+    raise ValueError(message)
+ValueError: unqualified native compiler
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.099s
+
+FAILED (errors=7)

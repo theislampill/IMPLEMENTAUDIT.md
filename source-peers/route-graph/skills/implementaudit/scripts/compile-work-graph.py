@@ -93,9 +93,11 @@ def decode_strict_json_bytes(raw: bytes, source: str) -> JSONValue:
     except (ValueError, RecursionError) as exc:
         raise WorkGraphError(f'{source}: JSON parser or validation limit exceeded') from exc
     return value
-def _require_object(value: JSONValue, path: str) -> dict[str, JSONValue]:
+def _require_object(value: JSONValue, path: str, members=None) -> dict[str, JSONValue]:
     if type(value) is not dict:
         raise WorkGraphError(f'{path}: object required')
+    if members is not None:
+        _require_exact_members(value, members, path)
     return value
 def _require_string(value: JSONValue, path: str) -> str:
     if type(value) is not str or not value:
@@ -104,10 +106,7 @@ def _require_string(value: JSONValue, path: str) -> str:
 def _require_string_list(value: JSONValue, path: str) -> list[str]:
     if type(value) is not list or not value:
         raise WorkGraphError(f'{path}: non-empty array required')
-    result = [_require_string(item, path) for item in value]
-    if len(result) != len(set(result)):
-        raise WorkGraphError(f'{path}: duplicate value')
-    return result
+    return _require_string_array(value, path)
 def _require_string_array(value: JSONValue, path: str) -> list[str]:
     if type(value) is not list:
         raise WorkGraphError(f'{path}: array required')
@@ -196,7 +195,7 @@ def _validate_product_contract_v1(graph: dict[str, JSONValue], cells: list[dict[
     if not RECEIPT_RE.fullmatch(receipt):
         raise WorkGraphError('qualified product authority: current receipt required')
     authority_sha = _require_digest(contract['authority_sha256'], 'qualified product contract authority_sha256')
-    expected_authority_sha = hashlib.sha256(canonical_json_v1(source)).hexdigest()
+    expected_authority_sha = _graph_hash(source)
     if not hmac.compare_digest(authority_sha, expected_authority_sha):
         raise WorkGraphError('qualified product contract: authority source binding mismatch')
     if product_authority_bytes is None:
@@ -564,7 +563,7 @@ def _validate_graph(graph: dict[str, JSONValue], product_authority_bytes: bytes 
             raise WorkGraphError('WORK_GRAPH.json: invalid digest')
         unsigned = dict(graph)
         del unsigned['digest']
-        expected_digest = hashlib.sha256(canonical_json_v1(unsigned)).hexdigest()
+        expected_digest = _graph_hash(unsigned)
         if not hmac.compare_digest(digest, expected_digest):
             raise WorkGraphError('WORK_GRAPH.json: stale digest')
     return cells
@@ -599,8 +598,8 @@ def compile_preparation_frontier_v1(graph: dict[str, JSONValue], cells: list[dic
         source_record = _require_object(declaration['record'], f'cell {cell_id} preparation record')
         unavailable = _require_object(declaration['execution_unavailable'], f'cell {cell_id} unavailable')
         target_binding = {'cell_id': cell_id, 'state': cell['state'], 'deps': sorted((str(dep) for dep in cell['deps'])), 'unavailable': unavailable, 'predecessors': source_record['predecessors'], 'interface_assumptions': source_record['interface_assumptions'], 'inspected_paths': sorted((str(path) for path in source_record['inspected_paths'])), 'proposed_paths': sorted((str(path) for path in source_record['proposed_paths']))}
-        record: dict[str, JSONValue] = {'schema': 'implementaudit.preparation-record.v1', 'graph': {'schema': graph['schema'], 'id': graph_id, 'path': source_record['graph_path'], 'bytes': len(graph_bytes), 'sha256': hashlib.sha256(graph_bytes).hexdigest()}, 'receipt': source_record['receipt'], 'cell_id': cell_id, 'observed_state': cell['state'], 'execution_unavailable': unavailable, 'predecessors': source_record['predecessors'], 'interface_assumptions': source_record['interface_assumptions'], 'inspected_paths': sorted((str(path) for path in source_record['inspected_paths'])), 'proposed_paths': sorted((str(path) for path in source_record['proposed_paths'])), 'allowed_work': declaration['kinds'], 'forbidden_work': sorted((str(item) for item in source_record['forbidden_work'])), 'rank': rank, 'cost_boundary': source_record['cost_boundary'], 'invalidators': source_record['invalidators'], 'activation_revalidation': source_record['activation_revalidation'], 'target_binding_sha256': hashlib.sha256(canonical_json_v1(target_binding)).hexdigest(), 'lifecycle_credit': 'NONE', 'implementation_evidence': 'NONE', 'authority_minted': 'NONE'}
-        record['record_sha256'] = hashlib.sha256(canonical_json_v1(record)).hexdigest()
+        record: dict[str, JSONValue] = {'schema': 'implementaudit.preparation-record.v1', 'graph': {'schema': graph['schema'], 'id': graph_id, 'path': source_record['graph_path'], 'bytes': len(graph_bytes), 'sha256': hashlib.sha256(graph_bytes).hexdigest()}, 'receipt': source_record['receipt'], 'cell_id': cell_id, 'observed_state': cell['state'], 'execution_unavailable': unavailable, 'predecessors': source_record['predecessors'], 'interface_assumptions': source_record['interface_assumptions'], 'inspected_paths': sorted((str(path) for path in source_record['inspected_paths'])), 'proposed_paths': sorted((str(path) for path in source_record['proposed_paths'])), 'allowed_work': declaration['kinds'], 'forbidden_work': sorted((str(item) for item in source_record['forbidden_work'])), 'rank': rank, 'cost_boundary': source_record['cost_boundary'], 'invalidators': source_record['invalidators'], 'activation_revalidation': source_record['activation_revalidation'], 'target_binding_sha256': _graph_hash(target_binding), 'lifecycle_credit': 'NONE', 'implementation_evidence': 'NONE', 'authority_minted': 'NONE'}
+        record['record_sha256'] = _graph_hash(record)
         records.append(record)
     return sorted(records, key=lambda record: (-int(_require_object(record['rank'], 'rank')['terminal_unlock_value']), -int(_require_object(record['rank'], 'rank')['expected_reuse']), int(_require_object(record['rank'], 'rank')['cost']), int(_require_object(record['rank'], 'rank')['invalidation_risk']), str(record['cell_id'])))
 def validate_preparation_activation_v1(record: dict[str, JSONValue], *, current_receipt: str, current_graph_bytes: bytes, causal_red_passed: bool, current_product_authority_bytes: bytes | None=None) -> bool:
@@ -610,7 +609,7 @@ def validate_preparation_activation_v1(record: dict[str, JSONValue], *, current_
     stored_hash = _require_digest(record.get('record_sha256'), 'preparation activation record_sha256')
     unsigned = dict(record)
     del unsigned['record_sha256']
-    if not hmac.compare_digest(stored_hash, hashlib.sha256(canonical_json_v1(unsigned)).hexdigest()):
+    if not hmac.compare_digest(stored_hash, _graph_hash(unsigned)):
         raise WorkGraphError('preparation activation: stale record digest')
     if not RECEIPT_RE.fullmatch(current_receipt) or current_receipt != record.get('receipt'):
         raise WorkGraphError('preparation activation: currentness revalidation failed')
@@ -773,8 +772,7 @@ def summarize_product_dispositions_v1(dispositions: list[str | None]) -> dict[st
 def _proximal_no_authority_v1() -> dict[str, JSONValue]:
     return {key: 'NONE' for key in ('closure', 'done', 'lifecycle_credit', 'merge', 'package', 'publication', 'release')}
 def _proximal_object_v1(value: JSONValue, path: str, fields: set[str], *, booleans: set[str]=frozenset(), digests: set[str]=frozenset()) -> dict[str, JSONValue]:
-    result = _require_object(value, path)
-    _require_exact_members(result, fields, path)
+    result = _require_object(value, path, fields)
     for field in booleans:
         _require_bool(result[field], f'{path}.{field}')
     for field in digests:
@@ -792,7 +790,7 @@ def _proximal_currentness_v1(value: JSONValue, path: str) -> dict[str, JSONValue
         raise WorkGraphError(f'{path}.receipt: continuity receipt required')
     return result
 def _proximal_digest_v1(value: dict[str, JSONValue]) -> dict[str, JSONValue]:
-    value['digest'] = hashlib.sha256(canonical_json_v1(value)).hexdigest()
+    value['digest'] = _graph_hash(value)
     return value
 def compile_proximal_schedule_v1(request_bytes: bytes) -> dict[str, JSONValue]:
     """Compile one transient, exact-identity proximal scheduling decision."""
@@ -883,7 +881,7 @@ def _proximal_projection_v1(projection_bytes: bytes) -> dict[str, JSONValue]:
         raise WorkGraphError(f'{path}: mode/reason/strategy/lanes mismatch')
     unsigned = dict(result)
     digest = str(unsigned.pop('digest'))
-    if not hmac.compare_digest(digest, hashlib.sha256(canonical_json_v1(unsigned)).hexdigest()):
+    if not hmac.compare_digest(digest, _graph_hash(unsigned)):
         raise WorkGraphError(f'{path}: stale digest')
     return result
 def _proximal_action_context_v1(context_bytes: bytes) -> dict[str, JSONValue]:
@@ -923,7 +921,7 @@ def _proximal_action_context_v1(context_bytes: bytes) -> dict[str, JSONValue]:
     elif result['qualification'] is not None:
         raise WorkGraphError(f'{path}: NOT_REQUIRED cannot carry qualification')
     canonical_input = {'schema': result['schema'], 'currentness': currentness, 'action_population': {**population, 'actions': actions}, 'qualification': result['qualification']}
-    return {**canonical_input, 'decision_sha256': hashlib.sha256(canonical_json_v1(canonical_input)).hexdigest(), 'applicable': applicable, 'applicability_reason': applicability_reason, 'target_effect_class': target_effect}
+    return {**canonical_input, 'decision_sha256': _graph_hash(canonical_input), 'applicable': applicable, 'applicability_reason': applicability_reason, 'target_effect_class': target_effect}
 def _rederive_proximal_projection_v1(request_bytes: bytes, projection_bytes: bytes) -> dict[str, JSONValue]:
     expected = compile_proximal_schedule_v1(request_bytes)
     projection = _proximal_projection_v1(projection_bytes)
@@ -1088,7 +1086,7 @@ def derive_proximal_qualification_v1(value: JSONValue, path: str='proximal quali
         mode, reason, required = ('STOP_RECONCILE', 'WORKFLOW_QUALIFICATION_PSEUDO_DEPENDENCY', [])
         broad_reason = None
         reuse_reason = None
-    return {'change_set_sha256': request['change_set_sha256'], 'source_dependency_slice_sha256': request['source_dependency_slice_sha256'], 'affected_contracts': request['affected_contracts'], 'applicability_sha256': hashlib.sha256(canonical_json_v1(applicability)).hexdigest(), 'semantic_invalidation_radius': radius, 'next_effect': next_effect, 'object_class': object_class, 'meaningful_join': join, 'mode': mode, 'reason': reason, 'required_evidence': required, 'retained_evidence_sha256': retained, 'invalidated_evidence_sha256': invalidated, 'partial_rerun_evidence_sha256': partial_rerun, 'evidence_dispositions': dispositions, 'preparation_frontier': _proximal_preparation_frontier_v1(request), 'authority': _proximal_no_authority_v1(), 'broad_rerun_reason': broad_reason, 'reuse_reason': reuse_reason}
+    return {'change_set_sha256': request['change_set_sha256'], 'source_dependency_slice_sha256': request['source_dependency_slice_sha256'], 'affected_contracts': request['affected_contracts'], 'applicability_sha256': _graph_hash(applicability), 'semantic_invalidation_radius': radius, 'next_effect': next_effect, 'object_class': object_class, 'meaningful_join': join, 'mode': mode, 'reason': reason, 'required_evidence': required, 'retained_evidence_sha256': retained, 'invalidated_evidence_sha256': invalidated, 'partial_rerun_evidence_sha256': partial_rerun, 'evidence_dispositions': dispositions, 'preparation_frontier': _proximal_preparation_frontier_v1(request), 'authority': _proximal_no_authority_v1(), 'broad_rerun_reason': broad_reason, 'reuse_reason': reuse_reason}
 def issue_proximal_advance_v1(context_bytes: bytes, request_bytes: bytes, projection_bytes: bytes) -> dict[str, JSONValue]:
     """Issue one no-lifecycle-authority token for an immediate decision."""
     context = _proximal_action_context_v1(context_bytes)
@@ -1202,7 +1200,7 @@ def compile_frontier_projection(graph_bytes: bytes, product_authority_bytes: byt
     products = compile_product_frontier_v1(graph, cells, product_authority_bytes)
     if products is not None:
         projection['product_frontier'] = products
-    projection['digest'] = hashlib.sha256(canonical_json_v1(projection)).hexdigest()
+    projection['digest'] = _graph_hash(projection)
     return projection
 def compile_native_a_g_v1(request_bytes: bytes) -> dict[str, JSONValue]:
     """Compile typed dependency, invalidation, and execution-owner facts.
@@ -1210,12 +1208,10 @@ def compile_native_a_g_v1(request_bytes: bytes) -> dict[str, JSONValue]:
     This is preparation-only information.  It does not grant lifecycle or
     acceptance authority, and deliberately does not read fixture verdicts.
     """
-    request = _require_object(decode_strict_json_bytes(request_bytes, 'native A/B/G request'), 'native A/B/G request')
-    _require_exact_members(request, {'schema', 'dependency', 'invalidation', 'execution_owner'}, 'native A/B/G request')
+    request = _require_object(decode_strict_json_bytes(request_bytes, 'native A/B/G request'), 'native A/B/G request', {'schema', 'dependency', 'invalidation', 'execution_owner'})
     if request['schema'] != 'implementaudit.native-a-g.request.v1':
         raise WorkGraphError('native A/B/G request: unsupported schema')
-    dependency = _require_object(request['dependency'], 'native dependency')
-    _require_exact_members(dependency, {'cells', 'joins', 'host_capacity', 'operator_ceiling'}, 'native dependency')
+    dependency = _require_object(request['dependency'], 'native dependency', {'cells', 'joins', 'host_capacity', 'operator_ceiling'})
     cells_value = dependency['cells']
     if type(cells_value) is not list:
         raise WorkGraphError('native dependency.cells: array required')
@@ -1228,8 +1224,7 @@ def compile_native_a_g_v1(request_bytes: bytes) -> dict[str, JSONValue]:
     cells: list[dict[str, JSONValue]] = []
     cells_by_id: dict[str, dict[str, JSONValue]] = {}
     for index, value in enumerate(cells_value):
-        cell = _require_object(value, f'native dependency.cells[{index}]')
-        _require_exact_members(cell, {'id', 'dependency', 'predecessors', 'writes', 'impact', 'state', 'resource_demand', 'rank', 'acceptance_boundary', 'resource_boundary', 'effect', 'authority_boundary', 'authorization_current', 'currentness_current'}, f'native dependency.cells[{index}]')
+        cell = _require_object(value, f'native dependency.cells[{index}]', {'id', 'dependency', 'predecessors', 'writes', 'impact', 'state', 'resource_demand', 'rank', 'acceptance_boundary', 'resource_boundary', 'effect', 'authority_boundary', 'authorization_current', 'currentness_current'})
         cell_id = _require_string(cell['id'], f'native dependency.cells[{index}].id')
         if cell_id in cells_by_id:
             raise WorkGraphError(f'native dependency: duplicate cell id {cell_id}')
@@ -1273,8 +1268,7 @@ def compile_native_a_g_v1(request_bytes: bytes) -> dict[str, JSONValue]:
     joins: list[dict[str, JSONValue]] = []
     join_ids: set[str] = set()
     for index, value in enumerate(joins_value):
-        join = _require_object(value, f'native dependency.joins[{index}]')
-        _require_exact_members(join, {'id', 'requires'}, f'native dependency.joins[{index}]')
+        join = _require_object(value, f'native dependency.joins[{index}]', {'id', 'requires'})
         join_id = _require_string(join['id'], f'native dependency.joins[{index}].id')
         if join_id in join_ids:
             raise WorkGraphError(f'native dependency: duplicate join id {join_id}')
@@ -1328,8 +1322,7 @@ def compile_native_a_g_v1(request_bytes: bytes) -> dict[str, JSONValue]:
     dependency_projection: dict[str, JSONValue] = {'execution_predecessors': execution_predecessors, 'learning_ready': learning_ready, 'blocked': dependency_blocked, 'serialization_groups': serialization_groups, 'resource_queue': host_capacity < len(learning_ready), 'join': {'id': joins[0]['id'], 'required': True, 'authority': 'SOLE_GOVERNOR'}}
     conflict_projection: dict[str, JSONValue] = {'write': serialization_groups, 'acceptance': acceptance_groups, 'resource': resource_groups, 'irreversible_effect': irreversible_groups, 'authority': authority_groups}
     schedule_projection: dict[str, JSONValue] = {'capacity': capacity, 'active_occupancy': active_occupancy, 'free_capacity': free_capacity, 'selected': selected, 'deferred': sorted(deferred), 'blocked': sorted(schedule_blocked), 'lifecycle_credit': 'NONE', 'acceptance_credit': 'NONE', 'authority': 'SOLE_GOVERNOR'}
-    invalidation = _require_object(request['invalidation'], 'native invalidation')
-    _require_exact_members(invalidation, {'changed_paths', 'change_kind', 'consumers'}, 'native invalidation')
+    invalidation = _require_object(request['invalidation'], 'native invalidation', {'changed_paths', 'change_kind', 'consumers'})
     changed_paths = set(_require_string_array(invalidation['changed_paths'], 'native invalidation.changed_paths'))
     if not changed_paths:
         raise WorkGraphError('native invalidation: changed paths required')
@@ -1344,8 +1337,7 @@ def compile_native_a_g_v1(request_bytes: bytes) -> dict[str, JSONValue]:
     invalidation_blocked: list[str] = []
     consumer_ids: set[str] = set()
     for index, value in enumerate(consumers_value):
-        consumer = _require_object(value, f'native invalidation.consumers[{index}]')
-        _require_exact_members(consumer, {'id', 'kind', 'paths', 'impact'}, f'native invalidation.consumers[{index}]')
+        consumer = _require_object(value, f'native invalidation.consumers[{index}]', {'id', 'kind', 'paths', 'impact'})
         consumer_id = _require_string(consumer['id'], f'native invalidation.consumers[{index}].id')
         if consumer_id in consumer_ids:
             raise WorkGraphError(f'native invalidation: duplicate consumer {consumer_id}')
@@ -1446,8 +1438,7 @@ def _check_graph_seal(value, schema):
         if 'canonical_work_graph' in value:
             if type(value['canonical_work_graph']) is not str or len(value['canonical_work_graph'].encode('utf-8'))>NATIVE_READ_MAX_FILE_BYTES:
                 raise WorkGraphError('native graph: invalid captured canonical WORK_GRAPH')
-        binding = _require_object(value.get('binding'), 'native graph binding')
-        _require_exact_members(binding, {'acquisition', 'controller', 'claim', 'receipt', 'epoch', 'candidate_head', 'candidate_tree', 'worktree_digest', 'continuity_helper_digest', 'source_digest', 'read_set', 'input_root_identity'}, 'native graph binding')
+        binding = _require_object(value.get('binding'), 'native graph binding', {'acquisition', 'controller', 'claim', 'receipt', 'epoch', 'candidate_head', 'candidate_tree', 'worktree_digest', 'continuity_helper_digest', 'source_digest', 'read_set', 'input_root_identity'})
         if _replay_native_graph_v1(value) != value:
             raise WorkGraphError('native graph differs from source-derived projection')
 def _replay_native_graph_v1(graph, completion=None):
@@ -1456,8 +1447,6 @@ def _replay_native_graph_v1(graph, completion=None):
     return _compile_native_documents_v1({k: v.encode('utf-8') for k, v in graph['source_documents'].items()}, {k: v for k, v in graph['binding'].items() if k != 'source_digest'}, _route_observation=replay, _completion=completion, _canonical_work_graph=None if 'canonical_work_graph' not in graph else graph['canonical_work_graph'].encode('utf-8'))
 def _native_strings(value, label):
     result = _require_string_array(value, label)
-    if len(result) != len(set(result)):
-        raise WorkGraphError(f'{label}: duplicate member')
     if any((not item.strip() or any((ord(c) < 32 for c in item)) for item in result)):
         raise WorkGraphError(f'{label}: non-empty printable strings required')
     return result
@@ -1486,9 +1475,33 @@ def _native_document(data, path, schema):
     if obj.get('schema') != schema:
         raise WorkGraphError(f'{path}: unknown native metadata schema')
     return obj
-_NATIVE_STATIC_OWNER_SHA256='79f03d74aec881915cd34e89b388a3cfcc80f121af42d6d69bc0e8b82dfe0c20'
-_NATIVE_STATIC_OWNER_BYTES=449322
-_NATIVE_STATIC_OWNER_PROFILES_V1={'91f2eeaeb3adc44847991913a83fec1fcda47a93d58e55a7849eafbfd0b969e2':444227,'28d1b5d0a3dcaa99886ebbe0123481b9c02be5fc5dff9b36527a144fddeb2a62':441955,'41c9ada5cc8251c91a662d86aca040fbe062b97c985570455ca91ded254417a6':441955,'e851734f2eefa852096891c1898952861fe67fddea1b89b297c3ab0433f9e9e4':446781,'e8877c46ebe0a015561ba85c5bae373611cc4032e3e911fd6f5dedc6bc7bdb39':445513,'3c87383174afea7157a36dd280760ce64368853d65f9dbd14e05d9e745d06921':448057,_NATIVE_STATIC_OWNER_SHA256:_NATIVE_STATIC_OWNER_BYTES,}
+_NATIVE_STATIC_OWNER_SHA256 = 'd39c1170491a30fe9f6887d737d5e5d8b9eb04117419da86ffb9be7bd57858b3'
+_NATIVE_STATIC_OWNER_BYTES = 469470
+_NATIVE_STATIC_OWNER_PROFILES_V1 = {
+    'e851734f2eefa852096891c1898952861fe67fddea1b89b297c3ab0433f9e9e4': 446781,
+    'd6bce82752917ee44569e28d0e9747f1d48547ef41af07869685d0edc87027a0': 457239,
+    '9b393a197644f0cab8a7165a06b00589c24eadce076b428a1bb6ffd493648934': 454405,
+    'a15727f6453410f65c5c140ca43421579d6ddf485ae1aa5aa1945f769326712a': 450533,
+    'e8877c46ebe0a015561ba85c5bae373611cc4032e3e911fd6f5dedc6bc7bdb39': 445513,
+    'cc9c176794edf6d3aec64ad25a480a5c580109f2961dae87fd4c5138b3ce003a': 449237,
+    '553680786e48fbdec02678026b33e21bc0bcbc48b1a8d30dca724867d732360e': 447944,
+    '93dd79945f5e2d34ac2171f7bac7f1bca8f756253b35bdf1cd0ef2aa00194b4b': 446734,
+    '8bef91178cd10bf379e6cafa25316090383c1bc5835a0dd835a55cec85d6bf2e': 445524,
+    '91f2eeaeb3adc44847991913a83fec1fcda47a93d58e55a7849eafbfd0b969e2': 444227,
+    '28d1b5d0a3dcaa99886ebbe0123481b9c02be5fc5dff9b36527a144fddeb2a62': 441955,
+    '41c9ada5cc8251c91a662d86aca040fbe062b97c985570455ca91ded254417a6': 441955,
+    'bb7e2a0e745d0cd453b35802b63d60481765a959c98a5fa086053e23165ff880': 453115,
+    'fa17089a471c337740c130d3df5ff153d5dd158526e1d3943f68966169272053': 458409,
+    '5fcb530d59c13a4aa8c573af2ed135a7a5bc17b5789d1e1db46d415eb0e66a8d': 459579,
+    '890894d09e74849ac7c6ea394319890681b6d81b0916d4b490e3568b75d3d46d': 460749,
+    'cc96ef741c24601af8a71267cc3ba78eee7fac6369d4d86a52c9f33390a24ecc': 461917,
+    'bf2ee6850e31a7585e0e518532c9dfd05b5b0e11ac120e87f096d2915f508f2d': 463085,
+    '8883e4266c0f746fc5c6291c082466cc6dfaed28241cf0546261c37a48dfa301': 464362,
+    '1b47e79b7255858cc3f1e5eafdfa8b63b7a83172ed022442e1eb25dda2419bb3': 465639,
+    'bcc4e08e8b7dec1392ed53f78b97480c81d1d2ebd673a94d97d37881ee82865f': 466916,
+    'fa4e67f567bac30e17b88fcb7185c42afe595ec90bf7c9ab8ce45350f6f3c12e': 468193,
+    'd39c1170491a30fe9f6887d737d5e5d8b9eb04117419da86ffb9be7bd57858b3': 469470,
+}
 NATIVE_SOURCE_MAX_ENTRIES = 1024
 NATIVE_SOURCE_MAX_FILES = 256
 NATIVE_SOURCE_MAX_FILE_BYTES = 256 * 1024
@@ -1497,10 +1510,38 @@ NATIVE_READ_MAX_ENTRIES = 4096
 NATIVE_READ_MAX_FILE_BYTES = 16 * 1024 * 1024
 NATIVE_READ_MAX_TOTAL_BYTES = 64 * 1024 * 1024
 NATIVE_STATIC_MAX_DEPTH = 16
+def _source_identity(info):
+    return (info.st_dev, info.st_ino, info.st_mode, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
+
+def _profiled_source(path, profiles, changed, aliased, *, single_link=False):
+    import stat
+    before = path.lstat()
+    if (not stat.S_ISREG(before.st_mode) or getattr(before, 'st_file_attributes', 0) & 0x400
+            or single_link and (before.st_nlink != 1 or path.resolve(strict=True) != path)):
+        raise aliased
+    def identity(info):
+        return (_source_identity(info), info.st_nlink if single_link else None)
+    flags = os.O_RDONLY | getattr(os, 'O_BINARY', 0) | getattr(os, 'O_NOFOLLOW', 0) | getattr(os, 'O_NONBLOCK', 0)
+    with os.fdopen(os.open(path, flags), 'rb') as stream:
+        opened = identity(os.fstat(stream.fileno()))
+        if opened != identity(before):
+            raise changed
+        raw = stream.read(max(profiles.values()) + 1)
+        after = identity(os.fstat(stream.fileno()))
+    if opened != after or after != identity(path.lstat()) or len(raw) != profiles.get(hashlib.sha256(raw).hexdigest()):
+        raise changed
+    return raw
+
+def _module_from_profile(name, path, raw):
+    import types
+    module = types.ModuleType(name)
+    module.__file__ = str(path)
+    exec(compile(raw, str(path), 'exec'), module.__dict__)
+    return module
+
 def _native_static_owner_module_v1():
     """Load exact source bytes, never execute an import-path reread."""
     import stat
-    import types
     path = pathlib.Path(__file__).absolute().parents[3] / 'scripts' / 'operational-evidence.py'
     try:
         # Pin physical path and bytes, then use the owner's held reader.
@@ -1509,28 +1550,9 @@ def _native_static_owner_module_v1():
             if (not stat.S_ISDIR(info.st_mode) or stat.S_ISLNK(info.st_mode)
                     or getattr(info, 'st_file_attributes', 0) & 0x400):
                 raise OSError('source owner parent aliases another object')
-        before = path.lstat()
-        if (not stat.S_ISREG(before.st_mode) or before.st_nlink != 1
-                or stat.S_ISLNK(before.st_mode) or path.resolve(strict=True) != path
-                or getattr(before, 'st_file_attributes', 0) & 0x400):
-            raise OSError('source owner aliases another object')
-        identity = lambda s: (s.st_dev, s.st_ino, s.st_mode, s.st_nlink, s.st_size, s.st_mtime_ns, s.st_ctime_ns)
-        flags = (os.O_RDONLY | getattr(os, 'O_BINARY', 0) | getattr(os, 'O_NOFOLLOW', 0)
-                 | getattr(os, 'O_NONBLOCK', 0))
-        with os.fdopen(os.open(path, flags), 'rb') as stream:
-            opened = os.fstat(stream.fileno())
-            if identity(opened) != identity(before):
-                raise OSError('source owner changed before read')
-            raw = stream.read(max(_NATIVE_STATIC_OWNER_PROFILES_V1.values()) + 1)
-            after = os.fstat(stream.fileno())
-        final = path.lstat()
-        if (identity(before) != identity(opened) or identity(opened) != identity(after)
-                or identity(after) != identity(final)
-                or len(raw) != _NATIVE_STATIC_OWNER_PROFILES_V1.get(hashlib.sha256(raw).hexdigest())):
-            raise OSError('source owner byte identity changed')
-        module = types.ModuleType('_implementaudit_r0035_static_owner')
-        module.__file__ = str(path)
-        exec(compile(raw, str(path), 'exec'), module.__dict__)
+        raw = _profiled_source(path, _NATIVE_STATIC_OWNER_PROFILES_V1, OSError('source owner byte identity changed'),
+                               OSError('source owner aliases another object'), single_link=True)
+        module = _module_from_profile('_implementaudit_r0035_static_owner', path, raw)
         required = ('_run_git', '_read_repository_path', '_native_child_environment',
                     '_native_cleanup_private_closure', '_native_module_from_bytes')
         if any(not callable(getattr(module, name, None)) for name in required):
@@ -1741,8 +1763,10 @@ def _native_continuity_host_v1():
     import stat
     from pathlib import Path
     from types import SimpleNamespace
+
     def fail(message):
         raise WorkGraphError(message)
+
     def trusted_host_executable(repo: Path, name: str) -> Path:
         selected: str | None = None
         if os.name == "nt" and name == "bash":
@@ -1781,6 +1805,7 @@ def _native_continuity_host_v1():
                     break
                 cursor = cursor.parent
         return resolved
+
     def sanitized_action_environment() -> dict[str, str]:
         environment = {
             key: value
@@ -1812,6 +1837,7 @@ def _native_continuity_host_v1():
             }
         )
         return environment
+
     def bash_script_path(path: Path) -> str:
         resolved = str(path.resolve())
         if os.name != "nt":
@@ -1820,9 +1846,12 @@ def _native_continuity_host_v1():
         if len(drive) != 2 or drive[1] != ":":
             fail("shell action path is not on an exact local drive")
         return f"/{drive[0].lower()}{tail.replace(os.sep, '/')}"
+
     return SimpleNamespace(trusted_host_executable=trusted_host_executable,
                            sanitized_action_environment=sanitized_action_environment,
                            bash_script_path=bash_script_path)
+
+
 def _native_claim_call_v1(owner, route, repo, arguments, claim_raw, validate_raw):
     pair = (hashlib.sha256(claim_raw).hexdigest(), hashlib.sha256(validate_raw).hexdigest())
     if pair not in (_NATIVE_REQUIRE_VERIFICATION_EQUIVALENCE, _NATIVE_COMBINED_CURRENT_PAIR_V1):
@@ -1892,6 +1921,8 @@ def _native_claim_call_v1(owner, route, repo, arguments, claim_raw, validate_raw
         return result.stdout.decode('utf-8', 'strict').strip()
     finally:
         owner._native_cleanup_private_closure(closure, expected)
+
+
 def _native_source_snapshot(run_root, *, nested_only=False):
     owner, owner_path, owner_raw = _native_static_owner_module_v1()
     root = pathlib.Path(run_root).absolute()
@@ -1921,6 +1952,7 @@ def _native_source_snapshot(run_root, *, nested_only=False):
     if final_path != owner_path or final_raw != owner_raw:
         raise WorkGraphError('native static source owner changed during acquisition')
     return dict(sorted(result.items()))
+
 def _native_current_source_reader_v1(run_root, repo_root, binding, closure, stack):
     """Select current canonical14 documents; verified continuity is not source selection.
 
@@ -1997,6 +2029,8 @@ def _native_current_source_reader_v1(run_root, repo_root, binding, closure, stac
             raise WorkGraphError('canonical native source population differs: extra/missing/unowned nested record')
         return files,canonical
     return acquire
+
+
 def _native_check_canonical_declaration_v1(nodes, raw):
     """Bind current declarations without manufacturing route authority."""
     try:
@@ -2011,25 +2045,31 @@ def _native_check_canonical_declaration_v1(nodes, raw):
                     set(_native_strings(cell.get('optional_deps',[]),'canonical optional_deps'))!=set(node['optional'])):
                 raise WorkGraphError('scope/dependency declaration differs from native source')
     except WorkGraphError as exc:raise WorkGraphError('canonical WORK_GRAPH refused: '+str(exc)) from exc
+
+
 # R0011 shares verification only for the LF-exact 18-field domain.
 # Legacy TSV and unknown bytes keep separate verification.
 _NATIVE_REQUIRE_VERIFICATION_EQUIVALENCE = (
     '07e09843b2831149dc43e5f0dc458e82ae5cf9614b116393ac774ddea19390c7',
     'fe005aea40d8eb2ea860c62f0caf1fb78ba678381ab6444e4f7b8202e82b77e5')
+
 # The same owner emits its controller tuple only after the full require branch.
 # No supplied tuple replaces owner acquisition; other source pairs keep both calls.
 _NATIVE_COMBINED_CURRENT_PAIR_V1 = (
     '9665ba20e02c02882f3172549e90d78e790c6c0133cd31749a30e1d29c3cc0ce',
-    'fe005aea40d8eb2ea860c62f0caf1fb78ba678381ab6444e4f7b8202e82b77e5')
+    _NATIVE_REQUIRE_VERIFICATION_EQUIVALENCE[1])
+
+
 # A separate exact-source transport profile, never a new optimisation pair.
 _NATIVE_SIX_SOURCE_PAIR_V1 = (
     '50e2417a05007b34f38417fb891c8e6f806c7df25d008659939f2dc08b2a0383',
     'd8b046b5417dce13ed66a5ac5fffaf3d18fae40c97d42aef8b38470500d575a6')
-_NATIVE_CONTINUITY_TRANSPORT_SHA256='f84963f43247c62a773168e984b13ea025df88be8d7a5076c6cec5d36a7ba6a5'
-_NATIVE_CONTINUITY_TRANSPORT_BYTES=120983
+_NATIVE_CONTINUITY_TRANSPORT_SHA256 = '2ae847d59a1e2f77878b54d2b00f7b1c24a697eb221d99b70f9b9248afd603a1'
+_NATIVE_CONTINUITY_TRANSPORT_BYTES = 140017
+
+
 def _native_six_source_transport_v1(owner, claim_raw, validate_raw):
     """Acquire one exact repository-only source composition before dispatch."""
-    import types
     path = pathlib.Path(__file__).absolute().parents[3] / 'scripts/work-graph-continuity-transport.py'
     if not 0 < _NATIVE_CONTINUITY_TRANSPORT_BYTES <= NATIVE_SOURCE_MAX_FILE_BYTES:
         raise WorkGraphError('native transport source exceeds its existing source-file ceiling')
@@ -2038,15 +2078,13 @@ def _native_six_source_transport_v1(owner, claim_raw, validate_raw):
     if (len(raw) != _NATIVE_CONTINUITY_TRANSPORT_BYTES
             or hashlib.sha256(raw).hexdigest() != _NATIVE_CONTINUITY_TRANSPORT_SHA256):
         raise WorkGraphError('native continuity transport source identity changed')
-    module = types.ModuleType('_implementaudit_native_continuity_transport')
-    module.__file__ = str(path)
-    exec(compile(raw, str(path), 'exec'), module.__dict__)
+    module = _module_from_profile('_implementaudit_native_continuity_transport', path, raw)
     root = pathlib.Path(__file__).absolute().parent
     profiles = module.source_profiles_for_helpers_v1(claim_raw, validate_raw)
     if not profiles:
         raise WorkGraphError('native continuity helpers are not an explicitly selected source domain')
     sources, identity = [], []
-    budget = dict(remaining=1024 * 1024)
+    budget = dict(remaining=module.source_budget_v1(profiles))
     for index, (name, _, _, _) in enumerate(profiles[0]):
         source = root / name
         data, mode = _native_static_file_v1(owner, source, max(p[index][1] for p in profiles), budget)
@@ -2058,6 +2096,8 @@ def _native_six_source_transport_v1(owner, claim_raw, validate_raw):
     if (sources[0][1], sources[1][1]) != (claim_raw, validate_raw):
         raise WorkGraphError('native continuity source set crossed its helper acquisition')
     return module, tuple(sources), (path, raw, transport_mode)
+
+
 def _native_equivalent_receipt_domain_v1(owner, repo, receipt):
     """Classify immutable bytes returned by the exact helper, not caller proof."""
     try:
@@ -2074,6 +2114,8 @@ def _native_equivalent_receipt_domain_v1(owner, repo, receipt):
     except (Exception, SystemExit):
         # An unavailable discriminator cannot authorize the shortcut.
         return False
+
+
 def _native_continuity(repo_root, run_root, *, _source_reads=None, _current_reads=None, _closure_reads=None):
     import base64
     if _source_reads is not None and type(_source_reads) is not list:
@@ -2206,6 +2248,7 @@ def _native_continuity(repo_root, run_root, *, _source_reads=None, _current_read
         epoch=receipt.split('/')[-1].split('@')[0], candidate_head=head, candidate_tree=tree,
         worktree_digest=_graph_hash([_graph_hash([hashlib.sha256(diff).hexdigest(), changed_records]), hashlib.sha256(status).hexdigest(), other]),
         continuity_helper_digest=hashlib.sha256(claim_raw).hexdigest())
+
 def _native_semantics(value, label):
     values = _native_strings(value, label)
     for item in values:
@@ -2216,9 +2259,9 @@ def _native_semantics(value, label):
             if '\\' in path or path.startswith('/') or ':' in path or any((p in {'', '.', '..'} for p in path.split('/'))):
                 raise WorkGraphError(f'{label}: canonical relative POSIX path required')
     return values
+
 def _native_validate_node(node, path):
-    _require_object(node, path)
-    _require_exact_members(node, NATIVE_NODE_FIELDS, path)
+    _require_object(node, path, NATIVE_NODE_FIELDS)
     _native_name(node['id'], path + '.id')
     if not re.fullmatch('[A-Za-z0-9][A-Za-z0-9_.:/-]*', node['id']):
         raise WorkGraphError(f'{path}: invalid stable node identity')
@@ -2247,20 +2290,18 @@ def _native_validate_node(node, path):
         raise WorkGraphError(f'{path}: non-DONE cannot carry DONE evidence')
     future = node['future_consumer']
     if future is not None:
-        _require_object(future, path + '.future_consumer')
-        _require_exact_members(future, {'node', 'condition'}, path + '.future_consumer')
+        _require_object(future, path + '.future_consumer', {'node', 'condition'})
         for key in future:
             _native_name(future[key], path + '.future_consumer.' + key)
     if node['effect'] == 'PREPARATION' and future is None:
         raise WorkGraphError(f'{path}: preparation requires bounded future consumer')
-    context = _require_object(node['context'], path + '.context')
-    _require_exact_members(context, {'locality', 'governor_cost', 'child_cost', 'return_cost', 'useful_value'}, path + '.context')
+    context = _require_object(node['context'], path + '.context', {'locality', 'governor_cost', 'child_cost', 'return_cost', 'useful_value'})
     _native_enum(context['locality'], {'GOVERNOR', 'CHILD', 'EITHER'}, path + '.context.locality')
     for key in ('governor_cost', 'child_cost', 'return_cost', 'useful_value'):
         _native_int(context[key], path + '.context.' + key)
+
 def _native_validate_context(context):
-    _require_object(context, 'native context')
-    _require_exact_members(context, {'host_capacity', 'operator_ceiling', 'reserve', 'route_facts', 'outstanding_deliveries'}, 'native context')
+    _require_object(context, 'native context', {'host_capacity', 'operator_ceiling', 'reserve', 'route_facts', 'outstanding_deliveries'})
     for key in ('host_capacity', 'reserve'):
         _native_int(context[key], 'native context.' + key)
     if context['operator_ceiling'] is not None:
@@ -2269,8 +2310,7 @@ def _native_validate_context(context):
     if type(context['route_facts']) is not list:
         raise WorkGraphError('route facts: array required')
     for fact in context['route_facts']:
-        _require_object(fact, 'route fact')
-        _require_exact_members(fact, {'schema', 'scope', 'obligation', 'generation', 'binding', 'continuity', 'status', 'satisfaction', 'expected_satisfaction', 'source_digest'}, 'route fact')
+        _require_object(fact, 'route fact', {'schema', 'scope', 'obligation', 'generation', 'binding', 'continuity', 'status', 'satisfaction', 'expected_satisfaction', 'source_digest'})
         if fact['schema'] != 'implementaudit.work-graph-route-fact.v1':
             raise WorkGraphError('route fact: unknown schema')
         for key in ('scope', 'generation', 'binding', 'continuity'):
@@ -2290,8 +2330,7 @@ def _native_validate_context(context):
         raise WorkGraphError('outstanding deliveries: array required')
     deliveries = set()
     for delivery in context['outstanding_deliveries']:
-        _require_object(delivery, 'delivery hold')
-        _require_exact_members(delivery, {'id', 'state', 'source_digest'}, 'delivery hold')
+        _require_object(delivery, 'delivery hold', {'id', 'state', 'source_digest'})
         _native_name(delivery['id'], 'delivery hold.id')
         if delivery['id'] in deliveries:
             raise WorkGraphError('duplicate logical delivery hold')
@@ -2299,27 +2338,101 @@ def _native_validate_context(context):
         _native_enum(delivery['state'], {'PENDING', 'UNKNOWN', 'COMMITTED'}, 'delivery hold.state')
         if type(delivery['source_digest']) is not str or not DIGEST_RE.fullmatch(delivery['source_digest']):
             raise WorkGraphError('delivery hold: source digest required')
-_NATIVE_ROUTE_PRODUCER_SHA256='cde0db3f9bbb7203572835dd8311c1f1cd3758baf6ec9aac117b98bb715e5525'
-_NATIVE_ROUTE_PRODUCER_BYTES=371304
-_NATIVE_ROUTE_PRODUCER_PROFILES_V1={_NATIVE_ROUTE_PRODUCER_SHA256:_NATIVE_ROUTE_PRODUCER_BYTES,'ad0367c90db2a23580a2f37ecb6b87d2b774e04ce524a95bf159f038062fafa4':375105,'ba0e378b9f4744b5109317ad10ae98487d12d16060ec737aeb18f55e34fb2451':375105,# Row provenance: SOURCE_MANIFEST.json; no native credit.
-'1bf45fa3104dcde045fcd528d57b601323e9476dcb735afdd88b1c27dde8e9ca':375946,'d060782e690d163e2b0db014be429c64cf976e7b1e8d554113ee8f4843a3b1bb':376700,'8ca0ed9e1313ff2e60a89b88e56f7bf1a52bf6f179f70df1b0b18f1dde0346f8':384034,'87bce990c85c7db9134c788eb14d9d5d5b38c55091fa47b256396ffc99316bbe':385106,'9d5190969b8667395f170cc18ceecd9576644bbdf5f87e14abd62b926680fc8f':385331,'aa60038b82ec1333e55fb19603df42262665dd671360a224c252145d062f6921':384881,'82ac79404b0a4f3feb9ec2263ae2b86bfe274f13353ac6348ac30e91bf00310e':385651,'f43f27cf176a16ea4b1f24b3639313ade487f9a1cab77ad4cd1b8543987feb9e':385958,'1af6389ad074954a25b3fd279674bfa51c0b6d1f2ed18befa94292b324709875':386265,'d420a7b980c7c26408bcc668b6246ac5391988f65395aa842e9e3db57d33deb0':386588,'6cf278b338a2d3fb59c6adc7f93eb90b11946e138d8b8e6cbebba25f606653f0':386914,'684d1f09b49c6a85eb59df59e0aca516503df6ffc1158dac4cbc8d653b2380a2':387234,'aa8628759e157f16ca8c1907a558b34f858aa91d1b2b74a2b6256b123106338a':387559,'5b6bb99bd4430e8b62883cc65a52d04a87c30a8fa7be188fb9f7bdfc1a928989':387801,'66140f18674686efbc87dbc92e4c9f3624637ec181280331d21461cc796d3919':388043,'c0a65ad074c2a157566390cda163d268d6230af707ad36bb13333ffa3cefb6a7':388285,'93cb1869e6800d1ea44d6e21dff8c814110856093723235b13a52ad9da6797b7':388527,'b998eb7c4cd96949e9f20a4e1340b4001fe4e0751225565775fdca1569563cab':388769,'6376a213be2768260461cd9b7c4272d33ed3c9f4ed0d723bd777389815566221':389096,'5e159352f90644e1157a41f3e83c3472c1adf33280a316fe0c56e9d7fe4fb56d':389426,'562a5d778440e759a5212936726b62b7335cbf06a5353587085ed502118e458c':389733,'48cec15ca64568510ebffb206191372d171024f52ca6d033abab25f99b168e8f':389974,'8dcd571ec659467f14c29ba660e629e7ec1897d0f09d57388f58de990bb9576e':390283,'5173e0d1a10c55f49d5e682fb5bd218cc0df7a7761373a0b983cc7eb84bcd29b':390609,'daf6ad9a748e8025a85ee6f6a2f1b6dce7fc38bc6c4946cc9f26e8b81e5e6f84':390923,'25da03e816af13add916bb7ae504ebb6cce8d456271dce97d10e96b2270d3641':391252,'19192374cdce143886aac3460a04afc4519815a7b4ada0b709f341714bd0550e':391570,'042c34370f307be4279d3facef186e03ef388896f2bbd454860834f9363d4d32':392216,'bba5494790f8a01738fe3a7c9c0c7e6f9194e8c605dfc87ed1d2099051b7ff53':392530,'6413d41ab4bf279cb81a80336b0234ce8c5bf28a7ae790974f19a57c7c91a905':392837,'f494eec4e5f7e624dca843005afd4b17f3828841874526c2e035fe28c6bf5c4a':393151,'7f2305da1d5059ee9b010a8122a4901b7e0a42e92f8f9b1191d23326d7ab80ad':393456,'59fd223c0a7493d94a3097c0b7d64327ff310b8af703a215a59fab2ac9ce974d':393766,'e58e0d48e81c195c04baec70ba4ac7ea582e94adc12bcb8052605b9e7a8d38be':407865,'fb8ccdc8b3304d20ea0c6646b18646866bca056ae3d6e1abaa1017a894357182':408187,'d39bb7bea69517a958c4749402a34aa83b687ac6005630d6badb0ea3569a1e5a':408518,'33145f3ef9e861c447b2ec8b3fec5eb874b2ddfcd06852450c900af95118948c':408832,'21e3c68eef6cd508cb5e3e7298d09f12e88b62d7231326a786e2e097a51400f7':409160,'0f658d0cf9a14e5af4c42be469c540d603eed2b24725569251682b49816460cb':409477,}
+
+_NATIVE_ROUTE_PRODUCER_SHA256 = 'cde0db3f9bbb7203572835dd8311c1f1cd3758baf6ec9aac117b98bb715e5525'
+
+
+_NATIVE_ROUTE_PRODUCER_BYTES = 371304
+_NATIVE_ROUTE_PRODUCER_PROFILES_V1 = {
+    '8101a2a2fd68059ca4bf1e04e9c486e402c4fea2a129d673dd11773a56e347cf': 411261,
+    _NATIVE_ROUTE_PRODUCER_SHA256: _NATIVE_ROUTE_PRODUCER_BYTES,
+    '1a3849c63bef757c0b89ccd42dbc5c146857647b49165756791fa3d481302445': 410626,
+    # Historical versions encoded these pins to fit the original 256-KiB reader.
+    'ad0367c90db2a23580a2f37ecb6b87d2b774e04ce524a95bf159f038062fafa4': 375105,
+    'ba0e378b9f4744b5109317ad10ae98487d12d16060ec737aeb18f55e34fb2451': 375105,
+    '1bf45fa3104dcde045fcd528d57b601323e9476dcb735afdd88b1c27dde8e9ca': 375946,
+    'd060782e690d163e2b0db014be429c64cf976e7b1e8d554113ee8f4843a3b1bb': 376700,
+    '8ca0ed9e1313ff2e60a89b88e56f7bf1a52bf6f179f70df1b0b18f1dde0346f8': 384034,
+    '87bce990c85c7db9134c788eb14d9d5d5b38c55091fa47b256396ffc99316bbe': 385106,
+    '9d5190969b8667395f170cc18ceecd9576644bbdf5f87e14abd62b926680fc8f': 385331,
+    'aa60038b82ec1333e55fb19603df42262665dd671360a224c252145d062f6921': 384881,
+    '82ac79404b0a4f3feb9ec2263ae2b86bfe274f13353ac6348ac30e91bf00310e': 385651,
+    'f43f27cf176a16ea4b1f24b3639313ade487f9a1cab77ad4cd1b8543987feb9e': 385958,
+    '1af6389ad074954a25b3fd279674bfa51c0b6d1f2ed18befa94292b324709875': 386265,
+    'd420a7b980c7c26408bcc668b6246ac5391988f65395aa842e9e3db57d33deb0': 386588,
+    '6cf278b338a2d3fb59c6adc7f93eb90b11946e138d8b8e6cbebba25f606653f0': 386914,
+    '684d1f09b49c6a85eb59df59e0aca516503df6ffc1158dac4cbc8d653b2380a2': 387234,
+    'aa8628759e157f16ca8c1907a558b34f858aa91d1b2b74a2b6256b123106338a': 387559,
+    '5b6bb99bd4430e8b62883cc65a52d04a87c30a8fa7be188fb9f7bdfc1a928989': 387801,
+    '66140f18674686efbc87dbc92e4c9f3624637ec181280331d21461cc796d3919': 388043,
+    'c0a65ad074c2a157566390cda163d268d6230af707ad36bb13333ffa3cefb6a7': 388285,
+    '93cb1869e6800d1ea44d6e21dff8c814110856093723235b13a52ad9da6797b7': 388527,
+    'b998eb7c4cd96949e9f20a4e1340b4001fe4e0751225565775fdca1569563cab': 388769,
+    '6376a213be2768260461cd9b7c4272d33ed3c9f4ed0d723bd777389815566221': 389096,
+    '5e159352f90644e1157a41f3e83c3472c1adf33280a316fe0c56e9d7fe4fb56d': 389426,
+    '562a5d778440e759a5212936726b62b7335cbf06a5353587085ed502118e458c': 389733,
+    '48cec15ca64568510ebffb206191372d171024f52ca6d033abab25f99b168e8f': 389974,
+    '8dcd571ec659467f14c29ba660e629e7ec1897d0f09d57388f58de990bb9576e': 390283,
+    '5173e0d1a10c55f49d5e682fb5bd218cc0df7a7761373a0b983cc7eb84bcd29b': 390609,
+    'daf6ad9a748e8025a85ee6f6a2f1b6dce7fc38bc6c4946cc9f26e8b81e5e6f84': 390923,
+    '25da03e816af13add916bb7ae504ebb6cce8d456271dce97d10e96b2270d3641': 391252,
+    '19192374cdce143886aac3460a04afc4519815a7b4ada0b709f341714bd0550e': 391570,
+    '042c34370f307be4279d3facef186e03ef388896f2bbd454860834f9363d4d32': 392216,
+    'bba5494790f8a01738fe3a7c9c0c7e6f9194e8c605dfc87ed1d2099051b7ff53': 392530,
+    '6413d41ab4bf279cb81a80336b0234ce8c5bf28a7ae790974f19a57c7c91a905': 392837,
+    'f494eec4e5f7e624dca843005afd4b17f3828841874526c2e035fe28c6bf5c4a': 393151,
+    '7f2305da1d5059ee9b010a8122a4901b7e0a42e92f8f9b1191d23326d7ab80ad': 393456,
+    '59fd223c0a7493d94a3097c0b7d64327ff310b8af703a215a59fab2ac9ce974d': 393766,
+    'e58e0d48e81c195c04baec70ba4ac7ea582e94adc12bcb8052605b9e7a8d38be': 407865,
+    'fb8ccdc8b3304d20ea0c6646b18646866bca056ae3d6e1abaa1017a894357182': 408187,
+    '839d96ef995a43a86034839eed86eba0ace5b5e31fb4ba43d147ae532bc1850b': 408520,
+    '30ab1a451326be4af7d46e69ace1acd04f67f8b289e21a9b168bd79af9fcd944': 408763,
+    '96306e533184c471de81a88b000d4a3bff4b13b1e0aa33b53a6848fd47543543': 409006,
+    '2308eb3ca555489de9a349bd6879a7163086da8e9fbe06bc45bb04b980b964cc': 409328,
+    '9afbc7e3a54059f9a7065c24b37a84d91bdc4dfd96a7ef0f508b5b1eb8e9c9e4': 409651,
+    'd39bb7bea69517a958c4749402a34aa83b687ac6005630d6badb0ea3569a1e5a': 408518,
+    '42a489109e8ebec2657cd7796f5f3d113fabc8b7072a365b9827e7ab07ae9b3f': 410312,
+    '33145f3ef9e861c447b2ec8b3fec5eb874b2ddfcd06852450c900af95118948c': 408832,
+    '2b052c202de30a23c0d68b005860322b78733eeb53bacdc75b038b5fd044a354': 411503,
+    'ad3c2fec625e112ea3d2a0dada66be8a9800e650976bd3aca2509fd14246cb02': 411745,
+    '6fe62ffb1186e0a2234147335bbd8038017eb8e6a75262c1473896d3f24bd2fc': 411987,
+    'ec740eea1bc0fcbdaff245fe6f7b1ff08b7c1dde5cf37ca6cf3e677cf590b7b2': 412228,
+    '27524bf37cc5bf89b5c4ca1081352f1f67ac143a9c2f241bb81e2f025c69b262': 412469,
+    '67f8fa0d0fd1dd1ff5908c80ca7cc95dd644c0977b8c7d717fd9fcfdcf8953e8': 412710,
+    '7ecab75ac5be430104252ca1f9cafe3f8bd18bd39e3b1633bf49ae9684a7edec': 412951,
+    '2b7ff48b45d8b6c858e34f3930049abcf2e6e1dfb6b4ca143f66ec88e9cfd5c9': 413192,
+    'a3481380128f9f8e79269652afb1929162d35f6095bccccd4addb2bbcfdd34ec': 413433,
+    '14cb8a27644e2850f96ec8bd9e487eb7aabb37b96335c56f7290c47affe08875': 413674,
+}
+
+
+
 _NATIVE_ROUTE_OBSERVATION_KEY = object()
+
+
 _CAPTURED_ROUTE_REPLAY_KEY = object()
+
+
 class _RouteScopeObservation:
     """In-process acquisition/replay witness, never accepted from JSON."""
     __slots__ = ('value', 'key', 'receiver_binding')
+
     def __init__(self, value, key, *, receiver_binding=None):
         if key is not _NATIVE_ROUTE_OBSERVATION_KEY and key is not _CAPTURED_ROUTE_REPLAY_KEY:
             raise WorkGraphError('route observation must be issued by its owner acquisition or captured replay')
         self.value = copy.deepcopy(value)
         self.key = key
         self.receiver_binding = copy.deepcopy(receiver_binding)
+
+
 def _route_observation_value(observation):
     if (type(observation) is not _RouteScopeObservation or
             (observation.key is not _NATIVE_ROUTE_OBSERVATION_KEY and
              observation.key is not _CAPTURED_ROUTE_REPLAY_KEY)):
         raise WorkGraphError('caller route data cannot replace owner acquisition')
     return copy.deepcopy(observation.value)
+
+
 def _native_receiver_binding_v1(observation):
     """Validate captured binding semantics; only live owner intake authenticates."""
     scope = _route_observation_value(observation)
@@ -2334,6 +2447,7 @@ def _native_receiver_binding_v1(observation):
             or value['route_scope_digest'] != scope['digest'] or scope['route']['route_state'] != 'SATISFIED'
             or scope['route']['decision'] != 'REQUIRED'):
         raise WorkGraphError('receiver binding is not the current accepted fixed executor')
+
     def decode_wire(wire):
         _require_exact_members(wire, {'bytes', 'digest', 'bytes_b64'}, 'receiver binding bytes')
         if (type(wire['bytes']) is not int or not 0 < wire['bytes'] <= 1024 * 1024
@@ -2347,6 +2461,7 @@ def _native_receiver_binding_v1(observation):
                 or wire['digest'] != 'sha256:' + hashlib.sha256(raw).hexdigest()):
             raise WorkGraphError('receiver binding bytes changed')
         return raw, decode_strict_json_bytes(raw, 'receiver binding document')
+
     raw, record = decode_wire(value['record'])
     _require_object(record, 'receiver canonical record')
     if (hashlib.sha256(raw).hexdigest() != scope['source']['record_sha256']
@@ -2363,9 +2478,8 @@ def _native_receiver_binding_v1(observation):
         raise WorkGraphError('receiver mission text is missing')
     mission = decode_strict_json_bytes(event['body'].encode(), 'receiver mission')
     _require_exact_members(mission, {'schema', 'policy_digest', 'scope', 'mission', 'authority_ceiling'}, 'receiver mission')
-    policy = _require_object(value['policy'], 'receiver policy')
-    _require_exact_members(policy, {'schema', 'profile_id', 'selection_pin', 'instance_selection', 'provider', 'code_pins',
-        'receiver_argv', 'receiver_node', 'consumer', 'artifact_root', 'root_thread_id', 'root_agent_path'}, 'receiver policy')
+    policy = _require_object(value['policy'], 'receiver policy', {'schema', 'profile_id', 'selection_pin', 'instance_selection', 'provider', 'code_pins',
+        'receiver_argv', 'receiver_node', 'consumer', 'artifact_root', 'root_thread_id', 'root_agent_path'})
     _require_object(policy['code_pins'], 'receiver policy code pins')
     if (mission['schema'] != 'implementaudit.ordinary-review-mission.v1' or mission['authority_ceiling'] != 'NONE'
             or mission['scope'] != scope['scope'] or mission['policy_digest'] != _graph_hash(policy)
@@ -2395,6 +2509,8 @@ def _native_receiver_binding_v1(observation):
     if policy['receiver_node'] == policy['consumer']:
         raise WorkGraphError('receiver and JOIN must be distinct')
     return value
+
+
 def _native_fixed_receiver_matches_v1(node, nodes, relation, binding):
     if binding is None:
         return False
@@ -2406,6 +2522,8 @@ def _native_fixed_receiver_matches_v1(node, nodes, relation, binding):
         and node['resources'] == ['semantic:writer:r0033-ordinary-receiver-receipt'] and node['authority'] == []
         and node['id'] in relation['affected_nodes'] and node['id'] not in relation['direct_nodes']
         and consumer.get('kind') == 'JOIN' and consumer.get('requires') == [node['id']] and consumer.get('optional') == [])
+
+
 def _native_validate_route_scope_v1(value, binding):
     """Validate the captured interface, not the authenticity of its caller."""
     _check_graph_seal(value, 'implementaudit.current-route-scope.v1')
@@ -2416,42 +2534,36 @@ def _native_validate_route_scope_v1(value, binding):
     }, 'current route scope')
     if value['authority_ceiling'] != 'READ_ONLY_CURRENT_ROUTE_FACT' or value['establishes'] != []:
         raise WorkGraphError('current route scope: foreign authority')
-    route = _require_object(value['route'], 'current route')
-    _require_exact_members(route, {
+    route = _require_object(value['route'], 'current route', {
         'controller_id', 'controller_record_oid', 'ref', 'record_oid',
         'record_identity', 'decision', 'classification', 'route_transaction_id',
         'obligation_id', 'route_state',
-    }, 'current route')
-    owner = _require_object(value['owner'], 'current route owner')
-    _require_exact_members(owner, {
+    })
+    owner = _require_object(value['owner'], 'current route owner', {
         'controller_id', 'claim_id', 'explicit_run_root',
         'continuity_generation', 'continuity_receipt',
-    }, 'current route owner')
+    })
     expected = dict(controller_id=binding['controller'], claim_id=binding['claim'],
                     continuity_generation=binding['epoch'], continuity_receipt=binding['receipt'])
     if any(owner.get(key) != item for key, item in expected.items()) or route['controller_id'] != owner['controller_id']:
         raise WorkGraphError('current route scope: stale or foreign graph continuity')
     for key, item in owner.items():
         _native_name(item, 'current route owner.' + key)
-    host = _require_object(value['host'], 'current route host')
-    _require_exact_members(host, {'host_id', 'host_session_id', 'host_binding_generation', 'host_correlation_id'}, 'current route host')
+    host = _require_object(value['host'], 'current route host', {'host_id', 'host_session_id', 'host_binding_generation', 'host_correlation_id'})
     for key, item in host.items():
         _native_name(item, 'current route host.' + key)
     if not re.fullmatch('G[0-9A-F]{4}', host['host_binding_generation']):
         raise WorkGraphError('current route scope: invalid host generation')
-    scope = _require_object(value['scope'], 'current route scope identity')
-    _require_exact_members(scope, {'identity', 'digest'}, 'current route scope identity')
+    scope = _require_object(value['scope'], 'current route scope identity', {'identity', 'digest'})
     _native_name(scope['identity'], 'current route scope identity')
     if scope['digest'] != 'sha256:' + _graph_hash({'identity': scope['identity']}):
         raise WorkGraphError('current route scope: contradictory scope digest')
-    boundary = _require_object(value['boundary'], 'current route boundary')
-    _require_exact_members(boundary, {'kind', 'event_id', 'digest'}, 'current route boundary')
+    boundary = _require_object(value['boundary'], 'current route boundary', {'kind', 'event_id', 'digest'})
     for key in ('kind', 'event_id'):
         _native_name(boundary[key], 'current route boundary.' + key)
     if boundary['digest'] != 'sha256:' + _graph_hash({k: boundary[k] for k in ('kind', 'event_id')}):
         raise WorkGraphError('current route scope: contradictory boundary digest')
-    source = _require_object(value['source'], 'current route source')
-    _require_exact_members(source, {'predicate_version', 'record_schema', 'producer_sha256', 'record_sha256'}, 'current route source')
+    source = _require_object(value['source'], 'current route source', {'predicate_version', 'record_schema', 'producer_sha256', 'record_sha256'})
     if (source['predicate_version'] != 'R0033.route-predicate.v1'
             or source['record_schema'] != 'implementaudit.route-decision.v1'
             or type(source['producer_sha256']) is not str
@@ -2484,40 +2596,26 @@ def _native_validate_route_scope_v1(value, binding):
     elif value['satisfaction'] is not None:
         raise WorkGraphError('current route scope: non-satisfied route carries satisfaction')
     return value
+
+
 def _native_route_scope_module_v1():
     """Fixed sibling source only: no module, path, callback or Boolean override."""
-    import stat
-    import types
     path = pathlib.Path(__file__).resolve().with_name('route-transaction.py')
-    flags = os.O_RDONLY | getattr(os, 'O_BINARY', 0) | getattr(os, 'O_NOFOLLOW', 0) | getattr(os, 'O_NONBLOCK', 0)
-    identity = lambda s: (s.st_dev, s.st_ino, s.st_mode, s.st_size, s.st_mtime_ns, s.st_ctime_ns)
     try:
-        before = path.lstat()
-        if (not stat.S_ISREG(before.st_mode) or stat.S_ISLNK(before.st_mode)
-                or getattr(before, 'st_file_attributes', 0) & 0x400):
-            raise WorkGraphError('native route producer is not a non-aliased regular file')
-        with os.fdopen(os.open(path, flags), 'rb') as stream:
-            opened = os.fstat(stream.fileno())
-            if not stat.S_ISREG(opened.st_mode) or identity(opened) != identity(before):
-                raise WorkGraphError('native route producer source identity changed')
-            raw = stream.read(max(_NATIVE_ROUTE_PRODUCER_PROFILES_V1.values()) + 1)
-            after = os.fstat(stream.fileno())
-        named = path.lstat()
+        raw = _profiled_source(path, _NATIVE_ROUTE_PRODUCER_PROFILES_V1,
+                               WorkGraphError('native route producer source identity changed'),
+                               WorkGraphError('native route producer is not a non-aliased regular file'))
     except OSError as exc:
         raise WorkGraphError('native route producer is unavailable') from exc
-    if (identity(before) != identity(opened) or identity(opened) != identity(after)
-            or identity(after) != identity(named)
-            or _NATIVE_ROUTE_PRODUCER_PROFILES_V1.get(hashlib.sha256(raw).hexdigest()) != len(raw)):
-        raise WorkGraphError('native route producer source identity changed')
-    module = types.ModuleType('_implementaudit_r0035_route_scope_owner')
-    module.__file__ = str(path)
     try:
-        exec(compile(raw, str(path), 'exec'), module.__dict__)
+        module = _module_from_profile('_implementaudit_r0035_route_scope_owner', path, raw)
     except ImportError as exc:
         raise WorkGraphError('native route producer dependency is unavailable or mismatched') from exc
     if not callable(getattr(module, 'read_current_route_scope_v1', None)):
         raise WorkGraphError('native route producer interface is unavailable')
     return module, path, raw
+
+
 def _native_route_relation_v1(nodes, context, binding, route_scope, source_digest):
     _native_validate_route_scope_v1(route_scope, binding)
     scope = route_scope['scope']['identity']
@@ -2562,16 +2660,22 @@ def _native_route_relation_v1(nodes, context, binding, route_scope, source_diges
         'affected_rule': 'DIRECT_SCOPE_THEN_REQUIRED_OPTIONAL_DEPENDENTS_AND_ANCESTORS',
         'context_route_fact_authority': 'CAPTURED_ONLY_NOT_CONSUMED_AS_NATIVE',
     }
+
+
 def export_native_route_relation_v1(graph):
     """Project the exact owner relation; captured graphs remain captured data."""
     _check_graph_seal(graph, 'implementaudit.native-work-graph.v1')
     if graph['schema'] != 'implementaudit.native-work-graph.v2':
         raise WorkGraphError('native graph has no owner-backed route relation')
     return _seal_graph(dict(copy.deepcopy(graph['route_relation']), graph_digest=graph['digest']))
+
+
 def validate_native_route_relation_v1(graph, relation):
     if relation != export_native_route_relation_v1(graph):
         raise WorkGraphError('affected-node relation differs from the complete owner projection')
     return relation
+
+
 def bind_native_route_relation_v1(graph, canonical_work_graph_bytes):
     """Bind the derivative relation to the existing current WORK_GRAPH owner.
 
@@ -2597,6 +2701,8 @@ def bind_native_route_relation_v1(graph, canonical_work_graph_bytes):
     relation['canonical_work_graph_sha256'] = hashlib.sha256(canonical_work_graph_bytes).hexdigest()
     relation['canonical_work_graph_schema'] = canonical['schema']
     return _seal_graph(relation)
+
+
 def _native_route_block(fact, acquisition, *, scope=None, route_observation=None, binding=None):
     if acquisition == 'NATIVE_CONTINUITY_VERIFIED':
         if route_observation is None:
@@ -2611,6 +2717,7 @@ def _native_route_block(fact, acquisition, *, scope=None, route_observation=None
         return None if satisfied else 'ROUTE_UNSATISFIED'
     satisfied = fact is not None and (fact['status'] == 'NOT_REQUIRED' or (fact['status'] == 'SATISFIED' and fact['satisfaction'] is not None and (fact['satisfaction'] == fact['expected_satisfaction'])))
     return None if satisfied else 'ROUTE_UNSATISFIED'
+
 def _native_validate_binding(binding, nodes):
     """Validate a complete captured binding, without authenticating its caller.
 
@@ -2643,14 +2750,14 @@ def _native_validate_binding(binding, nodes):
     expected = {p for n in nodes.values() for p in n['reads'] + n['invalidators'] if p.startswith('path:')}
     _require_exact_members(reads, expected, 'native binding.read_set')
     for record in reads.values():
-        _require_object(record, 'native binding read record')
-        _require_exact_members(record, {'status', 'sha256'}, 'native binding read record')
+        _require_object(record, 'native binding read record', {'status', 'sha256'})
         _native_enum(record['status'], {'MISSING', 'PRESENT_FILE', 'PRESENT_DIRECTORY'}, 'native binding read status')
         if record['status'] == 'MISSING':
             if record['sha256'] is not None:
                 raise WorkGraphError('native binding: missing input cannot have a content digest')
         elif type(record['sha256']) is not str or not DIGEST_RE.fullmatch(record['sha256']):
             raise WorkGraphError('native binding: present input needs a content digest')
+
 def _compile_native_documents_v1(snapshot, binding, *, acquire_only=False, _route_observation=None, _completion=None, _canonical_work_graph=None):
     before = copy.deepcopy(binding)
     route_scope = _route_observation_value(_route_observation) if _route_observation is not None else None
@@ -2669,8 +2776,7 @@ def _compile_native_documents_v1(snapshot, binding, *, acquire_only=False, _rout
     for key in ('campaign', 'root', 'original_scope'):
         _native_name(state[key], 'native STATE.' + key)
     inventory = set(_native_strings(state['nodes'], 'native STATE.nodes'))
-    event = _require_object(state['event'], 'native event')
-    _require_exact_members(event, {'id', 'kind', 'subject'}, 'native event')
+    event = _require_object(state['event'], 'native event', {'id', 'kind', 'subject'})
     _native_name(event['id'], 'native event.id')
     _native_enum(event['kind'], {'RETURN', 'JOIN', 'REDERIVE', 'REMINDER', 'INTERRUPTION'}, 'native event.kind')
     _native_name(event['subject'], 'native event.subject')
@@ -2789,6 +2895,7 @@ def _compile_native_documents_v1(snapshot, binding, *, acquire_only=False, _rout
         node['blocked_reasons'] = sorted(set(reasons))
     before['source_digest'] = source_digest
     return _seal_graph(dict(schema='implementaudit.completion-projection.v1' if _completion is not None else 'implementaudit.native-work-graph.v2' if route_scope is not None else 'implementaudit.native-work-graph.v1', **({'route_scope': route_scope, 'route_relation': route_relation} if route_scope is not None else {}), **({'receiver_binding': receiver_binding} if receiver_binding is not None else {}), **({'canonical_work_graph':_canonical_work_graph.decode('utf-8')} if _canonical_work_graph is not None else {}), binding=before, campaign=state['campaign'], root=state['root'], original_scope=state['original_scope'], event=event, context=state['context'], source_inventory=source_inventory, source_documents={path: data.decode('utf-8') for path, data in snapshot.items()}, nodes=[nodes[name] for name in sorted(nodes)], population={s: sum((n['state'] == s for n in nodes.values())) for s in KNOWN_STATES}, authority='NONE'))
+
 def _native_input_policy_v1(owner, root, relative, git_policy):
     reason = owner._repository_path_policy(relative)
     if reason is not None:
@@ -2800,6 +2907,8 @@ def _native_input_policy_v1(owner, root, relative, git_policy):
             relative, text=False, allowed_returncodes=(0, 1))
         if result.returncode == 0:
             raise WorkGraphError('native declared input policy refused: git-ignored-path')
+
+
 def _acquire_native_read_set(nodes, input_root):
     import stat
     owner, owner_path, owner_raw = _native_static_owner_module_v1()
@@ -2860,6 +2969,7 @@ def _acquire_native_read_set(nodes, input_root):
     if final_path != owner_path or final_raw != owner_raw:
         raise WorkGraphError('native static source owner changed during input acquisition')
     return result
+
 # Constructed intake is selected only without repo_root, never after native refusal.
 def _constructed_source_snapshot_v1(run_root):
     root = pathlib.Path(run_root)
@@ -2886,6 +2996,8 @@ def _constructed_source_snapshot_v1(run_root):
         except OSError as exc:
             raise WorkGraphError(f'native source unreadable: {path.name}') from exc
     return result
+
+
 def _acquire_constructed_read_set_v1(nodes, input_root):
     root = pathlib.Path(input_root).resolve()
     result = {}
@@ -2918,6 +3030,9 @@ def _acquire_constructed_read_set_v1(nodes, input_root):
         else:
             raise WorkGraphError('native input is not a regular file or directory')
     return result
+
+
+
 @contextlib.contextmanager
 def observe_native_run_v1(run_root, repo_root=None, *, input_root=None, expected_current=None,
                           _continuity_sources=None, _episode_outputs=None, _continuity_closures=None):
@@ -2927,6 +3042,8 @@ def observe_native_run_v1(run_root, repo_root=None, *, input_root=None, expected
                 _episode_outputs=_episode_outputs,_continuity_closures=_continuity_closures,
                 _canonical_sources=canonical_sources) as raw:
             yield raw
+
+
 @contextlib.contextmanager
 def _observe_native_run_current_sources_v1(run_root, repo_root=None, *, input_root=None, expected_current=None,
                           _continuity_sources=None, _episode_outputs=None, _continuity_closures=None,
@@ -3077,6 +3194,8 @@ def _observe_native_run_current_sources_v1(run_root, repo_root=None, *, input_ro
         _, final_path, final_raw = _native_route_scope_module_v1()
         if final_path != producer_path or final_raw != producer_raw:
             raise WorkGraphError('native route producer changed during intake')
+
+
 @contextlib.contextmanager
 def _observe_native_sources_v2(run_root, repo_root, input_root, expected_current, *, version, episode):
     """Private envelope composition; every sink is created by this owner."""
@@ -3109,41 +3228,53 @@ def _observe_native_sources_v2(run_root, repo_root, input_root, expected_current
         raise WorkGraphError('native executed continuity sources changed during observation')
     if version == 2 and (len(closures) != 2 or closures[1] != closures[0]):
         raise WorkGraphError('native executed continuity closure changed during observation')
+
+
 @contextlib.contextmanager
 def observe_native_run_sources_v1(run_root, repo_root, *, input_root=None, expected_current=None):
     """Retain the exact historical two-source envelope; six sources require v2."""
     with _observe_native_sources_v2(run_root, repo_root, input_root, expected_current,
                                    version=1, episode=False) as raw:
         yield raw
+
+
 @contextlib.contextmanager
 def observe_native_run_episode_sources_v1(run_root, repo_root, *, input_root=None, expected_current=None):
     """Retain the historical episode envelope for its two-source composition."""
     with _observe_native_sources_v2(run_root, repo_root, input_root, expected_current,
                                    version=1, episode=True) as raw:
         yield raw
+
+
 @contextlib.contextmanager
 def observe_native_run_sources_v2(run_root, repo_root, *, input_root=None, expected_current=None):
     """Observe the complete executed source closure, provisional until exit."""
     with _observe_native_sources_v2(run_root, repo_root, input_root, expected_current,
                                    version=2, episode=False) as raw:
         yield raw
+
+
 @contextlib.contextmanager
 def observe_native_run_episode_sources_v2(run_root, repo_root, *, input_root=None, expected_current=None):
     """Observe graph, complete continuity closure and ordinary episode together."""
     with _observe_native_sources_v2(run_root, repo_root, input_root, expected_current,
                                    version=2, episode=True) as raw:
         yield raw
+
+
 def read_native_run_v1(run_root, repo_root=None, *, input_root=None):
     """Return a projection only after the complete native observation closes."""
     with observe_native_run_v1(run_root, repo_root, input_root=input_root) as raw:
         projection = decode_strict_json_bytes(raw, 'native run observation')
     return projection
+
 def _semantic_overlap(left, right):
     for a in left:
         for b in right:
             if a == b or (a.startswith('path:') and b.startswith('path:') and (a.startswith(b + '/') or b.startswith(a + '/'))):
                 return True
     return False
+
 def _bounded_selection_v1(candidates, active, capacity, *, semantic=False):
     """One bounded selection loop shared by the recovered and native routes."""
     occupied = sum((max(1, int(c['resource_demand'])) for c in active))
@@ -3166,6 +3297,7 @@ def _bounded_selection_v1(candidates, active, capacity, *, semantic=False):
         remaining -= demand
         holds.append(cell)
     return (selected, deferred, occupied, free)
+
 def cheap_path_v1(total_cells, ready_cells, capacity):
     for name, value in (('total', total_cells), ('ready', ready_cells), ('capacity', capacity)):
         _native_int(value, name)
@@ -3173,9 +3305,11 @@ def cheap_path_v1(total_cells, ready_cells, capacity):
         raise WorkGraphError('cheap path census contradiction')
     graph_required = total_cells >= 3 and ready_cells >= 2 and (capacity >= 2)
     return dict(graph_required=graph_required, mode='GRAPH_CANDIDATE' if graph_required else 'CHEAP_SERIAL', authority='NONE')
+
 def select_native_frontier_v1(graph):
     _check_graph_seal(graph, 'implementaudit.native-work-graph.v1')
     return _select_native_frontier_v1(graph)
+
 def _select_native_frontier_v1(graph, _active=None):
     context = graph['context']
     capacity = max(0, context['host_capacity'] - context['reserve'])
@@ -3204,6 +3338,7 @@ def _select_native_frontier_v1(graph, _active=None):
     identity = _graph_hash([graph['digest'], graph['event'], selected] + ([] if _active is None else [_active]))
     mode = cheap_path_v1(sum((n['kind'] in {'TASK', 'JOIN'} for n in nodes)), len(candidates), free)
     return dict(schema='implementaudit.native-dispatch.v1', graph_digest=graph['digest'], event=copy.deepcopy(graph['event']), dispatch_id=identity, selected=selected, inputs={n['id']: n['input_digest'] for n in nodes if n['id'] in selected}, capacity=capacity, active_occupancy=occupied, free_capacity=free, deferred=dict(sorted(deferred.items())), blocked={n['id']: n['blocked_reasons'] for n in nodes if n['state'] == 'BLOCKED'}, placements={name: placements[name] for name in selected}, mode=mode['mode'], graph_required=mode['graph_required'], authority='NONE')
+
 def derive_completion_frontier_v1(graph, outcomes):
     """Pure contract overlay, never accepted-result custody or dispatch authority."""
     _check_graph_seal(graph, 'implementaudit.native-work-graph.v1')
@@ -3212,14 +3347,14 @@ def derive_completion_frontier_v1(graph, outcomes):
     for name, value in outcomes.items():
         if name not in nodes or nodes[name]['kind'] not in {'TASK', 'JOIN'}:
             raise WorkGraphError('completion cannot grant ancestor or foreign scope')
-        _require_object(value, 'completion outcome')
-        _require_exact_members(value, {'status', 'digest'}, 'completion outcome')
+        _require_object(value, 'completion outcome', {'status', 'digest'})
         _native_enum(value['status'], {'PASS', 'FAIL', 'PARTIAL', 'NONVERDICT', 'UNKNOWN', 'PENDING', 'INTERRUPTED', 'TRANSPORT_FAILURE', 'RECOVERY_CUSTODY_UNVERIFIED'}, 'completion status')
         _require_digest(value['digest'], 'completion digest')
     projection = _replay_native_graph_v1(graph, outcomes)
     dispatch = _select_native_frontier_v1(projection, [n for n in projection['nodes'] if n['state'] == 'ACTIVE' or outcomes.get(n['id'], {}).get('status') in {'PENDING', 'UNKNOWN', 'RECOVERY_CUSTODY_UNVERIFIED'}])
     dispatch.update(schema='implementaudit.completion-frontier.v1', source_graph_digest=graph['digest'], states={n['id']: n['state'] for n in projection['nodes']}, native_dispatch_authorized=False)
     return dispatch
+
 def diff_native_graphs_v1(previous, current):
     for graph in (previous, current):
         _check_graph_seal(graph, 'implementaudit.native-work-graph.v1')
@@ -3234,6 +3369,7 @@ def diff_native_graphs_v1(previous, current):
                 changed.add(cursor)
                 cursor = source[cursor]['parent']
     return dict(invalidated=sorted(changed), preserved=sorted((old.keys() & new.keys()) - changed), removed=sorted(old.keys() - new.keys()), added=sorted(new.keys() - old.keys()), recompute_required=previous['digest'] != current['digest'], authority='NONE')
+
 def reconcile_native_results_v1(dispatched_graph, current_graph, dispatch, results, join_id):
     """Read-only result normalization. Current graph must be freshly reacquired
     by the consumer; a supplied hash is not native currentness authentication.
@@ -3253,8 +3389,7 @@ def reconcile_native_results_v1(dispatched_graph, current_graph, dispatch, resul
     statuses = {'PASS', 'FAIL', 'PARTIAL', 'NONVERDICT', 'UNKNOWN', 'PENDING', 'INTERRUPTED', 'TRANSPORT_FAILURE'}
     fields = {'schema', 'node', 'dispatch_id', 'graph_digest', 'input_digest', 'status', 'terminal', 'exit_code', 'evidence_digest', 'independence_key', 'scope'}
     for result in results:
-        _require_object(result, 'result')
-        _require_exact_members(result, fields, 'result')
+        _require_object(result, 'result', fields)
         if result['schema'] != 'implementaudit.work-result.v1':
             raise WorkGraphError('result: unknown schema')
         name = result['node']
@@ -3282,6 +3417,7 @@ def reconcile_native_results_v1(dispatched_graph, current_graph, dispatch, resul
     if delta['recompute_required']:
         return dict(status='RECOMPUTE_REQUIRED', **delta)
     return _join_native_results_v1(current_graph, mapped, join_id)
+
 def _join_native_results_v1(graph, mapped, join_id):
     nodes = {n['id']: n for n in graph['nodes']}
     join = nodes[join_id]
@@ -3316,6 +3452,7 @@ def _join_native_results_v1(graph, mapped, join_id):
             if len(set(keys)) != len(keys) or (None not in evidence and len(set(evidence)) != len(evidence)) or common:
                 status = 'NONVERDICT' if status != 'FAIL' else status
     return dict(schema='implementaudit.native-join.v1', status=status, all_required_settled=all_settled, required=sorted(required), optional=sorted(optional), missing=missing, omitted_optional=sorted(optional - mapped.keys()), retained_scopes={name: result['scope'] for name, result in sorted(mapped.items())}, graph_digest=graph['digest'], consumer=join_id, authority='NONE', lifecycle_credit='NONE')
+
 def _recursive_context_v1(graph, plan, subject):
     nodes = {n['id']: n for n in graph['nodes']}
     ancestors, cursor = ([], subject)
@@ -3330,6 +3467,7 @@ def _recursive_context_v1(graph, plan, subject):
         consumers[name] = node['future_consumer'] or dict(node=node['parent'] or graph['root'], condition='scoped result reconsideration')
     directions = {'INWARD': sorted((n['id'] for n in graph['nodes'] if n['parent'] == ancestors[0])), 'OUTWARD': sorted((n['id'] for n in graph['nodes'] if n['parent'] in ancestors[1:] and n['id'] not in ancestors)), 'FORWARD': sorted((n['id'] for n in graph['nodes'] if n['future_consumer'] is not None)), 'BACKWARD': sorted((n['id'] for n in graph['nodes'] if n['kind'] == 'JOIN'))}
     return dict(plan, schema='implementaudit.recursive-transition.v1', campaign=graph['campaign'], root=graph['root'], original_scope=graph['original_scope'], ancestors=ancestors, directions=directions, consumers=consumers)
+
 def compile_recursive_transition_v1(graph, history):
     _check_graph_seal(graph, 'implementaudit.native-work-graph.v1')
     if type(history) is not list:
@@ -3366,6 +3504,7 @@ def compile_recursive_transition_v1(graph, history):
     if replay:
         result.update(selected=[], mode='NO_REDISPATCH')
     return _seal_graph(result)
+
 def check_recursive_execution_v1(graph, history, transition, executions, consumptions):
     """Consume source-bound records, not a caller-resealed population.
 
@@ -3382,8 +3521,7 @@ def check_recursive_execution_v1(graph, history, transition, executions, consump
     nodes = {n['id']: n for n in graph['nodes']}
     done, used = ({}, {})
     for record in executions:
-        _require_object(record, 'execution')
-        _require_exact_members(record, {'node', 'dispatch_id', 'graph_digest', 'input_digest', 'input_root_identity', 'read_set', 'output_digest', 'exit_code'}, 'execution')
+        _require_object(record, 'execution', {'node', 'dispatch_id', 'graph_digest', 'input_digest', 'input_root_identity', 'read_set', 'output_digest', 'exit_code'})
         if record['node'] not in expected or record['node'] in done:
             raise WorkGraphError('unknown or duplicate execution')
         if record['dispatch_id'] != transition['dispatch_id'] or type(record['exit_code']) is not int or record['exit_code'] != 0:
@@ -3398,8 +3536,7 @@ def check_recursive_execution_v1(graph, history, transition, executions, consump
     if set(done) != expected:
         raise WorkGraphError('missing execution for selected useful work')
     for record in consumptions:
-        _require_object(record, 'consumption')
-        _require_exact_members(record, {'node', 'consumer', 'condition', 'input_digest', 'input_root_identity', 'read_set_digest', 'output_digest', 'decision_before', 'decision_after'}, 'consumption')
+        _require_object(record, 'consumption', {'node', 'consumer', 'condition', 'input_digest', 'input_root_identity', 'read_set_digest', 'output_digest', 'decision_before', 'decision_after'})
         name = record['node']
         if name not in expected or name in used:
             raise WorkGraphError('unknown or duplicate consumer input')
@@ -3416,6 +3553,7 @@ def check_recursive_execution_v1(graph, history, transition, executions, consump
         raise WorkGraphError('missing consumer for selected useful work')
     status = 'PORTABLE_RECORDS_CONSUMED' if expected else 'NO_REDISPATCH_AT_SUPPLIED_HISTORY' if transition['mode'] == 'NO_REDISPATCH' else 'NO_ELIGIBLE_EXECUTION'
     return dict(schema='implementaudit.recursive-execution.v1', status=status, event_receipt=dict(event_id=transition['event']['id'], graph_digest=transition['graph_digest'], dispatch_id=transition['dispatch_id'], consumed=transition['selected'], source_graph=copy.deepcopy(graph)) if expected else None, consumed=sorted(used), authority='NONE', native_campaign_proven=False, evidence_scope='SOURCE_BOUND_EXECUTION_AND_CONSUMPTION_RECORDS', process_attestation='EXTERNAL_TO_PURE_CHECKER')
+
 def verifier_registered_tests_v1(registry_bytes):
     """Discover test invocations from the actual canonical owner, not a count."""
     try:
@@ -3426,6 +3564,7 @@ def verifier_registered_tests_v1(registry_bytes):
     if len(tests) != len(set(tests)):
         raise WorkGraphError('verifier registration: duplicate test')
     return sorted(tests)
+
 def compile_verifier_graph_v1(registry_bytes, test_paths, environment):
     """Map every registry byte to one ordered executable node.
 
@@ -3504,6 +3643,7 @@ def compile_verifier_graph_v1(registry_bytes, test_paths, environment):
     if sorted(test_nodes) != registered or offset != len(registry_bytes):
         raise WorkGraphError('verifier registry coverage mismatch')
     return _seal_graph(dict(schema='implementaudit.verifier-work-graph.v1', registry_sha256=hashlib.sha256(registry_bytes).hexdigest(), covered_bytes=offset, environment=environment, nodes=nodes, test_nodes=test_nodes, ordering='LEGACY_SERIAL_PRESERVED', selective_reuse='UNQUALIFIED_READ_SETS_REFUSE_REUSE', canonical_route_changed=False, authority='NONE'))
+
 def verifier_command_stream_v1(graph, current_registry_bytes):
     _check_graph_seal(graph, 'implementaudit.verifier-work-graph.v1')
     if graph['registry_sha256'] != hashlib.sha256(current_registry_bytes).hexdigest():
@@ -3514,6 +3654,7 @@ def verifier_command_stream_v1(graph, current_registry_bytes):
     return b''.join((node['id'].encode() + b'\x00' + node['source'].encode() + b'\x00' for node in graph['nodes']))
 VERIFIER_LEAF_CONTRACTS_V1 = {'scripts/check-readme-toc.sh': dict(sha256='9b8cc45e887b29ffb904b17643ef0e0564db8fb7eb475685e294dbcc2dea8638', reads=['README.md'], probes=[]), 'scripts/check-agents-bootstrap-budget.sh': dict(sha256='be6cb923382263f35b87a0b65f42fc57fd438fd091dc4fa2baf3533d0eb4e078', reads=['AGENTS.md'], probes=['docs/audits/RETENTION.md', 'tests/agents-bootstrap-budget.test.sh'])}  # source repo
 VERIFIER_REGISTRY_CONTRACTS_V1 = {**VERIFIER_LEAF_CONTRACTS_V1, 'scripts/check-validation-registry.sh': dict(sha256='c7c6b0f26111c44c4caaf5e1ffc20979e48cc15ca83600f3fea16514e9d02fee', reads=['scripts/verify-package.sh', '.github/workflows/validate.yml'], probes=[], membership='tests/*.test.sh')}  # source repo
+
 def compile_verifier_reuse_v1(graph, registry, acquired, issued):
     """Derive a bounded task plan. The real acquirer owns input facts; the
     consumer supplies only intact successes from its live issuance custody.
@@ -3549,6 +3690,7 @@ def compile_verifier_reuse_v1(graph, registry, acquired, issued):
     if {n['node'] for n in nodes} != names:
         raise WorkGraphError('verifier mapped scope population mismatch')
     return _seal_graph(dict(schema='implementaudit.verifier-reuse-plan.v1', scope=acquired['scope'], graph_digest=graph['digest'], nodes=nodes, omitted_canonical_nodes=len(graph['nodes']) - len(nodes), authority='NONE'))
+
 def _native_operation_output_v1(operation, run_root, repo_root, operands):
     """Accept operation bytes only after the enclosing source checks close."""
     def load_json(path):
@@ -3566,52 +3708,48 @@ def _native_operation_output_v1(operation, run_root, repo_root, operands):
             raise WorkGraphError('unknown native operation')
         output = canonical_json_v1(result)
     return output
+
 def main(argv: list[str]) -> int:
-    if len(argv) > 1 and argv[1] in {'--select-native', '--recursive-native', '--reconcile-native'}:
+    mode = argv[1] if len(argv) > 1 else ''
+    native = {'--select-native': 4, '--recursive-native': 5, '--reconcile-native': 8}
+    if mode in native or mode in ('--inspect-native', '--native-run'):
         try:
-            expected = {'--select-native': 4, '--recursive-native': 5, '--reconcile-native': 8}[argv[1]]
-            if len(argv) != expected:
-                raise WorkGraphError('native operation requires RUN_ROOT REPO_ROOT and its exact contract inputs')
-            output = _native_operation_output_v1(argv[1], argv[2], argv[3], argv[4:])
+            if mode in native:
+                if len(argv) != native[mode]:
+                    raise WorkGraphError('native operation requires RUN_ROOT REPO_ROOT and its exact contract inputs')
+                output = _native_operation_output_v1(mode, argv[2], argv[3], argv[4:])
+            else:
+                expected = 3 if mode == '--inspect-native' else 4
+                if len(argv) != expected:
+                    raise WorkGraphError('usage: --inspect-native RUN_ROOT or --native-run RUN_ROOT REPO_ROOT')
+                output = canonical_json_v1(read_native_run_v1(argv[2], None if expected == 3 else argv[3]))
             sys.stdout.buffer.write(output)
             return 0
         except (OSError, WorkGraphError) as exc:
             print(f'compile-work-graph: {exc}', file=sys.stderr)
             return 2
-    if len(argv) > 1 and argv[1] in {'--inspect-native', '--native-run'}:
-        try:
-            expected = 3 if argv[1] == '--inspect-native' else 4
-            if len(argv) != expected:
-                raise WorkGraphError('usage: --inspect-native RUN_ROOT or --native-run RUN_ROOT REPO_ROOT')
-            graph = read_native_run_v1(argv[2], None if expected == 3 else argv[3])
-            sys.stdout.buffer.write(canonical_json_v1(graph))
-            return 0
-        except (OSError, WorkGraphError) as exc:
-            print(f'compile-work-graph: {exc}', file=sys.stderr)
-            return 2
-    proximal_mode = argv[1] if len(argv) > 1 and argv[1].startswith('--proximal-') else None
-    native_mode = len(argv) > 1 and argv[1] == '--native-a-g'
-    supported_modes = {'--proximal-schedule': {3}, '--proximal-advance': {5}, '--proximal-action-selection': {3, 6}, '--proximal-reconcile': {5}}
-    invalid_mode = proximal_mode is not None and proximal_mode not in supported_modes
-    invalid_arity = proximal_mode is not None and (not invalid_mode) and (len(argv) not in supported_modes[proximal_mode])
-    if invalid_mode or invalid_arity or (native_mode and len(argv) != 3) or (proximal_mode is None and (not native_mode) and (len(argv) not in {2, 3})):
-        print('usage: compile-work-graph.py WORK_GRAPH.json [PRODUCT_AUTHORITY.json]\n   or: compile-work-graph.py --proximal-schedule REQUEST.json\n   or: compile-work-graph.py --proximal-advance CONTEXT.json REQUEST.json PROJECTION.json\n   or: compile-work-graph.py --proximal-action-selection CONTEXT.json [REQUEST.json PROJECTION.json ADVANCE_TOKEN.json]\n   or: compile-work-graph.py --proximal-reconcile REQUEST.json PROJECTION.json RESULTS.json\n   or: compile-work-graph.py --native-a-g REQUEST.json', file=sys.stderr)
+    modes = {
+        '--proximal-schedule': ((3,), compile_proximal_schedule_v1, 'REQUEST.json'),
+        '--proximal-advance': ((5,), issue_proximal_advance_v1, 'CONTEXT.json REQUEST.json PROJECTION.json'),
+        '--proximal-action-selection': ((3, 6), compile_proximal_action_selection_v1,
+                                       'CONTEXT.json [REQUEST.json PROJECTION.json ADVANCE_TOKEN.json]'),
+        '--proximal-reconcile': ((5,), reconcile_proximal_results_v1, 'REQUEST.json PROJECTION.json RESULTS.json'),
+        '--native-a-g': ((3,), compile_native_a_g_v1, 'REQUEST.json'),
+    }
+    selected = mode in modes
+    arities = modes[mode][0] if selected else () if mode.startswith('--proximal-') else (2, 3)
+    if len(argv) not in arities:
+        print('usage: compile-work-graph.py WORK_GRAPH.json [PRODUCT_AUTHORITY.json]', file=sys.stderr)
+        for option, (_, _, operands) in modes.items():
+            print(f'   or: compile-work-graph.py {option} {operands}', file=sys.stderr)
         return 2
-    path = pathlib.Path(argv[2] if proximal_mode or native_mode else argv[1])
+    path = pathlib.Path(argv[2] if selected else argv[1])
     try:
-        if native_mode:
-            projection = compile_native_a_g_v1(path.read_bytes())
-        elif proximal_mode == '--proximal-schedule':
-            projection = compile_proximal_schedule_v1(path.read_bytes())
-        elif proximal_mode == '--proximal-advance':
-            projection = issue_proximal_advance_v1(path.read_bytes(), pathlib.Path(argv[3]).read_bytes(), pathlib.Path(argv[4]).read_bytes())
-        elif proximal_mode == '--proximal-action-selection':
-            context_bytes = path.read_bytes()
-            token_path = None if len(argv) == 3 else pathlib.Path(argv[5])
-            inputs = (None, None, None) if token_path is None else (pathlib.Path(argv[3]).read_bytes(), pathlib.Path(argv[4]).read_bytes(), token_path.read_bytes())
-            projection = compile_proximal_action_selection_v1(context_bytes, *inputs)
-        elif proximal_mode == '--proximal-reconcile':
-            projection = reconcile_proximal_results_v1(path.read_bytes(), pathlib.Path(argv[3]).read_bytes(), pathlib.Path(argv[4]).read_bytes())
+        if selected:
+            inputs = [pathlib.Path(name).read_bytes() for name in argv[2:]]
+            if mode == '--proximal-action-selection' and len(inputs) == 1:
+                inputs.extend((None, None, None))
+            projection = modes[mode][1](*inputs)
         else:
             raw = path.read_bytes()
             authority_path = pathlib.Path(argv[2]) if len(argv) == 3 else None

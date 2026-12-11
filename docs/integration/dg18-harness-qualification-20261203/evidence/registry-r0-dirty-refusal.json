@@ -1,0 +1,25 @@
+{
+  "phase": "registry-r0",
+  "scope": "CONSTRUCTED_POSIX_NAMESPACE",
+  "started_utc": "2026-12-03T18:00:22.115407+00:00",
+  "head": "28fd0cdd16accef996e3d44dcbb3b07ffa2b206d",
+  "diff_sha256": "76d6a5f248be9fe725398c4e6a81a1c31b80f9d58a4ad3fabb80839fc6fe38b7",
+  "commands": [
+    {
+      "argv": [
+        "<isolated-task>/posix-lab/run",
+        "/usr/bin/env",
+        "PYTHONPATH=<isolated-task>/posix-lab/modules",
+        "bash",
+        "scripts/verify-package.sh"
+      ],
+      "exit": 1,
+      "elapsed_seconds": 706.137,
+      "log": "00.log",
+      "log_bytes": 32224,
+      "log_sha256": "06798ae31c3bcec853d6f1ff8e612a96bc97c26d31b8a55a8dce7cfe1ebf8b1b"
+    }
+  ],
+  "finished_utc": "2026-12-03T18:12:08.285847+00:00",
+  "exit": 1
+}

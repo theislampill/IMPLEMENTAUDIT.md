@@ -186,6 +186,17 @@ class CorrectionPublication(unittest.TestCase):
         with self.assertRaisesRegex(self.owner.RotationError, 'stale'):
             self.owner.require_current_generation_join_v1(self.context)
 
+    def test_receiving_hold_withholds_append_and_preserves_inert_preparation(self):
+        ref = self.owner.receiving_ref(self.context)
+        pending = self.owner.write_blob(self.context, self.owner.canonical(dict(phase='pending')))
+        self.owner.git(self.fixture.repo, 'update-ref', ref, pending, '0' * 40)
+        before = self.refs()
+        with self.fixture_owner():
+            prepared = self.prepare()
+            with self.assertRaisesRegex(self.owner.TypedPublicationRefusal, 'RECEIVING_REQUIRED'):
+                self.publish(prepared)
+        self.assertEqual(self.refs(), before)
+
     def test_exact_retry_is_no_effect_and_conflicting_replay_refuses(self):
         with self.fixture_owner():
             first = self.publish()

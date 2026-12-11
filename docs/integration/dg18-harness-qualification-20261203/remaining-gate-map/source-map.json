@@ -1,0 +1,875 @@
+{
+  "schema": "dg18.remaining-gate-source-map.v1",
+  "at_utc": "2026-12-03T20:12:05.652665+00:00",
+  "role": "conditional read-only criteria, not qualification/adoption",
+  "authority": "NONE",
+  "native_runs": 0,
+  "test_runs": 0,
+  "builds": 0,
+  "installs": 0,
+  "census_mutation": false,
+  "reviewed_record": {
+    "commit": "bfc9b0bac3f35349e536c2bf6bb46d9a9222a8d2",
+    "tree": "cec6fe7ba322e077772fa73fb58cbd907ec532d1"
+  },
+  "intended_required_full_gate": {
+    "command": "bash scripts/verify-package.sh",
+    "commit": "4bf69bd5a20fd514fd127a44acd023c9cff251e6",
+    "tree": "e56a0bad4a79aef5700285083494f158eacbea76",
+    "status": "ROOT_REPORTED_RUNNING_R5_SINCE_2026-12-03T20:06:36Z_NOT_TERMINALLY_RECEIVED",
+    "required_terminal": "exit0 and final verify-package: ok, complete result/skip/log binding"
+  },
+  "last_received_registry": {
+    "schema": "dg18.task-qualification-terminal.v1",
+    "run": "registry-r4",
+    "scope": "CONSTRUCTED_POSIX_NAMESPACE",
+    "started_utc": "2026-12-03T19:37:40.932528+00:00",
+    "finished_utc": "2026-12-03T19:48:11.875712+00:00",
+    "candidate_commit": "288d84d3970f7196dad21ff971ba2be8db98b5f9",
+    "product_tree": "e56a0bad4a79aef5700285083494f158eacbea76",
+    "initial_git_status": "",
+    "command": "bash scripts/verify-package.sh in task POSIX namespace",
+    "exit": 128,
+    "elapsed_seconds": 630.923,
+    "log_bytes": 41766,
+    "log_sha256": "2abf784b35efa0ec3e5b72361d1c2c9974d7b3c5e5694cdd82f787dc57aaca60",
+    "terminal_cause": "No space left on device while creating a Git fixture checkout.",
+    "outcome": "BLOCKED_BY_ENVIRONMENT_OR_AUTHORITY",
+    "full_registry_pass": false,
+    "product_guard_changed": false,
+    "recovery": "Pending task-only capacity repair; retain original terminal record and rerun affected gate before required full qualification."
+  },
+  "row_ids": [
+    "CP03",
+    "CP06",
+    "RI01",
+    "RI03",
+    "RI04",
+    "DP02",
+    "DP05"
+  ],
+  "original_row_fields_preserved": true,
+  "canonical_registry_terminal_scope": "deterministic source/archive controls ok; native transaction qualification is separately bound",
+  "contract_identity_comparisons": [
+    {
+      "path": "AGENTS.md",
+      "product_record_worktree_equal": true
+    },
+    {
+      "path": "skills/implementaudit/references/canonical-state-rotation.md",
+      "product_record_worktree_equal": true
+    },
+    {
+      "path": "scripts/verify-package.sh",
+      "product_record_worktree_equal": true
+    },
+    {
+      "path": "scripts/check-validation-registry.sh",
+      "product_record_worktree_equal": true
+    },
+    {
+      "path": "scripts/check-canonical-state-rotation.sh",
+      "product_record_worktree_equal": true
+    },
+    {
+      "path": "tests/canonical-state-rotation.test.sh",
+      "product_record_worktree_equal": true
+    },
+    {
+      "path": "tests/composite-source.test.sh",
+      "product_record_worktree_equal": true
+    },
+    {
+      "path": "package/implementaudit-package.json",
+      "product_record_worktree_equal": true
+    }
+  ],
+  "test_modules": [
+    {
+      "path": "fixtures/canonical-state-rotation/pending_state_loader_test.py",
+      "sha256": "e11c674e429fd431f69d7ab9e39f648fc7e82827a43e139e09ff9b8853b29ce3",
+      "static_named_selectors": [],
+      "skip_declarations": [],
+      "source_equal_to_product": true
+    },
+    {
+      "path": "fixtures/canonical-state-rotation/protected_projection_v2_test.py",
+      "sha256": "8a34e4f6c5d73583cec2dc6bdfe7986da1ed9bcdbd5618312df74e0eda475492",
+      "static_named_selectors": [
+        "ProjectionV2Qualification.test_paired_native_guard_lines_preserve_exact_native_status_and_action",
+        "ProjectionV2Qualification.test_native_guard_profile_schema_and_mirrors_refuse_ambiguity",
+        "ProjectionV2Qualification.test_every_native_guard_leaf_is_in_complete_owner_and_equivalence_population",
+        "ProjectionV2Qualification.test_complete_pair_preservation_and_draft_without_successor",
+        "ProjectionV2Qualification.test_each_protected_leaf_requires_exact_owner_and_value_evidence",
+        "ProjectionV2Qualification.test_source_pair_and_owner_map_denominator_are_not_caller_assertions",
+        "ProjectionV2Qualification.test_legacy_extra_unknown_noncanonical_and_duplicate_json_fail_closed",
+        "ProjectionV2Qualification.test_closed_state_vocabularies_and_frontier_population",
+        "ProjectionV2Qualification.test_every_protected_leaf_change_is_detected_against_immutable_preimage",
+        "ProjectionV2Qualification.test_changed_whole_pair_with_self_consistent_metadata_is_not_equivalent",
+        "ProjectionV2Qualification.test_typed_history_has_complete_exact_retrieval_pointers",
+        "ProjectionV2Qualification.test_tc06_existing_archive_remains_when_followup_rotation_is_unavailable",
+        "ProjectionV2Qualification.test_rotation_transition_and_recovery_skip_only_exact_failed_allocation",
+        "ProjectionV2Qualification.test_native_epoch_bridge_and_recovery_with_actual_failed_receipt_token",
+        "ProjectionV2Qualification.test_receipt_is_external_exact_byte_bound_and_preserves_identity",
+        "ProjectionV2Qualification.test_safe_artifact_dependencies_are_derived_from_complete_pair",
+        "ProjectionV2Qualification.test_pending_boundaries_keep_unresolved_epoch_and_required_rehydration",
+        "ProjectionV2Qualification.test_reservation_failed_result_and_later_correct_response_do_not_consume",
+        "ProjectionV2Qualification.test_accepted_witness_covers_only_exact_observation_and_occurrence_scope",
+        "ProjectionV2Qualification.test_physical_source_selected_occurrence_prior_retry_and_refusal_are_protected",
+        "ProjectionV2Qualification.test_explicit_bounds_and_pure_inputs",
+        "ProjectionV2Qualification.test_large_typed_history_reduces_with_complete_source_retrieval",
+        "ProjectionV2Qualification.test_all_pending_state_vocabulary_is_closed",
+        "ProjectionV2Qualification.test_epoch_table_mirror_mismatch_refuses_even_with_refreshed_receipt_and_owner_hashes",
+        "ProjectionV2Qualification.test_api_invocations_do_not_read_write_or_spawn",
+        "ProjectionV2Qualification.test_review_v3_pointer_ref_binds_exact_role_and_source_controller",
+        "ProjectionV2Qualification.test_review_supersession_targets_are_present_and_not_self",
+        "ProjectionV2Qualification.test_review_supersession_cycles_refuse_after_valid_closed_targets",
+        "ProjectionV2Qualification.test_review_planning_actions_cannot_be_selected_and_omitted",
+        "ProjectionV2Qualification.test_review_compensation_subject_requires_one_existing_protected_record",
+        "ProjectionV2Qualification.test_review_compensation_cycles_refuse_with_existing_targets",
+        "ProjectionV2Qualification.test_valid_closed_relation_chains_preserve_exact_source_bound_values"
+      ],
+      "skip_declarations": [],
+      "source_equal_to_product": true
+    },
+    {
+      "path": "fixtures/canonical-state-rotation/archive_v2_test.py",
+      "sha256": "32c6a9cabac472adc98e58c59f40fb15b3c3f07c147ac6728d0e46eea16e427b",
+      "static_named_selectors": [
+        "ArchiveQualification.test_below_threshold_keeps_legacy_cheap_path_and_creates_nothing",
+        "ArchiveQualification.test_actual_archive_gc_retention_typed_retrieval_and_no_current_authority",
+        "ArchiveQualification.test_archive_git_effects_do_not_execute_repository_hooks",
+        "ArchiveQualification.test_two_clean_roots_produce_byte_identical_draft_and_final_files",
+        "ArchiveQualification.test_immutable_reader_rejects_every_changed_pointer_binding",
+        "ArchiveQualification.test_draft_corruption_and_future_receipt_are_not_finalized",
+        "ArchiveQualification.test_source_links_path_aliases_and_owner_omissions_refuse",
+        "ArchiveQualification.test_recovery_uses_verified_archive_and_explicit_failed_epoch",
+        "ArchiveQualification.test_unknown_predecessor_metadata_refuses_before_archive_effects",
+        "ArchiveQualification.test_prepared_envelope_unknown_fields_refuse_before_final_generation",
+        "ArchiveQualification.test_rebound_archive_metadata_must_match_complete_source_population",
+        "ArchiveQualification.test_missing_retained_archive_refuses_before_new_archive_effects",
+        "ArchiveQualification.test_real_retained_archive_chain_survives_gc_and_missing_ancestor_refuses",
+        "ArchiveQualification.test_admitted_predecessor_must_equal_complete_source_identity_and_action",
+        "ArchiveQualification.test_typed_pointer_cannot_substitute_preparation_generation",
+        "ArchiveQualification.test_checked_parent_replacement_cannot_read_or_create_outside_custody",
+        "ArchiveQualification.test_parent_replacement_after_handle_acquisition_refuses_without_redirect",
+        "ArchiveQualification.test_large_valid_source_refuses_memory_admission_before_archive_effects"
+      ],
+      "skip_declarations": [],
+      "source_equal_to_product": true
+    },
+    {
+      "path": "fixtures/canonical-state-rotation/native_resume_v2_test.py",
+      "sha256": "241c0c98772cdb2aed3a45e6acc513689f1135b99eb42210d990fe0a36d7cf87",
+      "static_named_selectors": [
+        "NativeResumePreparationPolicy.test_windows_resume_has_distinct_prospective_preparation_policy",
+        "NativeResumePreparationPolicy.test_other_hosts_keep_frozen_policy_and_unknown_platform_refuses",
+        "NativeResumeAlgebra.test_native_resume_preserves_actual_boundary_payload_and_archive_genealogy",
+        "NativeResumeAlgebra.test_native_resume_rejects_reuse_substitution_relabel_and_future_bindings",
+        "NativeResumeAlgebra.test_native_resume_is_migrated_only_and_protected_changes_refuse",
+        "NativeResumeArchive.test_native_resume_prepares_below_rotation_threshold_without_caller_map",
+        "NativeResumeArchive.test_native_predecessor_omissions_future_fields_and_identity_changes_write_nothing",
+        "NativeResumeArchive.test_native_resume_refuses_changed_referenced_artifact_before_archive",
+        "NativeResumeArchive.test_native_resume_refuses_pointer_drift_during_source_capture",
+        "NativeResumeArchive.test_native_derived_map_cannot_follow_an_aliased_generation_directory",
+        "NativeResumeArchive.test_native_resume_rejects_transition_substitution_without_current_effects",
+        "NativeResumeArchive.test_native_draft_interrupt_and_preparation_kind_substitution_fail_closed",
+        "NativeResumeArchive.test_native_archive_kind_and_derived_map_path_are_exact",
+        "NativeResumeArchive.test_completed_native_preparation_is_reusable_by_exact_readback_only",
+        "NativeResumeArchive.test_completed_historical_preparation_keeps_its_original_policy",
+        "NativeResumeArchive.test_windows_resume_policy_cannot_substitute_rotation_or_correction",
+        "NativeResumeArchive.test_native_generations_retain_complete_archive_guard_population_after_gc",
+        "NativeResumeArchive.test_retention_guard_handoff_refuses_drift_after_complete_walk"
+      ],
+      "skip_declarations": [],
+      "source_equal_to_product": true
+    },
+    {
+      "path": "fixtures/canonical-state-rotation/claim_transaction_test.py",
+      "sha256": "3dfef9e0a19e00c6be3f54b766139cd953e17425924cdd29c66de59a2605eb77",
+      "static_named_selectors": [
+        "ReaderControls.test_legacy_v2_currentness_is_preserved",
+        "ReaderControls.test_a_marker_without_pointer_cannot_fall_back_to_root_v2",
+        "ReaderControls.test_verify_cannot_accept_old_v2_after_a_marker_appears",
+        "ReaderControls.test_resume_cannot_mint_v2_around_a_broken_migrated_route",
+        "ReaderControls.test_second_genuine_boundary_is_admitted_while_receipt_is_stale",
+        "ReaderControls.test_separate_legacy_state_read_returns_exact_bytes",
+        "FixtureLifecycleControls.test_retained_and_current_callers_select_their_actual_initialization_protocols",
+        "FixtureLifecycleControls.test_disposal_removes_only_the_retired_installations_modules",
+        "TransactionControls.test_first_migration_mints_real_v3_and_a_permanent_marker",
+        "TransactionControls.test_second_rotation_preserves_first_migration_marker",
+        "TransactionControls.test_below_threshold_keeps_all_authority_refs_unchanged",
+        "TransactionControls.test_post_pointer_failure_recovers_with_a_fresh_epoch_without_fake_intermediate_receipt",
+        "TransactionControls.test_newer_boundary_preempts_finalization_and_is_never_compensated_over",
+        "TransactionControls.test_process_interruption_recovers_from_the_retained_epoch_descriptor",
+        "TransactionControls.test_marker_failure_uses_the_actual_failed_v3_receipt_as_predecessor",
+        "TransactionControls.test_marker_that_landed_before_readback_failure_remains_permanent",
+        "TransactionControls.test_pointer_cas_loses_with_exact_old_intact_then_recovers_a_fresh_epoch",
+        "TransactionControls.test_a_distinct_complete_winner_is_verified_without_competing_recovery",
+        "TransactionControls.test_same_epoch_pointer_substitution_is_not_compensated_as_our_pointer",
+        "TransactionControls.test_migrated_native_boundaries_can_preempt_stale_receipts_repeatedly",
+        "TransactionControls.test_git_gc_preserves_first_marker_pointer_receipts_and_allocations",
+        "TransactionControls.test_hardlinked_current_pointer_ref_is_refused",
+        "TransactionControls.test_publication_intent_is_required_even_when_pointer_envelope_matches",
+        "TransactionControls.test_retained_source_write_restore_cannot_cross_the_f5_gate",
+        "TransactionControls.test_exact_landed_readback_classifies_a_failed_git_exit_without_false_rollback",
+        "TransactionControls.test_process_death_releases_the_os_rotation_lease_without_deleting_evidence",
+        "TransactionControls.test_symbolic_pointer_ref_is_never_read_as_current_authority",
+        "TransactionControls.test_parent_switch_never_reads_the_outside_file",
+        "TransactionControls.test_parent_switch_never_creates_a_gate_in_the_outside_directory",
+        "RealHelperIntegration.test_real_helper_migrates_real_main_receipt_and_separate_readers",
+        "RealHelperIntegration.test_real_helper_recovers_a_failed_epoch_without_a_fake_receipt",
+        "RealHelperIntegration.test_real_helper_retains_actual_failed_receipt_and_pair_on_marker_failure",
+        "CompleteOwnerDiscriminators.test_complete_marker_pointer_receipt_currentness_table",
+        "CompleteOwnerDiscriminators.test_first_migration_after_real_pointer_cas_lock_refusal",
+        "CompleteOwnerDiscriminators.test_real_process_crash_before_archive_preserves_legacy_currentness",
+        "CompleteOwnerDiscriminators.test_native_same_event_is_idempotent_and_historical_replay_refuses",
+        "CompleteOwnerDiscriminators.test_one_physical_event_cannot_gain_two_conflicting_boundary_kinds",
+        "CompleteOwnerDiscriminators.test_new_native_boundary_cannot_be_repaired_by_rotation_or_legacy_resume",
+        "CompleteOwnerDiscriminators.test_migrated_invalidation_ignores_hostile_git_directory_environment",
+        "CompleteOwnerDiscriminators.test_actual_git_cas_loser_consumes_complete_winner_without_compensation",
+        "CompleteOwnerDiscriminators.test_distinct_incomplete_winner_is_stop_without_competing_recovery",
+        "CompleteOwnerDiscriminators.test_public_concurrent_rotation_loser_cannot_allocate_or_publish",
+        "CompleteOwnerDiscriminators.test_all_retained_transition_gate_removals_refuse_currentness",
+        "CompleteOwnerDiscriminators.test_wrong_candidate_and_component_readback_refuse_without_ref_changes",
+        "NativeResumeDiscriminators.test_public_native_resume_accepts_exact_native_successor_tokens",
+        "NativeResumeDiscriminators.test_separate_native_evidence_reads_never_supply_currentness",
+        "NativeResumeDiscriminators.test_native_tokens_epoch_boundary_and_completed_retry_are_exact",
+        "NativeResumeDiscriminators.test_newer_native_event_between_separate_reads_refuses_old_evidence",
+        "NativeResumeDiscriminators.test_all_five_native_boundaries_preserve_the_permanent_marker",
+        "NativeResumeDiscriminators.test_native_preparation_preemption_preserves_actual_event_and_allocation_absence",
+        "NativeResumeDiscriminators.test_native_ancestor_archive_ref_drift_is_fenced_by_real_pointer_cas",
+        "NativeResumeDiscriminators.test_newer_native_event_after_allocation_is_never_relabeled_or_compensated",
+        "NativeResumeDiscriminators.test_pending_native_evidence_requires_complete_prior_custody"
+      ],
+      "skip_declarations": [
+        {
+          "line": 602,
+          "source": "@unittest.skipIf(os.name == \"nt\", \"POSIX process-death evidence; native Windows execution remains separate\")"
+        }
+      ],
+      "source_equal_to_product": true
+    },
+    {
+      "path": "fixtures/canonical-state-rotation/canonical_reader_test.py",
+      "sha256": "83afc1c76bf926ab81f6bb8fe5f19fc9b17dfc9c36b67348a59d70bf51f27645",
+      "static_named_selectors": [
+        "CanonicalReaderTests.test_legacy_structural_validation_preserves_original_guards",
+        "CanonicalReaderTests.test_present_broken_marker_never_reads_valid_root_compatibility_pair",
+        "CanonicalReaderTests.test_present_broken_pointer_never_reads_valid_root_compatibility_pair",
+        "CanonicalReaderTests.test_missing_controller_hint_cannot_hide_migrated_v2_claim",
+        "CanonicalReaderTests.test_missing_controller_record_and_hint_cannot_hide_a_retained_marker",
+        "CanonicalReaderTests.test_unbound_legacy_v2_claim_keeps_its_original_structural_path",
+        "CanonicalReaderTests.test_symlink_controller_hint_refuses_without_following_it",
+        "CanonicalReaderTests.test_adapter_exit_three_means_native_authorities_absent",
+        "CanonicalReaderTests.test_phase_authority_retains_legacy_guards_and_rejects_broken_migration",
+        "CanonicalReaderTests.test_real_generation_read_binds_exact_pair_and_never_changes_root",
+        "CanonicalReaderTests.test_current_typed_pair_cannot_bypass_unmapped_native_validator_guards",
+        "CanonicalReaderTests.test_native_profile_runs_original_run_root_and_phase_guards",
+        "CanonicalReaderTests.test_native_resumed_current_pair_runs_the_original_native_guards",
+        "CanonicalReaderTests.test_native_andon_occurrence_guard_is_not_skipped",
+        "CanonicalReaderTests.test_native_andon_class_guard_is_not_skipped",
+        "CanonicalReaderTests.test_native_recurrence_decision_guard_is_not_skipped",
+        "CanonicalReaderTests.test_native_residual_owner_guard_is_not_skipped",
+        "CanonicalReaderTests.test_native_model_identity_guard_is_not_skipped",
+        "CanonicalReaderTests.test_native_model_transport_evidence_cell_is_not_skipped",
+        "CanonicalReaderTests.test_native_cold_review_consumes_exact_bound_attestation",
+        "CanonicalReaderTests.test_native_self_review_cannot_discharge_cold_review",
+        "CanonicalReaderTests.test_native_successor_records_reach_original_direct_record_consumer",
+        "CanonicalReaderTests.test_native_nonverdict_cannot_be_consumed_through_a_stale_root",
+        "CanonicalReaderTests.test_native_instruction_terminal_evidence_guard_is_not_skipped",
+        "CanonicalReaderTests.test_native_false_boundary_provenance_is_not_rotation",
+        "CanonicalReaderTests.test_native_historical_rotation_epoch_is_preserved_without_current_authority",
+        "CanonicalReaderTests.test_native_profile_cannot_occupy_effective_current_epoch",
+        "CanonicalReaderTests.test_native_phase_table_cannot_be_hidden_by_stale_roadmap",
+        "CanonicalReaderTests.test_native_phase_scope_guard_is_preserved",
+        "CanonicalReaderTests.test_native_direct_markdown_denominator_is_closed",
+        "CanonicalReaderTests.test_native_authorization_consumer_preserves_default_deny",
+        "CanonicalReaderTests.test_native_authorization_consumer_cannot_use_a_stale_default_deny_state",
+        "CanonicalReaderTests.test_native_closure_consumer_receives_bound_sibling_ledger",
+        "CanonicalReaderTests.test_native_closure_consumer_cannot_lose_a_pending_sibling_ledger",
+        "CanonicalReaderTests.test_actual_native_owner_pair_reads_are_ordered_and_token_bound",
+        "CanonicalReaderTests.test_actual_pointer_drift_between_separate_reads_refuses",
+        "CanonicalReaderTests.test_actual_roadmap_absence_between_separate_reads_refuses",
+        "CanonicalReaderTests.test_actual_missing_pointer_after_migration_cannot_restore_root_authority",
+        "CanonicalReaderTests.test_actual_missing_marker_after_migration_cannot_restore_root_authority",
+        "CanonicalReaderTests.test_transport_changed_pair_bytes_refuse_even_after_native_success",
+        "CanonicalReaderTests.test_native_snapshot_is_rechecked_after_consumption",
+        "CanonicalReaderTests.test_pending_boundary_obligations_survive_actual_native_reader",
+        "CanonicalReaderTests.test_TC06_retired_rotation_policy_keeps_old_readers_and_archives",
+        "CanonicalReaderTests.test_discovery_malformed_marker_cannot_hide_behind_mutated_claim_hints",
+        "CanonicalReaderTests.test_discovery_malformed_pointer_cannot_hide_behind_mutated_claim_hints",
+        "CanonicalReaderTests.test_discovery_controller_still_binds_run_without_claim_hints",
+        "CanonicalReaderTests.test_discovery_real_permanent_marker_survives_all_other_hint_loss",
+        "CanonicalReaderTests.test_discovery_real_current_pointer_survives_all_other_hint_loss",
+        "CanonicalReaderTests.test_discovery_unsafe_claim_reaches_reader_without_shell_prefilter",
+        "CanonicalReaderTests.test_discovery_malformed_controller_and_claim_hints_still_refuse",
+        "CanonicalReaderTests.test_discovery_linked_marker_custody_refuses_without_claim_schema",
+        "CanonicalReaderTests.test_discovery_unbound_legacy_claim_variants_keep_structural_guards",
+        "CanonicalReaderTests.test_discovery_other_run_authorities_do_not_bind_unbound_legacy_run",
+        "CanonicalReaderTests.test_discovery_unbound_legacy_outside_git_keeps_structural_validation",
+        "CanonicalReaderTests.test_discovery_broken_git_custody_is_not_unbound_legacy",
+        "CanonicalReaderTests.test_discovery_v2_claim_outside_git_still_refuses",
+        "CanonicalReaderTests.test_discovery_rechecks_authorities_before_owner_legacy_exit",
+        "CanonicalReaderTests.test_discovery_locator_baseline_requires_absent_hint_at_capture",
+        "CanonicalReaderTests.test_discovery_locator_baseline_rejects_restored_hint",
+        "CanonicalReaderTests.test_discovery_locator_baseline_rejects_changed_claim_bytes",
+        "CanonicalReaderTests.test_discovery_locator_baseline_rejects_changed_claim_mode",
+        "CanonicalReaderTests.test_discovery_locator_baseline_permits_intentional_ref_changes",
+        "CanonicalReaderTests.test_discovery_malformed_retained_run_locators_never_select_legacy",
+        "CanonicalReaderTests.test_discovery_malformed_controller_run_paths_never_select_legacy",
+        "SharedContractTests.test_complete_new_helper_population_has_actual_callers",
+        "SharedContractTests.test_filename_mentions_or_unexecuted_buffers_do_not_count_as_library_routes",
+        "SharedContractTests.test_python_echo_or_c_string_is_not_an_automatic_caller",
+        "SharedContractTests.test_ref_roles_are_disjoint_and_archive_denominator_excludes_retention_subpaths",
+        "SharedContractTests.test_required_boundary_contract_retains_unresolved_execution_without_authority",
+        "SharedContractTests.test_public_native_modes_are_complete_and_resume_tokens_are_explicit"
+      ],
+      "skip_declarations": [],
+      "source_equal_to_product": true
+    },
+    {
+      "path": "fixtures/canonical-state-rotation/ref_group_test.py",
+      "sha256": "6bcde45ba1a086031ccec3461bb099fe684fbb4f9b3c87f0698fe393cdc5beda",
+      "static_named_selectors": [
+        "RefGroup.test_present_population_has_one_git_verification_and_no_value_cache",
+        "RefGroup.test_packed_loose_override_and_exact_absence",
+        "RefGroup.test_large_population_uses_bounded_fresh_groups",
+        "RefGroup.test_loose_change_after_git_observation_refuses",
+        "RefGroup.test_packed_change_after_git_observation_refuses",
+        "RefGroup.test_symbolic_dangling_and_duplicate_packed_are_not_admitted",
+        "RefGroup.test_partial_duplicate_or_foreign_git_output_refuses"
+      ],
+      "skip_declarations": [
+        {
+          "line": 10,
+          "source": "@unittest.skipUnless(os.name == 'nt', 'actual Windows ref custody required')"
+        }
+      ],
+      "source_equal_to_product": true
+    },
+    {
+      "path": "fixtures/canonical-state-rotation/input_contract_test.py",
+      "sha256": "1f7d83e50a962eeae605afa29e6c24447db1aaa49bc75a3c53d661d3dd254a8b",
+      "static_named_selectors": [
+        "InputContract.test_independent_or_branches_and_boundary",
+        "InputContract.test_unknown_or_invalid_observation_is_not_healthy_or_zero",
+        "InputContract.test_both_frozen_payoffs_are_required",
+        "InputContract.test_observation_identity_and_freshness",
+        "CorrectionContract.test_proposal_is_bound_and_has_no_effect_authority",
+        "CorrectionContract.test_exact_retry_and_conflicting_kind",
+        "CorrectionContract.test_newer_boundary_supersedes_correction_without_erasing_history",
+        "CorrectionContract.test_changed_old_identity_and_missing_census_refuse"
+      ],
+      "skip_declarations": [],
+      "source_equal_to_product": true
+    },
+    {
+      "path": "fixtures/canonical-state-rotation/token_admission_test.py",
+      "sha256": "fe5d9fcae1a25940c0879b59dd2f6116655d99e256dd18d589e87dfd29ffdd3f",
+      "static_named_selectors": [
+        "TokenAdmission.test_real_token_only_arm_archives_and_revalidates_exact_pair",
+        "TokenAdmission.test_below_both_arms_writes_no_archive_and_does_not_claim_context_health",
+        "TokenAdmission.test_changed_encoding_refuses_before_archive",
+        "TokenAdmission.test_real_byte_only_arm_with_measured_token_payoff",
+        "TokenAdmission.test_byte_trigger_does_not_waive_minimum_token_payoff",
+        "TokenClaimAdmission.test_claim_cli_publishes_token_only_rotation_and_keeps_fourteen_field_receipt"
+      ],
+      "skip_declarations": [
+        {
+          "line": 19,
+          "source": "self.skipTest('real pinned encoding not supplied; token execution unqualified')"
+        },
+        {
+          "line": 23,
+          "source": "self.skipTest('optional tiktoken is absent; no download is performed')"
+        },
+        {
+          "line": 113,
+          "source": "self.skipTest('real pinned encoding not supplied; accepting token path unqualified')"
+        }
+      ],
+      "source_equal_to_product": true
+    },
+    {
+      "path": "fixtures/canonical-state-rotation/occurrence_preservation_test.py",
+      "sha256": "cf00ab85f593313975e4ed77e583842bd16a62ef13f7e559bf809746a21a98ca",
+      "static_named_selectors": [
+        "OccurrencePreservation.test_selected_prior_retry_and_physical_identity_are_not_interchangeable",
+        "OccurrencePreservation.test_later_correct_response_does_not_rewrite_original_or_consume_pending",
+        "OccurrencePreservation.test_pending_failed_reserved_and_uncovered_are_retained_without_currentness",
+        "OccurrencePreservation.test_tc06_continuing_consumer_duties_survive_disabled_new_rotations",
+        "OccurrencePreservation.test_tc11_archive_preserves_historical_scope_and_current_use_refusal",
+        "OccurrencePreservation.test_later_documentary_join_retains_return_pins_and_zero_native_credit",
+        "OccurrencePreservation.test_original_documents_survive_real_archive_and_fresh_process_readback",
+        "AmendedArchiveColdReceiving.test_amended_population_exposes_selected_prior_and_original_disposition",
+        "AmendedArchiveColdReceiving.test_constructed_amendment_survives_real_archive_and_fresh_receiver",
+        "AmendedArchiveColdReceiving.test_amendment_semantic_omissions_and_reclassification_refuse",
+        "AmendedPublishedColdReceiving.test_first_only_coverage_and_retirement_facts_require_complete_current_join"
+      ],
+      "skip_declarations": [
+        {
+          "line": 305,
+          "source": "@unittest.skipUnless(os.environ.get('R0039_OCCURRENCE_FRONTIER'), 'exact later documentary frontier not selected')"
+        },
+        {
+          "line": 336,
+          "source": "@unittest.skipUnless(os.environ.get('R0039_OCCURRENCE_INPUTS'), 'exact original documentary input directory not selected')"
+        }
+      ],
+      "source_equal_to_product": true
+    },
+    {
+      "path": "fixtures/canonical-state-rotation/native_input_adapter_test.py",
+      "sha256": "4e3033424e6313ac1f5319ca00e19ab4e50e9310b55006190b7eaa42fd2a2182",
+      "static_named_selectors": [
+        "Availability.test_source_owned_input_mechanics_exist",
+        "NativeInputMechanics.test_default_resolver_refuses_caller_supplied_authority",
+        "NativeInputMechanics.test_retained_native_probe_is_parser_evidence_only",
+        "NativeInputMechanics.test_missing_null_estimated_and_inconsistent_usage_refuse",
+        "NativeInputMechanics.test_null_wire_metadata_preserves_exact_usage_without_admitting_bad_metadata",
+        "NativeInputMechanics.test_foreign_duplicate_and_replayed_responses_poison_the_candidate",
+        "NativeInputMechanics.test_incomplete_turn_and_estimate_only_cannot_lease",
+        "NativeInputMechanics.test_configured_headroom_rounding_does_not_cross_threshold_early",
+        "NativeInputMechanics.test_constructed_threshold_inputs_use_existing_trigger_and_payoff_policy",
+        "NativeInputMechanics.test_binding_is_copied_and_caller_trusted_flags_are_not_admission",
+        "NativeInputMechanics.test_source_bindings_and_clock_limits_refuse_before_effect",
+        "NativeInputMechanics.test_later_context_events_disconnect_and_unknown_stream_revoke_lease",
+        "NativeInputMechanics.test_context_mutation_is_denied_while_lease_is_live",
+        "NativeInputMechanics.test_final_admission_rechecks_live_owner_and_expiry",
+        "NativeInputMechanics.test_revision_drift_and_final_pair_drift_refuse_effect",
+        "NativeInputMechanics.test_missing_foreign_smaller_or_duplicate_window_refuses_lease",
+        "NativeInputMechanics.test_larger_reported_window_does_not_replace_usage_policy_or_receipt_clocks",
+        "NativeInputMechanics.test_archive_schema_is_bound_to_exact_window_calibration",
+        "NativeInputMechanics.test_nested_and_consumed_candidate_leases_refuse",
+        "NativeInputMechanics.test_atomic_publisher_and_one_shot_do_not_leak_mutable_bindings",
+        "NativeInputMechanics.test_callback_failure_cannot_retry_unknown_effect",
+        "NativeInputMechanics.test_review_counterexamples_do_not_hide_incoming_revocation_behind_publisher",
+        "NativeInputMechanics.test_review_expiry_during_publication_cannot_return_success",
+        "NativeInputMechanics.test_precommit_checkpoint_sees_revocation_or_expiry_before_effect",
+        "NativeInputMechanics.test_missing_or_swallowed_posteffect_check_never_certifies_success",
+        "NativeInputMechanics.test_revision_token_is_paired_and_multiple_effects_recheck_same_source",
+        "NativeInputMechanics.test_posteffect_check_rejects_a_foreign_checkpoint",
+        "NativeInputMechanics.test_review_unknown_cannot_be_repaired_by_restoring_owner_or_checkpoint",
+        "NativeInputMechanics.test_review_arbitrary_callback_error_cannot_prove_no_effect",
+        "NativeSourceLedgerMechanics.test_exact_integer_and_string_ids_are_distinct_valid_requests",
+        "NativeSourceLedgerMechanics.test_incoming_id_aliases_and_mismatches_poison_the_fence",
+        "NativeSourceLedgerMechanics.test_outgoing_id_aliases_and_reused_ids_refuse"
+      ],
+      "skip_declarations": [
+        {
+          "line": 76,
+          "source": "@unittest.skipIf(MODULE is None, 'adapter not implemented yet')"
+        },
+        {
+          "line": 111,
+          "source": "self.skipTest('retained real native exact-event probe not selected')"
+        }
+      ],
+      "source_equal_to_product": true
+    },
+    {
+      "path": "fixtures/canonical-state-rotation/native_preflight_test.py",
+      "sha256": "8c5801df0a450cc8cb7c53e388d098527dd2809371c8884e3e6f8134e76b5ec1",
+      "static_named_selectors": [
+        "NativePreflight.test_direct_native_one_preflight_verification",
+        "NativePreflight.test_legacy_ref_guards_reverify_cancellation",
+        "NativePreflight.test_non_native_retained_checks_remain",
+        "NativePreflight.test_retained_custody_failure_prevents_native_and_effect",
+        "NativePreflight.test_exact_readback_refuses_post_effect_target_drift",
+        "NativePreflight.test_c02_full_sequence_unchanged"
+      ],
+      "skip_declarations": [],
+      "source_equal_to_product": true
+    },
+    {
+      "path": "fixtures/canonical-state-rotation/native_preparation_test.py",
+      "sha256": "59380739ed483ee16a7500ddb070f898c9efe387438503e607230969f8085de2",
+      "static_named_selectors": [
+        "PreparationControls.test_or_stage_a_requires_fixed_grant_before_start",
+        "PreparationControls.test_or_stage_a_holds_one_pipe_pair_and_refuses_replay",
+        "PreparationControls.test_prospective_rotation_source_leaves_c02_materializer_peers_exact",
+        "PreparationControls.test_selected_prospective_template_reaches_the_required_live_host_gate",
+        "PreparationControls.test_prospective_factory_preserves_selected_source_identity",
+        "PreparationControls.test_c02_capture_grant_binds_template_without_a_hash_cycle",
+        "PreparationControls.test_c02_capture_driver_refuses_unselected_launch_before_effect",
+        "PreparationControls.test_c02_owned_transport_keeps_terminal_fence_on_one_process",
+        "PreparationControls.test_unselected_cannot_register_or_write",
+        "PreparationControls.test_armed_owned_transport_retains_exact_rotation_input_until_next_ingress",
+        "PreparationControls.test_owned_transport_binds_fast_turn_before_first_usage_frame",
+        "PreparationControls.test_owned_transport_refuses_substituted_nominated_turn_and_request",
+        "PreparationControls.test_unselected_source_cannot_arm_or_publish_prepared_rotation_input",
+        "PortablePreparationShapeControls.test_inert_schema_clock_code_and_profile_edges",
+        "PortablePreparationShapeControls.test_prepared_source_requires_new_raw_window_and_bounded_grant",
+        "PortablePreparationShapeControls.test_plain_mapping_never_supplies_canonical_preparation_authority",
+        "PortablePreparationShapeControls.test_current_revision_checks_window_wall_receipt_without_refreshing_history",
+        "PortableFactoryLoaderControls.test_actual_unregistered_loader_reaches_real_absent_host_gate",
+        "PortableFactoryLoaderControls.test_current_template_cannot_fill_historical_producer_role",
+        "PortableFactoryLoaderControls.test_foreign_or_equal_bytes_reloaded_module_refuses",
+        "PortableFactoryLoaderControls.test_changed_physical_source_and_stale_pin_refuse",
+        "PortableFactoryLoaderControls.test_compiled_load_binding_refuses_stale_executing_bytes",
+        "RendezvousMechanics.test_registration_and_wait_have_no_canonical_or_archive_effect",
+        "RendezvousMechanics.test_selected_or_reservation_publishes_and_claim_resolver_preserves_cutoff",
+        "RendezvousMechanics.test_inert_record_is_never_native_input",
+        "RendezvousMechanics.test_registration_cannot_be_replayed_and_close_is_idempotent",
+        "RendezvousMechanics.test_closed_registration_cannot_be_reopened",
+        "RendezvousMechanics.test_request_can_be_consumed_only_once",
+        "RendezvousMechanics.test_cancel_before_request_refuses_without_archive",
+        "RendezvousMechanics.test_cancel_during_wait_retains_exact_inert_denial",
+        "RendezvousMechanics.test_existing_but_not_after_request_event_refuses",
+        "RendezvousMechanics.test_grant_cannot_be_extended_for_new_observation",
+        "RendezvousMechanics.test_new_raw_cannot_reuse_old_reported_window",
+        "RendezvousMechanics.test_source_cannot_replace_prepared_counts",
+        "RendezvousMechanics.test_source_binding_cannot_be_reused",
+        "RendezvousMechanics.test_foreign_process_code_profile_and_malformed_records_refuse",
+        "RendezvousMechanics.test_canonical_subject_drift_cannot_issue_request",
+        "RendezvousMechanics.test_profile_drift_after_request_cannot_return_ready",
+        "RendezvousMechanics.test_prepared_ready_cannot_be_taken_as_legacy_by_foreign_consumer",
+        "RendezvousMechanics.test_registered_blob_can_be_pruned_after_request_without_authority_reread",
+        "RendezvousMechanics.test_plain_json_cannot_be_a_local_canonical_preparation",
+        "RendezvousMechanics.test_real_cancellation_duplicate_has_no_modify_right",
+        "RendezvousMechanics.test_mailbox_read_waits_for_existing_namespace_gate",
+        "RendezvousMechanics.test_custody_read_failure_is_never_retried",
+        "RendezvousMechanics.test_expired_scheduling_record_cannot_issue_request",
+        "RendezvousMechanics.test_scheduling_expiry_cannot_publish_late_source",
+        "RendezvousMechanics.test_grant_ref_drift_refuses_before_ready",
+        "RendezvousMechanics.test_request_ref_replacement_is_not_overwritten_by_cleanup",
+        "RendezvousMechanics.test_legacy_immediate_ready_keeps_original_freshness",
+        "RendezvousMechanics.test_byte_and_token_cheap_routes_do_not_touch_preparation",
+        "RendezvousMechanics.test_factory_binds_selected_owner_and_distinct_producer_copy"
+      ],
+      "skip_declarations": [
+        {
+          "line": 38,
+          "source": "@unittest.skipUnless(os.name == 'nt', 'Windows startup caller, inert host seam')"
+        },
+        {
+          "line": 654,
+          "source": "@unittest.skipUnless(os.name == 'nt', 'requires actual Windows process and Event custody')"
+        }
+      ],
+      "source_equal_to_product": true
+    },
+    {
+      "path": "fixtures/canonical-state-rotation/owned_stdio_source_boundaries_test.py",
+      "sha256": "528f1e693d0745b90a8ea2ededd570962f929e8f2c76b115c6e011386a03e0f7",
+      "static_named_selectors": [
+        "PublicTurnControls.test_single_turn64_remains_pass65_remains_refusal",
+        "PublicTurnControls.test_seven_complete_turn_prefixes_use_every_frame",
+        "PublicTurnControls.test_eighth_parent_turn_and_second_child_turn_refuse",
+        "PublicTurnControls.test_absent_initial_marker_refuses",
+        "PublicTurnControls.test_missing_or_duplicate_context_refuses",
+        "PublicTurnControls.test_foreign_context_or_terminal_refuses",
+        "PublicTurnControls.test_duplicate_or_overlapping_start_refuses",
+        "PublicTurnControls.test_foreign_turn_label_on_nonmarker_refuses",
+        "PublicTurnControls.test_unknown_or_between_turn_frame_refuses",
+        "PublicTurnControls.test_skipped_ordinal_partial_frame_or_changed_anchor_refuses",
+        "PublicTurnControls.test_total_byte_bound_is_unchanged",
+        "PublicTurnControls.test_other_profile_is_not_broadened",
+        "PublicTurnControls.test_copied_physical_source_and_changed_prefix_refuse",
+        "PublicTurnControls.test_prefix_reread_refuses_changed_bytes_with_unchanged_size_and_mtime",
+        "PublicTurnControls.test_original_native_public_confirmation_stays_mandatory",
+        "PublicTurnControls.test_partial_physical_frame_refuses",
+        "HoldOrderControls.test_tied_owned_child_binds_original_completion_and_preserves_D",
+        "HoldOrderControls.test_reversed_timestamps_refuse",
+        "HoldOrderControls.test_duplicate_ordinal_refuses",
+        "HoldOrderControls.test_foreign_profile_and_version_remain_strict",
+        "HoldOrderControls.test_later_retry_cannot_replace_original_bind_completion",
+        "HoldOrderControls.test_consequential_order_still_rejects_same_tick",
+        "HoldOrderControls.test_child_hold64_passes65_refuses"
+      ],
+      "skip_declarations": [],
+      "source_equal_to_product": true
+    },
+    {
+      "path": "fixtures/canonical-state-rotation/native_or_rotation_test.py",
+      "sha256": "31b1b66602fbb44198b3f9e71f05dd9729070f684d441aed2ed69c04844aa81b",
+      "static_named_selectors": [
+        "NativeOrRotation.test_constructed_health_only_archives_exact_input_and_keeps_historical_readable",
+        "NativeOrRotation.test_one_token_above_headroom_boundary_has_no_archive_or_owner_map_read",
+        "NativeOrRotation.test_missing_json_or_closed_unadmitted_lease_refuses_without_archive",
+        "NativeOrRotation.test_opaque_lease_cannot_substitute_its_source_owner_binding",
+        "NativeOrRotation.test_foreign_source_receipt_and_policy_refuse_before_archive",
+        "NativeOrRotation.test_stale_future_withdrawn_or_revised_input_refuses_before_archive",
+        "NativeOrRotation.test_health_trigger_does_not_waive_either_payoff_minimum",
+        "NativeOrRotation.test_health_trigger_does_not_waive_minimum_byte_payoff",
+        "NativeOrRotation.test_native_input_cannot_be_attached_to_byte_token_or_correction_policy",
+        "NativeOrRotation.test_prepared_input_and_native_policy_substitution_are_detected",
+        "NativeOrRotation.test_rehashed_archived_input_still_must_match_actual_source_population"
+      ],
+      "skip_declarations": [],
+      "source_equal_to_product": true
+    },
+    {
+      "path": "fixtures/canonical-state-rotation/native_claim_test.py",
+      "sha256": "8e4fc98abb4da841349710fb96a2710e41ecd1af4851a211a778c016a931ddd9",
+      "static_named_selectors": [
+        "PhysicalOwnerIsolation.test_identical_installations_keep_their_physical_sibling_and_input_owner",
+        "NativeClaim.test_health_only_input_reaches_real_claim_cas_and_original_receipt",
+        "NativeClaim.test_source_withdrawal_during_actual_cas_is_unknown_without_automatic_recovery",
+        "NativeClaim.test_below_all_thresholds_is_no_effect",
+        "NativeClaim.test_public_native_mode_refuses_unadmitted_source_before_archive"
+      ],
+      "skip_declarations": [
+        {
+          "line": 46,
+          "source": "self.skipTest('exact offline encoding absent; native OR remains unqualified')"
+        }
+      ],
+      "source_equal_to_product": true
+    },
+    {
+      "path": "fixtures/canonical-state-rotation/windows_custody_test.py",
+      "sha256": "9dd670dc98f55a7527d8202aab306743a6c8b2f15396d83b0c409211e2918f4b",
+      "static_named_selectors": [
+        "WindowsCustody.test_all_three_owners_accept_real_directory",
+        "WindowsCustody.test_retained_binary_file_and_hardlink_refusal",
+        "WindowsCustody.test_projection_output_is_exclusive_readonly_and_exact",
+        "WindowsCustody.test_junction_ancestor_is_never_followed",
+        "WindowsCustody.test_lock_is_exclusive_and_released",
+        "WindowsCustody.test_windows_process_death_releases_lease_without_deleting_gate",
+        "WindowsCustody.test_native_memory_observation",
+        "WindowsCustody.test_retained_directory_name_cannot_be_replaced_before_release",
+        "WindowsCustody.test_actual_short_directory_alias_is_refused",
+        "WindowsCustody.test_native_preparation_reuse_enumerates_handles_before_owner_check",
+        "WindowsCustody.test_snapshot_roundtrip_and_alias_refusal",
+        "GitObjectCustody.test_exact_blob_reads_and_process_cleanup",
+        "GitObjectCustody.test_long_authority_paths_use_owned_git_configuration",
+        "GitObjectCustody.test_wrong_type_and_size_are_refused",
+        "GitObjectCustody.test_changed_physical_object_cannot_be_served_from_a_value_cache",
+        "GitObjectCustody.test_packed_delta_base_is_not_served_after_physical_corruption",
+        "GitObjectCustody.test_live_loose_packed_and_symbolic_ref_discrimination",
+        "GitObjectCustody.test_dangling_refs_and_noncanonical_packed_grammar_refuse"
+      ],
+      "skip_declarations": [
+        {
+          "line": 30,
+          "source": "@unittest.skipUnless(os.name == \"nt\", \"requires actual Windows handles and filesystem\")"
+        },
+        {
+          "line": 164,
+          "source": "self.skipTest('this volume did not provide a distinct 8.3 alias')"
+        },
+        {
+          "line": 223,
+          "source": "@unittest.skipUnless(os.name == 'nt', 'Windows long authority-path control')"
+        },
+        {
+          "line": 301,
+          "source": "@unittest.skipUnless(os.name == 'nt', 'Windows files-backend custody control')"
+        },
+        {
+          "line": 318,
+          "source": "@unittest.skipUnless(os.name == 'nt', 'Windows files-backend corruption control')"
+        }
+      ],
+      "source_equal_to_product": true
+    },
+    {
+      "path": "fixtures/canonical-state-rotation/windows_job_test.py",
+      "sha256": "18b510a6661b6861dfd6829232229d329f95eeb2d6910ff2b2f2f5e2e0fe0154",
+      "static_named_selectors": [
+        "ReconcileProcessEvents.test_complete_lifetimes_match_kernel_total",
+        "ReconcileProcessEvents.test_recycled_child_pid_is_two_distinct_completed_lifetimes",
+        "ReconcileProcessEvents.test_missing_new_or_exit_event_refuses",
+        "ReconcileProcessEvents.test_duplicate_live_pid_and_duplicate_exit_refuse",
+        "ReconcileProcessEvents.test_root_must_have_exactly_one_lifetime",
+        "ReconcileProcessEvents.test_kernel_total_mismatch_and_untyped_totals_refuse",
+        "ReconcileProcessEvents.test_missing_early_duplicate_or_nonterminal_zero_refuses",
+        "ReconcileProcessEvents.test_unknown_message_or_capture_loss_refuses",
+        "ReconcileProcessEvents.test_malformed_pid_or_event_schema_refuses",
+        "ReconcileProcessEvents.test_input_is_not_changed",
+        "PlatformBoundary.test_non_windows_refuses_before_any_output_or_launch",
+        "WindowsKernelIntegration.test_parent_child_allocation_and_actual_process_membership",
+        "WindowsKernelIntegration.test_actual_git_root_identity_is_observed_before_resume",
+        "WindowsKernelIntegration.test_timeout_retains_partial_record_and_does_not_retry"
+      ],
+      "skip_declarations": [
+        {
+          "line": 117,
+          "source": "@unittest.skipIf(os.name == \"nt\", \"This control proves actual non-Windows refusal\")"
+        },
+        {
+          "line": 130,
+          "source": "@unittest.skipUnless(NATIVE_AUTHORIZED, \"Requires entitled Windows host and explicit IMPLEMENTAUDIT_WINDOWS_JOB_CONTROLS=1\")"
+        },
+        {
+          "line": 169,
+          "source": "self.skipTest(\"The fixed physical Git executable is unavailable\")"
+        }
+      ],
+      "source_equal_to_product": true
+    },
+    {
+      "path": "fixtures/canonical-state-rotation/windows_qualification_test.py",
+      "sha256": "ef3f0aba8b7b322a27ca00fb5af4737d537b505e811f576d0df5b9db24dfab7b",
+      "static_named_selectors": [
+        "QualificationControls.test_exact_inclusive_envelope_is_record_consistency_only",
+        "QualificationControls.test_explicit_incomplete_scope_refuses_even_when_numbers_pass",
+        "QualificationControls.test_zero_population_and_unrelated_command_refuse",
+        "QualificationControls.test_missing_fields_and_wrong_exact_types_refuse",
+        "QualificationControls.test_nonfinite_negative_zero_and_over_bound_measurements_refuse",
+        "QualificationControls.test_nonterminal_changed_flags_and_subtraction_refuse",
+        "QualificationControls.test_completeness_boolean_cannot_replace_kernel_event_reconciliation",
+        "QualificationControls.test_required_executables_need_actual_in_job_identity",
+        "QualificationControls.test_optimized_python_cannot_remove_rejection",
+        "TransitionControls.test_fresh_preparation_requires_every_successor_slot_absent",
+        "TransitionControls.test_exact_fresh_original14_transition_preserves_pending_and_unknown",
+        "TransitionControls.test_same_generation_marker_payload_receipt_and_retention_mutations_refuse",
+        "TransitionControls.test_duplicate_json_members_and_nonfinite_values_refuse",
+        "TransitionControls.test_equal_valued_json_type_changes_do_not_preserve_payload",
+        "TransitionControls.test_equal_valued_json_type_changes_do_not_preserve_retained_evidence",
+        "WindowsGitLayoutControls.test_direct_git_legacy_and_ucrt_layouts_are_explicit",
+        "WindowsGitLayoutControls.test_direct_git_wrappers_foreign_and_aliased_paths_refuse",
+        "WindowsGitLayoutControls.test_selected_layout_drives_exact_owner_search_path",
+        "WindowsGitLayoutControls.test_native_git_selection_refuses_raw_dot_alias_before_measurement",
+        "WindowsGitLayoutControls.test_prepare_refuses_raw_dot_alias_before_physical_reads",
+        "WindowsRuntimeGitLayoutControls.test_all_runtime_selectors_prefer_physical_direct_layout",
+        "WindowsRuntimeGitLayoutControls.test_selected_directory_reaches_nested_owner_git_without_inherited_overrides",
+        "WindowsRuntimeGitLayoutControls.test_missing_or_symlink_only_git_refuses_existing_fixed_owners",
+        "DriverControls.test_non_windows_driver_refuses_before_touching_requested_paths",
+        "DriverControls.test_changed_plan_digest_cannot_create_an_attempt",
+        "DriverControls.test_existing_attempt_directory_cannot_be_replayed",
+        "DriverControls.test_moved_plan_cannot_write_inside_source_or_governed_subject",
+        "DriverControls.test_parent_aliased_plan_cannot_write_inside_either_protected_root",
+        "DriverControls.test_physical_path_check_rejects_parent_alias_and_symlink",
+        "DriverControls.test_prepare_and_execute_share_the_physical_output_boundary",
+        "UnqualifiedOperationReadbackControls.test_nonzero_owner_retains_actual_after_effect_refs_without_retry",
+        "UnqualifiedOperationReadbackControls.test_zero_exit_without_receipt_still_observes_actual_effect",
+        "UnqualifiedOperationReadbackControls.test_measurement_exception_preserves_original_failure_and_after_effect_refs",
+        "UnqualifiedOperationReadbackControls.test_failed_primary_marker_write_preserves_error_and_continues_readback",
+        "UnqualifiedOperationReadbackControls.test_failed_prelaunch_marker_write_preserves_error_without_queries",
+        "UnqualifiedOperationReadbackControls.test_secondary_readback_error_cannot_replace_operation_failure",
+        "UnqualifiedOperationReadbackControls.test_changed_runtime_blocks_owner_queries_but_retains_actual_refs",
+        "UnqualifiedOperationReadbackControls.test_prelaunch_failure_does_not_start_after_effect_queries"
+      ],
+      "skip_declarations": [
+        {
+          "line": 414,
+          "source": "self.skipTest('portable non-Windows refusal control')"
+        },
+        {
+          "line": 532,
+          "source": "self.skipTest('portable inert subprocess controls')"
+        }
+      ],
+      "source_equal_to_product": true
+    }
+  ],
+  "generated_rotation_crash_stages": [
+    "after-archive",
+    "after-invalidation",
+    "before-generation",
+    "after-generation",
+    "before-pointer",
+    "after-pointer",
+    "before-receipt",
+    "after-receipt",
+    "before-marker",
+    "after-marker"
+  ],
+  "separate_before_archive_case": true,
+  "generated_native_resume_fixture_crash_stages": [
+    "after-epoch",
+    "after-pointer",
+    "after-receipt"
+  ],
+  "rulings": [
+    {
+      "id": 7294580389,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/215#issuecomment-7294580389",
+      "body_bytes": 15521,
+      "body_sha256": "c373029023d10600870f3ccc9d8ab97567b7a2225908810f68ce2d711ab71641",
+      "source": "intake/comments-215.json body field; no fresh retrieval"
+    },
+    {
+      "id": 7294659581,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/215#issuecomment-7294659581",
+      "body_bytes": 1657,
+      "body_sha256": "33ef69cc90d29611a80bbb9b8d55c382fcc2680614bb82b15d97f01d3ecbbcc3",
+      "source": "intake/comments-215.json body field; no fresh retrieval"
+    }
+  ],
+  "active_budget_revision": 6,
+  "active_budgets": {
+    "canonical_plugin": {
+      "artifact_role": "canonical_plugin",
+      "measurement": "final_deterministic_compressed_bytes",
+      "rounding_unit_bytes": 65536,
+      "cap_bytes": 655360,
+      "reserve_bytes": 2000,
+      "owner": "PR255_COMPOSITE"
+    },
+    "standalone_compatibility": {
+      "artifact_role": "standalone_compatibility",
+      "measurement": "final_deterministic_compressed_bytes",
+      "rounding_unit_bytes": 65536,
+      "cap_bytes": 655360,
+      "reserve_bytes": 2000,
+      "owner": "PR255_COMPOSITE"
+    }
+  },
+  "all_rows_remain_open": true,
+  "scheduling_note": "Requested technical delegation unavailable: host agent thread limit; completed serial static source mapping.",
+  "latest_received_frontier": {
+    "schema": "dg18.remaining-gate-frontier-update.v1",
+    "at_utc": "2026-12-03T20:21:06.701036+00:00",
+    "continuity": {
+      "boundary": "host-reported-compaction",
+      "boundary_subject": "this kit reviewer after map draft, before seal",
+      "controller_writer": "root governor",
+      "reviewer_actions": [
+        "read installed bootloader",
+        "current-controller",
+        "hand off actual boundary without controller mutation",
+        "separate STATE then ROADMAP reads",
+        "verify supplied receipt",
+        "require current continuity"
+      ],
+      "verified_and_required_receipt": "refs/implementaudit/continuity-receipts/dg18-pro-parallel/G0012@538002926a9e9c0fb6b04eb1c26621f6a1f8a123"
+    },
+    "r8_original_census_sha256": "af8099d528d7baa5776457d0be4539507c89a9b100f978f4dbe69f30c80add3c",
+    "r9_received_census_sha256": "04a4af375f339bb7c5836f4803ad48d9657a9705dc1e18a5042f14e385fd2015",
+    "r9_counts": {
+      "total": 41,
+      "closed": 22,
+      "open": 19
+    },
+    "r9_delta": {
+      "new": [
+        "CP07"
+      ],
+      "reopened": [
+        "IR01",
+        "DP01"
+      ],
+      "mapped_seven_rows_identical": true,
+      "reviewer_adoption": false
+    },
+    "hosted_adverse_evidence": {
+      "attribution": "Root message and reconciled G0012 STATE; no fresh hosted fetch, reproduction or independent CI qualification by this map pass",
+      "runs": [
+        "47176789586",
+        "47183323174",
+        "47191308633"
+      ],
+      "separate_failures": [
+        "Public original CP06 RED derivative trailing space caused hosted whitespace gate failure; hosted package verification skipped.",
+        "Current C5 fixed source admission selected V31 old compiler SHA instead of current compiler SHA, before native host/provider input."
+      ],
+      "old_compiler_sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "current_compiler_sha256": "ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2",
+      "scope": "Existing named seven-row criteria retained. CP07 diagnosis/repair and successor review are separately owned, not assessed or closed here."
+    },
+    "full_registry_r5": {
+      "commit": "4bf69bd5a20fd514fd127a44acd023c9cff251e6",
+      "tree": "e56a0bad4a79aef5700285083494f158eacbea76",
+      "state": "ROOT_REPORTED_RUNNING_NOT_TERMINALLY_RECEIVED",
+      "began_utc": "2026-12-03T20:06:36Z",
+      "full_pass": false
+    },
+    "successor_rule": "Do not relabel R5 at product4bf as a repaired candidate result. Any source-changing C5 successor requires exact source/owner inventory and review, affected focused checks, applicable current full/package/install gates and independent receiving. A record-only whitespace normalization preserves original raw/public RED identities and records its delta; it cannot repair C5 admission."
+  },
+  "reviewed_census_scope": "Original R8 seven-row snapshot, unchanged in received R9; current R9 counts 41/22/19; no census adoption by reviewer",
+  "successor_gate_carryover": "Old product4bf R5 result is subject-specific. Source-changing successor requires exact affected receiving and applicable current qualification; no automatic relabelling."
+}

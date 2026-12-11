@@ -1,0 +1,122 @@
+{
+  "schema": "dg18.bounded-documentary-receiving-inputs.v1",
+  "source_head": "e2265d6818aea16b66183a08967a05a1e7807381",
+  "source_tree": "75660cea07fdbfa288791a10b97d35b7cff484cc",
+  "files": [
+    {
+      "path": "DG18-NATIVE-QUALIFICATION-KIT.md",
+      "bytes": 39915,
+      "sha256": "d6f46aa8b05c5fe0c0f0ba2045162a86348bb2ff881fa13202e553f9c0b8bdb9"
+    },
+    {
+      "path": "PRINCIPAL-START-HERE.md",
+      "bytes": 11382,
+      "sha256": "fcc18484f12f48ce258703f2050f6d55d1992db323fb5798e3249a4cd3f8c1ed"
+    },
+    {
+      "path": "README.md",
+      "bytes": 13346,
+      "sha256": "b8cdd69f02ea7859ef43446ce53af5a389a6e26c094183f1154cff2a26146614"
+    },
+    {
+      "path": "candidate-bindings-r3.json",
+      "bytes": 25420,
+      "sha256": "fd5946293d4aa4ded30d0f72414fedc07105e6a99ed924d87bb7d93d1b5f4e59"
+    },
+    {
+      "path": "engineering-source-manifest-r3.json",
+      "bytes": 8365,
+      "sha256": "18dd263383aa00ee0d00b1d1f6eae85cf26a56f12e220bd755cad6d84c348e2b"
+    },
+    {
+      "path": "ENGINEERING-RECEIVING.md",
+      "bytes": 22916,
+      "sha256": "a8ca29d4f77806ef0244f8ff2d56e636d9c2d8abe92df3c3a71becab98511228"
+    },
+    {
+      "path": "DG18-REQUIREMENT-EVIDENCE-MAP.md",
+      "bytes": 39697,
+      "sha256": "d9425f01c09fe8e4662c9960d8e8711fd84d65d7fefc2b5f14bd8d2e03637207"
+    },
+    {
+      "path": "DG18-BURNDOWN.md",
+      "bytes": 28292,
+      "sha256": "d203918ebe57125dd6db9b6ba835f5b3f70f8a5572abd84d64a923bc682616db"
+    },
+    {
+      "path": "burndown.json",
+      "bytes": 45074,
+      "sha256": "d7598bcdd77bd592b10c81027384ff0328cffa73bbeedb60bac143d5528d74a8"
+    },
+    {
+      "path": "C5-CONTRACT-ASSESSMENT.md",
+      "bytes": 14924,
+      "sha256": "2c1a405b29c03327e6c25c7fa5c9214fc62893944d3bfa558731780e440839de"
+    },
+    {
+      "path": "C5-CONTRACT-REVIEW.md",
+      "bytes": 16192,
+      "sha256": "e2d4ae021a79f2ec83458dac1d6315d4f107282e5234ec23da69d050ab32a4b2"
+    },
+    {
+      "path": "C5-SOURCE-BOUND-DIAGNOSIS.md",
+      "bytes": 8340,
+      "sha256": "2ef2727bc4c6af97878a365e7c777441b9f0e862a1c2641c54a37e6b42f608c9"
+    },
+    {
+      "path": "KIT-SUCCESSOR-COLD-RECEIVING.md",
+      "bytes": 18257,
+      "sha256": "33fd56bf5593515dce409d5fe5c5961fa3370e6bd8b1792595e7f26096af7307"
+    },
+    {
+      "path": "NATIVE-CLAIM-BASELINE-DIAGNOSIS.md",
+      "bytes": 17448,
+      "sha256": "97bed140f6bd5eb5801121d91fd725dfda9c11caaba8212b40b432c277d2cdf9"
+    },
+    {
+      "path": "NATIVE-CLAIM-FIXTURE-REPAIR.md",
+      "bytes": 8385,
+      "sha256": "41f82fac43b65f31d146321db4bfe087f282ea639a93e906d19f06e407be5eba"
+    },
+    {
+      "path": "NATIVE-CLAIM-FIXTURE-REVIEW.md",
+      "bytes": 12764,
+      "sha256": "f2fc3adbfc855979c3d359e0ceb857d2222ad5f86795f9a1cab6b369eedefbda"
+    },
+    {
+      "path": "SOURCE20-ATTESTATION.md",
+      "bytes": 5949,
+      "sha256": "06eb8d549a12e988d583019e8bfc08fce6f1e14161761c9f330c227f2adc557d"
+    },
+    {
+      "path": "evidence/recovery-source-publication-index.json",
+      "bytes": 24252,
+      "sha256": "cc5af13cc60e8530f694fcae8b5cc71e9d980d95a8f978bbd9cf964b9b98de25"
+    },
+    {
+      "path": "evidence/source20-committed-binding.json",
+      "bytes": 31029,
+      "sha256": "821531b998a874984a081a2f824ab06012719dd9eaecd7d1b3ec014676d0a32a"
+    },
+    {
+      "path": "evidence/record-b11-publication-readback.json",
+      "bytes": 433,
+      "sha256": "789d6d8bb4bd81f8f374da669bf5998bc70a812a53cbb809378e198e5cfb43cb"
+    },
+    {
+      "path": "evidence/source20-publication-readback.json",
+      "bytes": 328,
+      "sha256": "77a75eb57b2b8570e4d41c0e96f29887d8b446ab112c45b1fc387cda647e7cdc"
+    },
+    {
+      "path": "evidence/native-claim-fixture-source-manifest.json",
+      "bytes": 866,
+      "sha256": "37ef58d5056743cffd2139b281599600458749e697cada550bed778afe364b73"
+    }
+  ],
+  "author_kit_manifest_sha256": "6ba0dc9968f755fc241aa82095f6d86292dc89288cc4e6dcd05b14179cf3b327",
+  "proposal_sha256": "9d1e9712b446442c9bcc53ec0358d0de1e80a14410dec3600d1b8b5b7757326d",
+  "scope": "Documentary delta only; no full gate, native or publication award",
+  "predecessor_manifest_sha256": "50ce87400f9f34b386fa456a91b8ad910dde535c94bc0213803bac9247a45253",
+  "delta_reason": "Public derivative link correction only; original frozen author packet retained."
+}

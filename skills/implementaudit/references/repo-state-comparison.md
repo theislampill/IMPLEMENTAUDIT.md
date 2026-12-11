@@ -765,6 +765,7 @@ helper-route: scripts/claim-run-rotation.py|A|canonical-currentness|references/c
 helper-route: scripts/rotate-canonical-state.py|I|canonical-projection|references/continuity.md#canonical-generations-and-readers|scripts/claim-run-rotation.py|none|no-currentness
 helper-route: scripts/canonical_hot_projection.py|I|canonical-projection|references/continuity.md#canonical-generations-and-readers|scripts/rotate-canonical-state.py|none|no-currentness
 helper-route: scripts/canonical_rotation_inputs.py|I|canonical-projection|references/continuity.md#canonical-generations-and-readers|scripts/rotate-canonical-state.py|none|no-currentness
+helper-route: scripts/canonical_typed_pair.py|I|typed-pair-publication|references/continuity.md#canonical-generations-and-readers|scripts/claim-run-rotation.py|none|no-currentness
 helper-route: scripts/canonical_custody.py|I|canonical-windows-custody|references/continuity.md#canonical-generations-and-readers|scripts/claim-run-rotation.py|none|no-currentness
 helper-route: scripts/read-canonical-pair.py|A|canonical-validation|references/continuity.md#canonical-generations-and-readers|scripts/validate-run-root.sh|--run-root <run-root> --output <empty-private-directory> --native-guards|derivative-only
 
@@ -787,6 +788,7 @@ resume uses its original boundary/epoch form without migrated tokens.
 | `claim-run.sh --resolve-canonical-generation <controller>` | native-current-read |
 | `claim-run.sh --read-canonical-state <controller> --role <role> --expected-pointer <pointer-token>` | native-current-read |
 | `claim-run.sh --read-current-state <controller> <role> --expected-pointer <pointer-token>` | native-current-read |
+| `claim-run.sh --read-pre-pointer-guards <controller>` | native-current-read |
 | `claim-run.sh --resolve-resume-generation <controller>` | pre-resume-evidence |
 | `claim-run.sh --read-resume-state <controller> --role <role> --expected-pointer <pointer-token> --expected-invalidation <invalidation-token>` | pre-resume-evidence |
 | `claim-run.sh --rotate-canonical-state <controller> --owner-map <owner-map>` | rotation-publication |
@@ -809,6 +811,7 @@ helper-mode: claim-run.sh|--require-current-continuity|<controller>|native-curre
 helper-mode: claim-run.sh|--resolve-canonical-generation|<controller>|native-current-read
 helper-mode: claim-run.sh|--read-canonical-state|<controller> --role <role> --expected-pointer <pointer-token>|native-current-read
 helper-mode: claim-run.sh|--read-current-state|<controller> <role> --expected-pointer <pointer-token>|native-current-read
+helper-mode: claim-run.sh|--read-pre-pointer-guards|<controller>|native-current-read
 helper-mode: claim-run.sh|--resolve-resume-generation|<controller>|pre-resume-evidence
 helper-mode: claim-run.sh|--read-resume-state|<controller> --role <role> --expected-pointer <pointer-token> --expected-invalidation <invalidation-token>|pre-resume-evidence
 helper-mode: claim-run.sh|--rotate-canonical-state|<controller> --owner-map <owner-map>|rotation-publication
@@ -816,6 +819,32 @@ helper-mode: claim-run.sh|--recover-canonical-state|<controller>|rotation-recove
 helper-mode: claim-run.sh|--prepare-c02-correction|<controller> --expected-invalidation <invalidation-token> --decision <decision-file>|correction-proposal
 helper-mode: claim-run.sh|--append-c02-correction|<controller> --expected-invalidation <invalidation-token> --decision <decision-file>|correction-append
 helper-mode: claim-run.sh|--apply-c02-correction|<controller> --correction-record <correction-oid>|correction-fresh-transition
+
+### Typed pair preparation and publication
+
+`claim-run.sh --prepare-typed-pair <controller> --facts <facts-file> --output <empty-directory>`
+is a typed-candidate-preview: it re-derives the pre-pointer typed pair, owner
+map, WORK_GRAPH and predicted v2 receipt from explicit
+`implementaudit.typed-pair-facts.v1` facts plus live claim state, writes only
+into an empty directory outside `.IMPLEMENTAUDIT/runs/`, and prints the
+candidate manifest digest. `--prepare-typed-pair <controller> --check-native <run-root>`
+checks authored native mirrors before activation.
+`claim-run.sh --publish-typed-pair <controller> --facts <facts-file> --expected-candidate <manifest-sha256>`
+is the typed-pair-publication. Before migration it re-derives the candidate under the rotation
+lease, refuses `STALE_CANDIDATE` unless the digest is exact, retains an intent,
+replaces only owned run files from their allowed set, and makes the pair current
+only through the expected-zero v2 receipt CAS (INITIAL at G0001 after
+activation; UPDATE at the next epoch after a fresh native boundary or with
+the distinct `ordinary-progress` provenance described in `continuity.md`).
+The latter binds the prior invalidation and derives a private replacement
+from the exact authored facts at intent publication. It supplies no native
+occurrence, recovery entitlement or semantic completeness proof.
+After migration, ordinary-progress uses the current v3 receipt, immutable
+generation, pointer and permanent marker under the same owner. See the
+migrated input restrictions and interruption rules in `continuity.md`.
+
+helper-mode: claim-run.sh|--prepare-typed-pair|<controller> --facts <facts-file> --output <empty-directory>|typed-candidate-preview
+helper-mode: claim-run.sh|--publish-typed-pair|<controller> --facts <facts-file> --expected-candidate <manifest-sha256>|typed-pair-publication
 
 ### Retained historical link read
 

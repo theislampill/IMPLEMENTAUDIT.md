@@ -1,0 +1,370 @@
+{
+  "commit": "4bf69bd5a20fd514fd127a44acd023c9cff251e6",
+  "tree": "e56a0bad4a79aef5700285083494f158eacbea76",
+  "entries": [
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/DG18-BURNDOWN.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8395b9a8f243077bd0003c00e82b66339dc17810",
+      "bytes": 14766
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/DG18-NATIVE-QUALIFICATION-KIT.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea216e60ad2f9d3637dbd2831dcec33fcfa366e8",
+      "bytes": 32377
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/DG18-REQUIREMENT-EVIDENCE-MAP.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a202aa6deb0e5a713c857e239d5872b927f8609d",
+      "bytes": 36040
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/ENGINEERING-RECEIVING.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "02a67bd58cbc52f2c5dd9fd3b1999fe65adae20c",
+      "bytes": 11275
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/HARNESS-CAPABILITY.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d1967ec123a38346204d63dcef629bf1178824c0",
+      "bytes": 18001
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/HARNESS-KIT-REVIEW.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e3e41197ef065636d802bd1baecf91943ab77d85",
+      "bytes": 9856
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/HARNESS-SUPPLEMENT.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a155cb394a7e240fa133f140317b993021158d8d",
+      "bytes": 7708
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/PRODUCER-FINDINGS.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9113822636033f1207cc648936b81fb55bf5b590",
+      "bytes": 16972
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/R1-RECEIVING-CORRECTION.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4eef0a9336fc7670b065df9a3bafd63ab99c698b",
+      "bytes": 993
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a6e53bc644252fa5ab1f5fc063ea825aae93ff6",
+      "bytes": 2916
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/ROTATION-EVIDENCE.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8e7f0ca65efd63caa63d4f03dce2c73445663f68",
+      "bytes": 17454
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/SOURCE-REVIEW.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a28a0eebcb75e244408c6bcc8e281b2ca8e8cbc5",
+      "bytes": 14549
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/burndown.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ce5f802a893178a68d558705dd94476f2296a12",
+      "bytes": 21806
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/candidate-bindings.template.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "620c3e441b8a65b1f489277ada181353e0519990",
+      "bytes": 3482
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/cp06-source-bindings.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ae6bd46e8e3381ab2de20c756644beb9ec360bed",
+      "bytes": 1475
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/engineering-source-manifest-r1.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "88bb3f397557f0bc6648f6f7941f742e9b0223e8",
+      "bytes": 2513
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/engineering-source-manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "170088831044dd79b670a03e151b49952b7b12f9",
+      "bytes": 2513
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/evidence/cold-population-green-r1.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "63ddbaae496178d3a3201cf3fbf9a0c37e3ce754",
+      "bytes": 101
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/evidence/cold-population-original-red.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1caa072ac3689a9062bc2f44f0a83d2c915a6452",
+      "bytes": 2542
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/evidence/cold-population-wiring-error.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c2ad06685af59bed5653391f8a88cdf0ed24cbf",
+      "bytes": 2954
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/evidence/cp06-green.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c1be5160252a3b982d0be90ab8debd2e1492443e",
+      "bytes": 300
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/evidence/cp06-original-red.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4833eb34f5d5af465d384b147130e5f498f5e978",
+      "bytes": 2359
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/evidence/focused-gates.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ec60117b3035e03a4ac0b3e4fa9c259db19d5553",
+      "bytes": 3728
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/evidence/harness-kit-original-red.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6bec6d21869471d84b3a37a670613e83fc527897",
+      "bytes": 1350
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/evidence/harness-kit-r1-actual-summary.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0666810c9df12bfe4f8be6f1a25767b2940bf39f",
+      "bytes": 1890
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/evidence/harness-kit-r1-controls.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "830d2d1ba241bfa0f7abd82b86f4130b1f9911f1",
+      "bytes": 3867
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/evidence/index.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c86e4c1a0fe3ef65bd22da5cad6fb578dd8a23ed",
+      "bytes": 4980
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/evidence/occurrence-r1.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "23e79662d98b95b35f22a895358713a6cf224343",
+      "bytes": 123
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/evidence/or-tokenizer-controls.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5316a3ae00927d15c06dc36596f62d3481e2c287",
+      "bytes": 1945
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/evidence/registry-r0-dirty-refusal.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "41711771be950af7aff56bc139dc10e4d658c86c",
+      "bytes": 748
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/harness-controls-manifest-r1.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "26540fb22dc94236333f83ee3093c04a80cb7a29",
+      "bytes": 692
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/harness-controls-manifest-r2.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "182d89327e5643fadafec7c865db8b1d71ea62bf",
+      "bytes": 692
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/harness-controls/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7df2e181d96ae7b722f7bedf45a417adfa6e9329",
+      "bytes": 5672
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/harness-controls/agents.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "63e945c778ac73d171a6776876a35dfa39839b5e",
+      "bytes": 489
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/harness-controls/capture_hook.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "95a085ccba098437908d2b2f9e119ceb71160554",
+      "bytes": 505
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/harness-controls/native_supervisor.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "45169dc4cfc8e919395689daceb4468df114cc2f",
+      "bytes": 3844
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/harness-controls/qualify.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bcf658a17bcdd51f8f4c74f6bf83790377265c28",
+      "bytes": 13458
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/item1-consumer-source-comparison.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "040333844f836bd90904c20544e45becc457bd8f",
+      "bytes": 3770
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/item1-function-comparison.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "18d8d05bb017dd2554f490585c5b30a52efac0f3",
+      "bytes": 777
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/item3-four-source-comparison.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "edc0c6b88d06dd3e6881775d7524da0c262e5d48",
+      "bytes": 2028
+    },
+    {
+      "path": "fixtures/canonical-state-rotation/claim_transaction_test.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c712ee529df6451b3fe04ff4d4e52f687ff3d9e7",
+      "bytes": 103628
+    },
+    {
+      "path": "fixtures/canonical-state-rotation/native_preparation_test.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "180868aae4e3a849403e4f6c38458b210131bd57",
+      "bytes": 77211
+    },
+    {
+      "path": "fixtures/canonical-state-rotation/occurrence_preservation_test.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ae5f0d8d168c48a0f31edc9d2468144dc471efb3",
+      "bytes": 46236
+    },
+    {
+      "path": "scripts/operational-evidence.py",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "24df71f4c0ee4661a169a3182b3e74121bd793bc",
+      "bytes": 445524
+    },
+    {
+      "path": "scripts/work-graph-continuity-transport.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a3f6733034a5d73ef21e5104e22da4e82f8094e8",
+      "bytes": 117099
+    },
+    {
+      "path": "skills/implementaudit/scripts/claim-run-rotation.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d1a0ad0cb4436f084bcf7fc6b4e98f5aab182c44",
+      "bytes": 292295
+    },
+    {
+      "path": "skills/implementaudit/scripts/claim-run.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "92466728c9b03e426612ce7a375999e2d58719a1",
+      "bytes": 32290
+    },
+    {
+      "path": "skills/implementaudit/scripts/compile-work-graph.py",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "a16949778fcf2c04376d0f395392c26fbcbb2a4c",
+      "bytes": 261835
+    },
+    {
+      "path": "source-peers/route-graph/SOURCE_MANIFEST.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "61681d2622e47441780c5ca99d978a58ce7eb3e7",
+      "bytes": 18319
+    },
+    {
+      "path": "source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d447ff9ff9c669828f02204acf47b01e52f7dddb",
+      "bytes": 261835
+    },
+    {
+      "path": "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "298cb899cb6bc1f820bd06a0ce6406c29b851ac5",
+      "bytes": 408520
+    },
+    {
+      "path": "tests/composite-source-cases.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ca9bf5d795503a8377868ce9c9f3676776500c06",
+      "bytes": 215755
+    }
+  ]
+}

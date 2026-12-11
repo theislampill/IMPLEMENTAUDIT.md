@@ -365,6 +365,17 @@ def captured_python_library(helper, content):
                            ("len(_source)", "_HOT_PROJECTION_MODULE_BYTES", "sha256(_source)", "_HOT_PROJECTION_MODULE_SHA256"))
                        for guard in guards):
                 return False
+        if helper == "canonical_typed_pair.py":
+            raw = projection_payloads["standalone_compatibility"]["scripts/" + helper]
+            if (constants.get("_TYPED_PAIR_MODULE_BYTES") != len(raw)
+                    or constants.get("_TYPED_PAIR_MODULE_SHA256") != hashlib.sha256(raw).hexdigest()):
+                return False
+            guards = [node for node in nodes if isinstance(node, ast.If)
+                      and any(isinstance(child, ast.Raise) for child in node.body)]
+            if not any(all(token in ast.unparse(guard.test) for token in
+                           ("len(raw)", "_TYPED_PAIR_MODULE_BYTES", "sha256(raw)", "_TYPED_PAIR_MODULE_SHA256"))
+                       for guard in guards):
+                return False
         if helper == "canonical_rotation_inputs.py":
             raw = projection_payloads["standalone_compatibility"]["scripts/" + helper]
             if (constants.get("NATIVE_INPUT_MODULE_BYTES") != len(raw)

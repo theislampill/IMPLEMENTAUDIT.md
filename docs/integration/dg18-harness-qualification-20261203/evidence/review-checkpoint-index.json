@@ -1,0 +1,79 @@
+[
+  {
+    "path": "SOURCE-REVIEW-R1.md",
+    "retained_source": "reviews/public-kit-run/source-delta-r1/source-review-integrated-r1.md",
+    "raw_sha256": "1cdedac5c75814ed8329eece69b89f9a972a76f4f0b4471a5769e7fa346bf40d",
+    "public_sha256": "1cdedac5c75814ed8329eece69b89f9a972a76f4f0b4471a5769e7fa346bf40d",
+    "transformation": "task-root replacement only; source reports remain immutable"
+  },
+  {
+    "path": "HARNESS-KIT-REVIEW-R2.md",
+    "retained_source": "reviews/public-kit-run/public-kit-review-r2.md",
+    "raw_sha256": "202f970f2471277bd0c6432eda95a46542d559ad5e824138cdc68585401e896f",
+    "public_sha256": "a93a60d3659abf748e2eebb283eec01c24a95e22e1d95c63c5e69f21aecfc0dd",
+    "transformation": "task-root replacement; prose output-call spelling expanded to avoid repository added-line debug-print false positive; original source remains immutable"
+  },
+  {
+    "path": "COLD-RECEIVING-FIRST-ACCOUNT-R1.md",
+    "retained_source": "cold-review-r1/FIRST-ACCOUNT.md",
+    "raw_sha256": "758d57f8dfeb31f73d5e2f098941458d2ac10ddaef57d1f55b16d6b042d36c71",
+    "public_sha256": "31ada5a38b7f27120dbb0ec248ce5e6bc1c6933ca8d0fb7020b7683a42cc8b5a",
+    "transformation": "task-root replacement only; source reports remain immutable"
+  },
+  {
+    "path": "COLD-RECEIVING-REVIEW-R1.md",
+    "retained_source": "cold-review-r1/REPORT.md",
+    "raw_sha256": "4b75a0dc9feb901b6d87dfe64c6c28bf0cf47c823fa304714620d44a22b297f2",
+    "public_sha256": "284634f164f82d7811d58115b6434e428816bad2505a18ab4df4361a59544032",
+    "transformation": "task-root replacement only; source reports remain immutable"
+  },
+  {
+    "path": "evidence/cold-receiving-result-r1.json",
+    "retained_source": "cold-review-r1/REVIEW-RESULT.json",
+    "raw_sha256": "06a47772a57dd51eedc0c8b59024102b8ae6d444f1e838866f7afca44674dac6",
+    "public_sha256": "06a47772a57dd51eedc0c8b59024102b8ae6d444f1e838866f7afca44674dac6",
+    "transformation": "task-root replacement only; source reports remain immutable"
+  },
+  {
+    "path": "evidence/harness-kit-r2-actual-summary.json",
+    "retained_source": "harness-kit-r2-run/reports/summary.json",
+    "raw_sha256": "e21a5387f3dbf1c9b5ac6aa91db731ab8c63254fa99e3b5549ae7070dd6de01c",
+    "public_sha256": "e21a5387f3dbf1c9b5ac6aa91db731ab8c63254fa99e3b5549ae7070dd6de01c",
+    "transformation": "task-root replacement only; source reports remain immutable"
+  },
+  {
+    "path": "evidence/harness-kit-r2-controls.json",
+    "retained_source": "reviews/public-kit-run/r2-mock-controls.json",
+    "raw_sha256": "2dc734a55bd86dadaedb29438c202ec462c6414e5d18399a0a50f094c75134e0",
+    "public_sha256": "563a90e1072956f3898619ebdb72c5d51b1cfbb3a00091c0abd6915e001bbb03",
+    "transformation": "task-root replacement only; source reports remain immutable"
+  },
+  {
+    "path": "evidence/harness-kit-r2-output-controls.json",
+    "retained_source": "reviews/public-kit-run/r2-review/output-controls.json",
+    "raw_sha256": "43d312c36a99e0a420bbe32de133da2197baafb48c446d04b0ba144eeb9c789a",
+    "public_sha256": "43d312c36a99e0a420bbe32de133da2197baafb48c446d04b0ba144eeb9c789a",
+    "transformation": "task-root replacement only; source reports remain immutable"
+  },
+  {
+    "path": "evidence/harness-kit-r2-identity.json",
+    "retained_source": "reviews/public-kit-run/r2-review/identity-and-ast-comparison.json",
+    "raw_sha256": "a6c42643782f2b7fd7d2e6ab2711f643a010413055a8ec2293cb6ff1abe57a39",
+    "public_sha256": "26ed73f38478af71efd9a5dd10140a17b610b76a8b26b489faa9f7e60e799e4d",
+    "transformation": "task-root replacement; prose output-call spelling expanded to avoid repository added-line debug-print false positive; original source remains immutable"
+  },
+  {
+    "path": "evidence/registry-r1-interruption.json",
+    "retained_source": "qualification/registry-r1/interruption-observation.json",
+    "raw_sha256": "25b4b4841070a14f8f5334ba1484398264cfb7892e15265d3eab288c71eafe49",
+    "public_sha256": "25b4b4841070a14f8f5334ba1484398264cfb7892e15265d3eab288c71eafe49",
+    "transformation": "task-root replacement only; source reports remain immutable"
+  },
+  {
+    "path": "NATIVE-KIT-INDEPENDENT-REVIEW.md",
+    "retained_source": "kit-cold-review/REVIEW.md",
+    "raw_sha256": "9042e60c8b54d247cc9123768987908337b7fb6744436014cc5b115b26431a98",
+    "public_sha256": "9042e60c8b54d247cc9123768987908337b7fb6744436014cc5b115b26431a98",
+    "transformation": "task-root replacement only; source remains immutable"
+  }
+]

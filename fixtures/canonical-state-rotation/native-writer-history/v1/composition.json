@@ -1,0 +1,108 @@
+{
+  "actual_cli_costs": [
+    {
+      "max_rss_kib": 46232,
+      "measurement": "FRESH_PARENT_SOLE_CHILD_RAW_RUSAGE_CHILDREN",
+      "operation": "--rotate-canonical-state",
+      "returncode": 0,
+      "wall_seconds": 11.104090523000195
+    },
+    {
+      "max_rss_kib": 40144,
+      "measurement": "FRESH_PARENT_SOLE_CHILD_RAW_RUSAGE_CHILDREN",
+      "operation": "--resolve-canonical-generation",
+      "returncode": 0,
+      "wall_seconds": 1.9749726190002548
+    },
+    {
+      "max_rss_kib": 40980,
+      "measurement": "FRESH_PARENT_SOLE_CHILD_RAW_RUSAGE_CHILDREN",
+      "operation": "--read-canonical-state",
+      "returncode": 0,
+      "wall_seconds": 1.9380138420001458
+    },
+    {
+      "max_rss_kib": 40212,
+      "measurement": "FRESH_PARENT_SOLE_CHILD_RAW_RUSAGE_CHILDREN",
+      "operation": "--read-canonical-state",
+      "returncode": 0,
+      "wall_seconds": 2.038896874999409
+    },
+    {
+      "max_rss_kib": 40204,
+      "measurement": "FRESH_PARENT_SOLE_CHILD_RAW_RUSAGE_CHILDREN",
+      "operation": "--recover-canonical-state",
+      "returncode": 0,
+      "wall_seconds": 2.016510481998921
+    },
+    {
+      "max_rss_kib": 40020,
+      "measurement": "FRESH_PARENT_SOLE_CHILD_RAW_RUSAGE_CHILDREN",
+      "operation": "--resolve-canonical-generation",
+      "returncode": 0,
+      "wall_seconds": 1.781560144998366
+    },
+    {
+      "max_rss_kib": 41104,
+      "measurement": "FRESH_PARENT_SOLE_CHILD_RAW_RUSAGE_CHILDREN",
+      "operation": "--read-canonical-state",
+      "returncode": 0,
+      "wall_seconds": 1.9671584509997047
+    },
+    {
+      "max_rss_kib": 40212,
+      "measurement": "FRESH_PARENT_SOLE_CHILD_RAW_RUSAGE_CHILDREN",
+      "operation": "--read-canonical-state",
+      "returncode": 0,
+      "wall_seconds": 1.9040067750011076
+    }
+  ],
+  "actual_transition_frame_sizes": {
+    "ROADMAP": {
+      "draft_bytes": 6079,
+      "final_bytes": 6809,
+      "remaining_65536_byte_margin": 58727,
+      "transition_delta_bytes": 730
+    },
+    "STATE": {
+      "draft_bytes": 21571,
+      "final_bytes": 22301,
+      "remaining_65536_byte_margin": 43235,
+      "transition_delta_bytes": 730
+    }
+  },
+  "after_source_retirement_and_git_gc_received": true,
+  "all_seven_native_files_preserved": true,
+  "authority_ceiling": "NONE",
+  "current_pointer": "refs/implementaudit/current-generations/typed-run@96b2e5ea481bc050650a1b5ddb12c882bd4fbadc",
+  "current_receipt": "refs/implementaudit/continuity-receipts/typed-run/G0003@0f5bf234d17f6860466edc4f0f0bf0530b7b59b8",
+  "method": "test_public_rotation_archives_finalizes_and_receives_all_seven_native_artifacts",
+  "native_files_sha256": {
+    "native-capture.json": "82ca2006b1d60bcc19aa3e17ac5658117da66411a1f5040bcbca64476f711e53",
+    "native-export.json": "fa463ede8c7a85f412939e1e68bd8cf3bd9a65629077b30f87ca17e3c504e3a1",
+    "native-facts.json": "28907e14f8b7d0bf685365ed7415b27e275b93280b2c96f475153493558eb8a8",
+    "native-k1.json": "0e05b684536232e0b225737411cb7e45b80ca0e609fd459abcbcbf0d0c3be9a5",
+    "native-k2.json": "7d4d31ea37555c463f02c18c297da7a3cbd818aa65e0aa542f6ea9f026145606",
+    "native-k3.json": "6ad2a18143e61e4499dc6049cb8a74fbff53fa53a50e3fdfb4a9c4d53aa8d102",
+    "native-w0.json": "30056bd686d0a4827045fa2bb03281b6352aa606777299e6964d2e59c58edace"
+  },
+  "native_protected_leaves": 1605,
+  "pending_postimage_sha256": "c7d3e3bae9d3338b980345f934eeecb750ffc4d28555eb55b19374d24c9e6d69",
+  "pending_preimage_sha256": "c7d3e3bae9d3338b980345f934eeecb750ffc4d28555eb55b19374d24c9e6d69",
+  "preimage_bytes": {
+    "ROADMAP": 3212,
+    "STATE": 213922
+  },
+  "preimage_sha256": {
+    "ROADMAP": "3f2008264a672888a897efd655afd8794247224aa16b6da241b9137b107597cf",
+    "STATE": "ae50febf5cbef1096e1cfb5618aa419b6e80808b07e9b9f89f7b4d01041802d4"
+  },
+  "public_recovery_readback": {
+    "marker_oid": "04c6cc03d470ea023ca79016686dc604d220f978",
+    "pointer_token": "refs/implementaudit/current-generations/typed-run@96b2e5ea481bc050650a1b5ddb12c882bd4fbadc",
+    "receipt_token": "refs/implementaudit/continuity-receipts/typed-run/G0003@0f5bf234d17f6860466edc4f0f0bf0530b7b59b8",
+    "status": "ALREADY_CURRENT"
+  },
+  "scope": "CONSTRUCTED_ELIGIBLE_HISTORY_REAL_EXISTING_BYTE_ROUTE_NO_NATIVE_CREDIT",
+  "typed_receipt": "refs/implementaudit/continuity-receipts/typed-run/G0002@8bab1619fc2dd4dd10689a9457c50fe578e376fc"
+}

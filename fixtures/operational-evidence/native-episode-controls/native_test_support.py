@@ -60,7 +60,7 @@ def functions(name, selected, env):
 def source_profile_constants():
     """Read the real profile declarations without importing an owner or store."""
     tree = ast.parse(source_text('compaction-result-observation.py'))
-    names = ('NONPROTECTED_PROFILE', 'OWNED_STDIO_PROFILE')
+    names = ('NONPROTECTED_PROFILE', 'OWNED_STDIO_PROFILE', 'WINDOW_PROFILE_V2')
     values = {}
     for name in names:
         nodes = [n for n in tree.body if isinstance(n, ast.Assign) and len(n.targets) == 1
@@ -70,9 +70,15 @@ def source_profile_constants():
         values[name] = nodes[0].value.value
     families = [n for n in tree.body if isinstance(n, ast.Assign) and len(n.targets) == 1
                 and isinstance(n.targets[0], ast.Name) and n.targets[0].id == 'SOURCE_PROFILES']
-    if (len(families) != 1 or not isinstance(families[0].value, ast.Tuple)
-            or [n.id if isinstance(n, ast.Name) else None for n in families[0].value.elts] != list(names)):
+    owned = [n for n in tree.body if isinstance(n, ast.Assign) and len(n.targets) == 1
+             and isinstance(n.targets[0], ast.Name) and n.targets[0].id == 'OWNED_SOURCE_PROFILES']
+    if (len(owned) != 1 or not isinstance(owned[0].value, ast.Tuple)
+            or [n.id if isinstance(n, ast.Name) else None for n in owned[0].value.elts] != list(names[1:])):
+        raise ValueError('owned source profile family declaration changed')
+    expected = ast.parse('SOURCE_PROFILES = (NONPROTECTED_PROFILE, *OWNED_SOURCE_PROFILES)').body[0].value
+    if len(families) != 1 or ast.dump(families[0].value) != ast.dump(expected):
         raise ValueError('source profile family declaration changed')
+    values['OWNED_SOURCE_PROFILES'] = tuple(values[name] for name in names[1:])
     values['SOURCE_PROFILES'] = tuple(values[name] for name in names)
     return values
 

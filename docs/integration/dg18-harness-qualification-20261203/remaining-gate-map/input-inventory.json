@@ -1,0 +1,339 @@
+{
+  "schema": "dg18.remaining-gate-inputs.v1",
+  "files": [
+    {
+      "path": "kit-cold-review/remaining-gate-map/inputs/r8-burndown.json",
+      "bytes": 34777,
+      "sha256": "af8099d528d7baa5776457d0be4539507c89a9b100f978f4dbe69f30c80add3c",
+      "role": "exact adopted R8 obligation source",
+      "source_path": "dg18/docs/integration/dg18-harness-qualification-20261203/burndown.json",
+      "source_commit": "bfc9b0bac3f35349e536c2bf6bb46d9a9222a8d2",
+      "snapshot_note": "Exact C4 bytes received before R9; live source subsequently changed."
+    },
+    {
+      "path": "kit-cold-review/r8-scope-review/proposed-burndown.json",
+      "bytes": 32070,
+      "sha256": "43e6f4a8ae9d59ad00fa32520de51125ff4d0d031370ccc54c1cf0b52c4c68b4",
+      "role": "prior reviewed obligation identity"
+    },
+    {
+      "path": "dg18/AGENTS.md",
+      "bytes": 15140,
+      "sha256": "108076187c7b700dd415ea6b552d78c64ba5243932bed6f2b5fce6f662409d6e",
+      "role": "current contract or canonical gate source"
+    },
+    {
+      "path": "dg18/skills/implementaudit/references/canonical-state-rotation.md",
+      "bytes": 25561,
+      "sha256": "db72ee6b5cb7550ce02b232a29e2c8c72f8d6bf0d312e475ba4c0efaa01f2f6a",
+      "role": "current contract or canonical gate source"
+    },
+    {
+      "path": "dg18/scripts/verify-package.sh",
+      "bytes": 44184,
+      "sha256": "ea132140d64d2714f5a54356c4b79cd05dd2b32017c38cd2307115adc7ec6978",
+      "role": "current contract or canonical gate source"
+    },
+    {
+      "path": "dg18/scripts/check-validation-registry.sh",
+      "bytes": 2695,
+      "sha256": "723d5c90ae7ec8e57d997e72735e2f17be71836923343bb7c1368622f6f03f63",
+      "role": "current contract or canonical gate source"
+    },
+    {
+      "path": "dg18/scripts/check-canonical-state-rotation.sh",
+      "bytes": 1961,
+      "sha256": "edf8a798db03750a009b9b73ede310611294e57dae35dd5f691451ff83eb7eab",
+      "role": "current contract or canonical gate source"
+    },
+    {
+      "path": "dg18/tests/canonical-state-rotation.test.sh",
+      "bytes": 2454,
+      "sha256": "c153a437dd9af8d81e3b0faa92fcfa2490bf1a088b26125bcdb577643a5ae1cf",
+      "role": "current contract or canonical gate source"
+    },
+    {
+      "path": "dg18/tests/composite-source.test.sh",
+      "bytes": 398,
+      "sha256": "5cb6693fdd928ee18852b52383ca3973edf2b0d930bb719d13bdf726ce8788c0",
+      "role": "current contract or canonical gate source"
+    },
+    {
+      "path": "dg18/package/implementaudit-package.json",
+      "bytes": 6206,
+      "sha256": "f343f41a9e8212f432ea8bc1d6527d7f8ceddb0d3bb3b83f07274cb16cf35eb7",
+      "role": "current contract or canonical gate source"
+    },
+    {
+      "path": "dg18/fixtures/canonical-state-rotation/pending_state_loader_test.py",
+      "bytes": 18054,
+      "sha256": "e11c674e429fd431f69d7ab9e39f648fc7e82827a43e139e09ff9b8853b29ce3",
+      "role": "static registered test source; not executed"
+    },
+    {
+      "path": "dg18/fixtures/canonical-state-rotation/protected_projection_v2_test.py",
+      "bytes": 40925,
+      "sha256": "8a34e4f6c5d73583cec2dc6bdfe7986da1ed9bcdbd5618312df74e0eda475492",
+      "role": "static registered test source; not executed"
+    },
+    {
+      "path": "dg18/fixtures/canonical-state-rotation/archive_v2_test.py",
+      "bytes": 28326,
+      "sha256": "32c6a9cabac472adc98e58c59f40fb15b3c3f07c147ac6728d0e46eea16e427b",
+      "role": "static registered test source; not executed"
+    },
+    {
+      "path": "dg18/fixtures/canonical-state-rotation/native_resume_v2_test.py",
+      "bytes": 28747,
+      "sha256": "241c0c98772cdb2aed3a45e6acc513689f1135b99eb42210d990fe0a36d7cf87",
+      "role": "static registered test source; not executed"
+    },
+    {
+      "path": "dg18/fixtures/canonical-state-rotation/claim_transaction_test.py",
+      "bytes": 103628,
+      "sha256": "3dfef9e0a19e00c6be3f54b766139cd953e17425924cdd29c66de59a2605eb77",
+      "role": "static registered test source; not executed"
+    },
+    {
+      "path": "dg18/fixtures/canonical-state-rotation/canonical_reader_test.py",
+      "bytes": 65213,
+      "sha256": "83afc1c76bf926ab81f6bb8fe5f19fc9b17dfc9c36b67348a59d70bf51f27645",
+      "role": "static registered test source; not executed"
+    },
+    {
+      "path": "dg18/fixtures/canonical-state-rotation/ref_group_test.py",
+      "bytes": 6229,
+      "sha256": "6bcde45ba1a086031ccec3461bb099fe684fbb4f9b3c87f0698fe393cdc5beda",
+      "role": "static registered test source; not executed"
+    },
+    {
+      "path": "dg18/fixtures/canonical-state-rotation/input_contract_test.py",
+      "bytes": 7514,
+      "sha256": "1f7d83e50a962eeae605afa29e6c24447db1aaa49bc75a3c53d661d3dd254a8b",
+      "role": "static registered test source; not executed"
+    },
+    {
+      "path": "dg18/fixtures/canonical-state-rotation/token_admission_test.py",
+      "bytes": 7217,
+      "sha256": "fe5d9fcae1a25940c0879b59dd2f6116655d99e256dd18d589e87dfd29ffdd3f",
+      "role": "static registered test source; not executed"
+    },
+    {
+      "path": "dg18/fixtures/canonical-state-rotation/occurrence_preservation_test.py",
+      "bytes": 46236,
+      "sha256": "cf00ab85f593313975e4ed77e583842bd16a62ef13f7e559bf809746a21a98ca",
+      "role": "static registered test source; not executed"
+    },
+    {
+      "path": "dg18/fixtures/canonical-state-rotation/native_input_adapter_test.py",
+      "bytes": 37627,
+      "sha256": "4e3033424e6313ac1f5319ca00e19ab4e50e9310b55006190b7eaa42fd2a2182",
+      "role": "static registered test source; not executed"
+    },
+    {
+      "path": "dg18/fixtures/canonical-state-rotation/native_preflight_test.py",
+      "bytes": 14505,
+      "sha256": "8c5801df0a450cc8cb7c53e388d098527dd2809371c8884e3e6f8134e76b5ec1",
+      "role": "static registered test source; not executed"
+    },
+    {
+      "path": "dg18/fixtures/canonical-state-rotation/native_preparation_test.py",
+      "bytes": 77211,
+      "sha256": "59380739ed483ee16a7500ddb070f898c9efe387438503e607230969f8085de2",
+      "role": "static registered test source; not executed"
+    },
+    {
+      "path": "dg18/fixtures/canonical-state-rotation/owned_stdio_source_boundaries_test.py",
+      "bytes": 33227,
+      "sha256": "528f1e693d0745b90a8ea2ededd570962f929e8f2c76b115c6e011386a03e0f7",
+      "role": "static registered test source; not executed"
+    },
+    {
+      "path": "dg18/fixtures/canonical-state-rotation/native_or_rotation_test.py",
+      "bytes": 11338,
+      "sha256": "31b1b66602fbb44198b3f9e71f05dd9729070f684d441aed2ed69c04844aa81b",
+      "role": "static registered test source; not executed"
+    },
+    {
+      "path": "dg18/fixtures/canonical-state-rotation/native_claim_test.py",
+      "bytes": 15340,
+      "sha256": "8e4fc98abb4da841349710fb96a2710e41ecd1af4851a211a778c016a931ddd9",
+      "role": "static registered test source; not executed"
+    },
+    {
+      "path": "dg18/fixtures/canonical-state-rotation/windows_custody_test.py",
+      "bytes": 17370,
+      "sha256": "9dd670dc98f55a7527d8202aab306743a6c8b2f15396d83b0c409211e2918f4b",
+      "role": "static registered test source; not executed"
+    },
+    {
+      "path": "dg18/fixtures/canonical-state-rotation/windows_job_test.py",
+      "bytes": 10508,
+      "sha256": "18b510a6661b6861dfd6829232229d329f95eeb2d6910ff2b2f2f5e2e0fe0154",
+      "role": "static registered test source; not executed"
+    },
+    {
+      "path": "dg18/fixtures/canonical-state-rotation/windows_qualification_test.py",
+      "bytes": 44681,
+      "sha256": "ef3f0aba8b7b322a27ca00fb5af4737d537b505e811f576d0df5b9db24dfab7b",
+      "role": "static registered test source; not executed"
+    },
+    {
+      "path": "dg18/tests/plugin-release-asset.test.sh",
+      "bytes": 25249,
+      "sha256": "24518ffbcbc202b8f309a000dcf98548da77ecb0aa04056bd4eb0cd94c6e4ac4",
+      "role": "registered package/composition control source, read not executed"
+    },
+    {
+      "path": "dg18/tests/plugin-install.test.sh",
+      "bytes": 22360,
+      "sha256": "68785c373ebcde4784e0c2d5f07406943e58521a87897299f8555c7274f30f44",
+      "role": "registered package/composition control source, read not executed"
+    },
+    {
+      "path": "dg18/tests/install-copy-smoke.test.sh",
+      "bytes": 4066,
+      "sha256": "e15254dcc8c9fe9271835eea5cdadc01b595f2757e0728039b9425f0cb2352f4",
+      "role": "registered package/composition control source, read not executed"
+    },
+    {
+      "path": "dg18/tests/release-asset-install.test.sh",
+      "bytes": 22171,
+      "sha256": "b55f33874b5b847eb93dd71fbbc0a3a0ca2e6784b218788932d8ca3a95794e1f",
+      "role": "registered package/composition control source, read not executed"
+    },
+    {
+      "path": "dg18/tests/release-asset-install-claude.test.sh",
+      "bytes": 21414,
+      "sha256": "b483d2144f1d754f40b8f16b6768b9966c55b151251565d4c2c41773323a869c",
+      "role": "registered package/composition control source, read not executed"
+    },
+    {
+      "path": "dg18/tests/composite-source-cases.py",
+      "bytes": 215755,
+      "sha256": "8971a1df23bda83af24de133a9b9d9aa8149c085001d21f7126141f63b1156ef",
+      "role": "registered package/composition control source, read not executed"
+    },
+    {
+      "path": "kit-cold-review/remaining-gate-map/inputs/r8-DG18-BURNDOWN.md",
+      "bytes": 22445,
+      "sha256": "c87350223c71d14498cfc327223badc1e9901a7ef5bce2274fd429746a2ed5ec",
+      "role": "attributed receiving/gate/requirement evidence",
+      "source_path": "dg18/docs/integration/dg18-harness-qualification-20261203/DG18-BURNDOWN.md",
+      "source_commit": "bfc9b0bac3f35349e536c2bf6bb46d9a9222a8d2",
+      "snapshot_note": "Exact C4 bytes received before R9; live source subsequently changed."
+    },
+    {
+      "path": "dg18/docs/integration/dg18-harness-qualification-20261203/DG18-REQUIREMENT-EVIDENCE-MAP.md",
+      "bytes": 36040,
+      "sha256": "08530ab5fea4711cf9cf902b77e8be2710d0a704e925f3a6ba3f161636df3be8",
+      "role": "attributed receiving/gate/requirement evidence"
+    },
+    {
+      "path": "dg18/docs/integration/dg18-harness-qualification-20261203/FINAL-ARTIFACT-INDEPENDENT-REVIEW.md",
+      "bytes": 26334,
+      "sha256": "8df327f4a4c4290226fc2d663aa14e9c7680373aaaa4a656eead631752722c59",
+      "role": "attributed receiving/gate/requirement evidence"
+    },
+    {
+      "path": "dg18/docs/integration/dg18-harness-qualification-20261203/SOURCE-REVIEW-R1.md",
+      "bytes": 10106,
+      "sha256": "1cdedac5c75814ed8329eece69b89f9a972a76f4f0b4471a5769e7fa346bf40d",
+      "role": "attributed receiving/gate/requirement evidence"
+    },
+    {
+      "path": "dg18/docs/integration/dg18-harness-qualification-20261203/FINAL-KIT-RECEIVING.md",
+      "bytes": 26735,
+      "sha256": "75dab47c07f542daa1f54a68f2a6252b46eeab181e8bff7ad38519b6723db14a",
+      "role": "attributed receiving/gate/requirement evidence"
+    },
+    {
+      "path": "dg18/docs/integration/dg18-harness-qualification-20261203/R8-SCOPE-REVIEW.md",
+      "bytes": 18367,
+      "sha256": "6df0491e5c68674f44018f5a2b83e40169344cc6512531f7b38ce0fa93b9a7da",
+      "role": "attributed receiving/gate/requirement evidence"
+    },
+    {
+      "path": "dg18/docs/integration/dg18-harness-qualification-20261203/PACKAGE-HARNESS-RECEIVING.md",
+      "bytes": 12849,
+      "sha256": "8d0d58e4a4f67aa68d8bbf1bcc5e691685e3c7588cbac94d0801e350e74bb3e7",
+      "role": "attributed receiving/gate/requirement evidence"
+    },
+    {
+      "path": "dg18/docs/integration/dg18-harness-qualification-20261203/ENGINEERING-RECEIVING.md",
+      "bytes": 14645,
+      "sha256": "6bcef0f1402d900f4c63239013a51dfb3df5ba3233731c31fd17f67d0cdfc3bd",
+      "role": "attributed receiving/gate/requirement evidence"
+    },
+    {
+      "path": "dg18/docs/integration/dg18-harness-qualification-20261203/PRINCIPAL-START-HERE.md",
+      "bytes": 7274,
+      "sha256": "8ca18d9ed31531561bbb8ed4e83126638467b2970e8673d48df53dd51aeed2c4",
+      "role": "attributed receiving/gate/requirement evidence"
+    },
+    {
+      "path": "dg18/docs/integration/dg18-harness-qualification-20261203/PRODUCER-FINDINGS.md",
+      "bytes": 16972,
+      "sha256": "3007dd0198dcaf7b7ce74521f6294a7b1b670126547de94da455da1572636460",
+      "role": "attributed receiving/gate/requirement evidence"
+    },
+    {
+      "path": "dg18/docs/integration/dg18-harness-qualification-20261203/candidate-bindings-c4.json",
+      "bytes": 9290,
+      "sha256": "c6d18dd0ebda732bf015af192b7d0cc71d5b49e1f558d13f33c71e398143a5a8",
+      "role": "attributed receiving/gate/requirement evidence"
+    },
+    {
+      "path": "dg18/docs/integration/dg18-harness-qualification-20261203/evidence/registry-r4-task-capacity.json",
+      "bytes": 952,
+      "sha256": "56504455b19ad2ca294e9a466055bd24b0b48b9db1f6e73c665a11d44fb92fcc",
+      "role": "attributed receiving/gate/requirement evidence"
+    },
+    {
+      "path": "dg18/docs/integration/dg18-harness-qualification-20261203/evidence/publication-checkpoint-4.json",
+      "bytes": 989,
+      "sha256": "1a2cbc6862295c1641756d97afeecf57121054d5766393373773d8d4cc84c6d1",
+      "role": "attributed receiving/gate/requirement evidence"
+    },
+    {
+      "path": "dg18/docs/integration/dg18-harness-qualification-20261203/evidence/focused-gates.json",
+      "bytes": 3728,
+      "sha256": "87aea274f5e3dcaa90dde6dbebb7b26218e8ce6212fc756a9d498c55795f7f59",
+      "role": "attributed receiving/gate/requirement evidence"
+    },
+    {
+      "path": "intake/comments-215.json",
+      "bytes": 1889464,
+      "sha256": "1377485782539f7080e33fc9cd10cc62ade53d56599e1842ee3a23b3ad2f8b75",
+      "role": "received comment population; only named relevant bodies re-read"
+    },
+    {
+      "path": "kit-cold-review/remaining-gate-map/inputs/r9-burndown.json",
+      "source_path": "dg18/docs/integration/dg18-harness-qualification-20261203/burndown.json",
+      "bytes": 36744,
+      "sha256": "04a4af375f339bb7c5836f4803ad48d9657a9705dc1e18a5042f14e385fd2015",
+      "role": "G0012 R9 successor-frontier snapshot; seven mapped rows unchanged; not a reviewer census adoption"
+    },
+    {
+      "path": "kit-cold-review/remaining-gate-map/inputs/r9-DG18-BURNDOWN.md",
+      "source_path": "dg18/docs/integration/dg18-harness-qualification-20261203/DG18-BURNDOWN.md",
+      "bytes": 24462,
+      "sha256": "9ca18f6aec18d7da62b73f8644273867dc2349cd9050dba4242d53e6deb7ef8d",
+      "role": "G0012 R9 successor-frontier snapshot; seven mapped rows unchanged; not a reviewer census adoption"
+    },
+    {
+      "path": "kit-cold-review/remaining-gate-map/inputs/g0012-STATE.md",
+      "source_path": "dg18/.IMPLEMENTAUDIT/runs/dg18-governed-parallel-engineering-XJyKyf/STATE.md",
+      "bytes": 29462,
+      "sha256": "70a7e9acfdc262006c93a460aee4f8b23ff4751cde301b2f838a76b0d2325be5",
+      "role": "Separate live read before G0012 receipt verification and require-current; copied after verification"
+    },
+    {
+      "path": "kit-cold-review/remaining-gate-map/inputs/g0012-ROADMAP.md",
+      "source_path": "dg18/.IMPLEMENTAUDIT/runs/dg18-governed-parallel-engineering-XJyKyf/ROADMAP.md",
+      "bytes": 406,
+      "sha256": "321587a8604edeec31637f1c9938848e75fb602cd6a6bf20a9d1ceb8dce73962",
+      "role": "Separate live read before G0012 receipt verification and require-current; copied after verification"
+    }
+  ]
+}

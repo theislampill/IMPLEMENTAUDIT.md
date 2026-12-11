@@ -52,7 +52,67 @@ historical ref blob; do not reconstruct missing original state as current fact.
 Initialization cannot erase or reset established canonical migration. Arbitrary
 same-principal Git writers remain outside this cooperative guarantee.
 
+To make an activated native root typed, prepare and publish instead of a legacy
+resume: `--prepare-typed-pair` then `--publish-typed-pair` with explicit
+`implementaudit.typed-pair-facts.v1` facts (`references/repo-state-comparison.md`).
+INITIAL publishes G0001 once; the expected-zero v2 receipt is the only
+visibility point, and a pending typed intent refuses legacy resume.
+
 ## Boundary contract
+
+For a typed pre-pointer root at a real native boundary, invalidate first,
+then publish a typed UPDATE at the next epoch. Without a fresh boundary
+that route refuses `BOUNDARY_ALREADY_CONSUMED`.
+
+For pre-pointer ordinary progress, the entitled author uses the same prepare and publish
+commands with UPDATE facts. Set `expected.boundary` to `ordinary-progress`,
+bind the current predecessor receipt and its invalidation (null for none),
+and name the next epoch. Supply actual protected edits, evidence or graph
+changes and matching native line edits including the new epoch row. Do not
+request a native episode or call invalidate or resume for ordinary progress.
+Review the prepared digest before publishing. The owner atomically retains
+the intent and invalidates the predecessor. Currentness returns only at the
+receipt CAS. After interruption inspect the live refs first. With that exact
+pending intent and no intervening event, present the original facts and digest
+to finish. A newer event requires reconciliation. Verify the returned receipt
+and require current continuity before continuing. A migrated pair uses the distinct route below.
+
+For work dependent on a native Job, require the matching repository
+operation kit and its native-receiving.py dispatch before effect. Missing
+or disputed delivery blocks progression. Never use matching facts, a JOIN
+or a lease as permission to retry. For a partial publication, reconcile its
+typed intent or migrated epoch and obtain separate exact retry authority.
+Keep landed files, attempts and conflicts. Unrelated work needs no kit.
+
+For a current migrated pair, use the same prepare and publish commands
+with UPDATE and `expected.boundary` set to `ordinary-progress`. Bind the
+exact predecessor receipt, controller, claim, run, candidate, tree, current
+invalidation and next epoch. Supply old-value SHA-256 guarded replacements
+of continuation next_action, phase, status or last_check, or status or
+description on existing ROADMAP obligations or deferrals. Keep evidence and
+work_graph `UNCHANGED`. Omit native_line_edits and native_episode. The owner
+derives native mirrors. A matching `/ROADMAP/payload/planning/value/action_selection/selected/<index>`
+stays unchanged unless replaced too with the same old SHA-256 and new next_action.
+This route cannot alter an existing grant, consume a pending
+boundary, amend an evidence ceiling or select a new graph.
+
+Review progress-facts.json and candidate-manifest.json from the empty
+preview directory. The manifest binds the current pair, edited action,
+sizes, facts and compiler sources. Publish the same facts and reviewed
+digest. The owner archives the original pair, allocates a progress epoch
+and invalidation together, then publishes an immutable pair through intent,
+pointer and v3 receipt. The first migration marker stays fixed. Verify the
+receipt and current continuity. A completed exact retry reads back the
+same current receipt without another publication. If interrupted, retain
+the archive, files and refs and reconcile the actual phase before another
+effect. An allocated but unreceipted generation is not current. Neither a
+new native boundary nor a rotation qualification follows from progress.
+
+After interruption, present the original facts and reviewed digest only
+under unchanged authority. The owner checks retained evidence and finishes
+only missing steps. It accepts an exact immutable file prefix, reuses a
+landed intent and skips a committed pointer. Changed evidence, a newer
+event or an ambiguous effect requires reconciliation, never blind replay.
 
 A boundary starts a CONTEXT EPOCH in STATE.md with provenance
 `host-reported-compaction`, `new-session`, `handoff-resume`, `manual-resume`, or
@@ -157,7 +217,9 @@ The existing claim, projection and paired-reader owners load the exact captured
 `canonical_custody.py` substrate for supported Windows handle custody and bounded
 Git reads. It owns no ref publication, epoch, receipt, producer admission or
 currentness. Each independent object lookup uses a fresh Git process; type,
-size, hash and actual Git ref interpretation remain required. Windows custody
+size, hash and actual Git ref interpretation remain required. One Windows
+archive read may share a serial Git process while all loose members are held.
+It closes before the next observation. Windows custody
 requires fixed local NTFS, SHA-1 objects and the supported files-ref backend;
 unsupported capabilities refuse before selecting legacy or migrated authority.
 
@@ -167,6 +229,18 @@ for zero-model draft, anchored archive, final projection and typed retrieval;
 that helper loads exact pinned `canonical_hot_projection.py` bytes. Neither
 projection module publishes current authority. Source-bound interfaces and
 limits live in `references/canonical-state-rotation.md`.
+
+For new rotation preparation, `--successor-output-profile pooled-pair-v1`
+explicitly selects one 131072-byte combined STATE/ROADMAP output budget. Omission
+retains historical 65536-byte per-role limits. Archive/prepared records and the
+generation limits bind the selected policy, and completed historical preparation
+reads retain their original interpretation without relabelling or replay. This
+selection is independent of archive groups and row encoding; see the explicit
+successor output budget in `references/canonical-state-rotation.md`.
+
+`canonical_typed_pair.py` is the pure typed-pair preparation library that the
+same companion loads, pinned, for `--prepare-typed-pair` and
+`--publish-typed-pair`. It performs no effect and owns no publication.
 
 `canonical_rotation_inputs.py` is the private exact-usage/context-lease adapter
 for that same claim owner. It opens no host connection and owns no publication.
@@ -188,11 +262,28 @@ filename or an unqualified controller population.
 
 Keep the resolved pointer token for both separate completed host reads:
 `scripts/claim-run.sh --read-canonical-state <controller> --role STATE
---expected-pointer <ref>@<oid>` and, in the next completed host action,
+--expected-pointer <ref>@<oid> --model-view` and, in the next completed host action,
 `scripts/claim-run.sh --read-canonical-state <controller> --role ROADMAP
---expected-pointer <ref>@<oid>`. The owner re-verifies all hashes and refuses drift.
-Before first migration only, its equivalent `--expected-pointer none` read
-requires the exact current legacy v2 receipt. A structural validator accepting
+--expected-pointer <ref>@<oid> --model-view`. The owner re-verifies all hashes and refuses drift.
+Model mode returns one canonical JSON document plus LF, with the exact wire
+`source_sha256` and `NO_CURRENTNESS_AUTHORITY`. Nonempty protected row lists use
+local column headers and enum strings. The display derives from the completed
+owner read's exact snapshot; formatting supplies no later currentness claim.
+Omit the flag for raw-byte hashing or machine consumers. Do not emit both raw
+and expanded copies into the model context.
+
+Typed INITIAL may select only `columns-v1` or `columns-v2`; absence retains keyed
+wire. The v2 profile additionally packs eight continuity and fifteen transition
+fields in the literal `_V5_ENVELOPES` order from `canonical_hot_projection.py`.
+Model intake restores their complete semantic maps; a null transition stays
+null. UPDATE, rotation, recovery, native resume and C02 inherit the verified
+profile. V1 wire compatibility, owner authority and all resource ceilings remain
+unchanged.
+
+Before first migration, model mode with `--expected-pointer none` requires a
+fully verified typed root, both exact source hashes and a closing pre-pointer
+owner check. Legacy untyped raw reads retain their original receipt gate and
+remain available without `--model-view`. A structural validator accepting
 an unbound legacy template establishes no continuity/currentness authority.
 
 Automatic canonical validation uses `scripts/read-canonical-pair.py --run-root
@@ -259,9 +350,13 @@ and generation. It grants no currentness. Read its two immutable components
 with both returned tokens, each command in its own completed host action:
 
 ```text
-claim-run.sh --read-resume-state <controller> --role STATE --expected-pointer <pointer-token> --expected-invalidation <invalidation-token>
-claim-run.sh --read-resume-state <controller> --role ROADMAP --expected-pointer <pointer-token> --expected-invalidation <invalidation-token>
+claim-run.sh --read-resume-state <controller> --role STATE --expected-pointer <pointer-token> --expected-invalidation <invalidation-token> --model-view
+claim-run.sh --read-resume-state <controller> --role ROADMAP --expected-pointer <pointer-token> --expected-invalidation <invalidation-token> --model-view
 ```
+
+These views remain `PRE_RESUME_EVIDENCE`: the renderer preserves the completed
+bound-resume read's cutoff, reports the exact wire hash and grants no currentness.
+Both selectors remain mandatory. Omit `--model-view` for the unchanged raw wire.
 
 Then call `claim-run.sh --resume-controller <controller> --boundary <actual-boundary>
 --epoch <next_continuity_epoch> --expected-pointer <same-pointer-token>

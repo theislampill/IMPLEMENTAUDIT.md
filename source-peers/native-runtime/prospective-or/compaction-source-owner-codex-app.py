@@ -277,7 +277,7 @@ def _np_episode(runtime):
 
 def _np_subject(runtime):
     episode = _np_episode(runtime)
-    subject = (runtime[3]._subject_from_owned_stdio_episode_v1 if runtime[0]['profile_id'] == OWNED_STDIO_PROFILE else runtime[3]._subject_from_episode_v1)(runtime, episode, _np_call)
+    subject = (runtime[3]._subject_from_owned_stdio_episode_v1 if runtime[0]['profile_id'] in OWNED_PROFILES else runtime[3]._subject_from_episode_v1)(runtime, episode, _np_call)
     require(_np_episode(runtime) == episode, 'NONPROTECTED_CANONICAL_EPISODE_CHANGED_DURING_NATIVE_READ')
     return subject
 
@@ -338,7 +338,7 @@ def nonprotected_fixed_policy(obs, code_pins):
     selected, _, _, helpers, _ = _np_runtime(obs, code_pins)
     if selected['profile_id'] == MECHANICAL_PROFILE:
         return _mechanical_fixed_policy_v1(obs, code_pins, selected)
-    if selected['profile_id'] == OWNED_STDIO_PROFILE:
+    if selected['profile_id'] in OWNED_PROFILES:
         return _as_fixed_policy_v1(obs, code_pins, selected)
     require(isinstance(selected['episode_owner'], dict) and selected['episode_owner'].get('module_pin') is not None, 'NONPROTECTED_CANONICAL_EPISODE_OWNER_UNBOUND')
 
@@ -360,7 +360,7 @@ def _np_provider_guard(runtime):
     selected, custody, protocol, helpers, _ = runtime
     if selected['profile_id'] == MECHANICAL_PROFILE:
         return _fresh_canary_provider_guard_v1(runtime)
-    if selected['profile_id'] == OWNED_STDIO_PROFILE:
+    if selected['profile_id'] in OWNED_PROFILES:
         return _as_provider_guard_v1(runtime)
 
     @contextlib.contextmanager
@@ -394,7 +394,7 @@ def _np_provider_guard(runtime):
 def nonprotected_host_binding(obs, context, policy):
     runtime = _np_runtime(obs, policy['code_and_skill_pins'])
     selected = runtime[0]
-    if selected['profile_id'] == OWNED_STDIO_PROFILE:
+    if selected['profile_id'] in OWNED_PROFILES:
         return _as_host_binding_v1(obs, context, policy, runtime)
     require(nonprotected_fixed_policy(obs, policy['code_and_skill_pins']) == policy, 'NONPROTECTED_FIXED_P_CHANGED')
     with _np_provider_guard(runtime):
@@ -409,7 +409,7 @@ def nonprotected_host_binding(obs, context, policy):
 def nonprotected_public_binding(obs, context, policy, pins):
     runtime = _np_runtime(obs, policy['code_and_skill_pins'])
     selected, custody, _, _, _ = runtime
-    if selected['profile_id'] == OWNED_STDIO_PROFILE:
+    if selected['profile_id'] in OWNED_PROFILES:
         return _as_public_binding_v1(obs, context, policy, pins, runtime)
     require(context['profile_id'] in SOURCE_PROFILES and 0 < len(pins) <= 16, 'NONPROTECTED_PUBLIC_SCOPE')
     with _np_provider_guard(runtime):
@@ -917,7 +917,263 @@ FRESH_CANARY_BINARY_SHA256 = 'b8a11fedf24b2dfb59a70c9e52b030f9a508dcd49cd2dd0d41
 OWNED_STDIO_SELECTION_PIN = None
 MECHANICAL_PROFILE = 'codex-app-server-0.166.0-linux-prior-mechanical-v1'
 MECHANICAL_SELECTION_PIN = None
-SOURCE_PROFILES = (NONPROTECTED_PROFILE, OWNED_STDIO_PROFILE)
+WINDOW_PROFILE_V2 = 'codex-app-server-stable-owned-stdio-window-v2'
+
+# Grammar: openai/codex rust-v0.174.0, commit 2d42293d1d32079068f1e4ed8aa70fdbf146ec01.
+# This observation dialect is not an admission profile or a governor identity.
+OWNED_STDIO_OBSERVATION_0174 = 'codex-app-server-0.174.0-windows-owned-stdio-v1'
+
+def owned_stdio_observation_profile_v1(cli_version, native_executable):
+    if cli_version != '0.174.0':
+        return None  # Preserve the historical conservative grammar by default.
+    require(type(cli_version) is str and type(native_executable) is dict
+            and type(native_executable.get('bytes')) is int and native_executable['bytes'] == 377832240
+            and native_executable.get('sha256') == '943ad74573ce3d54e8d052600ce1a43e2aeeba8b9622743915ec4505c94409c4',
+            'OBSERVATION_0174_RELEASE_IMAGE_REQUIRED')
+    return OWNED_STDIO_OBSERVATION_0174
+
+# Exact image selection admits bounded runtime acquisition, never prior support
+# or an effect. The existing entitled grant selects received vendor provenance.
+_COMPATIBILITY_PURPOSES_V1 = ('startup', 'health', 'maintenance')
+
+def owned_stdio_compatibility_digest_v1(record):
+    import json
+    try:
+        raw = json.dumps(record, sort_keys=True, separators=(',', ':'),
+                         ensure_ascii=True, allow_nan=False).encode('ascii')
+    except (ValueError, TypeError, RecursionError) as exc:
+        raise ValueError('NATIVE_COMPATIBILITY_JSON') from exc
+    require(0 < len(raw) <= 32768, 'NATIVE_COMPATIBILITY_BOUND')
+    return hashlib.sha256(raw).hexdigest()
+
+def _compatibility_sha_v1(value):
+    return type(value) is str and re.fullmatch('[0-9a-f]{64}', value) is not None
+
+def _runtime_artifact_v2(artifact):
+    require(type(artifact) is dict and set(artifact) == {'release', 'platform', 'bytes', 'sha256'}
+            and type(artifact['release']) is str and re.fullmatch(r'[0-9]+[.][0-9]+[.][0-9]+', artifact['release'])
+            and artifact['platform'] == 'windows-x86_64'
+            and type(artifact['bytes']) is int and 0 < artifact['bytes'] <= 512 * 1024 * 1024
+            and _compatibility_sha_v1(artifact['sha256']), 'NATIVE_COMPATIBILITY_ARTIFACT')
+
+def _runtime_receipt_pin_v2(pin):
+    from pathlib import PureWindowsPath
+    require(type(pin) is dict and set(pin) == {'path', 'bytes', 'sha256'}
+            and type(pin['path']) is str and 0 < len(pin['path']) <= 4096
+            and all(ord(c) >= 32 for c in pin['path'])
+            and (Path(pin['path']).is_absolute() or PureWindowsPath(pin['path']).is_absolute())
+            and type(pin['bytes']) is int and 0 < pin['bytes'] <= 65536
+            and _compatibility_sha_v1(pin['sha256']), 'NATIVE_INSTALLATION_RECEIPT_PIN')
+
+def require_owned_stdio_installation_receipt_v1(artifact, receipt):
+    """Check received provenance's binding, not its truth or operator entitlement.
+
+    The caller must hold the exact receipt pin and image. No network, credential
+    inspection, installation or behavioral qualification follows from this data.
+    """
+    _runtime_artifact_v2(artifact)
+    require(type(receipt) is dict and set(receipt) == {'schema', 'artifact', 'method', 'evidence', 'authority_ceiling'}
+            and receipt['schema'] == 'implementaudit.codex-vendor-installation-receipt.v1'
+            and receipt['artifact'] == artifact
+            and receipt['method'] == 'OPENAI_VENDOR_MANAGED_INSTALLATION'
+            and receipt['authority_ceiling'] == 'NONE', 'NATIVE_INSTALLATION_RECEIPT_BINDING')
+    _runtime_artifact_v2(receipt['artifact'])  # Dict equality alone equates int/float/bool values.
+    evidence = receipt['evidence']
+    require(type(evidence) is list and 0 < len(evidence) <= 8
+            and all(type(row) is dict and set(row) == {'locator', 'sha256'}
+                    and type(row['locator']) is str and 0 < len(row['locator']) <= 4096
+                    and _compatibility_sha_v1(row['sha256']) for row in evidence),
+            'NATIVE_INSTALLATION_RECEIPT_EVIDENCE')
+    return dict(artifact)
+
+def owned_stdio_runtime_selection_v2(artifact, installation_receipt_pin):
+    _runtime_artifact_v2(artifact)
+    _runtime_receipt_pin_v2(installation_receipt_pin)
+    record = {'schema': 'implementaudit.codex-owned-stdio-compatibility.v2',
+        'artifact': dict(artifact),
+        'origin': {'kind': 'OPENAI_VENDOR_MANAGED_INSTALLATION', 'receipt': dict(installation_receipt_pin)},
+        'observation': {'grammar_id': OWNED_STDIO_OBSERVATION_0174,
+            'config_contract': 'DG18-OWNED-STDIO-CONFIG-V2', 'source_contract': 'DG18-OWNED-STDIO-SOURCE-V1'},
+        'acquisition': 'DIRECT_OWNED_RUNTIME_CHECKS_V1', 'authority_ceiling': 'NONE'}
+    require_owned_stdio_release_v1(artifact, record)
+    return record
+
+def require_owned_stdio_release_v1(native_executable, compatibility, *, purpose='startup'):
+    """Pure acquisition-selection check. Actual scoped runtime checks remain due.
+
+    Stable labels and receipt pins supply no behavioral PASS or effect authority.
+    Startup/health/maintenance use the same implemented grammar with their own
+    actual ordering, source, usage, lifetime, lifecycle and entitlement gates.
+    """
+    record = compatibility
+    require(type(purpose) is str and purpose in _COMPATIBILITY_PURPOSES_V1, 'NATIVE_COMPATIBILITY_PURPOSE')
+    require(type(record) is dict and set(record) == {'schema', 'artifact', 'origin',
+            'observation', 'acquisition', 'authority_ceiling'}
+            and record['schema'] == 'implementaudit.codex-owned-stdio-compatibility.v2'
+            and record['acquisition'] == 'DIRECT_OWNED_RUNTIME_CHECKS_V1'
+            and record['authority_ceiling'] == 'NONE', 'NATIVE_COMPATIBILITY_RECORD')
+    digest = owned_stdio_compatibility_digest_v1(record)
+    artifact = record['artifact']
+    _runtime_artifact_v2(artifact)
+    require(type(native_executable) is dict and type(native_executable.get('bytes')) is int
+            and all(native_executable.get(k) == artifact[k] for k in ('bytes', 'sha256')),
+            'NATIVE_COMPATIBILITY_ARTIFACT')
+    origin = record['origin']
+    require(type(origin) is dict and set(origin) == {'kind', 'receipt'}
+            and origin['kind'] == 'OPENAI_VENDOR_MANAGED_INSTALLATION', 'NATIVE_COMPATIBILITY_ORIGIN')
+    _runtime_receipt_pin_v2(origin['receipt'])
+    require(record['observation'] == {'grammar_id': OWNED_STDIO_OBSERVATION_0174,
+            'config_contract': 'DG18-OWNED-STDIO-CONFIG-V2', 'source_contract': 'DG18-OWNED-STDIO-SOURCE-V1'},
+            'NATIVE_COMPATIBILITY_OBSERVATION')
+    return {'cli_version': artifact['release'], 'compatibility_sha256': digest,
+            'config_contract': record['observation']['config_contract'],
+            'observation_profile': {'schema': 'implementaudit.codex-observation-selection.v1',
+                'grammar_id': OWNED_STDIO_OBSERVATION_0174, 'compatibility_sha256': digest}}
+
+def owned_stdio_startup_requirements_v2(result, cli_version):
+    """Receive the model-free pre-server requirements probe for this image.
+
+    Managed feature pins outrank CLI disables. Observe them before regular
+    startup can initialize plugins. This is scoped to unchanged configuration
+    through the bounded operation, not an atomic server snapshot token.
+    """
+    import json
+    require(type(result) is dict and set(result) == {'appServerVersion', 'configRequirements'}
+            and type(cli_version) is str and result['appServerVersion'] == cli_version,
+            'NATIVE_STARTUP_REQUIREMENTS_VERSION')
+    wrapper = result['configRequirements']
+    require(type(wrapper) is dict and 'requirements' in wrapper
+            and set(wrapper) <= {'requirements', 'supportsIndependentSpeedModes'},
+            'NATIVE_STARTUP_REQUIREMENTS_SHAPE')
+    requirements = wrapper['requirements']
+    require(requirements is None or type(requirements) is dict and 'featureRequirements' in requirements,
+            'NATIVE_STARTUP_REQUIREMENTS_SHAPE')
+    pins = None if requirements is None else requirements.get('featureRequirements')
+    require(pins is None or type(pins) is dict and all(type(k) is str and type(v) is bool
+                                                     for k, v in pins.items()),
+            'NATIVE_STARTUP_FEATURE_REQUIREMENTS_SHAPE')
+    blocked = {'hooks', 'codex_hooks', 'plugins', 'apps', 'connectors'}
+    require(not any(value and key in blocked for key, value in (pins or {}).items()),
+            'NATIVE_STARTUP_INTEGRATION_FORCED_BY_POLICY')
+    try:
+        raw = json.dumps(result, sort_keys=True, separators=(',', ':'), ensure_ascii=True,
+                         allow_nan=False).encode('ascii')
+    except (ValueError, TypeError, RecursionError) as exc:
+        raise ValueError('NATIVE_STARTUP_REQUIREMENTS_JSON') from exc
+    require(0 < len(raw) <= 256 * 1024, 'NATIVE_STARTUP_REQUIREMENTS_BOUND')
+    return {'schema': 'implementaudit.codex-startup-requirements.v1', 'cli_version': cli_version,
+            'canonical_response_sha256': hashlib.sha256(raw).hexdigest(),
+            'integration_features_forced_on': False, 'authority_ceiling': 'NONE'}
+
+
+def owned_stdio_runtime_configuration_v2(result, cwd):
+    """Project the actual same-cwd pre-thread config/read without private values.
+
+    This load is not an atomic token for thread/start's later reload. The held
+    home config and ordinary controlled-host configuration premise remain.
+    """
+    import json
+    from pathlib import PureWindowsPath
+    require(type(cwd) is str and cwd and (Path(cwd).is_absolute() or PureWindowsPath(cwd).is_absolute()),
+            'NATIVE_RUNTIME_CONFIG_CWD')
+    require(type(result) is dict and set(result) == {'config', 'origins', 'layers'}
+            and type(result['config']) is dict and type(result['origins']) is dict
+            and type(result['layers']) is list, 'NATIVE_RUNTIME_CONFIG_RESPONSE')
+    config = result['config']
+    features = config.get('features')
+    require(type(features) is dict and all(features.get(key) is False for key in ('hooks', 'plugins', 'apps')),
+            'NATIVE_RUNTIME_INTEGRATIONS_ENABLED_OR_UNKNOWN')
+    require(type(config.get('notify')) is list and config['notify'] == [],
+            'NATIVE_RUNTIME_NOTIFY_ENABLED_OR_UNKNOWN')
+    servers = config.get('mcp_servers', {})
+    require(type(servers) is dict and all(type(value) is dict and value.get('enabled') is False
+                                        for value in servers.values()), 'NATIVE_RUNTIME_MCP_ENABLED_OR_UNKNOWN')
+    # Inactive definitions are not effective integrations; do not recursively
+    # reject every unused named profile or disabled provider definition.
+    try:
+        raw = json.dumps(result, sort_keys=True, separators=(',', ':'), ensure_ascii=True,
+                         allow_nan=False).encode('ascii')
+        effective = json.dumps(config, sort_keys=True, separators=(',', ':'), ensure_ascii=True,
+                               allow_nan=False).encode('ascii')
+    except (ValueError, TypeError, RecursionError) as exc:
+        raise ValueError('NATIVE_RUNTIME_CONFIG_JSON') from exc
+    require(0 < len(raw) <= 256 * 1024, 'NATIVE_RUNTIME_CONFIG_FRAME_BOUND')
+    return {'schema': 'implementaudit.codex-runtime-configuration.v1', 'cwd': cwd,
+            'canonical_response_sha256': hashlib.sha256(raw).hexdigest(),
+            'effective_config_sha256': hashlib.sha256(effective).hexdigest(),
+            'disabled_features': ['hooks', 'plugins', 'apps'], 'notify_empty': True,
+            'configured_mcp_count': len(servers), 'active_mcp_count': 0,
+            'layer_count': len(result['layers']), 'authority_ceiling': 'NONE'}
+
+
+def owned_stdio_observation_grammar_v1(profile):
+    if profile is None or profile == OWNED_STDIO_OBSERVATION_0174:
+        return profile
+    require(type(profile) is dict and set(profile) == {'schema', 'grammar_id', 'compatibility_sha256'}
+            and profile['schema'] == 'implementaudit.codex-observation-selection.v1'
+            and profile['grammar_id'] == OWNED_STDIO_OBSERVATION_0174
+            and _compatibility_sha_v1(profile['compatibility_sha256']), 'UNKNOWN_OWNED_STDIO_OBSERVATION_PROFILE')
+    return profile['grammar_id']
+
+def owned_stdio_selected_profile_v1(selected, *, purpose='maintenance'):
+    require(type(selected) is dict, 'NATIVE_COMPATIBILITY_SELECTED_PROVIDER')
+    if selected.get('schema') == 'implementaudit.codex-owned-stdio-provider-selection.v3':
+        require(selected.get('profile_id') == WINDOW_PROFILE_V2, 'NATIVE_COMPATIBILITY_CURRENT_ROUTE')
+        result = require_owned_stdio_release_v1(selected.get('native_executable'),
+                                               selected.get('native_compatibility'), purpose=purpose)
+        require(selected.get('cli_version') == result['cli_version']
+                and selected.get('native_version') == 'codex-cli ' + result['cli_version'],
+                'NATIVE_COMPATIBILITY_SELECTED_VERSION')
+        return result['observation_profile']
+    version = selected.get('cli_version')
+    require('native_compatibility' not in selected and type(version) is str
+            and selected.get('native_version') == 'codex-cli ' + version, 'NATIVE_COMPATIBILITY_LEGACY_VERSION')
+    if selected.get('profile_id') == WINDOW_PROFILE_V2 and version == '0.174.0':
+        require(selected.get('schema') == 'implementaudit.codex-owned-stdio-provider-selection.v2',
+                'NATIVE_COMPATIBILITY_LEGACY_SCHEMA')
+        return owned_stdio_observation_profile_v1(version, selected.get('native_executable'))
+    historical = (selected.get('schema'), selected.get('profile_id'), version) in (
+        ('implementaudit.codex-owned-stdio-provider-selection.v1', OWNED_STDIO_PROFILE, '0.153.4'),
+        ('implementaudit.codex-fresh-canary-provider-selection.v1', FRESH_CANARY_PROFILE, '0.166.0'),
+        ('implementaudit.codex0166-mechanical-selection.v1', MECHANICAL_PROFILE, '0.166.0'),
+        ('implementaudit.codex-owned-stdio-provider-selection.v2', WINDOW_PROFILE_V2, '0.166.0'))
+    require(historical, 'NATIVE_COMPATIBILITY_UNSUPPORTED_CURRENT_ROUTE')
+    return None
+
+def owned_stdio_launch_argv_v1(selected):
+    """Exact launch vector for the already selected current or historical route.
+
+    This adds no support or effect authority. Current v3 uses the direct-runtime
+    restrictions; recognized historical records keep their original transport.
+    """
+    from pathlib import PureWindowsPath
+    owned_stdio_selected_profile_v1(selected, purpose='startup')
+    image = selected.get('native_executable')
+    path = image.get('path') if type(image) is dict else None
+    require(type(path) is str and path and '\x00' not in path
+            and (Path(path).is_absolute() or PureWindowsPath(path).is_absolute()),
+            'NATIVE_COMPATIBILITY_LAUNCH_IMAGE_PATH')
+    if selected['schema'] == 'implementaudit.codex-owned-stdio-provider-selection.v3':
+        return [path, '--disable', 'hooks', '--disable', 'plugins', '--disable', 'apps',
+                '-c', 'notify=[]', 'app-server', '--strict-config', '--listen', 'stdio://']
+    return [path, 'app-server', '--listen', 'stdio://']
+
+def owned_stdio_current_window_v1(selected, captured):
+    require(type(captured) is dict, 'NATIVE_COMPATIBILITY_CAPTURE')
+    if selected is None:
+        require(captured.get('native_version') in ('codex-cli 0.153.4', 'codex-cli 0.166.0'),
+                'DG18_SEALED_CURRENT_CAPTURE_REQUIRES_FIXED_SELECTION')
+        return False
+    profile = owned_stdio_selected_profile_v1(selected, purpose='health')
+    image = selected.get('native_executable')
+    require(type(image) is dict and _compatibility_sha_v1(image.get('sha256'))
+            and captured.get('native_version') == selected.get('native_version')
+            and captured.get('native_executable_sha256') == image['sha256'],
+            'DG18_CURRENT_WINDOW_PROFILE_OR_IMAGE_CHANGED')
+    return profile is not None
+
+OWNED_PROFILES = (OWNED_STDIO_PROFILE, WINDOW_PROFILE_V2)
+SOURCE_PROFILES = (NONPROTECTED_PROFILE, *OWNED_PROFILES)
 
 def selected_source_pin_v1():
     selected = [pin for pin in (NONPROTECTED_SELECTION_PIN, OWNED_STDIO_SELECTION_PIN, MECHANICAL_SELECTION_PIN) if pin is not None]
@@ -935,10 +1191,46 @@ def validate_owned_stdio_selection_shape_v1(selected):
     required = {'schema', 'profile_id', 'root_thread_id', 'root_agent_path', 'root_source',
         'session_root', 'cwd', 'cli_version', 'native_version', 'native_executable', 'codex_home',
         'runtime_helpers', 'episode_owner', 'pending_owner', 'producer_capture_pin', 'capture_producer_pin', 'tool_evidence_contract'}
-    require(type(selected) is dict and set(selected) - {'c02_adjudication', 'rotation_input_owner', 'producer_dependencies'} == required and
-        selected['schema'] == 'implementaudit.codex-owned-stdio-provider-selection.v1' and
-        selected['profile_id'] == OWNED_STDIO_PROFILE and selected['cli_version'] == '0.153.4' and
-        selected['native_version'] == 'codex-cli 0.153.4' and selected['root_agent_path'] == '/root' and
+    require(type(selected) is dict, 'OWNED_STDIO_FIXED_SELECTION_SHAPE')
+    if selected.get('profile_id') == WINDOW_PROFILE_V2:
+        activation = selected.get('window_activation')
+        version = selected.get('cli_version')
+        successor = selected.get('schema') == 'implementaudit.codex-owned-stdio-provider-selection.v3'
+        fields = required | {'window_activation','rotation_input_owner','producer_dependencies'}
+        if successor:
+            fields.add('native_compatibility')
+        require(set(selected) - {'dg18_maintenance_adoption'} == fields
+                and selected['schema'] in ('implementaudit.codex-owned-stdio-provider-selection.v2',
+                                           'implementaudit.codex-owned-stdio-provider-selection.v3')
+                and type(version) is str and re.fullmatch(r'[0-9]+[.][0-9]+[.][0-9]+',version)
+                and selected['native_version'] == 'codex-cli ' + version
+                and type(activation) is dict and activation.get('thread_id') == selected['root_thread_id']
+                and type(activation.get('host')) is dict and activation['host'].get('name') == 'codex'
+                and activation['host'].get('version') == version
+                and type(selected['native_executable']) is dict
+                and type(activation['host'].get('binary_sha256')) is str
+                and re.fullmatch('[a-f0-9]{64}',activation['host']['binary_sha256'])
+                and activation['host']['binary_sha256'] == selected['native_executable'].get('sha256'),
+                'OWNED_STDIO_WINDOW_SELECTION_MISMATCH')
+        if successor:
+            owned_stdio_selected_profile_v1(selected, purpose='startup')
+        if 'dg18_maintenance_adoption' in selected:
+            adoption = selected['dg18_maintenance_adoption']
+            require(type(adoption) is dict and set(adoption) == {'issuer', 'decision_pin'}
+                    and type(adoption['issuer']) is str and 0 < len(adoption['issuer']) <= 256,
+                    'DG18_FIXED_ADOPTION_SELECTION_SHAPE')
+            pin = adoption['decision_pin']
+            require(type(pin) is dict and set(pin) == {'path', 'bytes', 'sha256'}
+                    and type(pin['path']) is str and Path(pin['path']).is_absolute()
+                    and type(pin['bytes']) is int and 0 < pin['bytes'] <= 32768
+                    and type(pin['sha256']) is str and re.fullmatch('[0-9a-f]{64}', pin['sha256']),
+                    'DG18_FIXED_ADOPTION_PIN_SHAPE')
+    else:
+        require(set(selected) - {'c02_adjudication', 'rotation_input_owner', 'producer_dependencies'} == required
+                and selected['schema'] == 'implementaudit.codex-owned-stdio-provider-selection.v1'
+                and selected['profile_id'] == OWNED_STDIO_PROFILE and selected['cli_version'] == '0.153.4'
+                and selected['native_version'] == 'codex-cli 0.153.4', 'OWNED_STDIO_FIXED_SELECTION_SHAPE')
+    require(selected['root_agent_path'] == '/root' and
         selected['tool_evidence_contract'] == 'EXACT_ORIGINAL_CUSTOM_EXEC_AND_COLLABORATION_V1' and
         set(selected['runtime_helpers']) == {'bounded_native_reader.py', 'bounded_source_owner.py', 'bounded_file_custody.py'},
         'OWNED_STDIO_FIXED_SELECTION_SHAPE')
@@ -982,8 +1274,9 @@ class _ExecutingOwnedStdioSource:
 _EXECUTING_OWNED_STDIO_SOURCE = _ExecutingOwnedStdioSource()
 
 
-def transfer_owned_stdio_interval_v1(runtime, producer, *, after_c5):
-    require(type(after_c5) is bool and OWNED_STDIO_SELECTION_PIN is not None and runtime[0] == _np_selection(),
+def transfer_owned_stdio_interval_v1(runtime, producer, *, after_c5, after_d=False, deadline=None):
+    require(type(after_c5) is bool and type(after_d) is bool and not (after_c5 and after_d)
+            and OWNED_STDIO_SELECTION_PIN is not None and runtime[0] == _np_selection(),
             'LIVE_INTERVAL_FIXED_SELECTION_REQUIRED')
     def read_release():
         path = HERE / 'compaction-audit-pending.py'
@@ -992,9 +1285,31 @@ def transfer_owned_stdio_interval_v1(runtime, producer, *, after_c5):
         return pending.read_selected_accepted_episode_v1()
     with _as_provider_guard_v1(runtime):
         return runtime[3].transfer_live_interval_v1(
-            runtime, producer, _EXECUTING_OWNED_STDIO_SOURCE, read_release if after_c5 else None)
+            runtime, producer, _EXECUTING_OWNED_STDIO_SOURCE, read_release if after_c5 else None,
+            after_d=after_d, deadline=deadline)
 
-def own_live_stdio_process_v1(native_process, producer_pins, *, emit, native_module=None):
+def receive_owned_dg18_post_acceptance_v1(runtime, producer, *, deadline):
+    require(OWNED_STDIO_SELECTION_PIN is not None and runtime[0] == _np_selection()
+            and producer.source_owner.__dict__ is globals(), 'DG18_RECEIVING_FIXED_SOURCE_REQUIRED')
+    with _as_provider_guard_v1(runtime):
+        return runtime[3].receive_dg18_post_acceptance_audit_v1(
+            runtime, producer, _EXECUTING_OWNED_STDIO_SOURCE, deadline=deadline)
+
+def enter_owned_dg18_pre_d_lifecycle_v1(runtime, producer, *, deadline):
+    """Install a nonaccepting observer on the original selected participant.
+
+    The existing caller remains responsible for actual task/child entitlement.
+    This entry sends nothing and cannot create a quiescence or health grant.
+    """
+    require(OWNED_STDIO_SELECTION_PIN is not None and runtime[0] == _np_selection()
+            and producer.source_owner.__dict__ is globals(), 'DG18_PRE_D_FIXED_SOURCE_REQUIRED')
+    with _as_provider_guard_v1(runtime):
+        helpers = _np_module(runtime[0]['runtime_helpers']['bounded_source_owner.py'],
+                             'bounded_source_owner.py', runtime[1])
+        return helpers.enter_dg18_pre_d_lifecycle_v1(
+            runtime, producer, _EXECUTING_OWNED_STDIO_SOURCE, deadline=deadline)
+
+def own_live_stdio_process_v1(native_process, producer_pins, *, emit, native_module=None, observation_profile=None):
     # An unadmitted capture factory, not a profile/grant or subprocess launcher.
     require(type(producer_pins) is dict and set(producer_pins) == {'helper','runner','loop','claim','source_owner'},
             'LIVE_PRODUCER_PIN_POPULATION')
@@ -1002,7 +1317,7 @@ def own_live_stdio_process_v1(native_process, producer_pins, *, emit, native_mod
     helper = _np_module(producer_pins['helper'],'bounded_source_owner.py')
     claim = helper.load_live_claim_v1(producer_pins['claim'],_np_read_pin)
     return helper.OwnedStdioLiveProducerV1(native_process, _EXECUTING_OWNED_STDIO_SOURCE, claim,
-        producer_pins, emit=emit, native_module=native_module)
+        producer_pins, emit=emit, native_module=native_module, observation_profile=observation_profile)
 
 def _as_capture_v1(selected, custody=None):
     import json
@@ -1077,8 +1392,8 @@ def _as_fixed_policy_v1(obs, code_pins, selected):
         return pin
     capture = _as_capture_v1(selected)
     descriptor = {'schema': 'implementaudit.compaction-fixed-acquisition-policy.v1',
-        'profile_id': OWNED_STDIO_PROFILE, 'custody_namespace': 'result-observations-v1', 'qualification_key': 'qualification/Q.json',
-        'provider_selection': {'profile_id': OWNED_STDIO_PROFILE, 'selection_pin': dict(OWNED_STDIO_SELECTION_PIN),
+        'profile_id': selected['profile_id'], 'custody_namespace': 'result-observations-v1', 'qualification_key': 'qualification/Q.json',
+        'provider_selection': {'profile_id': selected['profile_id'], 'selection_pin': dict(OWNED_STDIO_SELECTION_PIN),
             'native_version': selected['native_version'], 'native_executable': selected['native_executable'],
             'codex_home': selected['codex_home'], 'producer_capture_pin': selected['producer_capture_pin'],
             'capture_producer_pin': selected['capture_producer_pin'],
@@ -1123,7 +1438,7 @@ def _as_public_turn_v1(obs, context, role, pin):
 def _as_public_binding_v1(obs, context, policy, pins, runtime):
     import contextlib
     selected, custody, _, _, _ = runtime
-    require(context['profile_id'] == OWNED_STDIO_PROFILE and 0 < len(pins) <= 8, 'OWNED_STDIO_PUBLIC_SCOPE')
+    require(context['profile_id'] in OWNED_PROFILES and 0 < len(pins) <= 8, 'OWNED_STDIO_PUBLIC_SCOPE')
     with _np_provider_guard(runtime):
         episode = _np_episode(runtime)
         require(episode['opening_digest'] == context['canonical_episode_binding']['opening_digest'], 'OWNED_STDIO_PUBLIC_OPEN_CHANGED')
@@ -1163,10 +1478,249 @@ class QuiescenceRefusal(ValueError):
     pass
 
 
+def validate_lifecycle_item_0174_v1(ledger, item, completed, raw=False):
+    """Received 0.174 shapes, with the existing lifecycle pairing semantics.
+
+    This is observation validation only. The nonaccepting source-owned entry
+    selects it; it creates no model, child, JOIN or quiescence authority.
+    Hooks and MCP remain outside the selected formal configuration.
+    """
+    def need(ok, reason='OBSERVATION_0174_LIFECYCLE_SHAPE'):
+        if not ok:
+            ledger._deny(reason)
+    def text(value):
+        return type(value) is str and bool(value)
+    need(ledger._lifecycle and type(item) is dict and type(completed) is bool and type(raw) is bool)
+    need(callable(ledger._lifecycle_validator), 'PINNED_LIFECYCLE_VALIDATOR_REQUIRED')
+    value = dict(item)
+    kind = value.get('type')
+    if raw:
+        need(kind in ('function_call', 'function_call_output', 'custom_tool_call', 'custom_tool_call_output'))
+        if not kind.endswith('_output'):
+            need(value.get('encrypted_content') is None or type(value['encrypted_content']) is str)
+            value.pop('encrypted_content', None)
+            need(value.get('status') in (None, 'completed'))
+            if kind == 'function_call':
+                value.pop('status', None)
+                encrypted = value.get('encrypted_function_args')
+                need(encrypted is None or type(encrypted) is list and all(type(part) is str for part in encrypted))
+        ledger._lifecycle_validator(ledger, value, completed, raw=True)
+        return
+    need(kind in ('commandExecution', 'dynamicToolCall', 'collabAgentToolCall'))
+    ledger._lifecycle_validator(ledger, value, completed)
+    if kind == 'commandExecution':
+        need(value.get('source', 'agent') in ('agent', 'userShell', 'unifiedExecStartup', 'unifiedExecInteraction'))
+        need(all(value.get(key) is None or type(value[key]) is str
+                 for key in ('aggregatedOutput', 'pluginId', 'processId', 'scriptPath')))
+        for action in value['commandActions']:
+            need(type(action) is dict and type(action.get('type')) is str)
+            fields = {'read': ({'command', 'name', 'path'}, set()),
+                      'listFiles': ({'command'}, {'path'}),
+                      'search': ({'command'}, {'path', 'query'}),
+                      'unknown': ({'command'}, set())}
+            need(action['type'] in fields)
+            required, optional = fields[action['type']]
+            need(required | {'type'} <= set(action) <= required | optional | {'type'} and
+                 all(type(action[key]) is str for key in required) and
+                 all(action.get(key) is None or type(action[key]) is str for key in optional))
+    elif kind == 'dynamicToolCall':
+        need(value.get('namespace') is None or type(value['namespace']) is str)
+        content = value.get('contentItems')
+        need(content is None or type(content) is list)
+        for part in content or []:
+            need(type(part) is dict and type(part.get('type')) is str)
+            fields = {'inputText': 'text', 'inputImage': 'imageUrl', 'inputAudio': 'audioUrl'}
+            need(part['type'] in fields)
+            field = fields[part['type']]
+            need(set(part) == {'type', field} and type(part[field]) is str)
+    else:
+        need(value['tool'] in ('spawnAgent', 'sendInput', 'resumeAgent', 'wait', 'closeAgent',
+                              'sendMessage', 'followupTask', 'interruptAgent', 'listAgents'))
+        children = value['receiverThreadIds']
+        need(len(set(children)) == len(children) and ledger._thread not in children and
+             all(type(child) is str and child in children for child in value['agentsStates']))
+        for state in value['agentsStates'].values():
+            need(type(state) is dict and {'status'} <= set(state) <= {'status', 'message'} and
+                 state['status'] in ('pendingInit', 'running', 'interrupted', 'completed', 'errored', 'shutdown', 'notFound') and
+                 (state.get('message') is None or type(state['message']) is str))
+        need(all(value.get(key) is None or type(value[key]) is str for key in ('model', 'prompt')) and
+             (value.get('reasoningEffort') is None or text(value['reasoningEffort'])))
+
+
+class _Dg18PreDLifecycleV1:
+    """Mechanical W0/C fence, never a request or native child authority."""
+    _FIXED = ('operation_id', 'selection_sha256', 'w0_pin', 'w0_digest', 'lifetime',
+              'original_binding', 'original_current_controller', 'current_binding', 'current_controller')
+    _STAGES = ('PRE_C_ARMED', 'C_AUDIT_PENDING', 'C_JOINED')
+    _REQUEST_SCOPE = ('status', 'C', 'opening', 'actual_child_identity',
+                      'accepted_child_thread_id', 'accepted_c_closure_sha256', 'accepted_export_digest')
+
+    def __init__(self, runtime, producer, source_owner, pending, binding):
+        import copy
+        self.runtime, self.producer, self.source_owner, self.pending = runtime, producer, source_owner, pending
+        self.loop, self.ledger = producer.loop, producer.loop.ledger
+        self.binding = copy.deepcopy(binding)
+        self.phase = 'OBSERVING'
+        self.request = self.raw = self.request_scope = self.snapshot = None
+        self.request_binding = None
+        self.boundary_observed = False
+        self.boundary_stage = None
+        self.compaction_items = set()
+        self.verify_binding_v1(binding)
+
+    def verify_binding_v1(self, binding):
+        import copy
+        lifetime = {key: self.producer._sealed[key] for key in
+                    ('producer_process', 'host_process', 'connection_id')} | {
+                    'producer_capture_pin': self.runtime[0]['producer_capture_pin']}
+        require(binding.get('schema') == 'implementaudit.dg18-pre-d-lifecycle.v1' and
+                binding.get('status') in self._STAGES and binding.get('authority_ceiling') == 'NONE' and
+                binding.get('effect_entitlement') == 'NONE' and
+                all(binding.get(key) == self.binding[key] for key in self._FIXED) and
+                binding['lifetime'] == lifetime and self.runtime[0] == self.source_owner._np_selection() and
+                binding['selection_sha256'] == self.source_owner.selected_source_pin_v1()['sha256'] and
+                self._STAGES.index(binding['status']) >= self._STAGES.index(self.binding['status']),
+                'DG18_PRE_D_ORIGINAL_OWNER_OR_STAGE_CHANGED')
+        children = self.ledger._children
+        require(self.loop.ledger is self.ledger and len(children) <= 1,
+                'DG18_PRE_D_FOREIGN_LEDGER_OR_EXTRA_CHILD')
+        if binding['status'] == 'PRE_C_ARMED':
+            require(binding['C'] is None and binding['accepted_child_thread_id'] is None and not children,
+                    'DG18_PRE_C_CHILD_OR_BOUNDARY_UNRECONCILED')
+        elif binding['status'] == 'C_AUDIT_PENDING':
+            require(type(binding['C']) is dict and binding['C'] and type(binding['opening']) is dict and
+                    binding['accepted_child_thread_id'] is None, 'DG18_C_AUDIT_SCOPE_UNAVAILABLE')
+            actual = binding.get('actual_child_identity')
+            require(actual is None or type(actual) is dict and type(actual.get('thread_id')) is str and
+                    children <= {actual['thread_id']}, 'DG18_C_CHILD_DIFFERS_FROM_ACTUAL_SOURCE')
+        else:
+            child = binding['accepted_child_thread_id']
+            require(type(child) is str and child and children == {child} and
+                    all(type(binding.get(key)) is str and re.fullmatch('[0-9a-f]{64}', binding[key]) for key in
+                        ('accepted_c_closure_sha256', 'accepted_export_digest')),
+                    'DG18_C_JOIN_MUST_RECONCILE_ACTUAL_PIPE_CHILD')
+        self.binding = copy.deepcopy(binding)
+        return binding
+
+    def snapshot_v1(self):
+        loop = self.loop
+        loop._assert_interval_transferable()
+        require(loop.ledger is self.ledger and self.producer._dg18_gate is None and
+                loop._dg18_maintenance is self and self.ledger._lifecycle and
+                self.ledger._failure == 'NONACCEPTING_LIFECYCLE_INTERVAL' and not self.ledger._reservations,
+                'DG18_PRE_D_INTERVAL_NO_LONGER_NONACCEPTING')
+        return (loop._raw_epoch, loop._ordinal, self.ledger._revision, frozenset(self.ledger._children))
+
+    def prepare_request_v1(self, request, raw):
+        import copy
+        params = request.get('params')
+        require(type(params) is dict and params.get('threadId') == self.runtime[0]['root_thread_id'],
+                'DG18_PRE_D_REQUEST_SCOPE')
+        method = request['method']
+        if method == 'turn/start':
+            require(set(params) == {'threadId', 'model', 'input'} and type(params['input']) is list and
+                    params['model'] == self.runtime[0]['window_activation']['host']['model'],
+                    'DG18_PRE_D_REQUEST_CANNOT_OVERRIDE_SELECTED_MODEL_OR_CONFIG')
+            require(not self.boundary_observed or (self.boundary_stage == 'PRE_C_ARMED' and
+                    self.binding['status'] == 'C_AUDIT_PENDING' and len(self.compaction_items) == 1),
+                    'DG18_PRE_D_BOUNDARY_REQUIRES_OWNER_RECONCILIATION')
+        else:
+            require(method == 'thread/read' and set(params) in ({'threadId'}, {'threadId', 'includeTurns'}) and
+                    params.get('includeTurns', False) is False, 'DG18_PRE_D_UNSUPPORTED_OR_MANUAL_COMPACTION_REQUEST')
+        self.snapshot = self.snapshot_v1()
+        self.request, self.raw = copy.deepcopy(request), bytes(raw)
+        self.request_binding = copy.deepcopy(self.binding)
+        self.phase = 'PREPARING'
+
+    @_ordinary_contextlib.contextmanager
+    def hold_request_v1(self, deadline):
+        require(self.request_scope is None, 'DG18_PRE_D_REQUEST_ALREADY_HELD')
+        with self.pending.hold_selected_dg18_pre_d_lifecycle_v1(
+                deadline=deadline, claim_owner=self.producer.claim) as scope:
+            self.request_scope = scope
+            try:
+                binding = scope.read_lifecycle_v1()
+                self.verify_binding_v1(binding)
+                require(all(binding.get(key) == self.request_binding.get(key) for key in self._REQUEST_SCOPE),
+                        'DG18_PRE_D_OWNER_ADVANCED_BEFORE_QUEUE')
+                self.producer.check()
+                yield scope
+                # This owner scope checks closing HSB/currentness/custody. A
+                # physical boundary produced by the actual request is observed
+                # here, never reinterpreted as permission for another request.
+                self.producer.check()
+            except BaseException as error:
+                self.loop._record_failure(error)
+                raise
+            finally:
+                self.request_scope = None
+
+    def queue_v1(self, request, raw):
+        require(self.phase == 'PREPARING' and self.snapshot_v1() == self.snapshot and
+                request == self.request and raw == self.raw and self.request_scope is not None,
+                'DG18_PRE_D_REQUEST_OR_INGRESS_CHANGED_BEFORE_QUEUE')
+        if self.boundary_observed and self.boundary_stage == 'PRE_C_ARMED' and self.binding['status'] == 'C_AUDIT_PENDING':
+            require(len(self.compaction_items) == 1, 'DG18_PRE_D_BOUNDARY_WIRE_CENSUS_UNRECONCILED')
+            self.boundary_observed = False
+        self.phase = 'QUEUED'
+
+    def begin_write_v1(self, raw):
+        require(self.phase == 'QUEUED' and raw == self.raw and self.request_scope is not None and
+                self.loop._request == self.request and self.loop._raw_epoch == self.snapshot[0] and
+                not self.loop._inbound and self.loop.ledger is self.ledger,
+                'DG18_PRE_D_REQUEST_CHANGED_BEFORE_PHYSICAL_WRITE')
+        self.phase = 'WRITING'
+
+    def raw_ingress_v1(self):
+        require(self.phase in ('WRITING', 'ACTIVE', 'TERMINAL'), 'DG18_PRE_D_UNSOLICITED_INGRESS')
+
+    def record_v1(self, message):
+        require(self.loop.ledger is self.ledger, 'DG18_PRE_D_LEDGER_REPLACED')
+        method, params = message.get('method'), message.get('params', {})
+        item = params.get('item', {}) if type(params) is dict else {}
+        kind = item.get('type') if type(item) is dict else None
+        if method == 'item/started' and kind == 'contextCompaction':
+            self.compaction_items.add(item['id'])
+        if ((method == 'item/started' and kind == 'contextCompaction') or
+                (method == 'rawResponseItem/completed' and kind in ('compaction', 'context_compaction'))):
+            if not self.boundary_observed:
+                self.boundary_stage = self.binding['status']
+            self.boundary_observed = True
+        starts_tool = (method == 'item/started' and kind in ('commandExecution', 'dynamicToolCall', 'collabAgentToolCall') or
+                       method == 'rawResponseItem/completed' and kind in ('function_call', 'custom_tool_call'))
+        require(not (self.boundary_observed and starts_tool), 'DG18_PRE_D_NEW_TOOL_AFTER_BOUNDARY_STOP')
+        if kind == 'collabAgentToolCall':
+            require(self.binding['status'] == 'C_AUDIT_PENDING' and len(self.ledger._children) <= 1 and
+                    len(set(item['receiverThreadIds']) | self.ledger._children) <= 1,
+                    'DG18_ONLY_FIRST_C_AUDIT_CHILD_OBSERVED')
+            actual = self.binding.get('actual_child_identity')
+            require(actual is None or set(item['receiverThreadIds']) <= {actual['thread_id']},
+                    'DG18_C_CHILD_DIFFERS_FROM_ACTUAL_SOURCE')
+        if method == 'turn/completed':
+            self.phase = 'TERMINAL'
+        elif method == 'turn/started':
+            self.phase = 'ACTIVE'
+        elif 'id' in message:
+            require(self.request is not None and message['id'] == self.request['id'], 'DG18_PRE_D_UNOWNED_REPLY')
+            if self.request['method'] == 'thread/read':
+                self.phase = 'OBSERVING'
+            elif self.phase != 'TERMINAL':
+                self.phase = 'ACTIVE'
+
+
 class OwnedStdioQuiescenceV1:
-    def __init__(self, existing_queue, *, selected_thread_id=None, native_process=None):
+    def __init__(self, existing_queue, *, selected_thread_id=None, native_process=None, observation_profile=None):
         if type(existing_queue) is not queue.Queue:
             raise QuiescenceRefusal('EXISTING_OWNER_QUEUE_REQUIRED')
+        try:
+            self._observation_grammar = owned_stdio_observation_grammar_v1(observation_profile)
+        except ValueError as exc:
+            raise QuiescenceRefusal('UNKNOWN_OWNED_STDIO_OBSERVATION_PROFILE') from exc
+        self._observation_profile = dict(observation_profile) if type(observation_profile) is dict else observation_profile
+        # Wire observations remain useful in a boundary interval. A compaction
+        # on the nominated health turn independently vetoes its health handoff.
+        self._observation_compacted_turns_0174 = set()
+        self._observation_raw_started_v2 = set()
         self.queue = existing_queue
         self.native_process = native_process
         self._selected_thread_id = selected_thread_id
@@ -1174,6 +1728,11 @@ class OwnedStdioQuiescenceV1:
         self._pending, self._seen_ids = {}, set()
         self._turns, self._items, self._completed = set(), {}, set()
         self._mcp, self._remote_seen = {}, False
+        self._initial_routing_seen = self._routing_open = False
+        self._startup_name = None
+        self._runtime_config_requested = False
+        self._runtime_config_cwd = None
+        self._runtime_config = None
         self._lifecycle = False
         self._lifecycle_validator = None
         self._compaction_expected = 0
@@ -1204,6 +1763,15 @@ class OwnedStdioQuiescenceV1:
             self._failure = 'OWNER_CANCELLATION_FAILED'
             raise errors[0]
 
+    def arm_startup_name(self, thread):
+        with self._lock:
+            if (self._failure or type(self) is not OwnedStdioQuiescenceV1 or self._lifecycle
+                    or self._selected_thread_id is not None or not self._routing_open
+                    or not self._thread or thread != self._thread or self._pending
+                    or self._startup_name is not None):
+                self._deny('STARTUP_NAME_ARM_REFUSED')
+            self._startup_name = 'armed'
+
     def before_send(self, message):
         with self._lock:
             self._poison_all()  # ALL immediate vetoes, no durable cleanup here.
@@ -1223,7 +1791,7 @@ class OwnedStdioQuiescenceV1:
             identity_key = (type(identity), identity)
             if identity_key in self._seen_ids:
                 self._deny('DUPLICATE_OR_UNKNOWN_REQUEST_ID')
-            if method not in {'initialize', 'thread/start', 'thread/resume', 'turn/start', 'thread/read'} | ({'thread/compact/start'} if self._lifecycle else set()):
+            if method not in {'initialize', 'thread/name/set', 'thread/start', 'thread/resume', 'turn/start', 'thread/read'} | ({'thread/compact/start'} if self._lifecycle else set()) | ({'config/read'} if type(self._observation_profile) is dict else set()):
                 self._deny('REQUEST_OUTSIDE_CONSERVATIVE_PROFILE')
             if method == 'initialize':
                 if self._initialized or self._pending or self._seen_ids:
@@ -1233,6 +1801,24 @@ class OwnedStdioQuiescenceV1:
             params = message.get('params', {})
             if type(params) is not dict:
                 self._deny('REQUEST_PARAMS_SHAPE')
+            current = type(self._observation_profile) is dict
+            if current and method == 'initialize':
+                capabilities = params.get('capabilities')
+                if (type(capabilities) is not dict or capabilities.get('experimentalApi') is not True
+                        or set(capabilities) - {'experimentalApi', 'optOutNotificationMethods'}
+                        or capabilities.get('optOutNotificationMethods') not in (None, [])):
+                    self._deny('NATIVE_RUNTIME_EXPERIMENTAL_OBSERVATION_REQUIRED')
+            if method == 'config/read':
+                if (self._selected_thread_id is not None or self._thread is not None or self._pending
+                        or self._runtime_config_requested or set(params) != {'cwd', 'includeLayers'}
+                        or params.get('includeLayers') is not True or type(params.get('cwd')) is not str
+                        or not params['cwd']):
+                    self._deny('NATIVE_RUNTIME_CONFIG_REQUEST_SCOPE')
+                self._runtime_config_cwd = params['cwd']
+                self._runtime_config_requested = True
+            if current and method == 'thread/start' and (self._runtime_config is None
+                    or params.get('cwd') != self._runtime_config_cwd):
+                self._deny('NATIVE_RUNTIME_CONFIG_NOT_ADMITTED_FOR_CWD')
             if method in {'thread/start','thread/resume'} and (self._thread is not None
                     or any(value in {'thread/start','thread/resume'} for value in self._pending.values())):
                 self._deny('SECOND_SESSION_OR_THREAD_NOT_ADMITTED')
@@ -1245,6 +1831,19 @@ class OwnedStdioQuiescenceV1:
                 self._compaction_expected = 1
             if method in {'turn/start', 'thread/read', 'thread/compact/start'} and (self._thread is None or params.get('threadId') != self._thread):
                 self._deny('FOREIGN_REQUEST_SCOPE')
+            if method == 'thread/name/set':
+                if (type(self) is not OwnedStdioQuiescenceV1 or self._selected_thread_id is not None
+                        or not self._routing_open or self._lifecycle or not self._thread or self._pending
+                        or self._startup_name != 'armed' or self._turns or self._completed or self._items
+                        or params != {'threadId': self._thread, 'name': 'DG18 owned startup'}):
+                    self._deny('UNSELECTED_STARTUP_NAME')
+                self._startup_name = 'requested'
+            elif self._startup_name == 'armed':
+                self._deny('STARTUP_NAME_REQUIRED')
+            elif self._startup_name in ('requested', 'announced') and (
+                    method != 'thread/read' or self._pending or self._startup_name != 'announced'):
+                self._deny('STARTUP_NAME_NOT_SETTLED')
+            self._routing_open = method == 'thread/start'
             self._seen_ids.add(identity_key)
             self._pending[identity_key] = method
 
@@ -1276,8 +1875,15 @@ class OwnedStdioQuiescenceV1:
                 result = message['result']
                 if type(result) is not dict:
                     self._deny('RESPONSE_SHAPE')
+                if self._observation_grammar == OWNED_STDIO_OBSERVATION_0174 and method == 'turn/start':
+                    self._observation_turn_0174(result.get('turn'), False)
                 if method == 'initialize':
                     self._initialized = True
+                elif method == 'config/read':
+                    try:
+                        self._runtime_config = owned_stdio_runtime_configuration_v2(result, self._runtime_config_cwd)
+                    except ValueError as exc:
+                        self._deny(str(exc))
                 elif method in {'thread/start','thread/resume'}:
                     thread = result.get('thread', {}).get('id')
                     if not isinstance(thread, str) or not thread or (self._announced_thread and thread != self._announced_thread):
@@ -1291,7 +1897,14 @@ class OwnedStdioQuiescenceV1:
                         self._deny('TURN_CREATION_SCOPE')
                     if turn not in self._completed:
                         self._turns.add(turn)
+                elif method == 'thread/name/set':
+                    if result != {}:
+                        self._deny('STARTUP_NAME_REPLY')
                 elif method == 'thread/read':
+                    if self._startup_name == 'announced':
+                        if result.get('thread', {}).get('name') != 'DG18 owned startup':
+                            self._deny('STARTUP_NAME_READBACK')
+                        self._startup_name = 'verified'
                     if result.get('thread', {}).get('id') != self._thread:
                         self._deny('READ_FENCE_SCOPE')
                     if not self._pending and not self._turns and not self._items and self._last_completed and all(v == 'ready' for v in self._mcp.values()):
@@ -1299,7 +1912,258 @@ class OwnedStdioQuiescenceV1:
                 return
             self._notification(message)
 
+    def _observation_need(self, ok, reason='OBSERVATION_0174_SHAPE'):
+        if not ok:
+            self._deny(reason)
+
+    def _observation_inert_json_v2(self, value):
+        """Bound current-host descriptive data without assigning it authority.
+
+        The exact JSON tree is retained, never interpreted as a request, tool
+        invocation, usage counter or admission fact. The wire frame bound is
+        unchanged; depth and node bounds also apply to direct validator calls.
+        """
+        import json
+        need = self._observation_need
+        reason = 'NATIVE_RUNTIME_INERT_JSON_BOUND_OR_SHAPE'
+        stack = [(value, 0)]; nodes = 0
+        while stack:
+            node, depth = stack.pop(); nodes += 1
+            need(nodes <= 32768 and depth <= 32, reason)
+            kind = type(node)
+            if kind is dict:
+                need(nodes + len(stack) + len(node) <= 32768 and all(type(key) is str for key in node), reason)
+                stack.extend((child, depth + 1) for child in node.values())
+            elif kind is list:
+                need(nodes + len(stack) + len(node) <= 32768, reason)
+                stack.extend((child, depth + 1) for child in node)
+            else:
+                need(node is None or kind in (bool, int, float, str), reason)
+        try:
+            count = 0
+            for part in json.JSONEncoder(ensure_ascii=False, allow_nan=False,
+                    separators=(',', ':')).iterencode(value):
+                count += len(part.encode('utf-8'))
+                need(count <= 256 * 1024, reason)
+        except QuiescenceRefusal:
+            raise
+        except (ValueError, TypeError, UnicodeError, RecursionError) as exc:
+            self._deny(reason)
+
+    def _observation_item_0174(self, item, completed=None):
+        # Tagged ThreadItem's lifecycle clocks are flattened into the item as
+        # well as the notification. They never substitute for receiver clocks.
+        need = self._observation_need
+        need(type(item) is dict and type(item.get('id')) is str and bool(item['id']))
+        kind = item.get('type')
+        common = {'id','type','startedAtMs','completedAtMs'}
+        for clock in ('startedAtMs','completedAtMs'):
+            value = item.get(clock)
+            need(value is None or type(value) is int and 0 <= value < 2**63)
+        if kind == 'contextCompaction':
+            need(set(item) <= common)
+        elif kind == 'reasoning':
+            need(set(item) <= common | {'summary','content'} and all(
+                type(item.get(key, [])) is list and all(type(text) is str for text in item.get(key, []))
+                for key in ('summary','content')))
+        elif kind == 'agentMessage':
+            need(set(item) <= common | {'text','phase','moderation','memoryCitation','delivery','questions'}
+                 and type(item.get('text')) is str and item.get('phase') in
+                 (None,'commentary','partial_answer','final_answer')
+                 and item.get('delivery') in (None,'async'))
+            # These display/body fields are opaque observations, never gates.
+            need(all(item.get(key) is None or type(item[key]) is dict for key in ('moderation','memoryCitation'))
+                 and (item.get('questions') is None or type(item['questions']) is list))
+        elif kind == 'userMessage':
+            need(set(item) <= common | {'content','clientId'} and type(item.get('content')) is list
+                 and (item.get('clientId') is None or type(item['clientId']) is str))
+        elif self._lifecycle and kind in ('commandExecution', 'dynamicToolCall', 'collabAgentToolCall'):
+            need(callable(self._lifecycle_validator), 'PINNED_LIFECYCLE_VALIDATOR_REQUIRED')
+            # The received dialect adds notification/item clocks, not a new
+            # tool authority. Validate a copy through the fixed helper and
+            # retain the original wire item unchanged. Summary validation has
+            # no item-completion or child-census side effect.
+            projected = {key: value for key, value in item.items() if key not in ('startedAtMs', 'completedAtMs')}
+            validate_lifecycle_item_0174_v1(self, projected,
+                projected.get('status') != 'inProgress' if completed is None else completed)
+        else:
+            self._deny('OBSERVATION_0174_TOOL_OR_UNKNOWN_ITEM')
+        return kind
+
+    def _observation_turn_0174(self, turn, completed):
+        need = self._observation_need
+        need(type(turn) is dict and {'id','rootTurnId','status','items'} <= set(turn)
+             <= {'id','rootTurnId','status','items','itemsView','startedAt','completedAt','durationMs','error'}
+             and type(turn['id']) is str and bool(turn['id']) and turn['rootTurnId'] == turn['id']
+             and turn.get('error') is None,
+             'OBSERVATION_0174_TURN_SCOPE')
+        need(turn['status'] == ('completed' if completed else 'inProgress')
+             and type(turn['items']) is list and turn.get('itemsView', 'full') in ('full','summary','notLoaded'))
+        for clock in ('startedAt','completedAt','durationMs'):
+            value = turn.get(clock)
+            need(value is None or type(value) is int and 0 <= value < 2**63)
+        for item in turn['items']:
+            if self._observation_item_0174(item) == 'contextCompaction':
+                self._observation_compacted_turns_0174.add(turn['id'])
+        # The terminal summary is not a substitute for item/completed. The
+        # historical ledger below still refuses every outstanding live item.
+        result = dict(turn)
+        del result['rootTurnId']
+        return result
+
+    def _observation_notification_0174(self, message):
+        """Return a validated legacy projection, or None for a handled event.
+
+        Only this exact versioned dialect calls this method. It neither admits
+        a producer nor authenticates a governor. Original wire objects remain
+        owned by the reader and are never modified here.
+        """
+        need = self._observation_need
+        need(type(message) is dict and set(message) in ({'method','params'}, {'method','params','emittedAtMs'})
+             and type(message.get('method')) is str and type(message.get('params')) is dict)
+        need('emittedAtMs' not in message or type(message['emittedAtMs']) is int and 0 <= message['emittedAtMs'] < 2**63)
+        method, p = message['method'], message['params']
+        need(method != 'thread/compacted', 'OBSERVATION_0174_LEGACY_COMPACTION')
+        need(not method.startswith(('hook/','hooks/','mcpServer/','mcpTool/')) and method != 'warning',
+             'OBSERVATION_0174_UNCONFIGURED_SIDE_CHANNEL')
+        if method == 'account/rateLimits/updated':
+            need(set(p) == {'rateLimits'} and type(p['rateLimits']) is dict)
+            limits = dict(p['rateLimits'])
+            if 'normalModelSlug' in limits:
+                need(limits['normalModelSlug'] is None or type(limits['normalModelSlug']) is str)
+                del limits['normalModelSlug']
+            return dict(message, params={'rateLimits': limits})
+        if method in {'turn/started','turn/completed'}:
+            need(set(p) == {'threadId','turn'} and p['threadId'] == self._thread,
+                 'OBSERVATION_0174_TURN_SCOPE')
+            return dict(message, params=dict(p, turn=self._observation_turn_0174(
+                p['turn'], method == 'turn/completed')))
+        changed = method in {'item/started','item/completed','rawResponseItem/completed',
+                             'item/reasoning/textDelta','item/reasoning/summaryTextDelta',
+                             'item/reasoning/summaryPartAdded'}
+        if not changed:
+            if method == 'rawResponse/completed' and p.get('usageMetadata', False) is None:
+                p = dict(p); del p['usageMetadata']
+                return dict(message, params=p)
+            return message
+        need(self._thread is not None and p.get('threadId') == self._thread
+             and type(p.get('turnId')) is str and p['turnId'] in self._turns,
+             'FOREIGN_OR_INACTIVE_NATIVE_TURN')
+        if method in {'item/started','item/completed'}:
+            completed = method == 'item/completed'
+            clock = 'completedAtMs' if completed else 'startedAtMs'
+            keys = {'threadId','turnId','item',clock}
+            need(keys <= set(p) <= keys | ({'contentTokenCount'} if completed else set())
+                 and type(p[clock]) is int and 0 <= p[clock] < 2**63)
+            count = p.get('contentTokenCount')
+            need(count is None or type(count) is int and 0 <= count < 2**64)
+            kind = self._observation_item_0174(p['item'], completed)
+            if kind == 'contextCompaction':
+                self._observation_compacted_turns_0174.add(p['turnId'])
+            identity = p['item']['id']
+            if not completed:
+                need(identity not in self._items, 'DUPLICATE_ITEM')
+                self._items[identity] = kind
+            else:
+                need(self._items.get(identity) == kind, 'UNKNOWN_ITEM_COMPLETION')
+                if kind == 'collabAgentToolCall':
+                    self._children.update(p['item']['receiverThreadIds'])
+                del self._items[identity]
+            return None
+        if method.startswith('item/reasoning/'):
+            index = 'contentIndex' if method.endswith('/textDelta') else 'summaryIndex'
+            keys = {'threadId','turnId','itemId',index}
+            delta = method != 'item/reasoning/summaryPartAdded'
+            need(set(p) == keys | ({'delta'} if delta else set())
+                 and type(p[index]) is int and 0 <= p[index] < 2**63
+                 and type(p['itemId']) is str and (not delta or type(p['delta']) is str)
+                 and self._items.get(p['itemId']) == 'reasoning',
+                 'OBSERVATION_0174_REASONING_LIFECYCLE')
+            return None
+        need(set(p) == {'threadId','turnId','item'} and type(p['item']) is dict)
+        item = p['item']; kind = item.get('type')
+        common = {'type','id','encrypted_content','internal_chat_message_metadata_passthrough'}
+        need(item.get('id') is None or type(item['id']) is str)
+        need(item.get('encrypted_content') is None or type(item['encrypted_content']) is str)
+        metadata = item.get('internal_chat_message_metadata_passthrough')
+        current = type(self._observation_profile) is dict
+        metadata_keys = ({'turn_id','create_time','content_item_kinds','content_item_metadata'}
+                         if current else {'turn_id'})
+        need(metadata is None or type(metadata) is dict and set(metadata) <= metadata_keys
+             and (metadata.get('turn_id') is None or metadata['turn_id'] == p['turnId']),
+             'OBSERVATION_0174_RAW_TURN_SCOPE')
+        if current and metadata is not None:
+            self._observation_inert_json_v2(metadata)
+        if kind == 'additional_tools':
+            # Current-host context declaration, never a call or effect grant.
+            # Historical literal0174/None profiles remain closed to this item.
+            need(current and type(self) is OwnedStdioQuiescenceV1 and not self._lifecycle
+                 and self._turns == {p['turnId']} and not self._pending and not self._items
+                 and p['turnId'] not in self._observation_raw_started_v2
+                 and set(item) == {'type','id','role','tools'}
+                 and type(item['id']) is str and 0 < len(item['id']) <= 128
+                 and item['role'] == 'developer' and type(item['tools']) is list
+                 and 0 < len(item['tools']) <= 64
+                 and all(type(tool) is dict and bool(tool) for tool in item['tools']),
+                 'RAW_TOOLS_OR_UNKNOWN_ITEM')
+            self._observation_inert_json_v2(item)
+        elif kind == 'message':
+            need({'type','role','content'} <= set(item) <= common | {'role','content','phase','status'}
+                 and item['role'] in ('system','developer','user','assistant') and type(item['content']) is list
+                 and item.get('phase') in (None,'commentary','partial_answer','final_answer')
+                 and (item.get('status') is None or type(item['status']) is str))
+        elif kind == 'reasoning':
+            need({'type','summary'} <= set(item) <= common | {'summary','content'} and type(item['summary']) is list
+                 and all(type(part) is dict and set(part) == {'type','text'} and part['type'] == 'summary_text'
+                         and type(part['text']) is str for part in item['summary']))
+            content = item.get('content')
+            need(content is None or type(content) is list and all(type(part) is dict and set(part) == {'type','text'}
+                 and part['type'] in ('reasoning_text','text') and type(part['text']) is str for part in content))
+        elif kind in ('compaction','context_compaction'):
+            need(set(item) <= common and (kind != 'compaction' or type(item.get('encrypted_content')) is str))
+            self._observation_compacted_turns_0174.add(p['turnId'])
+            # This raw payload is only an observation. The typed item pair is
+            # still reconciled above; no governor/rollout marker is synthesized.
+        elif self._lifecycle and kind in ('function_call', 'function_call_output',
+                                         'custom_tool_call', 'custom_tool_call_output'):
+            need(callable(self._lifecycle_validator), 'PINNED_LIFECYCLE_VALIDATOR_REQUIRED')
+            validate_lifecycle_item_0174_v1(self, item, True, raw=True)
+        else:
+            self._deny('RAW_TOOLS_OR_UNKNOWN_ITEM')
+        if current:
+            self._observation_raw_started_v2.add(p['turnId'])
+        return None
+
+    def native_observation_record_v1(self, message):
+        """Project only a validated current terminal for the existing health API."""
+        if self._observation_grammar != OWNED_STDIO_OBSERVATION_0174:
+            return message
+        # Called by the actual loop only for its existing WindowStateV2
+        # handoff. Do not poison an independent boundary-only observation or
+        # a later different turn merely because this ledger saw compaction.
+        params = message.get('params', {})
+        turn = params.get('turn') if type(params) is dict else None
+        turn_id = turn.get('id') if type(turn) is dict else params.get('turnId') if type(params) is dict else None
+        self._observation_need(type(turn_id) is not str or turn_id not in self._observation_compacted_turns_0174,
+                               'OBSERVATION_0174_COMPACTION_DURING_HEALTH')
+        if message.get('method') != 'turn/completed':
+            return message
+        # Revalidate on handoff so an altered input cannot hide a mismatched
+        # root or unknown field after the ledger has accepted the original.
+        projected = self._observation_notification_0174(message)
+        # Revalidation can itself discover a valid compaction summary added
+        # after receipt. It must not reach the health owner on this handoff.
+        self._observation_need(projected['params']['turn']['id'] not in self._observation_compacted_turns_0174,
+                               'OBSERVATION_0174_COMPACTION_DURING_HEALTH')
+        self._observation_need(not self._failure and projected['params']['turn']['id'] == self._last_completed
+                               and self._last_completed in self._completed, 'OBSERVATION_0174_TERMINAL_NOT_RECEIVED')
+        return __import__('copy').deepcopy(projected)
+
     def _notification(self, message):
+        if self._observation_grammar == OWNED_STDIO_OBSERVATION_0174:
+            message = self._observation_notification_0174(message)
+            if message is None:
+                return
         def need(ok, reason='UNKNOWN_NATIVE_NOTIFICATION_SHAPE'):
             if not ok: self._deny(reason)
         need(set(message) in ({'method','params'}, {'method','params','emittedAtMs'}))
@@ -1312,6 +2176,22 @@ class OwnedStdioQuiescenceV1:
                  p['status'] == 'disabled' and p.get('environmentId') is None and
                  all(type(p[k]) is str and p[k] for k in ('installationId','serverName')))
             self._remote_seen = True
+            return
+        if method == 'account/updated':
+            # The current host emits this once on its initialization timer,
+            # including during a turn. It is routing readiness, not authority
+            # to change account, resume a thread or enable a lifecycle tool.
+            current_ready = (type(self._observation_profile) is dict and self._initialized
+                             and self._selected_thread_id is None)
+            historical_ready = (self._routing_open and not self._turns
+                                and not self._items and not self._last_completed)
+            need(type(self) is OwnedStdioQuiescenceV1 and self._notified
+                 and (current_ready or historical_ready) and not self._initial_routing_seen
+                 and not self._lifecycle
+                 and set(p) == {'authMode','planType','reason'}
+                 and p['reason'] == 'workspaceRoutingReady' and p['authMode'] == 'chatgpt'
+                 and type(p['planType']) is str and re.fullmatch('[a-z][a-z0-9_]{0,63}', p['planType']))
+            self._initial_routing_seen = True
             return
         if method == 'account/rateLimits/updated':
             need(set(p) == {'rateLimits'} and type(p['rateLimits']) is dict and set(p['rateLimits']) <=
@@ -1326,8 +2206,31 @@ class OwnedStdioQuiescenceV1:
             self._announced_thread = identity
             return
         need(self._thread is not None and p.get('threadId') == self._thread, 'FOREIGN_OR_UNKNOWN_NATIVE_SCOPE')
+        if method == 'thread/readState/changed':
+            # A scoped inbox observation has no turnId in its outer params.
+            # Receipt still advances the ledger revision and invalidates any
+            # prior fence; this event cannot establish health or quiescence.
+            state = p.get('readState')
+            need(type(self._observation_profile) is dict and type(self) is OwnedStdioQuiescenceV1
+                 and not self._lifecycle and set(p) == {'threadId','readState'}
+                 and type(state) is dict and set(state) == {'firstUnread','revision'}
+                 and type(state['revision']) is str and bool(state['revision']),
+                 'NATIVE_RUNTIME_READ_STATE_SHAPE')
+            first = state['firstUnread']
+            need(type(first) is dict and set(first) == {'type','turnId'}
+                 and first['type'] == 'turn' and type(first['turnId']) is str
+                 and (first['turnId'] in self._turns or first['turnId'] == self._last_completed),
+                 'NATIVE_RUNTIME_READ_STATE_SCOPE')
+            self._observation_inert_json_v2(state)
+            return
+        if method == 'thread/name/updated':
+            need(self._startup_name == 'requested' and p == {
+                'threadId': self._thread, 'threadName': 'DG18 owned startup'}, 'UNEXPECTED_STARTUP_NAME')
+            self._startup_name = 'announced'
+            return
         if method == 'mcpServer/startupStatus/updated':
-            need({'threadId','name','status'} <= set(p) <= {'threadId','name','status','error','failureReason'} and
+            need({'threadId','name','status'} <= set(p) <= {'threadId','name','status','error','failureReason','environmentId'} and
+                 p.get('environmentId') is None and
                  type(p['name']) is str and p['name'] and p.get('error') is None and p.get('failureReason') is None)
             name, status = p['name'], p['status']
             need(status == 'starting' and name not in self._mcp or status == 'ready' and self._mcp.get(name) == 'starting',
@@ -1870,6 +2773,43 @@ def owned_stdio_disconnect_v1(ledger, reservations):
     if errors: raise errors[0]
 
 
+def dg18_maintenance_effect_v1(claim_owner, context, method, *args, **operands):
+    """Couple actual claim effects to CAP; a historical selector is no bypass.
+
+    The fixed source/selection was already captured by CLAIM. This current
+    owner must obtain positive CAP absence even for a historical profile;
+    active holds retain their original source/profile/operation identity.
+    """
+    require(method in {'bind_selected_dg18_publication_v1',
+        'spend_selected_dg18_rotation_once_v1', 'read_selected_dg18_rotation_hold_v1'},
+        'DG18_UNKNOWN_CLAIM_EFFECT')
+    selected = _np_selection()
+    denial = 'refs/implementaudit/dg18-maintenance-denials/' + context['controller']
+    custody = (None if claim_owner.read_ref(context['repo'], denial) is None
+               else selected_custody_v1(selected))
+    helpers = _np_module(selected['runtime_helpers']['bounded_source_owner.py'],
+                         'bounded_source_owner.py', custody)
+    source_owner = __import__('types').SimpleNamespace(**globals())
+    pending = helpers.load_dg18_pending_owner_v1((selected, custody), claim_owner, source_owner)
+    if custody is None:
+        # The actual CLAIM lease excludes ARM while CAP proves absence under
+        # its own lock. Missing CAP, an unlatched operation or an orphan denial
+        # cannot establish absence; native custody is retained for held work.
+        result = pending.read_selected_dg18_operation_profile_v1(claim_owner=claim_owner)
+        require(result.get('status') == 'NO_DG18_MAINTENANCE_HOLD'
+                and claim_owner.read_ref(context['repo'], denial) is None,
+                'DG18_MAINTENANCE_ABSENCE_UNPROVED')
+    else:
+        result = getattr(pending, method)(*args, claim_owner=claim_owner,
+            claim_source_sha256=claim_owner._CLAIM_LOAD_IDENTITY_V1[2], controller=context['controller'],
+            claim_id=context['claim_id'], explicit_run_root=str(context['run_root']), **operands)
+    require(_np_selection() == selected, 'DG18_CLAIM_SELECTION_CHANGED')
+    if (method == 'spend_selected_dg18_rotation_once_v1'
+            and result.get('status') == 'ALREADY_SPENT_READBACK_ONLY'):
+        raise claim_owner.NativeClaimUncertain('DG18_ROTATION_PREVIOUS_SPEND_READBACK_ONLY')
+    return result
+
+
 def rotation_input_owner_selection_v1():
     if OWNED_STDIO_SELECTION_PIN is None:
         return None
@@ -1882,7 +2822,7 @@ def rotation_input_owner_selection_v1():
     require(type(owner) is dict and set(owner) == fields
             and all(type(value) is str and value for value in owner.values()),
             'ROTATION_INPUT_PRIVATE_OWNER_SHAPE')
-    return dict(owner, source_owner='codex-owned-stdio-canonical-episode-public-source-v1',
+    return dict(owner, source_owner=('codex-owned-stdio-window-v2' if selected['profile_id'] == WINDOW_PROFILE_V2 else 'codex-owned-stdio-canonical-episode-public-source-v1'),
                 provider_selection_sha256=OWNED_STDIO_SELECTION_PIN['sha256'],
                 producer_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
 
@@ -1913,8 +2853,15 @@ def _prepared_rotation_producer_v1(runtime, producer, owner, preparation):
     return producer.loop
 
 
+def read_prepared_dg18_health_completion_v1(runtime, producer, claim_owner, preparation):
+    _prepared_rotation_producer_v1(runtime, producer, claim_owner, preparation)
+    return runtime[3].read_dg18_health_completion_v1(
+        runtime, producer, _EXECUTING_OWNED_STDIO_SOURCE)
+
+
 def arm_prepared_rotation_input_v1(runtime, producer, owner, preparation, binding):
     loop = _prepared_rotation_producer_v1(runtime, producer, owner, preparation)
+    require(runtime[0]['profile_id'] != WINDOW_PROFILE_V2, 'WINDOW_NEXT_TURN_REQUIRED')
     request = preparation.request
     require(type(binding) is dict and binding.get('thread_id') == runtime[0]['root_thread_id']
             and all(binding.get(key) == request[key] for key in ('subject', 'source_bytes', 'source_tokens')),
@@ -1925,10 +2872,45 @@ def arm_prepared_rotation_input_v1(runtime, producer, owner, preparation, bindin
     return state
 
 
-def arm_next_prepared_rotation_input_v1(runtime, producer, owner, preparation, params, nomination):
+def window_payload_v2(native, state, grant):
+    """Read under the existing reservation lock. No owner selection or grant issuance."""
+    require(type(state) is native.WindowStateV2, 'WRONG_WINDOW_STATE')
+    if type(grant) is not dict or not {'not_before_unix_ms','expires_at_unix_ms'} <= set(grant):
+        raise native.NativeInputError('INVALID_WINDOW_GRANT_INTERVAL')
+    with state._signal_lock:
+        b = state._binding
+        state._verify(b['subject'], b['source_bytes'], b['source_tokens'])
+        observation = native._RotationInputLease(state).observation
+        native.recheck_window_v2(state, observation, grant['not_before_unix_ms'], grant['expires_at_unix_ms'])
+    import copy
+    payload = {k:v for k,v in observation.items() if k not in state._binding}
+    payload['binding'] = copy.deepcopy(state._binding)
+    payload['observed_monotonic_ns'] = payload.pop('first_mono_ns')
+    return payload
+
+
+def _canonical_episode_sha256_v1(episode):
+    """Translate the canonical owner's tagged digest for existing raw SHA256 fields."""
+    value = episode.get('binding_digest') if type(episode) is dict else None
+    require(type(value) is str and re.fullmatch('sha256:[0-9a-f]{64}', value) is not None,
+            'CANONICAL_EPISODE_DIGEST_REQUIRED')
+    return value[7:]
+
+
+def arm_next_prepared_rotation_input_v1(runtime, producer, owner, preparation, params, nomination=None):
     """Arm observation only. The separately authorized sender owns the actual request."""
     loop = _prepared_rotation_producer_v1(runtime, producer, owner, preparation)
     request = preparation.request
+    if runtime[0]['profile_id'] == WINDOW_PROFILE_V2:
+        require(nomination is None, 'WINDOW_CALLER_NOMINATION_FORBIDDEN')
+        with preparation._lock:
+            try:
+                episode = _np_episode(runtime)
+                nomination = owner._issue_prepared_window_v2(preparation, _canonical_episode_sha256_v1(episode))
+                require(episode == _np_episode(runtime), 'WINDOW_EPISODE_CHANGED_DURING_ISSUANCE')
+            except BaseException:
+                preparation.cancel_now()
+                raise
     require(type(nomination) is dict and 'turn_id' not in nomination
             and nomination.get('thread_id') == runtime[0]['root_thread_id']
             and all(nomination.get(key) == request[key] for key in ('subject', 'source_bytes', 'source_tokens')),
@@ -1936,13 +2918,26 @@ def arm_next_prepared_rotation_input_v1(runtime, producer, owner, preparation, p
     native = owner.projection_helper().native_inputs_module_v1()
     # Validate the other binding fields before a send. Only the reader can
     # construct an observation with the actual turn ID.
-    native._validate_binding(dict(nomination, turn_id='pending-validation-only'))
-    loop.arm_next_rotation_observation_v1(params, nomination, native.NativeInputState)
+    candidate = dict(nomination, turn_id='pending-validation-only')
+    if runtime[0]['profile_id'] == WINDOW_PROFILE_V2:
+        activation = owner._held_window_activation_v2(preparation.context, preparation.selected)
+        owner._match_window_activation_v2(native, candidate, activation)
+        require(params.get('model') == candidate['host']['model'], 'WINDOW_EXPLICIT_MODEL_REQUIRED')
+        with loop._state_lock, loop.ledger._lock:
+            loop.verify_selected_window_v2(params, candidate, runtime[0]['root_source'], owner.canonical)
+            return loop.arm_next_rotation_observation_v1(params, nomination, native.WindowStateV2)
+    else:
+        native._validate_binding(candidate)
+        state_type = native.NativeInputState
+    loop.arm_next_rotation_observation_v1(params, nomination, state_type)
 
 
 @_c02_contextlib.contextmanager
-def publish_prepared_rotation_input_v1(runtime, producer, owner, preparation, state, grant):
+def publish_prepared_rotation_input_v1(runtime, producer, owner, preparation, state, grant=None):
     loop = _prepared_rotation_producer_v1(runtime, producer, owner, preparation)
+    if runtime[0]['profile_id'] == WINDOW_PROFILE_V2:
+        require(grant is None and preparation._window_issued is not None, 'WINDOW_CALLER_GRANT_FORBIDDEN')
+        grant = owner.decode_json(preparation._window_issued)
     fence = loop.rotation_observation_fence_v1(state)
     reservation = OwnedStdioRotationReservationV1(runtime, state, producer.process,
                                                    owner, preparation.context, grant)
@@ -1957,6 +2952,23 @@ def publish_prepared_rotation_input_v1(runtime, producer, owner, preparation, st
             loop.release_rotation_reservation_v1(reservation)
 
 
+@_c02_contextlib.contextmanager
+def publish_prepared_dg18_rotation_input_v1(runtime, producer, claim_owner, preparation, state, *, deadline):
+    _prepared_rotation_producer_v1(runtime, producer, claim_owner, preparation)
+    gate = producer._dg18_gate
+    require(gate is not None, 'DG18_READY_REQUIRES_INSTALLED_HEALTH_GATE')
+    gate.verify_interval_v1()
+    # Keep the original publisher/reservation alive after releasing HSB. The
+    # same installed CAP instance owns the lock and the health readback cell.
+    with _c02_contextlib.ExitStack() as publication:
+        with gate.pending.hold_selected_dg18_health_request_v1(deadline=deadline):
+            reservation = publication.enter_context(publish_prepared_rotation_input_v1(
+                runtime, producer, claim_owner, preparation, state))
+            gate.pending.record_selected_dg18_health_proved_v1(runtime, producer,
+                _EXECUTING_OWNED_STDIO_SOURCE, claim_owner, preparation, deadline=deadline)
+        yield reservation
+
+
 class OwnedStdioRotationReservationV1:
     def __init__(self, runtime, native_state, native_process, claim_owner, claim_context, grant):
         import os
@@ -1964,23 +2976,31 @@ class OwnedStdioRotationReservationV1:
         import subprocess
         import threading
         selected = runtime[0]
-        require(OWNED_STDIO_SELECTION_PIN is not None and selected['profile_id'] == OWNED_STDIO_PROFILE,
+        require(OWNED_STDIO_SELECTION_PIN is not None and selected['profile_id'] in OWNED_PROFILES,
                 'ROTATION_SOURCE_PROFILE_NOT_ADMITTED')
         require(type(native_process) is subprocess.Popen and native_process.poll() is None
                 and native_process.stdin is not None and native_process.stdout is not None,
                 'ROTATION_REQUIRES_EXISTING_OWNER_STDIO_HANDLES')
-        require(native_process.args == [selected['native_executable']['path'], 'app-server', '--listen', 'stdio://'],
+        require(native_process.args == owned_stdio_launch_argv_v1(selected),
                 'ROTATION_REQUIRES_EXACT_OWNED_STDIO_LAUNCH_WITHOUT_SECOND_TRANSPORT')
         episode = _np_episode(runtime)
         require(episode['host_and_scope']['host_session_id'] == native_state._binding['thread_id'],
                 'ROTATION_NATIVE_EPISODE_DOES_NOT_MATCH_H0')
+        episode_sha256 = _canonical_episode_sha256_v1(episode)
         policy = claim_owner._native_selection_v1(claim_context)
         require(policy['provider_selection_sha256'] == OWNED_STDIO_SELECTION_PIN['sha256']
-                and grant.get('episode_binding_sha256') == episode['binding_digest']
+                and grant.get('episode_binding_sha256') == episode_sha256
                 and policy['producer_sha256'] == hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                 'ROTATION_SOURCE_CODE_PROFILE_OR_ISSUER_EPISODE_DIFFERS')
         native = claim_owner.projection_helper().native_inputs_module_v1()
-        require(type(native_state) is native.NativeInputState, 'ROTATION_NATIVE_STATE_SOURCE_DIFFERS')
+        r2 = selected['profile_id'] == WINDOW_PROFILE_V2
+        require(type(native_state) is (native.WindowStateV2 if r2 else native.NativeInputState),
+                'ROTATION_NATIVE_STATE_SOURCE_DIFFERS')
+        if r2:
+            claim_owner._match_window_activation_v2(native, native_state._binding,
+                claim_owner._held_window_activation_v2(claim_context, policy))
+            require(claim_owner._native_preparation_producer_v1(claim_context) is not None,
+                    'WINDOW_PREPARATION_REQUIRED')
         reservation_id, signal = claim_owner.native_rotation_parts_v1(claim_context,native_state,grant)
         try:
             with native_state._signal_lock:
@@ -1994,8 +3014,10 @@ class OwnedStdioRotationReservationV1:
                     'reservation_id': reservation_id,
                     'producer_process': claim_owner.native_process_identity_v1(os.getpid()),
                     'host_process': claim_owner.native_process_identity_v1(native_process.pid),
-                    'cancellation': signal.descriptor, 'episode_binding_sha256': episode['binding_digest'],
+                    'cancellation': signal.descriptor, 'episode_binding_sha256': episode_sha256,
                     **{key: policy[key] for key in ('source_owner', 'source_contract_sha256', 'provider_selection_sha256')}}
+                if r2:
+                    snapshot.update(window_payload_v2(native, native_state, grant))
             snapshot = claim_owner.bind_native_preparation_v1(claim_context,snapshot)
             claim_owner._validate_native_revision_v1(claim_context, snapshot, grant, native)
         except BaseException:

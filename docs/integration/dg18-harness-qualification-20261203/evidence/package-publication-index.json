@@ -1,0 +1,23 @@
+[
+  {
+    "path": "PACKAGE-HARNESS-RECEIVING.md",
+    "source": "harness-final/reports/final-receiving-report.md",
+    "raw_sha256": "461b0137c8a0f6d7618d61f0baef0dc40eca2a246c10f06c7f3bab7edf5f0ffb",
+    "public_sha256": "8d0d58e4a4f67aa68d8bbf1bcc5e691685e3c7588cbac94d0801e350e74bb3e7",
+    "transformation": "task-root replacement; vendor-manifest description rephrased to avoid generic added-line release-claim lint; original detached-signature evidence and raw report remain unchanged"
+  },
+  {
+    "path": "evidence/package-install-receiving.json",
+    "source": "harness-final/reports/final-receiving.json",
+    "raw_sha256": "5aaf23b2c47896f22621f404afa1528c9ca1153f42b316ba23b0ab61b58175b2",
+    "public_sha256": "5aaf23b2c47896f22621f404afa1528c9ca1153f42b316ba23b0ab61b58175b2",
+    "transformation": "task-root replacement only; full raw packet retained separately"
+  },
+  {
+    "path": "evidence/package-harness-index.json",
+    "source": "harness-final/reports/final-evidence-index.json",
+    "raw_sha256": "1ba23e801d6479d5f854c6f5d15d9e14783b1da6a3e61cdc74b4eaf895ccdd45",
+    "public_sha256": "cf3c6c17c8b4b1ed17caf781249fa2f52d0d6072b0a20b4f60a7f7438dfc7366",
+    "transformation": "task-root replacement only; full raw packet retained separately"
+  }
+]

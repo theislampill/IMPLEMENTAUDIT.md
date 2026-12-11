@@ -87,7 +87,8 @@ class FrozenExportTests(unittest.TestCase):
             'compaction-audit-pending.py', 'compaction-result-observation.py',
             'compaction-source-owner-codex-app.py', 'codex-recovery-native-reader.py',
             'bounded_file_custody.py', 'bounded_native_reader.py', 'bounded_source_owner.py',
-            'host-session-binding.py', 'route-transaction.py')]
+            'host-session-binding.py', 'route-transaction.py',
+            'compaction-prior-protocol.py', 'compaction-prior-mcp.py')]
         value['owner']['code_pins'] = {name: h for name in names}
         return {**value, 'export_digest': digest(canonical(value))}
 
