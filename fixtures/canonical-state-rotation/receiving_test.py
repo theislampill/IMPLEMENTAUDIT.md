@@ -31,6 +31,8 @@ def create(folder, context, role, token, op="constructed-v53"):
     h = role == "health"
     owner = records.owner_record() if h else records.profiled_owner()
     owner["operation"].update(operation_id=op)
+    if op == "independent-subsequent":
+        owner["operation"]["owner_creation_filetime"] += 1
     owner.update(operation_id=op)
     if not h:
         owner["operation"].update(cutoff_ms=60000, deadline_monotonic_ns=60000000005)
@@ -96,6 +98,7 @@ def independent_after_disposition(case, r, token, head, conflict, **extra):
         return gate.Receiver(folder, gate.digest(raw), plan['receiver'])
     with case.assertRaises((gate.Hold, OSError)):
         appoint().enroll()
+    (folder / 'prior-owner.json').write_bytes((r.directory / 'owner.json').read_bytes())
     basis = b'Constructed independent observation with a distinct operation identity.'
     ruling = dict(reason='New observation does not rely on the disputed delivery.',
                   disposition='NO_RELIANCE_ON_PRIOR_OPERATION', issuer=plan['issuer'],
@@ -105,6 +108,13 @@ def independent_after_disposition(case, r, token, head, conflict, **extra):
     plan['prior_disposition_sha256'] = gate.digest(raw)
     (folder / 'prior-disposition.json').write_bytes(raw)
     (folder / 'prior-disposition-evidence').write_bytes(basis)
+    if extra.get('completed_readback'):
+        with case.assertRaisesRegex(gate.Hold, 'unresolved prior conflict'):
+            appoint().enroll()
+        ruling['disposition'] = 'RECONCILED_CURRENT_PUBLICATION'
+        raw = c.canonical(ruling)
+        plan['prior_disposition_sha256'] = gate.digest(raw)
+        (folder / 'prior-disposition.json').write_bytes(raw)
     new = appoint()
     decision = new.receive(new.enroll())
     key = permit(new, decision, 'use-health')
@@ -373,13 +383,20 @@ class Publication(unittest.TestCase):
         self.assertEqual(result["result"]["receipt_token"],c.require_current_generation_join_v1(self.ctx)["receipt_token"])
 
     def test_enrolled_allocation_recovery(self):
+        self.check_enrolled_recovery(False)
+
+    def test_pre_pointer_enrolled_recovery(self):
+        self.check_enrolled_recovery(True)
+
+    def check_enrolled_recovery(self, typed):
         self.ready(role='health')
+        cut = c._typed_publication_ref(self.ctx, self.target) if typed else self.epoch
         original = c.update_refs
         class Interrupted(BaseException):
             pass
         def interrupt(ctx, updates, *args, **kwargs):
             result = original(ctx, updates, *args, **kwargs)
-            if self.epoch in updates:
+            if cut in updates:
                 raise Interrupted()
             return result
         with patch.object(c, 'update_refs', interrupt), self.assertRaises(Interrupted):
@@ -387,7 +404,7 @@ class Publication(unittest.TestCase):
         attempt = self.ref(self.r.prefix + 'attempt')
         self.assertEqual(self.r.reconcile()['head'], attempt)
         self.assertIsNone(self.ref(self.receipt))
-        allocation = self.ref(self.epoch)
+        allocation = self.ref(cut)
         self.assertTrue(allocation)
         folder = self.folder / 'recovery'
         folder.mkdir()
@@ -395,18 +412,21 @@ class Publication(unittest.TestCase):
             (folder / name).write_bytes((self.folder / name).read_bytes())
         plan = dict(self.r.plan, directory=str(folder), previous=attempt, reconciliation=attempt,
                     interrupted=dict(appointment=self.r.appointment, phase='attempt'),
-                    recovery=dict(phase='ALLOCATED', epoch_oid=allocation, intent_oid=None))
+                    recovery=(dict(phase='TYPED_INTENT', intent_oid=allocation) if typed else
+                              dict(phase='ALLOCATED', epoch_oid=allocation, intent_oid=None)))
         raw = c.canonical(plan)
         (folder / 'appointment.json').write_bytes(raw)
         r = gate.Receiver(folder, gate.digest(raw), plan['receiver'])
         decision = r.receive(r.enroll())
         self.assertNotEqual(r.prefix, self.r.prefix)
         key = permit(r, decision, 'retry', facts_sha256=gate.digest(self.path.read_bytes()),
-                     target='G0003', pending_epoch=allocation, manifest_sha256=self.manifest,
+                     target=self.target, pending_epoch=None if typed else allocation, manifest_sha256=self.manifest,
                      reconciled_refs=gate.digest(c.git(r.repo, 'show-ref')))
         result = r.dispatch(decision, key)
-        self.assertEqual(result['result']['receipt_token'], c.require_current_generation_join_v1(self.ctx)['receipt_token'])
-        self.assertEqual(self.ref(self.epoch), allocation)
+        self.assertEqual(result['result']['receipt_token'], self.receipt + '@' + self.ref(self.receipt))
+        if not typed:
+            self.assertEqual(result['result']['receipt_token'], c.require_current_generation_join_v1(self.ctx)['receipt_token'])
+        self.assertEqual(self.ref(cut), allocation)
         self.assertEqual(self.ref(self.r.prefix + 'attempt'), attempt)
         with self.assertRaises(gate.Hold):
             r.dispatch(decision, key)
