@@ -253,7 +253,7 @@ class Receiver:
 
             # An issuer's explicit disposition applies only to a genuinely different
             # completed-operation lineage. It cannot repair the conflicted observation.
-            require(old['phase'] == 'received' and old.get('operation') not in (None, self.key)
+            require((old['phase'] == 'received' or terminal is not None) and old.get('operation') not in (None, self.key)
                     and old.get('issuer') == self.plan['issuer'] and old.get('observation') != self.plan['observation_sha256']
                     and isinstance(ruling, dict) and ruling.get('reason', '').strip() and basis
                     and ruling == dict(reason=ruling['reason'], disposition='NO_RELIANCE_ON_PRIOR_OPERATION',

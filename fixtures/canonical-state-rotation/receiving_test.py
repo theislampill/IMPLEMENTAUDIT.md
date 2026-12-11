@@ -85,6 +85,33 @@ def permit(receiver, decision, action, **kwargs):
     return gate.digest(raw)
 
 
+def independent_after_disposition(case, r, token, head, conflict, **extra):
+    folder = r.directory / 'independent'
+    folder.mkdir()
+    new = create(folder, r.context, 'health', token, op='independent-subsequent')
+    plan = dict(new.plan, previous=head, reconciliation=head, **extra)
+    def appoint():
+        raw = c.canonical(plan)
+        (folder / 'appointment.json').write_bytes(raw)
+        return gate.Receiver(folder, gate.digest(raw), plan['receiver'])
+    with case.assertRaises((gate.Hold, OSError)):
+        appoint().enroll()
+    basis = b'Constructed independent observation with a distinct operation identity.'
+    ruling = dict(reason='New observation does not rely on the disputed delivery.',
+                  disposition='NO_RELIANCE_ON_PRIOR_OPERATION', issuer=plan['issuer'],
+                  previous=head, conflicts={r.cancel:conflict}, basis_sha256=gate.digest(basis),
+                  successor_operation=new.key, successor_observation=plan['observation_sha256'])
+    raw = c.canonical(ruling)
+    plan['prior_disposition_sha256'] = gate.digest(raw)
+    (folder / 'prior-disposition.json').write_bytes(raw)
+    (folder / 'prior-disposition-evidence').write_bytes(basis)
+    new = appoint()
+    decision = new.receive(new.enroll())
+    key = permit(new, decision, 'use-health')
+    new.inspect(new.dispatch(decision, key)['record'])
+    return new
+
+
 class Receiving(unittest.TestCase):
     def setup_case(self, role):
         subject = fixtures.RealHelperIntegration()
@@ -187,29 +214,7 @@ class Receiving(unittest.TestCase):
         key = permit(r, decision, 'use-health')
         head = r.dispatch(decision, key)['record']
         conflict = r.conflict('later conflict on original observation')
-        folder = self.folder / 'independent'
-        folder.mkdir()
-        new = create(folder, r.context, 'health', r.plan['receipt'], op='independent-subsequent')
-        plan = dict(new.plan, previous=head, reconciliation=head)
-        def appoint():
-            raw = c.canonical(plan)
-            (folder / 'appointment.json').write_bytes(raw)
-            return gate.Receiver(folder, gate.digest(raw), plan['receiver'])
-        with self.assertRaises((gate.Hold, OSError)):
-            appoint().enroll()
-        basis = b'Constructed independent observation with a distinct operation identity.'
-        ruling = dict(reason='New observation does not rely on the disputed delivery.',
-                      disposition='NO_RELIANCE_ON_PRIOR_OPERATION', issuer=plan['issuer'],
-                      previous=head, conflicts={r.cancel:conflict}, basis_sha256=gate.digest(basis),
-                      successor_operation=new.key, successor_observation=plan['observation_sha256'])
-        raw = c.canonical(ruling)
-        plan['prior_disposition_sha256'] = gate.digest(raw)
-        (folder / 'prior-disposition.json').write_bytes(raw)
-        (folder / 'prior-disposition-evidence').write_bytes(basis)
-        new = appoint()
-        decision = new.receive(new.enroll())
-        key = permit(new, decision, 'use-health')
-        new.inspect(new.dispatch(decision, key)['record'])
+        independent_after_disposition(self, r, r.plan['receipt'], head, conflict)
         self.assertEqual(c.read_ref(r.repo, r.cancel), conflict)
         with self.assertRaises(gate.Hold):
             r.inspect(head)
@@ -468,6 +473,17 @@ class Publication(unittest.TestCase):
         self.assertTrue(self.ref(c._typed_publication_ref(self.ctx, self.target)))
         self.assertIsNone(self.ref(self.receipt))
 
+    def test_pre_pointer_independently_authorized_rotation_after_release(self):
+        r = create(self.folder, self.ctx, 'health', self.predecessor)
+        decision = r.receive(r.enroll())
+        permit_id = permit(r, decision, 'use-health')
+        r.inspect(r.dispatch(decision, permit_id)['record'])
+        # Separate constructed rotation authority. Its threshold derives from the pair.
+        result = c.run_canonical_rotation_v1(self.ctx, self.subject.run / 'owner-map.json',
+                                             c.projection_helper().calibration_contract_v1())
+        self.assertEqual(result['status'], 'ROTATED')
+        self.assertEqual(c.require_current_generation_join_v1(self.ctx)['receipt_token'], result['receipt_token'])
+
     def test_pre_pointer_superseding_rotation_conflict(self):
         r = create(self.folder, self.ctx, 'health', self.predecessor)
         decision = r.receive(r.enroll())
@@ -577,6 +593,13 @@ class Publication(unittest.TestCase):
         with self.assertRaises(gate.Hold):
             self.dispatch()
         self.assertEqual(before,c.git(self.ctx["repo"],"show-ref"))
+        attempt = self.ref(self.r.prefix + 'attempt')
+        token = self.receipt + '@' + self.ref(self.receipt)
+        independent_after_disposition(self, self.r, token, attempt, self.ref(self.r.cancel),
+                                      completed_readback=attempt)
+        self.assertEqual(self.ref(self.r.prefix + 'attempt'), attempt)
+        self.assertEqual(self.ref(self.receipt), token.split('@')[1])
+
 
 
 
