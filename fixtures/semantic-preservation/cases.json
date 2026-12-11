@@ -2,7 +2,7 @@
   "schema_version": 2,
   "package_evidence": {
     "builder_path": "scripts/package-contract.py",
-    "builder_sha256": "fffde5ba9124f71d96b76e90f92201e29a3c47730fd56a483207989cbf06b0dc",
+    "builder_sha256": "d6098191388c83e6168cac8469be4c1bb3b4fbaa59b42a9eaab66a9cf96efdd4",
     "repo_only_instrumentation": [
       "fixtures/semantic-preservation/cases.json",
       "fixtures/semantic-preservation/evaluate.py",
