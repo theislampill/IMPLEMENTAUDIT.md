@@ -19,6 +19,7 @@ _selected_action_fixture = run_path(str(Path(__file__).with_name('selected_actio
 _serial_archive_fixture = run_path(str(Path(__file__).with_name('serial_archive_source_fixture.py')))
 _receiving_fixture = run_path(str(Path(__file__).with_name('receiving_source_fixture.py')))
 _lifecycle_fixture = run_path(str(Path(__file__).with_name('lifecycle_source_fixture.py')))
+_dg21_fixture = run_path(str(Path(__file__).with_name('dg21_source_fixture.py')))
 
 CHECKOUT=Path(__file__).resolve().parents[1]
 ROOT=CHECKOUT
@@ -2623,6 +2624,10 @@ class OperationalReceiving(unittest.TestCase):
 @unittest.skipUnless(os.name=='posix','C5 source custody needs POSIX descriptor/mode controls')
 class LifecycleGate(unittest.TestCase):
  def test_v54_held_selection_and_frozen_v53(self):
+  retained_temp=tempfile.TemporaryDirectory(prefix='c5-v54-context-')
+  self.addCleanup(retained_temp.cleanup)
+  retained=_dg21_fixture['materialize'](CHECKOUT,Path(retained_temp.name),'c5')
+  self.enterContext(mock.patch.dict(globals(),ROOT=retained))
   L=load(ROOT/LOADER,'lifecycle_loader')
   S=load(ROOT/'scripts/qualify-work-graph-c5-setup.py','lifecycle_setup')
   with tempfile.TemporaryDirectory() as td:
@@ -2656,6 +2661,7 @@ if __name__=='__main__':
  _serial_archive_fixture['prime'](CHECKOUT)
  _receiving_fixture['prime'](CHECKOUT)
  _lifecycle_fixture['prime'](CHECKOUT)
+ _dg21_fixture['prime'](CHECKOUT)
  _managed_named_fixture['prime'](CHECKOUT)
  _compatibility_fixture['prime'](CHECKOUT)
  fixture=load(ROOT/'tests/c5-selected-source-fixture.py','pre_f_selected_fixture')

@@ -1,0 +1,55 @@
+"""Reconcile both qualified lineages against the composed working source."""
+from pathlib import Path
+import hashlib, runpy, subprocess, types
+ROOT=Path(__file__).resolve().parents[1]
+MAIN='4023939bb23e7e1712f431b64750bd8149bb6d51'
+DG='e08d66009b876d24f35df20a54ebfb465eb2ff4e'
+CORE='skills/implementaudit/scripts/'
+C=CORE+'compile-work-graph.py'
+def blob(rev,path):return subprocess.check_output(['git','--no-replace-objects','-C',str(ROOT),'show',rev+':'+path])
+def load(path,rev=None):
+    module=types.ModuleType('dg21_check')
+    module.__file__=str(ROOT/path)
+    raw=blob(rev,path) if rev else (ROOT/path).read_bytes()
+    exec(compile(raw,module.__file__,'exec'),module.__dict__)
+    return module
+def main():
+    tr='scripts/work-graph-continuity-transport.py'; oe='scripts/operational-evidence.py'
+    lt='scripts/load-work-graph-c5-executor.py'
+    transport=load(tr);owner=load(oe);loader=load(lt)
+    expected={}
+    for rev in (MAIN,DG):
+        old=load(tr,rev)
+        for name,profile in old.SOURCE_PROFILES_V1.items():
+            assert name not in expected or expected[name]==profile
+            expected[name]=profile
+        old_loader=load(lt,rev)
+        for key,value in vars(old_loader).items():
+            if key.startswith('R5_') and key.endswith('_SOURCE_REVISION'):
+                assert getattr(loader,key)==value,key
+                assert loader._selection(loader.R5_HOSTED_PROFILE,value)==old_loader._selection(old_loader.R5_HOSTED_PROFILE,value),key
+        for path in (C,'source-peers/route-graph/'+C):
+            old_comp=load(path,rev);new_comp=load(path)
+            for field in ('_NATIVE_STATIC_OWNER_PROFILES_V1','_NATIVE_ROUTE_PRODUCER_PROFILES_V1'):
+                assert getattr(old_comp,field).items()<=getattr(new_comp,field).items(),(rev,path,field)
+    assert transport.SOURCE_PROFILES_V1==expected
+    for rev,version in ((MAIN,loader.R5_COMMISSION03_EVENT_WAIT_SOURCE_REVISION),
+                        ('cfd7a65',loader.R5_COMMISSION03_POSIX_POPULATION_SOURCE_REVISION),
+                        (DG,loader.R5_DG18_LIFECYCLE_SOURCE_REVISION)):
+        retained=loader._Engine(loader.R5_HOSTED_PROFILE,source_revision=version).load()
+        assert retained.Q.LOADED_COMPILER==blob(rev,C)
+        retained.CHECK()
+        try:loader._selection('foreign',version)
+        except ValueError:pass
+        else:raise AssertionError('foreign profile admitted')
+    for rev in (MAIN,'cfd7a65'):
+        claim,validate=(blob(rev,CORE+n) for n in ('claim-run.sh','validate-run-root.sh'))
+        profiles=transport.source_profiles_for_helpers_v1(claim,validate)
+        assert len(profiles)==1 and profiles[0] in owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1
+        assert transport._windows_core_profile_v1(profiles[0])
+        assert not transport.source_profiles_for_helpers_v1(claim+b' ',validate)
+    current=load('scripts/qualify-work-graph-c5-setup.py').hosted_current_owner(ROOT)
+    assert current.Q.LOADED_COMPILER==(ROOT/C).read_bytes()
+    current.CHECK()
+    print('Both parent profile populations, actual V44/V45/V54/V55 receiving and mixed-source refusal passed')
+if __name__=='__main__':main()

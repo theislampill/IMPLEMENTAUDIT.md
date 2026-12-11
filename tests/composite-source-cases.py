@@ -49,6 +49,7 @@ _selected_action_fixture = run_path(str(Path(__file__).with_name("selected_actio
 _serial_archive_fixture = run_path(str(Path(__file__).with_name("serial_archive_source_fixture.py")))
 _receiving_fixture = run_path(str(Path(__file__).with_name("receiving_source_fixture.py")))
 _lifecycle_fixture = run_path(str(Path(__file__).with_name("lifecycle_source_fixture.py")))
+_dg21_fixture = run_path(str(Path(__file__).with_name("dg21_source_fixture.py")))
 
 
 def retained_managed_named_subject(method):
@@ -2771,7 +2772,10 @@ class CompositeSourceCases(unittest.TestCase):
 
     def test_lifecycle_source_closure(self):
         with tempfile.TemporaryDirectory() as td:
-            prior = _lifecycle_fixture["materialize"](ROOT, Path(td), "composite")
+            checkout = ROOT
+            retained = _dg21_fixture["materialize"](checkout, Path(td) / "v54", "composite")
+            self.enterContext(mock.patch.dict(globals(), ROOT=retained, CORE=retained / "skills/implementaudit/scripts"))
+            prior = _lifecycle_fixture["materialize"](checkout, Path(td) / "v53", "composite")
             def receive(path, key):
                 return (load(key + str(i), root / path) for i, root in enumerate((ROOT, prior)))
             transport, old = receive("scripts/work-graph-continuity-transport.py", "admission_transport")
@@ -2911,6 +2915,11 @@ class CompositeSourceCases(unittest.TestCase):
         commission03 = "composite-20261208-commission03-closure-binding-v1-core"
         typed_admission = "dg18-typed-admission-20261207"
         retained_profiles = dict(transport.SOURCE_PROFILES_V1)
+        for name in ('composite-20261209-commission03-posix-population-v1-core',
+                     'composite-20261209-commission03-event-wait-v1-core'):
+            imported = retained_profiles.pop(name)
+            self.assertIn(imported, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+            self.assertTrue(transport._windows_core_profile_v1(imported))
         retained_profiles.pop(LIFECYCLE_PROFILE)
         retained_profiles.pop(RECEIVING_PROFILE)
         retained_profiles.pop(SERIAL_ARCHIVE_PROFILE)
