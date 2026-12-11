@@ -7,6 +7,8 @@ module never discovers an entitlement from a successful operation or a lease.
 import hashlib
 import importlib.util
 import json
+import os
+import stat
 from pathlib import Path
 import re
 import sys
@@ -59,7 +61,7 @@ def load_pinned(path, expected):
     return join.parse_object(raw)
 
 
-def corroborate(plan, files):
+def corroborate(plan, files, observation_directory=None):
     """Require the two-record classifier AND the separate delivery observations."""
     owner = join.parse_object(files['owner.json'])
     journal = files['journal.jsonl']
@@ -86,7 +88,7 @@ def corroborate(plan, files):
             files={k: digest(files[k]) for k in INPUTS[:-1]})), 'missing or conflicting channel')
     if plan['role'] == 'rotation':
         expected = dict(status='CANONICAL_ROTATION_ROTATED', stage=None,
-                        journal=str(Path(plan['directory']) / 'journal.jsonl'))
+                        journal=str(Path(observation_directory or plan['directory']) / 'journal.jsonl'))
         require(result['measured_within_bounds'] is True and owner['operation']['cutoff_ms'] == 60000 and final['stage'] is None
                 and final['status'] == expected['status'] and exact(ack, expected),
                 'rotation acknowledgement or bounds')
@@ -149,7 +151,14 @@ class Receiver:
         self.ref = claim.receiving_ref(self.context)
         self.key = digest(claim.canonical([plan['run_id'], plan['operation_id']]))
         self.prefix = 'refs/implementaudit/receiving-events/' + self.key + '/'
+        self.observation_directory = str(self.directory)
         if plan.get('interrupted') is not None:
+            require(isinstance(plan.get('previous'), str) and claim.OID.fullmatch(plan['previous']),
+                    'missing interrupted operation')
+            old = claim.decode_json(claim.read_blob(self.repo, plan['previous']))
+            require(old.get('operation') == self.key and old['appointment'] == plan['interrupted']['appointment'],
+                    'foreign observation directory')
+            self.observation_directory = old['observation_directory']
             self.prefix += 'reappointments/' + appointment + '/'
         self.cancel = self.prefix + 'conflict'
         require(re.fullmatch('[0-9a-f]{64}', appointment) and
@@ -181,7 +190,7 @@ class Receiver:
         context = self.context
         body = dict(phase=phase, prior=prior, appointment=self.appointment,
                     issuer=self.plan['issuer'], receiver=self.plan['receiver'], operation=self.key,
-                    observation=self.plan['observation_sha256'], fields=fields,
+                    observation=self.plan['observation_sha256'], observation_directory=self.observation_directory, fields=fields,
                     cut={name: self.plan[name] for name in ('subject', 'role', 'epoch', 'receipt', 'marker', 'pointer', 'invalidation', 'operation_sha256')})
         oid = claim.write_blob(context, claim.canonical(body))
         updates = {self.ref: (oid, prior), self.prefix + phase: (oid, None)}
@@ -215,6 +224,11 @@ class Receiver:
                 else:
                     idle = old['phase'] in ('pending', 'affirmed') or (
                         old['phase'] == 'attempt' and old['fields']['action'] in ('use-health', 'promote'))
+                    if old['phase'] == 'attempt' and old['fields'].get('entry_ref'):
+                        entry = old['fields']['entry_ref']
+                        if claim.read_ref(self.repo, entry) is None:
+                            idle = True
+                            entry_cut[entry] = None
                     require(old['phase'] == 'received' or idle and self.plan.get('prior_disposition_sha256'),
                             'previous disposition required')
             else:
@@ -336,7 +350,7 @@ class Receiver:
 
     def evidence(self):
         files = {n: claim.read_regular(self.directory / n) for n in INPUTS}
-        disposition = corroborate(self.plan, files)
+        disposition = corroborate(self.plan, files, self.observation_directory)
         require(digest(files['observation.json']) == self.plan['observation_sha256'],
                 'unappointed evidence')
         return dict(join=disposition, files={k: digest(v) for k, v in files.items()})
@@ -406,7 +420,8 @@ class Receiver:
         if observed[self.context['pointer_ref']] is None:
             _, intent, _ = claim._typed_read_intent(self.context, claim._load_typed_pair_module(), target)
             inputs = intent['candidate'] if intent else {}
-            matched = (inputs.get('facts_sha256') == binding['facts_sha256']
+            matched = (intent is not None and intent['predecessor']['reference'] == binding['predecessor']
+                       and inputs.get('facts_sha256') == binding['facts_sha256']
                        and inputs.get('manifest_sha256') == binding['manifest_sha256']
                        and inputs.get('predicted_receipt_oid') == observed[receipt]
                        and inputs.get('guard_preview_sha256') == claim._canonical_digest(
@@ -414,11 +429,79 @@ class Receiver:
         else:
             epoch, _ = claim.read_epoch(self.context, target)
             review = epoch.get('progress_review', {})
-            matched = (review.get('manifest_sha256') == binding['manifest_sha256']
+            pred = epoch['prepared']['predecessor']
+            matched = (binding['predecessor'] == pred['receipt_ref'] + '@' + pred['receipt_oid']
+                       and review.get('manifest_sha256') == binding['manifest_sha256']
                        and digest(claim.read_blob(self.repo, review['facts_oid'])) == binding['facts_sha256']
                        and claim.require_current_generation_join_v1(self.context)['receipt_token']
                        == receipt + '@' + observed[receipt])
         return matched
+
+    def publication_phase(self, binding, observed):
+        target = binding['target']
+        if observed[claim.receipt_ref(self.context, target)]:
+            return 'COMPLETED_READBACK_ONLY' if self.completed(binding, observed) else 'EFFECT_UNCERTAIN'
+        if self.plan['pointer'] is None:
+            ref = claim._typed_publication_ref(self.context, target)
+            if observed[ref] is not None:
+                oid, intent, _ = claim._typed_read_intent(self.context, claim._load_typed_pair_module(), target)
+                if (oid == observed[ref] and intent and intent['boundary'] == 'ordinary-progress'
+                        and intent['predecessor']['reference'] == binding['predecessor']
+                        and intent['candidate']['facts_sha256'] == binding['facts_sha256']
+                        and intent['candidate']['manifest_sha256'] == binding['manifest_sha256']
+                        and intent['invalidation_oid'] == observed[self.context['invalidation_ref']]):
+                    return 'BOUND_TYPED_INTENT'
+        elif observed[claim.epoch_ref(self.context, target)]:
+            epoch, oid = claim.read_epoch(self.context, target)
+            intent, intent_oid = claim.read_publication(self.context, epoch, oid, absent=True)
+            review = epoch.get('progress_review', {})
+            if (oid == observed[claim.epoch_ref(self.context, target)]
+                    and intent_oid == observed[claim.publication_ref(self.context, target)]
+                    and review.get('manifest_sha256') == binding['manifest_sha256']
+                    and digest(claim.read_blob(self.repo, review['facts_oid'])) == binding['facts_sha256']):
+                return 'BOUND_' + claim._pending_progress_phase(epoch, claim.authorities(self.context), intent)
+        archive_ref = binding.get('archive_ref')
+        if archive_ref and observed[archive_ref]:
+            manifest = claim.decode_json(claim.read_blob(self.repo, observed[archive_ref]))
+            if (manifest.get('claim_id') == self.context['claim_id']
+                    and manifest.get('progress_facts_sha256') == binding['canonical_facts_sha256']
+                    and manifest['predecessor']['receipt_oid'] == binding['predecessor'].split('@')[1]):
+                return 'BOUND_ARCHIVE_PREPARATION'
+        return 'EFFECT_UNCERTAIN'
+
+    def effects(self):
+        """Read the physical run and the repository's authority refs on two matching cuts."""
+        root = self.context['run_root']
+        def capture():
+            authorities = claim.git(self.repo, 'for-each-ref', '--format=%(objectname) %(refname)',
+                                    'refs/implementaudit/').decode().splitlines()
+            refs = {name: oid for oid, name in (line.split(' ', 1) for line in authorities)}
+            files = {}
+            def scan(path):
+                with claim.DirectoryPin(path) as pin:
+                    names = pin.native.names() if pin.native is not None else os.listdir(pin.fd)
+                    for name in sorted(names):
+                        leaf = path / name
+                        info = os.lstat(leaf)
+                        require(not claim.unsafe(info), 'aliased run member')
+                        key = leaf.relative_to(root).as_posix()
+                        if stat.S_ISDIR(info.st_mode):
+                            files[key] = dict(kind='directory', identity=[info.st_dev, info.st_ino])
+                            scan(leaf)
+                        else:
+                            require(stat.S_ISREG(info.st_mode) and info.st_nlink == 1, 'unsupported run member')
+                            raw = claim.read_regular(leaf)
+                            require(claim.snapshot(os.lstat(leaf)) == claim.snapshot(info), 'unstable run member')
+                            files[key] = dict(kind='file', identity=[info.st_dev, info.st_ino], size=len(raw),
+                                              sha256=digest(raw))
+                    pin.verify()
+            scan(root)
+            return dict(subject=identity(self.context), refs=refs, run_members=files)
+        before = self.reconcile()
+        first = capture()
+        require(capture() == first and self.reconcile() == before, 'unstable effect census')
+        return dict(reconciliation=before, population=first, authority='READ_ONLY',
+                    scope='current linked refs and run tree; unreferenced Git blobs and external delivery unknown')
 
     def reconcile(self):
         # No release and no retry. Report partial state even without a FINAL.
@@ -436,6 +519,9 @@ class Receiver:
         entry = record['fields'].get('entry_ref')
         if entry:
             names.append(entry)
+        binding = record['fields'].get('publication')
+        if binding and binding.get('archive_ref'):
+            names.append(binding['archive_ref'])
         observed = claim.read_refs(self.repo, names)
         require(observed[self.ref] == head, 'changed during reconciliation')
         status = {'pending': 'NO_DISPATCH', 'affirmed': 'NO_DISPATCH',
@@ -446,8 +532,11 @@ class Receiver:
         if record['phase'] == 'attempt' and binding:
             if entry and observed[entry] is None:
                 status = 'NO_PUBLICATION_ENTRY_AT_THIS_CUT'
-            elif self.completed(binding, observed):
-                status = 'COMPLETED_READBACK_ONLY'
+            else:
+                try:
+                    status = self.publication_phase(binding, observed)
+                except (RuntimeError, ValueError, KeyError, OSError):
+                    status = 'EFFECT_UNCERTAIN'
         require(claim.read_refs(self.repo, names) == observed, 'changed during reconciliation')
         return dict(head=head, record=record, observed=observed, effect=status, authority='READ_ONLY')
 
@@ -521,6 +610,12 @@ class Receiver:
             fields['entry_ref'] = self.prefix + 'publication-entry'
             fields['publication'] = dict(target=target, predecessor=self.plan['receipt'],
                                          facts_sha256=digest(raw), manifest_sha256=detail['manifest_sha256'])
+            if self.plan['pointer']:
+                pointer = claim.decode_json(claim.read_blob(self.repo, self.plan['pointer'].split('@')[1]))
+                generation = claim.next_epoch(pointer['projection_generation_id'])
+                fields['publication'].update(
+                    archive_ref='refs/implementaudit/state-archives/' + self.context['controller'] + '/' + generation,
+                    canonical_facts_sha256=digest(claim.canonical(data)))
         ticket = self.record('attempt', decision, fields, refs, recheck=live)
         def guarded():
             live()
@@ -572,7 +667,7 @@ def main():
     parser.add_argument('directory')
     parser.add_argument('appointment')
     parser.add_argument('receiver')
-    parser.add_argument('action', choices=['enroll', 'receive', 'conflict', 'dispatch', 'inspect', 'reconcile'])
+    parser.add_argument('action', choices=['enroll', 'receive', 'conflict', 'dispatch', 'inspect', 'reconcile', 'effects'])
     parser.add_argument('operands', nargs='*')
     args = parser.parse_args()
     receiver = Receiver(args.directory, args.appointment, args.receiver)

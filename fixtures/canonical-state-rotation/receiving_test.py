@@ -229,6 +229,44 @@ class Receiving(unittest.TestCase):
         with self.assertRaises(gate.Hold):
             r.inspect(head)
 
+    def test_interrupted_health_release(self):
+        self.check_unreleased('health', 'use-health')
+
+    def test_interrupted_promotion(self):
+        self.check_unreleased('rotation', 'promote')
+
+    def check_unreleased(self, role, action):
+        self.setup_case(role)
+        r = self.receiver
+        decision = r.receive(self.pending)
+        key = permit(r, decision, action)
+        original = r.record
+        def stop(phase, *args, **kwargs):
+            if phase == 'received':
+                raise InterruptedError('before observation release')
+            return original(phase, *args, **kwargs)
+        with patch.object(r, 'record', stop), self.assertRaises(gate.Hold):
+            r.dispatch(decision, key)
+        snapshot = r.effects()
+        previous = snapshot['reconciliation']
+        self.assertEqual(previous['effect'], 'NO_RECEIVED_RELEASE_AT_THIS_CUT')
+        self.assertIn(r.prefix + 'attempt', snapshot['population']['refs'])
+        self.assertNotIn(r.prefix + 'received', snapshot['population']['refs'])
+        with self.assertRaises(gate.Hold):
+            r.dispatch(decision, key)
+        folder = r.directory / 'reappointed'
+        folder.mkdir()
+        for name in gate.INPUTS:
+            (folder / name).write_bytes((r.directory / name).read_bytes())
+        plan = dict(r.plan, directory=str(folder), previous=previous['head'], reconciliation=previous['head'],
+                    interrupted=dict(appointment=r.appointment, phase='attempt'))
+        raw = c.canonical(plan)
+        (folder / 'appointment.json').write_bytes(raw)
+        new = gate.Receiver(folder, gate.digest(raw), plan['receiver'])
+        fresh = new.receive(new.enroll())
+        release = new.dispatch(fresh, permit(new, fresh, action))
+        self.assertEqual(new.inspect(release['record'])['fields']['result']['action'], action)
+
     def test_health(self):
         self.check_role("health")
 
@@ -346,6 +384,9 @@ class Publication(unittest.TestCase):
         with patch.object(self.r,"record",stop),self.assertRaises(SystemExit):
             self.dispatch()
         self.assertIsNotNone(self.ref(self.r.prefix+"attempt"))
+        cut = self.r.effects()
+        self.assertEqual(cut['reconciliation']['effect'], 'NO_PUBLICATION_ENTRY_AT_THIS_CUT')
+        self.assertNotIn(self.r.prefix + 'publication-entry', cut['population']['refs'])
         self.assertEqual(self.r.reconcile()["record"]["phase"],"attempt")
         self.assertIsNone(self.ref(self.epoch))
         with self.assertRaises(gate.Hold):
@@ -404,6 +445,8 @@ class Publication(unittest.TestCase):
         attempt = self.ref(self.r.prefix + 'attempt')
         self.assertEqual(self.r.reconcile()['head'], attempt)
         self.assertIsNone(self.ref(self.receipt))
+        effect = self.r.effects()['reconciliation']['effect']
+        self.assertEqual(effect, 'BOUND_TYPED_INTENT' if typed else 'BOUND_ALLOCATED')
         allocation = self.ref(cut)
         self.assertTrue(allocation)
         folder = self.folder / 'recovery'
@@ -590,9 +633,18 @@ class Publication(unittest.TestCase):
         self.assertIsNone(self.ref(self.receipt))
         self.assertIsNone(self.ref(self.r.prefix+"received"))
         self.assertIsNotNone(self.ref(self.r.prefix+"attempt"))
+        cut = self.r.effects()
+        self.assertEqual(cut['reconciliation']['effect'], 'NO_PUBLICATION_ENTRY_AT_THIS_CUT')
+        self.assertNotIn(self.r.prefix + 'publication-entry', cut['population']['refs'])
         self.assertEqual(self.r.reconcile()["record"]["phase"],"attempt")
 
     def test_conflict_after_effect(self):
+        self.check_terminal(False)
+
+    def test_pre_pointer_completed_readback(self):
+        self.check_terminal(True)
+
+    def check_terminal(self, typed):
         self.ready("health")
         original=c.update_refs
         observed=[]
@@ -609,7 +661,15 @@ class Publication(unittest.TestCase):
         self.assertIsNone(self.ref(self.r.prefix+"received"))
         self.assertEqual(self.r.reconcile()['effect'], 'COMPLETED_READBACK_ONLY')
         before=c.git(self.ctx["repo"],"show-ref")
-        self.assertEqual(c.require_current_generation_join_v1(self.ctx)["pointer"]["exact_next_action"],self.next_action)
+        if not typed:
+            self.assertEqual(c.require_current_generation_join_v1(self.ctx)["pointer"]["exact_next_action"],self.next_action)
+        snap = self.r.effects()
+        self.assertIn('STATE.md', snap['population']['run_members'])
+        cut = snap['reconciliation']
+        binding = cut['record']['fields']['publication']
+        for key in ('manifest_sha256', 'facts_sha256', 'predecessor'):
+            with self.subTest(key=key):
+                self.assertFalse(self.r.completed(dict(binding, **{key: 'foreign'}), cut['observed']))
         with self.assertRaises(gate.Hold):
             self.dispatch()
         self.assertEqual(before,c.git(self.ctx["repo"],"show-ref"))
