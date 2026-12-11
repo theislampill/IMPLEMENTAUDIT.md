@@ -148,7 +148,7 @@ POINTER_KEYS = {"schema", "controller", "claim_id", "run_root_identity",
                 "projection_schema", "state_sha256", "roadmap_sha256",
                 "protected_manifest_sha256", "archive_manifest_sha256", "exact_next_action"}
 MAX_BYTES = 64 * 1024 * 1024
-_PROJECTION_MODULE_BYTES = 206922
+_PROJECTION_MODULE_BYTES = 206970
 _PROJECTION_MODULE_SHA256 = '465df938dca1ce6e189e859c5af7a5d61aa2ad68485c817105bb6e188b94964f'
 _TYPED_PAIR_MODULE_BYTES = 71508
 _TYPED_PAIR_MODULE_SHA256 = '1f76dd75deace01d6ab94821961b0e668edf4a2203c067d64814f4c37d91a92f'
