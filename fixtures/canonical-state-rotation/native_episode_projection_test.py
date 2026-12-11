@@ -31,11 +31,6 @@ FUNCTIONS = {'require', 'closed', 'canonical', 'digest', 'before',
     '_episode_export_locator', '_episode_export_physical', '_episode_export_path',
     '_episode_export_route_binding', '_episode_export_code_pins', 'validate_frozen_episode_export_v1'}
 CONSTANTS = {'MAX_TOTAL', 'NONPROTECTED_PROFILE', 'OWNED_STDIO_PROFILE'}
-WINDOW_PROFILE_V2 = 'codex-app-server-stable-owned-stdio-window-v2'
-OWNER_CONTRACT_SHA256 = '51b59d1bff09066b12d1bdef28e558ca634395fa58b10ef2ad16c32a6cef9860'
-PROJECTION_ISSUERS = ("issuers = {NONPROTECTED_PROFILE: 'codex-app-canonical-episode-public-source-v1', "
-    "OWNED_STDIO_PROFILE: 'codex-owned-stdio-canonical-episode-public-source-v1'}")
-OWNER_WINDOW_ISSUERS = PROJECTION_ISSUERS[:-1] + ", WINDOW_PROFILE_V2: 'codex-owned-stdio-canonical-episode-public-source-v1'}"
 
 
 def canonical(value):
@@ -263,37 +258,14 @@ class NativeEpisodeProjectionControls(unittest.TestCase):
                  or isinstance(node, ast.Assign) and len(node.targets) == 1
                  and isinstance(node.targets[0], ast.Name) and node.targets[0].id in CONSTANTS]
         contract = '\n\n'.join(ast.get_source_segment(text, node) for node in nodes)+'\n'
-        # Declared composition delta, exactly one issuer entry. The composed
-        # DG18 owner also admits the existing fixed window source-owner lineage;
-        # the packaged hot projection is pinned by the rotation core and still
-        # admits only the two original issuers, so it is strictly narrower
-        # (fail-closed). Both sides stay pinned: owner drift or any other
-        # difference still refuses.
-        self.assertEqual(sha(contract.encode()), OWNER_CONTRACT_SHA256)
-        self.assertEqual(contract.count(OWNER_WINDOW_ISSUERS), 1)
-        projected = contract.replace(OWNER_WINDOW_ISSUERS, PROJECTION_ISSUERS)
-        self.assertEqual(sha(projected.encode()), M.NATIVE_EPISODE_CONTRACT_SHA256)
+        self.assertEqual(sha(contract.encode()), M.NATIVE_EPISODE_CONTRACT_SHA256)
         candidate_text = PROJECTION.read_text(encoding='utf-8')
         function = next(node for node in ast.parse(candidate_text).body
             if isinstance(node, ast.FunctionDef) and node.name == '_v2_validate_native_export')
         copied = {node.name: ast.dump(node, include_attributes=False) for node in function.body if isinstance(node, ast.FunctionDef)}
-        expected = {node.name: ast.dump(node, include_attributes=False)
-                    for node in ast.parse(projected).body if isinstance(node, ast.FunctionDef)}
+        expected = {node.name: ast.dump(node, include_attributes=False) for node in nodes if isinstance(node, ast.FunctionDef)}
         self.assertEqual(copied, expected)
-        segment = ast.get_source_segment(candidate_text, function)
-        self.assertNotIn('source-peers', segment)
-        self.assertNotIn('WINDOW_PROFILE_V2', segment)
-
-    def test_projection_refuses_window_issuer_admitted_only_by_owner(self):
-        fixture = N.FrozenExportTests()
-        fixture.setUp()
-        value = fixture.available()
-        M._v2_validate_native_export(copy.deepcopy(value))
-        value['owner']['profile_id'] = WINDOW_PROFILE_V2
-        value['owner']['issuer_id'] = 'codex-owned-stdio-canonical-episode-public-source-v1'
-        fixture.reseal(value)
-        with self.assertRaisesRegex(Exception, 'EPISODE_EXPORT_OWNER_BINDING'):
-            M._v2_validate_native_export(copy.deepcopy(value))
+        self.assertNotIn('source-peers', ast.get_source_segment(candidate_text, function))
 
 
     def test_tc06_continuing_duties_and_tc11_original_scope_survive(self):

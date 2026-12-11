@@ -587,17 +587,71 @@ class CompilerAllocation(unittest.TestCase):
 
 
 
-TYPED = load("canonical_typed_pair_under_test", SCRIPTS / "canonical_typed_pair.py")
-RCS = load("rotation_under_typed_test", SCRIPTS / "rotate-canonical-state.py")
-CHP = RCS._hot_projection_module
-CWG = load("compiler_under_typed_test", SCRIPTS / "compile-work-graph.py")
-PPV = load("protected_projection_reference", HERE / "protected_projection_v2_test.py")
+class _ReferenceModule:
+    """A fixture-side reference copy, loaded at its first attribute use.
+
+    These copies serve the pure derivation controls only. A claim process loads
+    its own owner modules, so a control that never reads them must not carry
+    their residency into the projection's process-wide peak-memory bound.
+    """
+
+    def __init__(self, loader):
+        object.__setattr__(self, "_loader", loader)
+        object.__setattr__(self, "_module", None)
+
+    def _loaded(self):
+        module = object.__getattribute__(self, "_module")
+        if module is None:
+            module = object.__getattribute__(self, "_loader")()
+            object.__setattr__(self, "_module", module)
+        return module
+
+    def __getattr__(self, name):
+        return getattr(self._loaded(), name)
+
+    def __setattr__(self, name, value):
+        setattr(self._loaded(), name, value)
+
+    def __delattr__(self, name):
+        delattr(self._loaded(), name)
+
+
+TYPED = _ReferenceModule(lambda: load("canonical_typed_pair_under_test", SCRIPTS / "canonical_typed_pair.py"))
+RCS = _ReferenceModule(lambda: load("rotation_under_typed_test", SCRIPTS / "rotate-canonical-state.py"))
+CHP = _ReferenceModule(lambda: RCS._hot_projection_module)
+CWG = _ReferenceModule(lambda: load("compiler_under_typed_test", SCRIPTS / "compile-work-graph.py"))
+PPV = _ReferenceModule(lambda: load("protected_projection_reference", HERE / "protected_projection_v2_test.py"))
 FIXTURE = json.loads((HERE / "v2" / "source.json").read_text(encoding="utf-8"))
-Refusal = TYPED.TypedPairRefusal
+
+
+def _identity_json(value):
+    """The compiler's canonical_json_v1 admission rules, without loading a compiler copy."""
+    if value is None or type(value) is bool:
+        return
+    if type(value) is str:
+        if any(0xD800 <= ord(char) <= 0xDFFF for char in value):
+            raise ValueError("string contains a non-scalar surrogate")
+    elif type(value) is int:
+        if not -(2 ** 63) <= value <= 2 ** 63 - 1:
+            raise ValueError("integer outside signed 64-bit range")
+    elif type(value) is list:
+        for item in value:
+            _identity_json(item)
+    elif type(value) is dict:
+        for key, item in value.items():
+            if type(key) is not str:
+                raise ValueError("object key must be a string")
+            _identity_json(key)
+            _identity_json(item)
+    else:
+        raise ValueError("floats and non-JSON values are forbidden")
 
 
 def canonical(value):
-    return CWG.canonical_json_v1(value)
+    # Fixture-authored bytes only; every owner under test applies its own
+    # admitted compiler. The derivation controls compare against CWG directly.
+    _identity_json(value)
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
 
 
 def signed_graph(cells):
@@ -683,7 +737,7 @@ class RendererEquivalence(unittest.TestCase):
 
 class FactsSchema(unittest.TestCase):
     def code(self, raw):
-        with self.assertRaises(Refusal) as caught:
+        with self.assertRaises(TYPED.TypedPairRefusal) as caught:
             TYPED.parse_facts(raw, CWG)
         return caught.exception.code
 
@@ -743,6 +797,15 @@ class FactsSchema(unittest.TestCase):
 
 
 class WorkGraphAndNative(unittest.TestCase):
+    def test_fixture_canonical_bytes_equal_the_reference_compiler(self):
+        for value in (fixture_graph(), initial_facts(), {"z": [1, -(2 ** 63), None, True, "é"]}):
+            self.assertEqual(canonical(value), CWG.canonical_json_v1(value))
+        for value in ({"x": 1.0}, ["\ud800"], {"x": 2 ** 63}):
+            with self.assertRaises(ValueError):
+                canonical(value)
+            with self.assertRaises(CWG.WorkGraphError):
+                CWG.canonical_json_v1(value)
+
     def test_frontier_derived_from_compiler(self):
         raw, frontier, projection = TYPED.work_graph(fixture_graph(), CWG)
         self.assertEqual(raw, canonical(fixture_graph()) + b"\n")
@@ -752,7 +815,7 @@ class WorkGraphAndNative(unittest.TestCase):
     def test_invalid_graph_refuses(self):
         graph = fixture_graph()
         graph["cells"][2]["deps"] = ["missing"]
-        with self.assertRaises(Refusal) as caught:
+        with self.assertRaises(TYPED.TypedPairRefusal) as caught:
             TYPED.work_graph(graph, CWG)
         self.assertEqual(caught.exception.code, "WORK_GRAPH_INVALID")
 
@@ -764,11 +827,11 @@ class WorkGraphAndNative(unittest.TestCase):
         edited = TYPED.apply_line_edits(lines, [{"op": "replace", "index": 5, "expected_line": "| Status | open |",
                                                   "line": "| Status | IN_PHASE |"}], "STATE")
         TYPED.check_mirrors(edited, dict(continuation, status="IN_PHASE"))
-        with self.assertRaises(Refusal) as caught:
+        with self.assertRaises(TYPED.TypedPairRefusal) as caught:
             TYPED.apply_line_edits(lines, [{"op": "delete", "index": 5, "expected_line": "| Status | IN_PHASE |"}],
                                    "STATE")
         self.assertEqual(caught.exception.code, "NATIVE_LINE_EDIT_STALE")
-        with self.assertRaises(Refusal) as caught:
+        with self.assertRaises(TYPED.TypedPairRefusal) as caught:
             TYPED.check_mirrors(lines + ["| Status | open |"], continuation)
         self.assertEqual(caught.exception.code, "MIRROR_ROW_NOT_UNIQUE")
         substituted = TYPED.substitute_mirror(lines, "Next action", "Run P1", "Run P2")
@@ -777,7 +840,7 @@ class WorkGraphAndNative(unittest.TestCase):
     def test_native_lines_drop_live_epoch_only(self):
         raw = b"# STATE\nCurrent epoch: G0001\n| Status | open |\n"
         self.assertEqual(TYPED.native_lines(raw, "STATE.md"), ["# STATE", "| Status | open |"])
-        with self.assertRaises(Refusal):
+        with self.assertRaises(TYPED.TypedPairRefusal):
             TYPED.native_lines(b"# STATE\r\n", "STATE.md")
 
     def test_epoch_row(self):
@@ -785,7 +848,7 @@ class WorkGraphAndNative(unittest.TestCase):
         TYPED.check_epoch_row(lines, "G0001", "new-session")
         for epoch, boundary, code in (("G0002", "new-session", "EPOCH_ROW_REQUIRED"),
                                       ("G0001", "manual-resume", "EPOCH_ROW_BOUNDARY_MISMATCH")):
-            with self.assertRaises(Refusal) as caught:
+            with self.assertRaises(TYPED.TypedPairRefusal) as caught:
                 TYPED.check_epoch_row(lines, epoch, boundary)
             self.assertEqual(caught.exception.code, code)
 
@@ -1609,8 +1672,18 @@ class AdmissionRetryControls(RealGitCase):
     def no_compiler_retry(self, path, expected, *, code=None):
         s = self.subject
         owner = s.owner()
-        with self.inside(), mock.patch.object(owner, "_exec_typed_module",
-                                             side_effect=AssertionError("compiler executed before retry discrimination")) as execute:
+        real_exec, compilers, helpers = owner._exec_typed_module, [], []
+
+        # The same seam also executes the owner's verified projection helper,
+        # which POSIX ref reads load. Only a typed compiler is refused here.
+        def exec_typed_module(key, source, code):
+            if key.startswith("_claim_owned_typed_compiler_"):
+                compilers.append(key)
+                raise AssertionError("compiler executed before retry discrimination")
+            self.assertTrue(key.startswith("_claim_owned_rotation_projection_"), key)
+            helpers.append(key)
+            return real_exec(key, source, code)
+        with self.inside(), mock.patch.object(owner, "_exec_typed_module", side_effect=exec_typed_module):
             context = owner.discover(CONTROLLER)
             if code is None:
                 result = owner.publish_typed_pair_v1(context, path, expected)
@@ -1619,7 +1692,8 @@ class AdmissionRetryControls(RealGitCase):
                     owner.publish_typed_pair_v1(context, path, expected)
                 self.assertEqual(caught.exception.code, code)
                 result = None
-            execute.assert_not_called()
+            self.assertEqual(compilers, [])
+            self.assertLessEqual(len(helpers), 1)
         return result
 
     def test_unchanged_landed_retry_executes_no_compiler_and_has_no_effect(self):
@@ -1827,6 +1901,35 @@ class ReviewControls(RealGitCase, UpdateHelpers):
         self.assertIsNotNone(s.ref(self.receipt_ref))
 
     # --- UPDATE crash recovery (pending intent supplies the predecessor) ---------
+    def crashed_attempt(self, attempt):
+        """Run one attempt that must end in the injected Crash.
+
+        An interrupted claim is a process that ends; its retry is a later claim
+        process. On POSIX the attempt runs in a forked child with every real
+        file, ref and lock effect, so the retry is not charged the dead
+        attempt's peak under the projection's process-wide memory bound.
+        """
+        if not hasattr(os, "fork"):
+            with self.assertRaises(Crash):
+                attempt()
+            return
+        sys.stdout.flush()
+        sys.stderr.flush()
+        child = os.fork()
+        if child == 0:
+            code = 3
+            try:
+                attempt()
+                code = 1
+            except Crash:
+                code = 0
+            except BaseException:
+                code = 2
+            finally:
+                os._exit(code)
+        _, status = os.waitpid(child, 0)
+        self.assertEqual(os.waitstatus_to_exitcode(status), 0, "the attempt did not end in the injected Crash")
+
     def crash_update_before_receipt(self):
         s = self.subject
         self.published_initial()
@@ -1841,8 +1944,7 @@ class ReviewControls(RealGitCase, UpdateHelpers):
                     raise Crash("injected crash before the G0002 receipt CAS")
                 return original(context, updates, guards, **kwargs)
             return update
-        with self.assertRaises(Crash):
-            self.in_process(path, prepared["manifest_sha256"], update_refs=no_receipt)
+        self.crashed_attempt(lambda: self.in_process(path, prepared["manifest_sha256"], update_refs=no_receipt))
         self.assertEqual((s.run / "STATE.md").read_bytes(), (output / "STATE.md").read_bytes())
         self.assertIsNone(s.ref(g2))
         self.not_current()
@@ -2407,5 +2509,18 @@ def start_profiles_child(repo, scripts):
 if __name__ == "__main__":
     if len(sys.argv) == 4 and sys.argv[1] == START_PROFILES_CHILD:
         start_profiles_child(sys.argv[2], sys.argv[3])
+    elif sys.argv[1:] == ["--each-test-in-fresh-process"]:
+        # The 64 MiB bound is per claim process (lifetime peak). One interpreter
+        # per test keeps that lifetime; a shared one accumulates unrelated claims.
+        names = sorted(case.id().split(".", 1)[1] for group in
+                       unittest.defaultTestLoader.loadTestsFromModule(sys.modules[__name__])
+                       for case in group)
+        if not names:
+            raise SystemExit("typed_publication_test: no tests enumerated")
+        failed = [name for name in names if subprocess.run(
+            [sys.executable, "-B", str(pathlib.Path(__file__).resolve()), name]).returncode != 0]
+        print(f"typed_publication_test: fresh-process tests {len(names) - len(failed)}/{len(names)} passed")
+        if failed:
+            raise SystemExit("typed_publication_test: failed: " + ", ".join(failed))
     else:
         unittest.main()
