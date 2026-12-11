@@ -667,10 +667,16 @@ class Publication(unittest.TestCase):
                      target=self.target, pending_epoch=None, manifest_sha256=self.manifest,
                      reconciled_refs=gate.digest(c.git(r.repo,'show-ref')))
         if drift:
-            stray = self.subject.run / 'fixture-late-member'
+            leaf = self.subject.run / name
             publish = c.publish_typed_pair_v1
             def changed(ctx, *args):
-                stray.write_bytes(b'late physical change')
+                # A new physical object can carry the already-valid bytes and mode.
+                before = leaf.stat()
+                temporary = leaf.with_name('fixture-replacement.tmp')
+                temporary.write_bytes(leaf.read_bytes())
+                temporary.chmod(before.st_mode)
+                os.replace(temporary, leaf)
+                self.assertNotEqual(leaf.stat().st_ino, before.st_ino)
                 return publish(ctx, *args)
             with patch.object(c, 'publish_typed_pair_v1', changed), self.assertRaises(gate.Hold) as stopped:
                 receiver.dispatch(decision, key)
