@@ -908,6 +908,20 @@ def progress_preparation_policy_v1(host=None):
     return policy
 
 
+def _preparation_host(host, route):
+    selected = ('windows' if os.name == 'nt' else 'other') if host is None else host
+    if selected not in {'windows', 'other'}:
+        raise RotationError('unknown ' + route + ' preparation platform')
+    return selected
+
+
+def _preparation_envelope(host):
+    return dict(historical_calibration_id=CALIBRATION_ID, historical_calibration_sha256=CALIBRATION_SHA256,
+                qualification_host=host, maximum_runtime_ms=60000 if host == 'windows' else 5000,
+                windows_full_operation_peak_job_bytes=201326592 if host == 'windows' else None,
+                applies_windows_envelope_to_other_hosts=False, helper_memory_guard_unchanged_bytes=67108864)
+
+
 def native_resume_preparation_policy_v1(host: str | None = None) -> dict:
     """Prospective Windows resume preparation; no whole-operation qualification.
 
@@ -916,20 +930,12 @@ def native_resume_preparation_policy_v1(host: str | None = None) -> dict:
     process/descendant applicability must be qualified separately, without
     baseline subtraction. This policy supplies no native boundary or grant.
     """
-    host = ('windows' if os.name == 'nt' else 'other') if host is None else host
-    if host not in {'windows', 'other'}:
-        raise RotationError('unknown native resume preparation platform')
+    host = _preparation_host(host, 'native resume')
     if host == 'other':
         return calibration_contract_v1()
     return {'schema': 'implementaudit.native-resume-preparation-policy.v1',
             'admission_route': 'EXACT_MIGRATED_PREIMAGE_NATIVE_RESUME',
-            'historical_calibration_id': CALIBRATION_ID,
-            'historical_calibration_sha256': CALIBRATION_SHA256,
-            'qualification_host': 'windows',
-            'maximum_runtime_ms': 60000,
-            'windows_full_operation_peak_job_bytes': 201326592,
-            'applies_windows_envelope_to_other_hosts': False,
-            'helper_memory_guard_unchanged_bytes': 67108864,
+            **_preparation_envelope(host),
             'host_qualification': 'SEPARATE_NOT_INFERRED',
             'authority_ceiling': 'NO_NATIVE_BOUNDARY_OR_GRANT_AUTHORITY'}
 
@@ -941,18 +947,10 @@ def c02_preparation_policy_v1(host: str | None = None) -> dict:
     in force. Actual Windows full-operation/descendant qualification is separate
     from this necessary preparation ceiling and from issuer/semantic admission.
     """
-    host = ('windows' if os.name == 'nt' else 'other') if host is None else host
-    if host not in {'windows', 'other'}:
-        raise RotationError('unknown correction preparation platform')
+    host = _preparation_host(host, 'correction')
     return {'schema': 'implementaudit.c02-preparation-policy.v1',
             'admission_route': 'C02_OWNER_GRANTED_FRESH_TRANSITION',
-            'historical_calibration_id': CALIBRATION_ID,
-            'historical_calibration_sha256': CALIBRATION_SHA256,
-            'qualification_host': host,
-            'maximum_runtime_ms': 60000 if host == 'windows' else 5000,
-            'windows_full_operation_peak_job_bytes': 201326592 if host == 'windows' else None,
-            'applies_windows_envelope_to_other_hosts': False,
-            'helper_memory_guard_unchanged_bytes': 67108864,
+            **_preparation_envelope(host),
             'authority_ceiling': 'NO_ISSUER_GRANT_OR_QUALIFICATION_AUTHORITY'}
 
 

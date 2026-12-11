@@ -355,8 +355,8 @@ import types
 
 argument_path = sys.argv[1]
 path = Path(os.path.abspath(argument_path))
-expected_bytes = 415926
-expected_sha256 = "1e1b7823ce439ae8617265e04cd31af72b62d8bad90290f21307e2414898bec7"
+expected_bytes = 414154
+expected_sha256 = "1ac449a9b8a90d16f4ea04775dcfce3ef5579855f0988eb057f1d1184845c6b0"
 nodes = []
 descriptor = None
 def identity(info):
@@ -451,33 +451,30 @@ exec(compile(raw, str(path), "exec", dont_inherit=True, optimize=sys.flags.optim
 }
 
 controller='' supersede='' deferred='' boundary='' event=''
+rotation_operation=''
 case "${1:-}" in
-  --inspect-controller-initialization|--activate-controller)
-    initialization_command="$1"; controller="${2:-}"; shift 2
-    case "$initialization_command" in
-      --inspect-controller-initialization) initialization_operation=initialization-inspect ;;
-      --activate-controller) initialization_operation=initialization-activate ;;
-    esac
-    rotation_io "$initialization_operation" "$controller" "$@"; exit $? ;;
-  --rotate-canonical-state|--recover-canonical-state|--read-current-state|--read-canonical-state|--read-pre-pointer-guards|--resolve-canonical-generation|--resolve-retained-continuity-predecessor|--resolve-resume-generation|--read-resume-state|--prepare-c02-correction|--append-c02-correction|--apply-c02-correction|--prepare-typed-pair|--publish-typed-pair)
-    rotation_operation="$1"; controller="${2:-}"; shift 2
-    case "$rotation_operation" in
-      --rotate-canonical-state) rotation_operation=rotate ;;
-      --recover-canonical-state) rotation_operation=recover ;;
-      --read-current-state) rotation_operation=read ;;
-      --read-canonical-state) rotation_operation=read-role ;;
-      --read-pre-pointer-guards) rotation_operation=pre-pointer-guards ;;
-      --resolve-canonical-generation) rotation_operation=resolve ;;
-      --resolve-retained-continuity-predecessor) rotation_operation=resolve-retained-predecessor ;;
-      --resolve-resume-generation) rotation_operation=resolve-resume ;;
-      --read-resume-state) rotation_operation=read-resume ;;
-      --prepare-c02-correction) rotation_operation=c02-prepare ;;
-      --append-c02-correction) rotation_operation=c02-append ;;
-      --apply-c02-correction) rotation_operation=c02-apply ;;
-      --prepare-typed-pair) rotation_operation=typed-prepare ;;
-      --publish-typed-pair) rotation_operation=typed-publish ;;
-    esac
-    rotation_io "$rotation_operation" "$controller" "$@"; exit $? ;;
+  --inspect-controller-initialization) rotation_operation=initialization-inspect ;;
+  --activate-controller) rotation_operation=initialization-activate ;;
+  --rotate-canonical-state) rotation_operation=rotate ;;
+  --recover-canonical-state) rotation_operation=recover ;;
+  --read-current-state) rotation_operation=read ;;
+  --read-canonical-state) rotation_operation=read-role ;;
+  --read-pre-pointer-guards) rotation_operation=pre-pointer-guards ;;
+  --resolve-canonical-generation) rotation_operation=resolve ;;
+  --resolve-retained-continuity-predecessor) rotation_operation=resolve-retained-predecessor ;;
+  --resolve-resume-generation) rotation_operation=resolve-resume ;;
+  --read-resume-state) rotation_operation=read-resume ;;
+  --prepare-c02-correction) rotation_operation=c02-prepare ;;
+  --append-c02-correction) rotation_operation=c02-append ;;
+  --apply-c02-correction) rotation_operation=c02-apply ;;
+  --prepare-typed-pair) rotation_operation=typed-prepare ;;
+  --publish-typed-pair) rotation_operation=typed-publish ;;
+esac
+if [ -n "$rotation_operation" ]; then
+  controller="${2:-}"; shift 2
+  rotation_io "$rotation_operation" "$controller" "$@"; exit $?
+fi
+case "${1:-}" in
   --current-controller) controller_io current "${2:-}"; exit $? ;;
   --resume-controller)
     controller="${2:-}"; shift 2; boundary='' epoch='' expected_pointer='' expected_invalidation=''

@@ -195,13 +195,23 @@ class Receiver:
         """Before relying on an operation, reserve its dependency even if receiving fails."""
         check_time(self.plan['receive_until_ns'])
         prior = self.plan['previous']
+        terminal = None
         if prior is not None:
             require(claim.read_ref(self.repo, self.ref) == prior, 'stale previous cut')
             old = claim.decode_json(claim.read_blob(self.repo, prior))
             require(self.plan['reconciliation'] == prior, 'previous disposition required')
             interrupted = self.plan.get('interrupted')
             if interrupted is None:
-                require(old['phase'] == 'received', 'previous disposition required')
+                if old['phase'] == 'attempt' and self.plan.get('completed_readback') == prior:
+                    binding = old['fields']['publication']
+                    target = claim.receipt_ref(self.context, binding['target'])
+                    terminal = claim.read_refs(self.repo, (target, self.context['pointer_ref'],
+                                               self.context['marker_ref'], self.context['invalidation_ref']))
+                    require(old.get('operation') != self.key and self.completed(binding, terminal)
+                            and self.plan['receipt'] == target + '@' + terminal[target],
+                            'completed effect not established at the new cut')
+                else:
+                    require(old['phase'] == 'received', 'previous disposition required')
             else:
                 require(old.get('operation') == self.key
                         and old.get('observation') == self.plan['observation_sha256']
@@ -233,6 +243,7 @@ class Receiver:
         conflicts = {ref: oid for ref, oid in cut.items() if oid is not None}
         ruling_pin = self.plan.get('prior_disposition_sha256')
         if conflicts:
+            require(ruling_pin is not None, 'unresolved prior conflict')
             ruling = load_pinned(self.directory / 'prior-disposition.json', ruling_pin)
             basis = claim.read_regular(self.directory / 'prior-disposition-evidence')
 
@@ -250,6 +261,9 @@ class Receiver:
             require(ruling_pin is None, 'inapplicable historical disposition')
         vetoes = [ref for ref in prior_vetoes if ref not in conflicts] + [self.cancel]
         fields = dict(vetoes=vetoes)
+        if terminal:
+            fields['completed_readback'] = prior
+            cut.update(terminal)
         if conflicts:
             fields['prior_disposition'] = ruling
         with claim.rotation_lease(self.context):
@@ -335,6 +349,28 @@ class Receiver:
                          claim.publication_ref(self.context, target): intent_oid})
         return refs
 
+    def completed(self, binding, observed):
+        target = binding['target']
+        receipt = claim.receipt_ref(self.context, target)
+        if not observed.get(receipt):
+            return False
+        if observed[self.context['pointer_ref']] is None:
+            _, intent, _ = claim._typed_read_intent(self.context, claim._load_typed_pair_module(), target)
+            inputs = intent['candidate'] if intent else {}
+            matched = (inputs.get('facts_sha256') == binding['facts_sha256']
+                       and inputs.get('manifest_sha256') == binding['manifest_sha256']
+                       and inputs.get('predicted_receipt_oid') == observed[receipt]
+                       and inputs.get('guard_preview_sha256') == claim._canonical_digest(
+                           claim.resolve_pre_pointer_guards(self.context)))
+        else:
+            epoch, _ = claim.read_epoch(self.context, target)
+            review = epoch.get('progress_review', {})
+            matched = (review.get('manifest_sha256') == binding['manifest_sha256']
+                       and digest(claim.read_blob(self.repo, review['facts_oid'])) == binding['facts_sha256']
+                       and claim.require_current_generation_join_v1(self.context)['receipt_token']
+                       == receipt + '@' + observed[receipt])
+        return matched
+
     def reconcile(self):
         # No release and no retry. Report partial state even without a FINAL.
         head = claim.read_ref(self.repo, self.ref)
@@ -354,26 +390,8 @@ class Receiver:
                   'received': 'RECEIVED', 'attempt': 'EFFECT_UNCERTAIN'}[record['phase']]
         binding = record['fields'].get('publication')
         if record['phase'] == 'attempt' and binding:
-            target = binding['target']
-            receipt = claim.receipt_ref(self.context, target)
-            if observed.get(receipt):
-                if self.plan['pointer'] is None:
-                    _, intent, _ = claim._typed_read_intent(self.context, claim._load_typed_pair_module(), target)
-                    inputs = intent['candidate'] if intent else {}
-                    matched = (inputs.get('facts_sha256') == binding['facts_sha256']
-                               and inputs.get('manifest_sha256') == binding['manifest_sha256']
-                               and inputs.get('predicted_receipt_oid') == observed[receipt]
-                               and inputs.get('guard_preview_sha256') == claim._canonical_digest(
-                                   claim.resolve_pre_pointer_guards(self.context)))
-                else:
-                    epoch, _ = claim.read_epoch(self.context, target)
-                    review = epoch.get('progress_review', {})
-                    matched = (review.get('manifest_sha256') == binding['manifest_sha256']
-                               and digest(claim.read_blob(self.repo, review['facts_oid'])) == binding['facts_sha256']
-                               and claim.require_current_generation_join_v1(self.context)['receipt_token']
-                               == receipt + '@' + observed[receipt])
-                if matched:
-                    status = 'COMPLETED_READBACK_ONLY'
+            if self.completed(binding, observed):
+                status = 'COMPLETED_READBACK_ONLY'
         require(claim.read_refs(self.repo, names) == observed, 'changed during reconciliation')
         return dict(head=head, record=record, observed=observed, effect=status, authority='READ_ONLY')
 
@@ -456,9 +474,7 @@ class Receiver:
         try:
             guarded()
             if kind in PUBLICATIONS:
-                context = dict(self.context, _receiving=guarded, _receiving_deadline=deadline)
-                if self.plan['pointer'] is None:
-                    context['_appointed_typed_slot'] = (ref, oid)
+                context = dict(self.context, _receiving=guarded, _receiving_deadline=deadline, _publication_cut=refs)
                 result = claim.publish_typed_pair_v1(context, facts, detail['manifest_sha256'])
             else:
                 result = dict(action=kind, evidence=approved['fields']['evidence'], decision=decision,

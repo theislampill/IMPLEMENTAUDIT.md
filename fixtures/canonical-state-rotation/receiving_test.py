@@ -180,6 +180,40 @@ class Receiving(unittest.TestCase):
         self.assertIsNone(self.ref("attempt"))
         self.assertIsNone(self.ref("received"))
 
+    def test_historical_disposition_is_separate_and_scoped(self):
+        self.setup_case('health')
+        r = self.receiver
+        decision = r.receive(self.pending)
+        key = permit(r, decision, 'use-health')
+        head = r.dispatch(decision, key)['record']
+        conflict = r.conflict('later conflict on original observation')
+        folder = self.folder / 'independent'
+        folder.mkdir()
+        new = create(folder, r.context, 'health', r.plan['receipt'], op='independent-subsequent')
+        plan = dict(new.plan, previous=head, reconciliation=head)
+        def appoint():
+            raw = c.canonical(plan)
+            (folder / 'appointment.json').write_bytes(raw)
+            return gate.Receiver(folder, gate.digest(raw), plan['receiver'])
+        with self.assertRaises((gate.Hold, OSError)):
+            appoint().enroll()
+        basis = b'Constructed independent observation with a distinct operation identity.'
+        ruling = dict(reason='New observation does not rely on the disputed delivery.',
+                      disposition='NO_RELIANCE_ON_PRIOR_OPERATION', issuer=plan['issuer'],
+                      previous=head, conflicts={r.cancel:conflict}, basis_sha256=gate.digest(basis),
+                      successor_operation=new.key, successor_observation=plan['observation_sha256'])
+        raw = c.canonical(ruling)
+        plan['prior_disposition_sha256'] = gate.digest(raw)
+        (folder / 'prior-disposition.json').write_bytes(raw)
+        (folder / 'prior-disposition-evidence').write_bytes(basis)
+        new = appoint()
+        decision = new.receive(new.enroll())
+        key = permit(new, decision, 'use-health')
+        new.inspect(new.dispatch(decision, key)['record'])
+        self.assertEqual(c.read_ref(r.repo, r.cancel), conflict)
+        with self.assertRaises(gate.Hold):
+            r.inspect(head)
+
     def test_health(self):
         self.check_role("health")
 
@@ -512,6 +546,7 @@ class Publication(unittest.TestCase):
         self.assertIsNotNone(self.ref(self.receipt))
         self.assertEqual(self.r.reconcile()["observed"][self.receipt],self.ref(self.receipt))
         self.assertIsNone(self.ref(self.r.prefix+"received"))
+        self.assertEqual(self.r.reconcile()['effect'], 'COMPLETED_READBACK_ONLY')
         before=c.git(self.ctx["repo"],"show-ref")
         self.assertEqual(c.require_current_generation_join_v1(self.ctx)["pointer"]["exact_next_action"],self.next_action)
         with self.assertRaises(gate.Hold):
@@ -525,7 +560,7 @@ if __name__ == "__main__":
         unittest.main(verbosity=2)
     # Each case owns its original process lifetime and unmodified peak bound.
     # Do not accumulate unrelated fixtures or reset a running operation.
-    tests = [suite.__name__ + "." + method for suite in (Receiving, Publication)
+    tests = [suite.__name__ + "." + method for suite in (PrePointerLeaf, Receiving, Publication)
              for method in unittest.defaultTestLoader.getTestCaseNames(suite)]
     failures = []
     for name in tests:
