@@ -481,14 +481,16 @@ class Publication(unittest.TestCase):
                               dict(phase='ALLOCATED', epoch_oid=allocation, intent_oid=None)))
         raw = c.canonical(plan)
         (folder / 'appointment.json').write_bytes(raw)
+        changes = [dict(issuer='different-issuer')]
         if typed:
-            replacement = dict(plan, invalidation=self.ref(self.ctx['invalidation_ref']))
-            other = c.canonical(replacement)
+            changes.append(dict(invalidation=self.ref(self.ctx['invalidation_ref'])))
+        for substitution in changes:
+            other = c.canonical(dict(plan, **substitution))
             (folder / 'appointment.json').write_bytes(other)
             with self.assertRaisesRegex(gate.Hold, 'unrelated or resolved interruption'):
                 gate.Receiver(folder, gate.digest(other), plan['receiver']).enroll()
             self.assertEqual(self.ref(self.r.ref), attempt)
-            (folder / 'appointment.json').write_bytes(raw)
+        (folder / 'appointment.json').write_bytes(raw)
         r = gate.Receiver(folder, gate.digest(raw), plan['receiver'])
         if preempt:
             result = self.subject.claim('--invalidate-continuity', self.ctx['controller'], '--boundary',

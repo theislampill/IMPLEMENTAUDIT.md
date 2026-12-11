@@ -233,6 +233,7 @@ class Receiver:
                             'previous disposition required')
             else:
                 require(old.get('operation') == self.key
+                        and old.get('issuer') == self.plan['issuer']
                         and old.get('observation') == self.plan['observation_sha256']
                         and old.get('cut') == {name: self.plan[name] for name in
                                                ('subject', 'role', 'epoch', 'receipt', 'marker', 'pointer', 'invalidation', 'operation_sha256')}
