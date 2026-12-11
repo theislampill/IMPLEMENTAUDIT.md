@@ -1942,7 +1942,7 @@ class OrchestratorRefusalControls(unittest.TestCase):
                 selected_owner.arm_next_prepared_rotation_input_v1.assert_not_called()
                 selected_owner.publish_prepared_rotation_input_v1.assert_not_called()
                 producer.loop.call.assert_not_called()
-                # R10: post-D preparation, then preparation; no bind without model-turn authority.
+                # R10 (historical review label): post-D preparation, then preparation; no bind without model-turn authority.
                 self.assertEqual(self.order, ['post_d', 'preparation'])
                 self.assertNotIn('TURN_START', self.journal.effects)
                 self.assertEqual(self.journal.effects['PREPARATION_REGISTER']['state'], 'CONFIRMED')
@@ -2200,7 +2200,7 @@ class RunThroughConsumerControls(unittest.TestCase):
         self.assertEqual(final['unknown'], [])
 
     def test_maintenance_call_order_with_the_no_maintenance_helper(self):
-        # R10 (D7 review 2 finding 9): the source's order is post-D interval preparation, then preparation, then
+        # R10 (historical D7 review 2 finding 9): the source's order is post-D interval preparation, then preparation, then
         # bind only after model-turn authority, then (with a bound gate) verify_interval_v1 before publish.
         self.consumer_mode = 'published'
         final = self._run(self._owners())

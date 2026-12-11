@@ -2,7 +2,7 @@
 name: audit-andon
 description: bounded abnormality-response cognition used by /implementaudit L4 or an explicit cord-pull; returns diagnosis and countermeasure recommendations without control or mutation authority.
 metadata:
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # audit-andon

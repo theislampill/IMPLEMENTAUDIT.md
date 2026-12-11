@@ -13,13 +13,13 @@ schema evidence proved four-component plugin manifest versions are accepted.
 
 ## [Unreleased]
 
-## [v0.4.0.1] - 2026-12-11
+## [v0.4.1.0] - 2026-12-11
 
 ### DG18 and composed source
 
 - Receive the bounded DG18 canonical continuity changes, with the unprovisioned native input configuration and the CLI/headless Windows qualification scope.
 - Retain Commission03 POSIX population and event-wait source selections alongside the DG18 lifecycle source. Preserve the separate current and historical compiler identities.
-- See the [release and operating scope](docs/audits/archive/v0.4.0.1-release-report.md) for evidence boundaries, custody and recovery duties.
+- See the [release and operating scope](docs/audits/archive/v0.4.1.0-release-report.md) for evidence boundaries, custody and recovery duties.
 
 ### Changed
 

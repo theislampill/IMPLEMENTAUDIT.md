@@ -985,8 +985,8 @@ without the corresponding host or public evidence.
 
 ## Version and release notes
 
-Current project milestone: candidate `v0.4.0.1`; plugin/runtime version `0.4.0`.
-The [candidate release report](docs/audits/archive/v0.4.0.1-release-report.md) specifies the supported operating scope.
+Current project milestone: candidate `v0.4.1.0`; plugin/runtime version `0.4.1`.
+The [candidate release report](docs/audits/archive/v0.4.1.0-release-report.md) specifies the supported operating scope.
 
 The canonical title is **State Synthesis Substrate Engineering:
 Evolved-SSDDRFCSS**. The protected compact label is **S³E** wherever used. The
@@ -1306,7 +1306,7 @@ bash scripts/install-plugin-from-release.sh \
   --checksum dist/CHECKSUMS.txt \
   --host codex \
   --host-root "<isolated-host-root>" \
-  --version 0.4.0
+  --version 0.4.1
 ```
 
 Repeat with `--host claude` for the separate staged Claude projection check.
@@ -1337,7 +1337,7 @@ bash scripts/install-codex-from-release.sh \
   --asset dist/IMPLEMENTAUDIT.skill \
   --checksum dist/CHECKSUMS.txt \
   --codex-home "$HOME/.codex" \
-  --version 0.4.0
+  --version 0.4.1
 ```
 
 The published v0.4.0.0 public-tag command below installs the independently

@@ -2,7 +2,7 @@
   "schema_version": 2,
   "package_evidence": {
     "builder_path": "scripts/package-contract.py",
-    "builder_sha256": "d6098191388c83e6168cac8469be4c1bb3b4fbaa59b42a9eaab66a9cf96efdd4",
+    "builder_sha256": "687b6ae588708b90b074abca94c9cd7717e80aff86214261787fe792f1c8f5d4",
     "repo_only_instrumentation": [
       "fixtures/semantic-preservation/cases.json",
       "fixtures/semantic-preservation/evaluate.py",
@@ -15,7 +15,7 @@
       "owner": {
         "path": "skills/implementaudit/SKILL.md",
         "revision": "WORKTREE",
-        "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+        "sha256": "c2a048c74b0b4feb5513a0716f3f5876287ce370e37ec1cb9367176847f022c2",
         "anchor": "IMPLEMENTAUDIT_RUN_COMPLETE"
       },
       "consumer": {
@@ -46,7 +46,7 @@
           "required": true,
           "path": "skills/implementaudit/SKILL.md",
           "revision": "WORKTREE",
-          "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+          "sha256": "c2a048c74b0b4feb5513a0716f3f5876287ce370e37ec1cb9367176847f022c2",
           "route_anchor": "references/lean-operating-discipline.md"
         }
       ]
@@ -70,7 +70,7 @@
           "required": true,
           "path": "skills/implementaudit/SKILL.md",
           "revision": "WORKTREE",
-          "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+          "sha256": "c2a048c74b0b4feb5513a0716f3f5876287ce370e37ec1cb9367176847f022c2",
           "route_anchor": "references/lean-operating-discipline.md"
         }
       ]
@@ -85,7 +85,7 @@
       "after": {
         "path": "skills/implementaudit/SKILL.md",
         "revision": "WORKTREE",
-        "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+        "sha256": "c2a048c74b0b4feb5513a0716f3f5876287ce370e37ec1cb9367176847f022c2",
         "anchor": "Package semantic preservation"
       },
       "consumers": [
@@ -124,7 +124,7 @@
           "required": true,
           "path": "skills/implementaudit/SKILL.md",
           "revision": "WORKTREE",
-          "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+          "sha256": "c2a048c74b0b4feb5513a0716f3f5876287ce370e37ec1cb9367176847f022c2",
           "route_anchor": "references/lean-operating-discipline.md"
         }
       ]
@@ -148,7 +148,7 @@
           "required": true,
           "path": "skills/implementaudit/SKILL.md",
           "revision": "WORKTREE",
-          "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+          "sha256": "c2a048c74b0b4feb5513a0716f3f5876287ce370e37ec1cb9367176847f022c2",
           "route_anchor": "references/lean-operating-discipline.md"
         }
       ]
@@ -172,7 +172,7 @@
           "required": true,
           "path": "skills/implementaudit/SKILL.md",
           "revision": "WORKTREE",
-          "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+          "sha256": "c2a048c74b0b4feb5513a0716f3f5876287ce370e37ec1cb9367176847f022c2",
           "route_anchor": "references/definitely-not-shipped.md"
         }
       ]
@@ -205,7 +205,7 @@
       "before": {
         "path": "skills/implementaudit/SKILL.md",
         "revision": "WORKTREE",
-        "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+        "sha256": "c2a048c74b0b4feb5513a0716f3f5876287ce370e37ec1cb9367176847f022c2",
         "anchor": "references/lean-operating-discipline.md"
       },
       "after": {
@@ -220,12 +220,12 @@
           "required": true,
           "path": "skills/implementaudit/SKILL.md",
           "revision": "WORKTREE",
-          "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+          "sha256": "c2a048c74b0b4feb5513a0716f3f5876287ce370e37ec1cb9367176847f022c2",
           "route_anchor": "references/lean-operating-discipline.md",
           "held_out": {
             "path": "scripts/install-codex-from-release.sh",
             "revision": "WORKTREE",
-            "sha256": "5ccf9c8612f8cc56b80dd7111eef3b8c8d57f41724d717787b6301148c177cbc",
+            "sha256": "4790be9450aea1d19856e49f3e83db8668704e9c6b0feb27863f8a15ab6bb710",
             "anchor": "references/lean-operating-discipline.md"
           }
         }
@@ -235,7 +235,7 @@
       "before": {
         "path": "skills/implementaudit/SKILL.md",
         "revision": "WORKTREE",
-        "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+        "sha256": "c2a048c74b0b4feb5513a0716f3f5876287ce370e37ec1cb9367176847f022c2",
         "anchor": "IMPLEMENTAUDIT_RUN_COMPLETE"
       },
       "after": {
@@ -259,13 +259,13 @@
       "before": {
         "path": "skills/implementaudit/SKILL.md",
         "revision": "WORKTREE",
-        "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+        "sha256": "c2a048c74b0b4feb5513a0716f3f5876287ce370e37ec1cb9367176847f022c2",
         "anchor": "IMPLEMENTAUDIT_RUN_COMPLETE"
       },
       "after": {
         "path": "skills/implementaudit/SKILL.md",
         "revision": "WORKTREE",
-        "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+        "sha256": "c2a048c74b0b4feb5513a0716f3f5876287ce370e37ec1cb9367176847f022c2",
         "anchor": "IMPLEMENTAUDIT_RUN_COMPLETE"
       },
       "consumers": [
@@ -298,7 +298,7 @@
           "required": true,
           "path": "skills/implementaudit/SKILL.md",
           "revision": "WORKTREE",
-          "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+          "sha256": "c2a048c74b0b4feb5513a0716f3f5876287ce370e37ec1cb9367176847f022c2",
           "route_anchor": "references/lean-operating-discipline.md",
           "held_out": {
             "path": "scripts/check-lean-discipline.sh",
@@ -328,7 +328,7 @@
           "required": false,
           "path": "skills/implementaudit/SKILL.md",
           "revision": "WORKTREE",
-          "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+          "sha256": "c2a048c74b0b4feb5513a0716f3f5876287ce370e37ec1cb9367176847f022c2",
           "route_anchor": "references/lean-operating-discipline.md"
         }
       ]

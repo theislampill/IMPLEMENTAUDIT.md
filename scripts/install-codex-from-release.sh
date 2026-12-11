@@ -9,9 +9,9 @@ fail() {
 usage() {
   cat <<'EOF'
 Usage:
-  scripts/install-codex-from-release.sh --asset PATH [--checksum PATH] [--codex-home PATH] [--version 0.4.0] [--allow-downgrade]
-  scripts/install-codex-from-release.sh --url URL [--checksum-url URL] [--codex-home PATH] [--version 0.4.0] [--allow-downgrade]
-  scripts/install-codex-from-release.sh --tag vX.Y.Z.W [--repo OWNER/REPO] [--codex-home PATH] [--version 0.4.0] [--allow-downgrade]
+  scripts/install-codex-from-release.sh --asset PATH [--checksum PATH] [--codex-home PATH] [--version 0.4.1] [--allow-downgrade]
+  scripts/install-codex-from-release.sh --url URL [--checksum-url URL] [--codex-home PATH] [--version 0.4.1] [--allow-downgrade]
+  scripts/install-codex-from-release.sh --tag vX.Y.Z.W [--repo OWNER/REPO] [--codex-home PATH] [--version 0.4.1] [--allow-downgrade]
 
 Installs IMPLEMENTAUDIT.skill into a Codex-style skill directory:
   $CODEX_HOME/skills/implementaudit
@@ -46,7 +46,7 @@ tag=""
 repo="theislampill/IMPLEMENTAUDIT.md"
 codex_home=""
 codex_home_supplied="0"
-expected_version="0.4.0"
+expected_version="0.4.1"
 allow_downgrade="0"
 
 while [ "$#" -gt 0 ]; do

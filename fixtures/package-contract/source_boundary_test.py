@@ -172,7 +172,7 @@ class SourceBoundaryCases(unittest.TestCase):
             path = self.repo / "skills" / name / "SKILL.md"
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(
-                f'---\nname: {name}\nmetadata:\n  version: "0.4.0"\n---\n\n'
+                f'---\nname: {name}\nmetadata:\n  version: "0.4.1"\n---\n\n'
                 f'# {name}\nDisposable source-bound ZIP transport fixture.\n', encoding="utf-8",
             )
         for relative in self.contract["shared_resource_roots"]:

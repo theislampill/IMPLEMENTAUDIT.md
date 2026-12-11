@@ -133,8 +133,8 @@ if source_package.get("internal_skills") != expected_internal_skills:
 expected_identity = {
     "logical_package": "IMPLEMENTAUDIT_PLUGIN",
     "package_name": "implementaudit",
-    "runtime_version": "0.4.0",
-    "release_family": "v0.4.0.0",
+    "runtime_version": "0.4.1",
+    "release_family": "v0.4.1.0",
     "public_governor": "implementaudit",
     "required_skills": expected_required_skills,
     "internal_skills": expected_internal_skills,
@@ -143,7 +143,7 @@ observed_identity = {
     key: source_package.get(key) for key in expected_identity
 }
 if observed_identity != expected_identity:
-    raise SystemExit("source package identity is not the admitted v0.4.0 identity")
+    raise SystemExit("source package identity is not the admitted v0.4.1 identity")
 
 expected_timestamp = (1980, 1, 1, 0, 0, 0)
 inventory_name = "IMPLEMENTAUDIT_INVENTORY.json"
@@ -154,10 +154,10 @@ def validate_archive(raw_path, role):
     path = Path(raw_path)
     budget = source_package["budgets"][role]
     cap, reserve = budget["cap_bytes"], budget["reserve_bytes"]
-    if source_package["budget_revision"]["revision"] != 6:
-        raise SystemExit(f"{role} budget is not the prospective PR255 composite revision 6")
-    if (cap, reserve) != (655360, 2000):
-        raise SystemExit(f"{role} cap and reserve differ from the approved PR255 composite budget")
+    if source_package["budget_revision"]["revision"] != 7:
+        raise SystemExit(f"{role} budget is not the prospective DG18 revision 7")
+    if (cap, reserve, budget["owner"]) != (720896, 2000, "DG18"):
+        raise SystemExit(f"{role} cap and reserve differ from the approved DG18 revision 7 budget")
     if path.stat().st_size > cap - reserve:
         raise SystemExit(f"{role} exceeds its approved cap or consumes its required reserve")
 

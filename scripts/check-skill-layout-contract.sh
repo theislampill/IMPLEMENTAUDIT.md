@@ -98,8 +98,8 @@ for skill_file in skill_files:
     frontmatter = text.split("---\n", 2)[1]
     if not re.search(rf"(?m)^name:\s*{re.escape(name)}\s*$", frontmatter):
         raise SystemExit(f"{skill_file} frontmatter name must be {name}")
-    if not re.search(r'(?m)^\s*version:\s*["\']?0\.4\.0["\']?\s*$', frontmatter):
-        raise SystemExit(f"{skill_file} metadata.version must be 0.4.0")
+    if not re.search(r'(?m)^\s*version:\s*["\']?0\.4\.1["\']?\s*$', frontmatter):
+        raise SystemExit(f"{skill_file} metadata.version must be 0.4.1")
 
 for child in ("audit-state", "audit-assess", "audit-implement", "audit-andon"):
     child_root = root / "skills" / child

@@ -451,7 +451,7 @@ capability refuse. The Windows parent-handle implementation requires its own
 native qualification. These checks prevent path redirection; they do not
 authenticate against an equally privileged process that can modify held objects.
 
-The canonical package remains version 0.4.0 / family v0.4.0.0, one governor and
+The canonical package remains version 0.4.1 / family v0.4.1.0, one governor and
 four children. Owner-approved prospective budget revision 3 permits 458,752
 compressed bytes per projection with a 2,000-byte reserve: at most 456,752 bytes
 per artifact. Revisions 1 and 2 retain their 327,680 and 393,216-byte caps and

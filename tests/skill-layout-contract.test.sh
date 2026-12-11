@@ -29,7 +29,7 @@ make_minimal_repo() {
 name: implementaudit
 description: Fixture governor.
 metadata:
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # /implementaudit
@@ -44,7 +44,7 @@ EOF
 name: audit-state
 description: Internal bounded state-recovery cognition routed by /implementaudit.
 metadata:
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 EOF
   cat >"$dir/skills/audit-assess/SKILL.md" <<'EOF'
@@ -52,7 +52,7 @@ EOF
 name: audit-assess
 description: Internal bounded independent assessment routed by /implementaudit.
 metadata:
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 EOF
   cat >"$dir/skills/audit-implement/SKILL.md" <<'EOF'
@@ -60,7 +60,7 @@ EOF
 name: audit-implement
 description: Internal maintainer qualification cognition routed by /implementaudit.
 metadata:
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 EOF
   cat >"$dir/skills/audit-andon/SKILL.md" <<'EOF'
@@ -68,7 +68,7 @@ EOF
 name: audit-andon
 description: Bounded Andon-response cognition.
 metadata:
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 EOF
   cat >"$dir/.claude-plugin/plugin.json" <<'EOF'
