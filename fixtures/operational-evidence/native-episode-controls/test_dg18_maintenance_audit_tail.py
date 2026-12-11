@@ -106,6 +106,21 @@ class MaintenanceAuditTail(unittest.TestCase):
                 return {'status':'DG18_MAINTENANCE_DISCHARGED','authority_ceiling':'NONE'}
             self.patch(self.P, '_dg18_publish_discharge_v1',side_effect=terminal)
         self.patch(self.P, '_dg18_selected_claim_v1', return_value=(self.claim, self.expected))
+        # The composed D audit acquires its selected CLAIM through one fresh
+        # runtime before the validator above. Like the other canonical seams of
+        # this bank, that acquisition is an explicit nomination; the actual
+        # acquisition/refusal predicates are test_dg18_d_runtime_scope's.
+        claim_raw = b'CONSTRUCTED NOMINATED CLAIM SOURCE\n'
+        self.cap.selected['producer_dependencies'] = {'claim-run-rotation.py': {
+            'path':str(self.cap.repo/'claim-run-rotation.py'), 'bytes':len(claim_raw),
+            'sha256':hashlib.sha256(claim_raw).hexdigest()}}
+        nominated_runtime = self.cap.provider._np_runtime
+        def runtime(*values):
+            values = list(nominated_runtime(*values))
+            values[0] = copy.deepcopy(self.cap.selected)
+            values[3] = types.SimpleNamespace(load_live_claim_v1=lambda pin, read:self.claim)
+            return tuple(values)
+        self.cap.provider._np_runtime = runtime
         self.patch(self.P, '_dg18_claim_effect_owner_v1', side_effect=lambda *a, **k:contextlib.nullcontext(self.canonical_owner))
         self.patch(self.P, '_dg18_require_denial_v1', return_value='constructed-existing-canonical-latch')
         self.route = types.SimpleNamespace(current_controller=self.cap.read_current,

@@ -244,6 +244,14 @@ class FixtureProjection:
         # This existing fixture deliberately nominates its fake archive owner.
         return self.archive_retention_guards(repo, controller, archive_ref, expected_sha256)
 
+    def check_recovery_output(self, repo, run_root, prepared, transition):
+        # Fixture boundary of the owner's recovery precheck: only a recovery
+        # transition over an intact fixture archive may spend a recovery epoch.
+        if transition["transition_kind"] != "recovery":
+            raise RuntimeError("expected a recovery transition")
+        self.verify_canonical_archive(repo, transition["controller"], prepared["archive_ref"],
+                                      prepared["archive_manifest_sha256"])
+
     def finalize_canonical_projection(self, repo, run_root, prepared, transition):
         archive = self.verify_canonical_archive(repo, transition["controller"], prepared["archive_ref"], prepared["archive_manifest_sha256"])
         state = bytes.fromhex(archive["state"])
@@ -583,9 +591,9 @@ class TransactionControls(unittest.TestCase):
         saved = path.read_bytes()
         times = path.stat()
         attempted, denied = False, False
-        def write_restore(*args):
+        def write_restore(*args, **kwargs):
             nonlocal attempted, denied
-            prepared = original(*args)
+            prepared = original(*args, **kwargs)
             attempted = True
             try:
                 path.write_bytes(saved + b"transient mutation\n")
@@ -1657,5 +1665,18 @@ if __name__ == "__main__":
         crash_driver(sys.argv[2:])
     elif sys.argv[1:2] == ["--native-crash-driver"]:
         native_crash_driver(sys.argv[2:])
+    elif sys.argv[1:] == ["--each-test-in-fresh-process"]:
+        # The 64 MiB bound is per claim process. One interpreter per test keeps that
+        # process lifetime; a shared interpreter would accumulate unrelated claims.
+        names = sorted(case.id().split(".", 1)[1] for group in
+                       unittest.defaultTestLoader.loadTestsFromModule(sys.modules[__name__])
+                       for case in group)
+        if not names:
+            raise SystemExit("claim_transaction_test: no tests enumerated")
+        failed = [name for name in names if subprocess.run(
+            [sys.executable, "-B", str(Path(__file__).resolve()), name]).returncode != 0]
+        print(f"claim_transaction_test: fresh-process tests {len(names) - len(failed)}/{len(names)} passed")
+        if failed:
+            raise SystemExit("claim_transaction_test: failed: " + ", ".join(failed))
     else:
         unittest.main(verbosity=2)

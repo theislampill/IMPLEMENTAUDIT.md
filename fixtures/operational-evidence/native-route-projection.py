@@ -138,7 +138,13 @@ class NativeRouteProjectionTests(unittest.TestCase):
                     declared.add(path)
             if group == "native-runtime" and "prospective_or_unselected_caller" in manifest:
                 row = manifest["prospective_or_unselected_caller"]
-                self.assertEqual(set(row), {"path", "bytes", "sha256", "state"})
+                # DG18 records reviewed preimage identities beside the current unselected caller.
+                preimages = {key for key in row if key.startswith("dg18_") and key.endswith("_preimage")}
+                self.assertEqual(set(row) - preimages, {"path", "bytes", "sha256", "state"})
+                for key in preimages:
+                    self.assertEqual(set(row[key]), {"bytes", "sha256"})
+                    self.assertIsInstance(row[key]["bytes"], int)
+                    self.assertRegex(row[key]["sha256"], r"\A[0-9a-f]{64}\Z")
                 self.assertEqual(row["state"], "UNSELECTED_SOURCE_ONLY")
                 path = ROOT / row["path"]
                 self.assertEqual(path, alias_root / "owned_stdio_or_start.py")
@@ -217,6 +223,10 @@ class NativeRouteProjectionTests(unittest.TestCase):
         parent_routes = [['9afbc7e3a54059f9a7065c24b37a84d91bdc4dfd96a7ef0f508b5b1eb8e9c9e4', 409651],
                          ['d39bb7bea69517a958c4749402a34aa83b687ac6005630d6badb0ea3569a1e5a', 408518]]
         current_route = ['42a489109e8ebec2657cd7796f5f3d113fabc8b7072a365b9827e7ab07ae9b3f', 410312]
+        # The DG21 composition (main + DG18) selects new currents; DG18's currents become history.
+        dg18_current_static, dg18_current_route = current_static, current_route
+        current_static = ['de6148fcf88276b5f0258ed54663f49d6b20018a3bdef1d53b7d606039cf1150', 471819]
+        current_route = ['a1040b08c6fdd84a2a4c020a06ebad08cbcdfd55122979a88ad5430387e0cd6c', 414319]
         for path, expected in [(ROOT / 'scripts/operational-evidence.py', current_static),
                                (PEERS / 'route-transaction.py', current_route)]:
             raw = path.read_bytes()
@@ -230,11 +240,21 @@ class NativeRouteProjectionTests(unittest.TestCase):
                 self.assertEqual(oe._native_file(path, '$fixture.compiler_bound'), raw)
                 owner = oe._native_module_from_bytes(raw, path, 'bounded_profile_' + subject, '$fixture.compiler')
                 for name, expected in history['ordered_profiles'][subject].items():
+                    actual = [list(item) for item in getattr(owner, name).items()]
                     if name == '_NATIVE_STATIC_OWNER_PROFILES_V1':
-                        expected = [current_static, *parent_statics, previous_static, *expected]
+                        retained = [dg18_current_static, *parent_statics, previous_static, *expected]
+                        current = current_static
                     elif name == '_NATIVE_ROUTE_PRODUCER_PROFILES_V1':
-                        expected = [*expected, previous_route, *parent_routes, current_route]
-                    self.assertEqual([list(item) for item in getattr(owner, name).items()], expected)
+                        retained = [*expected, previous_route, *parent_routes, dg18_current_route]
+                        current = current_route
+                    else:
+                        self.assertEqual(actual, expected)
+                        continue
+                    # Composed current is admitted, and no reviewed historical row is lost or duplicated.
+                    self.assertIn(current, actual)
+                    self.assertEqual(len(actual), len({tuple(row) for row in actual}))
+                    for row in retained:
+                        self.assertIn(row, actual)
 
     def material(self, satisfied=False, record_overrides=None):
         rec = record(LANE / ".IMPLEMENTAUDIT/runs/native-route-projection")

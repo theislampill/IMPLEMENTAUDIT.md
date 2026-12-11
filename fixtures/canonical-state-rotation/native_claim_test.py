@@ -62,7 +62,12 @@ class NativeClaimOperationCustody(unittest.TestCase):
             tokenizer_encoding='never-opened-tokenizer', native_input=True)
 
     def test_direct_rotation_owns_git_scope_before_native_predecessor_read(self):
-        observed = []
+        observed, fenced = [], []
+        def superseding(context):
+            # The receiving fence precedes the predecessor read in the same owned scope.
+            self.assertIs(context, self.context)
+            self.assertEqual(observed, [])
+            fenced.append(self.owner._CUSTODY._GIT_SCOPE.get())
         def predecessor(context):
             self.assertIs(context, self.context)
             scope = self.owner._CUSTODY._GIT_SCOPE.get()
@@ -72,11 +77,14 @@ class NativeClaimOperationCustody(unittest.TestCase):
             observed.append(scope)
             raise self.PredecessorReached('stop before predecessor or native authority')
         with mock.patch.object(self.owner, 'rotation_lease', return_value=contextlib.nullcontext()), \
+             mock.patch.object(self.owner, '_superseding_action', side_effect=superseding), \
              mock.patch.object(self.owner, 'resolve_predecessor', side_effect=predecessor), \
              mock.patch.object(self.owner, 'git_process', side_effect=AssertionError('no Git launch')):
             with self.assertRaisesRegex(self.PredecessorReached, 'stop before predecessor'):
                 self.invoke_before_effects()
         self.assertEqual(len(observed), 1)
+        self.assertEqual(len(fenced), 1)
+        self.assertIs(fenced[0], observed[0])
         self.assertIsNone(self.owner._CUSTODY._GIT_SCOPE.get())
 
     def test_foreign_outer_git_scope_refuses_before_rotation_lease_or_predecessor(self):

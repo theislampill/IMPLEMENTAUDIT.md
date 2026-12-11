@@ -23,6 +23,10 @@ _dg21_fixture = run_path(str(Path(__file__).with_name('dg21_source_fixture.py'))
 
 CHECKOUT=Path(__file__).resolve().parents[1]
 ROOT=CHECKOUT
+def retained_source(name):
+ # Every profile received here predates runtime 0.4.1: select the exact retained bytes.
+ path=ROOT/'test-support/v041-predecessor'/name
+ return path if path.is_file() else ROOT/name
 if '--source-root' in sys.argv:
  i=sys.argv.index('--source-root');ROOT=Path(sys.argv[i+1]).resolve();del sys.argv[i:i+2]
 BASELINE=None
@@ -167,7 +171,7 @@ class SourceReceiving(unittest.TestCase):
     raw,mode=archived[name]
    else:
     try:
-     raw=(ROOT/name).read_bytes();mode=(ROOT/name).stat().st_mode&0o777
+     raw=retained_source(name).read_bytes();mode=retained_source(name).stat().st_mode&0o777
     except FileNotFoundError:
      raw,mode=read_omitted_history(ROOT,name)
    p.write_bytes(raw);p.chmod(mode)
@@ -241,7 +245,7 @@ class SourceReceiving(unittest.TestCase):
   members={LOADER,setup,L.R5_HOSTED_ACL_NAMESPACE_EXECUTOR_MEMBER,*pins,*prior,*selection['programs'],*selection['payload_sources']}
   for name in sorted(members):
    target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
-   shutil.copyfile(ROOT/name,target);target.chmod((ROOT/name).stat().st_mode&0o777)
+   shutil.copyfile(retained_source(name),target);target.chmod(retained_source(name).stat().st_mode&0o777)
   # This remains the frozen SSS subject, not current BWP under an old name.
   for name,raw in V36_SOURCE_BYTES.items():(root/name).write_bytes(raw)
   L=load(root/LOADER,'sss_package_source_loader')
@@ -279,7 +283,7 @@ class SourceReceiving(unittest.TestCase):
   members={LOADER,setup,L.R5_HOSTED_ACL_NAMESPACE_EXECUTOR_MEMBER,*pins,*selection['programs'],*selection['payload_sources']}
   for name in sorted(members):
    target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
-   shutil.copyfile(ROOT/name,target);target.chmod((ROOT/name).stat().st_mode&0o777)
+   shutil.copyfile(retained_source(name),target);target.chmod(retained_source(name).stat().st_mode&0o777)
   # These are genuine V29/V30/V31 populations, including their original compiler.
   retained=(ROOT/'fixtures/work-graph-c5-inputs/r5-current-f-compiler-v29-v31.py.txt').read_bytes()
   self.assertEqual((len(retained),sha(retained)),
@@ -333,7 +337,7 @@ class SourceReceiving(unittest.TestCase):
            *selection['programs'],*selection['payload_sources']}
   for name in sorted(members):
    target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
-   shutil.copyfile(ROOT/name,target);target.chmod((ROOT/name).stat().st_mode&0o777)
+   shutil.copyfile(retained_source(name),target);target.chmod(retained_source(name).stat().st_mode&0o777)
   # This test subject remains V37 after the current source acquires a successor.
   for name,raw in V37_SOURCE_BYTES.items():(root/name).write_bytes(raw)
   L=load(root/LOADER,'bwp_current_source_loader')
@@ -431,7 +435,7 @@ class SourceReceiving(unittest.TestCase):
            *selection['programs'],*selection['payload_sources']}
   for name in sorted(members):
    target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
-   shutil.copyfile(ROOT/name,target);target.chmod((ROOT/name).stat().st_mode&0o777)
+   shutil.copyfile(retained_source(name),target);target.chmod(retained_source(name).stat().st_mode&0o777)
   # Preserve the exact V38 test subject after the current source acquires V39.
   for logical,member in ((LOADER,'r5-load-work-graph-c5-executor-trifecta-v38.py.txt'),
                          (COMPILER,'r5-bwp-compiler-v37-v38.py.txt'),
@@ -450,7 +454,7 @@ class SourceReceiving(unittest.TestCase):
            *selection['programs'],*selection['payload_sources']}
   for name in sorted(members):
    target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
-   shutil.copyfile(ROOT/name,target);target.chmod((ROOT/name).stat().st_mode&0o777)
+   shutil.copyfile(retained_source(name),target);target.chmod(retained_source(name).stat().st_mode&0o777)
   # V41 is a frozen merge-parent subject; the merged receiver keeps its held pair.
   for name in sorted(members-{setup}):(root/name).write_bytes(V41_SUBJECT_BYTES(name))
   # The complete historical subject also retains the current-main V41 wrapper/owner tuple.
@@ -670,7 +674,7 @@ class SourceReceiving(unittest.TestCase):
            *selection['programs'],*selection['payload_sources']}
   for name in sorted(members):
    target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
-   shutil.copyfile(ROOT/name,target);target.chmod((ROOT/name).stat().st_mode&0o777)
+   shutil.copyfile(retained_source(name),target);target.chmod(retained_source(name).stat().st_mode&0o777)
   # V42 remains its exact frozen loader/compiler/release-wrapper context.
   (root/BUILDER).write_bytes(SUBJECT_BYTES("40935d69320e16aa7ec1e487df41bc7e3fdad272",BUILDER))
   for name,raw in V42_SOURCE_BYTES.items():(root/name).write_bytes(raw)
@@ -1348,28 +1352,28 @@ class DG18CurrentCompilerReceiving(unittest.TestCase):
   for revision in self.OLD_REVISIONS:
    members.update(declared._selection(declared.R5_HOSTED_PROFILE,getattr(declared,revision))[0])
   for name in (self.RETAINED,self.HISTORY):
-   if (ROOT/name).is_file():members.add(name)
+   if retained_source(name).is_file():members.add(name)
   for name in sorted(members):
    target=self.source/name;target.parent.mkdir(parents=True,exist_ok=True)
-   shutil.copyfile(ROOT/name,target);target.chmod((ROOT/name).stat().st_mode&0o777)
+   shutil.copyfile(retained_source(name),target);target.chmod(retained_source(name).stat().st_mode&0o777)
   if type(self) is DG18CurrentCompilerReceiving:
    for logical,member in ((COMPILER,'r5-dg18-compiler-v32.py.txt'),(LOADER,'r5-load-work-graph-c5-executor-v32.py.txt')):
     (self.source/logical).write_bytes((ROOT/'fixtures/work-graph-c5-inputs'/member).read_bytes())
   else:
    for member in (declared.R5_DG18_PRINCIPAL_BASE_SELECTION,declared.R5_DG18_PRINCIPAL_EXECUTION_SELECTION,'fixtures/work-graph-c5-inputs/r5-dg18-compiler-v32.py.txt'):
-    shutil.copyfile(ROOT/member,self.source/member)
+    shutil.copyfile(retained_source(member),self.source/member)
   if type(self) is DG18PrincipalReceiving:
    for logical,member in ((COMPILER,'r5-dg18-compiler-v33.py.txt'),(LOADER,'r5-load-work-graph-c5-executor-v33.py.txt')):
     (self.source/logical).write_bytes((ROOT/'fixtures/work-graph-c5-inputs'/member).read_bytes())
   if type(self) in (DG18NamedReceiving,DG18CompilerBoundReceiving):
    for member in (declared.R5_DG18_NAMED_BASE_SELECTION,declared.R5_DG18_NAMED_EXECUTION_SELECTION,'fixtures/work-graph-c5-inputs/r5-dg18-compiler-v33.py.txt'):
-    shutil.copyfile(ROOT/member,self.source/member)
+    shutil.copyfile(retained_source(member),self.source/member)
   if type(self) is DG18NamedReceiving:
    for logical,member in ((COMPILER,'r5-dg18-compiler-v34.py.txt'),(LOADER,'r5-load-work-graph-c5-executor-v34.py.txt')):
     (self.source/logical).write_bytes((ROOT/'fixtures/work-graph-c5-inputs'/member).read_bytes())
   if type(self) is DG18CompilerBoundReceiving:
    for member in (self.V34_COMPILER_MEMBER,self.V34_LOADER_MEMBER):
-    shutil.copyfile(ROOT/member,self.source/member)
+    shutil.copyfile(retained_source(member),self.source/member)
    (self.source/LOADER).write_bytes((ROOT/'fixtures/work-graph-c5-inputs/r5-load-work-graph-c5-executor-v35.py.txt').read_bytes())
    (self.source/COMPILER).write_bytes((ROOT/'fixtures/work-graph-c5-inputs/r5-dg18-compiler-v35.py.txt').read_bytes())
   if type(self) is DG18OpenVerifiedReceiving:
@@ -1654,7 +1658,7 @@ class DG18OpenVerifiedReceiving(DG18CurrentCompilerReceiving):
                  'fixtures/work-graph-c5-inputs/r5-dg18-compiler-v34.py.txt',
                  'fixtures/work-graph-c5-inputs/r5-dg18-compiler-v35.py.txt',
                  self.BASE_MEMBER,self.EXECUTION_MEMBER):
-   shutil.copyfile(ROOT/member,self.source/member)
+   shutil.copyfile(retained_source(member),self.source/member)
 
  def prior(self):
   raw=(ROOT/self.V35_LOADER_MEMBER).read_bytes()
@@ -1665,7 +1669,7 @@ class DG18OpenVerifiedReceiving(DG18CurrentCompilerReceiving):
 
  def actual_state(self,actual):
   names=set(actual.B.SPEC['programs'])|set(actual.B.SPEC['payload_sources'])
-  return {'files':{name:{'sha256':sha((self.source/name if (self.source/name).is_file() else ROOT/name).read_bytes())} for name in names}}
+  return {'files':{name:{'sha256':sha((self.source/name if (self.source/name).is_file() else retained_source(name)).read_bytes())} for name in names}}
 
  def test_actual_current_builder_is_admitted_without_dispatch(self):
   actual=self.S.hosted_current_owner(self.source)
@@ -1793,7 +1797,7 @@ class DG18FinalComposedReceiving(unittest.TestCase):
   members.update('fixtures/work-graph-c5-inputs/'+name for name in ('r5-dg18-compiler-v39.py.txt','r5-load-work-graph-c5-executor-dg18-v39.py.txt'))
   for name in sorted(members):
    target=self.root/name;target.parent.mkdir(parents=True,exist_ok=True)
-   shutil.copyfile(ROOT/name,target);target.chmod((ROOT/name).stat().st_mode&0o777)
+   shutil.copyfile(retained_source(name),target);target.chmod(retained_source(name).stat().st_mode&0o777)
   if self.REVISION == 'R5_HOSTED_UBUNTU24_DG18_FINAL_COMPOSED_SOURCE_20261206_V39':
    for logical,member in ((COMPILER,'r5-dg18-compiler-v39.py.txt'),(LOADER,'r5-load-work-graph-c5-executor-dg18-v39.py.txt')):
     (self.root/logical).write_bytes((self.root/'fixtures/work-graph-c5-inputs'/member).read_bytes())
@@ -2120,7 +2124,7 @@ class NativeCompatibilityCurrentReceiving(unittest.TestCase):
          declared.R5_HOSTED_ACL_NAMESPACE_EXECUTOR_MEMBER,
          declared.R5_DG18_NATIVE_COMPATIBILITY_PRIOR_COMPILER_PHYSICAL_HISTORY[COMPILER][0]}
   for name in sorted(names):
-   source=ROOT/name;target=self.root/name;target.parent.mkdir(parents=True,exist_ok=True)
+   source=retained_source(name);target=self.root/name;target.parent.mkdir(parents=True,exist_ok=True)
    target.write_bytes(source.read_bytes());target.chmod(source.stat().st_mode & 0o777)
   self.L=load(self.root/LOADER,'compatibility_current_source_owner')
   self.S=load(self.root/'scripts/qualify-work-graph-c5-setup.py','compatibility_current_held_owner')
@@ -2220,7 +2224,7 @@ class ManagedNamedCurrentReceiving(unittest.TestCase):
          declared.R5_DG18_MANAGED_NAMED_PRIOR_COMPILER_PHYSICAL_HISTORY[COMPILER][0],
          declared.R5_DG18_NATIVE_COMPATIBILITY_PRIOR_COMPILER_PHYSICAL_HISTORY[COMPILER][0]}
   for name in sorted(names):
-   source=ROOT/name;target=self.root/name;target.parent.mkdir(parents=True,exist_ok=True)
+   source=retained_source(name);target=self.root/name;target.parent.mkdir(parents=True,exist_ok=True)
    target.write_bytes(source.read_bytes());target.chmod(source.stat().st_mode & 0o777)
   self.L=load(self.root/LOADER,'managed_named_current_source_owner')
   self.S=load(self.root/'scripts/qualify-work-graph-c5-setup.py','managed_named_current_held_owner')
@@ -2250,7 +2254,7 @@ class ManagedNamedCurrentReceiving(unittest.TestCase):
   base=json.loads((self.root/current[1]).read_bytes())
   self.assertEqual(base['expected_archive_members'],{'canonical_plugin':76,'standalone_compatibility':73})
   for name,pin in base['programs'].items():
-   self.assertEqual(sha((ROOT/name).read_bytes()),pin,name)
+   self.assertEqual(sha(retained_source(name).read_bytes()),pin,name)
   self.assertIn('skills/implementaudit/scripts/canonical_typed_pair.py',base['payload_sources'])
   for profile in ('foreign',True,L.CURRENT_PROFILE):
    with self.subTest(profile=profile),self.assertRaisesRegex(ValueError,'fixed R5 hosted source profile'):
@@ -2332,7 +2336,7 @@ class Realhost0175CurrentReceiving(unittest.TestCase):
          declared.R5_DG18_MANAGED_NAMED_PRIOR_COMPILER_PHYSICAL_HISTORY[COMPILER][0],
          declared.R5_DG18_NATIVE_COMPATIBILITY_PRIOR_COMPILER_PHYSICAL_HISTORY[COMPILER][0]}
   for name in sorted(names):
-   source=ROOT/name;target=self.root/name;target.parent.mkdir(parents=True,exist_ok=True)
+   source=retained_source(name);target=self.root/name;target.parent.mkdir(parents=True,exist_ok=True)
    target.write_bytes(source.read_bytes());target.chmod(source.stat().st_mode & 0o777)
   self.L=load(self.root/LOADER,'realhost_0175_current_source_owner')
   self.S=load(self.root/'scripts/qualify-work-graph-c5-setup.py','realhost_0175_current_held_owner')
@@ -2369,7 +2373,7 @@ class Realhost0175CurrentReceiving(unittest.TestCase):
   self.assertEqual({name for name in base['programs'] if base['programs'][name]!=old_base['programs'][name]},
                    {'scripts/package-contract.py'})
   for name,pin in base['programs'].items():
-   self.assertEqual(sha((ROOT/name).read_bytes()),pin,name)
+   self.assertEqual(sha(retained_source(name).read_bytes()),pin,name)
   retained_base=dict(base);retained_base['programs']=old_base['programs'];retained_base['authoring_observation']=old_base['authoring_observation']
   self.assertEqual(retained_base,old_base)
   execution=json.loads((self.root/current[3]).read_bytes())

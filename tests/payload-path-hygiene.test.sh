@@ -25,6 +25,8 @@ git -C "$copy" init -q
 git -C "$copy" config user.name "IMPLEMENTAUDIT fixture"
 git -C "$copy" config user.email "implementaudit-fixture@example.invalid"
 git -C "$copy" config core.autocrlf false
+# Keep fixture cleanup deterministic: no background auto-gc writes into .git.
+git -C "$copy" config gc.auto 0
 git -C "$copy" add --all
 git -C "$copy" commit -q -m "fixture baseline"
 

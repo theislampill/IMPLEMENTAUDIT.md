@@ -2,7 +2,7 @@
 name: audit-state
 description: Internal post-boundary state-recovery cognition routed by the /implementaudit governor after mechanical currentness verification or independently proved completed compaction/resume with unresolved currentness; returns a bounded rehydration record without state or lifecycle authority.
 metadata:
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # audit-state

@@ -356,6 +356,10 @@ class WindowsRuntimeGitLayoutControls(unittest.TestCase):
             for module in self.owners.values():
                 stack.enter_context(mock.patch.object(module, 'Path', WindowsPath))
                 stack.enter_context(mock.patch.object(module, 'os', modeled_os))
+            # Owners delegate Git selection to their loaded custody module; model it too.
+            for custody in {id(m._CUSTODY): m._CUSTODY for m in self.owners.values()
+                            if getattr(m, '_CUSTODY', None) is not None}.values():
+                stack.enter_context(mock.patch.object(custody, 'os', modeled_os))
             stack.enter_context(mock.patch.object(self.owners['claim-run-rotation'], 'sys',
                                                  types.SimpleNamespace(executable=r'C:\Python312\python.exe')))
             yield root

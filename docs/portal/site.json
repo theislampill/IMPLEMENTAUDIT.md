@@ -1,11 +1,11 @@
 {
   "release": {
-    "milestone": "v0.4.0.1",
-    "manifest_version": "0.4.0",
+    "milestone": "v0.4.1.0",
+    "manifest_version": "0.4.1",
     "publication_state": "candidate",
-    "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/releases/tag/v0.4.0.1",
-    "audit_ledger_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/main/docs/audits/archive/v0.4.0.1-release-report.md",
-    "status": "Candidate for runtime 0.4.0. Consult the release report for selected source, qualification scope and the separate publication readback.",
+    "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/releases/tag/v0.4.1.0",
+    "audit_ledger_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/main/docs/audits/archive/v0.4.1.0-release-report.md",
+    "status": "Candidate for runtime 0.4.1. Consult the release report for selected source, qualification scope and the separate publication readback.",
     "checksum_boundary": "the published plugin and standalone compatibility asset bytes and SHA-256 values are bound by CHECKSUMS.txt and independent public-download readback. A digest is artefact-integrity evidence, not a signature, attestation, SBOM or proof of provenance"
   },
   "semantic_sources": [

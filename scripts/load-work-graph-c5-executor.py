@@ -878,13 +878,22 @@ R5_COMMISSION03_EVENT_WAIT_PINS = types.MappingProxyType({
 R5_PRE_EVENT_WAIT_COMPILER_PHYSICAL_HISTORY = types.MappingProxyType({'skills/implementaudit/scripts/compile-work-graph.py': ('test-support/r5-commission03-event-wait-history/candidatecfd7/skills/implementaudit/scripts/compile-work-graph.py', '4320e7bc58621bd88f484c4fefac2861d32f03d4a1f7943e4f5f7377775f63b7')})
 
 R5_DG21_COMPOSED_SOURCE_REVISION = 'R5_HOSTED_UBUNTU24_DG21_COMPOSED_V55'
-R5_DG21_COMPOSED_PINS = types.MappingProxyType({**R5_DG18_LIFECYCLE_PINS, COMPILER: '78face24e860c49634c2b5dd6d9b7434510b699d5f87a4a7f05a35b75897302e'})
+# Runtime 0.4.1 changed the scan registry; tuples pinning its predecessor keep those exact bytes.
+R5_V041_PREDECESSOR_PHYSICAL_HISTORY = types.MappingProxyType({R5_SCAN_REGISTRY: (
+    'test-support/v041-predecessor/scripts/verify-package.sh',
+    'ea132140d64d2714f5a54356c4b79cd05dd2b32017c38cd2307115adc7ec6978')})
+R5_DG21_COMPOSED_BASE_SELECTION = 'fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-dg21-composed-python312.json'
+R5_DG21_COMPOSED_EXECUTION_SELECTION = 'fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-dg21-composed-execution-profile.json'
+R5_DG21_COMPOSED_ORIGINS = types.MappingProxyType(dict(R5_DG18_LIFECYCLE_ORIGINS,
+    base_actual_member=R5_DG21_COMPOSED_BASE_SELECTION))
+R5_DG21_COMPOSED_PINS = types.MappingProxyType({**{name: pin for name, pin in R5_DG18_LIFECYCLE_PINS.items()
+    if name not in (R5_DG18_LIFECYCLE_BASE_SELECTION, R5_DG18_LIFECYCLE_EXECUTION_SELECTION)}, R5_DG21_COMPOSED_EXECUTION_SELECTION: '97d794d3325b1161b5e7c76f2ea48f25c88953a3d970d34e8101e62cbc442270', R5_DG21_COMPOSED_BASE_SELECTION: '5c0c336d54a9900fe72a3baf1fd4a847cf0ca26250ff0d171f66b4fe4fd2b903', COMPILER: '78face24e860c49634c2b5dd6d9b7434510b699d5f87a4a7f05a35b75897302e', R5_SCAN_REGISTRY: '6b21a7a45e058eb4122b203d7b394a313aa9d50177d3333f2e16ef6457d97add'})
 
 def _selection(profile,source_revision=None):
     if source_revision == R5_DG21_COMPOSED_SOURCE_REVISION:
         if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
             raise ValueError('DG21 composed source requires the fixed R5 hosted source profile')
-        return R5_DG21_COMPOSED_PINS,R5_DG18_LIFECYCLE_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_DG18_LIFECYCLE_EXECUTION_SELECTION,R5_DG18_LIFECYCLE_ORIGINS
+        return R5_DG21_COMPOSED_PINS,R5_DG21_COMPOSED_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_DG21_COMPOSED_EXECUTION_SELECTION,R5_DG21_COMPOSED_ORIGINS
     if source_revision == R5_COMMISSION03_EVENT_WAIT_SOURCE_REVISION:
         if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
             raise ValueError('Commission03 event-wait source requires the fixed R5 hosted source profile')
@@ -1226,6 +1235,9 @@ def _read(name, profile=PROFILE,source_revision=None):
     if retained is not None and pins.get(name) == retained[1]:
         physical = retained[0]
     retained = R5_SCAN_PHYSICAL_HISTORY.get(name)
+    if retained is not None and pins.get(name) == retained[1]:
+        physical = retained[0]
+    retained = R5_V041_PREDECESSOR_PHYSICAL_HISTORY.get(name)
     if retained is not None and pins.get(name) == retained[1]:
         physical = retained[0]
     retained = R5_N07_PHYSICAL_HISTORY.get(name)

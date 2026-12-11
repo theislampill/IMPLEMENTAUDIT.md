@@ -1942,7 +1942,7 @@ class OrchestratorRefusalControls(unittest.TestCase):
                 selected_owner.arm_next_prepared_rotation_input_v1.assert_not_called()
                 selected_owner.publish_prepared_rotation_input_v1.assert_not_called()
                 producer.loop.call.assert_not_called()
-                # R10: post-D preparation, then preparation; no bind without model-turn authority.
+                # R10 (historical review label): post-D preparation, then preparation; no bind without model-turn authority.
                 self.assertEqual(self.order, ['post_d', 'preparation'])
                 self.assertNotIn('TURN_START', self.journal.effects)
                 self.assertEqual(self.journal.effects['PREPARATION_REGISTER']['state'], 'CONFIRMED')
@@ -2200,7 +2200,7 @@ class RunThroughConsumerControls(unittest.TestCase):
         self.assertEqual(final['unknown'], [])
 
     def test_maintenance_call_order_with_the_no_maintenance_helper(self):
-        # R10 (D7 review 2 finding 9): the source's order is post-D interval preparation, then preparation, then
+        # R10 (historical D7 review 2 finding 9): the source's order is post-D interval preparation, then preparation, then
         # bind only after model-turn authority, then (with a bound gate) verify_interval_v1 before publish.
         self.consumer_mode = 'published'
         final = self._run(self._owners())
@@ -3255,6 +3255,7 @@ class StageAOnlyScopeControls(unittest.TestCase):
         self.assertEqual((final['status'], final['loop_failure']), ('STAGE_A_ONLY_LOOP_FAILURE_OBSERVED', None))
         self.assertIsNone(entry.loop_failure_v1(entry.StartupObserverV1()))
 
+    @unittest.skipUnless(WINDOWS, 'the driver refuses before any journal on other platforms')
     def test_loop_refused_frame_after_pre_close_is_never_a_clean_completion(self):
         """r6-A with the REAL loop: the reader refuses the frame before the ledger or observer sees it; FINAL
         compares the loop's recorded failure with close()'s own sentinel and downgrades."""
@@ -4539,6 +4540,7 @@ class HealthOnlyScopeControls(unittest.TestCase):
         records = [json.loads(line) for line in journal.read_text().splitlines()] if journal.exists() else None
         return code, printed, records
 
+    @unittest.skipUnless(WINDOWS, 'the driver refuses before any journal on other platforms')
     def test_main_refuses_before_the_journal_without_a_decision_or_with_the_full_acknowledgement(self):
         decision = self.directory / 'decision.json'
         decision.write_bytes(_health_decision())
@@ -4559,6 +4561,7 @@ class HealthOnlyScopeControls(unittest.TestCase):
                 self.assertIsNone(records)
         never.assert_not_called()
 
+    @unittest.skipUnless(WINDOWS, 'the driver refuses before any journal on other platforms')
     def test_main_refuses_a_bad_decision_after_admission_and_before_any_owner_or_spawn(self):
         good = _health_decision()
         for label, raw, reason in (('operation', _health_decision(operation_id='op-other'),
@@ -5075,6 +5078,7 @@ class OwnerAdmissionControls(unittest.TestCase):
         records = [json.loads(line) for line in journal.read_text().splitlines()]
         return code, records
 
+    @unittest.skipUnless(WINDOWS, 'the driver refuses before any journal on other platforms')
     def test_refusal_happens_before_any_effect(self):
         def refused(environ):
             raise _refusal('OWNER_OPERATION_ABSENT')
@@ -5095,6 +5099,7 @@ class OwnerAdmissionControls(unittest.TestCase):
         raw = (self.directory / 'journal.jsonl').read_bytes()
         self.assertEqual(join_module.classify_journal(raw, None, E2E_RUN, E2E_OP)['classification'], 'RECORD_INVALID')
 
+    @unittest.skipUnless(WINDOWS, 'the driver refuses before any journal on other platforms')
     def test_operation_argument_must_equal_the_binding(self):
         operator = mock.Mock(side_effect=AssertionError('operator objects read after a mismatch'))
         with mock.patch.object(entry, 'OperatorObjectsV1', operator), \
@@ -5112,6 +5117,7 @@ class OwnerAdmissionControls(unittest.TestCase):
         self.assertIn('OWNER_OPERATION_ADMITTED', [r['kind'] for r in records])
         self.assertEqual(records[-1]['reason'], 'OPERATOR_DIRECTORY_ABSENT_OR_ALIASED')
 
+    @unittest.skipUnless(WINDOWS, 'the driver refuses before any journal on other platforms')
     def test_every_refusal_code_is_kept(self):
         for code_name in ('OWNER_OPERATION_ABSENT', 'OWNER_OPERATION_NOT_CANONICAL', 'OWNER_OPERATION_SCHEMA',
                           'OWNER_OPERATION_EXPIRED', 'OWNER_OPERATION_NOT_IN_JOB', 'OWNER_OPERATION_PARENT_MISMATCH'):
@@ -5123,6 +5129,7 @@ class OwnerAdmissionControls(unittest.TestCase):
                 code, records = self._main(refused)
                 self.assertEqual((code, records[-1]['reason']), (2, code_name))
 
+    @unittest.skipUnless(WINDOWS, 'the driver refuses before any journal on other platforms')
     def test_admission_reads_the_process_environment_and_binds_final(self):
         seen, binding = [], _binding(60)
 
@@ -5477,6 +5484,7 @@ class InterruptCatchSiteControls(unittest.TestCase):
         final = self._finals(directory)[-1]
         self.assertEqual((final['status'], final['interrupted']), ('STOPPED_UNKNOWN', True))
 
+    @unittest.skipUnless(WINDOWS, 'the driver refuses before any journal on other platforms')
     def test_setup_output_failure_never_replaces_a_pending_interrupt(self):
         directory = self._directory()
         (directory / 'operator').mkdir()

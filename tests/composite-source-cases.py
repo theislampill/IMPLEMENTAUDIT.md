@@ -1921,6 +1921,10 @@ class CompositeSourceCases(unittest.TestCase):
             members.update(name for name, _ in getattr(live_loader, attr).values())
         for name in sorted(members):
             data, mode = archive[name] if name in archive else fixture.read_member(ROOT, name, include_omitted=True)
+            predecessor = ROOT / "test-support/v041-predecessor" / name
+            if name not in archive and predecessor.is_file():
+                # Retained loaders predate runtime 0.4.1; they select the exact predecessor bytes.
+                data = predecessor.read_bytes()
             target = historical / name
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(data)
@@ -1930,12 +1934,12 @@ class CompositeSourceCases(unittest.TestCase):
             selected = owner.hosted_current_owner(ROOT)
             self.assertTrue(callable(selected.GenuineC5Session))
             self.assertEqual(set(selected.SOURCES),
-                             {live_loader.LOADER, *live_loader.R5_DG18_LIFECYCLE_PINS})
+                             {live_loader.LOADER, *live_loader.R5_DG21_COMPOSED_PINS})
             self.assertEqual(selected.SPEC["selection_origins"],
-                             dict(live_loader.R5_DG18_LIFECYCLE_ORIGINS))
+                             dict(live_loader.R5_DG21_COMPOSED_ORIGINS))
             for name in (loader.COMPILER, loader.COMPLETION, loader.PREFIX, loader.QUALIFIER, loader.R5_SCAN_REGISTRY, loader.R5_SCAN_FINITE_LEAF,
-                         live_loader.R5_DG18_LIFECYCLE_BASE_SELECTION, loader.R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
-                         live_loader.R5_DG18_LIFECYCLE_EXECUTION_SELECTION):
+                         live_loader.R5_DG21_COMPOSED_BASE_SELECTION, loader.R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                         live_loader.R5_DG21_COMPOSED_EXECUTION_SELECTION):
                 self.assertEqual(selected.SOURCES[name][0], (ROOT / name).read_bytes())
             retained_host02 = loader._Engine(loader.R5_HOSTED_PROFILE,
                 source_revision=loader.R5_HOST02_RUNTIME_SOURCE_REVISION).load()
@@ -3555,7 +3559,12 @@ else:
     def test_explicit_current_prefix_preserves_historical_gate(self):
         prefix = load("composite_prefix", ROOT / "scripts/qualify-work-graph-prefix.py")
         compiler = load("composite_prefix_compiler", CORE / "compile-work-graph.py")
-        registry = (ROOT / "scripts/verify-package.sh").read_bytes()
+        # The scan-repaired prefix keeps the predecessor registry; runtime 0.4.1 is not admitted by it.
+        current = (ROOT / "scripts/verify-package.sh").read_bytes()
+        registry = (ROOT / "test-support/v041-predecessor/scripts/verify-package.sh").read_bytes()
+        self.assertNotEqual(current, registry)
+        with self.assertRaisesRegex(ValueError, "registry"):
+            prefix.select_prefix(compiler, current, prefix.ENVIRONMENT, profile=prefix.SCAN_REPAIRED_COMPOSITE_PROFILE)
         historical = (ROOT / "test-support/work-graph-registry/original117/verify-package.sh").read_bytes()
         self.assertEqual(hashlib.sha256(historical).hexdigest(), prefix.REGISTRY_SHA256)
         old_graph, old_scope, old_data = prefix.select_prefix(compiler, historical, prefix.ENVIRONMENT)
@@ -3580,8 +3589,16 @@ else:
         self.assertNotEqual(scope["graph_digest"], prior_graph["digest"])
         self.assertNotEqual(data, old_data)
         self.assertEqual(scope["historical_receipt_reuse"], "FORBIDDEN")
-        programs = {name: {"sha256": hashlib.sha256((ROOT / name).read_bytes()).hexdigest()}
+        # Every prefix profile here is historical: runtime 0.4.1 programs resolve to their retained predecessors.
+        predecessor = ROOT / "test-support/v041-predecessor"
+        programs = {name: {"sha256": hashlib.sha256(((predecessor / name) if (predecessor / name).is_file()
+                                                     else (ROOT / name)).read_bytes()).hexdigest()}
                     for name in prefix.PROGRAM_PINS}
+        live_programs = {name: {"sha256": hashlib.sha256((ROOT / name).read_bytes()).hexdigest()}
+                         for name in prefix.PROGRAM_PINS}
+        if live_programs != programs:
+            with self.assertRaisesRegex(ValueError, "executable"):
+                prefix.validate_programs({"files": live_programs}, profile=prefix.SCAN_REPAIRED_COMPOSITE_PROFILE)
         # Historical prefix profiles retain the physical pre-inventory scanner.
         scanner = "scripts/check-installed-payload-self-contained.sh"
         retained_scanner = (ROOT / "test-support/work-graph-registry"

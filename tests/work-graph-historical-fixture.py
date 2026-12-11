@@ -272,6 +272,14 @@ def copy_original117_terminal_fixtures(destination):
     return copy_original117_admission_fixtures(destination)
 
 
+# Runtime 0.4.1 moved these programs; historical selections keep the exact predecessor bytes.
+V041_PREDECESSORS = {
+    ('scripts/verify-package.sh', 'ea132140d64d2714f5a54356c4b79cd05dd2b32017c38cd2307115adc7ec6978'): 'test-support/v041-predecessor/scripts/verify-package.sh',
+    ('scripts/check-skill-layout-contract.sh', 'b73e014aa4727d064108515fd959f1d9efb799b2afa1d02f0e7677bd51d02988'): 'test-support/v041-predecessor/scripts/check-skill-layout-contract.sh',
+    ('tests/skill-layout-contract.test.sh', '1139d5406839aec5ebdfd82eb0ad63ec9f3c5404cabf3a6c377af0db4a546a7e'): 'test-support/v041-predecessor/tests/skill-layout-contract.test.sh',
+}
+
+
 def selected_input_bytes(name, expected):
     """Use retained specimens only for their explicit source selections."""
     if name == "scripts/run-work-graph-verifier.sh" and expected == ORIGINAL105_RUNNER["sha256"]:
@@ -283,6 +291,8 @@ def selected_input_bytes(name, expected):
             raw = stream.read(ORIGINAL96_CLAIM_CHECKER["bytes"] + 1)
         if len(raw) != ORIGINAL96_CLAIM_CHECKER["bytes"]:
             raise ValueError("fixture does not supply selected source pin: " + name)
+    elif (name, expected) in V041_PREDECESSORS:
+        raw = (ROOT / V041_PREDECESSORS[name, expected]).read_bytes()
     else:
         raw = input_bytes(name)
     if hashlib.sha256(raw).hexdigest() != expected:

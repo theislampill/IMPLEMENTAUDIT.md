@@ -974,7 +974,9 @@ class SharedContractTests(unittest.TestCase):
         for helper, caller in (("rotate-canonical-state.py", "claim-run-rotation.py"),
                                ("canonical_hot_projection.py", "rotate-canonical-state.py")):
             source = (SCRIPTS / caller).read_text()
-            self.assertFalse(library(helper, source.replace("exec(compile(", "print(compile(")))
+            # Neutralise every exec route, direct or through an exec wrapper.
+            self.assertFalse(library(helper, source.replace("exec(", "print(")))
+            self.assertTrue(library(helper, source))
             self.assertFalse(library(helper, '# "' + helper + '"\n'))
         primary = (SCRIPTS / "rotate-canonical-state.py").read_text()
         primary = re.sub(r"(_HOT_PROJECTION_MODULE_SHA256 = ')[0-9a-f]{64}(')", r"\g<1>" + "0" * 64 + r"\2", primary)
@@ -1041,7 +1043,7 @@ class SharedContractTests(unittest.TestCase):
         changed = source.replace('case "${1:-}" in\n', 'case "${1:-}" in\n  --unmapped-native-reader) exit 1 ;;\n', 1)
         self.assertNotEqual(sorted(declared), self.scope["claim_public_modes"](changed), "new public mode disappeared from the census")
         with self.assertRaises(SystemExit):
-            self.scope["claim_public_modes"](source.replace('case "${1:-}" in\n', 'case "$unbound" in\n', 1))
+            self.scope["claim_public_modes"](source.replace('case "${1:-}" in\n', 'case "$unbound" in\n'))
 
 
 if __name__ == "__main__":

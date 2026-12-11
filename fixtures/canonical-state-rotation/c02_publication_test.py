@@ -759,4 +759,20 @@ class FreshCorrection(unittest.TestCase):
 
 
 if __name__ == '__main__':
-    unittest.main()
+    import subprocess, sys
+    from pathlib import Path
+    if sys.argv[1:] == ['--each-test-in-fresh-process']:
+        # The 64 MiB bound is per claim process (lifetime peak). One interpreter
+        # per test keeps that lifetime; a shared one accumulates unrelated claims.
+        names = sorted(case.id().split('.', 1)[1] for group in
+                       unittest.defaultTestLoader.loadTestsFromModule(sys.modules[__name__])
+                       for case in group)
+        if not names:
+            raise SystemExit('c02_publication_test: no tests enumerated')
+        failed = [name for name in names if subprocess.run(
+            [sys.executable, '-B', str(Path(__file__).resolve()), name]).returncode != 0]
+        print(f'c02_publication_test: fresh-process tests {len(names) - len(failed)}/{len(names)} passed')
+        if failed:
+            raise SystemExit('c02_publication_test: failed: ' + ', '.join(failed))
+    else:
+        unittest.main()

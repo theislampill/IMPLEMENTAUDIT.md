@@ -25,7 +25,8 @@ ROOT = Path(__file__).resolve().parents[2]
 CLAIM_PATH = ROOT / 'skills/implementaudit/scripts/claim-run-rotation.py'
 CLAIM_RAW = CLAIM_PATH.read_bytes()
 CLAIM_AST = ast.parse(CLAIM_RAW)
-FUNCTIONS = {'canonical', 'decode_json', '_verify_selected_release_v2', '_held_window_activation_v2'}
+# _sha256 is the owner's shared digest helper used by the release boundary.
+FUNCTIONS = {'canonical', 'decode_json', '_sha256', '_verify_selected_release_v2', '_held_window_activation_v2'}
 NODES = [node for node in CLAIM_AST.body if isinstance(node, ast.FunctionDef) and node.name in FUNCTIONS]
 if {node.name for node in NODES} != FUNCTIONS or len(NODES) != len(FUNCTIONS):
     raise AssertionError('CLAIM release boundary is missing or ambiguous')

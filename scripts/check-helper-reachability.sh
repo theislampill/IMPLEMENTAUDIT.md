@@ -318,6 +318,15 @@ def captured_python_library(helper, content):
         return False
     constants = {target.id: node.value.value for node in tree.body if isinstance(node, ast.Assign)
                  and isinstance(node.value, ast.Constant) for target in node.targets if isinstance(target, ast.Name)}
+    # A top-level wrapper whose body directly exec()s one positional
+    # parameter executes the compiled buffer passed in that position.
+    exec_wrappers = {}
+    for wrapper in (node for node in tree.body if isinstance(node, ast.FunctionDef)):
+        params = [arg.arg for arg in wrapper.args.args]
+        for node in ast.walk(wrapper):
+            if (isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "exec"
+                    and node.args and isinstance(node.args[0], ast.Name) and node.args[0].id in params):
+                exec_wrappers[wrapper.name] = params.index(node.args[0].id)
     for function in (node for node in tree.body if isinstance(node, ast.FunctionDef)):
         nodes = list(ast.walk(function))
         calls = [node for node in nodes if isinstance(node, ast.Call)]
@@ -340,11 +349,16 @@ def captured_python_library(helper, content):
                                     if isinstance(target, ast.Tuple) and len(target.elts) == 2
                                     and all(isinstance(value, ast.Name) for value in target.elts)
                                     and target.elts[0].id != target.elts[1].id)
-        executed = any(isinstance(call.func, ast.Name) and call.func.id == "exec" and call.args
-                       and isinstance(call.args[0], ast.Call) and isinstance(call.args[0].func, ast.Name)
-                       and call.args[0].func.id == "compile" and len(call.args[0].args) == 3
-                       and isinstance(call.args[0].args[0], ast.Name) and call.args[0].args[0].id in captured
-                       and isinstance(call.args[0].args[2], ast.Constant) and call.args[0].args[2].value == "exec"
+        def compiled_capture(value):
+            return (isinstance(value, ast.Call) and isinstance(value.func, ast.Name)
+                    and value.func.id == "compile" and len(value.args) == 3
+                    and isinstance(value.args[0], ast.Name) and value.args[0].id in captured
+                    and isinstance(value.args[2], ast.Constant) and value.args[2].value == "exec")
+        executed = any(isinstance(call.func, ast.Name) and (
+                           (call.func.id == "exec" and call.args and compiled_capture(call.args[0]))
+                           or (call.func.id in exec_wrappers and call.func.id != function.name
+                               and len(call.args) > exec_wrappers[call.func.id]
+                               and compiled_capture(call.args[exec_wrappers[call.func.id]])))
                        for call in calls)
         invoked = any(isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
                       and node.func.id == function.name and not function.lineno <= node.lineno <= function.end_lineno
@@ -477,10 +491,12 @@ def packaged_path(raw, helper, role):
     return path
 
 def claim_public_modes(content):
-    dispatch = re.search(r'^case "\$\{1:-\}" in\n(.*?)^esac$', content, re.M | re.S)
-    if dispatch is None:
+    # Every top-level argument dispatch is public: a native-operation
+    # dispatch may precede the controller dispatch.
+    dispatches = re.findall(r'^case "\$\{1:-\}" in\n(.*?)^esac$', content, re.M | re.S)
+    if not dispatches:
         raise SystemExit("check-helper-reachability: claim public dispatch is unavailable")
-    labels = re.findall(r"^  ([^\n ]+)\)", dispatch.group(1), re.M)
+    labels = [label for dispatch in dispatches for label in re.findall(r"^  ([^\n ]+)\)", dispatch, re.M)]
     if not labels or any(not re.fullmatch(r"--[a-z0-9-]+(?:\|--[a-z0-9-]+)*", label) for label in labels):
         raise SystemExit("check-helper-reachability: unknown claim public dispatch shape")
     # --controller is the claim constructor already covered by its required
