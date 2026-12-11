@@ -53,8 +53,8 @@ _WINDOWS = _CUSTODY if os.name == "nt" else None
 
 sys.dont_write_bytecode = True
 OWNER = Path(__file__).resolve().with_name("claim-run.sh")
-_HOT_PROJECTION_MODULE_BYTES = 153550
-_HOT_PROJECTION_MODULE_SHA256 = '0eb66a7fed96bfa8c7b313ed03f1f6ffef5f9337e178d2cf6e28fab647d318d1'
+_HOT_PROJECTION_MODULE_BYTES = 154256
+_HOT_PROJECTION_MODULE_SHA256 = 'ac1679527ed21f464301b19242080b2d001d444526bcc70302734d7a7147282f'
 
 
 class ReaderError(ValueError):

@@ -225,8 +225,8 @@ class NativeRouteProjectionTests(unittest.TestCase):
         current_route = ['42a489109e8ebec2657cd7796f5f3d113fabc8b7072a365b9827e7ab07ae9b3f', 410312]
         # The DG21 composition (main + DG18) selects new currents; DG18's currents become history.
         dg18_current_static, dg18_current_route = current_static, current_route
-        current_static = ['de6148fcf88276b5f0258ed54663f49d6b20018a3bdef1d53b7d606039cf1150', 471819]
-        current_route = ['a1040b08c6fdd84a2a4c020a06ebad08cbcdfd55122979a88ad5430387e0cd6c', 414319]
+        current_static = ['109c46e79add37b48f8c48767573188ac8eb62cab4f46eef9008e98d6da3e54e', 473096]
+        current_route = ['577449955f2e1ca3bba68020442a27ab5cd55f2305450312f43480024fc613bd', 414560]
         for path, expected in [(ROOT / 'scripts/operational-evidence.py', current_static),
                                (PEERS / 'route-transaction.py', current_route)]:
             raw = path.read_bytes()

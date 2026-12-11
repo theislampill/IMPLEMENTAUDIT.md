@@ -944,7 +944,10 @@ def _v2_population(bodies: Mapping[str, object], raw: Mapping[str, bytes]) -> li
 
 
 # Generated unchanged from the existing R0033 frozen export contract.
-NATIVE_EPISODE_CONTRACT_SHA256 = '17a0b4f6ee7590f010d43fe267d25af52c946111a298653e321767beae2088bb'
+NATIVE_EPISODE_CONTRACT_SHA256 = 'cc2e4ae5639abb6d4636bcb95f70b2f0f0b1ba6d288e11a223cec10151277515'
+# Exact earlier generations stay readable for exports outside their successors' additions.
+NATIVE_EPISODE_HISTORICAL_CONTRACTS = {'17a0b4f6ee7590f010d43fe267d25af52c946111a298653e321767beae2088bb':
+    ('codex-app-server-stable-owned-stdio-window-v2',)}
 def _v2_validate_native_export(value):
     import hashlib, json, re
     from datetime import datetime
@@ -974,6 +977,8 @@ def _v2_validate_native_export(value):
     NONPROTECTED_PROFILE = 'codex-app-bounded-public-nonprotected-v1'
 
     OWNED_STDIO_PROFILE = 'codex-app-server-0.153.4-owned-stdio-candidate-v1'
+
+    WINDOW_PROFILE_V2 = 'codex-app-server-stable-owned-stdio-window-v2'
 
     def _episode_export_pin(value):
         closed(value, ('path', 'bytes', 'sha256'), 'EPISODE_EXPORT_PIN_SHAPE')
@@ -1070,7 +1075,7 @@ def _v2_validate_native_export(value):
             return value
         require(value['reason_code'] is None, 'EPISODE_EXPORT_PRESENT_REASON')
         owner = closed(value['owner'], ('profile_id', 'issuer_id', 'policy_digest', 'code_pins', 'canonical_opening_digest', 'canonical_route', 'host_and_scope'), 'EPISODE_EXPORT_OWNER_SHAPE')
-        issuers = {NONPROTECTED_PROFILE: 'codex-app-canonical-episode-public-source-v1', OWNED_STDIO_PROFILE: 'codex-owned-stdio-canonical-episode-public-source-v1'}
+        issuers = {NONPROTECTED_PROFILE: 'codex-app-canonical-episode-public-source-v1', OWNED_STDIO_PROFILE: 'codex-owned-stdio-canonical-episode-public-source-v1', WINDOW_PROFILE_V2: 'codex-owned-stdio-canonical-episode-public-source-v1'}
         require(owner['profile_id'] in issuers and owner['issuer_id'] == issuers[owner['profile_id']], 'EPISODE_EXPORT_OWNER_BINDING')
         _episode_export_code_pins(owner['code_pins'])
         episode = closed(value['episode'], ('parent_identity', 'actual_child_identity', 'assignment_identity', 'obligation_digest', 'observation_id', 'covered_boundary_versions', 'result_digest', 'acceptance_digest', 'Q_digest', 'E_digest'), 'EPISODE_EXPORT_EPISODE_SHAPE')
@@ -1565,7 +1570,7 @@ def _v2_native_reference(value):
     _v2_object(value, {"schema_version", "export_artifact_id", "capture_artifact_id",
                       "facts_artifact_id", "contract_sha256"}, "native episode reference")
     _v2_require(value["schema_version"] == "implementaudit.protected-native-episode-reference.v1"
-                and value["contract_sha256"] == NATIVE_EPISODE_CONTRACT_SHA256,
+                and value["contract_sha256"] in (NATIVE_EPISODE_CONTRACT_SHA256, *NATIVE_EPISODE_HISTORICAL_CONTRACTS),
                 "unknown native episode profile or owner contract")
     names = [value[key] for key in ("export_artifact_id", "capture_artifact_id", "facts_artifact_id")]
     _v2_require(len(set(names)) == 3 and all(type(name) is str and
@@ -1615,6 +1620,9 @@ def _v2_owned_native(payload, artifacts, refs):
         _v2_validate_native_export(exported)
     except (ValueError, KeyError, TypeError) as error:
         raise ProjectionV2Error("existing R0033 frozen export refused: "+str(error)) from error
+    _v2_require(exported["status"] != "AVAILABLE" or exported["owner"]["profile_id"] not in
+                NATIVE_EPISODE_HISTORICAL_CONTRACTS.get(reference["contract_sha256"], ()),
+                "native export profile postdates its referenced owner contract")
     _v2_require(exported["status"] == "AVAILABLE", "accepted native export absent")
     _v2_object(capture, {"boundaries", "C", "D", "H0_currentness_checkpoints",
                          "original13520_14114_credit", "authority_ceiling"}, "native C/D capture")

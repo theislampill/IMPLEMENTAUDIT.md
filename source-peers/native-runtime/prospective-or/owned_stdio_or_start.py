@@ -424,7 +424,7 @@ def _await_startup_name(loop, deadline):
 def _initial_profiles(owner, context, previous):
     path = Path(owner.__file__).absolute().with_name('read-canonical-pair.py')
     raw = owner.read_regular(path, max_bytes=31958)
-    require(_descriptor(raw) == {'bytes': 31958, 'sha256': '0c5562583e2ba4ff4b998b2eb3cc6ff11989f890a7371cd3a98a1ad4377410ee'}, 'OR_STAGE_A_GUARD_READER_CHANGED')
+    require(_descriptor(raw) == {'bytes': 31958, 'sha256': '3c4fbc55c98dbf511bf0958e81087c00a7a3ef013383f579a9bd9f8ea9ab844f'}, 'OR_STAGE_A_GUARD_READER_CHANGED')
     reader = types.ModuleType('_stage_a_canonical_reader')
     reader.__file__ = str(path)
     exec(compile(raw, str(path), 'exec'), reader.__dict__)

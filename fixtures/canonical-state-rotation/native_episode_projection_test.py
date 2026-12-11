@@ -30,7 +30,7 @@ FUNCTIONS = {'require', 'closed', 'canonical', 'digest', 'before',
     '_episode_export_scope', '_episode_export_pin', '_episode_export_source',
     '_episode_export_locator', '_episode_export_physical', '_episode_export_path',
     '_episode_export_route_binding', '_episode_export_code_pins', 'validate_frozen_episode_export_v1'}
-CONSTANTS = {'MAX_TOTAL', 'NONPROTECTED_PROFILE', 'OWNED_STDIO_PROFILE'}
+CONSTANTS = {'MAX_TOTAL', 'NONPROTECTED_PROFILE', 'OWNED_STDIO_PROFILE', 'WINDOW_PROFILE_V2'}
 
 
 def canonical(value):
@@ -341,6 +341,43 @@ class FifteenPinAdmissionControls(unittest.TestCase):
             value = fixture.available()
             value['owner']['code_pins'][self.PRIOR[1]] = bad
             self.refuses(value, 'EPISODE_EXPORT_CODE_PIN_SHAPE')
+
+
+class WindowProfileV2ContractControls(unittest.TestCase):
+    WINDOW = ('codex-app-server-stable-owned-stdio-window-v2', 'codex-owned-stdio-canonical-episode-public-source-v1')
+    HISTORICAL = '17a0b4f6ee7590f010d43fe267d25af52c946111a298653e321767beae2088bb'
+
+    def pair(self, profile=None, contract=None):
+        bodies, texts = native_pair()
+        if profile is not None:
+            exported = json.loads(texts[B.NATIVE_IDS['export']])
+            exported['owner']['profile_id'], exported['owner']['issuer_id'] = profile
+            exported['export_digest'] = sha(canonical({k: v for k, v in exported.items() if k != 'export_digest'}))
+            texts[B.NATIVE_IDS['export']] = canonical(exported).decode()
+            facts = json.loads(texts[B.NATIVE_IDS['facts']])
+            facts['export_digest'] = exported['export_digest']
+            texts[B.NATIVE_IDS['facts']] = canonical(facts).decode()
+        if contract is not None:
+            bodies['STATE']['payload']['native_episode']['value']['contract_sha256'] = contract
+        return bodies, texts
+
+    def test_window_v2_export_is_admitted_under_the_current_contract(self):
+        native = parse(*self.pair(self.WINDOW))['protected_manifest']['PRESERVED_PAYLOAD']['native_episode']
+        self.assertEqual(native['values']['export']['owner']['profile_id'], self.WINDOW[0])
+
+    def test_historical_contract_reads_its_original_scope_only(self):
+        self.assertNotEqual(self.HISTORICAL, M.NATIVE_EPISODE_CONTRACT_SHA256)
+        parse(*self.pair(contract=self.HISTORICAL))
+        with self.assertRaisesRegex(M.ProjectionV2Error, 'postdates its referenced owner contract'):
+            parse(*self.pair(self.WINDOW, self.HISTORICAL))
+
+    def test_unknown_contract_and_substituted_issuer_refuse(self):
+        with self.assertRaisesRegex(M.ProjectionV2Error, 'unknown native episode profile or owner contract'):
+            parse(*self.pair(contract='0' * 64))
+        for profile in ((self.WINDOW[0], 'codex-app-canonical-episode-public-source-v1'),
+                        ('codex-app-server-stable-owned-stdio-window-v3', self.WINDOW[1])):
+            with self.subTest(profile=profile), self.assertRaisesRegex(M.ProjectionV2Error, 'EPISODE_EXPORT_OWNER_BINDING'):
+                parse(*self.pair(profile))
 
 
 if __name__ == '__main__':
