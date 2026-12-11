@@ -2265,3 +2265,18 @@ The successor passes the captured cut to the existing archive producer for
 object-anchor and generation-ref creation. Each creation verifies the guard
 refs in its own Git transaction. Nothing reverses earlier landed references.
 The regression is test_pre_pointer_superseding_rotation_conflict.
+
+The receiver now preserves the original cut across reappointment and separately
+records publication entry. The typed T2 transition may change invalidation on
+its own subject. Recognition requires the retained intent and facts binding.
+See the enrolled pre-pointer, completed-readback and interrupted observation
+controls in receiving_test.py. The effects command observes linked authority
+and physical state. Absence of selected refs alone proves no general no-effect
+outcome. Unknown or conflicted entered effects require further reconciliation.
+
+Projection directories and immutable files can themselves occupy a future
+generation. Within an active receiving cut their physical creation shares the
+short cooperative conflict gate. Archive and retention ref creation use Git
+verification. Superseding actions retain the exact original C02 context
+object across the existing lease. See receiving_routes_test.py for the
+effectful-recovery, protective-invalidation, peer and separate-authority cases.

@@ -26,25 +26,33 @@ from pathlib import Path, PureWindowsPath
 from typing import Any
 
 # Private substrate is exact-source bound; it owns no transaction authority.
+@contextlib.contextmanager
+def _sibling_stream(path, label, *, single_link=False):
+    def identity(info):
+        return (info.st_dev, info.st_ino, info.st_mode, info.st_size, info.st_mtime_ns)
+    before = os.lstat(path)
+    if (not stat.S_ISREG(before.st_mode) or getattr(before, 'st_file_attributes', 0) & 0x400
+            or single_link and before.st_nlink != 1):
+        raise ImportError(label + ': source is not a non-aliased regular file')
+    flags = os.O_RDONLY | getattr(os, 'O_BINARY', 0) | getattr(os, 'O_NONBLOCK', 0) | getattr(os, 'O_NOFOLLOW', 0)
+    with os.fdopen(os.open(path, flags), 'rb') as stream:
+        opened = identity(os.fstat(stream.fileno()))
+        if opened != identity(before):
+            raise ImportError(label + ': source identity changed while opening')
+        yield stream
+        if identity(os.fstat(stream.fileno())) != opened:
+            raise ImportError(label + ': source identity changed while reading')
+
+
 def _windows_custody():
     import types
     path = Path(__file__).absolute().with_name("canonical_custody.py")
-    before = os.lstat(path)
-    if (not stat.S_ISREG(before.st_mode) or before.st_nlink != 1
-            or getattr(before, "st_file_attributes", 0) & 0x400):
-        raise ImportError("canonical custody substrate is aliased or nonregular")
-    with open(path, "rb") as stream:
-        opened = os.fstat(stream.fileno())
+    with _sibling_stream(path, 'canonical custody substrate', single_link=True) as stream:
         raw = stream.read(48071)
-        after = os.fstat(stream.fileno())
-    if ((before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns)
-            != (opened.st_dev, opened.st_ino, opened.st_size, opened.st_mtime_ns)
-            or (opened.st_dev, opened.st_ino, opened.st_size, opened.st_mtime_ns)
-            != (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns)
-            or len(raw) != 48070
-            or hashlib.sha256(raw).hexdigest() != '1b614ccfec681f8eb4d0b7b3b8815e6edf52ae63516de26b47778fd0514b6b2e'):
+    digest = hashlib.sha256(raw).hexdigest()
+    if len(raw) != 48070 or digest != '1b614ccfec681f8eb4d0b7b3b8815e6edf52ae63516de26b47778fd0514b6b2e':
         raise ImportError("canonical custody substrate source identity mismatch")
-    module_name = "_canonical_custody_" + hashlib.sha256(raw).hexdigest()
+    module_name = "_canonical_custody_" + digest
     if module_name in sys.modules:
         return sys.modules[module_name]
     module = types.ModuleType(module_name)
@@ -63,45 +71,27 @@ _WINDOWS = _CUSTODY if os.name == "nt" else None
 _HOT_PROJECTION_MODULE_SHA256 = '0eb66a7fed96bfa8c7b313ed03f1f6ffef5f9337e178d2cf6e28fab647d318d1'
 _HOT_PROJECTION_MODULE_BYTES = 153550
 def _load_hot_projection_module():
-    import hashlib as _hashlib
-    import os as _os
-    import stat as _stat
-    import sys as _sys
-    import types as _types
-    _path = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'canonical_hot_projection.py')
-    _fd = None
+    import types
+    _path = str(Path(__file__).absolute().with_name('canonical_hot_projection.py'))
     try:
-        _before = _os.lstat(_path)
-        if (_stat.S_ISLNK(_before.st_mode) or not _stat.S_ISREG(_before.st_mode)
-                or getattr(_before, "st_file_attributes", 0) & 0x400):
-            raise ImportError("canonical_hot_projection.py: source is not a non-aliased regular file")
-        _flags = _os.O_RDONLY | getattr(_os, "O_BINARY", 0) | getattr(_os, "O_NONBLOCK", 0) | getattr(_os, "O_NOFOLLOW", 0)
-        _fd = _os.open(_path, _flags)
-        _info = _os.fstat(_fd)
-        if (not _stat.S_ISREG(_info.st_mode) or (_before.st_dev, _before.st_ino) != (_info.st_dev, _info.st_ino)):
-            raise ImportError("canonical_hot_projection.py: source identity changed while opening")
-        with _os.fdopen(_fd, "rb") as _stream:
-            _fd = None
-            _source = _stream.read(_HOT_PROJECTION_MODULE_BYTES + 1)
-    except OSError as _exc:
-        raise ImportError("canonical_hot_projection.py: source unavailable") from _exc
-    finally:
-        if _fd is not None:
-            _os.close(_fd)
-    if len(_source) != _HOT_PROJECTION_MODULE_BYTES or _hashlib.sha256(_source).hexdigest() != _HOT_PROJECTION_MODULE_SHA256:
+        with _sibling_stream(_path, 'canonical_hot_projection.py') as stream:
+            _source = stream.read(_HOT_PROJECTION_MODULE_BYTES + 1)
+    except OSError as exc:
+        raise ImportError("canonical_hot_projection.py: source unavailable") from exc
+    if len(_source) != _HOT_PROJECTION_MODULE_BYTES or hashlib.sha256(_source).hexdigest() != _HOT_PROJECTION_MODULE_SHA256:
         raise ImportError("canonical_hot_projection.py: source identity mismatch")
-    _module = _types.ModuleType(__name__ + ".hot_projection_module")
+    _module = types.ModuleType(__name__ + ".hot_projection_module")
     _module.__file__ = _path
     # Register before execution for annotations/introspection; undo a failed load.
-    _previous = _sys.modules.get(_module.__name__)
-    _sys.modules[_module.__name__] = _module
+    _previous = sys.modules.get(_module.__name__)
+    sys.modules[_module.__name__] = _module
     try:
         exec(compile(_source, _path, "exec"), _module.__dict__)
     except BaseException:
         if _previous is None:
-            _sys.modules.pop(_module.__name__, None)
+            sys.modules.pop(_module.__name__, None)
         else:
-            _sys.modules[_module.__name__] = _previous
+            sys.modules[_module.__name__] = _previous
         raise
     return _module
 _hot_projection_module = _load_hot_projection_module()
@@ -109,6 +99,8 @@ _hot_projection_module = _load_hot_projection_module()
 
 ZERO_OID = "0" * 40
 ARCHIVE_PREFIX = "refs/implementaudit/state-archives"
+
+_SOURCE_IDENTITY_FIELDS = ('controller', 'claim_id', 'run_root_identity', 'head', 'tree')
 
 class RotationError(RuntimeError):
     """Refusal of an incomplete or uncertain rotation operation."""
@@ -376,7 +368,9 @@ def _directory_handle(path: Path, root: Path, *, create: bool = False):
             raise RotationError('path escapes repository custody')
         if create:
             _check_owner_operation_v1()
-        with _WINDOWS.Directory(path, create=create, create_root=root) as directory:
+        with contextlib.ExitStack() as stack:
+            with _RECEIVING.get()[1]() if create else contextlib.nullcontext():
+                directory = stack.enter_context(_WINDOWS.Directory(path, create=create, create_root=root))
             if create:
                 _check_owner_operation_v1()
             yield directory, directory.verify
@@ -417,7 +411,8 @@ def _directory_handle(path: Path, root: Path, *, create: bool = False):
                     raise
                 verify()
                 _check_owner_operation_v1()
-                os.mkdir(part, mode=0o700, dir_fd=descriptor)
+                with _RECEIVING.get()[1]():
+                    os.mkdir(part, mode=0o700, dir_fd=descriptor)
                 os.fsync(descriptor)
                 _check_owner_operation_v1()
                 child = os.open(part, flags, dir_fd=descriptor)
@@ -1547,12 +1542,12 @@ def _anchor_object(repo: Path, controller: str, raw: bytes, *, recheck=None, gua
     return oid
 
 
-_FILE_EFFECT = contextvars.ContextVar('claimed_projection_file_effect', default=contextlib.nullcontext)
+_RECEIVING = contextvars.ContextVar('claimed_projection_receiving', default=({}, contextlib.nullcontext))
 
 
 def _mkdir(path: Path, root: Path) -> None:
     _check_owner_operation_v1()
-    with _FILE_EFFECT.get()(), _directory_handle(path, root, create=True) as (descriptor, verify):
+    with _directory_handle(path, root, create=True) as (descriptor, verify):
         verify()
         if _WINDOWS is not None:
             descriptor.flush()
@@ -1564,7 +1559,7 @@ def _mkdir(path: Path, root: Path) -> None:
 def _write_verified(path: Path, raw: bytes, root: Path, mode: int = 0o444) -> None:
     _check_owner_operation_v1()
     require_safe_directory_chain(path.parent, root)
-    with _FILE_EFFECT.get()():
+    with _RECEIVING.get()[1]():
         write_new_regular(path, raw, mode, custody_root=root)
     _check_owner_operation_v1()
 
@@ -2355,7 +2350,7 @@ def prepare_progress_draft(repo, run_root, controller, generation, predecessor, 
 def _successor_transition(predecessor, kind, boundary, invalidation_oid):
     epoch = _hot_projection_module._v2_next(predecessor["continuity_epoch"])
     generation = _hot_projection_module._v2_next(predecessor["projection_generation_id"])
-    transition = {k: predecessor[k] for k in ("controller", "claim_id", "run_root_identity", "head", "tree")}
+    transition = {k: predecessor[k] for k in _SOURCE_IDENTITY_FIELDS}
     transition.update(schema="implementaudit." + kind + "-transition.v1",
                       projection_generation_id=generation, continuity_epoch=epoch,
                       boundary=boundary, invalidation_oid=invalidation_oid,
@@ -2396,13 +2391,13 @@ def _progress_size_preview(preimage, predecessor, facts, action, profile, output
 def _progress_archive_guards(predecessor, extra):
     if callable(extra):
         extra = extra()
-    if predecessor is None:
-        return extra or {}
-    controller = predecessor['controller']
-    guards = {predecessor['pointer_ref']: predecessor['pointer_oid'],
-              predecessor['receipt_ref']: predecessor['receipt_oid'],
-              'refs/implementaudit/current-generation-migrations/' + controller: predecessor['migration_marker_oid'],
-              'refs/implementaudit/continuity-invalidations/' + controller: predecessor['invalidation_oid']}
+    guards = dict(_RECEIVING.get()[0])
+    if predecessor is not None:
+        controller = predecessor['controller']
+        guards.update({predecessor['pointer_ref']: predecessor['pointer_oid'],
+                       predecessor['receipt_ref']: predecessor['receipt_oid'],
+                       'refs/implementaudit/current-generation-migrations/' + controller: predecessor['migration_marker_oid'],
+                       'refs/implementaudit/continuity-invalidations/' + controller: predecessor['invalidation_oid']})
     for name, expected in (extra or {}).items():
         if name in guards and guards[name] != expected:
             raise RotationError('conflicting progress archive guard')
@@ -3158,7 +3153,7 @@ def _pure_transition(preimage: dict, prepared: dict, transition: dict) -> dict:
           or prepared['schema'] != 'implementaudit.canonical-prepared.v2'):
         raise RotationError('rotation transition schema, boundary or preparation mismatch')
     predecessor = prepared['predecessor']
-    for key in ('controller', 'claim_id', 'run_root_identity', 'head', 'tree'):
+    for key in _SOURCE_IDENTITY_FIELDS:
         if transition[key] != predecessor[key]:
             raise RotationError('transition changed predecessor owner/candidate identity')
     failed_receipt = transition.get('failed_transition_receipt_ref_oid')

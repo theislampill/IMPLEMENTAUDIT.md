@@ -109,11 +109,12 @@ def _windows_custody():
         raw = stream.read(48071)
         after = os.fstat(stream.fileno())
     current = os.lstat(path)
+    digest = hashlib.sha256(raw).hexdigest()
     if (not _claim_load_capture_unchanged_v1(before, opened, after, current)
             or len(raw) != 48070
-            or hashlib.sha256(raw).hexdigest() != '1b614ccfec681f8eb4d0b7b3b8815e6edf52ae63516de26b47778fd0514b6b2e'):
+            or digest != '1b614ccfec681f8eb4d0b7b3b8815e6edf52ae63516de26b47778fd0514b6b2e'):
         raise ImportError("canonical custody substrate source identity mismatch")
-    module_name = "_canonical_custody_" + hashlib.sha256(raw).hexdigest()
+    module_name = "_canonical_custody_" + digest
     if module_name in sys.modules:
         return sys.modules[module_name]
     module = types.ModuleType(module_name)
@@ -148,11 +149,13 @@ POINTER_KEYS = {"schema", "controller", "claim_id", "run_root_identity",
                 "projection_schema", "state_sha256", "roadmap_sha256",
                 "protected_manifest_sha256", "archive_manifest_sha256", "exact_next_action"}
 MAX_BYTES = 64 * 1024 * 1024
-_PROJECTION_MODULE_BYTES = 206459
-_PROJECTION_MODULE_SHA256 = '54e9180cb3623c3dfb1c6f9d73a805ba43d8ab2c27d607869f43c1d48d53459f'
+_PROJECTION_MODULE_BYTES = 206136
+_PROJECTION_MODULE_SHA256 = 'ff01f4ba80ec33515e718d7c29db55d062ffc3b609f72e9fc08fcf29ea956c3e'
 _TYPED_PAIR_MODULE_BYTES = 71508
 _TYPED_PAIR_MODULE_SHA256 = '1f76dd75deace01d6ab94821961b0e668edf4a2203c067d64814f4c37d91a92f'
 
+
+_CLAIM_IDENTITY_FIELDS = ('controller', 'claim_id', 'run_root_identity')
 
 class RotationError(RuntimeError):
     pass
@@ -1144,7 +1147,7 @@ def _matches_transition(pointer, transition):
 def validate_pointer(context, value):
     if type(value) is not dict or set(value) != POINTER_KEYS or value['schema'] != POINTER_SCHEMA:
         raise RotationError("pointer is not the exact original current-generation schema")
-    for key in ("controller", "claim_id", "run_root_identity"):
+    for key in _CLAIM_IDENTITY_FIELDS:
         if value[key] != context[key]:
             raise RotationError("pointer identity does not bind this owner")
     epoch_number(value['projection_generation_id'])
@@ -1220,7 +1223,7 @@ def validate_epoch(context, record, expected_epoch):
             or transition['schema'] != ("implementaudit.ordinary-progress-transition.v1" if progress else
                                       C02_TRANSITION_SCHEMA if correction else NATIVE_TRANSITION_SCHEMA if native else TRANSITION_SCHEMA)):
         raise RotationError("owner transition is malformed")
-    for key in ("controller", "claim_id", "run_root_identity"):
+    for key in _CLAIM_IDENTITY_FIELDS:
         if transition[key] != context[key]:
             raise RotationError("epoch descriptor owner changed")
     if (record['controller_oid'] != context['controller_oid']
@@ -2518,7 +2521,7 @@ def _native_selection_v1(context):
     if (type(selected) is not dict or set(selected) != required
             or any(type(value) is not str or not value for value in selected.values())
             or Path(selected['repo']).resolve(strict=True) != context['repo'].resolve(strict=True)
-            or any(selected[key] != context[key] for key in ('controller', 'claim_id', 'run_root_identity'))
+            or any(selected[key] != context[key] for key in _CLAIM_IDENTITY_FIELDS)
             or any(not SHA256.fullmatch(selected[key]) for key in
                    ('source_contract_sha256', 'provider_selection_sha256', 'producer_sha256'))):
         raise RotationError('native input fixed owner selection does not match the actual claim')
@@ -2626,7 +2629,7 @@ def _native_preparation_validate_v1(context, record, selected, *, requested=Fals
                 or type(record['subject']) is not dict
                 or set(record['subject']) != {'controller', 'claim_id', 'run_root_identity',
                                                'receipt_token', 'state_sha256', 'roadmap_sha256'}
-                or any(record['subject'][key] != context[key] for key in ('controller', 'claim_id', 'run_root_identity'))
+                or any(record['subject'][key] != context[key] for key in _CLAIM_IDENTITY_FIELDS)
                 or any(type(value) is not str or not 0 < len(value) <= 1024 for value in record['subject'].values())
                 or any(type(record[key]) is not int or not 0 <= record[key] <= 2**63 - 1
                        for key in ('source_bytes', 'source_tokens'))
@@ -3207,7 +3210,7 @@ def _match_window_activation_v2(native, binding, activation):
     """Compare only to the held selected provider, never an activation from the event."""
     native.validate_window_shape_v2(binding)
     keys = ('issuer','thread_id','host','budget_policy','tokenizer','channel','semantic_contract_sha256')
-    identity = ('controller','claim_id','run_root_identity')
+    identity = _CLAIM_IDENTITY_FIELDS
     if (type(activation) is not dict
             or set(activation) != set(keys + identity) | {'schema','release_evidence_sha256'}
             or activation['schema'] != 'implementaudit.selected-native-window.v2'
@@ -3655,7 +3658,7 @@ def _c02_materializer_selection_v1(context):
     if (type(selected) is not dict or set(selected) != keys
             or any(not isinstance(value, str) or not value for value in selected.values())
             or Path(selected['repo']) != context['repo'] or not Path(selected['repo']).is_absolute()
-            or any(selected[key] != context[key] for key in ('controller', 'claim_id', 'run_root_identity'))):
+            or any(selected[key] != context[key] for key in _CLAIM_IDENTITY_FIELDS)):
         raise RotationError('C02 actual scoped owner selection is unavailable or foreign')
     safe_chain(context['repo'])
     return selected
@@ -3922,7 +3925,7 @@ def _c02_acquired_operation_v1(context, invalidation_token, decision):
     exact_authority_token(context, 'invalidation', invalidation_token)
     if _C02_LIVE_OPERATION_V1.get() is not None:
         raise RotationError('nested C02 owner operation is forbidden')
-    request = {key: context[key] for key in ('controller', 'claim_id', 'run_root_identity')}
+    request = {key: context[key] for key in _CLAIM_IDENTITY_FIELDS}
     request.update(invalidation_token=invalidation_token, decision_id=decision.get('decision_id'))
     source, issuer = _resolve_c02_materializer_capabilities_v1(context, request)
     operation = _C02OwnedOperation(context, invalidation_token, decision, source, issuer)
@@ -3951,7 +3954,7 @@ def _c02_project_owned_interval_v1(context, interval, original):
     if (type(interval) is not dict or set(interval) != keys
             or interval['schema'] != 'implementaudit.c02-owned-interval.v1'
             or interval['source_owner'] != selected['census_owner']
-            or interval['subject'] != {key: context[key] for key in ('controller', 'claim_id', 'run_root_identity')}
+            or interval['subject'] != {key: context[key] for key in _CLAIM_IDENTITY_FIELDS}
             or interval['complete'] is not True or interval['covers_adjudications'] is not True
             or interval['covered_boundary_kinds'] != sorted(BOUNDARIES)
             or not isinstance(interval['source_cutoff'], str) or not interval['source_cutoff']
@@ -4020,7 +4023,7 @@ def materialize_c02_owner_revisions_v1(context, invalidation_token, decision, *,
     if operation.token != invalidation_token or operation.decision_bytes != canonical(decision):
         raise RotationError('C02 materialization substituted its selected operation')
     with rotation_lease(context):
-        context = _superseding_action(context)
+        _superseding_action(context)
         source = native_resume_source(context)
         predecessor, observed = source['predecessor'], source['observed']
         event_oid = exact_authority_token(context, 'invalidation', invalidation_token)
@@ -4030,7 +4033,7 @@ def materialize_c02_owner_revisions_v1(context, invalidation_token, decision, *,
         original = {'event_id': event['event'], 'invalidation_oid': event_oid, 'boundary': event['boundary']}
         refs = _c02_owner_revision_refs_v1(context)
         old = read_refs(context['repo'], refs.values())
-        request = {key: context[key] for key in ('controller', 'claim_id', 'run_root_identity')}
+        request = {key: context[key] for key in _CLAIM_IDENTITY_FIELDS}
         request.update(context=context, invalidation_token=invalidation_token, decision_id=decision['decision_id'],
             code_sha256=_sha256(read_regular(Path(__file__).absolute())),
             projection_code_sha256=_sha256(read_regular(Path(__file__).absolute().with_name('rotate-canonical-state.py'))),
@@ -4038,7 +4041,7 @@ def materialize_c02_owner_revisions_v1(context, invalidation_token, decision, *,
             effect='C02_FRESH_TRANSITION' if correction_record_oid is not None else 'APPEND_ONLY_NO_CURRENTNESS')
         snapshot, history_guards = _c02_project_owned_interval_v1(context, operation.source.census(request), original)
         observation = {'schema': 'implementaudit.c02-observation.v1',
-            **{key: context[key] for key in ('controller', 'claim_id', 'run_root_identity')},
+            **{key: context[key] for key in _CLAIM_IDENTITY_FIELDS},
             'pointer_oid': observed['pointer'], 'receipt_oid': predecessor['receipt_oid'],
             'marker_oid': observed['marker'], **original, 'later_boundaries': snapshot['later_boundaries']}
         proposal = propose_c02_correction_v1(observation, decision, snapshot['prior_decisions'])
@@ -4159,7 +4162,7 @@ def _resolve_c02_source_owner_v1(context, request):
     if (type(selected) is not dict or set(selected) != keys
             or any(not isinstance(value, str) or not value for value in selected.values())
             or any(selected[key] != context[key] or request.get(key) != context[key]
-                   for key in ('controller', 'claim_id', 'run_root_identity'))
+                   for key in _CLAIM_IDENTITY_FIELDS)
             or request.get('effect') not in {'APPEND_ONLY_NO_CURRENTNESS', 'C02_FRESH_TRANSITION'}):
         raise RotationError('C02 request is outside the fixed admitted episode')
     try:
@@ -4197,7 +4200,7 @@ def _c02_source_census_v1(context, invalidation_token, decision, *, effect='APPE
     original = invalidation_record(context, oid)
     if original is None or original['boundary'] not in BOUNDARIES:
         raise RotationError("C02 requires one exact original native invalidation")
-    request = {key: context[key] for key in ('controller', 'claim_id', 'run_root_identity')}
+    request = {key: context[key] for key in _CLAIM_IDENTITY_FIELDS}
     request.update(invalidation_token=invalidation_token, event_id=original['event'],
                    decision_id=decision.get('decision_id') if type(decision) is dict else None,
                    code_sha256=_sha256(read_regular(Path(__file__).absolute())),
@@ -4293,7 +4296,7 @@ def _c02_retained_decisions_v1(context):
         if not _is_c02_record(record):
             raise RotationError("retained C02 correction record is malformed")
         propose_c02_correction_v1(record['observation'], record['decision'], [])
-        if any(record['observation'][key] != context[key] for key in ('controller', 'claim_id', 'run_root_identity')):
+        if any(record['observation'][key] != context[key] for key in _CLAIM_IDENTITY_FIELDS):
             raise RotationError("retained C02 decision belongs to another claim")
         records.append((record, oid))
         guards[ref] = oid
@@ -4314,7 +4317,7 @@ def prepare_c02_correction_v1(context, invalidation_token, decision):
     receipt, receipt_oid = split_receipt_token(context, joined['receipt_token'])
     event = source['erroneous_event']
     observed = {'schema': 'implementaudit.c02-observation.v1',
-                **{key: context[key] for key in ('controller', 'claim_id', 'run_root_identity')},
+                **{key: context[key] for key in _CLAIM_IDENTITY_FIELDS},
                 'pointer_oid': live['pointer'], 'receipt_oid': receipt_oid, 'marker_oid': live['marker'],
                 **event, 'later_boundaries': source['later_boundaries']}
     local, local_guards = _c02_retained_decisions_v1(context)
@@ -4373,7 +4376,7 @@ def publish_c02_correction_v1(context, prepared):
         if fresh['existing_record_oid'] is not None:
             require_anchor(context, fresh['existing_record_oid'])
             return {'status': 'EXACT_RETRY_NO_EFFECT', 'record_oid': fresh['existing_record_oid'], 'currentness_restored': False}
-        context = _superseding_action(context)
+        _superseding_action(context)
         record_oid = write_blob(context, canonical(fresh['record']))
         if record_oid != fresh['record_oid']:
             raise RotationError("C02 correction object differs from its inert preparation")
@@ -4401,7 +4404,7 @@ def _c02_read_correction_v1(context, oid):
     expected = dict(proposal['expected_old'], controller_oid=context['controller_oid'])
     receipt = record['expected_old'].get('receipt_ref') if type(record['expected_old']) is dict else None
     if (not isinstance(receipt, str) or record['expected_old'] != dict(expected, receipt_ref=receipt)
-            or any(expected[key] != context[key] for key in ('controller', 'claim_id', 'run_root_identity'))
+            or any(expected[key] != context[key] for key in _CLAIM_IDENTITY_FIELDS)
             or record['observation']['later_boundaries']):
         raise RotationError('C02 correction record has changed or superseded expected-old bindings')
     split_receipt_token(context, receipt + '@' + expected['receipt_oid'])
@@ -4441,7 +4444,7 @@ def _c02_fresh_grant_scope_v1(context, correction, oid, predecessor, source_cuto
                 'marker_oid': predecessor['migration_marker_oid']}
     if (predecessor['receipt_schema'] != RECEIPT_SCHEMA
             or any(expected[key] != value for key, value in bindings.items())
-            or any(predecessor[key] != context[key] for key in ('controller', 'claim_id', 'run_root_identity'))
+            or any(predecessor[key] != context[key] for key in _CLAIM_IDENTITY_FIELDS)
             or expected['invalidation_oid'] == predecessor['invalidation_oid']):
         raise RotationError('C02 fresh transition substituted its exact migrated predecessor')
     scope = {key: expected[key] for key in ('controller', 'claim_id', 'run_root_identity',
@@ -5047,7 +5050,7 @@ def run_canonical_rotation_v1(context, owner_map_path, calibration, *, tokenizer
     if successor_output_profile is not None and successor_output_profile != 'pooled-pair-v1':
         raise RotationError('unknown successor output profile')
     with rotation_lease(context):
-        context = _superseding_action(context)
+        _superseding_action(context)
         predecessor_read = _NativePredecessorReadV1(context) if native_input else None
         predecessor = predecessor_read.predecessor() if predecessor_read is not None else resolve_predecessor(context)
         owner_map_path = Path(owner_map_path)
@@ -5100,7 +5103,7 @@ def run_canonical_rotation_v1(context, owner_map_path, calibration, *, tokenizer
                 token_input['native_observation'] = native_lease
             preparation_args = (context['repo'], context['run_root'], context['controller'], generation,
                                 owner_map_path, predecessor, calibration)
-            preparation_options = dict(token_input, owner_guards=_dependency_refs(context), _before_archive=lambda: _dg18_maintenance_effect_v1(
+            preparation_options = dict(token_input, _before_archive=lambda: _dg18_maintenance_effect_v1(
                 context, 'read_selected_dg18_rotation_hold_v1'))
             try:
                 prepared = helper.prepare_canonical_draft(*preparation_args, **preparation_options)
@@ -5192,7 +5195,7 @@ def resume_native_generation_v1(context, boundary, epoch, pointer_token, invalid
                         "pointer_token": context['pointer_ref'] + "@" + joined['pointer_oid'],
                         "continuity_epoch": epoch, "marker_oid": joined['marker_oid']}
             raise RotationError("native resume tokens do not identify one exact completed native successor")
-        context = _superseding_action(context)
+        _superseding_action(context)
         _dg18_unheld_effect_v1(context)
         source = bound_native_resume_source(context, pointer_token, invalidation_token)
         predecessor = source['predecessor']
@@ -5202,7 +5205,7 @@ def resume_native_generation_v1(context, boundary, epoch, pointer_token, invalid
         with RetainedInputs(paths) as observation:
             prepared = projection_helper().prepare_native_resume_draft(context['repo'], context['run_root'],
                         context['controller'], next_epoch(predecessor['projection_generation_id']), predecessor,
-                        native_boundary=source['invalidation']['boundary'], owner_guards=_dependency_refs(context))
+                        native_boundary=source['invalidation']['boundary'])
             observation.verify()
             validate_prepared(context, prepared, predecessor)
             if authorities(context) != source['observed']:
@@ -5248,7 +5251,7 @@ def run_c02_correction_v1(context, correction_record_oid):
             return {'status': 'ALREADY_CORRECTED', 'receipt_token': joined['receipt_token'],
                     'pointer_token': context['pointer_ref'] + '@' + joined['pointer_oid'],
                     'continuity_epoch': joined['pointer']['continuity_epoch'], 'marker_oid': joined['marker_oid']}
-        context = _superseding_action(context)
+        _superseding_action(context)
         _dg18_unheld_effect_v1(context)
         source = native_resume_source(context)
         predecessor = source['predecessor']
@@ -5264,7 +5267,7 @@ def run_c02_correction_v1(context, correction_record_oid):
             if not callable(prepare):
                 raise RotationError('C02 projection preparation interface is unavailable')
             prepared = prepare(context['repo'], context['run_root'], context['controller'],
-                               next_epoch(predecessor['projection_generation_id']), predecessor, correction, owner_guards=_dependency_refs(context))
+                               next_epoch(predecessor['projection_generation_id']), predecessor, correction)
             observation.verify()
             validate_prepared(context, prepared, predecessor)
             if authorities(context) != source['observed']:
@@ -5292,7 +5295,7 @@ def recover_rotation_v1(context):
             return {"status": "ALREADY_CURRENT", "receipt_token": joined['receipt_token'],
                     "pointer_token": context['pointer_ref'] + "@" + joined['pointer_oid'],
                     "marker_oid": joined['marker_oid']}
-        context = _superseding_action(context)
+        _superseding_action(context)
         invalidation = invalidation_record(context, observed['invalidation'])
         if invalidation is None or invalidation['boundary'] != "canonical-state-rotation":
             raise RotationError("no recoverable owned rotation invalidation; native boundary remains authoritative")
@@ -6602,10 +6605,9 @@ def _bind_receiving_cut(context, refs):
     if not scope or scope[0] is not context:
         raise RotationError('receiving check outside its owned lease')
     scope[1].update(refs)
-    if refs[receiving_ref(context)]:
-        gate = projection_helper()._FILE_EFFECT
-        scope[2].callback(gate.reset, gate.set(lambda: _receiving_file_effect(context, refs)))
-    return context
+    gate = projection_helper()._RECEIVING
+    effect = functools.partial(_receiving_file_effect, context, refs) if refs[receiving_ref(context)] else contextlib.nullcontext
+    scope[2].callback(gate.reset, gate.set((refs, effect)))
 
 
 def _receiving_guard(context):
@@ -6625,7 +6627,7 @@ def _superseding_action(context):
         refs.update(dict.fromkeys(record['fields']['vetoes']))
         if not refs_match(context['repo'], refs):
             raise TypedPublicationRefusal('RECEIVING_REQUIRED')
-    return _bind_receiving_cut(context, refs)
+    _bind_receiving_cut(context, refs)
 
 
 def _check_receiving(context):
@@ -6819,7 +6821,7 @@ def publish_typed_pair_v1(context, facts_path, expected_candidate):
             raise TypedPublicationRefusal('EPOCH_ALREADY_RECEIPTED', target)
         progress = facts['expected']['boundary'] == typed.PROGRESS
         if not progress:
-            context = _superseding_action(context)
+            _superseding_action(context)
         admission = stack.enter_context(_typed_compiler_admission(context))
         if intent is not None and intent['candidate']['manifest_sha256'] == expected_candidate:
             if (intent['schema'] != typed.INTENT_SCHEMA
@@ -7021,7 +7023,7 @@ def resume_legacy_continuity_v1(context, boundary, epoch):
                    observed['invalidation'] or 'none', boundary, epoch, action]
             raw = ('\t'.join(row) + '\n').encode('utf-8')
             ref = receipt_ref(context, epoch)
-            context = _superseding_action(context)
+            _superseding_action(context)
             _dg18_unheld_effect_v1(context)
             oid = write_blob(context, raw)
             guards = {context[name + '_ref']: observed[name]

@@ -448,7 +448,10 @@ class Publication(unittest.TestCase):
     def test_pre_pointer_enrolled_recovery(self):
         self.check_enrolled_recovery(True)
 
-    def check_enrolled_recovery(self, typed):
+    def test_pre_pointer_enrolled_foreign_invalidation(self):
+        self.check_enrolled_recovery(True, preempt=True)
+
+    def check_enrolled_recovery(self, typed, *, preempt=False):
         self.ready(role='health')
         cut = c._typed_publication_ref(self.ctx, self.target) if typed else self.epoch
         original = c.update_refs
@@ -487,6 +490,16 @@ class Publication(unittest.TestCase):
             self.assertEqual(self.ref(self.r.ref), attempt)
             (folder / 'appointment.json').write_bytes(raw)
         r = gate.Receiver(folder, gate.digest(raw), plan['receiver'])
+        if preempt:
+            result = self.subject.claim('--invalidate-continuity', self.ctx['controller'], '--boundary',
+                                        'manual-resume', '--event', 'separate-fixture-episode')
+            self.assertEqual(result.returncode, 0, result.stderr)
+            with self.assertRaises(gate.Hold):
+                r.enroll()
+            self.assertEqual(self.ref(self.r.ref), attempt)
+            self.assertEqual(self.ref(cut), allocation)
+            self.assertIsNone(self.ref(self.receipt))
+            return
         decision = r.receive(r.enroll())
         self.assertNotEqual(r.prefix, self.r.prefix)
         key = permit(r, decision, 'retry', facts_sha256=gate.digest(self.path.read_bytes()),
