@@ -189,7 +189,7 @@ class Receiver:
     def record(self, phase, prior, fields, guards, *, recheck=None):
         context = self.context
         body = dict(phase=phase, prior=prior, appointment=self.appointment,
-                    issuer=self.plan['issuer'], receiver=self.plan['receiver'], operation=self.key,
+                    issuer=self.plan['issuer'], receiver=self.plan['receiver'], directory=str(self.directory), operation=self.key,
                     observation=self.plan['observation_sha256'], observation_directory=self.observation_directory, fields=fields,
                     cut={name: self.plan[name] for name in ('subject', 'role', 'epoch', 'receipt', 'marker', 'pointer', 'invalidation', 'operation_sha256')})
         oid = claim.write_blob(context, claim.canonical(body))
@@ -201,11 +201,32 @@ class Receiver:
         self.current(oid)
         return oid
 
+    def check_partial(self, old):
+        recovery = self.plan.get('recovery')
+        require(old['fields']['action'] in PUBLICATIONS and recovery is not None,
+                'no established recoverable partial publication')
+        binding = old['fields']['publication']
+        require(binding['target'] == claim.next_epoch(self.plan['epoch'])
+                and binding['predecessor'] == self.plan['receipt']
+                and digest(claim.read_regular(self.directory / 'facts.json')) == binding['facts_sha256'],
+                'changed interrupted publication')
+        refs = self.guards()
+        require(claim.read_refs(self.repo, refs) == refs, 'changed partial publication')
+        if self.plan['pointer'] is None:
+            _, intent, _ = claim._typed_read_intent(self.context, claim._load_typed_pair_module(), binding['target'])
+            review = intent['candidate']
+        else:
+            epoch, _ = claim.read_epoch(self.context, binding['target'])
+            review = epoch['progress_review']
+        require(review['manifest_sha256'] == binding['manifest_sha256'], 'different partial publication')
+        return refs
+
     def enroll(self):
         """Before relying on an operation, reserve its dependency even if receiving fails."""
         check_time(self.plan['receive_until_ns'])
         prior = self.plan['previous']
         terminal = None
+        partial = None
         entry_cut = {}
         if prior is not None:
             require(claim.read_ref(self.repo, self.ref) == prior, 'stale previous cut')
@@ -221,6 +242,11 @@ class Receiver:
                     require(old.get('operation') != self.key and self.completed(binding, terminal)
                             and self.plan['receipt'] == target + '@' + terminal[target],
                             'completed effect not established at the new cut')
+                elif (old['phase'] == 'attempt' and self.plan.get('recovery') is not None
+                      and self.plan.get('prior_disposition_sha256')):
+                    require(old['fields'].get('entry_ref') and old['cut']['role'] == self.plan['role'] == 'health',
+                            'disputed source or entry outside partial reconciliation')
+                    partial = self.check_partial(old)
                 else:
                     idle = old['phase'] in ('pending', 'affirmed') or (
                         old['phase'] == 'attempt' and old['fields']['action'] in ('use-health', 'promote'))
@@ -249,23 +275,7 @@ class Receiver:
                     require(entry and claim.read_ref(self.repo, entry) is None, 'publication entry uncertain')
                     entry_cut[entry] = None
                 elif old['phase'] == 'attempt':
-                    recovery = self.plan.get('recovery')
-                    require(old['fields']['action'] in PUBLICATIONS and recovery is not None,
-                            'no established recoverable partial publication')
-                    binding = old['fields']['publication']
-                    require(binding['target'] == claim.next_epoch(self.plan['epoch'])
-                            and binding['predecessor'] == self.plan['receipt']
-                            and digest(claim.read_regular(self.directory / 'facts.json')) == binding['facts_sha256'],
-                            'changed interrupted publication')
-                    refs = self.guards()
-                    require(claim.read_refs(self.repo, refs) == refs, 'changed partial publication')
-                    if self.plan['pointer'] is None:
-                        _, intent, _ = claim._typed_read_intent(self.context, claim._load_typed_pair_module(), binding['target'])
-                        review = intent['candidate']
-                    else:
-                        epoch, _ = claim.read_epoch(self.context, binding['target'])
-                        review = epoch['progress_review']
-                    require(review['manifest_sha256'] == binding['manifest_sha256'], 'different partial publication')
+                    self.check_partial(old)
         require(prior is not None or self.plan.get('interrupted') is None, 'missing interrupted head')
         prior_vetoes = [] if prior is None else old['fields']['vetoes']
         require(self.cancel not in prior_vetoes, 'reconcile dependency lineage')
@@ -291,7 +301,9 @@ class Receiver:
             disposition = 'NO_RELIANCE_ON_PRIOR_OPERATION'
             result = old['fields'].get('result', {})
             output = result.get('receipt_token')
-            if terminal is not None or output:
+            if partial is not None:
+                disposition = 'RECONCILED_PARTIAL_PUBLICATION'
+            elif terminal is not None or output:
                 attempt = old if terminal else claim.decode_json(claim.read_blob(self.repo, old['prior']))
                 binding = attempt['fields']['publication']
                 target = claim.receipt_ref(self.context, binding['target'])
@@ -311,10 +323,10 @@ class Receiver:
                     and ruling == dict(reason=ruling['reason'], disposition=disposition,
                                        issuer=self.plan['issuer'], previous=prior, conflicts=conflicts, basis_sha256=digest(basis),
                                        successor_operation=self.key, successor_observation=self.plan['observation_sha256'])
-                    and self.plan.get('interrupted') is None and self.plan.get('recovery') is None,
+                    and self.plan.get('interrupted') is None and (not self.plan.get('recovery') or partial is not None),
                     'unresolved prior conflict')
         else:
-            require(ruling_pin is None, 'inapplicable historical disposition')
+            require(ruling_pin is None and partial is None, 'inapplicable historical disposition')
         vetoes = [ref for ref in prior_vetoes if ref not in conflicts] + [self.cancel]
         fields = dict(vetoes=vetoes)
         if terminal:
@@ -324,6 +336,16 @@ class Receiver:
             fields['prior_disposition'] = ruling
         cut.update(entry_cut)
         with claim.rotation_lease(self.context):
+            if partial is not None:
+                original = Receiver(old['directory'], old['appointment'], old['receiver'])
+                snapshot = original.effects()
+                phase = self.plan['recovery']['phase']
+                require(snapshot['reconciliation']['head'] == prior
+                        and snapshot['reconciliation']['effect'] == 'BOUND_' + phase
+                        and snapshot['population']['refs'].get(old['fields']['entry_ref']) == prior
+                        and claim.canonical(snapshot) == basis, 'partial-effect census differs')
+                cut.update(partial)
+                fields['original_attempt'] = prior
             return self.record('pending', prior, fields, dict(cut, **{self.cancel: None}))
 
     def conflict(self, report):

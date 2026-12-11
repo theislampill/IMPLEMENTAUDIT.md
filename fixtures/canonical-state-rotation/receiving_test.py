@@ -612,6 +612,61 @@ class Publication(unittest.TestCase):
         self.assertEqual(archives(), before)
         self.assertIsNone(self.ref(self.receipt))
 
+    def test_pre_pointer_disputed_partial_needs_complete_census(self):
+        self.ready(role='health')
+        original = c._typed_replace_run_file
+        landed = []
+        def interrupt(ctx, name, allowed, raw):
+            status = original(ctx, name, allowed, raw)
+            if status == 'WRITTEN':
+                landed.append((name, raw))
+                raise KeyboardInterrupt()
+            return status
+        with patch.object(c, '_typed_replace_run_file', interrupt), self.assertRaises(KeyboardInterrupt):
+            self.dispatch()
+        self.assertEqual(len(landed), 1)
+        r = self.r
+        attempt = self.ref(r.prefix+'attempt')
+        veto = r.conflict('original health delivery disputed after T2')
+        snapshot = r.effects()
+        self.assertEqual(snapshot['reconciliation']['effect'], 'BOUND_TYPED_INTENT')
+        name, raw = landed[0]
+        self.assertEqual(snapshot['population']['run_members'][name]['sha256'], gate.digest(raw))
+        intent = self.ref(c._typed_publication_ref(self.ctx, self.target))
+        folder = self.folder/'replacement'
+        folder.mkdir()
+        new = create(folder, self.ctx, 'health', self.predecessor, op='independent-subsequent')
+        for filename, value in [('facts.json', self.path.read_bytes()),
+                                ('prior-owner.json', (r.directory/'owner.json').read_bytes())]:
+            (folder/filename).write_bytes(value)
+        plan = dict(new.plan, previous=attempt, reconciliation=attempt,
+                    recovery=dict(phase='TYPED_INTENT', intent_oid=intent))
+        def appointment(basis):
+            rule = dict(reason='Independent health observation; verify the exact landed files and typed cut.',
+                        disposition='RECONCILED_PARTIAL_PUBLICATION', issuer=plan['issuer'],
+                        previous=attempt, conflicts={r.cancel:veto}, basis_sha256=gate.digest(basis),
+                        successor_operation=new.key, successor_observation=plan['observation_sha256'])
+            ruling = c.canonical(rule)
+            (folder/'prior-disposition.json').write_bytes(ruling)
+            (folder/'prior-disposition-evidence').write_bytes(basis)
+            raw = c.canonical(dict(plan, prior_disposition_sha256=gate.digest(ruling)))
+            (folder/'appointment.json').write_bytes(raw)
+            return gate.Receiver(folder, gate.digest(raw), plan['receiver'])
+        with self.assertRaisesRegex(gate.Hold, 'partial-effect census differs'):
+            appointment(b'changed name alone').enroll()
+        self.assertEqual(self.ref(r.ref), attempt)
+        receiver = appointment(c.canonical(snapshot))
+        decision = receiver.receive(receiver.enroll())
+        key = permit(receiver, decision, 'retry', facts_sha256=gate.digest(self.path.read_bytes()),
+                     target=self.target, pending_epoch=None, manifest_sha256=self.manifest,
+                     reconciled_refs=gate.digest(c.git(r.repo,'show-ref')))
+        result = receiver.dispatch(decision,key)
+        self.assertEqual(result['result']['receipt_token'], self.receipt+'@'+self.ref(self.receipt))
+        self.assertEqual(self.ref(r.cancel),veto)
+        self.assertEqual(self.ref(r.prefix+'attempt'),attempt)
+        self.assertEqual(self.ref(c._typed_publication_ref(self.ctx,self.target)),intent)
+        self.assertEqual((self.subject.run/name).read_bytes(), landed[0][1])
+
     def test_pre_pointer_fresh(self):
         self.ready(role='health')
         result = self.dispatch()
