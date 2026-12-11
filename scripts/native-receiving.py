@@ -462,7 +462,9 @@ class Receiver:
                 return 'BOUND_' + claim._pending_progress_phase(epoch, claim.authorities(self.context), intent)
         archive_ref = binding.get('archive_ref')
         if archive_ref and observed[archive_ref]:
-            manifest = claim.decode_json(claim.read_blob(self.repo, observed[archive_ref]))
+            raw = claim.read_blob(self.repo, observed[archive_ref])
+            require(raw.endswith(b'\n'), 'archive framing')
+            manifest = claim.decode_json(raw[:-1])
             if (manifest.get('claim_id') == self.context['claim_id']
                     and manifest.get('progress_facts_sha256') == binding['canonical_facts_sha256']
                     and manifest['predecessor']['receipt_oid'] == binding['predecessor'].split('@')[1]):

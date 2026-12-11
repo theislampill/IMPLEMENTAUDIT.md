@@ -209,7 +209,7 @@ class FixtureProjection:
         return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
 
     def prepare_canonical_draft(self, repo, run_root, controller, generation, owner_map_path, predecessor, calibration,
-                                *, _before_archive=None):
+                                *, _before_archive=None, owner_guards=None):
         if not calibration.get("trigger", True):
             return {"triggered": False}
         state = Path(predecessor["state_path"]).read_bytes()
@@ -221,7 +221,10 @@ class FixtureProjection:
             _before_archive()
         oid = self.fixture.blob(raw)
         ref = f"refs/implementaudit/state-archives/{controller}/{generation}"
-        self.fixture.git("update-ref", ref, oid, "0" * 40)
+        if owner_guards is None:
+            self.fixture.git("update-ref", ref, oid, "0" * 40)
+        else:
+            self.publish_guarded_archive(repo, None, ref, oid, owner_guards)
         return {"triggered": True, "archive_ref": ref,
                 "archive_manifest_oid": oid, "archive_manifest_sha256": hashlib.sha256(raw).hexdigest(),
                 "source_state_sha256": hashlib.sha256(state).hexdigest(),
@@ -372,7 +375,9 @@ class TransactionControls(unittest.TestCase):
         self.addCleanup(sys.modules.pop, spec.name, None)
         self.projection = FixtureProjection(self.fixture)
         # Keep authority-ref observation real before replacing the projection loader.
-        self.projection.read_posix_ref_population = self.owner.projection_helper().read_posix_ref_population
+        helper = self.owner.projection_helper()
+        self.projection.read_posix_ref_population = helper.read_posix_ref_population
+        self.projection.publish_guarded_archive = helper._publish_progress_archive
         self.patch = mock.patch.object(self.owner, "projection_helper", return_value=self.projection, create=True)
         self.patch.start()
         self.addCleanup(self.patch.stop)

@@ -393,6 +393,25 @@ class Publication(unittest.TestCase):
             self.dispatch()
         self.assertIsNone(self.ref(self.epoch))
 
+    def test_conflicted_unentered_publication(self):
+        self.ready(role='health')
+        record = self.r.record
+        def stop(phase, *args, **kwargs):
+            result = record(phase, *args, **kwargs)
+            if phase == 'attempt':
+                raise KeyboardInterrupt()
+            return result
+        with patch.object(self.r, 'record', stop), self.assertRaises(KeyboardInterrupt):
+            self.dispatch()
+        attempt = self.ref(self.r.prefix+'attempt')
+        conflict = self.r.conflict('disputed observation before publisher entry')
+        independent_after_disposition(self, self.r, self.predecessor, attempt, conflict)
+        self.assertEqual(self.ref(self.r.cancel), conflict)
+        self.assertIsNone(self.ref(self.receipt))
+        self.assertIsNone(self.ref(self.r.prefix+'publication-entry'))
+        with self.assertRaises(gate.Hold):
+            self.dispatch()
+
     def test_fresh_recovery_requires_reconciliation(self):
         class Interrupted(BaseException):
             pass
@@ -459,6 +478,14 @@ class Publication(unittest.TestCase):
                               dict(phase='ALLOCATED', epoch_oid=allocation, intent_oid=None)))
         raw = c.canonical(plan)
         (folder / 'appointment.json').write_bytes(raw)
+        if typed:
+            replacement = dict(plan, invalidation=self.ref(self.ctx['invalidation_ref']))
+            other = c.canonical(replacement)
+            (folder / 'appointment.json').write_bytes(other)
+            with self.assertRaisesRegex(gate.Hold, 'unrelated or resolved interruption'):
+                gate.Receiver(folder, gate.digest(other), plan['receiver']).enroll()
+            self.assertEqual(self.ref(self.r.ref), attempt)
+            (folder / 'appointment.json').write_bytes(raw)
         r = gate.Receiver(folder, gate.digest(raw), plan['receiver'])
         decision = r.receive(r.enroll())
         self.assertNotEqual(r.prefix, self.r.prefix)
@@ -634,8 +661,8 @@ class Publication(unittest.TestCase):
         self.assertIsNone(self.ref(self.r.prefix+"received"))
         self.assertIsNotNone(self.ref(self.r.prefix+"attempt"))
         cut = self.r.effects()
-        self.assertEqual(cut['reconciliation']['effect'], 'NO_PUBLICATION_ENTRY_AT_THIS_CUT')
-        self.assertNotIn(self.r.prefix + 'publication-entry', cut['population']['refs'])
+        self.assertEqual(cut['reconciliation']['effect'], 'BOUND_ARCHIVE_PREPARATION')
+        self.assertIn(self.r.prefix + 'publication-entry', cut['population']['refs'])
         self.assertEqual(self.r.reconcile()["record"]["phase"],"attempt")
 
     def test_conflict_after_effect(self):
