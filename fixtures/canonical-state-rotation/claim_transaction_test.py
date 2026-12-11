@@ -378,6 +378,7 @@ class TransactionControls(unittest.TestCase):
         helper = self.owner.projection_helper()
         self.projection.read_posix_ref_population = helper.read_posix_ref_population
         self.projection.publish_guarded_archive = helper._publish_progress_archive
+        self.projection._FILE_EFFECT = helper._FILE_EFFECT
         self.patch = mock.patch.object(self.owner, "projection_helper", return_value=self.projection, create=True)
         self.patch.start()
         self.addCleanup(self.patch.stop)

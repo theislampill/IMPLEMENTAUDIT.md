@@ -148,8 +148,8 @@ POINTER_KEYS = {"schema", "controller", "claim_id", "run_root_identity",
                 "projection_schema", "state_sha256", "roadmap_sha256",
                 "protected_manifest_sha256", "archive_manifest_sha256", "exact_next_action"}
 MAX_BYTES = 64 * 1024 * 1024
-_PROJECTION_MODULE_BYTES = 206296
-_PROJECTION_MODULE_SHA256 = 'cb1922587bec170f72eae075648a90c59e575f211e44e941645875841d3d9cfc'
+_PROJECTION_MODULE_BYTES = 206459
+_PROJECTION_MODULE_SHA256 = '54e9180cb3623c3dfb1c6f9d73a805ba43d8ab2c27d607869f43c1d48d53459f'
 _TYPED_PAIR_MODULE_BYTES = 71508
 _TYPED_PAIR_MODULE_SHA256 = '1f76dd75deace01d6ab94821961b0e668edf4a2203c067d64814f4c37d91a92f'
 
@@ -1569,12 +1569,18 @@ def native_lock(path, *, blocking):
             os.close(fd)
 
 
+_RECEIVING_LEASE = contextvars.ContextVar('current_receiving_lease', default=None)
+
+
+@contextlib.contextmanager
 def rotation_lease(context):
     common = Path(_git_text(context['repo'], "rev-parse", "--path-format=absolute", "--git-common-dir"))
     safe_chain(common)
     # This shared Git-common lease serializes rotations across linked worktrees.
     # Native boundaries take only namespace.gate and therefore can preempt it.
-    return native_lock(common / "implementaudit-r0039-rotation.gate", blocking=False)
+    with native_lock(common / "implementaudit-r0039-rotation.gate", blocking=False), contextlib.ExitStack() as stack:
+        stack.callback(_RECEIVING_LEASE.reset, _RECEIVING_LEASE.set((context, {}, stack)))
+        yield
 
 
 def namespace_gate(context):
@@ -1685,8 +1691,7 @@ def update_refs(context, updates, guards, *, observation=None, claim_recheck=Non
     """
     _check_forwarded_owner_operation_v1()
     repo = context['repo']
-    if '_dependency_refs' in context:
-        guards = dict(guards, **context['_dependency_refs'])
+    guards = dict(guards, **_dependency_refs(context))
     if set(updates) & set(guards):
         raise RotationError("transaction contains overlapping guard and mutation refs")
     for ref, (new, old) in updates.items():
@@ -5095,7 +5100,7 @@ def run_canonical_rotation_v1(context, owner_map_path, calibration, *, tokenizer
                 token_input['native_observation'] = native_lease
             preparation_args = (context['repo'], context['run_root'], context['controller'], generation,
                                 owner_map_path, predecessor, calibration)
-            preparation_options = dict(token_input, owner_guards=context['_dependency_refs'], _before_archive=lambda: _dg18_maintenance_effect_v1(
+            preparation_options = dict(token_input, owner_guards=_dependency_refs(context), _before_archive=lambda: _dg18_maintenance_effect_v1(
                 context, 'read_selected_dg18_rotation_hold_v1'))
             try:
                 prepared = helper.prepare_canonical_draft(*preparation_args, **preparation_options)
@@ -5197,7 +5202,7 @@ def resume_native_generation_v1(context, boundary, epoch, pointer_token, invalid
         with RetainedInputs(paths) as observation:
             prepared = projection_helper().prepare_native_resume_draft(context['repo'], context['run_root'],
                         context['controller'], next_epoch(predecessor['projection_generation_id']), predecessor,
-                        native_boundary=source['invalidation']['boundary'], owner_guards=context['_dependency_refs'])
+                        native_boundary=source['invalidation']['boundary'], owner_guards=_dependency_refs(context))
             observation.verify()
             validate_prepared(context, prepared, predecessor)
             if authorities(context) != source['observed']:
@@ -5259,7 +5264,7 @@ def run_c02_correction_v1(context, correction_record_oid):
             if not callable(prepare):
                 raise RotationError('C02 projection preparation interface is unavailable')
             prepared = prepare(context['repo'], context['run_root'], context['controller'],
-                               next_epoch(predecessor['projection_generation_id']), predecessor, correction, owner_guards=context['_dependency_refs'])
+                               next_epoch(predecessor['projection_generation_id']), predecessor, correction, owner_guards=_dependency_refs(context))
             observation.verify()
             validate_prepared(context, prepared, predecessor)
             if authorities(context) != source['observed']:
@@ -6435,12 +6440,9 @@ def _typed_replace_run_file(context, name, allowed, raw):
                 os.close(descriptor)
         try:
             with contextlib.ExitStack() as stack:
-                if context.get('_progress_leaves'):
+                if _RECEIVING_LEASE.get() is not None or context.get('_progress_leaves'):
                     stack.enter_context(namespace_gate(context))
-                    refs = _receiving_guard(context)
-                    stack.enter_context(receiving_leaf_gate(context))
-                    if not refs_match(context['repo'], refs):
-                        raise TypedPublicationRefusal('RECEIVING_REQUIRED')
+                    stack.enter_context(_receiving_file_effect(context, _receiving_guard(context)))
                 pin.verify()
                 if _typed_leaf(pin, name) != before:
                     raise TypedPublicationRefusal('FOREIGN_RUN_FILE', name + ' changed before replacement')
@@ -6580,9 +6582,35 @@ def receiving_ref(context):
     return 'refs/implementaudit/receiving/' + context['controller']
 
 
+def _dependency_refs(context):
+    scope = _RECEIVING_LEASE.get()
+    return scope[1] if scope and scope[0] is context else {}
+
+
+@contextlib.contextmanager
+def _receiving_file_effect(context, refs):
+    with receiving_leaf_gate(context):
+        if not refs_match(context['repo'], refs):
+            raise TypedPublicationRefusal('RECEIVING_REQUIRED')
+        if '_receiving_deadline' in context:
+            context['_receiving_deadline']()
+        yield
+
+
+def _bind_receiving_cut(context, refs):
+    scope = _RECEIVING_LEASE.get()
+    if not scope or scope[0] is not context:
+        raise RotationError('receiving check outside its owned lease')
+    scope[1].update(refs)
+    if refs[receiving_ref(context)]:
+        gate = projection_helper()._FILE_EFFECT
+        scope[2].callback(gate.reset, gate.set(lambda: _receiving_file_effect(context, refs)))
+    return context
+
+
 def _receiving_guard(context):
     check = context.get('_receiving')
-    return check() if check else context.get('_dependency_refs', {receiving_ref(context): None})
+    return check() if check else (_dependency_refs(context) or {receiving_ref(context): None})
 
 
 def _superseding_action(context):
@@ -6597,7 +6625,7 @@ def _superseding_action(context):
         refs.update(dict.fromkeys(record['fields']['vetoes']))
         if not refs_match(context['repo'], refs):
             raise TypedPublicationRefusal('RECEIVING_REQUIRED')
-    return dict(context, _dependency_refs=refs)
+    return _bind_receiving_cut(context, refs)
 
 
 def _check_receiving(context):
@@ -6667,6 +6695,8 @@ def _publish_progress(context, facts, raw, expected, stack):
         return _typed_result(target, expected, status='EXACT_RETRY_NO_EFFECT',
                              receipt_token=joined['receipt_token'], warnings=[])
     _check_receiving(context)
+    if '_receiving' in context:
+        _bind_receiving_cut(context, _receiving_guard(context))
     _dg18_unheld_effect_v1(context)
     admission = stack.enter_context(_typed_compiler_admission(context))
     typed, compiler, identity = typed_pair_helper(context, admission)
@@ -6866,7 +6896,6 @@ def publish_typed_pair_v1(context, facts_path, expected_candidate):
             guards[anchor_ref(context, intent_oid)] = intent_oid
             if not refs_match(context['repo'], guards):
                 raise TypedPublicationRefusal('STALE_CANDIDATE', 'progress custody changed before replacement')
-        context = dict(context, _progress_leaves=True)
         # T3: owned files in fixed order; never over bytes outside the allowed set.
         for name in candidate['write_order']:
             for selected in admission['retained']:

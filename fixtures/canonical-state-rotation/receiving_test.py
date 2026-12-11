@@ -633,6 +633,24 @@ class Publication(unittest.TestCase):
         self.assertIsNone(self.ref(self.receipt))
         self.assertEqual(self.r.reconcile()['record']['phase'], 'attempt')
 
+    def test_report_before_draft_creation(self):
+        self.ready()
+        helper = c.projection_helper()
+        original = helper._write_preparation_draft_v1
+        directories = []
+        def report(root, generation, *args, **kwargs):
+            folder = root / 'state-generations' / generation / 'draft'
+            directories.append(folder)
+            self.assertFalse(folder.exists())
+            self.r.conflict('reported before draft creation')
+            return original(root, generation, *args, **kwargs)
+        with patch.object(helper, '_write_preparation_draft_v1', report), self.assertRaises(gate.Hold):
+            self.dispatch()
+        self.assertEqual(len(directories), 1)
+        self.assertFalse(directories[0].exists())
+        self.assertIsNone(self.ref(self.receipt))
+        self.assertEqual(self.r.reconcile()['effect'], 'BOUND_ARCHIVE_PREPARATION')
+
     def test_success(self):
         self.ready()
         with self.assertRaises(c.TypedPublicationRefusal):

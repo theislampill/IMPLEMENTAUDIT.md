@@ -2,6 +2,7 @@
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 import receiving_test as receiving
 import claim_transaction_test as transaction
 import c02_publication_test as correction
@@ -67,9 +68,14 @@ class Routes(unittest.TestCase):
         self.assertEqual(s.owner.read_ref(r.repo, peer), oid)
 
     def test_effectful_recovery_hold(self):
-        s = self.subject(transaction.TransactionControls)
-        s.projection.crash_after_pointer = True
-        with self.assertRaises(KeyboardInterrupt):
+        s = self.subject(transaction.RealHelperIntegration)
+        original = s.helper.read_canonical_generation
+        def interrupt(repo, root, pointer, *args, **kwargs):
+            selected = s.owner.read_ref(repo, s.context['pointer_ref'])
+            if selected and selected == s.owner._typed_blob_oid(s.owner.canonical(pointer)):
+                raise KeyboardInterrupt()
+            return original(repo, root, pointer, *args, **kwargs)
+        with patch.object(s.helper, 'read_canonical_generation', interrupt), self.assertRaises(KeyboardInterrupt):
             s.rotate()
         ref = s.owner.receipt_ref(s.context, 'G0001')
         r, pending = enroll(self, s, ref+'@'+s.owner.read_ref(s.fixture.repo, ref))

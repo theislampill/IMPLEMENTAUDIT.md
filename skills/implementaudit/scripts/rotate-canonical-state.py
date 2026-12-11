@@ -1547,9 +1547,12 @@ def _anchor_object(repo: Path, controller: str, raw: bytes, *, recheck=None, gua
     return oid
 
 
+_FILE_EFFECT = contextvars.ContextVar('claimed_projection_file_effect', default=contextlib.nullcontext)
+
+
 def _mkdir(path: Path, root: Path) -> None:
     _check_owner_operation_v1()
-    with _directory_handle(path, root, create=True) as (descriptor, verify):
+    with _FILE_EFFECT.get()(), _directory_handle(path, root, create=True) as (descriptor, verify):
         verify()
         if _WINDOWS is not None:
             descriptor.flush()
@@ -1561,7 +1564,8 @@ def _mkdir(path: Path, root: Path) -> None:
 def _write_verified(path: Path, raw: bytes, root: Path, mode: int = 0o444) -> None:
     _check_owner_operation_v1()
     require_safe_directory_chain(path.parent, root)
-    write_new_regular(path, raw, mode, custody_root=root)
+    with _FILE_EFFECT.get()():
+        write_new_regular(path, raw, mode, custody_root=root)
     _check_owner_operation_v1()
 
 

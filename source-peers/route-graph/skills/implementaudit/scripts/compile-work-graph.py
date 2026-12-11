@@ -1486,7 +1486,7 @@ def _native_document(data, path, schema):
     if obj.get('schema') != schema:
         raise WorkGraphError(f'{path}: unknown native metadata schema')
     return obj
-_NATIVE_STATIC_OWNER_SHA256 = 'fa4c5629c2bcf839e4c5a580a5c8379e35cc9492bfa784f26b029134174fee6d'
+_NATIVE_STATIC_OWNER_SHA256 = 'c8183115fe2417389b3741d880616162933b89512977ac1e984e2b5afb96d80a'
 _NATIVE_STATIC_OWNER_BYTES = 469470
 _NATIVE_STATIC_OWNER_PROFILES_V1 = {
     'e851734f2eefa852096891c1898952861fe67fddea1b89b297c3ab0433f9e9e4': 446781,
@@ -1511,7 +1511,7 @@ _NATIVE_STATIC_OWNER_PROFILES_V1 = {
     '1b47e79b7255858cc3f1e5eafdfa8b63b7a83172ed022442e1eb25dda2419bb3': 465639,
     'bcc4e08e8b7dec1392ed53f78b97480c81d1d2ebd673a94d97d37881ee82865f': 466916,
     'fa4e67f567bac30e17b88fcb7185c42afe595ec90bf7c9ab8ce45350f6f3c12e': 468193,
-    'fa4c5629c2bcf839e4c5a580a5c8379e35cc9492bfa784f26b029134174fee6d': 469470,
+    'c8183115fe2417389b3741d880616162933b89512977ac1e984e2b5afb96d80a': 469470,
 }
 NATIVE_SOURCE_MAX_ENTRIES = 1024
 NATIVE_SOURCE_MAX_FILES = 256
@@ -1521,6 +1521,25 @@ NATIVE_READ_MAX_ENTRIES = 4096
 NATIVE_READ_MAX_FILE_BYTES = 16 * 1024 * 1024
 NATIVE_READ_MAX_TOTAL_BYTES = 64 * 1024 * 1024
 NATIVE_STATIC_MAX_DEPTH = 16
+def _profiled_source(path, before, profiles, identity, changed):
+    flags = os.O_RDONLY | getattr(os, 'O_BINARY', 0) | getattr(os, 'O_NOFOLLOW', 0) | getattr(os, 'O_NONBLOCK', 0)
+    with os.fdopen(os.open(path, flags), 'rb') as stream:
+        opened = identity(os.fstat(stream.fileno()))
+        if opened != identity(before):
+            raise changed
+        raw = stream.read(max(profiles.values()) + 1)
+        after = identity(os.fstat(stream.fileno()))
+    if opened != after or after != identity(path.lstat()) or len(raw) != profiles.get(hashlib.sha256(raw).hexdigest()):
+        raise changed
+    return raw
+
+def _module_from_profile(name, path, raw):
+    import types
+    module = types.ModuleType(name)
+    module.__file__ = str(path)
+    exec(compile(raw, str(path), 'exec'), module.__dict__)
+    return module
+
 def _native_static_owner_module_v1():
     """Load exact source bytes, never execute an import-path reread."""
     import stat
@@ -1539,22 +1558,9 @@ def _native_static_owner_module_v1():
                 or getattr(before, 'st_file_attributes', 0) & 0x400):
             raise OSError('source owner aliases another object')
         identity = lambda s: (s.st_dev, s.st_ino, s.st_mode, s.st_nlink, s.st_size, s.st_mtime_ns, s.st_ctime_ns)
-        flags = (os.O_RDONLY | getattr(os, 'O_BINARY', 0) | getattr(os, 'O_NOFOLLOW', 0)
-                 | getattr(os, 'O_NONBLOCK', 0))
-        with os.fdopen(os.open(path, flags), 'rb') as stream:
-            opened = os.fstat(stream.fileno())
-            if identity(opened) != identity(before):
-                raise OSError('source owner changed before read')
-            raw = stream.read(max(_NATIVE_STATIC_OWNER_PROFILES_V1.values()) + 1)
-            after = os.fstat(stream.fileno())
-        final = path.lstat()
-        if (identity(before) != identity(opened) or identity(opened) != identity(after)
-                or identity(after) != identity(final)
-                or len(raw) != _NATIVE_STATIC_OWNER_PROFILES_V1.get(hashlib.sha256(raw).hexdigest())):
-            raise OSError('source owner byte identity changed')
-        module = types.ModuleType('_implementaudit_r0035_static_owner')
-        module.__file__ = str(path)
-        exec(compile(raw, str(path), 'exec'), module.__dict__)
+        raw = _profiled_source(path, before, _NATIVE_STATIC_OWNER_PROFILES_V1, identity,
+                               OSError('source owner byte identity changed'))
+        module = _module_from_profile('_implementaudit_r0035_static_owner', path, raw)
         required = ('_run_git', '_read_repository_path', '_native_child_environment',
                     '_native_cleanup_private_closure', '_native_module_from_bytes')
         if any(not callable(getattr(module, name, None)) for name in required):
@@ -2066,7 +2072,7 @@ _NATIVE_COMBINED_CURRENT_PAIR_V1 = (
 _NATIVE_SIX_SOURCE_PAIR_V1 = (
     '50e2417a05007b34f38417fb891c8e6f806c7df25d008659939f2dc08b2a0383',
     'd8b046b5417dce13ed66a5ac5fffaf3d18fae40c97d42aef8b38470500d575a6')
-_NATIVE_CONTINUITY_TRANSPORT_SHA256 = 'b81c10fbd6aadfa78dedc3ecadf2ed3c3077ed0468716ca7bef0698aceaa0f75'
+_NATIVE_CONTINUITY_TRANSPORT_SHA256 = '5565384b0384605e1de89fc43c6109ea777004d5ed3132a2996e9593d2b860f7'
 _NATIVE_CONTINUITY_TRANSPORT_BYTES = 140017
 
 
@@ -2413,7 +2419,7 @@ _NATIVE_ROUTE_PRODUCER_PROFILES_V1 = {
     '7ecab75ac5be430104252ca1f9cafe3f8bd18bd39e3b1633bf49ae9684a7edec': 412951,
     '2b7ff48b45d8b6c858e34f3930049abcf2e6e1dfb6b4ca143f66ec88e9cfd5c9': 413192,
     'a3481380128f9f8e79269652afb1929162d35f6095bccccd4addb2bbcfdd34ec': 413433,
-    '0c7a8942bd161c8193c63ada6efde3866e4dc49a3efd5e2de06ae4eb260ec8fa': 413674,
+    '11f1f577c66be2506ce29ae764f584489fe10c19996a86373be82e2ebb6f8bb8': 413674,
 }
 
 
@@ -2621,30 +2627,18 @@ def _native_route_scope_module_v1():
     import stat
     import types
     path = pathlib.Path(__file__).resolve().with_name('route-transaction.py')
-    flags = os.O_RDONLY | getattr(os, 'O_BINARY', 0) | getattr(os, 'O_NOFOLLOW', 0) | getattr(os, 'O_NONBLOCK', 0)
     identity = lambda s: (s.st_dev, s.st_ino, s.st_mode, s.st_size, s.st_mtime_ns, s.st_ctime_ns)
     try:
         before = path.lstat()
         if (not stat.S_ISREG(before.st_mode) or stat.S_ISLNK(before.st_mode)
                 or getattr(before, 'st_file_attributes', 0) & 0x400):
             raise WorkGraphError('native route producer is not a non-aliased regular file')
-        with os.fdopen(os.open(path, flags), 'rb') as stream:
-            opened = os.fstat(stream.fileno())
-            if not stat.S_ISREG(opened.st_mode) or identity(opened) != identity(before):
-                raise WorkGraphError('native route producer source identity changed')
-            raw = stream.read(max(_NATIVE_ROUTE_PRODUCER_PROFILES_V1.values()) + 1)
-            after = os.fstat(stream.fileno())
-        named = path.lstat()
+        raw = _profiled_source(path, before, _NATIVE_ROUTE_PRODUCER_PROFILES_V1, identity,
+                               WorkGraphError('native route producer source identity changed'))
     except OSError as exc:
         raise WorkGraphError('native route producer is unavailable') from exc
-    if (identity(before) != identity(opened) or identity(opened) != identity(after)
-            or identity(after) != identity(named)
-            or _NATIVE_ROUTE_PRODUCER_PROFILES_V1.get(hashlib.sha256(raw).hexdigest()) != len(raw)):
-        raise WorkGraphError('native route producer source identity changed')
-    module = types.ModuleType('_implementaudit_r0035_route_scope_owner')
-    module.__file__ = str(path)
     try:
-        exec(compile(raw, str(path), 'exec'), module.__dict__)
+        module = _module_from_profile('_implementaudit_r0035_route_scope_owner', path, raw)
     except ImportError as exc:
         raise WorkGraphError('native route producer dependency is unavailable or mismatched') from exc
     if not callable(getattr(module, 'read_current_route_scope_v1', None)):
