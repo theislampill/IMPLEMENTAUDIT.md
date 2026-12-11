@@ -18,6 +18,7 @@ _typed_continuity_fixture = run_path(str(Path(__file__).with_name('typed_continu
 _selected_action_fixture = run_path(str(Path(__file__).with_name('selected_action_source_fixture.py')))
 _serial_archive_fixture = run_path(str(Path(__file__).with_name('serial_archive_source_fixture.py')))
 _receiving_fixture = run_path(str(Path(__file__).with_name('receiving_source_fixture.py')))
+_lifecycle_fixture = run_path(str(Path(__file__).with_name('lifecycle_source_fixture.py')))
 
 CHECKOUT=Path(__file__).resolve().parents[1]
 ROOT=CHECKOUT
@@ -2591,6 +2592,10 @@ class SerialArchiveReceiving(unittest.TestCase):
 @unittest.skipUnless(os.name=='posix','C5 source custody needs POSIX descriptor/mode controls')
 class OperationalReceiving(unittest.TestCase):
  def test_v53_held_selection_and_frozen_v52(self):
+  retained_temp=tempfile.TemporaryDirectory(prefix='c5-v53-retained-context-')
+  self.addCleanup(retained_temp.cleanup)
+  retained=_lifecycle_fixture['materialize'](CHECKOUT,Path(retained_temp.name),'c5')
+  self.enterContext(mock.patch.dict(globals(),ROOT=retained))
   L=load(ROOT/LOADER,'receiving_loader')
   S=load(ROOT/'scripts/qualify-work-graph-c5-setup.py','receiving_setup')
   with tempfile.TemporaryDirectory() as td:
@@ -2615,6 +2620,33 @@ class OperationalReceiving(unittest.TestCase):
    current.CHECK();frozen.CHECK()
 
 
+@unittest.skipUnless(os.name=='posix','C5 source custody needs POSIX descriptor/mode controls')
+class LifecycleGate(unittest.TestCase):
+ def test_v54_held_selection_and_frozen_v53(self):
+  L=load(ROOT/LOADER,'lifecycle_loader')
+  S=load(ROOT/'scripts/qualify-work-graph-c5-setup.py','lifecycle_setup')
+  with tempfile.TemporaryDirectory() as td:
+   prior=_lifecycle_fixture['materialize'](CHECKOUT,Path(td)/'prior','c5')
+   old=load(prior/LOADER,'lifecycle_prior')
+   for key in vars(old):
+    if key.isupper() and key!='ROOT':
+     self.assertEqual(literal(getattr(L,key)),literal(getattr(old,key)),key)
+   revision=L.R5_DG18_LIFECYCLE_SOURCE_REVISION
+   previous=L.R5_DG18_RECEIVING_SOURCE_REVISION
+   selection=L._selection(L.R5_HOSTED_PROFILE,revision)
+   held=L._selection(L.R5_HOSTED_PROFILE,previous)
+   self.assertEqual(set(selection[0])-set(held[0]),{selection[1],selection[3]})
+   self.assertEqual(set(held[0])-set(selection[0]),{held[1],held[3]})
+   self.assertEqual({k for k in selection[0].keys() & held[0].keys() if selection[0][k]!=held[0][k]},{COMPILER})
+   with self.assertRaises(ValueError):L._selection('foreign',revision)
+   current=S.hosted_current_owner(ROOT)
+   frozen=L._Engine(L.R5_HOSTED_PROFILE,source_revision=previous).load()
+   self.assertEqual(current.Q.LOADED_COMPILER,(ROOT/COMPILER).read_bytes())
+   self.assertEqual(frozen.Q.LOADED_COMPILER,(prior/COMPILER).read_bytes())
+   self.assertNotEqual(current.Q.LOADED_COMPILER,frozen.Q.LOADED_COMPILER)
+   current.CHECK();frozen.CHECK()
+
+
 if __name__=='__main__':
  _realhost_0175_fixture['prime'](CHECKOUT)
  _final_admission_fixture['prime'](CHECKOUT)
@@ -2623,6 +2655,7 @@ if __name__=='__main__':
  _selected_action_fixture['prime'](CHECKOUT)
  _serial_archive_fixture['prime'](CHECKOUT)
  _receiving_fixture['prime'](CHECKOUT)
+ _lifecycle_fixture['prime'](CHECKOUT)
  _managed_named_fixture['prime'](CHECKOUT)
  _compatibility_fixture['prime'](CHECKOUT)
  fixture=load(ROOT/'tests/c5-selected-source-fixture.py','pre_f_selected_fixture')

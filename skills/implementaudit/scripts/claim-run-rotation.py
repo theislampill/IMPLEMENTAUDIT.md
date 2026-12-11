@@ -148,8 +148,8 @@ POINTER_KEYS = {"schema", "controller", "claim_id", "run_root_identity",
                 "projection_schema", "state_sha256", "roadmap_sha256",
                 "protected_manifest_sha256", "archive_manifest_sha256", "exact_next_action"}
 MAX_BYTES = 64 * 1024 * 1024
-_PROJECTION_MODULE_BYTES = 206970
-_PROJECTION_MODULE_SHA256 = '465df938dca1ce6e189e859c5af7a5d61aa2ad68485c817105bb6e188b94964f'
+_PROJECTION_MODULE_BYTES = 206149
+_PROJECTION_MODULE_SHA256 = '8e0e774e901d9edc4e9cd0e192e9720ff383e7e3bdc53d453c0d5a56ecff5052'
 _TYPED_PAIR_MODULE_BYTES = 71508
 _TYPED_PAIR_MODULE_SHA256 = '1f76dd75deace01d6ab94821961b0e668edf4a2203c067d64814f4c37d91a92f'
 
@@ -729,15 +729,7 @@ def projection_helper():
     # __file__ or its independently selected native input owner.
     name = "_claim_owned_rotation_projection_" + _sha256(os.fsencode(path) + b'\0' + raw)
     if name not in sys.modules:
-        module = types.ModuleType(name)
-        module.__file__ = str(path)
-        module.__package__ = ""
-        sys.modules[name] = module
-        try:
-            exec(compile(raw, str(path), "exec"), module.__dict__)
-        except BaseException:
-            sys.modules.pop(name, None)
-            raise
+        _exec_typed_module(name, path, compile(raw, str(path), "exec"))
     module = sys.modules[name]
     for name in ("prepare_canonical_draft", "prepare_native_resume_draft",
                  "finalize_canonical_projection", "read_canonical_generation",

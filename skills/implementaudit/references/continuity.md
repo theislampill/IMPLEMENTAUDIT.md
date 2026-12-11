@@ -80,7 +80,9 @@ and require current continuity before continuing. A migrated pair uses the disti
 For work dependent on a native Job, require the matching repository
 operation kit and its native-receiving.py dispatch before effect. Missing
 or disputed delivery blocks progression. Never use matching facts, a JOIN
-or a lease as permission to retry. Unrelated work needs no kit.
+or a lease as permission to retry. For a partial publication, reconcile its
+typed intent or migrated epoch and obtain separate exact retry authority.
+Keep landed files, attempts and conflicts. Unrelated work needs no kit.
 
 For a current migrated pair, use the same prepare and publish commands
 with UPDATE and `expected.boundary` set to `ordinary-progress`. Bind the

@@ -2234,3 +2234,26 @@ authorizes each action. These identities are cooperative operating assignments.
   V53's nine-member acquisition allocation and earlier profiles are separately
   bound. See fixtures/canonical-state-rotation/receiving_test.py and
   tests/dg18-transport-v50.py. These controls do not award acceptance.
+
+### Successor receiving lifecycle
+
+The claim publisher owns typed intents before migration and epoch/publication
+records after migration. A receipt can establish an already-completed effect.
+Absence of the target receipt alone cannot establish that no effect occurred.
+The receiving operator owns an observation and each appointed attempt. Its
+immutable events and independent conflict ref survive process loss. A fresh
+appointment for an interrupted cut names the original operation, observation,
+prior head and exact phase. An attempted partial publication additionally
+requires exact original facts and manifest and fresh effect authority.
+A later report can withhold remaining effects after an earlier leaf has landed.
+The namespace gate excludes concurrent enrollment during a replacement. The
+short leaf gate orders the conflict ref write and the physical replacement.
+The receipt transaction cannot undo prior replacements.
+
+Rotation, resume, typed publication and C02 authority mutations can supersede
+the enrolled authority cut. Inert checks and already-current observation have
+different effects. Inspection of a released health or promotion result can
+persist a conflict after evidence drift. Reconciliation reads retained state
+without granting or spending authority. See scripts/native-receiving.py,
+the claim owner's receiving guards and fixtures/canonical-state-rotation/receiving_test.py.
+Qualification scope is recorded separately for each exercised route.

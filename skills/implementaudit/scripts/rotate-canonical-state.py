@@ -660,21 +660,8 @@ def full_or_calibration_contract_v1() -> dict:
 
 def _windows_or_calibration_v1(producer_sha256):
     return {
-        'schema': 'implementaudit.rotation-calibration-admission.v1',
-        'population_id': 'R0039-F1-CAL-v2',
-        'population_sha256': 'b3df1ff07d18f8f5de145cf6d10f48a15f0a0416b392d0ca84567dce6d23e497',
-        'byte_threshold': 131072,
-        'minimum_live_byte_reduction': 32768,
-        'maximum_runtime_ms': 5000,
-        'maximum_memory_bytes': 67108864,
-        'tokenizer': {'name': 'cl100k_base', 'implementation': 'tiktoken', 'version': '0.13.0'},
-        'calibration_host': {'host': 'codex-desktop', 'version': '2026-08-20'},
+        **token_calibration_contract_v1(),
         'admission_route': 'EXACT_BYTES_OR_TOKENS_OR_CONFIGURED_HEADROOM',
-        'host_qualification': 'SEPARATE_NOT_INFERRED',
-        'tokenizer_encoding_sha256': '223921b76ee99bde995b7ff738513eef100fb51d18c93597a113bcffe865b2a7',
-        'tokenizer_encoding_oid': 'f1f50811175d9446bcd26399db7108ef2969ad94',
-        'token_threshold': 32768,
-        'minimum_live_token_reduction': 8192,
         'context_health': 'EXISTING_NATIVE_OWNER_LEASE_REQUIRED',
         'context_health_threshold_bp': 2500,
         'context_health_semantics': 'CONFIGURED_OPERATIONAL_HEADROOM_EXACT_USAGE_AT_CUTOFF',

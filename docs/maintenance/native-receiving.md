@@ -12,3 +12,22 @@ Invoke the verified kit's Python entry scripts/native-receiving.py with the abso
 4. Report consequential conflicts immediately through conflict REASON against the originating appointment, including after an attempt. Stop dependents when information arrives. A separate immutable veto is checked in the same Git transaction as each guarded authority update. Earlier linearized effects can survive. Do not delete a veto. Missing output, receiver death, failed signal, lost acknowledgement or any interruption after attempt requires read-only reconciliation of every affected operation, ref, reservation, draft, receipt and result. Use reconcile for a read-only snapshot, never as a release. Preserve UNKNOWN and withhold further effects. A conflict on an ancestor blocks later releases in the enrolled lineage. No automatic recovery or authority renewal. The cooperating operator must deliver late reports and serialize its own authorization changes. Entirely unobserved interruption with a surviving success line remains indistinguishable (CSR01-R1).
 
 The Job owner alone records FORCED and RETIRED. The driver owns RESULT. The receiver operates after that Job and has separate cost. A dependent measured publication includes its receiving checks. No broader performance claim follows. Keep health-only historical scope, unprovisioned accepting leases, issuer withdrawal, live C02 and Desktop enclosure exclusions, old evidence legends and no-replay decisions with this distribution. Preserve all historical limits. Do not distribute until the owner has authorized the exact combined delivery.
+
+For a pre-pointer partial publication bind recovery with phase TYPED_INTENT
+and the exact intent_oid. pending_epoch remains null. Reconcile the retained
+invalidation, current receipt, original facts, manifest and physical files.
+A changed or unidentifiable effect stays held. After an interruption through
+an enrolled dispatcher, preserve the original directory and use a separate
+directory and externally supplied appointment. Bind previous and reconciliation
+to the interrupted head and interrupted to its appointment and phase. Preserve
+the observation bytes and original operation identity. A new permit authorizes
+only its specified attempt. Completed publication requires readback only.
+
+For a genuinely independent successor after a disputed completed observation,
+the same entitled issuer must separately resolve the specific conflict and
+provide the basis and exact new scope. Preserve prior-disposition.json, its
+pinned digest and prior-disposition-evidence with its verified digest. Without
+that decision, or when relying on the disputed observation, keep the hold.
+The original veto remains in Git. No party may erase it or reopen a spent effect.
+Inspect can record a conflict if the evidence changes. Use reconcile for
+read-only observation. Neither command creates external entitlement.

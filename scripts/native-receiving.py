@@ -180,7 +180,7 @@ class Receiver:
     def record(self, phase, prior, fields, guards, *, recheck=None):
         context = self.context
         body = dict(phase=phase, prior=prior, appointment=self.appointment,
-                    receiver=self.plan['receiver'], operation=self.key,
+                    issuer=self.plan['issuer'], receiver=self.plan['receiver'], operation=self.key,
                     observation=self.plan['observation_sha256'], fields=fields)
         oid = claim.write_blob(context, claim.canonical(body))
         updates = {self.ref: (oid, prior), self.prefix + phase: (oid, None)}
@@ -226,15 +226,34 @@ class Receiver:
                         epoch, _ = claim.read_epoch(self.context, binding['target'])
                         review = epoch['progress_review']
                     require(review['manifest_sha256'] == binding['manifest_sha256'], 'different partial publication')
-            for ref in old['fields']['vetoes']:
-                require(claim.read_ref(self.repo, ref) is None, 'prior conflict')
         require(prior is not None or self.plan.get('interrupted') is None, 'missing interrupted head')
-        vetoes = [] if prior is None else old['fields']['vetoes']
-        require(self.cancel not in vetoes, 'reconcile dependency lineage')
-        # Superseding writers hold this lease across preparation and publication.
+        prior_vetoes = [] if prior is None else old['fields']['vetoes']
+        require(self.cancel not in prior_vetoes, 'reconcile dependency lineage')
+        cut = claim.read_refs(self.repo, prior_vetoes) if prior_vetoes else {}
+        conflicts = {ref: oid for ref, oid in cut.items() if oid is not None}
+        ruling_pin = self.plan.get('prior_disposition_sha256')
+        if conflicts:
+            ruling = load_pinned(self.directory / 'prior-disposition.json', ruling_pin)
+            basis = claim.read_regular(self.directory / 'prior-disposition-evidence')
+
+            # An issuer's explicit disposition applies only to a genuinely different
+            # completed-operation lineage. It cannot repair the conflicted observation.
+            require(old['phase'] == 'received' and old.get('operation') not in (None, self.key)
+                    and old.get('issuer') == self.plan['issuer'] and old.get('observation') != self.plan['observation_sha256']
+                    and isinstance(ruling, dict) and ruling.get('reason', '').strip() and basis
+                    and ruling == dict(reason=ruling['reason'], disposition='NO_RELIANCE_ON_PRIOR_OPERATION',
+                                       issuer=self.plan['issuer'], previous=prior, conflicts=conflicts, basis_sha256=digest(basis),
+                                       successor_operation=self.key, successor_observation=self.plan['observation_sha256'])
+                    and self.plan.get('interrupted') is None and self.plan.get('recovery') is None,
+                    'unresolved prior conflict')
+        else:
+            require(ruling_pin is None, 'inapplicable historical disposition')
+        vetoes = [ref for ref in prior_vetoes if ref not in conflicts] + [self.cancel]
+        fields = dict(vetoes=vetoes)
+        if conflicts:
+            fields['prior_disposition'] = ruling
         with claim.rotation_lease(self.context):
-            return self.record('pending', prior, dict(vetoes=vetoes + [self.cancel]),
-                               dict.fromkeys(vetoes + [self.cancel]))
+            return self.record('pending', prior, fields, dict(cut, **{self.cancel: None}))
 
     def conflict(self, report):
         """An independent, monotone stop. Never retry or roll back an attempted effect."""
@@ -331,7 +350,32 @@ class Receiver:
                           self.context['pointer_ref'], self.context['invalidation_ref']))
         observed = claim.read_refs(self.repo, names)
         require(observed[self.ref] == head, 'changed during reconciliation')
-        return dict(head=head, record=record, observed=observed, authority='READ_ONLY')
+        status = {'pending': 'NO_DISPATCH', 'affirmed': 'NO_DISPATCH',
+                  'received': 'RECEIVED', 'attempt': 'EFFECT_UNCERTAIN'}[record['phase']]
+        binding = record['fields'].get('publication')
+        if record['phase'] == 'attempt' and binding:
+            target = binding['target']
+            receipt = claim.receipt_ref(self.context, target)
+            if observed.get(receipt):
+                if self.plan['pointer'] is None:
+                    _, intent, _ = claim._typed_read_intent(self.context, claim._load_typed_pair_module(), target)
+                    inputs = intent['candidate'] if intent else {}
+                    matched = (inputs.get('facts_sha256') == binding['facts_sha256']
+                               and inputs.get('manifest_sha256') == binding['manifest_sha256']
+                               and inputs.get('predicted_receipt_oid') == observed[receipt]
+                               and inputs.get('guard_preview_sha256') == claim._canonical_digest(
+                                   claim.resolve_pre_pointer_guards(self.context)))
+                else:
+                    epoch, _ = claim.read_epoch(self.context, target)
+                    review = epoch.get('progress_review', {})
+                    matched = (review.get('manifest_sha256') == binding['manifest_sha256']
+                               and digest(claim.read_blob(self.repo, review['facts_oid'])) == binding['facts_sha256']
+                               and claim.require_current_generation_join_v1(self.context)['receipt_token']
+                               == receipt + '@' + observed[receipt])
+                if matched:
+                    status = 'COMPLETED_READBACK_ONLY'
+        require(claim.read_refs(self.repo, names) == observed, 'changed during reconciliation')
+        return dict(head=head, record=record, observed=observed, effect=status, authority='READ_ONLY')
 
     def receive(self, pending):
         require(self.current(pending)['phase'] == 'pending', 'decision already issued')

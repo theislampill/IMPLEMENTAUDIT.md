@@ -235,27 +235,38 @@ class Publication(unittest.TestCase):
         initial = s.initial_facts(history=history)
         initial["groups"]["ROADMAP"]["planning"]["action_selection"]["selected"] = [
             initial["groups"]["STATE"]["continuation"]["next_action"]]
-        s.publish_initial(initial)
+        *_, result = s.publish_initial(initial)
         self.ctx = context = c.discover(typed.CONTROLLER)
-        result = c.run_canonical_rotation_v1(context, s.run/"owner-map.json",
-                 c.projection_helper().calibration_contract_v1(),successor_output_profile="pooled-pair-v1")
-        self.assertEqual(result["status"],"ROTATED")
+        self.target = "G0002"
+        if not self._testMethodName.startswith('test_pre_pointer'):
+            result = c.run_canonical_rotation_v1(context, s.run/"owner-map.json",
+                     c.projection_helper().calibration_contract_v1(),successor_output_profile="pooled-pair-v1")
+            self.assertEqual(result["status"],"ROTATED")
+            self.target = "G0003"
         pred = c.resolve_predecessor(context)
         expected = {k:pred[k] for k in ("head","tree","controller_oid","run_root_identity","claim_id","invalidation_oid")}
-        expected.update(target_epoch="G0003",boundary="ordinary-progress",predecessor_receipt=result["receipt_token"])
+        expected["invalidation_oid"] = c.authorities(context)["invalidation"]
+        expected.update(target_epoch=self.target,boundary="ordinary-progress",predecessor_receipt=result["receipt_token"])
         edit = dict(op="replace",pointer="/STATE/payload/continuation/value/next_action",
                     expected_sha256=gate.digest(c.canonical(pred["exact_next_action"])),
                     value="Review the outstanding test observation.")
         mirror = dict(edit,pointer="/ROADMAP/payload/planning/value/action_selection/selected/0")
         facts = dict(schema="implementaudit.typed-pair-facts.v1",controller=typed.CONTROLLER,
                      kind="UPDATE",expected=expected,changes=[edit,mirror],work_graph="UNCHANGED",evidence="UNCHANGED")
+        if self.target == 'G0002':
+            state = json.loads((s.run / 'STATE.md').read_bytes().split(b'\n')[16])
+            lines = state['payload']['native_guards']['value']['lines']
+            index = max(i for i, line in enumerate(lines) if line.startswith('| G0001 |'))
+            row = '| G0002 | ordinary-progress | not measured | actual source `%s` / `%s` | yes | fixture progress |' % (pred['head'], pred['tree'])
+            facts['native_line_edits'] = dict(STATE=[dict(op='insert_after', index=index,
+                                                          expected_line=lines[index], line=row)], ROADMAP=[])
         self.path=self.folder/"facts.json"
         self.path.write_bytes(typed.raw_facts(facts))
         preview=self.folder/"preview"
         preview.mkdir()
         self.manifest=c.prepare_typed_pair_v1(context,self.path,preview)["manifest_sha256"]
-        self.epoch=c.epoch_ref(context,"G0003")
-        self.receipt=c.receipt_ref(context,"G0003")
+        self.epoch=c.epoch_ref(context,self.target)
+        self.receipt=c.receipt_ref(context,self.target)
         self.predecessor=result["receipt_token"]
         self.next_action=edit["value"]
 
@@ -266,7 +277,7 @@ class Publication(unittest.TestCase):
         self.assertIsNone(self.ref(self.epoch))
         self.decision=r.receive(self.pending)
         self.key=permit(r,self.decision,"publish",facts_sha256=gate.digest(self.path.read_bytes()),
-                        target="G0003",pending_epoch=None,manifest_sha256=self.manifest,
+                        target=self.target,pending_epoch=None,manifest_sha256=self.manifest,
                         reconciled_refs=gate.digest(c.git(r.repo,"show-ref")))
 
     def ref(self,name):
@@ -360,6 +371,102 @@ class Publication(unittest.TestCase):
         self.assertEqual(self.ref(self.r.prefix + 'attempt'), attempt)
         with self.assertRaises(gate.Hold):
             r.dispatch(decision, key)
+
+    def test_pre_pointer_partial_and_fresh_discrimination(self):
+        class Interrupted(BaseException):
+            pass
+        ref = c._typed_publication_ref(self.ctx, self.target)
+        original = c._typed_replace_run_file
+        effects = []
+        def cut(ctx, name, allowed, raw):
+            result = original(ctx, name, allowed, raw)
+            if result == 'WRITTEN':
+                effects.append(name)
+                raise Interrupted()
+            return result
+        with patch.object(c, '_typed_replace_run_file', cut), self.assertRaises(Interrupted):
+            c.publish_typed_pair_v1(self.ctx, self.path, self.manifest)
+        oid = self.ref(ref)
+        self.assertTrue(oid)
+        self.assertEqual(len(effects), 1)
+        self.assertIsNone(self.ref(self.receipt))
+        r = create(self.folder, self.ctx, 'health', self.predecessor)
+        decision = r.receive(r.enroll())
+        kw = dict(target=self.target, pending_epoch=None, manifest_sha256=self.manifest,
+                  facts_sha256=gate.digest(self.path.read_bytes()))
+        fresh = permit(r, decision, 'publish', **kw, reconciled_refs=gate.digest(c.git(r.repo, 'show-ref')))
+        with self.assertRaisesRegex(gate.Hold, 'incorrect typed retry phase'):
+            r.dispatch(decision, fresh)
+        self.assertIsNone(self.ref(r.prefix + 'attempt'))
+        folder = self.folder / 'recovery'
+        folder.mkdir()
+        for name in (*gate.INPUTS, 'facts.json'):
+            (folder / name).write_bytes((self.folder / name).read_bytes())
+        plan = dict(r.plan, directory=str(folder), previous=decision, reconciliation=decision,
+                    interrupted=dict(appointment=r.appointment, phase='affirmed'),
+                    recovery=dict(phase='TYPED_INTENT', intent_oid=oid))
+        raw = c.canonical(plan)
+        (folder / 'appointment.json').write_bytes(raw)
+        retry = gate.Receiver(folder, gate.digest(raw), plan['receiver'])
+        decision = retry.receive(retry.enroll())
+        key = permit(retry, decision, 'retry', **kw, reconciled_refs=gate.digest(c.git(r.repo, 'show-ref')))
+        result = retry.dispatch(decision, key)
+        self.assertEqual(self.ref(ref), oid)
+        self.assertEqual(result['result']['receipt_token'], self.receipt + '@' + self.ref(self.receipt))
+
+    def test_pre_pointer_conflict_withholds_remaining_files(self):
+        self.ready(role='health')
+        original = c._typed_replace_run_file
+        landed = []
+        def report(ctx, name, allowed, raw):
+            result = original(ctx, name, allowed, raw)
+            if result == 'WRITTEN':
+                landed.append((name, raw))
+                if len(landed) == 1:
+                    self.r.conflict('disputed observation between physical replacements')
+            return result
+        with patch.object(c, '_typed_replace_run_file', report), self.assertRaises(gate.Hold):
+            self.dispatch()
+        self.assertEqual(len(landed), 1)
+        name, raw = landed[0]
+        self.assertEqual((self.subject.run / name).read_bytes(), raw)
+        self.assertTrue(self.ref(self.r.cancel))
+        self.assertTrue(self.ref(c._typed_publication_ref(self.ctx, self.target)))
+        self.assertIsNone(self.ref(self.receipt))
+
+    def test_pre_pointer_fresh(self):
+        self.ready(role='health')
+        result = self.dispatch()
+        self.assertEqual(result['result']['receipt_token'], self.receipt + '@' + self.ref(self.receipt))
+
+    def test_dependent_rotation_and_readback_while_enrolled(self):
+        # A real unresolved decision prevents starting another canonical rotation.
+        # Looking up the already-current result remains available.
+        self.ready()
+        before = c.git(self.ctx['repo'], 'show-ref')
+        with self.assertRaisesRegex(c.TypedPublicationRefusal, 'RECEIVING_REQUIRED'):
+            c.run_canonical_rotation_v1(self.ctx, self.subject.run / 'owner-map.json',
+                                        c.projection_helper().calibration_contract_v1())
+        self.assertEqual(c.recover_rotation_v1(self.ctx)['status'], 'ALREADY_CURRENT')
+        self.assertEqual(c.git(self.ctx['repo'], 'show-ref'), before)
+        self.assertEqual(self.r.reconcile()['head'], self.decision)
+
+    def test_archive_expiry_before_publication(self):
+        self.ready()
+        helper = c.projection_helper()
+        original = helper._publish_progress_archive
+        captured = []
+        def expire(repo, pred, ref, oid, extra):
+            captured.append(ref)
+            with patch.object(gate, 'check_time', side_effect=gate.Hold('expired')):
+                original(repo, pred, ref, oid, extra)
+        with patch.object(helper, '_publish_progress_archive', expire), self.assertRaises(gate.Hold):
+            self.dispatch()
+        self.assertEqual(len(captured), 1)
+        self.assertIsNone(self.ref(captured[0]))
+        self.assertIsNone(self.ref(self.epoch))
+        self.assertIsNone(self.ref(self.receipt))
+        self.assertEqual(self.r.reconcile()['record']['phase'], 'attempt')
 
     def test_success(self):
         self.ready()
