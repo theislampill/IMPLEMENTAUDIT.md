@@ -483,7 +483,8 @@ class Publication(unittest.TestCase):
         def archives():
             return c.git(r.repo, 'for-each-ref', '--format=%(refname) %(objectname)', 'refs/implementaudit/state-archives/')
         before = archives()
-        with patch.object(c, '_dg18_maintenance_effect_v1', before_archive), self.assertRaises(c.RotationError):
+        with patch.object(c, '_dg18_maintenance_effect_v1', before_archive), self.assertRaisesRegex(
+                c.projection_helper().RotationError, r.cancel):
             c.run_canonical_rotation_v1(self.ctx, self.subject.run / 'owner-map.json',
                                         c.projection_helper().calibration_contract_v1())
         self.assertEqual(len(reports), 1)
