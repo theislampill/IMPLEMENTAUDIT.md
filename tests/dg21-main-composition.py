@@ -27,7 +27,12 @@ def main():
         for key,value in vars(old_loader).items():
             if key.startswith('R5_') and key.endswith('_SOURCE_REVISION'):
                 assert getattr(loader,key)==value,key
-                assert loader._selection(loader.R5_HOSTED_PROFILE,value)==old_loader._selection(old_loader.R5_HOSTED_PROFILE,value),key
+                try: expected_selection=old_loader._selection(old_loader.R5_HOSTED_PROFILE,value)
+                except ValueError as previous:
+                    try:loader._selection(loader.R5_HOSTED_PROFILE,value)
+                    except ValueError as current:assert str(current)==str(previous)
+                    else:raise AssertionError(key)
+                else:assert loader._selection(loader.R5_HOSTED_PROFILE,value)==expected_selection,key
         for path in (C,'source-peers/route-graph/'+C):
             old_comp=load(path,rev);new_comp=load(path)
             for field in ('_NATIVE_STATIC_OWNER_PROFILES_V1','_NATIVE_ROUTE_PRODUCER_PROFILES_V1'):
