@@ -73,10 +73,10 @@ if hand_authored:
     print(f"hand-authored: {target.as_posix()} | declaration: generator: hand-authored")
     raise SystemExit(0)
 if marker or path_signal or gates:
-    print(f"inspect owner: {target} | marker: {owner if marker else 'none'} | "
+    print(f"inspect owner: {needle} | marker: {owner if marker else 'none'} | "
           f"output path: {path_signal} | references: {','.join(gates) or 'none'}")
     raise SystemExit(1)
-print(f"{target} | generated-signals: none")
+print(f"{needle} | generated-signals: none")
 PY
   exit $?
 fi
