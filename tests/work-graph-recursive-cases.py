@@ -59,13 +59,26 @@ class CatalogCases(unittest.TestCase):
 class RecursiveFixture(shared.ProfileFixture):
     PROFILE = CAPABILITY
     HISTORICAL_TERMINAL_FIXTURES = False
+    HISTORICAL_NATIVE_INTEGRATION_FIXTURES = False
+
+    @classmethod
+    def _historical_fixtures_constructor(cls):
+        if cls.HISTORICAL_NATIVE_INTEGRATION_FIXTURES:
+            if (cls.HISTORICAL_TERMINAL_FIXTURES or cls.SOURCE_ADMISSION_ONLY is not True
+                    or cls.PROFILE != "CONTROLLED_TASK_NATIVE_INTEGRATION_V1"):
+                raise ValueError("historical native fixtures require exclusive source-admission selection")
+            return H.copy_original117_admission_fixtures
+        if cls.HISTORICAL_TERMINAL_FIXTURES:
+            return H.copy_original117_terminal_fixtures
+        return None
 
     def setUp(self):
+        historical_fixtures = self._historical_fixtures_constructor()
         super().setUp()
         contract = self.A.contract_for(self.profile)["recursive"]
         for name in contract["roots"]:
-            if self.HISTORICAL_TERMINAL_FIXTURES and name == "fixtures":
-                H.copy_original117_terminal_fixtures(self.source)
+            if historical_fixtures is not None and name == "fixtures":
+                historical_fixtures(self.source)
             elif self.SOURCE_ADMISSION_ONLY and name == "docs/portal":
                 H.copy_bounded_historical_portal(self.source)
             elif (ROOT/name).exists():
@@ -546,12 +559,16 @@ class TerminalFixtureConstructionCases(unittest.TestCase):
                     else: self.assertTrue(target.is_symlink())
                     target.unlink()
 
-    def test_only_terminal_admission_selects_the_complete_historical_tree(self):
+    def test_terminal_selection_and_other_recursive_defaults_remain_explicit(self):
         self.assertIs(TerminalAdmission.HISTORICAL_TERMINAL_FIXTURES, True)
+        self.assertIs(TerminalAdmission.HISTORICAL_NATIVE_INTEGRATION_FIXTURES, False)
+        self.assertIs(TerminalAdmission._historical_fixtures_constructor(), H.copy_original117_terminal_fixtures)
         for fixture in (RecursiveFixture, RecursiveLiveFixture, CapabilityAdmission, IssuesAdmission,
                         CapabilityLive, IssuesLive, TerminalLive):
             with self.subTest(fixture=fixture.__name__):
                 self.assertIs(fixture.HISTORICAL_TERMINAL_FIXTURES, False)
+                self.assertIs(fixture.HISTORICAL_NATIVE_INTEGRATION_FIXTURES, False)
+                self.assertIsNone(fixture._historical_fixtures_constructor())
         self.assertIs(RecursiveLiveFixture.SOURCE_ADMISSION_ONLY, True)
 
 

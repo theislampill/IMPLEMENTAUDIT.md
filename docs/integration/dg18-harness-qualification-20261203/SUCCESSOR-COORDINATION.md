@@ -1,0 +1,11 @@
+# Owner-authorized principal coordination received during transfer
+
+The owner-directed coordination message requests exact public/private commit identities, active-writer and in-flight-job dispositions, frozen inputs/review locators, the remaining portable obligations, and an explicit point at which the successor may take ownership. Preserve existing PR329 and its branch. Place the receiving locator in the existing handoff or PR329 so evidence is directly reachable.
+
+The principal reports independently receiving all twenty source postimages, CP06–08 pin closure and C02/OR materialization, including installed CP06 on source `e2265d6818aea16b66183a08967a05a1e7807381`. This is a received principal coordination statement. The outgoing portable executor does not relabel it as a new independently executed local install, native producer admission, calibration or composed qualification. Existing actual17a package/installation evidence and source20 bindings remain distinct. No DG18 census closure is adopted from this message.
+
+Native producer integration, protected custody and the composed proof remain principal-owned. The successor owns the unfinished portable lane and takes over only after the final delivery receipt confirms the outgoing root and local workers/observer stopped, then the successor verifies the actual branch heads and establishes fresh governed currentness. A still-running remote GitHub workflow may continue; observing/receiving that exact existing attempt is the successor's first action, not a competing campaign.
+
+The final private CURRENT and public PR329 handoff locator must link the exact delivered public record, private continuation, frozen-input manifest, non-author cold review, any later campaign observation/terminal packet, and outgoing stop disposition. These are reporting/receiving records, not a new runtime authority store or a substitute for actual currentness. If either branch has moved, receive the new head before writing; never force an expected-head mismatch.
+
+This addendum supplies no source change, new test verdict, acceptance, merge, release, requirement waiver or native admission. DG18, DG21b, final DG22 integration and DG30 closure remain outstanding.

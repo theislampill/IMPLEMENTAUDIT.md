@@ -52,7 +52,7 @@ Out of scope: tracked source of this repository - the mini loop performs no trac
 ## Mandatory commands (run each; include expected success shape, surface last ~10 lines + exit code in transcript)
 
 - bash skills/implementaudit/scripts/validate-phase.sh fixtures/e2e-mini-audit-loop/phase-1.md - property: structural; scope: spec shape only, not work correctness; expected: exit 0 with `validate-phase: ok`.
-- bash .IMPLEMENTAUDIT/runs/mini/repo-state.sh deliverable <baseline> src-mini-proof.txt - property: behavioral; scope: the deliverable file exists in the working tree after the work; expected: exit 0 with `present`.
+- bash .IMPLEMENTAUDIT/runs/mini/repo-state.sh deliverable <baseline> src-mini-proof.txt - property: behavioral; acceptance: non-textual; scope: the deliverable file exists in the working tree after the work; expected: exit 0 with `present`.
 
 ## Evidence required in transcript
 

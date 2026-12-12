@@ -1,0 +1,68 @@
+{
+  "base": "28fd0cdd16accef996e3d44dcbb3b07ffa2b206d",
+  "base_tree": "247c7c898fd017798373f571a1d1510be21334e8",
+  "patch_sha256": "76d6a5f248be9fe725398c4e6a81a1c31b80f9d58a4ad3fabb80839fc6fe38b7",
+  "patch_bytes": 60831,
+  "sources": [
+    {
+      "path": "fixtures/canonical-state-rotation/claim_transaction_test.py",
+      "bytes": 103628,
+      "sha256": "3dfef9e0a19e00c6be3f54b766139cd953e17425924cdd29c66de59a2605eb77"
+    },
+    {
+      "path": "fixtures/canonical-state-rotation/native_preparation_test.py",
+      "bytes": 77211,
+      "sha256": "59380739ed483ee16a7500ddb070f898c9efe387438503e607230969f8085de2"
+    },
+    {
+      "path": "fixtures/canonical-state-rotation/occurrence_preservation_test.py",
+      "bytes": 41140,
+      "sha256": "7c7a7de74310f911ff6a3f59f7d67a6435d59ec9ab518bc2f4dced99cc97fa53"
+    },
+    {
+      "path": "scripts/operational-evidence.py",
+      "bytes": 445524,
+      "sha256": "8bef91178cd10bf379e6cafa25316090383c1bc5835a0dd835a55cec85d6bf2e"
+    },
+    {
+      "path": "scripts/work-graph-continuity-transport.py",
+      "bytes": 117099,
+      "sha256": "05b98f076e91a444602196c93f0683d8ab8e553b1034c45564a33b46571224b0"
+    },
+    {
+      "path": "skills/implementaudit/scripts/claim-run-rotation.py",
+      "bytes": 292295,
+      "sha256": "71e4655f3cf3dc9485c737f6a4ddc120b3596c10bb49b91e957b064b6d2d451c"
+    },
+    {
+      "path": "skills/implementaudit/scripts/claim-run.sh",
+      "bytes": 32290,
+      "sha256": "19e789f945adfabe84eb4799b27dac25610dfaaa931103d4e8479bf8922dc0e0"
+    },
+    {
+      "path": "skills/implementaudit/scripts/compile-work-graph.py",
+      "bytes": 261835,
+      "sha256": "ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2"
+    },
+    {
+      "path": "source-peers/route-graph/SOURCE_MANIFEST.json",
+      "bytes": 18319,
+      "sha256": "6ad34f68684f879d4512a2d7d9ba2a67653dc6d376de706cd076b3b1ed8241e1"
+    },
+    {
+      "path": "source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py",
+      "bytes": 261835,
+      "sha256": "1b550e7cfe48b74782476d84527b6e7d6dddf463763d640cd288f15170174061"
+    },
+    {
+      "path": "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py",
+      "bytes": 408520,
+      "sha256": "839d96ef995a43a86034839eed86eba0ace5b5e31fb4ba43d147ae532bc1850b"
+    },
+    {
+      "path": "tests/composite-source-cases.py",
+      "bytes": 215755,
+      "sha256": "8971a1df23bda83af24de133a9b9d9aa8149c085001d21f7126141f63b1156ef"
+    }
+  ]
+}

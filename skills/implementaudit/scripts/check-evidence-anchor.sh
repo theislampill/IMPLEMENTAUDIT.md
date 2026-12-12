@@ -975,13 +975,10 @@ for index, window in enumerate(windows, 1):
         closing_digest = window.get("closing_identity_sha256", "")
         if not closing_receipt or not closing_digest:
             fail(f"verification_window entry {index} is closed without a closing identity receipt")
-        recorded_closing_records = receipt_records(closing_receipt, closing_digest, "closing", surfaces)
-        if closed == now:
-            window_changed_paths(opened)
-            closing_records = window_identity_records(surfaces)
-        else:
-            window_changed_paths(opened)
-            closing_records = recorded_closing_records
+        # A later edit or restoration need not move HEAD. The two bound
+        # receipts define the interval, never a claim about current bytes.
+        closing_records = receipt_records(closing_receipt, closing_digest, "closing", surfaces)
+        window_changed_paths(opened)
         intersecting = intersecting_paths(
             identity_delta(opening_records, closing_records),
             surfaces,

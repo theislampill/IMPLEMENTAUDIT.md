@@ -392,13 +392,13 @@ for row in non_verdict:
     resolve_finding_refs(row["provisional_findings"])
     if row["substantive_verdict_consumed"] != "no":
         die("runtime non-verdict cannot consume the substantive verdict")
-    if not any(
-        s["predecessor_occurrence"] == occurrence
-        and s["predecessor_failure_origin"] == row["predecessor_failure_origin"]
+    attempts = successor_groups.get(occurrence)
+    if not attempts or not all(
+        s["predecessor_failure_origin"] == row["predecessor_failure_origin"]
         and s["failure_determinism"] == row["failure_determinism"]
         and s["origin_detail"] == row["origin_detail"]
         and s["provisional_findings_carried"] == row["provisional_findings"]
-        for s in successors
+        for s in attempts
     ):
         die("replacement packet did not carry the provisional findings")
 PY

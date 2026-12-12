@@ -641,11 +641,13 @@ it grants no publication, receiving, implementation or closure authority. The
 owns the detailed comparison, admission and cheap-path rules. These current-source
 changes do not alter the published release assets.
 
-### Draft source: material decisions and recovery
+### Material decisions and recovery
 
-[Draft PR328](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/328) adds four instruction refinements: check whether useful feedback and a permitted response fit the decision window; distinguish tests and acceptance from evidence of intended use or outcomes; assess whole-flow effects and combined control costs; and verify recovery of the actual state and effects a change can affect. The relevant guidance also applies during direct execution. Small, reversible work with an adequate direct check keeps its ordinary path.
+The source merged in [PR328](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/328) adds four instruction refinements: check whether useful feedback and a permitted response fit the decision window; distinguish tests and acceptance from evidence of intended use or outcomes; assess whole-flow effects and combined control costs; and verify recovery of the actual state and effects a change can affect. The relevant guidance also applies during direct execution. Small, reversible work with an adequate direct check keeps its ordinary path.
 
-These changes have been reviewed as source instructions, with separately scoped structural and constructed-case evidence. Installed-agent compliance and real operational outcomes have not been established. At the 4 December successor source checkpoint, PR #258 had merged and the LAW candidate had been rebased onto actual main under revision 6; complete composed qualification and integration remained due. The [detailed planning explanation (HTML source)](docs/portal/pages/planning-and-phases.html), [successor source checkpoint](docs/research/native-receiving/law-successor-20261204/SUCCESSOR-CHECKPOINT.md), [historical source receiving record](docs/research/native-receiving/law-current-20261203/CURRENT-RECEIVING.md) and [latest work-order status](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/295) explain the instructions, exact evidence subjects and remaining conditions. Affected installed evidence, final composed public receiving and separate family accepting decisions remain due.
+At the 4 December successor source checkpoint, review had established the written requirements, structural checks and constructed examples; complete qualification, integration, affected installed evidence and separate family accepting decisions remained due. That historical checkpoint is retained in the [successor source record](docs/research/native-receiving/law-successor-20261204/SUCCESSOR-CHECKPOINT.md), alongside [earlier source receiving](docs/research/native-receiving/law-current-20261203/CURRENT-RECEIVING.md) at its named subjects and dates.
+
+The later [LAW completion record](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/328#issuecomment-7418365120) establishes merged source `59420f289032c7ce3dfb136fcebe6d95d27bbcbb`, bounded Pro behavioral qualification, and three separate acceptances and completed closures. It does not relabel the original native protocol as passed: claims-only progressive loading, enforced filesystem inaccessibility and automatic discovery remain unproved. Operational benefit, real-service recovery and beneficiary outcomes require their own evidence. LAW acceptance does not establish DG18's composed native qualification or final acceptance. The [detailed planning explanation (HTML source)](docs/portal/pages/planning-and-phases.html) and [work-order status](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/295) retain the relevant instructions and evidence boundaries.
 
 ## Greenfield / brownfield routing
 
@@ -983,12 +985,23 @@ without the corresponding host or public evidence.
 
 ## Version and release notes
 
-Current project milestone: published `v0.4.0.0`; plugin/runtime version `0.4.0`.
+Current project milestone: candidate `v0.4.1.0`; plugin/runtime version `0.4.1`.
+**Governed Execution and Continuity** is the v0.4.1.0 milestone.
+The [candidate release report](docs/audits/archive/v0.4.1.0-release-report.md) specifies the supported operating scope.
+The candidate strengthens the five existing control loops and adds verified
+rotation of closed history. A partial publication requires reconciliation
+before continuation. The repository evidence scanner supports larger trees
+through an explicit [bounded scan](scripts/operational-evidence.py) with
+`scan --large`. Check its exclusions before relying on the result.
 
-The canonical title is **State Synthesis Substrate Engineering:
+The repository Codex marketplace entry pins an earlier revision. It does
+not select this candidate. The plugin staging script requires an isolated
+`--host-root` and does not register a plugin with a running host.
+
+The v0.4.0.0 canonical title is **State Synthesis Substrate Engineering:
 Evolved-SSDDRFCSS**. The protected compact label is **S³E** wherever used. The
 four-component public milestone maps to the three-component runtime family.
-The annotated tag, GitHub Release, three exact assets and Pages deployment are
+For v0.4.0.0, the annotated tag, GitHub Release, three exact assets and Pages deployment are
 published and independently read back; source composition alone would not have
 established those effects.
 
@@ -1303,7 +1316,7 @@ bash scripts/install-plugin-from-release.sh \
   --checksum dist/CHECKSUMS.txt \
   --host codex \
   --host-root "<isolated-host-root>" \
-  --version 0.4.0
+  --version 0.4.1
 ```
 
 Repeat with `--host claude` for the separate staged Claude projection check.
@@ -1334,7 +1347,7 @@ bash scripts/install-codex-from-release.sh \
   --asset dist/IMPLEMENTAUDIT.skill \
   --checksum dist/CHECKSUMS.txt \
   --codex-home "$HOME/.codex" \
-  --version 0.4.0
+  --version 0.4.1
 ```
 
 The published v0.4.0.0 public-tag command below installs the independently

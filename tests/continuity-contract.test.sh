@@ -295,9 +295,14 @@ git -C "$resume_repo" add product.txt
 git -C "$resume_repo" commit -qm 'pre-merge state'
 git -C "$resume_repo" worktree add -q -b successor "$successor_repo"
 
+initial_claim_status=0
 initial_rel="$(cd "$resume_repo" && IMPLEMENTAUDIT_BASE=.IMPLEMENTAUDIT/runs \
-  bash "$claim_helper" --controller release-v0333 'long evolving run' 2>/dev/null)" \
-  || fail "initial controller claim failed"
+  bash "$claim_helper" --controller release-v0333 'long evolving run' 2>"$tmp/initial-claim.err")" \
+  || initial_claim_status=$?
+if [ "$initial_claim_status" -ne 0 ]; then
+  cat "$tmp/initial-claim.err" >&2
+  fail "initial controller claim failed (exit $initial_claim_status)"
+fi
 initial_root="$resume_repo/$initial_rel"
 initial_claim="$(sed -n 's/^claim_id=//p' "$initial_root/.claimed")"
 initialize_controller_fixture "$resume_repo" "$initial_rel" 'continue implementation in the controller worktree' --activate || fail 'initial activation failed'

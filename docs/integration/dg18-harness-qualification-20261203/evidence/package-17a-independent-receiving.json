@@ -1,0 +1,157 @@
+{
+  "schema": "dg18.independent-package-receiving.v1",
+  "at_utc": "2026-12-04T04:11:16.770698+00:00",
+  "verdict": "PASS",
+  "scope": "Exact source/archive/inventory/isolated installed-copy identity and honest evidence receiving only",
+  "reviewer": "/root/independent_source_review",
+  "authoring_context_reuse": false,
+  "other_reviewer_output_seen": true,
+  "requested_model": "GPT-6-Astra-Pro",
+  "actual_model": "GPT-6-Astra-Pro",
+  "model_identity_evidence": "self-report only",
+  "head": "17a384de51992b887d98ee5edbdc7e53dd7204db",
+  "tree": "e86b593fb26265caee36bae4b9407b7f0bc4306d",
+  "prior_product": "4bf69bd5a20fd514fd127a44acd023c9cff251e6",
+  "baseline": "28fd0cdd16accef996e3d44dcbb3b07ffa2b206d",
+  "received_seal_sha256": "0dab6cd7611674d33ab29cc70d738ef85fa2df2d845f1c65014eb73b24e5f225",
+  "received_sealed_files": 38,
+  "source_owner_pins": [
+    {
+      "path": "scripts/package-contract.py",
+      "sha256": "274f990d8c9688cc5ebcd471a069bf4138a78c07e233659f578e07a7f284f4d3",
+      "bytes": 53693,
+      "git": {
+        "mode": "100755",
+        "kind": "blob",
+        "oid": "503f6066fc300f7ff393a304758ddee411579eb2"
+      }
+    },
+    {
+      "path": "scripts/build-release-asset.sh",
+      "sha256": "ff22936cb014647e3ea6884e88de65c6cd97a1d9930171fdae205be300adf708",
+      "bytes": 29407,
+      "git": {
+        "mode": "100755",
+        "kind": "blob",
+        "oid": "1dab40ddffb41113ebe166978f004457bb585636"
+      }
+    },
+    {
+      "path": "scripts/install-plugin-from-release.sh",
+      "sha256": "fa06b9059be0649865af75b7e11ba4a81bb0e3d284b2a1f039092e8f9d9b111a",
+      "bytes": 3158,
+      "git": {
+        "mode": "100755",
+        "kind": "blob",
+        "oid": "8ea1c87f904641db8b1e05586ae45d6fd6ba6499"
+      }
+    },
+    {
+      "path": "scripts/install-codex-from-release.sh",
+      "sha256": "bc6b272b43128257956e7b2472f6c106774aae12c2f10586052998ceace606de",
+      "bytes": 25586,
+      "git": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "9c3204127038f488bda102e6ee054bdd60dd378e"
+      }
+    },
+    {
+      "path": "scripts/write-release-checksums.sh",
+      "sha256": "78bc8fa6dccb89626912f5b8dc5211622b8ffe97b24d8d09ea45bb8676c2110e",
+      "bytes": 2177,
+      "git": {
+        "mode": "100755",
+        "kind": "blob",
+        "oid": "6546f9a2138cd7d606a9e2a8be931fead3ed147c"
+      }
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "108076187c7b700dd415ea6b552d78c64ba5243932bed6f2b5fce6f662409d6e",
+      "bytes": 15140,
+      "git": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "7d9cc3037af30f171f395b56ecf53594e2b962d1"
+      }
+    },
+    {
+      "path": "package/implementaudit-package.json",
+      "sha256": "f343f41a9e8212f432ea8bc1d6527d7f8ceddb0d3bb3b83f07274cb16cf35eb7",
+      "bytes": 6206,
+      "git": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "50b43ab606f3a63a009ee4957fc836e08b2506b4"
+      }
+    }
+  ],
+  "archives": [
+    {
+      "role": "canonical_plugin",
+      "filename": "IMPLEMENTAUDIT.plugin.zip",
+      "bytes": 591530,
+      "sha256": "95e6048c3ea5efa9e7bd4cd32fda2e0d3a55e5493e5292f1f68374c5e62071db",
+      "members": 75,
+      "inventory_bytes": 14602,
+      "inventory_sha256": "125e9d8bc753aa08bfacd9936b7d5d7540d8409c77376d4aa31828dc03be22d2",
+      "cap_bytes": 655360,
+      "required_reserve_bytes": 2000,
+      "headroom_bytes": 63830,
+      "available_above_reserve_bytes": 61830
+    },
+    {
+      "role": "standalone_compatibility",
+      "filename": "IMPLEMENTAUDIT.skill",
+      "bytes": 586936,
+      "sha256": "8ec99f776104e3764e91e8dc3d152197a2b4c7643c1e3eafbef752262ee660d5",
+      "members": 72,
+      "inventory_bytes": 12702,
+      "inventory_sha256": "15b50f3515baaba60341fca6cd5cc8f1d2606b78463f556fdbff5b5ae53b844e",
+      "cap_bytes": 655360,
+      "required_reserve_bytes": 2000,
+      "headroom_bytes": 68424,
+      "available_above_reserve_bytes": 66424
+    }
+  ],
+  "source_projection_count": 145,
+  "installed_file_instances": 222,
+  "carryover_source_count": 74,
+  "discovery_source_count": 8,
+  "original_product_source_count": 12,
+  "seven_outside_package": [
+    "fixtures/work-graph-c5-inputs/r5-current-f-compiler-v29-v31.py.txt",
+    "fixtures/work-graph-c5-inputs/r5-dg18-window-clock-history.json",
+    "scripts/load-work-graph-c5-executor.py",
+    "scripts/native-join-completion.py",
+    "scripts/qualify-work-graph-c5-setup.py",
+    "tests/c5-current-source-receiving.py",
+    "tests/native-join-completion-cases.py"
+  ],
+  "author_check_count": 924,
+  "author_check_groups": {
+    "other named structural checks": 26,
+    "ZIP regular/mode": 147,
+    "indexed bytes": 145,
+    "checkout source": 145,
+    "full source readback": 145,
+    "installed bytes/mode": 222,
+    "payload Git mode/blob carryover": 74,
+    "discovery/body exact carryover": 8,
+    "original product postimage unchanged": 12
+  },
+  "all_author_check_names_bound_to_independent_comparisons": true,
+  "author_check_failures": 0,
+  "received_driver_phases": 6,
+  "driver_terminal_exit": 0,
+  "additional_readback_later_than_driver_terminal": true,
+  "toolchain_current_member_matches": 20,
+  "source_currently_clean_including_ignored": true,
+  "native_execution": false,
+  "build_repeated_by_reviewer": false,
+  "install_repeated_by_reviewer": false,
+  "full_registry_execution": false,
+  "network_access_by_reviewer": false,
+  "acceptance_authority": "NONE"
+}

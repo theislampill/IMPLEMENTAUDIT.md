@@ -24,7 +24,8 @@ assert calibration['population_id'] == module.CALIBRATION_ID
 assert module.calibration_contract_v1()['byte_threshold'] == calibration['bound']['thresholds']['bytes']['value']
 for name in ('prepare_canonical_draft', 'finalize_canonical_projection', 'read_canonical_generation',
              'verify_canonical_archive', 'resolve_typed_archive_pointer_v2',
-             'prepare_native_resume_draft', 'archive_retention_guards'):
+             'prepare_native_resume_draft', 'archive_retention_guards',
+             'resolve_typed_archive_group_member_v1'):
     assert callable(getattr(module, name))
 reference = root / 'skills/implementaudit/references/canonical-state-rotation.md'
 assert reference.is_file()

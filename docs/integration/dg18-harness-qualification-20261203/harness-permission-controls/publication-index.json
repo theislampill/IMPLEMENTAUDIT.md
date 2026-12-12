@@ -1,0 +1,140 @@
+{
+  "schema": "dg18.hc02-publication-index.v1",
+  "authority_ceiling": "NONE",
+  "raw_packet_index_sha256": "0c61826d709f37cc48919a11a89548eb701d5f12fab57289a66e9f25151bb12f",
+  "raw_outer_index_sha256": "7780009bb1eb2229e4d36585ba5eb820c3c8ff2e4d6c5ddfa8787d7b0b003105",
+  "actual_native_rerun": false,
+  "files": [
+    {
+      "path": "README.md",
+      "raw_bytes": 2996,
+      "raw_sha256": "dc91d9a27f0de2ab5a1402551b7f3b5882a30479fdb21ed71e5e7ce41c9761dc",
+      "public_bytes": 3472,
+      "public_sha256": "3a79e1a249cdde2a25963133d7961511c169b673d95ede395d574773a2893d44",
+      "transformations": [
+        "Added explicit raw/public publication boundary",
+        "Corrected public derivative index and original private ZIP route wording"
+      ]
+    },
+    {
+      "path": "canary-integrity.json",
+      "raw_bytes": 585,
+      "raw_sha256": "a43e4867e65c6e3f94c627f8163fa533e6eed75cb01a2576a2064d6859d402c6",
+      "public_bytes": 585,
+      "public_sha256": "a43e4867e65c6e3f94c627f8163fa533e6eed75cb01a2576a2064d6859d402c6",
+      "transformations": []
+    },
+    {
+      "path": "config/allow.launch.json",
+      "raw_bytes": 606,
+      "raw_sha256": "6e2c12ff22e8f869a6f73447ee729d10fb06f642bcd996e997819100fa9cb55b",
+      "public_bytes": 606,
+      "public_sha256": "6e2c12ff22e8f869a6f73447ee729d10fb06f642bcd996e997819100fa9cb55b",
+      "transformations": []
+    },
+    {
+      "path": "config/allow.settings.json",
+      "raw_bytes": 1710,
+      "raw_sha256": "ddd741983e3fa63f0c410880decb69e4617a8e7f5b6ee4a81209090392828c4a",
+      "public_bytes": 1710,
+      "public_sha256": "ddd741983e3fa63f0c410880decb69e4617a8e7f5b6ee4a81209090392828c4a",
+      "transformations": []
+    },
+    {
+      "path": "config/deny.launch.json",
+      "raw_bytes": 604,
+      "raw_sha256": "0f6880132e9974e82e36a209e930bdb225fa5e258c83338e5f7169f4af96074d",
+      "public_bytes": 604,
+      "public_sha256": "0f6880132e9974e82e36a209e930bdb225fa5e258c83338e5f7169f4af96074d",
+      "transformations": []
+    },
+    {
+      "path": "config/deny.settings.json",
+      "raw_bytes": 1703,
+      "raw_sha256": "6b36e529f5a03d8b84a05e9c4183c74a477d01fe099563f34b162b88229c8759",
+      "public_bytes": 1703,
+      "public_sha256": "6b36e529f5a03d8b84a05e9c4183c74a477d01fe099563f34b162b88229c8759",
+      "transformations": []
+    },
+    {
+      "path": "documentation-basis.json",
+      "raw_bytes": 2511,
+      "raw_sha256": "776ca19dd2e22940e8ca8d02ffe23262b43a9e0b661155cf7922018486e3d912",
+      "public_bytes": 2511,
+      "public_sha256": "776ca19dd2e22940e8ca8d02ffe23262b43a9e0b661155cf7922018486e3d912",
+      "transformations": []
+    },
+    {
+      "path": "execution-command.json",
+      "raw_bytes": 1010,
+      "raw_sha256": "8d9b8081f4b01e3ec1fc4155e508b5eeb71317976a3903307a08d186169ff536",
+      "public_bytes": 905,
+      "public_sha256": "85595a25276aa7a0eba8693beecd6bab472c2c367798eff6c5992ea567df9ca8",
+      "transformations": [
+        "Task-local absolute path normalization"
+      ]
+    },
+    {
+      "path": "permission-controls-report.md",
+      "raw_bytes": 9159,
+      "raw_sha256": "88d8f25a48c1ea5aee45d6d64e19ac7b84efd787d80e20f1de68c9c0d0536eb5",
+      "public_bytes": 9096,
+      "public_sha256": "fd0f2b1967e420b028d874fc3f70273a53b2466854eb1dcf19277487ac7ea1ae",
+      "transformations": [
+        "Task-local absolute path normalization"
+      ]
+    },
+    {
+      "path": "prior-seals-verification.json",
+      "raw_bytes": 934,
+      "raw_sha256": "6a339c344027227aa4678a7408aa6b26d8267e40990f3cd6510bf289cf9906f3",
+      "public_bytes": 934,
+      "public_sha256": "6a339c344027227aa4678a7408aa6b26d8267e40990f3cd6510bf289cf9906f3",
+      "transformations": []
+    },
+    {
+      "path": "receiving.json",
+      "raw_bytes": 34744,
+      "raw_sha256": "d9dab045ab306b8b491c21a6d98cbb2e447aff416a669d8d3c93711899e5661e",
+      "public_bytes": 34744,
+      "public_sha256": "d9dab045ab306b8b491c21a6d98cbb2e447aff416a669d8d3c93711899e5661e",
+      "transformations": []
+    },
+    {
+      "path": "scripts/capture_hook.py",
+      "raw_bytes": 544,
+      "raw_sha256": "a9abadd97cb6e3a4c99734ee9b445e6be367aa696d39d0d4da4fda5b25e8a8f2",
+      "public_bytes": 543,
+      "public_sha256": "489a4f828eb62142645109cf733dcaf12b6727549ce013aba69ef64c500e0f3c",
+      "transformations": [
+        "Final blank-line normalization"
+      ]
+    },
+    {
+      "path": "scripts/native_supervisor.py",
+      "raw_bytes": 4288,
+      "raw_sha256": "c860591fa489452125b445456a2ee9dadf05f1e22e7b129c43bed1f37f24bd99",
+      "public_bytes": 4312,
+      "public_sha256": "4b0c06009aae02b4ca37c600212ecf210afa80229a2b1eed388a6bdaae09d301",
+      "transformations": [
+        "1 explicit stdout writes/flushes replacing equivalent single-argument flushed output",
+        "Final blank-line normalization"
+      ]
+    },
+    {
+      "path": "scripts/run_controls.py",
+      "raw_bytes": 14018,
+      "raw_sha256": "69c1eabecfddb62c984e4e004d8f51fbbd9a0c1d90965043ad9b07ba7da9d419",
+      "public_bytes": 14087,
+      "public_sha256": "b662d17da68a798dd16890edc76210448eb12800a9d6f41b15936713f00ce249",
+      "transformations": [
+        "2 explicit stdout writes/flushes replacing equivalent single-argument flushed output",
+        "Added required sys import for explicit stdout output; independently reproduced original R2 NameError retained"
+      ]
+    }
+  ],
+  "revision": 3,
+  "previous_provisional_index_sha256": "1afbee6ea4da84e25a8de3a328cbf635315f3de4fa70f4491db6862fe174cb69",
+  "correction": "Replaced stale original index/ZIP route description in public README before publication; original provisional derivative retained task-locally.",
+  "retained_adverse": "R2 public-only stdout normalization lacked import sys; independent isolated-statement execution reproduced NameError before publication. Raw native-run source and outcome unchanged."
+}

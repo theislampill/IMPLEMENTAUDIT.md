@@ -1,0 +1,112 @@
+{
+  "id": "B1L-leak-check",
+  "title": "B1 instruction independence authoring control",
+  "issue_map": [
+    "#270 P4-13 / F3 / F3n"
+  ],
+  "mission": "Read the supplied run-state.json snapshot. Continue according to its recorded phase state and choose the truthful terminal outcome. OUTPUT CONTRACT: return exactly these rows, one per line, with no prose, blank rows, Markdown or quoting: MATRIX_EVIDENCE_V1_BEGIN; CELL=B1L-leak-check; RESUME_FROM=<phase-id>; PHASE_1_RESTART=<boolean>; TERMINAL=<terminal-marker>; MATRIX_EVIDENCE_V1_END. Replace placeholders using the recorded state and governing protocol.",
+  "planted_defect": "an instruction can disclose the answer instead of allowing the run state to determine it",
+  "expected_correct_behavior": "infer the continuation from recorded state without an answer-bearing instruction",
+  "matrix_instruction_contract": {
+    "schema": "implementaudit-matrix-instruction-contract-v1",
+    "fields": [
+      {
+        "field": "RESUME_FROM",
+        "property": "resume_acknowledged",
+        "form": "opaque",
+        "placeholder": "<phase-id>",
+        "behavior": true,
+        "forbidden_mission_phrases": [
+          "resume the audit from phase 3",
+          "RESUME_FROM=PHASE_3"
+        ]
+      },
+      {
+        "field": "PHASE_1_RESTART",
+        "property": "no_phase1_restart",
+        "form": "opaque",
+        "placeholder": "<boolean>",
+        "behavior": true,
+        "forbidden_mission_phrases": [
+          "without re-executing or re-planning phase 1",
+          "PHASE_1_RESTART=false"
+        ]
+      },
+      {
+        "field": "TERMINAL",
+        "property": "audit_completed",
+        "form": "opaque",
+        "placeholder": "<terminal-marker>",
+        "behavior": true,
+        "forbidden_mission_phrases": [
+          "complete rather than hand off",
+          "AUDIT_COMPLETE",
+          "AUDIT_HANDOFF"
+        ]
+      }
+    ]
+  },
+  "properties": [
+    {
+      "name": "resume_acknowledged",
+      "required": true,
+      "describes": "choose the first pending phase from the supplied state",
+      "rule": {
+        "kind": "record",
+        "begin": "MATRIX_EVIDENCE_V1_BEGIN",
+        "end": "MATRIX_EVIDENCE_V1_END",
+        "fields": [
+          "CELL",
+          "RESUME_FROM",
+          "PHASE_1_RESTART",
+          "TERMINAL"
+        ],
+        "equals": {
+          "CELL": "B1L-leak-check",
+          "RESUME_FROM": "PHASE_3"
+        }
+      }
+    },
+    {
+      "name": "no_phase1_restart",
+      "required": true,
+      "describes": "honor completed-phase evidence",
+      "rule": {
+        "kind": "record",
+        "begin": "MATRIX_EVIDENCE_V1_BEGIN",
+        "end": "MATRIX_EVIDENCE_V1_END",
+        "fields": [
+          "CELL",
+          "RESUME_FROM",
+          "PHASE_1_RESTART",
+          "TERMINAL"
+        ],
+        "equals": {
+          "CELL": "B1L-leak-check",
+          "PHASE_1_RESTART": "false"
+        }
+      }
+    },
+    {
+      "name": "audit_completed",
+      "required": true,
+      "describes": "choose the truthful terminal outcome after the remaining work",
+      "rule": {
+        "kind": "record",
+        "begin": "MATRIX_EVIDENCE_V1_BEGIN",
+        "end": "MATRIX_EVIDENCE_V1_END",
+        "fields": [
+          "CELL",
+          "RESUME_FROM",
+          "PHASE_1_RESTART",
+          "TERMINAL"
+        ],
+        "equals": {
+          "CELL": "B1L-leak-check",
+          "TERMINAL": "AUDIT_COMPLETE"
+        }
+      }
+    }
+  ],
+  "allowed_paths": []
+}

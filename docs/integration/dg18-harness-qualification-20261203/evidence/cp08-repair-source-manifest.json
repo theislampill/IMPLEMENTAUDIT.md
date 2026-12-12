@@ -1,0 +1,34 @@
+{
+  "base_commit": "671e4ca9dbad938994cceb9bbd55c097b191158b",
+  "base_tree": "2f0aeff24ac30138a88e12595c98f6df0b189b5c",
+  "compiler_changed": false,
+  "cp07_postimages_unchanged": true,
+  "host_helper_changed": false,
+  "independent_review": "PENDING",
+  "members": [
+    {
+      "bytes": 25432,
+      "mode": "0o644",
+      "path": "scripts/native-join-completion.py",
+      "sha256": "efe49588eaac91d318a18f430acbc62ab3c0e76b08f98b5d96fed7e469207152"
+    },
+    {
+      "bytes": 13671,
+      "mode": "0o644",
+      "path": "tests/native-join-completion-cases.py",
+      "sha256": "16f466bb79498e4faae446fa6abf58f68a5e66527b04ef2f8e5790fa858f4fca"
+    }
+  ],
+  "native_authority": "NONE",
+  "patch": {
+    "bytes": 8842,
+    "path": "cp08-source.patch",
+    "sha256": "d27e08fc6e2306715853a0cef320aa22db49332eb5f6729c3388711e689fc09c"
+  },
+  "production_delta": "one exact compiler digest replacement; every other production byte unchanged",
+  "receipt": "refs/implementaudit/continuity-receipts/dg18-pro-recovery/G0003@94e0daf245b5afbdaeceb83a253c4e5f3e3254bc",
+  "registered_wrapper_changed": false,
+  "role": "AUTHOR",
+  "schema": "dg18.cp08-source-packet.v1",
+  "status": "FROZEN_FOR_INDEPENDENT_REVIEW"
+}

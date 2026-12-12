@@ -1,0 +1,932 @@
+{
+  "full_registry_verdict": "NOT_RUN_BY_THIS_LANE",
+  "historical_private_results": "UNAVAILABLE_NOT_REPLAYED",
+  "independent_review": "PENDING",
+  "native_execution": false,
+  "remaining_errors": "Two direct-host composition cases refused executable custody; root owns any corrected-namespace successor evidence.",
+  "results": [
+    {
+      "candidate": "feebef7d2513e5eaa204e7239defe990d11cdb02",
+      "cases": [
+        {
+          "detail": "",
+          "id": "__main__.CurrentSourceAdmission.test_actual_hosted_owner_accepts_current_compiler_without_dispatch",
+          "status": "ERROR"
+        }
+      ],
+      "command": [
+        "python3",
+        "-B",
+        "<task>/cp07-recovery/baseline-red.py"
+      ],
+      "exit_code": 1,
+      "expected_compiler_refusal_observed": true,
+      "id": "baseline-red",
+      "log": "baseline-red.log",
+      "log_sha256": "cdf17ab2480c07eff641eff6c04a2cd6176ed411532f599a66f217317d5fcc17",
+      "native_execution": false,
+      "observed_case_counts": {
+        "ERROR": 1,
+        "FAIL": 0,
+        "ok": 0,
+        "skipped": 0
+      },
+      "recovery_execution": true,
+      "wall_seconds": 0.14091954800005624
+    },
+    {
+      "cases": [
+        {
+          "detail": "",
+          "id": "__main__.DG18CurrentCompilerReceiving.test_acl_executor_uses_its_exact_physical_member",
+          "status": "ERROR"
+        },
+        {
+          "detail": "",
+          "id": "__main__.DG18CurrentCompilerReceiving.test_all_prior_tables_and_selection_results_are_preserved",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.DG18CurrentCompilerReceiving.test_changed_and_unknown_loader_buffers_refuse_before_import",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.DG18CurrentCompilerReceiving.test_current_same_size_drift_refuses_captured_and_fresh",
+          "status": "ERROR"
+        },
+        {
+          "detail": "",
+          "id": "__main__.DG18CurrentCompilerReceiving.test_foreign_unknown_and_nonordinary_selectors_refuse",
+          "status": "ERROR"
+        },
+        {
+          "detail": "",
+          "id": "__main__.DG18CurrentCompilerReceiving.test_genuine_old_loader_accepts_old_and_refuses_current_compiler",
+          "status": "ERROR"
+        },
+        {
+          "detail": "",
+          "id": "__main__.DG18CurrentCompilerReceiving.test_hosted_owner_accepts_actual_current_compiler_without_dispatch",
+          "status": "ERROR"
+        },
+        {
+          "detail": "",
+          "id": "__main__.DG18CurrentCompilerReceiving.test_malformed_git_directory_selection_refuses_before_import",
+          "status": "ERROR"
+        },
+        {
+          "detail": "",
+          "id": "__main__.DG18CurrentCompilerReceiving.test_missing_historical_preimage_never_falls_back",
+          "status": "ERROR"
+        },
+        {
+          "detail": "",
+          "id": "__main__.DG18CurrentCompilerReceiving.test_new_tuple_changes_only_current_compiler",
+          "status": "ERROR"
+        },
+        {
+          "detail": "",
+          "id": "__main__.DG18CurrentCompilerReceiving.test_old_and_current_compilers_cannot_cross_members",
+          "status": "ERROR"
+        },
+        {
+          "detail": "",
+          "id": "__main__.DG18CurrentCompilerReceiving.test_old_revisions_capture_exact_retained_compiler",
+          "status": "ERROR"
+        },
+        {
+          "detail": "",
+          "id": "__main__.DG18CurrentCompilerReceiving.test_retained_same_size_drift_refuses_without_affecting_current",
+          "status": "ERROR"
+        }
+      ],
+      "command": [
+        "python3",
+        "-B",
+        "tests/c5-current-source-receiving.py",
+        "DG18CurrentCompilerReceiving"
+      ],
+      "exit_code": 1,
+      "id": "new-controls-red",
+      "log": "new-controls-red.log",
+      "log_sha256": "484c39c50253ff6b08149aec9ab125af67938041cb85584bb22b03a28e1ad5a2",
+      "observed_case_counts": {
+        "ERROR": 11,
+        "FAIL": 0,
+        "ok": 2,
+        "skipped": 0
+      },
+      "scope": "new R2 controls before V32 implementation",
+      "source_implementation_unchanged": true,
+      "wall_seconds": 0.7639964150000651
+    },
+    {
+      "cases": [
+        {
+          "detail": "",
+          "id": "__main__.DG18CurrentCompilerReceiving.test_acl_executor_uses_its_exact_physical_member",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.DG18CurrentCompilerReceiving.test_all_prior_tables_and_selection_results_are_preserved",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.DG18CurrentCompilerReceiving.test_changed_and_unknown_loader_buffers_refuse_before_import",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.DG18CurrentCompilerReceiving.test_current_same_size_drift_refuses_captured_and_fresh",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.DG18CurrentCompilerReceiving.test_foreign_unknown_and_nonordinary_selectors_refuse",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.DG18CurrentCompilerReceiving.test_genuine_old_loader_accepts_old_and_refuses_current_compiler",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.DG18CurrentCompilerReceiving.test_hosted_owner_accepts_actual_current_compiler_without_dispatch",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.DG18CurrentCompilerReceiving.test_malformed_git_directory_selection_refuses_before_import",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.DG18CurrentCompilerReceiving.test_missing_historical_preimage_never_falls_back",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.DG18CurrentCompilerReceiving.test_new_tuple_changes_only_current_compiler",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.DG18CurrentCompilerReceiving.test_old_and_current_compilers_cannot_cross_members",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.DG18CurrentCompilerReceiving.test_old_revisions_capture_exact_retained_compiler",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.DG18CurrentCompilerReceiving.test_retained_same_size_drift_refuses_without_affecting_current",
+          "status": "ok"
+        }
+      ],
+      "command": [
+        "python3",
+        "-B",
+        "tests/c5-current-source-receiving.py",
+        "DG18CurrentCompilerReceiving"
+      ],
+      "exit_code": 0,
+      "id": "focused-r2",
+      "log": "focused-r2.log",
+      "log_sha256": "e4a1d1c1c9698e193bd49b13fb62259c5666d9757f353955bf5ce4339fc0256a",
+      "native_execution": false,
+      "observed_case_counts": {
+        "ERROR": 0,
+        "FAIL": 0,
+        "ok": 13,
+        "skipped": 0
+      },
+      "scope": "13 new R2 source receiving controls",
+      "wall_seconds": 3.0178571910000755
+    },
+    {
+      "cases": [
+        {
+          "detail": "",
+          "id": "__main__.CurrentSourceAdmission.test_actual_hosted_owner_accepts_current_compiler_without_dispatch",
+          "status": "ok"
+        }
+      ],
+      "command": [
+        "python3",
+        "-B",
+        "<task>/cp07-recovery/baseline-red.py"
+      ],
+      "exit_code": 0,
+      "full_registry": false,
+      "id": "baseline-green-r2",
+      "log": "baseline-green-r2.log",
+      "log_sha256": "165884fb521e479382fe67e4dda108e562bd3d3fcf274527be76c5882982f687",
+      "native_execution": false,
+      "observed_case_counts": {
+        "ERROR": 0,
+        "FAIL": 0,
+        "ok": 1,
+        "skipped": 0
+      },
+      "recovery_execution": true,
+      "wall_seconds": 0.3731844030000957
+    },
+    {
+      "cases": [
+        {
+          "detail": "",
+          "id": "__main__.DG18CurrentCompilerReceiving.test_acl_executor_uses_its_exact_physical_member",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.DG18CurrentCompilerReceiving.test_all_prior_tables_and_selection_results_are_preserved",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.DG18CurrentCompilerReceiving.test_changed_and_unknown_loader_buffers_refuse_before_import",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.DG18CurrentCompilerReceiving.test_current_same_size_drift_refuses_captured_and_fresh",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.DG18CurrentCompilerReceiving.test_foreign_unknown_and_nonordinary_selectors_refuse",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.DG18CurrentCompilerReceiving.test_genuine_old_loader_accepts_old_and_refuses_current_compiler",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.DG18CurrentCompilerReceiving.test_hosted_owner_accepts_actual_current_compiler_without_dispatch",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.DG18CurrentCompilerReceiving.test_malformed_git_directory_selection_refuses_before_import",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.DG18CurrentCompilerReceiving.test_missing_historical_preimage_never_falls_back",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.DG18CurrentCompilerReceiving.test_new_tuple_changes_only_current_compiler",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.DG18CurrentCompilerReceiving.test_old_and_current_compilers_cannot_cross_members",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.DG18CurrentCompilerReceiving.test_old_revisions_capture_exact_retained_compiler",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.DG18CurrentCompilerReceiving.test_retained_same_size_drift_refuses_without_affecting_current",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.OmittedHistoryCases.test_donor_member_preserves_exact_bytes_and_mode",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.OmittedHistoryCases.test_paths_outside_incoming_history_do_not_fall_back",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.SourceReceiving.test_actual_current_v11_reader_and_compiler_capture",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.SourceReceiving.test_actual_payload_population_drift_refuses_contract",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.SourceReceiving.test_actual_source_program_drift_refuses_contract",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.SourceReceiving.test_all_prior_pin_and_revision_tables_are_unchanged",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.SourceReceiving.test_budget6_source_accepts_only_its_current_builder",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.SourceReceiving.test_current_and_retained_compilers_do_not_cross_revisions",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.SourceReceiving.test_current_base_bytes_at_historical_selector_refuse",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.SourceReceiving.test_current_compiler_drift_refuses_captured_and_fresh_readers",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.SourceReceiving.test_f_composed_source_loads_separately_from_its_preimages",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.SourceReceiving.test_frozen_v10_fixture_keeps_its_compiler_and_v11_fixture_selects_the_actual_one",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.SourceReceiving.test_frozen_v3_compiler_and_qualifier_remain_exact",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.SourceReceiving.test_frozen_v4_compiler_is_physically_retained",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.SourceReceiving.test_historical_base_bytes_at_current_selector_refuse",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.SourceReceiving.test_historical_v10_exact_tuple_loads_its_retained_compiler",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.SourceReceiving.test_historical_v9_exact_base_loads_but_refuses_actual_builder",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.SourceReceiving.test_new_revision_does_not_select_another_profile",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.SourceReceiving.test_route_ref_source_accepts_only_its_current_builder",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.SourceReceiving.test_same_length_unqualified_loader_refuses_before_import",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.SourceReceiving.test_same_size_altered_base_byte_refuses_each_selection",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.SourceReceiving.test_same_size_altered_retained_compiler_byte_refuses_v10",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.SourceReceiving.test_selectors_do_not_cross_revisions",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.SourceReceiving.test_source_fixture_preserves_retained_prefix",
+          "status": "ok"
+        },
+        {
+          "detail": "'needs --baseline-v10-loader <integrated V10 loader>'",
+          "id": "__main__.SourceReceiving.test_stale_v10_loader_keeps_its_exact_tuple",
+          "status": "skipped"
+        },
+        {
+          "detail": "'needs --baseline-loader <8754 loader>'",
+          "id": "__main__.SourceReceiving.test_stale_v9_loader_cannot_claim_the_actual_builder",
+          "status": "skipped"
+        }
+      ],
+      "command": [
+        "python3",
+        "-B",
+        "tests/c5-current-source-receiving.py"
+      ],
+      "exit_code": 0,
+      "full_registry": false,
+      "id": "c5-receiving-r2",
+      "log": "c5-receiving-r2.log",
+      "log_sha256": "bfe5d44b473641d05d1d2afe2b5d6a5b366f9555f6a89211bfeeb012f55861c5",
+      "native_execution": false,
+      "observed_case_counts": {
+        "ERROR": 0,
+        "FAIL": 0,
+        "ok": 37,
+        "skipped": 2
+      },
+      "recovery_execution": true,
+      "wall_seconds": 12.844488657000056
+    },
+    {
+      "cases": [
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_both_current_compilers_load_exact_transport_and_refuse_substitution",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c02_packaging_materializes_unselected_canonical_producer",
+          "status": "ERROR"
+        },
+        {
+          "detail": "'AppArmor no-load compiler'",
+          "id": "__main__.CompositeSourceCases.test_c5_approved_compilation_binds_both_exact_profiles_without_loading",
+          "status": "skipped"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_bwrap_policy_changed_launcher_refuses_before_any_parser",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_bwrap_policy_definition_and_child_boundary_are_exact",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_bwrap_policy_existing_disk_definition_refuses_without_effect",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_bwrap_policy_finalization_requires_root_inventory_readback",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_bwrap_policy_finalization_retains_live_labels_and_receipt",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_bwrap_policy_observation_refuses_pending_or_replaced_policy",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_bwrap_policy_parser_cannot_replace_or_write_cache",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_bwrap_policy_receipt_is_exclusive_and_never_follows_links",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_bwrap_policy_refusal_reports_bounded_exact_kernel_record",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_bwrap_policy_refuses_competing_or_unrelated_kernel_changes",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_bwrap_policy_requires_root_before_reads_or_effects",
+          "status": "ok"
+        },
+        {
+          "detail": "'AppArmor no-load compiler'",
+          "id": "__main__.CompositeSourceCases.test_c5_compiled_opaque_attachment_is_bound_and_conservative",
+          "status": "skipped"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_compiled_opaque_network_array_counts_typed_triples",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_differential_attachment_covers_a_midpath_matcher_switch",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_differential_attachment_covers_direct_attachment_defaults",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_differential_attachment_preserves_equivalence_classes",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_differential_attachment_refuses_invalid_state_references",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_differential_attachment_refuses_unknown_flags_and_cycles",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_differential_attachment_retries_the_same_character",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_hosted_archive_refuses_ambiguous_or_truncated_members",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_hosted_corrupt_or_aliased_vendor_refuses_without_fallback",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_hosted_current_reader_binds_before_owner_loading",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_hosted_deadline_stops_work_and_preserves_terminal_receiving",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_hosted_download_is_fixed_bounded_and_refuses_redirects",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_hosted_git_receiving_bounds_output_and_waits",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_hosted_git_setup_failures_retain_attempt_and_close_owned_child",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_hosted_input_report_cannot_promote_a_selected_pin_red",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_hosted_launcher_handles_short_write_and_refuses_stalled_write",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_hosted_launcher_write_is_exclusive_and_read_back",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_hosted_missing_vendor_falls_back_only_outside_ci",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_hosted_nss_receiving_uses_original_refusals",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_hosted_package_pin_refuses_before_archive_parsing",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_hosted_pin_receiving_retains_actual_mismatch",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_hosted_provision_requires_root_before_fetch_or_target_access",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_hosted_source_preparation_uses_genuine_complete_clone",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_hosted_source_refuses_alias_and_unbound_expected_identity",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_hosted_tar_selects_only_one_exact_regular_launcher",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_hosted_vendored_launcher_decodes_without_network",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_hosted_zstd_refuses_errors_and_output_overflow",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_large_policy_export_reaches_bound_nonmatch_consumer",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_opaque_resolver_debits_actual_exports_against_same_aggregate",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_policy_reader_completes_short_reads_and_refuses_hidden_overflow",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_policy_reader_refuses_same_bytes_physical_replacement",
+          "status": "ok"
+        },
+        {
+          "detail": "'AppArmor no-load compiler'",
+          "id": "__main__.CompositeSourceCases.test_c5_provision_consumes_fresh_proofs_and_retains_pending_on_wrong_loaded_hash",
+          "status": "skipped"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_raw_export_oversize_refuses_before_kernel_open_work",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_raw_export_readback_rechecks_advertised_bound_before_open",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_raw_policy_bound_preserves_smaller_dfa_and_structural_limits",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_selected_export_refuses_replacement_between_complete_reads",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_selected_policy_export_binds_kernel_bytes_and_refuses_escape",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_selected_policy_export_refuses_oversized_or_mixed_exports",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_c5_tcpdump_diagnostic_retains_actual_export_without_loading_policy",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_combined_read_closure_is_selected_and_changed_member_refuses",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_combined_route_producer_is_source_selected",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_current_c5_actual_program_and_payload_drift_refuse_acquisition",
+          "status": "ok"
+        },
+        {
+          "detail": "'fixed current provider data input absent; no provider-scope credit'",
+          "id": "__main__.CompositeSourceCases.test_current_c5_actual_provider_drift_refuses_acquisition",
+          "status": "skipped"
+        },
+        {
+          "detail": "'fixed current provider data input absent; no provider-layout credit'",
+          "id": "__main__.CompositeSourceCases.test_current_c5_actual_provider_layout_preserves_bytes_and_ancestry",
+          "status": "skipped"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_current_c5_changed_source_or_selection_refuses_before_output",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_current_c5_entry_binds_current_inputs_before_execution",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_current_c5_runtime_layout_refuses_private_mount_shadowing",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_current_c5_unknown_selection_refuses",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_current_pending_fixture_profile_is_exact_and_still_refuses_native_reservation",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_dangling_pending_is_refused",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_declared_overlay_rotator_imports_selected_dependency",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_documented_peer_materialization_supplies_exact_episode_owner_sibling",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_engineered_profiles_select_current_bytes_and_preserve_every_historical_domain",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_explicit_current_prefix_preserves_historical_gate",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_hosted_current_reader_loads_actual_source_without_dispatch",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_lossless_research_observation_retains_complete_original",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_native_binding_lookup_refuses_ambiguous_json",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_nonprotected_fixed_policy_does_not_require_owned_stdio_capture",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_original_c5_profile_cannot_admit_the_current_composite",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_overlay_retains_lifecycle_record_interface",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_pending_corruption_cannot_erase_obligations",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_prior_windows_capture_profile_has_exact_physical_members",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_prior_windows_load_binding_profile_has_exact_physical_members",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_prospective_or_materialization_selects_only_its_unselected_aliases",
+          "status": "ERROR"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_retained_native_dependency_and_new_core_profiles_are_distinct",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_retained_native_profile_refuses_new_history_api_before_dispatch",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_route_reference_refusal_and_rollback",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_route_source_replaced_by_fifo_refuses_before_read",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_selected_record_owner_pin_refuses_stale_source_before_dispatch",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_shell_scanner_retains_logical_statement_boundaries",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_static_owner_source_replaced_by_fifo_refuses_before_read",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_status_read_guard_admits_only_the_recorded_readonly_descriptor",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_windows_capture_receiver_platform_shapes_and_refusals",
+          "status": "ok"
+        },
+        {
+          "detail": "",
+          "id": "__main__.CompositeSourceCases.test_windows_full_snapshot_budget_is_separate_from_thin_reads",
+          "status": "ok"
+        }
+      ],
+      "command": [
+        "python3",
+        "-B",
+        "tests/composite-source-cases.py",
+        "-v"
+      ],
+      "exit_code": 1,
+      "full_registry": false,
+      "id": "composite-controls-r2",
+      "log": "composite-controls-r2.log",
+      "log_sha256": "a2b58ae94ca81383160b3a5f2ed79e9a733e8aa615630562cb2a0a075c8b6696",
+      "native_execution": false,
+      "observed_case_counts": {
+        "ERROR": 2,
+        "FAIL": 0,
+        "ok": 82,
+        "skipped": 5
+      },
+      "recovery_execution": true,
+      "wall_seconds": 12.623141227000133
+    }
+  ],
+  "revision": "R2",
+  "schema": "dg18.cp07-recovery-author-results.v1",
+  "scope": "source-only author controls; not independent receiving or full registry"
+}

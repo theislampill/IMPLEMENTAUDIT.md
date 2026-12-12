@@ -1,0 +1,480 @@
+{
+  "schema": "dg18.source20.cold-documentary-delta-receiving.v1",
+  "manifest_sha256": "e7617597f7c3a70977decf4e84abd50ae5f67fe8d85d6edb4ae70cad8c24252d",
+  "proposal_sha256": "9d1e9712b446442c9bcc53ec0358d0de1e80a14410dec3600d1b8b5b7757326d",
+  "base": "28fd0cdd16accef996e3d44dcbb3b07ffa2b206d",
+  "head": "e2265d6818aea16b66183a08967a05a1e7807381",
+  "tree": "75660cea07fdbfa288791a10b97d35b7cff484cc",
+  "checks": [
+    {
+      "name": "manifest_seal",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "proposal_seal",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "frozen:DG18-NATIVE-QUALIFICATION-KIT.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "frozen:PRINCIPAL-START-HERE.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "frozen:README.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "frozen:candidate-bindings-r3.json",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "frozen:engineering-source-manifest-r3.json",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "frozen:ENGINEERING-RECEIVING.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "frozen:DG18-REQUIREMENT-EVIDENCE-MAP.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "frozen:DG18-BURNDOWN.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "frozen:burndown.json",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "frozen:C5-CONTRACT-ASSESSMENT.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "frozen:C5-CONTRACT-REVIEW.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "frozen:C5-SOURCE-BOUND-DIAGNOSIS.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "frozen:KIT-SUCCESSOR-COLD-RECEIVING.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "frozen:NATIVE-CLAIM-BASELINE-DIAGNOSIS.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "frozen:NATIVE-CLAIM-FIXTURE-REPAIR.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "frozen:NATIVE-CLAIM-FIXTURE-REVIEW.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "frozen:SOURCE20-ATTESTATION.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "frozen:evidence/recovery-source-publication-index.json",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "frozen:evidence/source20-committed-binding.json",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "frozen:evidence/record-b11-publication-readback.json",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "frozen:evidence/source20-publication-readback.json",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "frozen:evidence/native-claim-fixture-source-manifest.json",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "exact_frozen_population",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "source:fixtures/canonical-state-rotation/claim_transaction_test.py",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "source:fixtures/canonical-state-rotation/native_claim_test.py",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "source:fixtures/canonical-state-rotation/native_preparation_test.py",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "source:fixtures/canonical-state-rotation/occurrence_preservation_test.py",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "source:fixtures/work-graph-c5-inputs/r5-current-f-compiler-v29-v31.py.txt",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "source:fixtures/work-graph-c5-inputs/r5-dg18-window-clock-history.json",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "source:scripts/load-work-graph-c5-executor.py",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "source:scripts/native-join-completion.py",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "source:scripts/operational-evidence.py",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "source:scripts/qualify-work-graph-c5-setup.py",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "source:scripts/work-graph-continuity-transport.py",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "source:skills/implementaudit/scripts/claim-run-rotation.py",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "source:skills/implementaudit/scripts/claim-run.sh",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "source:skills/implementaudit/scripts/compile-work-graph.py",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "source:source-peers/route-graph/SOURCE_MANIFEST.json",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "source:source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "source:source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "source:tests/c5-current-source-receiving.py",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "source:tests/composite-source-cases.py",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "source:tests/native-join-completion-cases.py",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "singleton_fixture_increment",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "complete_twenty_source_population",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged_native_contract:principal_final_candidate",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged_native_contract:host_and_subject",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged_native_contract:optional_native_input_route",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged_native_contract:receiving",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged_native_contract:zero_model_admission",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged_native_contract:executor_order",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged_native_contract:inference_dependency_map",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged_native_contract:c02",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unchanged_native_contract:carryover_and_decision",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "kit_sections_3_through_6_unchanged",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "frontdoor_procedure_unchanged",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "actual_package_source_remains17a",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "census_unchanged42_21_21",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "row_dispositions_unchanged",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "proposal_only_three_open_rows",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "proposal_remaining18_exact",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "r1_manifest_bound",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "ten_private_link_derivative_only",
+      "ok": true,
+      "detail": {
+        "link_targets": [
+          "received/r3/results.json",
+          "received/r3/namespace-preflight.json",
+          "received/r3/token_admission_test.py.log",
+          "received/r3/native_claim_test.py.log",
+          "received/r2/results.json",
+          "claim-baseline-to-current.diff",
+          "source-comparison.json",
+          "diagnose.py",
+          "controls.json",
+          "source-comparison.json"
+        ]
+      }
+    },
+    {
+      "name": "index_only_changed_derivative",
+      "ok": true,
+      "detail": [
+        "NATIVE-CLAIM-BASELINE-DIAGNOSIS.md"
+      ]
+    },
+    {
+      "name": "derivative_index_matches",
+      "ok": true,
+      "detail": [
+        "Render ten unmirrored private packet hyperlinks as labelled literal locators; preserve their exact relative target text and underlying original report."
+      ]
+    },
+    {
+      "name": "reference:binding.predecessor_binding:candidate-bindings-r2.json",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "reference:binding.candidate.source_manifest:engineering-source-manifest-r3.json",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "reference:binding.candidate.independent_source_review:SOURCE20-ATTESTATION.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "reference:binding.candidate.previous_nineteen_member_source_manifest:engineering-source-manifest-r2.json",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "reference:binding.candidate.previous_nineteen_independent_source_review:SOURCE-ATTESTATION-R2.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "reference:binding.candidate.previous_nineteen_committed_source_binding:evidence/committed-source-binding-r2.json",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "reference:binding.candidate.source20_fixture_delta.independent_review:NATIVE-CLAIM-FIXTURE-REVIEW.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "reference:binding.package_and_install.author_report:PACKAGE-INSTALL-17A.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "reference:binding.package_and_install.independent_review:PACKAGE-INSTALL-17A-REVIEW.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "reference:binding.package_and_install.full_readback:evidence/package-17a-full-readback.json",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "reference:binding.package_and_install.payload_carryover:evidence/package-17a-payload-carryover.json",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "reference:binding.corrected_kit_receiving.initial_cold_account:COLD-RECEIVING-INITIAL-GAPS.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "reference:binding.corrected_kit_receiving.previous_corrected_directions_review:KIT-SUCCESSOR-COLD-RECEIVING.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "reference:binding.current_qualification.C5_finite_profile.assessment:C5-CONTRACT-ASSESSMENT.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "reference:binding.historical_original_binding:candidate-bindings.json",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "prior_immutable:INITIAL-COLD-ACCOUNT.md",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "prior_immutable:SUCCESSOR-COLD-RECEIVING.md",
+      "ok": true,
+      "detail": null
+    }
+  ],
+  "failures": [],
+  "current_category_counts": {
+    "QUALIFIED_AT_DECLARED_SCOPE": 21,
+    "IMPLEMENTED_PENDING_QUALIFICATION": 9,
+    "BLOCKED_BY_ENVIRONMENT_OR_AUTHORITY": 7,
+    "PREPARED_NOT_EXECUTED": 2,
+    "BLOCKED_BY_NATIVE_INFERENCE": 1,
+    "NOT_CLAIMED": 2
+  },
+  "prospective_remaining_ids": [
+    "CP03",
+    "CP04",
+    "CP05",
+    "CP06",
+    "CP07",
+    "CP08",
+    "CR03",
+    "DP02",
+    "DP05",
+    "IR03",
+    "IR04",
+    "NP02",
+    "NP03",
+    "NP04",
+    "RI01",
+    "RI03",
+    "RI04",
+    "RI06"
+  ],
+  "product_tests_run": false,
+  "native_provider_or_model_execution": false,
+  "target_or_census_mutation": false,
+  "scope": "Small documentary delta only; no whole-kit restart or semantic source requalification."
+}

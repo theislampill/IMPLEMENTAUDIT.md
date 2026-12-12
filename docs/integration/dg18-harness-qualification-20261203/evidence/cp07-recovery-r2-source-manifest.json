@@ -1,0 +1,53 @@
+{
+  "base_commit": "feebef7d2513e5eaa204e7239defe990d11cdb02",
+  "base_tree": "ac57984cd828657362a65827baa38d56cdbd3a0d",
+  "independent_review": "PENDING",
+  "matches_lost_C6": false,
+  "members": [
+    {
+      "bytes": 95756,
+      "mode": "0o644",
+      "path": "scripts/load-work-graph-c5-executor.py",
+      "sha256": "84d4336ed07fe2de525fa58cb8d3593a7a34732c0e60a2633d8978a05b7a1f9c"
+    },
+    {
+      "bytes": 91646,
+      "mode": "0o755",
+      "path": "scripts/qualify-work-graph-c5-setup.py",
+      "sha256": "8177bc213d306e91ef4dbd4a516685ddba9f6980382881b1e60254699e2edf5f"
+    },
+    {
+      "bytes": 58659,
+      "mode": "0o644",
+      "path": "tests/c5-current-source-receiving.py",
+      "sha256": "3f612e4e0f62ee356f4228597ef5fc086db29d60d6ea430eff6b74e00b20a0c1"
+    },
+    {
+      "bytes": 261675,
+      "mode": "0o644",
+      "path": "fixtures/work-graph-c5-inputs/r5-current-f-compiler-v29-v31.py.txt",
+      "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265"
+    },
+    {
+      "bytes": 23292,
+      "mode": "0o644",
+      "path": "fixtures/work-graph-c5-inputs/r5-dg18-window-clock-history.json",
+      "sha256": "f11a84be61b7e556f39f5ba474480ff9f6e023033c4e86ca70ce62cf9c999b02"
+    }
+  ],
+  "native_authority": "NONE",
+  "old_private_packet": "UNAVAILABLE",
+  "packaged_compiler_changed": false,
+  "patch": {
+    "bytes": 309171,
+    "path": "cp07-r2-source.patch",
+    "sha256": "cf38531062a13ee8a6f05a6344123f95dd1e9921d31baf49260133cd4ce3c9af"
+  },
+  "production_semantics": "additive V32; exact preserved V29-V31 compiler; old declarations and selection results retained",
+  "publication_authority": "NONE_IN_THIS_LANE",
+  "receipt": "refs/implementaudit/continuity-receipts/dg18-pro-recovery/G0002@1141ca7d1d19df05ef06a91016349d81090c89dd",
+  "revision": "R2",
+  "role": "AUTHOR",
+  "schema": "dg18.cp07-recovery-source-packet.v1",
+  "status": "FROZEN_FOR_INDEPENDENT_REVIEW"
+}

@@ -262,6 +262,12 @@ window_interlock_heldouts() {
   pre="$(artifact window-closed-pre 4142434445)"; cand="$(artifact window-closed-candidate 4e4557)"
   invoke R36-WINDOW-closed COMMITTED replace target - "$cand" 4e4557 --preimage "$pre" --candidate "$cand"
 
+  setup; write_window_intent closed fixture-seed
+  printf 'later ordinary edit\n' > "$fixture_repo/fixture-seed"
+  pre="$(artifact window-later-pre 4142434445)"; cand="$(artifact window-later-candidate 4e4557)"
+  invoke R36-WINDOW-later-disjoint COMMITTED replace target - "$cand" 4e4557 --preimage "$pre" --candidate "$cand"
+  grep -Fxq 'later ordinary edit' "$fixture_repo/fixture-seed" || fail 'later disjoint edit lost'
+
   setup; mkdir -p "$run_root/background/window-chain"; printf 'verification_window: malformed\n' >"$run_root/background/window-chain/launch-intent.md"
   pre="$(artifact window-malformed-pre 4142434445)"; cand="$(artifact window-malformed-candidate 4e4557)"
   invoke R36-WINDOW-malformed UNSUPPORTED_OWNER_DECISION replace target - "$cand" 4142434445 --preimage "$pre" --candidate "$cand"

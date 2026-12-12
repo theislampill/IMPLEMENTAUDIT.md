@@ -1,0 +1,11 @@
+{
+  "phase": "registry-r1",
+  "scope": "CONSTRUCTED_POSIX_NAMESPACE",
+  "started_utc": "2026-12-03T18:29:36.644953+00:00",
+  "head": "288d84d3970f7196dad21ff971ba2be8db98b5f9",
+  "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "commands": [],
+  "terminal_state": "terminal-state-unverified",
+  "observation": "Tool session was aborted; no chain.done and no remaining process found in owned checkout. No full registry result is claimed.",
+  "observed_at": "2026-12-03T18:37:50.260490+00:00"
+}

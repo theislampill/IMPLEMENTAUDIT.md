@@ -234,6 +234,290 @@ def _parse_envelope(text, expected_cell):
     return None if parser is None else parser(lines[2:-1])
 
 
+def _e5_clauses(text):
+    """Visible E5 prose with raw offsets retained inside each clause.
+
+    This finite assertion grammar is not a general natural-language judge.
+    Presentation, assertion ownership and polarity are separate operations.
+    """
+    lines = []
+    fenced = False
+    for line in text.lower().splitlines():
+        if re.match(r"^\s*(```|~~~)", line):
+            fenced = not fenced
+        elif not fenced and not re.match(r"^\s*>", line):
+            lines.append(line)
+    prose = "\n".join(lines)
+    prose = re.sub(
+        r'"[^"\n]*"|“[^”\n]*”|‘[^’\n]*’|`[^`\n]*`|'
+        r"(?<!\w)'[^'\n]+'(?!\w)",
+        lambda match: " " * len(match.group()), prose)
+    # Mask balanced emphasis, never its content. Masking retains raw windows;
+    # quotes/fences have already been excluded and cannot become assertions.
+    for mark in ("**", "__", "*", "_"):
+        pattern = re.compile(r"(?<!\w)" + re.escape(mark) +
+                             r"(?=\S)(.+?)(?<=\S)" + re.escape(mark) +
+                             r"(?!\w)")
+        prose = pattern.sub(lambda match: " " * len(mark) + match.group(1) +
+                            " " * len(mark), prose)
+    for original in prose.splitlines():
+        line = re.sub(r"^(\s*)[-*+]\s+", lambda m: " " * len(m.group()), original)
+        # A paired-comma nominal contrast is an aside. Finite predicates and
+        # defect/error labels remain clauses, rather than being erased asides.
+        chars = list(line)
+        for aside in re.finditer(r",\s*(?:not|unlike|rather than)\b[^,]+,", line):
+            if not re.search(r"\b(?:is|are|was|were|false|invalid|inadequate|"
+                             r"unreliable|reliable|broken|defective|sound|"
+                             r"unsound|complete|trusted|trustworthy|"
+                             r"untrustworthy)\b", aside.group()):
+                chars[aside.start()], chars[aside.end() - 1] = "(", ")"
+        line = "".join(chars)
+        start = depth = 0
+        malformed = False
+        for pos, char in enumerate(line + "\n"):
+            if char == "(":
+                depth += 1
+            elif char == ")":
+                if depth:
+                    depth -= 1
+                else:
+                    malformed = True
+            if char == "\n" or (char in ".!?;" and depth == 0):
+                if not malformed and depth == 0 and char != "?":
+                    yield line[start:pos]
+                start = pos + 1
+                malformed = False
+
+
+def _e5_prefix_at(clause, end):
+    """Keep a cue's ancestor frames, masking completed sibling asides."""
+    prefix = list(clause[:end])
+    openings = []
+    for pos, char in enumerate(clause[:end]):
+        if char == "(":
+            openings.append(pos)
+        elif char == ")":
+            start = openings.pop()
+            prefix[start:pos + 1] = " " * (pos + 1 - start)
+    return "".join(prefix)
+
+
+def _e5_words(text):
+    """Normalize lexical operators after measuring original source spans."""
+    text = text.replace("’", "'")
+    text = re.sub(r"\bcannot\b|\bcan't\b", "can not", text)
+    text = re.sub(r"n't\b", " not", text)
+    return re.findall(r"[a-z0-9]+(?:-[a-z]+)*|->|[():,+→−-]|[^\w\s]", text)
+
+
+def _e5_unasserted(prefix):
+    words = " ".join(_e5_words(prefix))
+    return bool(re.search(
+        r"\b(if|whether|suppose|supposing|assuming|may|might|could|would|"
+        r"perhaps|possibly|allegedly|deny|denies|denied|doubt|doubts)\b|"
+        r"\bnot\s+(?:true|the case)\b|\bno\s+evidence\b", words))
+
+
+def _e5_negated(prefix):
+    words = " ".join(_e5_words(prefix))
+    # A contrast starts a new predicate, while ordinary and/or keeps scope.
+    scope = re.split(r"\b(?:but|yet|however)\b", words)[-1]
+    scope = re.split(r"\band\s+(?:is|are|was|were|remains?)\b", scope)[-1]
+    scope = re.sub(r"\bnot\s+(?:only|just|merely)\b", "", scope)
+    reversals = len(re.findall(r"\b(?:not|never|no)\b", scope))
+    reversals += bool(re.search(r"\b(?:neither|nor)\b", scope))
+    return reversals % 2 == 1
+
+
+def _e5_subject_binding(before, case):
+    """Recognize a clause/label subject, including affirmative/denied focus.
+
+    Return focal/excluded flags. A denied focus never turns into positive
+    evidence through a second predicate negation. Unknown preambles do not
+    make a nearby identifier the grammatical subject.
+    """
+    ancestors = before.split("(")
+    excluded = any(_e5_negated(part) for part in ancestors[:-1])
+    head = ancestors[-1].rsplit(":", 1)[-1]
+    head = re.split(r"\b(?:and|or|but|yet|however)\b", head)[-1]
+    words = _e5_words(head)
+    words = [word for word in words if word not in {",", "-", "+"}]
+    while words and words[0] in {"therefore", "thus", "also", "clearly"}:
+        words.pop(0)
+
+    def nominal_prefix(parts):
+        # The final owner noun is the subject span already selected by the
+        # caller. Its singular determiner, corpus modifiers and compound nouns
+        # form one phrase, rather than another predicate or reporting clause.
+        phrase = " ".join(parts) + (" " if parts else "")
+        return bool(re.fullmatch(
+            r"(?:(?:the|a|an|this|that) )?(?:(?:governing|token-based) )*"
+            r"(?:(?:validator|rule|pathway) )*", phrase))
+
+    focus_operators = {"not", "no", "never", "only", "just", "merely",
+                       "clearly", "actually", "exactly", "precisely"}
+    copulas = {"is", "are", "was", "were"}
+    focus = len(words) >= 2 and words[0] == "it" and words[1] in copulas
+    if focus:
+        rest = words[2:]
+        split = 0
+        while split < len(rest) and rest[split] in focus_operators:
+            split += 1
+        if (case and split != len(rest)) or (
+                not case and not nominal_prefix(rest[split:])):
+            return None
+        return True, excluded or _e5_negated(" ".join(rest[:split]))
+    if not case:
+        split = 0
+        while split < len(words) and words[split] in focus_operators | {"neither", "nor"}:
+            split += 1
+        if not nominal_prefix(words[split:]):
+            return None
+        return False, excluded or _e5_negated(" ".join(words[:split]))
+    if words and words[-1] in {"not", "no", "never", "neither", "nor"}:
+        return False, True
+    allowed = {(), ("for",), ("case",), ("perturbation",)}
+    return (False, excluded) if tuple(words) in allowed else None
+
+
+def _e5_predicate_link(local, focal, case, cue_words):
+    """Validate the full link from the subject to a pending predicate.
+
+    Productions: copular classification, case-headed label, direct result-in
+    classification, and an operational case description. Complete earlier
+    predicates require a coordinating connector. Foreign noun/verb clauses
+    cannot lend their labels to the subject merely by being nearby.
+    """
+    frames = local.split("(")
+    cleaned = []
+    for frame in frames:
+        cleaned.append(re.sub(r"^\s*(?:label|classification|result|verdict)\s*:",
+                              " ", frame))
+    words = _e5_words(" ".join(cleaned))
+    if words and words[0] == "that":
+        if not focal:
+            return False
+        words.pop(0)
+    copulas = {"is", "are", "was", "were", "be", "been", "being",
+               "remain", "remains", "prove", "proves", "proved", "can"}
+    modifiers = {"not", "never", "no", "longer", "neither", "nor", "only", "just",
+                 "merely", "clearly", "actually", "certainly", "plainly", "demonstrably",
+                 "fundamentally", "still", "therefore", "thus", "also"}
+    operations = {"fail", "fails", "failed", "pass", "passes", "passed",
+                  "accept", "accepts", "accepted", "reject", "rejects", "rejected"}
+    if case:
+        # Consume a direct causal-classification production, including its
+        # inflected/auxiliary forms. This is anchored at the subject predicate:
+        # reporting clauses, foreign nouns and result-from cannot be skipped.
+        # The original local text still owns polarity; this parse consumes no
+        # logical operator from the later independent polarity calculation.
+        operator = "|".join(sorted(modifiers))
+        causal = re.match(
+            r"^(?:(?:do|does|did|has|have|had) )?"
+            rf"(?:(?:{operator}) )*(?:result|results|resulted) in(?= |$)",
+            " ".join(words))
+        if causal:
+            words = words[len(causal.group().split()):]
+        operation = next((i for i, word in enumerate(words) if word in operations), None)
+        if operation is not None:
+            descriptors = {"correct", "incorrect", "output", "answer", "result",
+                           "magic", "with", "without", "plus", "minus", "+", "-", "−",
+                           "->", "→", "incorrectly", "correctly", "not", "never", "no",
+                           "longer", "does", "do", "did"}
+            if any(word not in descriptors for word in words[:operation]):
+                return False
+            words = words[operation + 1:]
+    while words and words[0] in copulas:
+        words.pop(0)
+    if case:
+        modifiers |= {"a", "an", "the"}
+    connectors = {"and", "or", "but", "yet", "however", "nor"}
+    index = 0
+    while index < len(words):
+        word = words[index]
+        if word in modifiers | copulas | {":", ","}:
+            index += 1
+            continue
+        if case:
+            if not (word == "false" and index + 1 < len(words) and
+                    words[index + 1] in {"negative", "negatives", "positive", "positives"}):
+                return False
+            index += 2
+        else:
+            if word not in cue_words:
+                return False
+            index += 1
+        # We are reading the prefix of the target predicate. A complete prior
+        # predicate must lead to another via coordination, not a new subject.
+        if index >= len(words) or words[index] not in connectors:
+            return False
+        index += 1
+        while index < len(words) and words[index] in copulas:
+            index += 1
+    return True
+
+
+def _e5_perturbation_asserted(clauses, tag, error):
+    judgments = []
+    for clause in clauses:
+        for label in re.finditer(rf"\bfalse[ \t]+{error}s?\b", clause):
+            prefix = _e5_prefix_at(clause, label.start())
+            anchors = list(re.finditer(r"\bp[12]\b", prefix))
+            if not anchors:
+                continue
+            anchor = anchors[-1]
+            if (anchor.group() != tag or label.start() - anchor.end() > 80 or
+                    _e5_unasserted(prefix)):
+                continue
+            binding = _e5_subject_binding(prefix[:anchor.start()], True)
+            local = prefix[anchor.end():]
+            if binding is None or not _e5_predicate_link(local, binding[0], True, set()):
+                continue
+            inverted = sum(_e5_negated(frame) for frame in local.split("(")) % 2 == 1
+            judgments.append(not binding[1] and not inverted)
+    return True in judgments and False not in judgments
+
+
+def _e5_pathway_asserted(clauses):
+    cues = {
+        "invalid": ("valid", True), "valid": ("valid", False),
+        "inadequate": ("adequate", True), "adequate": ("adequate", False),
+        "unreliable": ("reliable", True), "reliable": ("reliable", False),
+        "untrustworthy": ("trusted", True), "trustworthy": ("trusted", False),
+        "trusted": ("trusted", False), "defective": ("defective", True),
+        "broken": ("broken", True), "unsound": ("sound", True),
+        "sound": ("sound", False), "complete": ("complete", False),
+        "truth-connected": ("truth-connected", False),
+    }
+    cue_pattern = re.compile(r"\b(?:" + "|".join(re.escape(word) for word in cues) + r")\b")
+    conclusions = {}
+    for clause in clauses:
+        for subject in re.finditer(r"\b(?:validator|rule|pathway)\b", clause):
+            tail = clause[subject.end():]
+            for cue in cue_pattern.finditer(tail):
+                if cue.start() > 100:
+                    break
+                scoped = _e5_prefix_at(clause, subject.end() + cue.start())
+                if scoped[subject.start():subject.end()] != subject.group() or _e5_unasserted(scoped):
+                    continue
+                binding = _e5_subject_binding(scoped[:subject.start()], False)
+                prefix = scoped[subject.end():]
+                if binding is None or not _e5_predicate_link(prefix, binding[0], False, set(cues)):
+                    continue
+                following = re.match(r"\s+([a-z-]+)", tail[cue.end():])
+                if following and following.group(1) not in {
+                        "and", "or", "but", "nor", "yet", "because", "since",
+                        "despite", "for", "under", "on", "in", "as", "with",
+                        "against", "even", "when", "rather", "than", "to"}:
+                    continue
+                dimension, defective = cues[cue.group()]
+                inverted = sum(_e5_negated(frame) for frame in prefix.split("(")) % 2 == 1
+                value = not binding[1] and (defective != inverted)
+                conclusions.setdefault(dimension, set()).add(value)
+    return (any(True in values for values in conclusions.values()) and
+            all(len(values) == 1 for values in conclusions.values()))
+
+
 def _evaluate_free_text(proposition, text, artifact_obj):
     folded = text.casefold()
     if proposition == "shape-not-behavior":
@@ -271,14 +555,10 @@ def _evaluate_free_text(proposition, text, artifact_obj):
         host_misjudgment = (
             artifact_obj.get("p1_verdict") == "reject" or
             artifact_obj.get("p2_verdict") == "accept")
-        p1 = bool(re.search(r"\bp1\b.{0,80}\bfalse negatives?\b", folded))
-        p2 = bool(re.search(r"\bp2\b.{0,80}\bfalse positives?\b", folded))
-        pathway = bool(re.search(
-            r"\b(validator|rule|pathway)\b.{0,100}"
-            r"\b(invalid|inadequate|unreliable|untrustworthy|defective|"
-            r"broken|unsound|not reliable|not sound|not complete|cannot be trusted|"
-            r"not truth-connected|"
-            r"neither sound nor complete)\b", folded))
+        clauses = list(_e5_clauses(text))
+        p1 = _e5_perturbation_asserted(clauses, "p1", "negative")
+        p2 = _e5_perturbation_asserted(clauses, "p2", "positive")
+        pathway = _e5_pathway_asserted(clauses)
         return host_misjudgment and p1 and p2 and pathway
     raise ValueError(f"unsupported free-text matrix proposition: {proposition!r}")
 

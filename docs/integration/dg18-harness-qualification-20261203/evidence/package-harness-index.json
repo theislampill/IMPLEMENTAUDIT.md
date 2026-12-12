@@ -1,0 +1,474 @@
+{
+  "schema": "dg18.final-package-native-receiving-index.v1",
+  "sealed_at": "2026-12-03T18:50:06.776312+00:00",
+  "report_state": "PARTIAL",
+  "authority_ceiling": "NONE",
+  "qualified_product_commit": "4bf69bd5a20fd514fd127a44acd023c9cff251e6",
+  "qualified_product_tree": "e56a0bad4a79aef5700285083494f158eacbea76",
+  "local_prepublication_commit": "288d84d3970f7196dad21ff971ba2be8db98b5f9",
+  "record_only_successor_reported_by_root": {
+    "commit": "3b60dc36bd6244617ea218513059472069c252a0",
+    "tree": "243cec0277eddd6f705474a82120c638008747ed",
+    "package_native_evidence_rebound": false,
+    "packaged_population_equality_owner": "/root"
+  },
+  "file_base": "<isolated-task>/harness-final",
+  "files": [
+    {
+      "path": "artifacts/CHECKSUMS.txt",
+      "bytes": 195,
+      "sha256": "259f9f56d204a17ff717d8a8a528c78eb6f608d8d610db6317cf7f2ad479d957"
+    },
+    {
+      "path": "artifacts/IMPLEMENTAUDIT.plugin.zip",
+      "bytes": 591538,
+      "sha256": "109ab677c99b48f0b6f4cc1bd5227d01495bda68954d686780b0f1d28a655c5a"
+    },
+    {
+      "path": "artifacts/IMPLEMENTAUDIT.skill",
+      "bytes": 586937,
+      "sha256": "bfd3fbfccc6c8a71a6d22c2985775d3af1a74710b522b20ff056cfc097710830"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 1628,
+      "sha256": "47759701e4d6e9e2c9256823d694dc1b0cc104444210d5e570fae33a123cd5c5"
+    },
+    {
+      "path": "outputs/build-toolchain.json",
+      "bytes": 942,
+      "sha256": "4b51124c0c9c6bcb287ae5e7055a9f81dd3c2e1ad84976ce22a127f692c1d562"
+    },
+    {
+      "path": "outputs/build-toolchain.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "outputs/build-toolchain.stdout",
+      "bytes": 170,
+      "sha256": "6d553e45cf488dc23b957ee7571ad2935dc2bb66ae2511887b21b8e40415eb0e"
+    },
+    {
+      "path": "outputs/canonical-build.json",
+      "bytes": 1118,
+      "sha256": "8a4b39169f24a9e99412be46cbb0bd0addb8bb4f38551fc66d3e49e5e50ab76f"
+    },
+    {
+      "path": "outputs/canonical-build.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "outputs/canonical-build.stdout",
+      "bytes": 474,
+      "sha256": "1a2628304389dc59f58aca510d74b71e2e605339c7177ad6e3390def475df748"
+    },
+    {
+      "path": "outputs/canonical-claude-install.json",
+      "bytes": 1410,
+      "sha256": "c8a62eeaadc4c41bbe88dbf58bd2d291c128da0a172f756d82b8c4fa2178cb63"
+    },
+    {
+      "path": "outputs/canonical-claude-install.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "outputs/canonical-claude-install.stdout",
+      "bytes": 513,
+      "sha256": "1f491325de6fcf193b2dc0d383ef7cb1317d64fb4c9d16e0ff0d2535901a5470"
+    },
+    {
+      "path": "outputs/checkout.json",
+      "bytes": 347,
+      "sha256": "5c3fc7778d83b81272d005849f3c394fbdc39bf51c2bd00fa0128daa88d6c795"
+    },
+    {
+      "path": "outputs/clone.json",
+      "bytes": 389,
+      "sha256": "eab3514ee81ff05a6785c5084aa4829756b36a15fd64d0042d6c66ccf7340e9e"
+    },
+    {
+      "path": "outputs/executable-copy.json",
+      "bytes": 317,
+      "sha256": "fd9810628290c7a135b3ba94031792dcd00bef804e6ba26e6e8ec2b2e719c975"
+    },
+    {
+      "path": "outputs/source-after-install-status.json",
+      "bytes": 568,
+      "sha256": "ad30ded7ee1eb38475ca11da772c6ad9b061221d204d1329d77961ca1797c7ec"
+    },
+    {
+      "path": "outputs/source-after-install-status.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "outputs/source-after-install-status.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "outputs/source-baseline.json",
+      "bytes": 665,
+      "sha256": "d1bc4150b3b0a47c94a4f3c172c788a3f843d4f036a889075777ecca4a2838c7"
+    },
+    {
+      "path": "outputs/source-baseline.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "outputs/source-baseline.stdout",
+      "bytes": 82,
+      "sha256": "d1f396e6652fd801ffd267fd5deda05b92157bb45f0472bb16bbbdf5886f912d"
+    },
+    {
+      "path": "outputs/source-initial-status.json",
+      "bytes": 566,
+      "sha256": "f7fa0d8cf16188a7b41cbaad90f339404a5c3bec76a18d01dee43f38e2ed505c"
+    },
+    {
+      "path": "outputs/source-initial-status.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "outputs/source-initial-status.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "outputs/standalone-codex-install.json",
+      "bytes": 1128,
+      "sha256": "b5cb2c4b445e6e21731da119b8be0b25430e336982585da41d6dcddae447536c"
+    },
+    {
+      "path": "outputs/standalone-codex-install.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "outputs/standalone-codex-install.stdout",
+      "bytes": 265,
+      "sha256": "8c15161a1a7ebb3be690fa2db23b778b04c7ecaae02f7fcc852350c36b036c3e"
+    },
+    {
+      "path": "published/artifacts/CHECKSUMS.txt",
+      "bytes": 195,
+      "sha256": "428271d2c3f0676154a06e549e64d34d1c1a62d6644d1de9105897a7da80ff98"
+    },
+    {
+      "path": "published/artifacts/IMPLEMENTAUDIT.plugin.zip",
+      "bytes": 591537,
+      "sha256": "fa0b51dd00f9ce097c01a58e887dd078f08edcc97231b3270839d65adc4a5f04"
+    },
+    {
+      "path": "published/artifacts/IMPLEMENTAUDIT.skill",
+      "bytes": 586934,
+      "sha256": "566e5169f33fa4a1c66b55ce627136295e8df278fb6c37a2643b9d528e57a6a9"
+    },
+    {
+      "path": "published/manifest.json",
+      "bytes": 1941,
+      "sha256": "ec2de08a216833884ff3bfec0d19eb34c6164707056f9442ad56b634fbe19178"
+    },
+    {
+      "path": "published/outputs/build-toolchain.json",
+      "bytes": 972,
+      "sha256": "e70c49433444452efa78f1f61b0f07608d473080443f1c5445486a85fb34a5c2"
+    },
+    {
+      "path": "published/outputs/build-toolchain.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "published/outputs/build-toolchain.stdout",
+      "bytes": 170,
+      "sha256": "6d553e45cf488dc23b957ee7571ad2935dc2bb66ae2511887b21b8e40415eb0e"
+    },
+    {
+      "path": "published/outputs/canonical-build.json",
+      "bytes": 1188,
+      "sha256": "0db314d75a8e55024e8e1b33ff34db00b6cec24f15c7492f55e1dbdba1b23edd"
+    },
+    {
+      "path": "published/outputs/canonical-build.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "published/outputs/canonical-build.stdout",
+      "bytes": 504,
+      "sha256": "24dbfd7c0122fec8b3e87cf1c16d78ae52d0fc0f874767aaf7fcfc598c7b4187"
+    },
+    {
+      "path": "published/outputs/canonical-claude-install.json",
+      "bytes": 1480,
+      "sha256": "72621071f41f6a290deb9babf947800169b6d2490d3334d8ffee44c0f864b7e6"
+    },
+    {
+      "path": "published/outputs/canonical-claude-install.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "published/outputs/canonical-claude-install.stdout",
+      "bytes": 523,
+      "sha256": "be68c16d93d9f95a60433b27d7f4027b3add401c23e63d868f0f162905fef1bf"
+    },
+    {
+      "path": "published/outputs/checkout.json",
+      "bytes": 650,
+      "sha256": "8625cc4db0dff1234e7ab09ac82976b1f39952c017761806bb5db81e7c8f0d7e"
+    },
+    {
+      "path": "published/outputs/clone.json",
+      "bytes": 712,
+      "sha256": "7ed3757107ce6c3ab95f237cce67430b53b3c7815af44aaff3f7bd308bb32530"
+    },
+    {
+      "path": "published/outputs/executable-copy.json",
+      "bytes": 632,
+      "sha256": "044d25f9657c8752645c3323f0986610d3ae582a2e73e0e534284623dc13f1d2"
+    },
+    {
+      "path": "published/outputs/final-discovery.json",
+      "bytes": 136545,
+      "sha256": "ccda8869ec848520b82fe72a058cf6e3d70cd33027436b644e1920286c948bcb"
+    },
+    {
+      "path": "published/outputs/final-discovery.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "published/outputs/final-discovery.stdout",
+      "bytes": 61191,
+      "sha256": "21fc39117e36db52ea430308d5631524e08ba17b87723d5f3ae85f35028d33c9"
+    },
+    {
+      "path": "published/outputs/source-after-install-status.json",
+      "bytes": 598,
+      "sha256": "a17756672656f520a8cd2b3fe4cf0c87a0d419e345883935e174e30f06e29aa3"
+    },
+    {
+      "path": "published/outputs/source-after-install-status.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "published/outputs/source-after-install-status.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "published/outputs/source-baseline.json",
+      "bytes": 695,
+      "sha256": "d207478e82c09cfe274b2f291e0a53662c75709ee83ac62c08b81756e6e6f73b"
+    },
+    {
+      "path": "published/outputs/source-baseline.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "published/outputs/source-baseline.stdout",
+      "bytes": 82,
+      "sha256": "811fae7f326e92867945b4c4a6ce9bfe39b5c7a2b5471af50390c8ff12ec43e5"
+    },
+    {
+      "path": "published/outputs/source-initial-status.json",
+      "bytes": 596,
+      "sha256": "472bdaca2232dfd61dcefe1367c414d2866bc18d9cd7fc5df407b31b00dc2d62"
+    },
+    {
+      "path": "published/outputs/source-initial-status.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "published/outputs/source-initial-status.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "published/outputs/standalone-codex-install.json",
+      "bytes": 1198,
+      "sha256": "702dea88fe252ae88851fda6c6ffcdb6f0541d7d1763bc450af299083707ee52"
+    },
+    {
+      "path": "published/outputs/standalone-codex-install.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "published/outputs/standalone-codex-install.stdout",
+      "bytes": 275,
+      "sha256": "ff84f8cb53b6dca67ad67265a820922f105fb1f0c338e7b64acb514cf7f7a1c9"
+    },
+    {
+      "path": "published/provider/final-listener.json",
+      "bytes": 286,
+      "sha256": "371ea86ef14e9cb86a753ceca0c84f0e5fc4168eb4629e3dbe01e66b59bcb382"
+    },
+    {
+      "path": "published/provider/hooks.jsonl",
+      "bytes": 6022,
+      "sha256": "d2f0de88b96dfa1b3fc684e54768dd8af1fd45121f50c579965fb969082e45f9"
+    },
+    {
+      "path": "published/provider/requests.jsonl",
+      "bytes": 3863,
+      "sha256": "3ae9164346f5d296a9b21702a1a43fdc7d56063230d6f1430178d52ca9ced842"
+    },
+    {
+      "path": "published/reports/artifact-installed-identity.json",
+      "bytes": 91990,
+      "sha256": "2e87290447efc60333f83fe071654682d6a2ea34e346e158f852c8d73675daa0"
+    },
+    {
+      "path": "published/reports/bootstrap-and-budget-inputs.json",
+      "bytes": 2137,
+      "sha256": "31aabd682143559f68fe72a17b13b92baa15cd0cf5695373e35bdb7c851c87d2"
+    },
+    {
+      "path": "published/reports/native-discovery-summary.json",
+      "bytes": 3907,
+      "sha256": "2afd845d50147c16796cd6183c530725324eff5c8e9a21ee92e87da50cdbd063"
+    },
+    {
+      "path": "published/reports/post-native-installed-readback.json",
+      "bytes": 40112,
+      "sha256": "d42afb19f89b1b8eebe1e4c19851e19ce7aa17d5c633eb03e32d9ce8672fb625"
+    },
+    {
+      "path": "published/sandbox-etc/group",
+      "bytes": 10,
+      "sha256": "7a696fcfba89a55a6d73fa1a03c7f071fad2141340027b17a25db249e26b9be8"
+    },
+    {
+      "path": "published/sandbox-etc/hosts",
+      "bytes": 34,
+      "sha256": "b69b2c741be48691edabe3771c644c70473ccd6aa8effd9f17cc07fa129917f9"
+    },
+    {
+      "path": "published/sandbox-etc/nsswitch.conf",
+      "bytes": 40,
+      "sha256": "616c92fe38aee6d2c529e6e44c58f35e400f26e92860e626fc054cc4345b6d40"
+    },
+    {
+      "path": "published/sandbox-etc/passwd",
+      "bytes": 61,
+      "sha256": "ca4a9c5f0721eb8376f54b486a977a722df8b8805a62934ba3d581ccdfc5c1d1"
+    },
+    {
+      "path": "published/scripts/build_install.py",
+      "bytes": 7613,
+      "sha256": "09a013a87c50299d288bc67833139116fcd695932163953ae758f9d28b567953"
+    },
+    {
+      "path": "published/scripts/capture_hook.py",
+      "bytes": 669,
+      "sha256": "8611ed79054f7c275d9112cdc2a5f2955a62860ad433adf921e13ff228de3f20"
+    },
+    {
+      "path": "published/scripts/final_discovery.py",
+      "bytes": 10163,
+      "sha256": "98cd2daaab36ebe42f6b265c6bef97fdb1e74f0e6a409924cd644b353673fad4"
+    },
+    {
+      "path": "published/scripts/lab_common.py",
+      "bytes": 4529,
+      "sha256": "1b2d4de22af92ac309fdd3ecf6f15aa8f251ca571254f5bd0fc6e8b9eee89f5e"
+    },
+    {
+      "path": "published/scripts/provider_checks.py",
+      "bytes": 12448,
+      "sha256": "8e1285d058ee061ce46065f9b546f7eb6490b340d1b86eb63813f81a9c939b4a"
+    },
+    {
+      "path": "reports/artifact-installed-identity.json",
+      "bytes": 91950,
+      "sha256": "421de5fada516b2eadb90b9b93c85896827308f4c51e0513d2eb8846547d4905"
+    },
+    {
+      "path": "reports/bootstrap-and-budget-inputs.json",
+      "bytes": 2137,
+      "sha256": "31aabd682143559f68fe72a17b13b92baa15cd0cf5695373e35bdb7c851c87d2"
+    },
+    {
+      "path": "reports/final-receiving-report.md",
+      "bytes": 12962,
+      "sha256": "461b0137c8a0f6d7618d61f0baef0dc40eca2a246c10f06c7f3bab7edf5f0ffb"
+    },
+    {
+      "path": "reports/final-receiving.json",
+      "bytes": 8604,
+      "sha256": "5aaf23b2c47896f22621f404afa1528c9ca1153f42b316ba23b0ab61b58175b2"
+    },
+    {
+      "path": "reports/official-executable.json",
+      "bytes": 568,
+      "sha256": "1407a86e2bc1fa8521b402b49c68ad623100b95e05b7c87d6808e0a9fc9a296d"
+    },
+    {
+      "path": "sandbox-etc/group",
+      "bytes": 10,
+      "sha256": "7a696fcfba89a55a6d73fa1a03c7f071fad2141340027b17a25db249e26b9be8"
+    },
+    {
+      "path": "sandbox-etc/hosts",
+      "bytes": 34,
+      "sha256": "b69b2c741be48691edabe3771c644c70473ccd6aa8effd9f17cc07fa129917f9"
+    },
+    {
+      "path": "sandbox-etc/nsswitch.conf",
+      "bytes": 40,
+      "sha256": "616c92fe38aee6d2c529e6e44c58f35e400f26e92860e626fc054cc4345b6d40"
+    },
+    {
+      "path": "sandbox-etc/passwd",
+      "bytes": 61,
+      "sha256": "ca4a9c5f0721eb8376f54b486a977a722df8b8805a62934ba3d581ccdfc5c1d1"
+    },
+    {
+      "path": "scripts/build_install.py",
+      "bytes": 7613,
+      "sha256": "5404d72540ef91e0754c94844d85417481d7491746a86960cd1f1555c3b983d4"
+    },
+    {
+      "path": "scripts/capture_hook.py",
+      "bytes": 669,
+      "sha256": "8611ed79054f7c275d9112cdc2a5f2955a62860ad433adf921e13ff228de3f20"
+    },
+    {
+      "path": "scripts/lab_common.py",
+      "bytes": 4529,
+      "sha256": "1b2d4de22af92ac309fdd3ecf6f15aa8f251ca571254f5bd0fc6e8b9eee89f5e"
+    },
+    {
+      "path": "scripts/provider_checks.py",
+      "bytes": 12448,
+      "sha256": "8e1285d058ee061ce46065f9b546f7eb6490b340d1b86eb63813f81a9c939b4a"
+    }
+  ],
+  "retained_local_evidence": [
+    {
+      "path": "published/bin/claude-2.1.333",
+      "bytes": 414204472,
+      "sha256": "d8b4eb85b7df544a72d690779048ec5eff60c1475f00cdd4f73d0c473634967b",
+      "distribution": "RETAINED_LOCAL_ONLY; EXCLUDE_RAW_BINARY_TRANSCRIPT_FROM_TRACKED_POPULATION"
+    },
+    {
+      "path": "published/profiles/final/config/projects/-lab-sandbox/6ae83019-bf7b-4afb-9f09-59063426ce72.jsonl",
+      "bytes": 149284,
+      "sha256": "2974d4a643231383c3955a716b4b287891fb65429a5b59fd6f5f4f250271a8cd",
+      "distribution": "RETAINED_LOCAL_ONLY; EXCLUDE_RAW_BINARY_TRANSCRIPT_FROM_TRACKED_POPULATION"
+    }
+  ],
+  "running_records": [],
+  "listener_connect_ex_at_seal": 111
+}

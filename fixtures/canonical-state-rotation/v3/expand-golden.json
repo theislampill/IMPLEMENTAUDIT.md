@@ -1,0 +1,26 @@
+{
+ "group": {
+  "archive_manifest_oid": "7777777777777777777777777777777777777777",
+  "archive_manifest_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+  "archive_ref": "refs/implementaudit/state-archives/r0039-fixture/G0002",
+  "authority": "ARCHIVED_ONLY_HISTORY",
+  "population": "WHOLE_PAIR_AND_ALL_TYPED_HISTORY",
+  "preparation_generation_id": "G0002",
+  "record_count": 4,
+  "schema_version": "implementaudit.typed-archive-group.v1"
+ },
+ "rows": [
+  "{\"archive_manifest_oid\":\"7777777777777777777777777777777777777777\",\"archive_manifest_sha256\":\"6666666666666666666666666666666666666666666666666666666666666666\",\"archive_ref\":\"refs/implementaudit/state-archives/r0039-fixture/G0002\",\"authority\":\"ARCHIVED_ONLY_HISTORY\",\"blob_oid\":\"fc2a0dc809b82c3020be88df467fb2687b000335\",\"owner\":\"STATE.md\",\"preparation_generation_id\":\"G0002\",\"record_id\":\"STATE.md\",\"record_sha256\":\"dc5b15ecff01a1bdede6d2ce43f4823ff18913bf5a3a6cc0a17b16419ecd697b\",\"role\":\"STATE_PREIMAGE\",\"schema_version\":\"implementaudit.typed-archive-pointer.v2\",\"source_bytes\":7910,\"source_pointer\":\"\",\"source_role\":\"STATE\",\"source_sha256\":\"dc5b15ecff01a1bdede6d2ce43f4823ff18913bf5a3a6cc0a17b16419ecd697b\"}",
+  "{\"archive_manifest_oid\":\"7777777777777777777777777777777777777777\",\"archive_manifest_sha256\":\"6666666666666666666666666666666666666666666666666666666666666666\",\"archive_ref\":\"refs/implementaudit/state-archives/r0039-fixture/G0002\",\"authority\":\"ARCHIVED_ONLY_HISTORY\",\"blob_oid\":\"c1a32d8662b9b8f865132f0b0180f413d27e3745\",\"owner\":\"ROADMAP.md\",\"preparation_generation_id\":\"G0002\",\"record_id\":\"ROADMAP.md\",\"record_sha256\":\"03ba5d869d3c73be83e68a4fb89cd119b17c81baba8147e40c1d08f72a6bb7ad\",\"role\":\"ROADMAP_PREIMAGE\",\"schema_version\":\"implementaudit.typed-archive-pointer.v2\",\"source_bytes\":3190,\"source_pointer\":\"\",\"source_role\":\"ROADMAP\",\"source_sha256\":\"03ba5d869d3c73be83e68a4fb89cd119b17c81baba8147e40c1d08f72a6bb7ad\"}",
+  "{\"archive_manifest_oid\":\"7777777777777777777777777777777777777777\",\"archive_manifest_sha256\":\"6666666666666666666666666666666666666666666666666666666666666666\",\"archive_ref\":\"refs/implementaudit/state-archives/r0039-fixture/G0002\",\"authority\":\"ARCHIVED_ONLY_HISTORY\",\"blob_oid\":\"fc2a0dc809b82c3020be88df467fb2687b000335\",\"owner\":\"STATE.md\",\"preparation_generation_id\":\"G0002\",\"record_id\":\"TC11-admission-history\",\"record_sha256\":\"448a5057c3519e989fd5446d3fd41a7bba0f3ee8c6f71f4c45b2cd12dda8412b\",\"role\":\"HISTORY_RECORD\",\"schema_version\":\"implementaudit.typed-archive-pointer.v2\",\"source_bytes\":7910,\"source_pointer\":\"/history/0\",\"source_role\":\"STATE\",\"source_sha256\":\"dc5b15ecff01a1bdede6d2ce43f4823ff18913bf5a3a6cc0a17b16419ecd697b\"}",
+  "{\"archive_manifest_oid\":\"7777777777777777777777777777777777777777\",\"archive_manifest_sha256\":\"6666666666666666666666666666666666666666666666666666666666666666\",\"archive_ref\":\"refs/implementaudit/state-archives/r0039-fixture/G0002\",\"authority\":\"ARCHIVED_ONLY_HISTORY\",\"blob_oid\":\"c1a32d8662b9b8f865132f0b0180f413d27e3745\",\"owner\":\"ROADMAP.md\",\"preparation_generation_id\":\"G0002\",\"record_id\":\"TC06-retained-history\",\"record_sha256\":\"3a07df63f521497814b423bdf0cb42f08c9e58786a96ed1d6aa34564d8190ae9\",\"role\":\"HISTORY_RECORD\",\"schema_version\":\"implementaudit.typed-archive-pointer.v2\",\"source_bytes\":3190,\"source_pointer\":\"/history/0\",\"source_role\":\"ROADMAP\",\"source_sha256\":\"03ba5d869d3c73be83e68a4fb89cd119b17c81baba8147e40c1d08f72a6bb7ad\"}"
+ ],
+ "rows_sha256": "8a2c76fcaaf87baf772fc9c8e3920f18943d74474ba76624451b03c72aba09e0",
+ "schema": "implementaudit.typed-archive-group-expand-golden.v1",
+ "semantics": "Expand(group v1, verified archive) = incumbent typed-archive-pointer.v2 rows; frozen",
+ "source": "fixtures/canonical-state-rotation/v2/source.json via native_profile_bodies()",
+ "source_sha256": [
+  "dc5b15ecff01a1bdede6d2ce43f4823ff18913bf5a3a6cc0a17b16419ecd697b",
+  "03ba5d869d3c73be83e68a4fb89cd119b17c81baba8147e40c1d08f72a6bb7ad"
+ ]
+}

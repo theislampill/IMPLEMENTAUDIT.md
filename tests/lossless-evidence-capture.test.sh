@@ -93,6 +93,45 @@ else
   not_ok "unsafe tee pipeline failure did not name producer exit authority"
 fi
 
+# Argument text cannot supply shell setup or phase evidence fields.
+make_coverage_phase "$tmp/status-base.md"
+"${py_cmd[@]}" - "$tmp/status-base.md" <<'PY'
+from pathlib import Path
+import sys
+p = Path(sys.argv[1])
+s = p.read_text()
+before = "npm run build > evidence/build.log 2>&1"
+free = s.replace("acceptance: non-textual", "acceptance: free-text", 1)
+cases = {
+    "literal-path": s.replace(before, "producer > 'evidence/build|log' 2>&1").replace("capture: evidence/build.log", "capture: evidence/build_log"),
+    "comment-status": s.replace(before, "producer 2>&1 | tee evidence/build.log | cat # ; exit ${PIPESTATUS[0]}"),
+    "negated": s.replace(before, "! " + before),
+    "timed-negation": s.replace(before, "time -p ! " + before),
+    "time-end-options": s.replace(before, "time -- ! " + before),
+    "negated-pipe": s.replace(before, "set -o pipefail; ! producer 2>&1 | tee evidence/build.log"),
+    "wrong-recorder": s.replace(before, "producer 2>&1 | TEE evidence/build.log; exit ${PIPESTATUS[0]}"),
+    "valid-bang": s.replace("npm run build", "producer --label '!'"),
+    "quoted-setup": s.replace(before, "producer --label 'set -o pipefail' 2>&1 | tee evidence/build.log"),
+    "wrong-case": s.replace(before, "SET -o pipefail; producer 2>&1 | tee evidence/build.log"),
+    "inert-status": s.replace(before, "producer 2>&1 | tee evidence/build.log; exit '${PIPESTATUS[0]}'"),
+    "argument-property": free.replace("npm run build", "producer --label 'property: structural'"),
+    "argument-controls": free.replace("npm run build", "producer --label 'info; paraphrase_control: a; inversion_control: b; forbidden_instruction_phrases: c;'"),
+    "duplicate-property": free.replace("property: behavioral", "property: structural; property: behavioral", 1),
+    "valid-literal": s.replace("npm run build", "producer --label 'one|two; precision > 0'"),
+    "valid-controls": free.replace("npm run build", "producer --label 'property: structural'").replace(
+        "acceptance: free-text", "acceptance: free-text; paraphrase_control: equivalent; inversion_control: opposite; forbidden_instruction_phrases: ignore", 1),
+}
+for name, data in cases.items():
+    p.with_name(name + ".md").write_text(data)
+PY
+for name in negated timed-negation time-end-options negated-pipe wrong-recorder valid-bang literal-path comment-status quoted-setup wrong-case inert-status argument-property argument-controls duplicate-property valid-literal valid-controls; do
+  if bash "$phase_validator" "$tmp/$name.md" >"$out" 2>&1; then
+    if [[ $name == valid-* ]]; then ok; else not_ok "$name accepted"; fi
+  elif [[ $name == valid-* ]]; then not_ok "$name rejected"
+  elif grep -Eq 'producer exit|missing .*control|duplicate evidence field|requires whole capture|full capture requires' "$out"; then ok
+  else not_ok "unexpected refusal for $name"; fi
+done
+
 # Redirection owned by the truncating stage is not a whole producer capture.
 f="$tmp/piped-tail-redirect-after-window.md"
 make_coverage_phase "$f"
@@ -122,6 +161,42 @@ elif grep -Fqi 'before the first pipe' "$out"; then
 else
   not_ok "late-pipefail failure did not name producer-authority ordering"
 fi
+
+make_coverage_phase "$tmp/root.md"
+sed -i 's|evidence/build.log|<run-root>/evidence/build.log|g' "$tmp/root.md"
+if bash "$phase_validator" "$tmp/root.md" >"$out" 2>&1; then ok
+else not_ok "run-root placeholder mistaken for stream redirection"; fi
+
+# Status fidelity cannot restore lines discarded before the named capture.
+for cmd in 'set -o pipefail; producer 2>&1 | grep alpha > evidence/build.log 2>&1' \
+           'set -o pipefail; producer | cat > evidence/build.log 2>&1' \
+           'set -o pipefail; producer | grep alpha 2>&1 | tee evidence/build.log' \
+           'set -o pipefail; producer 2>&1 | tee evidence/build.log < /dev/null' \
+           'producer # > evidence/build.log 2>&1' \
+           'set -o pipefail; producer x2>&1 | tee evidence/build.log' \
+           'producer " > evidence/build.log 2>&1 "' \
+           'producer > evidence/build.log 2>&1 > display.log'; do
+  make_coverage_phase "$tmp/misplaced.md"
+  "${py_cmd[@]}" - "$tmp/misplaced.md" "$cmd" <<'PY'
+from pathlib import Path
+import sys
+p=Path(sys.argv[1])
+p.write_text(p.read_text().replace("npm run build > evidence/build.log 2>&1",sys.argv[2]))
+PY
+  if bash "$phase_validator" "$tmp/misplaced.md" >"$out" 2>&1; then
+    not_ok "misplaced producer capture accepted"
+  elif grep -Eq 'full capture requires|whole capture must preserve both' "$out"; then ok
+  else not_ok "wrong misplaced-capture refusal"; fi
+done
+
+for claim in '2 of 2' '3 of 3' '2/2 and 3/3'; do
+  make_coverage_phase "$tmp/count.md"
+  sed -i "s@^- Build command output.*@- claim: $claim widget checks observed; evidence: widget list; coverage: full; capture: evidence\\/build.log; population_definition: widgets; population_size: 2; examined_count: 2; enumeration_source: explicit-list(alpha,beta)@" "$tmp/count.md"
+  if bash "$phase_validator" "$tmp/count.md" >"$out" 2>&1; then
+    if [ "$claim" = '2 of 2' ]; then ok; else not_ok "inconsistent census accepted"; fi
+  elif [ "$claim" != '2 of 2' ] && grep -Fq 'census claim count differs' "$out"; then ok
+  else not_ok "wrong census-count result"; fi
+done
 
 # R1-F2: whole-file redirection with coverage: full remains valid.
 f="$tmp/F2-whole-capture.md"

@@ -184,10 +184,12 @@ else fail_case "FAIL: should fail when Standard Work lacks stable repo-specific 
 rm -rf "$T"
 
 # ── R0021: semantic-preservation owner and deterministic controls ─────────────
-if bash fixtures/semantic-preservation/test-cases.sh >/dev/null 2>&1; then
+if semantic_output="$(bash fixtures/semantic-preservation/test-cases.sh 2>&1)"; then
   ok
 else
-  fail_case "FAIL: semantic-preservation fixture bank should pass"
+  semantic_status=$?
+  printf '%s\n' "$semantic_output" >&2
+  fail_case "FAIL: semantic-preservation fixture bank should pass (exit $semantic_status)"
 fi
 
 if grep -Fq '## Package semantic preservation' \

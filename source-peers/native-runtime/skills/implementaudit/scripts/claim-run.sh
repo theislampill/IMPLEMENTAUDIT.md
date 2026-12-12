@@ -1902,8 +1902,8 @@ import types
 
 argument_path = sys.argv[1]
 path = Path(os.path.abspath(argument_path))
-expected_bytes = 247069
-expected_sha256 = "60b96654209ffa21091ce0bdcda1135d73ff0c116750842277019a1b26787a4f"
+expected_bytes = 255358
+expected_sha256 = "d433304e6f2c5efa11dc0b70c602d5b23d65be5b53bb261f702397ff0c411405"
 nodes = []
 descriptor = None
 def identity(info):
@@ -1985,13 +1985,14 @@ controller='' supersede='' deferred='' boundary='' event=''
 expected_controller='' expected_pointer='' expected_marker=''
 expected_legacy_receipt='' expected_invalidation='' expected_predecessor=''
 case "${1:-}" in
-  --rotate-canonical-state|--recover-canonical-state|--read-current-state|--read-canonical-state|--resolve-canonical-generation|--resolve-resume-generation|--read-resume-state|--prepare-c02-correction|--append-c02-correction|--apply-c02-correction)
+  --rotate-canonical-state|--recover-canonical-state|--read-current-state|--read-canonical-state|--read-pre-pointer-guards|--resolve-canonical-generation|--resolve-resume-generation|--read-resume-state|--prepare-c02-correction|--append-c02-correction|--apply-c02-correction)
     rotation_operation="$1"; controller="${2:-}"; shift 2
     case "$rotation_operation" in
       --rotate-canonical-state) rotation_operation=rotate ;;
       --recover-canonical-state) rotation_operation=recover ;;
       --read-current-state) rotation_operation=read ;;
       --read-canonical-state) rotation_operation=read-role ;;
+      --read-pre-pointer-guards) rotation_operation=pre-pointer-guards ;;
       --resolve-canonical-generation) rotation_operation=resolve ;;
       --resolve-resume-generation) rotation_operation=resolve-resume ;;
       --read-resume-state) rotation_operation=read-resume ;;

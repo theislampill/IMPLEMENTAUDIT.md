@@ -208,7 +208,8 @@ class FixtureProjection:
     def canonical(value):
         return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
 
-    def prepare_canonical_draft(self, repo, run_root, controller, generation, owner_map_path, predecessor, calibration):
+    def prepare_canonical_draft(self, repo, run_root, controller, generation, owner_map_path, predecessor, calibration,
+                                *, _before_archive=None, owner_guards=None):
         if not calibration.get("trigger", True):
             return {"triggered": False}
         state = Path(predecessor["state_path"]).read_bytes()
@@ -216,9 +217,11 @@ class FixtureProjection:
         archive = {"schema": "implementaudit.state-archive.v1", "controller": controller,
                    "state": state.hex(), "roadmap": road.hex()}
         raw = self.canonical(archive) + b"\n"
+        if _before_archive is not None:
+            _before_archive()
         oid = self.fixture.blob(raw)
         ref = f"refs/implementaudit/state-archives/{controller}/{generation}"
-        self.fixture.git("update-ref", ref, oid, "0" * 40)
+        self.publish_guarded_archive(repo, None, ref, oid, owner_guards)
         return {"triggered": True, "archive_ref": ref,
                 "archive_manifest_oid": oid, "archive_manifest_sha256": hashlib.sha256(raw).hexdigest(),
                 "source_state_sha256": hashlib.sha256(state).hexdigest(),
@@ -236,6 +239,18 @@ class FixtureProjection:
     def archive_retention_guards(self, repo, controller, archive_ref, expected_sha256):
         self.verify_canonical_archive(repo, controller, archive_ref, expected_sha256)
         return {archive_ref: self.fixture.git("rev-parse", archive_ref)}
+
+    def read_archive_retention_for_publication_v1(self, repo, controller, archive_ref, expected_sha256):
+        # This existing fixture deliberately nominates its fake archive owner.
+        return self.archive_retention_guards(repo, controller, archive_ref, expected_sha256)
+
+    def check_recovery_output(self, repo, run_root, prepared, transition):
+        # Fixture boundary of the owner's recovery precheck: only a recovery
+        # transition over an intact fixture archive may spend a recovery epoch.
+        if transition["transition_kind"] != "recovery":
+            raise RuntimeError("expected a recovery transition")
+        self.verify_canonical_archive(repo, transition["controller"], prepared["archive_ref"],
+                                      prepared["archive_manifest_sha256"])
 
     def finalize_canonical_projection(self, repo, run_root, prepared, transition):
         archive = self.verify_canonical_archive(repo, transition["controller"], prepared["archive_ref"], prepared["archive_manifest_sha256"])
@@ -298,6 +313,17 @@ class FixtureProjection:
                 "protected_manifest": json.loads(protected), "archive_manifest": json.loads(archive),
                 "state_path": generation / "STATE.md", "roadmap_path": generation / "ROADMAP.md"}
 
+    def read_canonical_generation_with_retention_v1(self, repo, run_root, pointer):
+        # Preserve this fixture's existing projection nomination. Production
+        # companion validation has a separate actual archive control bank.
+        generation = self.read_canonical_generation(repo, run_root, pointer)
+        ref = f"refs/implementaudit/state-archives/{pointer['controller']}/epochs/{pointer['continuity_epoch']}"
+        record = json.loads(self.fixture.git("cat-file", "blob", self.fixture.git("rev-parse", ref)))
+        prepared = record['prepared']
+        guards = self.archive_retention_guards(repo, pointer['controller'],
+                    prepared['archive_ref'], prepared['archive_manifest_sha256'])
+        return {'generation': generation, 'retention_guards': guards}
+
 
 class FixtureLifecycleControls(unittest.TestCase):
     def test_retained_and_current_callers_select_their_actual_initialization_protocols(self):
@@ -353,9 +379,11 @@ class TransactionControls(unittest.TestCase):
         spec.loader.exec_module(self.owner)
         self.addCleanup(sys.modules.pop, spec.name, None)
         self.projection = FixtureProjection(self.fixture)
-        # Keep authority-ref observation real; only archive/projection seams
-        # below are simulated. Bind before replacing the source-verified loader.
-        self.projection.read_posix_ref_population = self.owner.projection_helper().read_posix_ref_population
+        # Keep authority-ref observation real before replacing the projection loader.
+        helper = self.owner.projection_helper()
+        self.projection.read_posix_ref_population = helper.read_posix_ref_population
+        self.projection.publish_guarded_archive = helper._publish_progress_archive
+        self.projection._RECEIVING = helper._RECEIVING
         self.patch = mock.patch.object(self.owner, "projection_helper", return_value=self.projection, create=True)
         self.patch.start()
         self.addCleanup(self.patch.stop)
@@ -563,9 +591,9 @@ class TransactionControls(unittest.TestCase):
         saved = path.read_bytes()
         times = path.stat()
         attempted, denied = False, False
-        def write_restore(*args):
+        def write_restore(*args, **kwargs):
             nonlocal attempted, denied
-            prepared = original(*args)
+            prepared = original(*args, **kwargs)
             attempted = True
             try:
                 path.write_bytes(saved + b"transient mutation\n")
@@ -721,6 +749,9 @@ class RealHelperIntegration(unittest.TestCase):
                     item["locator"] = rref
         bodies["STATE"]["history"][0]["payload"]["text"] += getattr(
             self, 'history_text', " Historical exact observation." * 6500)
+        configure = getattr(self, 'configure_constructed_bodies', None)
+        if configure is not None:
+            configure(bodies, source['artifact_texts'])
         raw = self.factory.render_pair(bodies)
         self.original_pair = raw
         for role in ("STATE", "ROADMAP"):
@@ -780,6 +811,50 @@ class RealHelperIntegration(unittest.TestCase):
         self.assertEqual(joined["pointer"]["continuity_epoch"], "G0003")
         self.assertIsNone(self.owner.read_ref(self.fixture.repo, self.owner.receipt_ref(self.context, "G0002")))
 
+        # The recovery epoch still depends on the failed allocation even
+        # though that allocation never acquired a receipt.
+        self.check_recovery_closure(joined)
+
+    def check_recovery_closure(self, joined):
+        owner, context = self.owner, self.context
+        epoch = owner.epoch_ref(context, "G0002")
+        receipt = owner.receipt_ref(context, "G0002")
+        failed_oid = owner.read_ref(self.fixture.repo, epoch)
+        failed_anchor = owner.anchor_ref(context, failed_oid)
+        pointer_anchor = owner.anchor_ref(context, joined["pointer_oid"])
+        original_match = owner.refs_match
+        targets = [failed_anchor, epoch, receipt]
+        failed_receipt = owner.read_ref(self.fixture.repo, receipt)
+        if failed_receipt:
+            data = owner.read_receipt(context, receipt + "@" + failed_receipt)
+            targets.extend(owner.anchor_ref(context, oid) for oid in (failed_receipt, data["pointer_oid"]))
+        for target in targets:
+            old = owner.read_ref(self.fixture.repo, target)
+            observed = []
+
+            def drop_after_selection(repo, refs):
+                match = original_match(repo, refs)
+                if pointer_anchor in refs:
+                    observed.append((target in refs, match))
+                    if len(observed) == 1 and match:
+                        if old:
+                            self.fixture.git("update-ref", "-d", target, old)
+                        else:
+                            self.fixture.git("update-ref", target, failed_oid, "0" * 40)
+                return match
+
+            with self.subTest(target=target), mock.patch.object(owner, "refs_match", drop_after_selection):
+                with self.assertRaisesRegex(owner.RotationError, "currentness authorities changed"):
+                    owner.require_current_generation_join_v1(context)
+                self.assertEqual(observed, [(False, True), (True, False)])
+            if old:
+                self.assertIsNone(owner.read_ref(self.fixture.repo, target))
+                self.fixture.git("update-ref", target, old, "0" * 40)
+            else:
+                self.assertEqual(target, receipt)
+                self.fixture.git("update-ref", "-d", target, failed_oid)
+        self.assertEqual(owner.require_current_generation_join_v1(context), joined)
+
     def test_real_helper_retains_actual_failed_receipt_and_pair_on_marker_failure(self):
         original = self.owner.update_refs
         armed = True
@@ -796,6 +871,7 @@ class RealHelperIntegration(unittest.TestCase):
         failed_ref = self.owner.receipt_ref(self.context, "G0002")
         failed_oid = self.owner.read_ref(self.fixture.repo, failed_ref)
         self.assertEqual(joined["pointer"]["predecessor_receipt_ref_oid"], failed_ref + "@" + failed_oid)
+        self.check_recovery_closure(joined)
         self.fixture.git("reflog", "expire", "--expire=now", "--all")
         self.fixture.git("gc", "--prune=now")
         again = self.owner.require_current_generation_join_v1(self.context)
@@ -1634,5 +1710,18 @@ if __name__ == "__main__":
         crash_driver(sys.argv[2:])
     elif sys.argv[1:2] == ["--native-crash-driver"]:
         native_crash_driver(sys.argv[2:])
+    elif sys.argv[1:] == ["--each-test-in-fresh-process"]:
+        # The 64 MiB bound is per claim process. One interpreter per test keeps that
+        # process lifetime; a shared interpreter would accumulate unrelated claims.
+        names = sorted(case.id().split(".", 1)[1] for group in
+                       unittest.defaultTestLoader.loadTestsFromModule(sys.modules[__name__])
+                       for case in group)
+        if not names:
+            raise SystemExit("claim_transaction_test: no tests enumerated")
+        failed = [name for name in names if subprocess.run(
+            [sys.executable, "-B", str(Path(__file__).resolve()), name]).returncode != 0]
+        print(f"claim_transaction_test: fresh-process invocations with exit 0: {len(names) - len(failed)}/{len(names)} (includes skips; see individual results)")
+        if failed:
+            raise SystemExit("claim_transaction_test: failed: " + ", ".join(failed))
     else:
         unittest.main(verbosity=2)

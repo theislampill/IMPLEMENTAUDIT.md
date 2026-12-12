@@ -1,0 +1,7 @@
+{
+  "source": "kit-cold-review/final-receiving/REVIEW.md",
+  "raw_sha256": "75dab47c07f542daa1f54a68f2a6252b46eeab181e8bff7ad38519b6723db14a",
+  "public_sha256": "75dab47c07f542daa1f54a68f2a6252b46eeab181e8bff7ad38519b6723db14a",
+  "transformation": "Task-root and home-root normalization only; no review disposition changed.",
+  "raw_review_seal_sha256": "a0d3a95cdacb5509c10e78a5a1c97655ab34831d7ce1b1740b995f7ad1a4a696"
+}

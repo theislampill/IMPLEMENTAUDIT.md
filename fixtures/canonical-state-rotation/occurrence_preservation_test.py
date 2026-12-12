@@ -190,8 +190,8 @@ def historical_facts(documents, frontier=None):
     return facts
 
 
-def parse_pair(bodies):
-    state, roadmap, owners, artifacts = F.fixture_pair(bodies)
+def parse_pair(bodies, artifact_texts=None):
+    state, roadmap, owners, artifacts = F.fixture_pair(bodies, artifact_texts)
     return M.parse_canonical_pair_v2(state, roadmap, owner_map=owners, artifacts=artifacts)
 
 
@@ -396,26 +396,305 @@ class OccurrencePreservation(unittest.TestCase):
                 subject['repo'], 'for-each-ref', '--format=%(refname)').decode().splitlines()))
 
 
+TC06_DUTIES = ('Read permanent migration marker', 'Resolve pointer and matching receipt',
+               'Retrieve retained typed archive', 'Preserve pending acceptance duties')
+AMENDED_EVIDENCE = ('amended_original_response', 'amended_later_response', 'amended_response_disposition')
+
+
+def configure_amended_constructed_bodies(bodies, artifact_texts):
+    """Construct the amendment population; this neither observes nor JOINs a host event."""
+    first, second = bodies['STATE']['payload']['pending_boundaries']['value']
+    accepted_response = F.sha(b'constructed first accepted response')
+    first['result'] = {'state': 'SUCCEEDED', 'original_response_sha256': accepted_response,
+                       'returned_response_sha256': accepted_response}
+    first['consumption'] = {'state': 'ACCEPTED', 'covered_boundary_ids': ['boundary-1'],
+        'witness': {'evidence_ref': 'evidence', 'sha256': F.sha(artifact_texts['evidence'].encode()),
+                    'observation_scope': 'H0 bounded observation', 'cutoff': 4,
+                    'boundary_ids': ['boundary-1']}}
+    second['retry'] = {'state': 'SUPPORTED_RETRY', 'original_occurrence_id': 'boundary-1',
+                       'supported_evidence_ref': 'evidence'}
+    second['selected_occurrence_id'] = 'boundary-1'
+    second['result'] = {'state': 'SUCCEEDED',
+        'original_response_sha256': F.sha(b'constructed wrong original response'),
+        'returned_response_sha256': F.sha(b'constructed later correct response')}
+    # A cold reader cannot infer wrong/correct from two opaque digests. Supply
+    # exact constructed preimages and their explicit owner-bound disposition.
+    artifact_texts['amended_original_response'] = 'constructed wrong original response'
+    artifact_texts['amended_later_response'] = 'constructed later correct response'
+    disposition = {'scope': 'CONSTRUCTED_ONLY_NO_NATIVE_OCCURRENCE_VALIDATION',
+        'owner': 'R0033/continuity', 'boundary_id': 'boundary-2',
+        'selected_prior_occurrence_id': 'boundary-1',
+        'selected_prior_disposition': 'VALIDATED_PRIOR_IN_CONSTRUCTED_PREIMAGE',
+        'original_response': {'artifact_id': 'amended_original_response',
+            'sha256': second['result']['original_response_sha256'], 'verdict': 'WRONG_ORIGINAL_RESPONSE'},
+        'later_response': {'artifact_id': 'amended_later_response',
+            'sha256': second['result']['returned_response_sha256'], 'verdict': 'CORRECT_LATER_RESPONSE'},
+        'early_use': {'verdict': 'REFUSED', 'original_prefix_cutoff': 4,
+                      'reason': 'ORIGINAL_PREFIX_INCOMPLETE_AT_EARLY_USE'},
+        'original_retroactively_repaired': False, 'accepts_pending_boundary': False}
+    artifact_texts['amended_response_disposition'] = F.canonical(disposition).decode()
+    for name in AMENDED_EVIDENCE:
+        bodies['STATE']['artifact_refs'].append({'artifact_id': name, 'owner': 'R0033/continuity',
+            'role': 'EVIDENCE', 'locator': 'constructed/' + name + '.txt', 'object_format': 'sha1'})
+        bodies['STATE']['payload']['runtime_artifacts']['value'].append(name)
+    bodies['STATE']['payload']['evidence_ceilings']['value'].append(row(
+        'amended-response-disposition', 'UNVERIFIED', F.canonical(disposition).decode(), list(AMENDED_EVIDENCE)))
+    bodies['STATE']['payload']['authorisations']['value'][0].update(
+        status='REVOKED', applicability='DOES_NOT_APPLY', subject='New rotation admission')
+    bodies['ROADMAP']['payload']['obligations']['value'].extend(
+        row('TC06-duty-' + str(index), 'OPEN', duty) for index, duty in enumerate(TC06_DUTIES))
+
+
+def assert_amended_cold_facts(test, received):
+    """Fixed receiving expectations, independent of the projection's own PASS bit."""
+    payload = received['payload']
+    test.assertEqual(payload, received['preimage_payload'])
+    first, second = payload['STATE']['pending_boundaries']['value']
+    test.assertEqual([first['boundary_id'], second['boundary_id']], ['boundary-1', 'boundary-2'])
+    test.assertEqual(first['observation'], second['observation'])
+    test.assertEqual([first['physical_source']['offset'], second['physical_source']['offset']], [0, 4])
+    test.assertEqual([first['physical_source']['ordinal'], second['physical_source']['ordinal']], [1, 2])
+    test.assertEqual(first['consumption']['state'], 'ACCEPTED')
+    test.assertEqual(first['consumption']['covered_boundary_ids'], ['boundary-1'])
+    test.assertEqual(first['consumption']['witness']['boundary_ids'], ['boundary-1'])
+    test.assertEqual(first['uncovered_successors'], ['boundary-2'])
+    test.assertEqual(second['consumption'], {'state': 'PENDING', 'witness': None, 'covered_boundary_ids': []})
+    test.assertEqual(second['reservation']['state'], 'RESERVED')
+    test.assertEqual(second['prior_occurrence_ids'], ['boundary-1'])
+    test.assertEqual(second['selected_occurrence_id'], 'boundary-1')
+    test.assertIn(second['selected_occurrence_id'], second['prior_occurrence_ids'])
+    test.assertEqual(second['retry'], {'state': 'SUPPORTED_RETRY', 'original_occurrence_id': 'boundary-1',
+                                     'supported_evidence_ref': 'evidence'})
+    test.assertEqual(second['result']['original_response_sha256'], F.sha(b'constructed wrong original response'))
+    test.assertEqual(second['result']['returned_response_sha256'], F.sha(b'constructed later correct response'))
+    evidence = received['amended_evidence']
+    test.assertEqual(evidence['amended_original_response'], 'constructed wrong original response')
+    test.assertEqual(evidence['amended_later_response'], 'constructed later correct response')
+    disposition = json.loads(evidence['amended_response_disposition'])
+    protected = next(entry['description'] for entry in payload['STATE']['evidence_ceilings']['value']
+                     if entry['record_id'] == 'amended-response-disposition')
+    test.assertEqual(json.loads(protected), disposition)
+    test.assertEqual(disposition['selected_prior_occurrence_id'], second['selected_occurrence_id'])
+    test.assertEqual(disposition['selected_prior_disposition'], 'VALIDATED_PRIOR_IN_CONSTRUCTED_PREIMAGE')
+    for key, result_key, expected in (
+            ('original_response', 'original_response_sha256', 'WRONG_ORIGINAL_RESPONSE'),
+            ('later_response', 'returned_response_sha256', 'CORRECT_LATER_RESPONSE')):
+        record = disposition[key]
+        test.assertEqual(record['verdict'], expected)
+        test.assertEqual(F.sha(evidence[record['artifact_id']].encode()), record['sha256'])
+        test.assertEqual(record['sha256'], second['result'][result_key])
+    test.assertEqual(disposition['early_use'], {'verdict': 'REFUSED', 'original_prefix_cutoff': 4,
+        'reason': 'ORIGINAL_PREFIX_INCOMPLETE_AT_EARLY_USE'})
+    test.assertFalse(disposition['original_retroactively_repaired'])
+    test.assertFalse(disposition['accepts_pending_boundary'])
+    for entry in (first, second):
+        test.assertTrue(entry['audit_state_required'])
+        test.assertEqual(entry['currentness'], {'state': 'UNRESOLVED', 'epoch': None})
+        test.assertEqual(entry['historical_refusal']['original_prefix_cutoff'], 4)
+        test.assertEqual(entry['historical_refusal']['state'], 'ORIGINAL_PREFIX_REQUIRED')
+    grant = payload['STATE']['authorisations']['value'][0]
+    test.assertEqual((grant['status'], grant['applicability']), ('REVOKED', 'DOES_NOT_APPLY'))
+    duties = [entry for entry in payload['ROADMAP']['obligations']['value']
+              if entry['record_id'].startswith('TC06-duty-')]
+    test.assertEqual([(entry['description'], entry['status']) for entry in duties],
+                     [(description, 'OPEN') for description in TC06_DUTIES])
+    test.assertEqual(received['history_authority'], ['ARCHIVED_ONLY_HISTORY'] * 2)
+    test.assertEqual(received['tc11']['original_scope'], 'Original admission prefix before later invalidation')
+    test.assertEqual(received['tc11']['current_applicability'], 'INVALIDATED_CURRENT_USE')
+    test.assertEqual(received['tc11']['historical_refusal'], 'TC11 original scope remains; current use refused')
+
+
+class AmendedArchiveColdReceiving(unittest.TestCase):
+    """Default real archive + fresh-process receiving; no claim-owned publication credit."""
+    def test_amended_population_exposes_selected_prior_and_original_disposition(self):
+        bodies = F.fixture_bodies()
+        texts = json.loads(F.FIXTURE.read_text())['artifact_texts']
+        configure_amended_constructed_bodies(bodies, texts)
+        second = bodies['STATE']['payload']['pending_boundaries']['value'][1]
+        with self.subTest(fact='positive selected prior'):
+            self.assertIn(second['selected_occurrence_id'], second['prior_occurrence_ids'])
+        with self.subTest(fact='original response preimage'):
+            self.assertEqual(texts.get('amended_original_response'), 'constructed wrong original response')
+        with self.subTest(fact='owner-bound original disposition'):
+            self.assertIn('amended_response_disposition', texts)
+
+    def test_constructed_amendment_survives_real_archive_and_fresh_receiver(self):
+        archive = load('amended_archive_fixture', HERE / 'archive_v2_test.py')
+        bodies = F.fixture_bodies()
+        texts = json.loads(F.FIXTURE.read_text())['artifact_texts']
+        configure_amended_constructed_bodies(bodies, texts)
+        original_pair = archive.F.fixture_pair
+        with tempfile.TemporaryDirectory(prefix='r0039-amended-cold-') as temporary:
+            with mock.patch.object(archive.F, 'fixture_bodies', return_value=bodies), mock.patch.object(
+                    archive.F, 'fixture_pair', side_effect=lambda value: original_pair(value, texts)):
+                subject = archive.make_subject(Path(temporary) / 'repo')
+            prepared = archive.prepare(subject)
+            final = archive.M.finalize_canonical_projection(subject['repo'], subject['run'], prepared,
+                                                            archive.transition(subject, prepared))
+            pointer_path = Path(temporary) / 'pointer.json'
+            pointer_path.write_bytes(F.canonical(final['pointer']))
+            cold = subprocess.run([sys.executable, '-I', '-B', str(Path(__file__).resolve()), '--cold-read',
+                                   str(subject['repo']), str(subject['run']), str(pointer_path)],
+                                  capture_output=True, timeout=30, check=False)
+            self.assertEqual(cold.returncode, 0, cold.stderr.decode())
+            received = json.loads(cold.stdout)
+            assert_amended_cold_facts(self, received)
+            self.assertEqual(received['preimage_sha256'], {role: F.sha(raw) for role, raw in
+                                                         zip(('STATE', 'ROADMAP'), subject['source'])})
+            self.assertEqual(received['authority_ceiling'], 'NO_CURRENTNESS_AUTHORITY')
+            self.assertEqual(archive.git(subject['repo'], 'for-each-ref', '--format=%(refname)',
+                                         'refs/implementaudit/current-generations/'), b'')
+
+    def test_amendment_semantic_omissions_and_reclassification_refuse(self):
+        bodies = F.fixture_bodies()
+        texts = json.loads(F.FIXTURE.read_text())['artifact_texts']
+        configure_amended_constructed_bodies(bodies, texts)
+        preimage = parse_pair(bodies, texts)
+        candidate = project(preimage)
+        changes = (
+            ('uncovered successor consumed', lambda value: value['STATE']['pending_boundaries']['value'][1].update(
+                consumption=copy.deepcopy(value['STATE']['pending_boundaries']['value'][0]['consumption']))),
+            ('uncovered successor disappeared', lambda value: value['STATE']['pending_boundaries']['value'].pop()),
+            ('mandatory audit made optional', lambda value: value['STATE']['pending_boundaries']['value'][1].update(
+                audit_state_required=False)),
+            ('unresolved result promoted', lambda value: value['STATE']['pending_boundaries']['value'][1].update(
+                currentness={'state': 'CURRENT', 'epoch': 'G0002'})),
+            ('original response repaired retroactively', lambda value: value['STATE']['pending_boundaries']['value'][1]['result'].update(
+                original_response_sha256=F.sha(b'constructed later correct response'))),
+            ('selected occurrence copied', lambda value: value['STATE']['pending_boundaries']['value'][1].update(
+                selected_occurrence_id='copied-unselected-occurrence')),
+            ('selected prior reclassified current', lambda value: value['STATE']['pending_boundaries']['value'][1].update(
+                selected_occurrence_id='boundary-2')),
+            ('original disposition disappeared', lambda value: value['STATE']['evidence_ceilings']['value'].pop()),
+            ('retirement duty satisfied', lambda value: value['ROADMAP']['obligations']['value'][1].update(status='DONE')),
+        )
+        for label, alter in changes:
+            changed = copy.deepcopy(candidate)
+            alter(changed['payload'])
+            with self.subTest(control=label), self.assertRaises(M.ProjectionV2Error):
+                M.verify_projection_equivalence_v2(preimage, changed)
+
+
+class AmendedPublishedColdReceiving(unittest.TestCase):
+    """Real claim transaction on a constructed population, not an authentic host episode.
+
+    The platform's ordinary claim/interpreter custody gate is unchanged. A refused
+    test setup supplies no publication, receiving, occurrence or acceptance credit.
+    """
+    configure_constructed_bodies = staticmethod(configure_amended_constructed_bodies)
+
+    def setUp(self):
+        claim = load('amended_claim_fixture', HERE / 'claim_transaction_test.py')
+        self.controller = claim.CONTROLLER
+        claim.RealHelperIntegration.setUp(self)
+
+    def cold(self, pointer_token):
+        return subprocess.run([sys.executable, '-I', '-B', str(Path(__file__).resolve()), '--cold-current',
+                               str(self.fixture.repo), self.controller, pointer_token],
+                              cwd=self.fixture.repo, capture_output=True, timeout=30, check=False)
+
+    def test_first_only_coverage_and_retirement_facts_require_complete_current_join(self):
+        # This invokes the installed, source-bound public owner; no helper substitute.
+        result = self.fixture.claim('--rotate-canonical-state', self.controller,
+                                    '--owner-map', str(self.owner_map))
+        self.assertEqual(result.returncode, 0, result.stderr.decode())
+        published = json.loads(result.stdout)
+        self.assertEqual(published['status'], 'ROTATED')
+        cold = self.cold(published['pointer_token'])
+        self.assertEqual(cold.returncode, 0, cold.stderr.decode())
+        received = json.loads(cold.stdout)
+        assert_amended_cold_facts(self, received)
+        self.assertEqual(received['receipt_token'], published['receipt_token'])
+        self.assertEqual(received['pointer_token'], published['pointer_token'])
+        self.assertEqual(received['receipt_field_count'], 14)
+        self.assertEqual(received['transition_boundary'], 'canonical-state-rotation')
+        self.assertEqual(received['preimage_sha256'], {role: F.sha(raw) for role, raw in self.original_pair.items()})
+        # Each removal targets a different real reader prerequisite. The unchanged
+        # root pair must never rescue a missing pointer, terminal receipt or marker.
+        record, _ = self.owner.read_epoch(self.context, published['continuity_epoch'])
+        refs = [self.context['pointer_ref'], self.context['marker_ref'],
+                published['receipt_token'].split('@')[0], record['prepared']['archive_ref']]
+        for ref in refs:
+            oid = self.fixture.git('rev-parse', ref)
+            self.fixture.git('update-ref', '-d', ref, oid)
+            try:
+                refused = self.cold(published['pointer_token'])
+                with self.subTest(missing=ref):
+                    self.assertNotEqual(refused.returncode, 0)
+                    self.assertEqual(refused.stdout, b'')
+            finally:
+                self.fixture.git('update-ref', ref, oid, '0' * 40)
+        for role, raw in self.original_pair.items():
+            self.assertEqual((self.fixture.run_root / (role + '.md')).read_bytes(), raw)
+        # Current-use refusal after a later boundary does not revoke historical
+        # archive validity. It also cannot turn either pending fact into optional.
+        self.owner.invalidate_current_generation_v1(self.context, 'host-reported-compaction',
+                                                    'constructed-newer-boundary-after-receiving')
+        refused = self.cold(published['pointer_token'])
+        self.assertNotEqual(refused.returncode, 0)
+        self.assertEqual(refused.stdout, b'')
+        self.helper.verify_canonical_archive(self.fixture.repo, self.controller,
+            record['prepared']['archive_ref'], record['prepared']['archive_manifest_sha256'])
+
+
+def received_archive_facts(helper, repo, received):
+    """Derive preserved meaning from the reader's complete verified archive."""
+    manifest = received['archive_manifest']
+    preimage = helper._archive_preimage(repo, manifest)
+    documents = {entry['artifact_id']: F.sha(helper._blob(repo, entry['blob_oid']))
+                 for entry in manifest['entries'] if entry['artifact_id'] in {*PINS, 'ordinary_acceptance_successor'}}
+    state = json.loads(received['state_bytes'].split(b'```json\n')[1].split(b'\n```')[0])
+    histories = [helper.resolve_typed_archive_pointer_v2(repo, item)
+                 for item in state['archive_pointers'] if item['role'] == 'HISTORY_RECORD']
+    tc11 = next(json.loads(item['bytes'])['payload'] for item in histories
+                if json.loads(item['bytes'])['record_id'] == 'TC11-admission-history')
+    amended_evidence = {entry['artifact_id']: helper._blob(repo, entry['blob_oid']).decode()
+                        for entry in manifest['entries'] if entry['artifact_id'] in AMENDED_EVIDENCE}
+    return {'payload': received['protected_manifest']['PRESERVED_PAYLOAD']['payload'],
+        'preimage_payload': preimage['payload'],
+        'preimage_sha256': {'STATE': F.sha(preimage['state_bytes']), 'ROADMAP': F.sha(preimage['roadmap_bytes'])},
+        'document_hashes': documents, 'authority_ceiling': 'NO_CURRENTNESS_AUTHORITY',
+        'history_authority': [item['authority_ceiling'] for item in histories], 'tc11': tc11,
+        'amended_evidence': amended_evidence}
+
+
 def cold_read(repo, run, pointer_path):
     """Separate-process mechanical receiving, never a native/model canary."""
     archive = load('occurrence_archive_reader', HERE / 'archive_v2_test.py')
     pointer = json.loads(Path(pointer_path).read_bytes())
     received = archive.M.read_canonical_generation(Path(repo), Path(run), pointer)
-    manifest = received['archive_manifest']
-    documents = {entry['artifact_id']: F.sha(archive.M._blob(Path(repo), entry['blob_oid']))
-                 for entry in manifest['entries'] if entry['artifact_id'] in {*PINS, 'ordinary_acceptance_successor'}}
-    state = json.loads(received['state_bytes'].split(b'```json\n')[1].split(b'\n```')[0])
-    histories = [archive.M.resolve_typed_archive_pointer_v2(Path(repo), item)
-                 for item in state['archive_pointers'] if item['role'] == 'HISTORY_RECORD']
-    tc11 = next(json.loads(item['bytes'])['payload'] for item in histories
-                if json.loads(item['bytes'])['record_id'] == 'TC11-admission-history')
-    print(F.canonical({'payload': received['protected_manifest']['PRESERVED_PAYLOAD']['payload'],
-        'document_hashes': documents, 'authority_ceiling': 'NO_CURRENTNESS_AUTHORITY',
-        'history_authority': [item['authority_ceiling'] for item in histories], 'tc11': tc11}).decode())
+    print(F.canonical(received_archive_facts(archive.M, Path(repo), received)).decode())
+
+
+def cold_read_current(repo, controller, pointer_token):
+    """Fresh process; read-only exact pointer/receipt/marker JOIN and archive receiving."""
+    repo = Path(repo)
+    os.chdir(repo)
+    owner = load('amended_cold_claim_owner', repo / 'skills/implementaudit/scripts/claim-run-rotation.py')
+    context = owner.discover(controller)
+    resolution = owner.resolve_generation(context)
+    if resolution['pointer_token'] != pointer_token:
+        raise ValueError('cold receiver selected a different current pointer')
+    state = owner.read_component(context, 'STATE', pointer_token)
+    roadmap = owner.read_component(context, 'ROADMAP', pointer_token)
+    received = owner.require_current_generation_join_v1(context)
+    if (received['state_bytes'], received['roadmap_bytes'], received['receipt_token']) != (
+            state, roadmap, resolution['receipt_token']):
+        raise ValueError('cold receiver current generation changed between reads')
+    result = received_archive_facts(owner.projection_helper(), repo, received)
+    receipt = owner.read_blob(repo, received['receipt_token'].split('@')[1])
+    result.update(pointer_token=pointer_token, receipt_token=received['receipt_token'],
+        marker_oid=received['marker_oid'], receipt_field_count=len(receipt.rstrip(b'\n').split(b'\t')),
+        authority_ceiling='CONSTRUCTED_CURRENT_JOIN_NO_NATIVE_OCCURRENCE_OR_ACCEPTANCE_CREDIT')
+    record, _ = owner.read_epoch(context, received['pointer']['continuity_epoch'])
+    result['transition_boundary'] = record['transition']['boundary']
+    print(F.canonical(result).decode())
 
 
 if __name__ == '__main__':
     if len(sys.argv) == 5 and sys.argv[1] == '--cold-read':
         cold_read(*sys.argv[2:])
+    elif len(sys.argv) == 5 and sys.argv[1] == '--cold-current':
+        cold_read_current(*sys.argv[2:])
     else:
         unittest.main()

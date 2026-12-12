@@ -1,0 +1,31 @@
+{
+  "native_control_argv": [
+    "python3",
+    "task-local/harness-permission-controls/scripts/run_controls.py",
+    "--task-root",
+    "task-local/harness-permission-controls",
+    "--binary",
+    "task-local/harness-lab/bin/claude-2.1.333"
+  ],
+  "executor_session_id": 3474,
+  "executor_terminal_exit_code": 0,
+  "execution_count": 1,
+  "native_commands_and_exact_environment": "outputs/allow.wrapper.json and outputs/deny.wrapper.json",
+  "native_stdout_files": [
+    "outputs/allow.stdout",
+    "outputs/deny.stdout"
+  ],
+  "evidence_collector_argv": [
+    "python3",
+    "task-local/harness-permission-controls/scripts/collect_evidence.py",
+    "--task-root",
+    "task-local/harness-permission-controls"
+  ],
+  "collector_terminal_exit_code": 0,
+  "collector_output": {
+    "observed_pair_state": "PAIR_OBSERVED",
+    "checks": 29,
+    "failed_checks": [],
+    "prior_files_reverified": 214
+  }
+}
