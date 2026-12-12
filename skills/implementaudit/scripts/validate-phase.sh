@@ -523,7 +523,7 @@ def captures_all_streams(match, command):
         return bool(re.match(
             r"\s+2>&1(?=\s|;|\||$)", command[match.end():]))
     prefix = command[:match.start()]
-    return bool(re.search(r"2>&1\s*\|\s*$", prefix))
+    return bool(re.search(r"(?<!\S)2>&1\s*\|\s*$", prefix))
 
 
 def has_one_verification_producer(command):
@@ -590,7 +590,14 @@ for item, fields in covered:
     capture = whole_capture_matches[0]
     tee = capture.re is TEE_CAPTURE
     redirects = 1 if tee or capture["operator"] == "&>" else 2
-    if (command[:capture.start()].count("|") != int(tee) or
+    prefix = command[:capture.start()]
+    import shlex
+    try:
+        words = shlex.split(prefix, comments=True)
+    except ValueError:
+        die('full capture requires an unquoted operator')
+    if (not words or words != shlex.split(prefix) or prefix.count("|") != int(tee) or
+            (tee and not re.match(r"\s*([|;]|$)", command[capture.end():])) or
             command.replace("<run-root>/", "").count(">") != redirects):
         die('full capture requires direct redirection or the first tee without competing redirections')
     if window and not pipes:

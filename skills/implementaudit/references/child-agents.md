@@ -114,7 +114,13 @@ Use the narrower exploratory-discrimination variant only when all five condition
 4. common orchestrator anchoring could falsely appear as independent support;
 5. no authoritative deterministic discriminator already settles the question.
 
-For that first bounded pass, share authoritative common facts, scope and boundaries, the planning-security rules, and the evidence boundary, but withhold the root-favoured conclusion. Key lanes by materially different mechanisms, not by different phrasings of the same proposed answer. Before synthesis, each lane must return a decision-changing discriminator, counterexample, or concrete causal mechanism. Semantically duplicated seeded outputs are not independent corroboration.
+For that first bounded pass, share authoritative common facts, scope and
+boundaries, the planning-security rules, and the evidence boundary, but
+withhold the root-favoured conclusion. Key lanes by materially different
+mechanisms, not by different phrasings of the same proposed answer. Before
+synthesis, each lane must return a decision-changing discriminator,
+counterexample, or concrete causal mechanism. Semantically duplicated seeded
+outputs are not independent corroboration.
 
 Share current identity, scope, constraints, observations, provenance/limits and known risks; label interpretations, hypotheses, preferences and disputed observations separately. Settled-plan execution shares approved intent directly; broad hypothesis independence adds no value there.
 

@@ -132,6 +132,10 @@ else not_ok "run-root placeholder mistaken for stream redirection"; fi
 for cmd in 'set -o pipefail; producer 2>&1 | grep alpha > evidence/build.log 2>&1' \
            'set -o pipefail; producer | cat > evidence/build.log 2>&1' \
            'set -o pipefail; producer | grep alpha 2>&1 | tee evidence/build.log' \
+           'set -o pipefail; producer 2>&1 | tee evidence/build.log < /dev/null' \
+           'producer # > evidence/build.log 2>&1' \
+           'set -o pipefail; producer x2>&1 | tee evidence/build.log' \
+           'producer " > evidence/build.log 2>&1 "' \
            'producer > evidence/build.log 2>&1 > display.log'; do
   make_coverage_phase "$tmp/misplaced.md"
   "${py_cmd[@]}" - "$tmp/misplaced.md" "$cmd" <<'PY'
@@ -142,7 +146,7 @@ p.write_text(p.read_text().replace("npm run build > evidence/build.log 2>&1",sys
 PY
   if bash "$phase_validator" "$tmp/misplaced.md" >"$out" 2>&1; then
     not_ok "misplaced producer capture accepted"
-  elif grep -Fq 'full capture requires' "$out"; then ok
+  elif grep -Eq 'full capture requires|whole capture must preserve both' "$out"; then ok
   else not_ok "wrong misplaced-capture refusal"; fi
 done
 
