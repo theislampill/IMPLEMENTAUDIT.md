@@ -8,7 +8,7 @@ Literal count: <count>
 Stem/dirname additional carriers: <additional carriers found only by stem/dirname search or none>
 Stem/dirname additional count: <count>
 Replacement: <yes | no>
-Replacement path: <repo-relative inspectable replacement path | none>
+Replacement path: <absolute path or path relative to this impact file's directory | none>
 
 | # | Carrier | Kind | Status | Evidence |
 |---|---|---|---|---|
