@@ -18,6 +18,7 @@ import tempfile
 import threading
 import unittest
 from unittest import mock
+from types import SimpleNamespace
 
 sys.dont_write_bytecode = True
 BASE = Path(__file__).resolve().parents[2]
@@ -301,6 +302,35 @@ class GitObjectCustody(unittest.TestCase):
             self.assertNotEqual(fresh.returncode, 0, 'corruption discriminator did not reach the actual base object')
             with self.assertRaises((OSError, ValueError)):
                 self.custody.read_object(reader, base_oid, 100000)
+
+    @unittest.skipUnless(os.name == 'nt', 'Windows files-backend custody control')
+    def test_each_loose_ref_pass_owns_its_own_parent(self):
+        value = self.git("hash-object", "-w", "--stdin", data=b"source").decode().strip()
+        other = self.git("hash-object", "-w", "--stdin", data=b"changed").decode().strip()
+        names = ["refs/implementaudit/test-bank/" + n for n in ("one", "two", "three")]
+        for ref in names:
+            self.git("update-ref", ref, value, "0"*40)
+        opened = []
+        directory = self.custody.Directory
+        def track(path, *args, **kwargs):
+            held = directory(path, *args, **kwargs)
+            if Path(path).name == "test-bank":
+                opened.append(held)
+            return held
+        with self.custody.git_scope(self.repo, self.exe, self.env) as scope:
+            with mock.patch.object(self.custody, "Directory", track):
+                self.assertEqual(scope.refs(names), dict.fromkeys(names, value))
+                self.assertEqual(len(opened), 2)
+                self.assertTrue(all(d.closed for d in opened))
+            read = scope.read_command
+            def drift(*args):
+                got = read(*args)
+                if args[0] == "show-ref" and names[-1] in args:
+                    self.git("update-ref", names[-1], other, value)
+                return got
+            with mock.patch.object(scope, "read_command", drift), self.assertRaises(OSError):
+                scope.refs(names)
+            self.assertEqual(scope.refs(names)[names[-1]], other)
 
     @unittest.skipUnless(os.name == 'nt', 'Windows files-backend custody control')
     def test_live_loose_packed_and_symbolic_ref_discrimination(self):
@@ -703,6 +733,250 @@ print('ignored SIGCHLD: bounded original Popen fallback',flush=True)
                 else:
                     self.assertIs(caught.exception, close_error)
 
+
+class PortableCloseFailures(unittest.TestCase):
+    """Owned-resource fault injection; these are not Windows kernel claims."""
+
+    class Proxy:
+        def __init__(self, original, **changes):
+            self.original = original
+            self.__dict__.update(changes)
+
+        def __getattr__(self, name):
+            return getattr(self.original, name)
+
+    def setUp(self):
+        self.custody = load('canonical_custody')
+        self.temp = tempfile.TemporaryDirectory(prefix='custody-failed-close-')
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+
+    def file_owner(self, descriptor):
+        owner = self.custody.File.__new__(self.custody.File)
+        owner.fd = owner.handle = descriptor
+        owner.closed, owner.closing, owner.close_error = False, False, None
+        owner.directory = SimpleNamespace(verify=lambda: None)
+        return owner
+
+    @staticmethod
+    def contains_fault(error, expected):
+        pending, seen = [error], set()
+        while pending:
+            item = pending.pop()
+            if item is expected:
+                return True
+            if item is None or id(item) in seen:
+                continue
+            seen.add(id(item))
+            pending.extend(getattr(item, name, None) for name in
+                ('__cause__', '__context__', 'primary_error', 'cleanup_error',
+                 'custody_primary_error', 'custody_cleanup_error'))
+        return False
+
+    def test_partial_directory_close_retains_unreleased_population(self):
+        calls, live = [], {101, 102, 103}
+        interruption = KeyboardInterrupt('injected second-handle close interruption')
+
+        def close(handle):
+            calls.append(handle)
+            if handle == 102:
+                raise interruption
+            live.remove(handle)
+            return True
+
+        owner = self.custody.Directory.__new__(self.custody.Directory)
+        owner.nodes = [(value, self.root, None) for value in (101, 102, 103)]
+        owner.k = SimpleNamespace(CloseHandle=close)
+        owner.closed, owner.closing, owner.close_error = False, False, None
+        owner.flush_handle = None
+        with self.assertRaises(KeyboardInterrupt) as first:
+            owner.close()
+        self.assertIs(first.exception, interruption)
+        self.assertEqual([row[0] for row in owner.nodes], [101, 102])
+        self.assertEqual(live, {101, 102})
+        self.assertFalse(owner.closed)
+        for operation in (owner.close, owner.verify):
+            with self.assertRaises(OSError):
+                operation()
+        with self.assertRaises(OSError):
+            with owner:
+                self.fail('an unresolved directory entered its body')
+        self.assertEqual(calls, [103, 102])
+        live.clear()  # Synthetic identifiers; no OS handles were created.
+
+    def test_ambiguous_fd_release_does_not_close_reused_descriptor(self):
+        original, replacement = self.root / 'original', self.root / 'replacement'
+        original.write_bytes(b'original')
+        replacement.write_bytes(b'replacement survives')
+        descriptor = os.open(original, os.O_RDONLY)
+        owner = self.file_owner(descriptor)
+        replacements, calls = [], []
+        failure = InterruptedError('injected error after descriptor release')
+
+        def ambiguous_close(value):
+            calls.append(value)
+            os.close(value)
+            replacements.append(os.open(replacement, os.O_RDONLY))
+            raise failure
+
+        try:
+            with mock.patch.object(self.custody, 'os', self.Proxy(os, close=ambiguous_close)):
+                with self.assertRaises(InterruptedError) as first:
+                    owner.close()
+                self.assertIs(first.exception, failure)
+                with self.assertRaises(OSError):
+                    owner.close()
+            self.assertEqual(replacements, [descriptor])
+            self.assertEqual(calls, [descriptor])
+            self.assertEqual(os.read(replacements[0], 64), b'replacement survives')
+            self.assertEqual(owner.fd, descriptor)
+            self.assertIs(owner.close_error, failure)
+            self.assertFalse(owner.closed)
+            with self.assertRaises(OSError):
+                with owner:
+                    self.fail('an ambiguous file owner entered its body')
+        finally:
+            for value in replacements:
+                os.close(value)
+            if not replacements and not calls:
+                os.close(descriptor)
+
+    def test_optional_absence_does_not_swallow_parent_cleanup_failure(self):
+        custody = self.custody
+        original_directory = custody.Directory
+        owners, live, paths = [], set(), {}
+        acquisition = FileNotFoundError('injected absence after root acquisition')
+
+        def create_root(anchor, *unused):
+            handle = 401
+            paths[handle] = Path(anchor)
+            live.add(handle)
+            return handle
+
+        def volume(*args):
+            args[6].value = 'NTFS'
+            return True
+
+        kernel = SimpleNamespace(GetDriveTypeW=lambda anchor: 3, CreateFileW=create_root,
+                                 GetVolumeInformationByHandleW=volume, CloseHandle=lambda handle: False)
+
+        def construct(path, **kwargs):
+            owner = original_directory.__new__(original_directory)
+            owners.append(owner)
+            original_directory.__init__(owner, path, **kwargs)
+            return owner
+
+        def absent(*args, **kwargs):
+            raise acquisition
+
+        information = lambda k, handle: SimpleNamespace(st_mode=stat.S_IFDIR | 0o777,
+            st_dev=1, st_ino=handle, st_file_attributes=16)
+        with mock.patch.object(custody, 'Directory', construct), \
+                mock.patch.object(custody, 'kernel', lambda: kernel), \
+                mock.patch.object(custody, 'absolute_path', lambda value: Path(value)), \
+                mock.patch.object(custody, 'info', information), \
+                mock.patch.object(custody, 'handle_name', lambda k, handle: paths[handle]), \
+                mock.patch.object(custody, 'open_child', absent):
+            with self.assertRaises(custody.CustodyCleanupError) as caught:
+                custody.GitReadScope.optional_file(self.root / 'missing' / 'config', 4096)
+        self.assertNotIsInstance(caught.exception, FileNotFoundError)
+        self.assertIs(caught.exception.primary_error, acquisition)
+        self.assertIs(caught.exception.cleanup_error, owners[0].close_error)
+        self.assertEqual({row[0] for row in owners[0].nodes}, live)
+        self.assertFalse(owners[0].closed)
+        live.clear()  # Injected API population, not live Win32 handles.
+
+    def test_poisoned_git_scope_retains_member_and_refuses_reentry(self):
+        custody = self.custody
+        failure = OSError('injected native member cleanup failure')
+        calls = []
+
+        def close():
+            calls.append(True)
+            raise failure
+
+        held = SimpleNamespace(close=close)
+        token = custody._GIT_SCOPE.set(None)
+        try:
+            with self.assertRaises(OSError) as first:
+                with custody.git_scope(self.root, 'git', {}) as owner:
+                    owner.native_handles.append(held)
+            self.assertIs(first.exception, failure)
+            self.assertIs(custody._GIT_SCOPE.get(), owner)
+            self.assertEqual(owner.native_handles, [held])
+            with self.assertRaises(OSError):
+                with custody.git_scope(self.root, 'git', {}):
+                    self.fail('an unresolved Git scope entered its body')
+            self.assertEqual(calls, [True])
+        finally:
+            custody._GIT_SCOPE.reset(token)  # Synthetic member; no OS resource.
+
+    def test_successful_file_close_remains_idempotent(self):
+        path = self.root / 'successful'
+        path.write_bytes(b'owned')
+        descriptor = os.open(path, os.O_RDONLY)
+        owner = self.file_owner(descriptor)
+        owner.close()
+        owner.close()
+        self.assertTrue(owner.closed)
+        self.assertIsNone(owner.close_error)
+        self.assertIsNone(owner.fd)
+        with self.assertRaises(OSError):
+            os.fstat(descriptor)
+
+    @unittest.skipUnless(os.name == 'posix', 'POSIX real-child fault injection; native Windows separately qualified')
+    def test_git_worker_and_cleanup_faults_both_escape_with_custody(self):
+        import shutil
+        executable = shutil.which('git')
+        self.assertIsNotNone(executable)
+        environment = {'PATH': os.defpath, 'LC_ALL': 'C', 'GIT_CONFIG_NOSYSTEM': '1',
+                       'GIT_CONFIG_GLOBAL': os.devnull}
+        subprocess.run([executable, 'init', '-q', str(self.root)], env=environment,
+                       check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=5)
+        primary = OSError('injected Git worker first fault')
+        cleanup = InterruptedError('injected Git wait cleanup fault')
+        children, waits = [], []
+
+        def spawn(*args, **kwargs):
+            child = subprocess.Popen(*args, **kwargs)
+            children.append(child)
+
+            def read_then_fail(*read_args):
+                child.stdout.readline(*read_args)
+                raise primary
+
+            def fail_wait(*args, **kwargs):
+                waits.append(True)
+                raise cleanup
+
+            return self.Proxy(child, stdout=self.Proxy(child.stdout, readline=read_then_fail), wait=fail_wait)
+
+        owner = self.custody.GitReadScope(self.root, executable, environment)
+        try:
+            with mock.patch.object(self.custody, 'subprocess', self.Proxy(subprocess, Popen=spawn)):
+                with self.assertRaises(self.custody.CustodyCleanupError) as caught:
+                    owner.object('0' * 40, 20)
+            self.assertTrue(self.contains_fault(caught.exception, primary))
+            self.assertTrue(self.contains_fault(caught.exception, cleanup))
+            self.assertIsNotNone(owner.process)
+            self.assertIs(owner.close_error, cleanup)
+            with self.assertRaises(OSError):
+                owner.close()
+            self.assertEqual(waits, [True])
+        finally:
+            for child in children:
+                if not child.stdin.closed:
+                    child.stdin.close()
+                try:
+                    child.wait(timeout=3)
+                except subprocess.TimeoutExpired:
+                    child.kill()
+                    child.wait(timeout=3)
+                if owner.worker is not None:
+                    owner.worker.join(3)
+                    self.assertFalse(owner.worker.is_alive())
+                child.stdout.close()
+                self.assertIsNotNone(child.returncode)
 
 
 if __name__ == "__main__":

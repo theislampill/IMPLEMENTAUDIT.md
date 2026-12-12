@@ -515,6 +515,16 @@ def qualified_same_source_ticks(context, records):
         records[0]['row']['payload'].get('cli_version') == '0.153.4' and
         records[0]['row']['payload'].get('id') == context['actual_child_identity']['thread_id'] and
         records[0]['row']['payload'].get('session_id') == context['parent_identity']['thread_id'])
+    # The window source owner can bind the same exact historical writer.
+    # Its lineage does not qualify equal ticks for a different version.
+    admitted = admitted or (
+        context['profile_id'] == WINDOW_PROFILE_V2 and
+        context.get('source_association') == 'PUBLIC_BOUNDARY_CHILD_STRUCTURAL_UNQUALIFIED' and
+        context['child']['history_start_ordinal'] == 1 and
+        'historical_prefix' not in context['child'] and
+        records[0]['row']['payload'].get('cli_version') == '0.153.4' and
+        records[0]['row']['payload'].get('id') == context['actual_child_identity']['thread_id'] and
+        records[0]['row']['payload'].get('session_id') == context['parent_identity']['thread_id'])
     # The selected 0.164 writer can emit consecutive physical
     # events within one clock tick. This is same-source order only; cross-source
     # before() remains strict, and gaps/reversal are still refused.
@@ -1046,6 +1056,9 @@ def validate_source_owner_attestation_record(value, owner, candidate, candidate_
         proof = closed(value['current_public_record_binding'], ('schema', 'records', 'source_prefixes', 'anchor_response_sha256s', 'authority_ceiling'), 'CURRENT_PUBLIC_BINDING_SHAPE')
         require(proof['schema'] == 'implementaudit.current-native-public-record-binding.v1' and proof['authority_ceiling'] == 'NONE' and (len(proof['records']) == 6), 'CURRENT_PUBLIC_BINDING_SHAPE')
     require(all((value[key] == item for key, item in expected.items())) and value['release_evidence'] == release_evidence, 'SOURCE_OWNER_ATTESTATION_OR_RELEASE_DIFFERS')
+    if context['profile_id'] == WINDOW_PROFILE_V2:
+        _validate_owned_stdio_window_host_binding_v1(value['host_source_binding'], owner, context, policy)
+        return value
     if context['profile_id'] == OWNED_STDIO_PROFILE:
         _validate_owned_stdio_host_binding_v1(value['host_source_binding'], owner, context, policy)
         return value
@@ -1141,7 +1154,10 @@ checked against actual wire bytes, with no assumption that the two are equal.
     return {'path': str(path), 'physical': identity(before), 'records': records, 'host_producer_authenticated': False}
 NONPROTECTED_PROFILE = 'codex-app-bounded-public-nonprotected-v1'
 OWNED_STDIO_PROFILE = 'codex-app-server-0.153.4-owned-stdio-candidate-v1'
-SOURCE_PROFILES = (NONPROTECTED_PROFILE, OWNED_STDIO_PROFILE)
+WINDOW_PROFILE_V2 = 'codex-app-server-stable-owned-stdio-window-v2'
+# Existing fixed source-owner lineages; no request field selects one.
+OWNED_SOURCE_PROFILES = (OWNED_STDIO_PROFILE, WINDOW_PROFILE_V2)
+SOURCE_PROFILES = (NONPROTECTED_PROFILE, *OWNED_SOURCE_PROFILES)
 MECHANICAL_PROFILE = 'codex-app-server-0.166.0-linux-prior-mechanical-v1'
 PREPARATION_PROFILES = (*SOURCE_PROFILES, MECHANICAL_PROFILE)
 BOUNDARY_PROFILES = (*BOUNDARY_PROFILES, *PREPARATION_PROFILES)
@@ -1187,7 +1203,7 @@ def hold_history(context, prepared, exchange, bind_request, store, session, owne
 
 def _validate_nonprotected_public_proof(proof, context):
     closed(proof, ('schema', 'records', 'source_prefixes', 'anchor_response_sha256s', 'canonical_episode_binding', 'authority_ceiling'), 'NONPROTECTED_PUBLIC_BINDING_SHAPE')
-    schema = 'implementaudit.owned-stdio-native-public-record-binding.v1' if context['profile_id'] == OWNED_STDIO_PROFILE else 'implementaudit.nonprotected-native-public-record-binding.v1'
+    schema = 'implementaudit.owned-stdio-native-public-record-binding.v1' if context['profile_id'] in OWNED_SOURCE_PROFILES else 'implementaudit.nonprotected-native-public-record-binding.v1'
     require(proof['schema'] == schema and proof['authority_ceiling'] == 'NONE' and (len(proof['records']) == 6) and (proof['canonical_episode_binding']['schema'] == 'implementaudit.r0033-current-episode-binding.v1') and (proof['canonical_episode_binding']['opening_digest'] == context['canonical_episode_binding']['opening_digest']) and (proof['canonical_episode_binding']['host_and_scope']['host_session_id'] == context['parent_identity']['thread_id']), 'NONPROTECTED_PUBLIC_CANONICAL_BINDING')
 
 def export_selected_occurrences(context, prepared, exchange, bind_request, store, session, owner, prior_context=None):
@@ -1276,7 +1292,8 @@ def _episode_export_code_pins(pins):
         'compaction-audit-pending.py', 'compaction-result-observation.py',
         'compaction-source-owner-codex-app.py', 'codex-recovery-native-reader.py',
         'bounded_file_custody.py', 'bounded_native_reader.py', 'bounded_source_owner.py',
-        'host-session-binding.py', 'route-transaction.py'))
+        'host-session-binding.py', 'route-transaction.py',
+        'compaction-prior-protocol.py', 'compaction-prior-mcp.py'))
     require(type(pins) is dict and len(pins) == len(required) and
         all(type(key) is str and 0 < len(key) <= 256 and type(item) is str and
             re.fullmatch('[0-9a-f]{64}', item) for key, item in pins.items()),
@@ -1301,7 +1318,7 @@ def validate_frozen_episode_export_v1(value):
         return value
     require(value['reason_code'] is None, 'EPISODE_EXPORT_PRESENT_REASON')
     owner = closed(value['owner'], ('profile_id', 'issuer_id', 'policy_digest', 'code_pins', 'canonical_opening_digest', 'canonical_route', 'host_and_scope'), 'EPISODE_EXPORT_OWNER_SHAPE')
-    issuers = {NONPROTECTED_PROFILE: 'codex-app-canonical-episode-public-source-v1', OWNED_STDIO_PROFILE: 'codex-owned-stdio-canonical-episode-public-source-v1'}
+    issuers = {NONPROTECTED_PROFILE: 'codex-app-canonical-episode-public-source-v1', OWNED_STDIO_PROFILE: 'codex-owned-stdio-canonical-episode-public-source-v1', WINDOW_PROFILE_V2: 'codex-owned-stdio-canonical-episode-public-source-v1'}
     require(owner['profile_id'] in issuers and owner['issuer_id'] == issuers[owner['profile_id']], 'EPISODE_EXPORT_OWNER_BINDING')
     _episode_export_code_pins(owner['code_pins'])
     episode = closed(value['episode'], ('parent_identity', 'actual_child_identity', 'assignment_identity', 'obligation_digest', 'observation_id', 'covered_boundary_versions', 'result_digest', 'acceptance_digest', 'Q_digest', 'E_digest'), 'EPISODE_EXPORT_EPISODE_SHAPE')
@@ -1790,6 +1807,42 @@ def _validate_owned_stdio_host_binding_v1(binding, owner, context, policy):
         binding['child_source_physical'] == context['child']['physical'] and binding['authority_ceiling'] == 'NONE' and
         all(type(binding[key]) is str and re.fullmatch('[0-9a-f]{64}', binding[key])
             for key in ('parent_thread_read_response_sha256', 'child_thread_read_response_sha256')), 'OWNED_STDIO_HOST_BINDING_CHANGED')
+
+
+def _validate_owned_stdio_window_host_binding_v1(binding, owner, context, policy):
+    """Receive the existing fixed window producer's exact policy tuple.
+
+    Native version/image admission and source acquisition remain with that
+    producer. This pure consistency check grants no window or D authority.
+    """
+    closed(binding, ('schema', 'native_reader_sha256', 'provider_selection_sha256', 'native_version',
+        'native_executable_sha256', 'producer_capture_sha256', 'codex_home',
+        'parent_thread_read_response_sha256', 'child_thread_read_response_sha256',
+        'parent_source_physical', 'child_source_physical', 'authority_ceiling'), 'OWNED_STDIO_HOST_BINDING_SHAPE')
+    descriptor = policy['descriptor']
+    host = descriptor['exact_host_tuple']
+    provider = descriptor['provider_selection']
+    require(type(host) is dict and type(provider) is dict and
+        context.get('profile_id') == descriptor.get('profile_id') == provider.get('profile_id') == WINDOW_PROFILE_V2,
+        'OWNED_STDIO_WINDOW_HOST_PROFILE_CHANGED')
+    version = host.get('source_header_cli_version')
+    require(type(version) is str and re.fullmatch(r'[0-9]+[.][0-9]+[.][0-9]+', version) and
+        type(provider.get('selection_pin')) is dict and type(provider.get('native_executable')) is dict and
+        type(provider.get('producer_capture_pin')) is dict, 'OWNED_STDIO_WINDOW_HOST_POLICY_CHANGED')
+    require(binding['schema'] == 'implementaudit.codex-owned-stdio-exact-source-binding.v1' and
+        binding['native_reader_sha256'] == owner['native_reader_pin']['sha256'] and
+        binding['provider_selection_sha256'] == host['provider_selection_sha256'] == provider['selection_pin'].get('sha256') and
+        binding['native_version'] == host['native_version'] == provider.get('native_version') == 'codex-cli ' + version and
+        provider['native_executable'] == owner['native_binary'] and
+        binding['native_executable_sha256'] == owner['native_binary']['sha256'] == host['native_executable_sha256'] and
+        provider['producer_capture_pin'] == owner['producer_capture_pin'] and
+        binding['producer_capture_sha256'] == owner['producer_capture_pin']['sha256'] == host['producer_capture_sha256'] and
+        binding['codex_home'] == host['codex_home'] == provider.get('codex_home') and
+        binding['parent_source_physical'] == context['parent']['physical'] and
+        binding['child_source_physical'] == context['child']['physical'] and binding['authority_ceiling'] == 'NONE' and
+        all(type(binding[key]) is str and re.fullmatch('[0-9a-f]{64}', binding[key])
+            for key in ('parent_thread_read_response_sha256', 'child_thread_read_response_sha256')),
+        'OWNED_STDIO_HOST_BINDING_CHANGED')
 
 
 # Proposed additions to the existing compaction-result-observation.py owner.

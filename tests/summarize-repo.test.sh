@@ -87,4 +87,33 @@ if (cd "$tmp/generated" && bash "$helper" --generated-owner contradictory.json >
   exit 1
 fi
 
+# An invocation is a lead, even when the caller runs a check on the same line.
+for spelling in scripts/generate-readme-diagrams.sh "$repo_root/scripts/generate-readme-diagrams.sh"; do
+  rc=0
+  (cd "$repo_root" && bash "$helper" --generated-owner "$spelling") >"$tmp/0.owner.new" || rc=$?
+  [ "$rc" = 1 ]
+  grep -Fq 'inspect owner: scripts/generate-readme-diagrams.sh | marker: none | output path: False | references:' "$tmp/0.owner.new"
+  grep -Fq 'scripts/verify-package.sh' "$tmp/0.owner.new"
+  if [ -f "$tmp/owner" ]; then cmp "$tmp/owner" "$tmp/0.owner.new"; fi
+  cp "$tmp/0.owner.new" "$tmp/owner"
+done
+(cd "$repo_root" && bash scripts/generate-readme-diagrams.sh --check)
+(cd "$tmp/generated" && bash "$helper" --generated-owner tools/build_report.py) > "$tmp/unmarked"
+grep -Fxq 'tools/build_report.py | generated-signals: none' "$tmp/unmarked"
+printf 'bash tools/build_report.py --check\n' > "$tmp/generated/tools/reference.sh"
+rc=0
+(cd "$tmp/generated" && bash "$helper" --generated-owner tools/build_report.py) > "$tmp/lead" || rc=$?
+[ "$rc" = 1 ]
+grep -Fxq 'inspect owner: tools/build_report.py | marker: none | output path: False | references: tools/reference.sh' "$tmp/lead"
+rc=0
+(cd "$tmp/generated" && bash "$helper" --generated-owner report.md) > "$tmp/marker" || rc=$?
+[ "$rc" = 1 ]
+grep -Fq 'marker: tools/build_report.py' "$tmp/marker"
+
+printf 'read data.json\nother --check\n' > "$tmp/generated/tools/lead.sh"
+rc=0
+(cd "$tmp/generated" && bash "$helper" --generated-owner data.json) > "$tmp/declared" || rc=$?
+[ "$rc" = 1 ]
+grep -Fxq 'declared hand-authored; verify the referenced role' "$tmp/declared"
+grep -Fq 'inspect owner: data.json' "$tmp/declared"
 printf 'summarize-repo.test: ok\n'

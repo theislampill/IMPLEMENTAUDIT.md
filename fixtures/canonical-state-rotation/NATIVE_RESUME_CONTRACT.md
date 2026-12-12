@@ -8,8 +8,9 @@ The separate `claim-run.sh` integration owns those currentness operations.
 
 ## Source and owner boundary
 
-`prepare_native_resume_draft(repo, run_root, controller, generation, predecessor)`
-accepts the exact original predecessor descriptor from claim-run. It requires an
+`prepare_native_resume_draft(repo, run_root, controller, generation, predecessor, *, native_boundary)`
+accepts the original predecessor descriptor and the validated current invalidation boundary from claim-run.
+The boundary controls final sizing on fresh and retained preparation. It confers no publication authority. It requires an
 already migrated v3 predecessor, its actual pointer and receipt objects, and its
 unchanged permanent migration ref. The helper verifies the immutable current
 generation and the receipt's original fourteen-field wire binding before it

@@ -8,6 +8,7 @@ from pathlib import Path
 import shutil
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest import mock
 
@@ -37,6 +38,72 @@ class PhysicalOwnerIsolation(unittest.TestCase):
             self.assertIsNot(helpers[0].native_inputs_module_v1(), helpers[1].native_inputs_module_v1())
 
 
+class NativeClaimOperationCustody(unittest.TestCase):
+    """Exercise real operation scope before any canonical/native effect."""
+
+    class PredecessorReached(RuntimeError):
+        pass
+
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix='native-operation-custody-')
+        self.addCleanup(temporary.cleanup)
+        self.repository = Path(temporary.name).resolve()
+        self.context = {'repo': self.repository}
+        name = 'native_operation_custody_' + self.repository.name.replace('-', '_')
+        spec = importlib.util.spec_from_file_location(name, claim.POST / 'claim-run-rotation.py')
+        self.owner = importlib.util.module_from_spec(spec)
+        sys.modules[name] = self.owner
+        self.addCleanup(sys.modules.pop, name, None)
+        spec.loader.exec_module(self.owner)
+        self.assertIsNone(self.owner._CUSTODY._GIT_SCOPE.get())
+
+    def invoke_before_effects(self):
+        return self.owner.run_canonical_rotation_v1(self.context, 'never-opened-owner-map', {},
+            tokenizer_encoding='never-opened-tokenizer', native_input=True)
+
+    def test_direct_rotation_owns_git_scope_before_native_predecessor_read(self):
+        observed, fenced = [], []
+        def superseding(context):
+            # The receiving fence precedes the predecessor read in the same owned scope.
+            self.assertIs(context, self.context)
+            self.assertEqual(observed, [])
+            fenced.append(self.owner._CUSTODY._GIT_SCOPE.get())
+        def predecessor(context):
+            self.assertIs(context, self.context)
+            scope = self.owner._CUSTODY._GIT_SCOPE.get()
+            self.assertIsInstance(scope, self.owner._CUSTODY.GitReadScope)
+            self.assertEqual(scope.repo, self.repository)
+            self.assertEqual(scope.executable, self.owner.fixed_git())
+            observed.append(scope)
+            raise self.PredecessorReached('stop before predecessor or native authority')
+        with mock.patch.object(self.owner, 'rotation_lease', return_value=contextlib.nullcontext()), \
+             mock.patch.object(self.owner, '_superseding_action', side_effect=superseding), \
+             mock.patch.object(self.owner, 'resolve_predecessor', side_effect=predecessor), \
+             mock.patch.object(self.owner, 'git_process', side_effect=AssertionError('no Git launch')):
+            with self.assertRaisesRegex(self.PredecessorReached, 'stop before predecessor'):
+                self.invoke_before_effects()
+        self.assertEqual(len(observed), 1)
+        self.assertEqual(len(fenced), 1)
+        self.assertIs(fenced[0], observed[0])
+        self.assertIsNone(self.owner._CUSTODY._GIT_SCOPE.get())
+
+    def test_foreign_outer_git_scope_refuses_before_rotation_lease_or_predecessor(self):
+        foreign = self.repository / 'foreign'
+        foreign.mkdir()
+        with self.owner._CUSTODY.git_scope(foreign, self.owner.fixed_git(), self.owner.git_environment()) as scope:
+            with mock.patch.object(self.owner, 'rotation_lease') as lease, \
+                 mock.patch.object(self.owner, 'resolve_predecessor') as predecessor, \
+                 mock.patch.object(self.owner, 'git_process', side_effect=AssertionError('no Git launch')):
+                with self.assertRaisesRegex(OSError, 'nested Git custody changed the repository'):
+                    self.invoke_before_effects()
+            lease.assert_not_called()
+            predecessor.assert_not_called()
+            self.assertIs(self.owner._CUSTODY._GIT_SCOPE.get(), scope)
+        self.assertIsNone(self.owner._CUSTODY._GIT_SCOPE.get())
+
+
+@unittest.skipUnless(os.name == 'nt',
+                     'historical NativeClaim requires Windows filesystem/Git custody; outcomes remain unqualified')
 class NativeClaim(unittest.TestCase):
     history_text = 'q ' * 22000
 
@@ -135,7 +202,10 @@ class NativeClaim(unittest.TestCase):
                 'owner_decision_locator': 'EXPLICIT_UNIT_ADAPTER_NO_PRODUCTION_OWNER_DECISION'}}
         profile = root / 'provider.json'
         profile.write_bytes(self.owner.canonical(provider))
-        template = (peers / 'compaction-source-owner-codex-app.py').read_bytes()
+        # Retain this fixture's native owner role, as native_preparation_test does.
+        # The current mechanical H0 peer is not a rotation-input owner.
+        template = (claim.BASE / 'test-support/native-preparation-history'
+                    / 'compaction-source-owner-codex-app.py').read_bytes()
         self.assertEqual(hashlib.sha256(template).hexdigest(), self.owner._NATIVE_SOURCE_OWNER_TEMPLATE_SHA256)
         marker = b'OWNED_STDIO_SELECTION_PIN = None'
         self.assertEqual(template.count(marker), 1)
@@ -244,6 +314,86 @@ class NativeClaim(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn(b'NATIVE_INPUT_EXISTING_OWNER_SELECTION_ABSENT', result.stderr)
         self.assertEqual(self.refs(), before)
+
+
+class NativeFixtureSourceControls(unittest.TestCase):
+    """Real fixture materialization up to selection; no native/Git custody."""
+
+    class SelectionReached(RuntimeError):
+        pass
+
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix='native-fixture-source-')
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name).resolve()
+        original = claim.BASE
+        relative = Path('source-peers/native-runtime/skills/implementaudit/scripts')
+        peers = self.root / 'source' / relative
+        peers.mkdir(parents=True)
+        for name in ('bounded_native_reader.py', 'bounded_source_owner.py',
+                     'bounded_file_custody.py', 'compaction-source-owner-codex-app.py'):
+            shutil.copyfile(original / relative / name, peers / name)
+        history = Path('test-support/native-preparation-history/compaction-source-owner-codex-app.py')
+        self.template = (original / history).read_bytes()
+        self.assertEqual(len(self.template), 133273)
+        self.assertEqual(hashlib.sha256(self.template).hexdigest(),
+                         '8d6e51fcd82ab3d236c5b6707129228a73483fcb7700825c42b0fb797cef9ebf')
+        self.mechanical = (peers / 'compaction-source-owner-codex-app.py').read_bytes()
+        self.assertEqual(hashlib.sha256(self.mechanical).hexdigest(),
+                         '5bb21eed89945a8da97857f980b1f85a06dc07df47b25475b9173f23e82ce8f8')
+        self.history = self.root / 'source' / history
+        self.history.parent.mkdir(parents=True)
+        self.history.write_bytes(self.template)
+        self.subject = NativeClaim('test_below_all_thresholds_is_no_effect')
+        self.addCleanup(self.subject.doCleanups)
+        repo = self.root / 'unit-repo'
+        scripts = repo / 'scripts'
+        scripts.mkdir(parents=True)
+        self.subject.fixture = SimpleNamespace(repo=repo, scripts=scripts, run_root=repo / 'run')
+        self.subject.context = {'claim_id': 'EXPLICIT_UNIT_CLAIM',
+                                'run_root_identity': 'EXPLICIT_UNIT_RUN'}
+        self.subject.binding = binding()
+        spec = importlib.util.spec_from_file_location('native_fixture_source_owner',
+                                                      claim.POST / 'claim-run-rotation.py')
+        self.subject.owner = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.subject.owner)
+        self.base_patch = mock.patch.object(claim, 'BASE', self.root / 'source')
+        self.base_patch.start()
+        self.addCleanup(self.base_patch.stop)
+        self.materialized = scripts / 'compaction-source-owner-codex-app.py'
+
+    def test_exact_retained_native_template_reaches_selection_after_materialization(self):
+        with mock.patch.object(self.subject.owner, '_native_selection_v1',
+                               side_effect=self.SelectionReached('stop before native selection')) as selected:
+            with self.assertRaisesRegex(self.SelectionReached, 'stop before native selection'):
+                self.subject.select_fixture_owner()
+        selected.assert_called_once_with(self.subject.context)
+        profile = self.subject.fixture.run_root / 'declared-native-unit-owner/provider.json'
+        raw = profile.read_bytes()
+        pin = {'path': str(profile), 'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+        expected = self.template.replace(b'OWNED_STDIO_SELECTION_PIN = None',
+                                        b'OWNED_STDIO_SELECTION_PIN = ' + repr(pin).encode())
+        self.assertEqual(self.materialized.read_bytes(), expected)
+
+    def assert_template_refused(self, raw):
+        self.history.write_bytes(raw)
+        with mock.patch.object(self.subject.owner, '_native_selection_v1',
+                               side_effect=self.SelectionReached('unexpected native selection')) as selected:
+            with self.assertRaises(AssertionError) as failure:
+                self.subject.select_fixture_owner()
+        self.assertIn(hashlib.sha256(raw).hexdigest(), str(failure.exception))
+        self.assertIn(self.subject.owner._NATIVE_SOURCE_OWNER_TEMPLATE_SHA256, str(failure.exception))
+        selected.assert_not_called()
+        self.assertFalse(self.materialized.exists())
+
+    def test_mechanical_h0_template_refuses_before_selection(self):
+        self.assert_template_refused(self.mechanical)
+
+    def test_one_byte_native_template_drift_refuses_before_selection(self):
+        self.assert_template_refused(self.template[:-1] + b' ')
+
+    def test_foreign_template_refuses_before_selection(self):
+        self.assert_template_refused(b'OWNED_STDIO_SELECTION_PIN = None\n')
 
 
 if __name__ == '__main__':

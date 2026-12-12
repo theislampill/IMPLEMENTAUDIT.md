@@ -2,7 +2,7 @@
 name: audit-implement
 description: Internal maintainer-side realised-implementation qualification and bounded non-release evidential-support cognition routed by the /implementaudit governor after branch-specific mechanical gates; returns evidence-bounded claims without mutation or release authority.
 metadata:
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # audit-implement

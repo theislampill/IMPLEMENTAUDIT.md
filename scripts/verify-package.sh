@@ -528,8 +528,8 @@ if plugin.get("skills") != "./skills/":
     )
 if not plugin.get("version"):
     raise SystemExit("plugin version is required")
-if plugin.get("version") != "0.4.0":
-    raise SystemExit("plugin version must be 0.4.0 for the v0.4.0 runtime family")
+if plugin.get("version") != "0.4.1":
+    raise SystemExit("plugin version must be 0.4.1 for the v0.4.1 runtime family")
 
 marketplace = json.loads(Path(".claude-plugin/marketplace.json").read_text())
 plugins = marketplace.get("plugins")

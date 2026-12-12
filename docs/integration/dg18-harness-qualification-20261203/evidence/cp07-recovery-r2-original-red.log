@@ -1,0 +1,20 @@
+test_actual_hosted_owner_accepts_current_compiler_without_dispatch (__main__.CurrentSourceAdmission.test_actual_hosted_owner_accepts_current_compiler_without_dispatch) ... ERROR
+
+======================================================================
+ERROR: test_actual_hosted_owner_accepts_current_compiler_without_dispatch (__main__.CurrentSourceAdmission.test_actual_hosted_owner_accepts_current_compiler_without_dispatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<task>/cp07-recovery/baseline-red.py", line 20, in test_actual_hosted_owner_accepts_current_compiler_without_dispatch
+    actual = owner.hosted_current_owner(ROOT)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<task>/dg18/scripts/qualify-work-graph-c5-setup.py", line 133, in hosted_current_owner
+    current = module._Engine(module.R5_HOSTED_PROFILE,
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<task>/dg18/scripts/load-work-graph-c5-executor.py", line 849, in __init__
+    raise ValueError('Unsupported fixed C5 execution member: '+name)
+ValueError: Unsupported fixed C5 execution member: skills/implementaudit/scripts/compile-work-graph.py
+
+----------------------------------------------------------------------
+Ran 1 test in 0.039s
+
+FAILED (errors=1)

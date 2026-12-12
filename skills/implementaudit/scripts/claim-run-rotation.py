@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import contextvars
+import copy
 import errno
 import functools
 import hashlib
@@ -20,6 +22,7 @@ import stat
 import subprocess
 import sys
 import time
+import threading
 import types
 
 def _claim_load_identity_v1(info):
@@ -103,14 +106,15 @@ def _windows_custody():
         opened = os.fstat(stream.fileno())
         if _claim_load_cross_api_identity_v1(opened) != _claim_load_cross_api_identity_v1(before):
             raise ImportError("canonical custody substrate source identity mismatch")
-        raw = stream.read(39947)
+        raw = stream.read(48071)
         after = os.fstat(stream.fileno())
     current = os.lstat(path)
+    digest = hashlib.sha256(raw).hexdigest()
     if (not _claim_load_capture_unchanged_v1(before, opened, after, current)
-            or len(raw) != 39946
-            or hashlib.sha256(raw).hexdigest() != "0cab14175f5076fd063dde5f8b59f87300ca93ca05dd97c57e492ca63836da99"):
+            or len(raw) != 48070
+            or digest != '1b614ccfec681f8eb4d0b7b3b8815e6edf52ae63516de26b47778fd0514b6b2e'):
         raise ImportError("canonical custody substrate source identity mismatch")
-    module_name = "_canonical_custody_" + hashlib.sha256(raw).hexdigest()
+    module_name = "_canonical_custody_" + digest
     if module_name in sys.modules:
         return sys.modules[module_name]
     module = types.ModuleType(module_name)
@@ -145,11 +149,19 @@ POINTER_KEYS = {"schema", "controller", "claim_id", "run_root_identity",
                 "projection_schema", "state_sha256", "roadmap_sha256",
                 "protected_manifest_sha256", "archive_manifest_sha256", "exact_next_action"}
 MAX_BYTES = 64 * 1024 * 1024
-_PROJECTION_MODULE_BYTES = 139564
-_PROJECTION_MODULE_SHA256 = 'bab5481a93f93a225e264cd2f69585f028e2e13c28cc0a8a6b79020027702829'
+_PROJECTION_MODULE_BYTES = 208121
+_PROJECTION_MODULE_SHA256 = 'f77bfe0f28a2f58f0659d0e3e5ec7915a104127ee8b7df31ec8eafc7bfb47c02'
+_TYPED_PAIR_MODULE_BYTES = 71508
+_TYPED_PAIR_MODULE_SHA256 = '1f76dd75deace01d6ab94821961b0e668edf4a2203c067d64814f4c37d91a92f'
 
+
+_CLAIM_IDENTITY_FIELDS = ('controller', 'claim_id', 'run_root_identity')
 
 class RotationError(RuntimeError):
+    pass
+
+
+class NativeClaimUncertain(RotationError):
     pass
 
 
@@ -161,9 +173,17 @@ class LegacyRoute(Exception):
     """Physical absence of both migration authorities, not a generic error."""
 
 
+def _sha256(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
 def canonical(value):
     return json.dumps(value, sort_keys=True, separators=(",", ":"),
                       ensure_ascii=False, allow_nan=False).encode("utf-8")
+
+def _canonical_digest(value):
+    return _sha256(canonical(value))
+
 
 
 def propose_c02_correction_v1(observed, decision, prior_decisions):
@@ -213,8 +233,8 @@ def propose_c02_correction_v1(observed, decision, prior_decisions):
             events.add(row['event_id'])
             oids.add(row['invalidation_oid'])
         unsigned = {key: value for key, value in proposal.items() if key != 'decision_id'}
-        if (proposal['observation_sha256'] != hashlib.sha256(canonical(observation)).hexdigest()
-                or proposal['decision_id'] != hashlib.sha256(canonical(unsigned)).hexdigest()):
+        if (proposal['observation_sha256'] != _canonical_digest(observation)
+                or proposal['decision_id'] != _canonical_digest(unsigned)):
             raise RotationError('C02 proposal is not bound to its complete original observation')
 
     validate(observed, decision)
@@ -257,18 +277,7 @@ def decode_json(raw):
 
 
 def fixed_git():
-    choices = ((r"C:\Program Files\Git\ucrt64\bin\git.exe",
-                r"C:\Program Files\Git\mingw64\bin\git.exe",
-                r"C:\Program Files\Git\cmd\git.exe", r"C:\Program Files\Git\bin\git.exe")
-               if os.name == "nt" else ("/usr/bin/git", "/usr/local/bin/git"))
-    for candidate in choices:
-        try:
-            info = os.lstat(candidate)
-        except OSError:
-            continue
-        if stat.S_ISREG(info.st_mode) and not stat.S_ISLNK(info.st_mode):
-            return candidate
-    raise RotationError("fixed platform Git is unavailable")
+    return _CUSTODY.fixed_git(RotationError("fixed platform Git is unavailable"))
 
 
 def git_environment():
@@ -282,14 +291,7 @@ def git_environment():
     else:
         search = [str(Path(sys.executable).parent), "/usr/bin", "/bin", "/usr/local/bin"]
         result = {}
-    result.update({"PATH": os.pathsep.join(search), "LC_ALL": "C", "LANG": "C",
-                   "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull,
-                   "GIT_TERMINAL_PROMPT": "0"})
-    if os.name == "nt":
-        # Long authority refs need explicit Git support even under a short root.
-        # This process-owned setting never changes the user's Git configuration.
-        result.update({"GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": "core.longpaths",
-                       "GIT_CONFIG_VALUE_0": "true"})
+    result.update(_CUSTODY.git_environment(os.pathsep.join(search), os.devnull, os.name == "nt"))
     return result
 
 
@@ -307,6 +309,34 @@ def git(repo, *args, input_bytes=None):
     if result.returncode:
         raise RotationError("Git operation failed: " + args[0])
     return result.stdout
+
+
+# An ephemeral exact forwarded operation, never an environment-selected grant.
+_FORWARDED_OWNER_OPERATION_V1 = contextvars.ContextVar('claim_forwarded_owner_operation_v1', default=None)
+
+
+def _check_forwarded_owner_operation_v1():
+    operation = _FORWARDED_OWNER_OPERATION_V1.get()
+    if operation is not None:
+        operation.check()
+
+
+def _with_forwarded_owner_operation_v1(function):
+    @functools.wraps(function)
+    def invoke(*args, **kwargs):
+        forwarded = kwargs.get('_owner_operation_v1')
+        if forwarded is None:
+            if _FORWARDED_OWNER_OPERATION_V1.get() is not None:
+                raise RotationError('active owner operation must be explicitly forwarded')
+            return function(*args, **kwargs)
+        helper = projection_helper()
+        with helper._owner_operation_scope_v1(forwarded) as operation:
+            token = _FORWARDED_OWNER_OPERATION_V1.set(operation)
+            try:
+                return function(*args, **kwargs)
+            finally:
+                _FORWARDED_OWNER_OPERATION_V1.reset(token)
+    return invoke
 
 
 def _scoped_git(function):
@@ -328,7 +358,7 @@ def safe_chain(path, *, allow_missing=False):
         current = path
         while True:
             try:
-                with _WINDOWS.Directory(current if current == path else current):
+                with _WINDOWS.Directory(current):
                     pass
                 return
             except NotADirectoryError:
@@ -458,9 +488,20 @@ class DirectoryPin:
 
 
 class PinnedFile:
-    def __init__(self, path, *, max_bytes=MAX_BYTES):
+    def __init__(self, path, *, max_bytes=MAX_BYTES, _parents=None):
         self.path = Path(path)
-        self.directory = DirectoryPin(self.path.parent)
+        parent = self.path.parent
+        self.owns_directory = _parents is None
+        if _parents is None:
+            self.directory = DirectoryPin(parent)
+        else:
+            pins, stack = _parents
+            if parent not in pins:
+                pins[parent] = stack.enter_context(DirectoryPin(parent))
+            self.directory = pins[parent]
+            if type(self.directory) is not DirectoryPin or self.directory.path != parent:
+                raise CustodyError("wrong retained ref directory")
+            self.directory.verify()
         self.fd = None
         self.native = None
         self.max_bytes = max_bytes
@@ -523,7 +564,8 @@ class PinnedFile:
         if self.fd is not None:
             os.close(self.fd)
             self.fd = None
-        self.directory.close()
+        if self.owns_directory:
+            self.directory.close()
 
     def __enter__(self):
         return self
@@ -541,13 +583,25 @@ def read_regular(path, *, max_bytes=MAX_BYTES):
         return pinned.read()
 
 
-def ref_path(repo, ref):
+def release_selected_dg18_v1(pending, owner):
+    """In-process selected CLAIM path. CAP still owns entitlement and publication."""
+    deadline = time.monotonic() + 5
+    if owner._verify_claim_load_identity_v1.__globals__ is not globals():
+        raise RotationError("foreign executing CLAIM")
+    with projection_helper().discharge_counter(deadline) if sys.platform == 'linux' else contextlib.nullcontext():
+        return pending.advance_selected_dg18_d_audit_v1('RELEASED', claim_owner=owner, deadline=deadline)
+
+
+def ref_path(repo, ref, *, with_common=False):
     if not re.fullmatch(r"refs/implementaudit/[A-Za-z0-9._/-]+", ref) or ".." in ref or "//" in ref:
         raise RotationError("ref is outside exact authority namespace")
-    raw = git(repo, "rev-parse", "--path-format=absolute", "--git-path", ref).decode().strip()
-    path = Path(raw)
+    args = ("--git-common-dir",) if with_common else ()
+    rows = git(repo, "rev-parse", "--path-format=absolute", "--git-path", ref, *args).decode().splitlines()
+    if len(rows) != 1 + len(args) or not all(Path(row).is_absolute() for row in rows):
+        raise CustodyError("unexpected ref routing")
+    path = Path(rows[0])
     safe_chain(path, allow_missing=True)
-    return path
+    return (path, Path(rows[1])) if with_common else path
 
 
 def read_ref(repo, ref):
@@ -557,9 +611,8 @@ def read_ref(repo, ref):
         raise CustodyError(str(exc)) from exc
     if observed is not NotImplemented:
         return observed
-    path = ref_path(repo, ref)
+    path, common = ref_path(repo, ref, with_common=True)
     loose = read_regular(path, max_bytes=4096) if os.path.lexists(path) else None
-    common = Path(git(repo, "rev-parse", "--path-format=absolute", "--git-common-dir").decode().strip())
     safe_chain(common)
     packed = common / "packed-refs"
     packed_bytes = read_regular(packed) if os.path.lexists(packed) else None
@@ -586,19 +639,26 @@ def read_ref(repo, ref):
     return None
 
 
+def refs_match(repo, expected):
+    return read_refs(repo, expected) == expected
+
+
 def read_refs(repo, refs):
     names = list(refs)
     authority_names = [name for name in names if name != 'HEAD']
     try:
-        observed = _CUSTODY.current_refs(repo, authority_names)
-        if observed is NotImplemented and os.name == 'posix':
-            observed = projection_helper().read_posix_ref_population(repo, authority_names)
+        if os.name == 'posix' and _CURRENT_JOIN_REF_SCOPE_V1.get() is not None:
+            observed = _current_join_ref_census_v1(repo, authority_names)
+        else:
+            observed = _CUSTODY.current_refs(repo, authority_names)
+            if observed is NotImplemented and os.name == 'posix':
+                observed = projection_helper().read_posix_ref_population(repo, authority_names)
     except OSError as exc:
         raise CustodyError(str(exc)) from exc
     if observed is NotImplemented:
         observed = {name: read_ref(repo, name) for name in authority_names}
     if 'HEAD' in names:
-        observed['HEAD'] = git(repo, 'rev-parse', 'HEAD').decode().strip()
+        observed['HEAD'] = _git_text(repo, 'rev-parse', 'HEAD')
     return observed
 
 
@@ -606,20 +666,25 @@ def read_blob(repo, oid):
     if not isinstance(oid, str) or not OID.fullmatch(oid):
         raise RotationError("blob identity is invalid")
     try:
-        observed = _CUSTODY.read_object(repo, oid, MAX_BYTES)
+        with _CUSTODY.git_scope(repo, fixed_git(), git_environment()) as scope:
+            raw = scope.object(oid, MAX_BYTES)
     except OSError as exc:
         raise RotationError(str(exc)) from exc
-    if observed is not NotImplemented:
-        return observed
-    if git(repo, "cat-file", "-t", oid) != b"blob\n":
-        raise RotationError("authority object is not a blob")
-    size = int(git(repo, "cat-file", "-s", oid))
-    if size > MAX_BYTES:
-        raise RotationError("authority object exceeds bounded read")
-    raw = git(repo, "cat-file", "blob", oid)
-    if hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() != oid:
-        raise RotationError("authority blob identity changed")
     return raw
+
+
+def _archive_mismatch(context, pointer, prepared):
+    return (pointer['archive_manifest_sha256'] != prepared['archive_manifest_sha256']
+            or pointer['exact_next_action'] != prepared['exact_next_action']
+            or read_ref(context['repo'], prepared['archive_ref']) != prepared['archive_manifest_oid'])
+
+
+def _json_blob(repo, oid):
+    return decode_json(read_blob(repo, oid))
+
+
+def _git_text(repo, *args, **options):
+    return git(repo, *args, **options).decode().strip()
 
 
 def owner_call(repo, *args):
@@ -635,7 +700,7 @@ def owner_call(repo, *args):
 def discover(controller):
     if not CONTROLLER.fullmatch(controller):
         raise RotationError("controller identity is invalid")
-    repo = Path(git(Path.cwd(), "rev-parse", "--path-format=absolute", "--show-toplevel").decode().strip())
+    repo = Path(_git_text(Path.cwd(), "rev-parse", "--path-format=absolute", "--show-toplevel"))
     safe_chain(repo)
     if git(repo, "rev-parse", "--show-object-format") != b"sha1\n":
         raise RotationError("this pointer schema requires a SHA-1 Git object store")
@@ -672,9 +737,9 @@ def authorities(context):
 
 def managed(context):
     observed = authorities(context)
-    if observed["controller"] != context["controller_oid"]:
+    if observed['controller'] != context['controller_oid']:
         raise RotationError("controller custody changed")
-    if observed["pointer"] is None and observed["marker"] is None:
+    if observed['pointer'] is None and observed['marker'] is None:
         raise LegacyRoute()
     return observed
 
@@ -688,21 +753,13 @@ def projection_helper():
         raise RotationError("projection helper source binding is invalid")
     path = Path(__file__).with_name("rotate-canonical-state.py").absolute()
     raw = read_regular(path, max_bytes=expected_bytes)
-    if len(raw) != expected_bytes or hashlib.sha256(raw).hexdigest() != expected_digest:
+    if len(raw) != expected_bytes or _sha256(raw) != expected_digest:
         raise RotationError("projection helper source differs from selected owner")
     # Equal code in another installation must not reuse that installation's
     # __file__ or its independently selected native input owner.
-    name = "_claim_owned_rotation_projection_" + hashlib.sha256(os.fsencode(path) + b'\0' + raw).hexdigest()
+    name = "_claim_owned_rotation_projection_" + _sha256(os.fsencode(path) + b'\0' + raw)
     if name not in sys.modules:
-        module = types.ModuleType(name)
-        module.__file__ = str(path)
-        module.__package__ = ""
-        sys.modules[name] = module
-        try:
-            exec(compile(raw, str(path), "exec"), module.__dict__)
-        except BaseException:
-            sys.modules.pop(name, None)
-            raise
+        _exec_typed_module(name, path, compile(raw, str(path), "exec"))
     module = sys.modules[name]
     for name in ("prepare_canonical_draft", "prepare_native_resume_draft",
                  "finalize_canonical_projection", "read_canonical_generation",
@@ -711,6 +768,290 @@ def projection_helper():
         if not callable(getattr(module, name, None)):
             raise RotationError("projection helper interface is incomplete")
     return module
+
+
+def _load_typed_pair_module():
+    """Load the exact pure preparer independently of any compiler selection."""
+    path = Path(__file__).with_name("canonical_typed_pair.py").absolute()
+    raw = read_regular(path, max_bytes=_TYPED_PAIR_MODULE_BYTES + 1)
+    if len(raw) != _TYPED_PAIR_MODULE_BYTES or _sha256(raw) != _TYPED_PAIR_MODULE_SHA256:
+        raise RotationError("SOURCE_PIN_MISMATCH: typed pair module differs from selected owner")
+    key = "_claim_owned_typed_pair_" + _sha256(os.fsencode(path) + b"\0" + raw)
+    if key not in sys.modules:
+        # Keep exec(compile(raw, ...)) literal here: helper reachability checks this capture shape.
+        module = types.ModuleType(key)
+        module.__file__ = str(path)
+        module.__package__ = ""
+        sys.modules[key] = module
+        try:
+            exec(compile(raw, str(path), "exec"), module.__dict__)
+        except BaseException:
+            sys.modules.pop(key, None)
+            raise
+    return sys.modules[key]
+
+
+def _exec_typed_module(key, path, code):
+    module = types.ModuleType(key)
+    module.__file__ = str(path)
+    module.__package__ = ""
+    sys.modules[key] = module
+    try:
+        exec(code, module.__dict__)
+    except BaseException:
+        sys.modules.pop(key, None)
+        raise
+    return module
+
+
+_TYPED_COMPILER_PATH = "skills/implementaudit/scripts/compile-work-graph.py"  # source repo identity
+_TYPED_COMPILER_SCHEMA = "implementaudit.typed-compiler-source.v1"
+# Historical source-v1 and admission-v2 keep their sealed allocation.
+_TYPED_COMPILER_LIMIT = 262144
+_TYPED_ADMISSION_SCHEMA = 'implementaudit.typed-compiler-admission.v3'
+_TYPED_ADMISSION_LIMITS = {
+    'implementaudit.typed-compiler-admission.v2': 262144,
+    _TYPED_ADMISSION_SCHEMA: 524288,
+}
+_TYPED_PROVISIONER_PATH = 'scripts/native-entry-provision.py'
+# Independent pre-start owner. It contains no static CLAIM/compiler identity.
+_TYPED_PROVISIONER_TEMPLATE_BYTES = 60956
+_TYPED_PROVISIONER_TEMPLATE_SHA256 = '8aec8b9716607c0a35e713d12634260c5c5826019e6fe51be1d0c439bf75752a'
+
+
+def _typed_blob_oid(raw):
+    return hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
+
+
+def _selector_template(raw, selector, error, ast, *, optional=False):
+    values = [node.value for node in ast.parse(raw).body if isinstance(node, ast.Assign)
+              and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name)
+              and node.targets[0].id == selector]
+    if optional and not values:
+        return None
+    if len(values) != 1:
+        raise RotationError(error)
+    value = values[0]
+    pin = ast.literal_eval(value)
+    lines = raw.splitlines(keepends=True)
+    start = sum(map(len, lines[:value.lineno - 1])) + value.col_offset
+    end = sum(map(len, lines[:value.end_lineno - 1])) + value.end_col_offset
+    return pin, raw[:start] + b'None' + raw[end:]
+
+
+def _typed_provisioner_slot(raw):
+    import ast
+    return _selector_template(raw, 'TYPED_COMPILER_SELECTION_PIN', 'compiler owner selector is not one literal', ast)
+
+
+def _typed_admission_limit(record):
+    if (type(record) is not dict or type(record.get('schema')) is not str
+            or record['schema'] not in _TYPED_ADMISSION_LIMITS):
+        raise RotationError('compiler admission allocation schema')
+    return _TYPED_ADMISSION_LIMITS[record['schema']]
+
+
+def _check_typed_compiler_admission(record):
+    """Versioned source decision; historical validation never uses today's pin."""
+    keys = {'schema', 'target_repo', 'source_commit', 'source_tree', 'variant', 'source_path',
+            'source_blob', 'source_mode', 'materialized_path', 'manifest', 'owner_decision_locator',
+            'issuer', 'bytes', 'sha256'}
+    if (type(record) is not dict or set(record) != keys
+            or type(record['schema']) is not str or record['schema'] not in _TYPED_ADMISSION_LIMITS
+            or record['variant'] not in ('canonical', 'route-materialized')
+            or record['source_mode'] not in ('100644', '100755')
+            or record['materialized_path'] != _TYPED_COMPILER_PATH):
+        raise RotationError('compiler admission schema or variant')
+    if (type(record['bytes']) is not int or not 0 < record['bytes'] <= _typed_admission_limit(record)
+            or type(record['sha256']) is not str or not SHA256.fullmatch(record['sha256'])):
+        raise RotationError('invalid typed compiler source identity')
+    for name in ('source_commit', 'source_tree', 'source_blob'):
+        if type(record[name]) is not str or not OID.fullmatch(record[name]):
+            raise RotationError('compiler admission Git identity')
+    for name in ('target_repo', 'owner_decision_locator'):
+        if type(record[name]) is not str or not 0 < len(record[name]) <= 2048:
+            raise RotationError('compiler admission owner binding')
+        field(record[name], 'compiler admission ' + name)
+    issuer = record['issuer']
+    if (type(issuer) is not dict or set(issuer) != {'path', 'bytes', 'sha256'}
+            or issuer['path'] != _TYPED_PROVISIONER_PATH or type(issuer['bytes']) is not int
+            or not 0 < issuer['bytes'] <= 512 * 1024 or type(issuer['sha256']) is not str
+            or not SHA256.fullmatch(issuer['sha256'])):
+        raise RotationError('compiler admission issuer identity')
+    route = record['variant'] == 'route-materialized'
+    if record['source_path'] != ('source-peers/route-graph/' if route else '') + _TYPED_COMPILER_PATH:
+        raise RotationError('compiler admission source path')
+    manifest = record['manifest']
+    if not route:
+        if manifest is not None:
+            raise RotationError('canonical compiler cannot use a route manifest')
+    elif (type(manifest) is not dict or set(manifest) != {'path', 'blob_oid', 'bytes', 'sha256'}
+            or manifest['path'] != 'source-peers/route-graph/SOURCE_MANIFEST.json'
+            or type(manifest['blob_oid']) is not str or not OID.fullmatch(manifest['blob_oid'])
+            or type(manifest['bytes']) is not int or not 0 < manifest['bytes'] <= 256 * 1024
+            or type(manifest['sha256']) is not str or not SHA256.fullmatch(manifest['sha256'])):
+        raise RotationError('compiler admission manifest identity')
+    return record
+
+
+def _typed_committed_compiler(context, record):
+    """Recover the selected Git bytes without replace refs, ambient Git or code execution."""
+    repo, commit = context['repo'], record['source_commit']
+    if (git(repo, 'cat-file', '-t', commit) != b'commit\n'
+            or _git_text(repo, 'rev-parse', commit + '^{tree}') != record['source_tree']):
+        raise RotationError('selected source commit/tree differs')
+
+    def member(path, oid, maximum, mode=None):
+        rows = git(repo, 'ls-tree', commit, '--', path).decode().splitlines()
+        if len(rows) != 1 or '\t' not in rows[0]:
+            raise RotationError('selected committed member is missing')
+        meta, name = rows[0].split('\t', 1)
+        parts = meta.split()
+        if (len(parts) != 3 or parts[0] not in ('100644', '100755')
+                or parts[1:] != ['blob', oid] or name != path
+                or (mode is not None and parts[0] != mode)
+                or not 0 < int(git(repo, 'cat-file', '-s', oid)) <= maximum):
+            raise RotationError('selected committed member identity differs')
+        return read_blob(repo, oid)
+
+    raw = member(record['source_path'], record['source_blob'], _typed_admission_limit(record), record['source_mode'])
+    if (len(raw), _sha256(raw)) != (record['bytes'], record['sha256']):
+        raise RotationError('selected committed compiler differs')
+    manifest = record['manifest']
+    if manifest is not None:
+        mraw = member(manifest['path'], manifest['blob_oid'], 256 * 1024)
+        if (len(mraw), _sha256(mraw)) != (manifest['bytes'], manifest['sha256']):
+            raise RotationError('selected committed manifest differs')
+        # The selected blob is immutable; reject duplicate keys as the issuer does.
+        def unique(rows):
+            value = {}
+            for key, item in rows:
+                if key in value:
+                    raise RotationError('duplicate compiler manifest field')
+                value[key] = item
+            return value
+        value = json.loads(mraw, object_pairs_hook=unique)
+        if (type(value) is not dict or type(value.get('files')) is not list
+                or not all(type(row) is dict for row in value['files'])):
+            raise RotationError('selected compiler manifest population is malformed')
+        rows = [row for row in value['files'] if row.get('materialized_path') == _TYPED_COMPILER_PATH]
+        if (value.get('schema') != 'implementaudit.repository-source-peer-manifest.v1'
+                or len(rows) != 1 or any(rows[0].get(k) != record[v] for k, v in
+                    (('path', 'source_path'), ('bytes', 'bytes'), ('sha256', 'sha256'), ('mode', 'source_mode')))):
+            raise RotationError('selected compiler manifest row differs')
+    return raw
+
+
+@contextlib.contextmanager
+def _typed_compiler_admission(context):
+    """Read only the fixed native pre-start owner's protected literal selection.
+
+    This is the existing owner-domain boundary, not a signature for arbitrary
+    same-user writes. Environment, facts and the compiler cannot select it.
+    """
+    with contextlib.ExitStack() as held:
+        try:
+            owner = held.enter_context(PinnedFile(context['repo'] / _TYPED_PROVISIONER_PATH,
+                                                  max_bytes=512 * 1024))
+            owner_raw = owner.read()
+            pin, template = _typed_provisioner_slot(owner_raw)
+            if (len(template), _sha256(template)) != (
+                    _TYPED_PROVISIONER_TEMPLATE_BYTES, _TYPED_PROVISIONER_TEMPLATE_SHA256):
+                raise TypedPublicationRefusal('COMPILER_OWNER_UNTRUSTED', 'pre-start template differs')
+            if pin is None:
+                raise TypedPublicationRefusal('COMPILER_ADMISSION_MISSING', 'pre-start owner is unselected')
+            if (type(pin) is not dict or set(pin) != {'path', 'bytes', 'sha256'}
+                    or type(pin['path']) is not str or not 0 < len(pin['path']) <= 2048
+                    or any(ord(c) < 32 or ord(c) == 127 for c in pin['path'])
+                    or not Path(pin['path']).is_absolute()
+                    or '..' in Path(pin['path']).parts or type(pin['bytes']) is not int
+                    or not 0 < pin['bytes'] <= 8192 or type(pin['sha256']) is not str
+                    or not SHA256.fullmatch(pin['sha256'])):
+                raise RotationError('pre-start compiler selection pin is malformed')
+            selected = held.enter_context(PinnedFile(Path(pin['path']), max_bytes=8192))
+            raw = selected.read()
+            if (len(raw), _sha256(raw)) != (pin['bytes'], pin['sha256']):
+                raise TypedPublicationRefusal('COMPILER_ADMISSION_UNTRUSTED', 'fixed owner selection differs')
+            record = _check_typed_compiler_admission(decode_json(raw))
+            if record['target_repo'] != str(context['repo']):
+                raise TypedPublicationRefusal('COMPILER_ADMISSION_UNTRUSTED', 'selection belongs to another target')
+            if record['issuer'] != {'path': _TYPED_PROVISIONER_PATH, 'bytes': len(template),
+                                     'sha256': _sha256(template)}:
+                raise TypedPublicationRefusal('COMPILER_OWNER_UNTRUSTED', 'record issuer differs')
+            _typed_committed_compiler(context, record)
+            identity = {'compiler_bytes': record['bytes'], 'compiler_sha256': record['sha256'],
+                        'compiler_admission_sha256': pin['sha256'], 'compiler_selection': record,
+                        'compiler_admission_path': pin['path'], 'compiler_admission_blob': _typed_blob_oid(raw),
+                        'compiler_owner_sha256': _sha256(owner_raw),
+                        'compiler_owner_blob': _typed_blob_oid(owner_raw)}
+            admission = dict(record=record, identity=identity, retained=(owner, selected),
+                             raw=raw, owner_raw=owner_raw)
+            owner.verify(); selected.verify()
+        except TypedPublicationRefusal:
+            raise
+        except FileNotFoundError as exc:
+            raise TypedPublicationRefusal('COMPILER_ADMISSION_MISSING', 'fixed owner or selection absent') from exc
+        except (OSError, RotationError, ValueError, TypeError, KeyError, SyntaxError, RecursionError) as exc:
+            raise TypedPublicationRefusal('COMPILER_ADMISSION_INVALID', str(exc)) from exc
+        yield admission
+        owner.verify(); selected.verify()
+
+
+def _typed_compiler_record(length, digest):
+    if (type(length) is not int or not 0 < length <= _TYPED_COMPILER_LIMIT
+            or not isinstance(digest, str) or not SHA256.fullmatch(digest)):
+        raise RotationError("invalid typed compiler source identity")
+    return {"schema": _TYPED_COMPILER_SCHEMA, "path": _TYPED_COMPILER_PATH,
+            "bytes": length, "sha256": digest}
+
+
+def _load_typed_compiler(admission, *, execute=True):
+    """Execute only the admitted buffer; landed retries verify without executing."""
+    record = _check_typed_compiler_admission(admission['record'])
+    source = Path(__file__).absolute().with_name("compile-work-graph.py")
+    try:
+        safe_chain(source)
+        before = os.lstat(source)
+        if unsafe(before) or not stat.S_ISREG(before.st_mode) or before.st_nlink != 1:
+            raise RotationError("compiler must be a regular single-link owner sibling")
+    except (OSError, RotationError) as exc:
+        raise TypedPublicationRefusal("COMPILER_PATH_REFUSED", str(exc)) from exc
+    if before.st_size != record['bytes']:
+        raise TypedPublicationRefusal("COMPILER_LENGTH_MISMATCH", "compiler length differs from admission")
+    with contextlib.ExitStack() as stack:
+        try:
+            pinned = stack.enter_context(PinnedFile(source, max_bytes=_typed_admission_limit(record)))
+            buffer = pinned.read()
+            if len(buffer) != record['bytes']:
+                raise TypedPublicationRefusal("COMPILER_LENGTH_MISMATCH", "captured compiler length differs")
+            digest = _sha256(buffer)
+            if digest != record['sha256']:
+                raise TypedPublicationRefusal("COMPILER_SHA_MISMATCH", "captured compiler SHA-256 differs")
+            key = "_claim_owned_typed_compiler_" + _sha256(os.fsencode(source) + b"\0" + buffer)
+            code = compile(buffer, str(source), "exec", dont_inherit=True) if execute else None
+            pinned.verify()
+            for selected in admission['retained']:
+                selected.verify()
+            if snapshot(os.lstat(source)) != snapshot(before):
+                raise CustodyError("compiler changed after its path was selected")
+        except TypedPublicationRefusal:
+            raise
+        except (OSError, RotationError) as exc:
+            raise TypedPublicationRefusal("COMPILER_CAPTURE_CHANGED", str(exc)) from exc
+        if execute and key not in sys.modules:
+            _exec_typed_module(key, source, code)
+        try:
+            stack.close()
+        except (OSError, RotationError) as exc:
+            sys.modules.pop(key, None)
+            raise TypedPublicationRefusal("COMPILER_CAPTURE_CHANGED", str(exc)) from exc
+    return (sys.modules[key] if execute else None), admission['identity']
+
+
+def typed_pair_helper(context, admission):
+    typed = _load_typed_pair_module()
+    compiler, identity = _load_typed_compiler(admission)
+    return typed, compiler, identity
 
 
 def epoch_number(value):
@@ -772,9 +1113,9 @@ def split_receipt_token(context, token):
 
 def read_receipt(context, token):
     ref, oid = split_receipt_token(context, token)
-    if read_ref(context["repo"], ref) != oid:
+    if read_ref(context['repo'], ref) != oid:
         raise RotationError("receipt ref no longer names its exact retained object")
-    raw = read_blob(context["repo"], oid)
+    raw = read_blob(context['repo'], oid)
     schema = raw.split(b"\t", 1)[0]
     if schema == b"implementaudit.continuity-receipt.v2":
         row = tsv(raw, 12)
@@ -790,59 +1131,71 @@ def read_receipt(context, token):
     else:
         raise RotationError("rotation requires a source-owned v2 or original v3 receipt")
     record = dict(zip(names, row))
-    if (record["controller"] != context["controller"] or record["claim_id"] != context["claim_id"]
-            or ref != receipt_ref(context, record["continuity_epoch"])):
+    if (record['controller'] != context['controller'] or record['claim_id'] != context['claim_id']
+            or ref != receipt_ref(context, record['continuity_epoch'])):
         raise RotationError("receipt identity does not bind this claim and epoch")
     for key in ("state_sha256", "roadmap_sha256"):
         if not SHA256.fullmatch(record[key]):
             raise RotationError("receipt pair digest is malformed")
-    if record["schema"] == RECEIPT_SCHEMA:
+    if record['schema'] == RECEIPT_SCHEMA:
         for key in ("protected_manifest_sha256", "archive_manifest_sha256"):
             if not SHA256.fullmatch(record[key]):
                 raise RotationError("receipt manifest digest is malformed")
-        if (record["run_root_identity"] != context["run_root_identity"]
-                or record["pointer_ref"] != context["pointer_ref"]
-                or not OID.fullmatch(record["pointer_oid"])
-                or not OID.fullmatch(record["invalidation_oid"])):
+        if (record['run_root_identity'] != context['run_root_identity']
+                or record['pointer_ref'] != context['pointer_ref']
+                or not OID.fullmatch(record['pointer_oid'])
+                or not OID.fullmatch(record['invalidation_oid'])):
             raise RotationError("receipt pointer custody is malformed")
-        split_receipt_token(context, record["predecessor_receipt_ref_oid"])
-    elif (record["controller_oid"] != context["controller_oid"]
-          or record["boundary"] not in BOUNDARIES
+        split_receipt_token(context, record['predecessor_receipt_ref_oid'])
+    elif (record['controller_oid'] != context['controller_oid']
+          or record['boundary'] not in BOUNDARIES | {"ordinary-progress"}
           or any(not OID.fullmatch(record[key]) for key in ("head", "tree"))
-          or (record["invalidation_oid"] != "none" and not OID.fullmatch(record["invalidation_oid"]))):
+          or (record['invalidation_oid'] != "none" and not OID.fullmatch(record['invalidation_oid']))):
         raise RotationError("v2 predecessor binding is malformed or transferred")
+    if record.get("boundary") == "ordinary-progress":
+        _check_progress_receipt(context, record, oid)
     return record
 
 
+def _read_pointer(context, oid):
+    return validate_pointer(context, _json_blob(context['repo'], oid))
+
+
+def _matches_transition(pointer, transition):
+    return all(pointer[key] == transition[key] for key in (
+        "controller", "claim_id", "run_root_identity", "projection_generation_id", "continuity_epoch",
+        "invalidation_oid", "predecessor_receipt_ref_oid", "expected_receipt_ref_schema"))
+
+
 def validate_pointer(context, value):
-    if type(value) is not dict or set(value) != POINTER_KEYS or value["schema"] != POINTER_SCHEMA:
+    if type(value) is not dict or set(value) != POINTER_KEYS or value['schema'] != POINTER_SCHEMA:
         raise RotationError("pointer is not the exact original current-generation schema")
-    for key in ("controller", "claim_id", "run_root_identity"):
+    for key in _CLAIM_IDENTITY_FIELDS:
         if value[key] != context[key]:
             raise RotationError("pointer identity does not bind this owner")
-    epoch_number(value["projection_generation_id"])
-    epoch_number(value["continuity_epoch"])
-    if (not isinstance(value["invalidation_oid"], str) or not OID.fullmatch(value["invalidation_oid"])
-            or value["projection_schema"] != "implementaudit.protected-projection.v2"
-            or value["expected_receipt_ref_schema"] != {
-                "ref": receipt_ref(context, value["continuity_epoch"]), "schema": RECEIPT_SCHEMA}):
+    epoch_number(value['projection_generation_id'])
+    epoch_number(value['continuity_epoch'])
+    if (not isinstance(value['invalidation_oid'], str) or not OID.fullmatch(value['invalidation_oid'])
+            or value['projection_schema'] != "implementaudit.protected-projection.v2"
+            or value['expected_receipt_ref_schema'] != {
+                "ref": receipt_ref(context, value['continuity_epoch']), "schema": RECEIPT_SCHEMA}):
         raise RotationError("pointer transition envelope is malformed")
-    split_receipt_token(context, value["predecessor_receipt_ref_oid"])
+    split_receipt_token(context, value['predecessor_receipt_ref_oid'])
     for key in ("state_sha256", "roadmap_sha256", "protected_manifest_sha256", "archive_manifest_sha256"):
         if not isinstance(value[key], str) or not SHA256.fullmatch(value[key]):
             raise RotationError("pointer manifest or pair hash is malformed")
-    field(value["exact_next_action"], "exact next action")
+    field(value['exact_next_action'], "exact next action")
     return value
 
 
 def invalidation_record(context, oid):
     if oid is None:
         return None
-    row = tsv(read_blob(context["repo"], oid), 6)
-    if row[:4] != ["implementaudit.continuity-invalidation.v1", context["controller"],
-                   context["controller_oid"], context["claim_id"]]:
+    row = tsv(read_blob(context['repo'], oid), 6)
+    if row[:4] != ["implementaudit.continuity-invalidation.v1", context['controller'],
+                   context['controller_oid'], context['claim_id']]:
         raise RotationError("invalidation is outside the current claim")
-    if row[4] not in BOUNDARIES | {"canonical-state-rotation", C02_BOUNDARY}:
+    if row[4] not in BOUNDARIES | {"canonical-state-rotation", C02_BOUNDARY, "ordinary-progress"}:
         raise RotationError("invalidation boundary is unsupported")
     return {"boundary": row[4], "event": row[5], "oid": oid}
 
@@ -859,110 +1212,119 @@ def anchor_ref(context, oid):
 
 
 def require_anchor(context, oid):
-    if read_ref(context["repo"], anchor_ref(context, oid)) != oid:
+    if read_ref(context['repo'], anchor_ref(context, oid)) != oid:
         raise RotationError("historical object lacks its exact retained anchor")
-    read_blob(context["repo"], oid)
+    read_blob(context['repo'], oid)
 
 
 def epoch_material(record):
     material = dict(record)
-    material["transition"] = dict(record["transition"], invalidation_oid=None)
+    material['transition'] = dict(record['transition'], invalidation_oid=None)
     return material
 
 
 def validate_epoch(context, record, expected_epoch):
     keys = {"schema", "transition", "prepared", "controller_oid", "expected_pointer_oid",
             "expected_marker_oid", "failed_epoch_oid", "failed_pointer_oid"}
+    progress = type(record) is dict and record.get('schema') == 'implementaudit.ordinary-progress-epoch.v1'
+    if progress:
+        keys.add('progress_review')
     correction = type(record) is dict and record.get('schema') == 'implementaudit.c02-correction-epoch.v1'
     if correction:
         keys.add('c02_admission')
     if (type(record) is not dict or set(record) != keys
-            or record["schema"] not in {"implementaudit.rotation-epoch.v1", "implementaudit.native-resume-epoch.v1",
-                                        "implementaudit.c02-correction-epoch.v1"}):
+            or record['schema'] not in {"implementaudit.rotation-epoch.v1", "implementaudit.native-resume-epoch.v1",
+                                        "implementaudit.c02-correction-epoch.v1", "implementaudit.ordinary-progress-epoch.v1"}):
         raise RotationError("allocated epoch descriptor is malformed")
-    native = record["schema"] == "implementaudit.native-resume-epoch.v1"
-    transition = record["transition"]
+    native = record['schema'] == "implementaudit.native-resume-epoch.v1"
+    transition = record['transition']
     keys = {"schema", "controller", "claim_id", "run_root_identity", "projection_generation_id",
             "continuity_epoch", "boundary", "invalidation_oid", "predecessor_receipt_ref_oid",
             "expected_receipt_ref_schema", "transition_kind", "payload_source",
             "failed_transition_epoch", "failed_transition_generation", "failed_transition_receipt_ref_oid", "head", "tree"}
     if (type(transition) is not dict or set(transition) != keys
-            or transition["schema"] != (C02_TRANSITION_SCHEMA if correction else NATIVE_TRANSITION_SCHEMA if native else TRANSITION_SCHEMA)):
+            or transition['schema'] != ("implementaudit.ordinary-progress-transition.v1" if progress else
+                                      C02_TRANSITION_SCHEMA if correction else NATIVE_TRANSITION_SCHEMA if native else TRANSITION_SCHEMA)):
         raise RotationError("owner transition is malformed")
-    for key in ("controller", "claim_id", "run_root_identity"):
+    for key in _CLAIM_IDENTITY_FIELDS:
         if transition[key] != context[key]:
             raise RotationError("epoch descriptor owner changed")
-    if (record["controller_oid"] != context["controller_oid"]
-            or transition["continuity_epoch"] != expected_epoch
-            or transition["boundary"] not in ({C02_BOUNDARY} if correction else BOUNDARIES if native else {"canonical-state-rotation"})
-            or transition["expected_receipt_ref_schema"] != {
+    if (record['controller_oid'] != context['controller_oid']
+            or transition['continuity_epoch'] != expected_epoch
+            or transition['boundary'] not in ({"ordinary-progress"} if progress else {C02_BOUNDARY} if correction else BOUNDARIES if native else {"canonical-state-rotation"})
+            or transition['expected_receipt_ref_schema'] != {
                 "ref": receipt_ref(context, expected_epoch), "schema": RECEIPT_SCHEMA}
             or any(not isinstance(transition[key], str) or not OID.fullmatch(transition[key])
                    for key in ("head", "tree", "invalidation_oid"))):
         raise RotationError("epoch descriptor transition binding changed")
-    prepared = record["prepared"]
-    predecessor = prepared["predecessor"]
-    source_epoch = predecessor["continuity_epoch"]
+    prepared = record['prepared']
+    predecessor = prepared['predecessor']
+    source_epoch = predecessor['continuity_epoch']
     source_generation = predecessor.get("projection_generation_id", source_epoch)
     failed_epoch, failed_generation = next_epoch(source_epoch), next_epoch(source_generation)
-    if (native and transition["transition_kind"] == "native-resume") or (correction and transition['transition_kind'] == 'c02-correction'):
+    if progress or native or correction:
+        kind = "ordinary-progress" if progress else "native-resume" if native else "c02-correction"
+        if transition['transition_kind'] != kind:
+            raise RotationError("epoch operation differs from transition")
         expected = (failed_epoch, failed_generation, "preimage", None, None, None, None)
-        if (prepared.get("schema") != ('implementaudit.c02-correction-prepared.v1' if correction else "implementaudit.native-resume-prepared.v1")
-                or predecessor["receipt_schema"] != RECEIPT_SCHEMA
-                or record["expected_pointer_oid"] is None or record["expected_marker_oid"] is None
-                or record["expected_pointer_oid"] != predecessor["pointer_oid"]
-                or record["expected_marker_oid"] != predecessor["migration_marker_oid"]):
+        if (prepared.get("schema") != "implementaudit." + kind + "-prepared.v1"
+                or predecessor['receipt_schema'] != RECEIPT_SCHEMA
+                or record['expected_pointer_oid'] is None or record['expected_marker_oid'] is None
+                or record['expected_pointer_oid'] != predecessor['pointer_oid']
+                or record['expected_marker_oid'] != predecessor['migration_marker_oid']):
             raise RotationError("native resume lacks its exact migrated source and permanent marker")
-    elif not native and not correction and transition["transition_kind"] == "rotation":
+    elif transition['transition_kind'] == "rotation":
         expected = (failed_epoch, failed_generation, "draft", None, None, None, None)
-    elif not native and not correction and transition["transition_kind"] == "recovery":
+    elif transition['transition_kind'] == "recovery":
         expected = (next_epoch(failed_epoch), next_epoch(failed_generation), "preimage",
-                    failed_epoch, failed_generation, record["failed_epoch_oid"], record["failed_pointer_oid"])
-        if not isinstance(record["failed_epoch_oid"], str) or not OID.fullmatch(record["failed_epoch_oid"]):
+                    failed_epoch, failed_generation, record['failed_epoch_oid'], record['failed_pointer_oid'])
+        if not isinstance(record['failed_epoch_oid'], str) or not OID.fullmatch(record['failed_epoch_oid']):
             raise RotationError("recovery lacks the retained failed allocation")
         failed, failed_oid = read_epoch(context, failed_epoch, require_rotation=True)
-        if (failed_oid != record["failed_epoch_oid"] or failed["transition"]["transition_kind"] != "rotation"
-                or failed["prepared"] != prepared):
+        if (failed_oid != record['failed_epoch_oid'] or failed['transition']['transition_kind'] != "rotation"
+                or failed['prepared'] != prepared):
             raise RotationError("recovery replaced the exact failed allocation or archived preimage")
     else:
         raise RotationError("epoch transition kind is unsupported")
-    actual = (transition["continuity_epoch"], transition["projection_generation_id"],
-              transition["payload_source"], transition["failed_transition_epoch"],
-              transition["failed_transition_generation"], record["failed_epoch_oid"], record["failed_pointer_oid"])
-    source_receipt = predecessor["receipt_ref"] + "@" + predecessor["receipt_oid"]
-    failed_receipt = transition["failed_transition_receipt_ref_oid"]
+    actual = (transition['continuity_epoch'], transition['projection_generation_id'],
+              transition['payload_source'], transition['failed_transition_epoch'],
+              transition['failed_transition_generation'], record['failed_epoch_oid'], record['failed_pointer_oid'])
+    source_receipt = predecessor['receipt_ref'] + "@" + predecessor['receipt_oid']
+    failed_receipt = transition['failed_transition_receipt_ref_oid']
     if failed_receipt is not None:
         failed_ref, failed_receipt_oid = split_receipt_token(context, failed_receipt)
-        if transition["transition_kind"] != "recovery" or failed_ref != receipt_ref(context, failed_epoch):
+        if transition['transition_kind'] != "recovery" or failed_ref != receipt_ref(context, failed_epoch):
             raise RotationError("failed receipt does not bind the one failed allocation")
-        failed_pointer = validate_pointer(context, decode_json(read_blob(context["repo"], record["failed_pointer_oid"])))
-        receipt_matches_pointer(context, read_receipt(context, failed_receipt), failed_pointer, record["failed_pointer_oid"])
-        if (failed_pointer["continuity_epoch"] != failed_epoch
-                or failed_pointer["projection_generation_id"] != failed_generation
-                or failed_pointer["invalidation_oid"] != failed["transition"]["invalidation_oid"]
-                or failed_pointer["predecessor_receipt_ref_oid"] != source_receipt):
+        failed_pointer = _read_pointer(context, record['failed_pointer_oid'])
+        receipt_matches_pointer(context, read_receipt(context, failed_receipt), failed_pointer, record['failed_pointer_oid'])
+        if (failed_pointer['continuity_epoch'] != failed_epoch
+                or failed_pointer['projection_generation_id'] != failed_generation
+                or failed_pointer['invalidation_oid'] != failed['transition']['invalidation_oid']
+                or failed_pointer['predecessor_receipt_ref_oid'] != source_receipt):
             raise RotationError("failed receipt predecessor or generation was substituted")
-    if (actual != expected or prepared["generation_id"] != failed_generation
-            or transition["predecessor_receipt_ref_oid"] != (failed_receipt or source_receipt)):
+    if (actual != expected or prepared['generation_id'] != failed_generation
+            or transition['predecessor_receipt_ref_oid'] != (failed_receipt or source_receipt)):
         raise RotationError("epoch did not follow the exact source and failure algebra")
-    invalidation = invalidation_record(context, transition["invalidation_oid"])
-    if native or correction:
-        old_pointer = validate_pointer(context, decode_json(read_blob(context["repo"], record["expected_pointer_oid"])))
-        receipt_matches_pointer(context, read_receipt(context, source_receipt), old_pointer, record["expected_pointer_oid"])
-        if (invalidation is None or invalidation["boundary"] != transition["boundary"]
-                or transition["invalidation_oid"] == old_pointer["invalidation_oid"]
-                or old_pointer["continuity_epoch"] != source_epoch
-                or old_pointer["projection_generation_id"] != source_generation
-                or old_pointer["invalidation_oid"] != predecessor["invalidation_oid"]):
+    invalidation = invalidation_record(context, transition['invalidation_oid'])
+    if native or correction or progress:
+        old_pointer = _read_pointer(context, record['expected_pointer_oid'])
+        receipt_matches_pointer(context, read_receipt(context, source_receipt), old_pointer, record['expected_pointer_oid'])
+        if (invalidation is None or invalidation['boundary'] != transition['boundary']
+                or transition['invalidation_oid'] == old_pointer['invalidation_oid']
+                or old_pointer['continuity_epoch'] != source_epoch
+                or old_pointer['projection_generation_id'] != source_generation
+                or old_pointer['invalidation_oid'] != predecessor['invalidation_oid']):
             raise RotationError("native resume does not bind its distinct retained native occurrence and prior pointer")
+        if progress:
+            _validate_progress_review(context, record)
         if correction:
             _c02_validate_admission_record_v1(context, record)
             event = 'c02-correction/' + record['c02_admission']['correction_record_oid'] + '/' + expected_epoch
             if invalidation != {'boundary': C02_BOUNDARY, 'event': event, 'oid': transition['invalidation_oid']}:
                 raise RotationError('C02 epoch does not bind its distinct fresh correction invalidation')
     else:
-        event = "canonical-state-rotation/" + expected_epoch + "/" + hashlib.sha256(canonical(epoch_material(record))).hexdigest()
-        if invalidation != {"boundary": "canonical-state-rotation", "event": event, "oid": transition["invalidation_oid"]}:
+        event = "canonical-state-rotation/" + expected_epoch + "/" + _sha256(canonical(epoch_material(record)))
+        if invalidation != {"boundary": "canonical-state-rotation", "event": event, "oid": transition['invalidation_oid']}:
             raise RotationError("epoch does not bind the real allocated invalidation")
     for key in ("expected_pointer_oid", "expected_marker_oid", "failed_pointer_oid"):
         if record[key] is not None and (not isinstance(record[key], str) or not OID.fullmatch(record[key])):
@@ -971,15 +1333,18 @@ def validate_epoch(context, record, expected_epoch):
 
 
 def read_epoch(context, epoch, *, require_rotation=False):
-    oid = read_ref(context["repo"], epoch_ref(context, epoch))
+    oid = read_ref(context['repo'], epoch_ref(context, epoch))
     if oid is None:
         raise RotationError("current generation has no retained owner allocation")
     require_anchor(context, oid)
-    record = decode_json(read_blob(context["repo"], oid))
+    record = _json_blob(context['repo'], oid)
     if require_rotation and (type(record) is not dict or type(record.get("transition")) is not dict
-                             or record["transition"].get("transition_kind") != "rotation"):
+                             or record['transition'].get("transition_kind") != "rotation"):
         raise RotationError("the declared failed allocation must be one original rotation")
     validated = validate_epoch(context, record, epoch)
+    if 'progress_review' in record:
+        for retained in _progress_evidence(record['progress_review']):
+            require_anchor(context, retained)
     if record['schema'] == 'implementaudit.c02-correction-epoch.v1':
         require_anchor(context, record['c02_admission']['source_oid'])
         require_anchor(context, record['c02_admission']['grant_oid'])
@@ -990,55 +1355,86 @@ def publication_ref(context, epoch):
     return epoch_ref(context, epoch) + "-publication"
 
 
+def _typed_publication_ref(context, epoch):
+    epoch_number(epoch)
+    return f"refs/implementaudit/typed-pair-publications/{context['controller']}/{epoch}"
+
+
 def read_publication(context, record, epoch_oid, *, absent=False):
-    transition = record["transition"]
-    ref = publication_ref(context, transition["continuity_epoch"])
-    oid = read_ref(context["repo"], ref)
+    transition = record['transition']
+    ref = publication_ref(context, transition['continuity_epoch'])
+    oid = read_ref(context['repo'], ref)
     if oid is None:
         if absent:
             return None, None
         raise RotationError("generation has no exact retained publication intent")
     require_anchor(context, oid)
-    intent = decode_json(read_blob(context["repo"], oid))
-    expected = {"schema": "implementaudit.rotation-publication.v1", "controller": context["controller"],
-                "claim_id": context["claim_id"], "run_root_identity": context["run_root_identity"],
-                "continuity_epoch": transition["continuity_epoch"], "epoch_oid": epoch_oid,
-                "pointer_ref": context["pointer_ref"], "expected_pointer_oid": record["expected_pointer_oid"]}
+    intent = _json_blob(context['repo'], oid)
+    expected = {"schema": "implementaudit.rotation-publication.v1", "controller": context['controller'],
+                "claim_id": context['claim_id'], "run_root_identity": context['run_root_identity'],
+                "continuity_epoch": transition['continuity_epoch'], "epoch_oid": epoch_oid,
+                "pointer_ref": context['pointer_ref'], "expected_pointer_oid": record['expected_pointer_oid']}
     if type(intent) is not dict or set(intent) != set(expected) | {"pointer_oid"}:
         raise RotationError("publication intent schema is malformed")
     if any(intent[key] != value for key, value in expected.items()):
         raise RotationError("publication intent changed its epoch, owner or expected-old")
-    pointer = validate_pointer(context, decode_json(read_blob(context["repo"], intent["pointer_oid"])))
+    pointer = _read_pointer(context, intent['pointer_oid'])
     for key in ("continuity_epoch", "projection_generation_id", "invalidation_oid", "predecessor_receipt_ref_oid"):
         if pointer[key] != transition[key]:
             raise RotationError("publication intent substituted its allocated successor")
-    require_anchor(context, intent["pointer_oid"])
+    require_anchor(context, intent['pointer_oid'])
     return intent, oid
 
 
 def verify_generation(context, pointer):
     validate_pointer(context, pointer)
-    result = projection_helper().read_canonical_generation(context["repo"], context["run_root"], pointer)
-    generation = context["run_root"] / "state-generations" / pointer["projection_generation_id"]
+    result = projection_helper().read_canonical_generation(context['repo'], context['run_root'], pointer)
+    _check_generation_files(context, pointer, result)
+    return result
+
+
+def _check_generation_files(context, pointer, result):
+    generation = context['run_root'] / "state-generations" / pointer['projection_generation_id']
     safe_chain(generation)
     for role in ("state", "roadmap"):
         path = Path(result[role + "_path"])
         if path != generation / (role.upper() + ".md"):
             raise RotationError("helper returned a component outside immutable generation custody")
         raw = read_regular(path)
-        if raw != result[role + "_bytes"] or hashlib.sha256(raw).hexdigest() != pointer[role + "_sha256"]:
+        if raw != result[role + "_bytes"] or _sha256(raw) != pointer[role + "_sha256"]:
             raise RotationError("canonical component readback mismatch")
     for name, key, manifest in (("protected-state.json", "protected_manifest_sha256", "protected_manifest"),
                                 ("archive-manifest.json", "archive_manifest_sha256", "archive_manifest")):
         raw = read_regular(generation / name)
-        if (not raw.endswith(b"\n") or hashlib.sha256(raw).hexdigest() != pointer[key]
+        if (not raw.endswith(b"\n") or _sha256(raw) != pointer[key]
                 or decode_json(raw[:-1]) != result[manifest]):
             raise RotationError("canonical manifest readback mismatch")
-    return result
+
+
+def _verify_generation_with_retention_v1(context, pointer, prepared):
+    """One fixed-owner generation read and its complete retained ref census."""
+    validate_pointer(context, pointer)
+    helper = projection_helper()
+    reader = getattr(helper, 'read_canonical_generation_with_retention_v1', None)
+    if not callable(reader):
+        raise RotationError('selected projection helper lacks the generation retention companion')
+    evidence = reader(context['repo'], context['run_root'], pointer)
+    if type(evidence) is not dict or set(evidence) != {'generation', 'retention_guards'}:
+        raise RotationError('generation retention companion result is malformed')
+    result = evidence['generation']
+    if (type(result) is not dict or set(result) != {'state_bytes', 'roadmap_bytes', 'protected_manifest',
+            'archive_manifest', 'state_path', 'roadmap_path'}
+            or any(type(result[role + '_bytes']) is not bytes or not isinstance(result[role + '_path'], (str, Path))
+                   for role in ('state', 'roadmap'))
+            or any(type(result[name]) is not dict for name in ('protected_manifest', 'archive_manifest'))):
+        raise RotationError('generation retention companion pair is malformed')
+    _check_generation_files(context, pointer, result)
+    guards = _checked_archive_retention_guards_v1(context, prepared, evidence['retention_guards'])
+    return result, guards
 
 
 def receipt_matches_pointer(context, receipt, pointer, pointer_oid):
-    expected = {"schema": RECEIPT_SCHEMA, "pointer_ref": context["pointer_ref"], "pointer_oid": pointer_oid}
+    expected = {"schema": RECEIPT_SCHEMA, "pointer_ref": context['pointer_ref'], "pointer_oid": pointer_oid}
     expected.update({key: pointer[key] for key in ("controller", "claim_id", "run_root_identity", "continuity_epoch",
                      "invalidation_oid", "state_sha256", "roadmap_sha256", "protected_manifest_sha256",
                      "archive_manifest_sha256", "exact_next_action", "predecessor_receipt_ref_oid")})
@@ -1047,91 +1443,94 @@ def receipt_matches_pointer(context, receipt, pointer, pointer_oid):
 
 
 def verify_marker(context, marker_oid, current_pointer):
-    row = tsv(read_blob(context["repo"], marker_oid), 10, terminal_lf=False)
-    if (row[:4] != [MARKER_SCHEMA, context["controller"], context["claim_id"], context["run_root_identity"]]
-            or row[5:7] != [context["pointer_ref"], POINTER_SCHEMA] or row[9] != "true"
+    row = tsv(read_blob(context['repo'], marker_oid), 10, terminal_lf=False)
+    if (row[:4] != [MARKER_SCHEMA, context['controller'], context['claim_id'], context['run_root_identity']]
+            or row[5:7] != [context['pointer_ref'], POINTER_SCHEMA] or row[9] != "true"
             or row[7] != receipt_ref(context, row[4]) or not OID.fullmatch(row[8])):
         raise RotationError("permanent first-migration marker is malformed")
     receipt = read_receipt(context, row[7] + "@" + row[8])
-    if receipt["schema"] != RECEIPT_SCHEMA:
+    if receipt['schema'] != RECEIPT_SCHEMA:
         raise RotationError("migration marker is not bound to an original v3 receipt")
-    pointer = validate_pointer(context, decode_json(read_blob(context["repo"], receipt["pointer_oid"])))
-    receipt_matches_pointer(context, receipt, pointer, receipt["pointer_oid"])
-    if pointer["continuity_epoch"] != row[4] or epoch_number(row[4]) > epoch_number(current_pointer["continuity_epoch"]):
+    pointer = _read_pointer(context, receipt['pointer_oid'])
+    receipt_matches_pointer(context, receipt, pointer, receipt['pointer_oid'])
+    if pointer['continuity_epoch'] != row[4] or epoch_number(row[4]) > epoch_number(current_pointer['continuity_epoch']):
         raise RotationError("migration marker is ahead of current generation")
-    for oid in (marker_oid, row[8], receipt["pointer_oid"], pointer["invalidation_oid"]):
+    for oid in (marker_oid, row[8], receipt['pointer_oid'], pointer['invalidation_oid']):
         require_anchor(context, oid)
-    genesis, _ = read_epoch(context, pointer["continuity_epoch"])
-    if genesis["expected_marker_oid"] is not None:
+    genesis, _ = read_epoch(context, pointer['continuity_epoch'])
+    if genesis['expected_marker_oid'] is not None:
         raise RotationError("permanent marker does not name a first migration")
     return row
 
 
-def _read_generation_evidence_v1(context, observed):
+def _read_generation_evidence_v1(context, observed, *, _current_read=None):
     """Exact immutable receipt/pointer history; this private read grants no currentness."""
-    if observed["pointer"] is None:
+    if observed['pointer'] is None:
         raise RotationError("STOP_NO_ROOT_FALLBACK: marker without current pointer")
-    if observed["marker"] is None:
+    if observed['marker'] is None:
         raise RotationError("FIRST_MIGRATION_INCOMPLETE: no ordinary currentness before marker")
-    pointer = validate_pointer(context, decode_json(read_blob(context["repo"], observed["pointer"])))
-    record, epoch_oid = read_epoch(context, pointer["continuity_epoch"])
+    pointer = _read_pointer(context, observed['pointer'])
+    record, epoch_oid = read_epoch(context, pointer['continuity_epoch'])
     intent, intent_oid = read_publication(context, record, epoch_oid)
-    if intent["pointer_oid"] != observed["pointer"]:
+    if intent['pointer_oid'] != observed['pointer']:
         raise RotationError("current pointer is not the exact retained publication intent")
-    transition = record["transition"]
-    for key in ("controller", "claim_id", "run_root_identity", "projection_generation_id", "continuity_epoch",
-                "invalidation_oid", "predecessor_receipt_ref_oid", "expected_receipt_ref_schema"):
-        if pointer[key] != transition[key]:
-            raise RotationError("pointer is not the allocated owner transition")
-    if (git(context["repo"], "rev-parse", "HEAD").decode().strip() != transition["head"]
-            or git(context["repo"], "rev-parse", "HEAD^{tree}").decode().strip() != transition["tree"]):
+    transition = record['transition']
+    if not _matches_transition(pointer, transition):
+        raise RotationError('pointer is not the allocated owner transition')
+    if (_git_text(context['repo'], "rev-parse", "HEAD") != transition['head']
+            or _git_text(context['repo'], "rev-parse", "HEAD^{tree}") != transition['tree']):
         raise RotationError("candidate HEAD or tree changed after continuity admission")
-    pred = read_receipt(context, pointer["predecessor_receipt_ref_oid"])
-    expected_predecessor_epoch = (transition["failed_transition_epoch"] if transition["failed_transition_receipt_ref_oid"]
-                                  else record["prepared"]["predecessor"]["continuity_epoch"])
-    if pred["continuity_epoch"] != expected_predecessor_epoch:
+    pred = read_receipt(context, pointer['predecessor_receipt_ref_oid'])
+    expected_predecessor_epoch = (transition['failed_transition_epoch'] if transition['failed_transition_receipt_ref_oid']
+                                  else record['prepared']['predecessor']['continuity_epoch'])
+    if pred['continuity_epoch'] != expected_predecessor_epoch:
         raise RotationError("source receipt is not the archived predecessor")
-    prepared = record["prepared"]
-    if (pointer["archive_manifest_sha256"] != prepared["archive_manifest_sha256"]
-            or pointer["exact_next_action"] != prepared["exact_next_action"]
-            or read_ref(context["repo"], prepared["archive_ref"]) != prepared["archive_manifest_oid"]):
+    prepared = record['prepared']
+    if _archive_mismatch(context, pointer, prepared):
         raise RotationError("pointer is not bound to its original retained archive")
-    history_guards = archive_retention_guards(context, prepared)
-    pair = verify_generation(context, pointer)
-    ref = pointer["expected_receipt_ref_schema"]["ref"]
-    oid = read_ref(context["repo"], ref)
+    pair, history_guards = _verify_generation_with_retention_v1(context, pointer, prepared)
+    ref = pointer['expected_receipt_ref_schema']['ref']
+    oid = read_ref(context['repo'], ref)
     if oid is None:
         raise RotationError("current generation has no terminal v3 receipt")
-    receipt_matches_pointer(context, read_receipt(context, ref + "@" + oid), pointer, observed["pointer"])
-    marker = verify_marker(context, observed["marker"], pointer)
-    if record["expected_marker_oid"] is not None and record["expected_marker_oid"] != observed["marker"]:
+    receipt_matches_pointer(context, read_receipt(context, ref + "@" + oid), pointer, observed['pointer'])
+    marker = verify_marker(context, observed['marker'], pointer)
+    if record['expected_marker_oid'] is not None and record['expected_marker_oid'] != observed['marker']:
         raise RotationError("permanent migration marker was replaced")
-    if record["expected_marker_oid"] is None and marker[4] != pointer["continuity_epoch"]:
+    if record['expected_marker_oid'] is None and marker[4] != pointer['continuity_epoch']:
         raise RotationError("first terminal JOIN marker must name this terminal receipt")
-    for retained in (observed["pointer"], observed["marker"], observed["invalidation"], pointer["invalidation_oid"],
-                     oid, epoch_oid, prepared["predecessor"]["receipt_oid"]):
-        require_anchor(context, retained)
+    anchors = {anchor_ref(context, value): value for value in (
+        observed['pointer'], observed['marker'], observed['invalidation'], pointer['invalidation_oid'],
+        oid, epoch_oid, prepared['predecessor']['receipt_oid'])}
+    if not refs_match(context['repo'], anchors):
+        raise RotationError("historical object lacks its exact retained anchor")
+    for retained in anchors.values():
+        read_blob(context['repo'], retained)
     verify_custody(context)
-    if (authorities(context) != observed or read_ref(context["repo"], ref) != oid
-            or read_refs(context['repo'], history_guards) != history_guards):
+    if (authorities(context) != observed or read_ref(context['repo'], ref) != oid
+            or not refs_match(context['repo'], history_guards)):
         raise RotationError("currentness authorities changed during readback")
-    return dict(pair, pointer=pointer, pointer_oid=observed["pointer"], marker_oid=observed["marker"],
-                receipt_token=ref + "@" + oid, epoch_oid=epoch_oid)
+    result = dict(pair, pointer=pointer, pointer_oid=observed['pointer'], marker_oid=observed['marker'],
+                  receipt_token=ref + "@" + oid, epoch_oid=epoch_oid)
+    if _current_read is not None:
+        # Output from this completed owner JOIN, never supplied evidence. The
+        # private witness is admitted by require_current_generation_join_v1.
+        _current_read._capture_join_v1(_CURRENT_GENERATION_ISSUER_V1, context, result,
+            observed, record, epoch_oid, intent_oid, history_guards, marker)
+    return result
 
 
 @_scoped_git
-def require_current_generation_join_v1(context):
-    observed = managed(context)
-    if observed["pointer"] is not None:
-        pointer = validate_pointer(context, decode_json(read_blob(context["repo"], observed["pointer"])))
-        if pointer["invalidation_oid"] != observed["invalidation"]:
-            raise RotationError("current generation is stale after a newer boundary")
-    return _read_generation_evidence_v1(context, observed)
-
-
-def _mkdir_safe(path):
-    with DirectoryPin(path, create=True):
-        pass
+def require_current_generation_join_v1(context, *, _current_read=None):
+    with _current_join_reference_scope_v1(context['repo']):
+        if _current_read is not None:
+            _check_current_generation_mint_v1(_current_read, context)
+        observed = managed(context)
+        if observed['pointer'] is not None:
+            pointer = _read_pointer(context, observed['pointer'])
+            if pointer['invalidation_oid'] != observed['invalidation']:
+                raise RotationError("current generation is stale after a newer boundary")
+        return _read_generation_evidence_v1(context, observed, _current_read=_current_read)
 
 
 @contextlib.contextmanager
@@ -1200,16 +1599,22 @@ def native_lock(path, *, blocking):
             os.close(fd)
 
 
+_RECEIVING_LEASE = contextvars.ContextVar('current_receiving_lease', default=None)
+
+
+@contextlib.contextmanager
 def rotation_lease(context):
-    common = Path(git(context["repo"], "rev-parse", "--path-format=absolute", "--git-common-dir").decode().strip())
+    common = Path(_git_text(context['repo'], "rev-parse", "--path-format=absolute", "--git-common-dir"))
     safe_chain(common)
     # This shared Git-common lease serializes rotations across linked worktrees.
     # Native boundaries take only namespace.gate and therefore can preempt it.
-    return native_lock(common / "implementaudit-r0039-rotation.gate", blocking=False)
+    with native_lock(common / "implementaudit-r0039-rotation.gate", blocking=False), contextlib.ExitStack() as stack:
+        stack.callback(_RECEIVING_LEASE.reset, _RECEIVING_LEASE.set((context, {}, stack)))
+        yield
 
 
 def namespace_gate(context):
-    return native_lock(context["repo"] / ".IMPLEMENTAUDIT/.r36-locks/namespace.gate", blocking=True)
+    return native_lock(context['repo'] / ".IMPLEMENTAUDIT/.r36-locks/namespace.gate", blocking=True)
 
 
 class RetainedInputs:
@@ -1284,20 +1689,22 @@ class _NativePublicationInputs:
 
 
 def write_blob(context, raw):
+    _check_forwarded_owner_operation_v1()
     if not isinstance(raw, bytes) or len(raw) > MAX_BYTES:
         raise RotationError("authority blob is outside bounded bytes")
-    oid = git(context["repo"], "hash-object", "-w", "--stdin", input_bytes=raw).decode().strip()
-    if read_blob(context["repo"], oid) != raw:
+    oid = _git_text(context['repo'], "hash-object", "-w", "--stdin", input_bytes=raw)
+    if read_blob(context['repo'], oid) != raw:
         raise RotationError("written authority blob failed exact readback")
+    _check_forwarded_owner_operation_v1()
     return oid
 
 
 def retention_updates(context, oids):
     updates = {}
     for oid in sorted(set(item for item in oids if item is not None and item != "none")):
-        read_blob(context["repo"], oid)
+        read_blob(context['repo'], oid)
         ref = anchor_ref(context, oid)
-        old = read_ref(context["repo"], ref)
+        old = read_ref(context['repo'], ref)
         if old not in (None, oid):
             raise RotationError("retained object anchor was substituted")
         if old is None:
@@ -1305,14 +1712,16 @@ def retention_updates(context, oids):
     return updates
 
 
-def update_refs(context, updates, guards, *, observation=None):
+def update_refs(context, updates, guards, *, observation=None, claim_recheck=None, claim_started=None):
     """One expected-old Git transaction; classify effect by exact readback.
 
     The short gate cooperates with original main writers. The Git verify commands
     also fence concurrent ref writers that do not take that gate. No environment
     variable is treated as evidence of ownership or an already-held lock.
     """
-    repo = context["repo"]
+    _check_forwarded_owner_operation_v1()
+    repo = context['repo']
+    guards = dict(guards, **_dependency_refs(context))
     if set(updates) & set(guards):
         raise RotationError("transaction contains overlapping guard and mutation refs")
     for ref, (new, old) in updates.items():
@@ -1330,7 +1739,7 @@ def update_refs(context, updates, guards, *, observation=None):
             observation.verify()
         expected = dict(guards)
         expected.update({ref: old for ref, (_, old) in updates.items()})
-        if read_refs(repo, expected) != expected:
+        if not refs_match(repo, expected):
             raise CASFailure("expected-old authority or namespace guard changed")
         chunks = [b"start\0"]
         for ref, oid in sorted(guards.items()):
@@ -1341,15 +1750,30 @@ def update_refs(context, updates, guards, *, observation=None):
         failure = None
         checkpoint = (observation.before_effect()
                       if isinstance(observation, _NativePublicationInputs) else None)
+        cas_attempted = False
         try:
-            result = git_process(repo, "update-ref", "--stdin", "-z", input_bytes=b"".join(chunks))
-            if result.returncode:
-                failure = CASFailure("Git refused the expected-old transaction")
-        except RotationError as exc:
-            failure = exc
+            if claim_recheck is not None:
+                claim_recheck()
+            _check_forwarded_owner_operation_v1()
+            if '_receiving' in context and _receiving_guard(context).items() - guards.items():
+                raise CASFailure('receiving decision changed')
+            if claim_started is not None:
+                claim_started()
+            try:
+                cas_attempted = True
+                result = git_process(repo, "update-ref", "--stdin", "-z", input_bytes=b"".join(chunks))
+                if result.returncode:
+                    failure = CASFailure("Git refused the expected-old transaction")
+            except RotationError as exc:
+                failure = exc
         finally:
             if checkpoint is not None:
                 observation.after_effect(checkpoint)
+            if claim_recheck is not None and cas_attempted:
+                try:
+                    claim_recheck()
+                except Exception as exc:
+                    raise NativeClaimUncertain('claim CAS attempted with uncertain cutoff, reconcile before retry') from exc
         # A process exit code alone never establishes whether publication landed.
         after = read_refs(repo, expected)
         landed = all(after[ref] == new for ref, (new, _) in updates.items())
@@ -1358,6 +1782,7 @@ def update_refs(context, updates, guards, *, observation=None):
             raise CASFailure("publication did not have one exact verified effect") from failure
         if observation is not None:
             observation.verify()
+        _check_forwarded_owner_operation_v1()
 
 
 # Transient synchronization owned by the EXISTING producer. Not an issuer,
@@ -1517,9 +1942,311 @@ _NATIVE_PREDECESSOR_BINDING_V1 = None
 def _verify_claim_load_identity_v1():
     path = Path(__file__).absolute()
     raw = read_regular(path, max_bytes=512 * 1024)
-    if (str(path), len(raw), hashlib.sha256(raw).hexdigest()) != _CLAIM_LOAD_IDENTITY_V1:
+    if (str(path), len(raw), _sha256(raw)) != _CLAIM_LOAD_IDENTITY_V1:
         raise RotationError('executing claim source differs from its bound load identity')
     return raw
+
+
+_CURRENT_GENERATION_ISSUER_V1 = object()
+_CURRENT_GENERATION_READ_V1 = contextvars.ContextVar('claim_current_generation_read_v1', default=None)
+
+
+_CURRENT_JOIN_REF_SCOPE_V1 = contextvars.ContextVar('current_join_ref_scope_v1', default=None)
+
+
+def _verify_current_join_ref_scope_v1(repo, selected):
+    if (type(selected) is not tuple or len(selected) != 4
+            or _CURRENT_JOIN_REF_SCOPE_V1.get() is not selected
+            or selected[0] != Path(repo).absolute()
+            or selected[1] is None
+            or selected[1] is not _CUSTODY._GIT_SCOPE.get()
+            or selected[1].repo != selected[0]
+            or selected[2] != threading.get_ident()
+            or type(selected[3]) is not PinnedFile
+            or selected[3].path != Path(__file__).absolute().with_name('canonical_custody.py')):
+        raise CustodyError('current JOIN ref census escaped its actual owner custody')
+    # The existing loader admits these exact bytes before executing or reusing
+    # the digest-named module. Keep that same source held throughout this JOIN.
+    if _sha256(selected[3].read()) != _CUSTODY.__name__[len('_canonical_custody_'):]:
+        raise CustodyError('current JOIN ref census custody source differs from its admitted module')
+
+
+@contextlib.contextmanager
+def _current_join_reference_scope_v1(repo):
+    if os.name != 'posix':
+        yield
+        return
+    scope = _CUSTODY._GIT_SCOPE.get()
+    if scope is None or scope.repo != Path(repo).absolute():
+        raise CustodyError('current JOIN ref census requires its existing owner Git scope')
+    with PinnedFile(Path(__file__).absolute().with_name('canonical_custody.py'), max_bytes=65536) as held:
+        selected = (Path(repo).absolute(), scope, threading.get_ident(), held)
+        token = _CURRENT_JOIN_REF_SCOPE_V1.set(selected)
+        try:
+            _verify_current_join_ref_scope_v1(repo, selected)
+            yield
+        finally:
+            try:
+                _verify_current_join_ref_scope_v1(repo, selected)
+            finally:
+                _CURRENT_JOIN_REF_SCOPE_V1.reset(token)
+
+
+def _current_join_ref_census_v1(repo, refs):
+    selected = _CURRENT_JOIN_REF_SCOPE_V1.get()
+    _verify_current_join_ref_scope_v1(repo, selected)
+    reader = _PosixCurrentGenerationRefScopeV1(selected[1])
+    try:
+        return reader.refs(refs)
+    finally:
+        try:
+            reader.close()
+        finally:
+            _verify_current_join_ref_scope_v1(repo, selected)
+
+
+class _PosixCurrentGenerationRefScopeV1(_CUSTODY.GitReadScope):
+    """Adapt the existing bounded ref reader to retained POSIX routing inputs.
+
+    Only one current-read fence owns this adapter. The existing substrate owns
+    ref grammar, bounded Git readback and before/after population checks; its
+    object reader and public current-ref APIs are unchanged.
+    """
+    def __init__(self, owner_scope):
+        if (os.name != 'posix' or owner_scope is None
+                or _CUSTODY._GIT_SCOPE.get() is not owner_scope):
+            raise CustodyError('current ref observation lacks its active owner Git custody')
+        super().__init__(owner_scope.repo, owner_scope.executable, owner_scope.environment)
+        self._owner_scope, self._owner_thread = owner_scope, threading.get_ident()
+
+    def _native_ref_custody(self):
+        if (_CUSTODY._GIT_SCOPE.get() is not self._owner_scope
+                or threading.get_ident() != self._owner_thread):
+            raise CustodyError('current ref observation escaped its owner Git custody')
+        result, rows = self._begin_routes(CustodyError, 'current')
+        if result is None:
+            return
+        common, git_dir = Path(rows[0]), Path(rows[1])
+        for path in dict.fromkeys((self.repo, common, git_dir)):
+            self.native_handles.append(DirectoryPin(path))
+        # The same routing inputs as the existing native reader stay held.
+        # Only genuine absence is optional; aliases and special files refuse.
+        for path in (self.repo / '.git', git_dir / 'commondir', common / 'config'):
+            required = path == self.repo / '.git' or path == git_dir / 'commondir' and git_dir != common
+            try:
+                held = DirectoryPin(path)
+            except FileNotFoundError:
+                if required:
+                    raise CustodyError('Git routing input disappeared before custody')
+                continue
+            except NotADirectoryError:
+                try:
+                    held = PinnedFile(path, max_bytes=64 * 1024 * 1024)
+                except FileNotFoundError:
+                    if required:
+                        raise CustodyError('Git routing input changed during custody')
+                    continue
+            self.native_handles.append(held)
+        self._finish_routes(result, common, CustodyError, 'current', 'current ref')
+
+    def _loose_refs(self, refs):
+        # Share only pinned ancestry within this half of a bounded census.
+        result = {}
+        with contextlib.ExitStack() as stack:
+            parents = {}, stack
+            for ref in refs:
+                try:
+                    with PinnedFile(self.common / ref, max_bytes=4096, _parents=parents) as held:
+                        result[ref] = held.read()
+                except FileNotFoundError:
+                    result[ref] = None
+        return result
+
+    @staticmethod
+    def optional_file(path, maximum):
+        try:
+            return read_regular(path, max_bytes=maximum)
+        except FileNotFoundError:
+            return None
+
+
+class _CurrentGenerationReadV1:
+    """One actual original14 JOIN, borrowed only inside its owning custody.
+
+    The source owner mints this view by performing the existing currentness
+    read. It is not a serializable credential, a callback or a later-read cache.
+    Opening and closing users acquire independent views and complete JOINs.
+    """
+    __slots__ = ('_context', '_scope', '_thread', '_namespace', '_retained', '_joined',
+                 '_guards', '_tree', '_current', '_closed', '_generation', '_seal')
+
+    def __init__(self, issuer, context, retained, generation):
+        if issuer is not _CURRENT_GENERATION_ISSUER_V1 or type(retained) is not RetainedInputs:
+            raise RotationError('current generation observation requires its actual source owner')
+        self._context = dict(context)
+        self._scope, self._thread = _CUSTODY._GIT_SCOPE.get(), threading.get_ident()
+        # The existing fixed BSO loader executes exact bytes in an unregistered
+        # ModuleType. Bind that actual executing globals/class instance rather
+        # than adding a new sys.modules registration or inter-call cache.
+        self._namespace = globals()
+        if (self._scope is None or self._scope.repo != context['repo'].absolute()
+                or type(self) is not _CurrentGenerationReadV1):
+            raise RotationError('current generation observation lacks existing owner Git custody')
+        self._retained, self._generation = retained, generation
+        self._joined = self._guards = self._tree = self._current = None
+        self._seal = None
+        self._closed = False
+
+    def _identity_v1(self):
+        value = dict(self._joined)
+        for role in ('state', 'roadmap'):
+            raw = value[role + '_bytes']
+            value[role + '_bytes'] = [len(raw), _sha256(raw)]
+            value[role + '_path'] = str(value[role + '_path'])
+        return hashlib.sha256(canonical([value, self._guards, self._tree,
+                                        self._current.decode('utf-8', 'strict')])).digest()
+
+    def _physical_v1(self):
+        if (self._closed or _CURRENT_GENERATION_READ_V1.get() is not self
+                or self._thread != threading.get_ident() or _CUSTODY._GIT_SCOPE.get() is not self._scope
+                or self._namespace is not globals() or type(self) is not _CurrentGenerationReadV1
+                or type(self._retained) is not RetainedInputs):
+            raise RotationError('current generation observation escaped its owner invocation')
+        if self._joined is not None and self._identity_v1() != self._seal:
+            raise RotationError('provisional current generation observation was mutated')
+        held = {item.path: digest.hex() for item, digest in self._retained.items}
+        required = set(retained_generation_paths(self._context, self._generation))
+        if (not required.issubset(held)
+                or held.get(Path(__file__).absolute()) != _CLAIM_LOAD_IDENTITY_V1[2]
+                or held.get(Path(__file__).absolute().with_name('canonical_custody.py'))
+                    != _CUSTODY.__name__[len('_canonical_custody_'):]):
+            raise RotationError('current generation observation has no retained exact source and pair')
+        self._retained.verify()
+
+    def _capture_join_v1(self, issuer, context, joined, observed, record, epoch_oid,
+                         intent_oid, history_guards, marker):
+        if issuer is not _CURRENT_GENERATION_ISSUER_V1:
+            raise RotationError('foreign current generation observation issuer')
+        _check_current_generation_mint_v1(self, context)
+        pointer, transition, prepared = joined['pointer'], record['transition'], record['prepared']
+        if self._generation != context['run_root'] / 'state-generations' / pointer['projection_generation_id']:
+            raise RotationError('current generation changed before retained owner observation')
+        receipt = read_receipt(context, joined['receipt_token'])
+        receipt_matches_pointer(context, receipt, pointer, joined['pointer_oid'])
+        invalidation = invalidation_record(context, pointer['invalidation_oid'])
+        if receipt['schema'] != RECEIPT_SCHEMA or invalidation is None:
+            raise RotationError('current generation observation requires an original14 current boundary')
+        guards = dict(history_guards)
+        guards.update(owner_guards(context, observed))
+        guards.update({'HEAD':transition['head'], epoch_ref(context, pointer['continuity_epoch']):epoch_oid,
+            publication_ref(context, pointer['continuity_epoch']):intent_oid,
+            prepared['archive_ref']:prepared['archive_manifest_oid'],
+            prepared['predecessor']['receipt_ref']:prepared['predecessor']['receipt_oid'],
+            marker[7]:marker[8]})
+        ref, oid = split_receipt_token(context, joined['receipt_token'])
+        guards[ref] = oid
+        pred_ref, pred_oid = split_receipt_token(context, pointer['predecessor_receipt_ref_oid'])
+        guards[pred_ref] = pred_oid
+        for retained_oid in (observed['pointer'], observed['marker'], observed['invalidation'],
+                             pointer['invalidation_oid'], oid, epoch_oid, intent_oid,
+                             prepared['predecessor']['receipt_oid'], marker[8]):
+            guards[anchor_ref(context, retained_oid)] = retained_oid
+        current = {'controller_id':context['controller'], 'repository_identity':str(context['repo']),
+            'explicit_run_root':str(context['run_root']), 'claim_id':context['claim_id'],
+            'continuity_receipt':joined['receipt_token'], 'continuity_generation':pointer['continuity_epoch'],
+            'controller_record_oid':context['controller_oid'], 'boundary_kind':invalidation['boundary'],
+            'boundary_event_id':invalidation['event'], 'next_action':pointer['exact_next_action']}
+        # Keep the one existing JOIN result, not a second archive or byte buffer.
+        # Bytes are immutable; consumers receive defensive copies of its mappings.
+        self._joined, self._guards, self._tree = joined, guards, transition['tree']
+        self._current = canonical(current)
+        self._seal = self._identity_v1()
+        self.verify_v1()
+
+    def verify_v1(self):
+        self._physical_v1()
+        if self._joined is None or self._guards is None or self._current is None:
+            raise RotationError('current generation observation has no completed owner JOIN')
+        if os.name == 'posix':
+            # This fresh adapter exists only for this one sealed ref census.
+            # Close all routing handles even on refusal; no values or Git
+            # processes survive into another fence or current-generation read.
+            selected = _PosixCurrentGenerationRefScopeV1(self._scope)
+            try:
+                observed = selected.refs([name for name in self._guards if name != 'HEAD'])
+            finally:
+                selected.close()
+            if 'HEAD' in self._guards:
+                observed['HEAD'] = _git_text(self._context['repo'], 'rev-parse', 'HEAD')
+        else:
+            observed = read_refs(self._context['repo'], self._guards)
+        if (observed != self._guards
+                or _git_text(self._context['repo'], 'rev-parse', 'HEAD^{tree}') != self._tree):
+            raise RotationError('current generation observation authority, history or candidate changed')
+        verify_custody(self._context)
+
+    def joined_generation_v1(self):
+        self._physical_v1()
+        if self._joined is None:
+            raise RotationError('current generation observation has no completed owner JOIN')
+        return copy.deepcopy(self._joined)
+
+    def current_controller_bytes_v1(self):
+        self._physical_v1()
+        if self._current is None:
+            raise RotationError('current generation observation has no current controller projection')
+        return self._current
+
+    def _close_v1(self, issuer):
+        if issuer is not _CURRENT_GENERATION_ISSUER_V1:
+            raise RotationError('foreign current generation observation close')
+        self._closed = True
+        self._retained = self._joined = self._guards = self._current = self._seal = None
+
+
+def _check_current_generation_mint_v1(read, context):
+    if type(read) is not _CurrentGenerationReadV1 or read._context != context or read._joined is not None:
+        raise RotationError('current generation observation cannot accept supplied or reused JOIN evidence')
+    read._physical_v1()
+
+
+def _checked_current_generation_read_v1(read, context):
+    if type(read) is not _CurrentGenerationReadV1 or read._context != context:
+        raise RotationError('current generation observation is foreign to its fixed owner')
+    read.verify_v1()
+    return read
+
+
+@contextlib.contextmanager
+def current_generation_observation_v1(context):
+    """Acquire one original14 current read from the existing admitted owner.
+
+    No caller may supply a JOIN, ref census or current-controller projection.
+    File handles precede the actual full JOIN and remain held through its use.
+    Each invocation has fresh currentness, physical, ref and candidate fences.
+    """
+    _verify_claim_load_identity_v1()
+    if (type(context) is not dict or _CUSTODY._GIT_SCOPE.get() is None
+            or discover(context.get('controller', '')) != context):
+        raise RotationError('current generation observation requires exact current owner custody')
+    observed = managed(context)
+    if observed['pointer'] is None:
+        raise RotationError('current generation observation has no original14 pointer')
+    pointer = _read_pointer(context, observed['pointer'])
+    generation = context['run_root'] / 'state-generations' / pointer['projection_generation_id']
+    paths = retained_generation_paths(context, generation)
+    with RetainedInputs(paths) as retained:
+        view = _CurrentGenerationReadV1(_CURRENT_GENERATION_ISSUER_V1, context, retained, generation)
+        token = _CURRENT_GENERATION_READ_V1.set(view)
+        try:
+            # The completed JOIN captures and verifies this view immediately
+            # before returning; no caller runs between that fence and yield.
+            require_current_generation_join_v1(context, _current_read=view)
+            yield view
+            view.verify_v1()
+        finally:
+            view._close_v1(_CURRENT_GENERATION_ISSUER_V1)
+            _CURRENT_GENERATION_READ_V1.reset(token)
 
 
 class _NativePredecessorReadV1:
@@ -1569,8 +2296,8 @@ class _NativePredecessorReadV1:
         self._physical()
         predecessor, context = self.predecessor(), self._context
         guards = dict(predecessor_guards(context, predecessor), HEAD=predecessor['head'])
-        if (read_refs(context['repo'], guards) != guards
-                or git(context['repo'], 'rev-parse', 'HEAD^{tree}').decode().strip() != predecessor['tree']):
+        if (not refs_match(context['repo'], guards)
+                or _git_text(context['repo'], 'rev-parse', 'HEAD^{tree}') != predecessor['tree']):
             raise RotationError('native predecessor live authority or candidate changed')
 
     def take(self, controller):
@@ -1592,7 +2319,7 @@ def _native_predecessor_scope_v1(read, retained):
     read._physical()
     path = Path(__file__).absolute()
     raw = _verify_claim_load_identity_v1()
-    name = '_native_existing_claim_receiver_' + hashlib.sha256(os.fsencode(path) + b'\0' + raw).hexdigest()
+    name = '_native_existing_claim_receiver_' + _sha256(os.fsencode(path) + b'\0' + raw)
     module = sys.modules.get(__name__)
     if module is None or module.__dict__ is not globals() or Path(module.__file__).absolute() != path:
         raise RotationError('existing claim module identity is unavailable')
@@ -1617,11 +2344,27 @@ def _native_predecessor_scope_v1(read, retained):
 # repo/issuer/episode literal. Only the governed private pin expression may vary
 # from this source-owner template. Actual episode/grant data comes AFTER OPEN.
 _NATIVE_SOURCE_OWNER_TEMPLATE_SHA256 = '8d6e51fcd82ab3d236c5b6707129228a73483fcb7700825c42b0fb797cef9ebf'
+_NATIVE_WINDOW_TEMPLATE_SHA256 = 'b94a5a1e443beb2492aaa061aa1be50f3e541634312b7a8ebdfe8ede1e6aac23'
 _NATIVE_OR_SOURCE_OWNER_TEMPLATE_SHA256 = '3d10e2cdedb66427b7dc20ac159aa493ac288f584499000515ef54adb2c3a6cd'
 _NATIVE_SOURCE_OWNER_TEMPLATE_SHA256S = {_NATIVE_SOURCE_OWNER_TEMPLATE_SHA256, '5e10f2e36842c7f5dcfe5a131da43c502e9f36b0d1d727ca9bdb4412bde4c523'}
 _NATIVE_PRIVATE_PROFILE_V1 = None
+_NATIVE_PRIVATE_OWNER_V1 = None
 _NATIVE_INPUT_RESOLVED_V1 = None
 _NATIVE_INPUT_BINARY_PIN_V1 = None
+
+
+def _owned_source_template_pin_v1(raw, declaration_error, ast):
+    """Read the single source-owned selector and bind its normalized template."""
+    pin, normalized = _selector_template(raw, 'OWNED_STDIO_SELECTION_PIN', declaration_error, ast)
+    return pin, _sha256(normalized)
+
+
+def _source_provider_pin_invalid_v1(pin):
+    """The common physical provider shape; callers retain selection authority."""
+    return (type(pin) is not dict or set(pin) != {'path', 'bytes', 'sha256'}
+            or type(pin['path']) is not str or not Path(pin['path']).is_absolute()
+            or type(pin['bytes']) is not int or not 0 < pin['bytes'] <= 256 * 1024
+            or type(pin['sha256']) is not str or not SHA256.fullmatch(pin['sha256']))
 
 
 def _h0_mechanical_source_template_v1(raw):
@@ -1632,29 +2375,17 @@ def _h0_mechanical_source_template_v1(raw):
     owner. Existing stdio templates still use their separate original path.
     """
     import ast
-    declarations = [node for node in ast.parse(raw).body
-                    if isinstance(node, ast.Assign) and len(node.targets) == 1
-                    and isinstance(node.targets[0], ast.Name)
-                    and node.targets[0].id == 'MECHANICAL_SELECTION_PIN']
-    if not declarations:
-        return False
-    if len(declarations) != 1:
-        raise RotationError('mechanical source selector is not one declared literal')
-    value = declarations[0].value
     try:
-        pin = ast.literal_eval(value)
+        selected = _selector_template(raw, 'MECHANICAL_SELECTION_PIN',
+                                      'mechanical source selector is not one declared literal', ast, optional=True)
     except (ValueError, TypeError):
         raise RotationError('mechanical source selector is not a literal') from None
-    rows = raw.splitlines(keepends=True)
-    start = sum(map(len, rows[:value.lineno - 1])) + value.col_offset
-    end = sum(map(len, rows[:value.end_lineno - 1])) + value.end_col_offset
-    normalized = raw[:start] + b'None' + raw[end:]
-    if hashlib.sha256(normalized).hexdigest() != '5bb21eed89945a8da97857f980b1f85a06dc07df47b25475b9173f23e82ce8f8':
+    if selected is None:
+        return False
+    pin, normalized = selected
+    if _sha256(normalized) != '5bb21eed89945a8da97857f980b1f85a06dc07df47b25475b9173f23e82ce8f8':
         raise RotationError('mechanical source differs from the reviewed template')
-    if pin is not None and (type(pin) is not dict or set(pin) != {'path', 'bytes', 'sha256'}
-            or type(pin['path']) is not str or not Path(pin['path']).is_absolute()
-            or type(pin['bytes']) is not int or not 0 < pin['bytes'] <= 256 * 1024
-            or type(pin['sha256']) is not str or not SHA256.fullmatch(pin['sha256'])):
+    if pin is not None and _source_provider_pin_invalid_v1(pin):
         raise RotationError('mechanical source selector is malformed')
     return True
 
@@ -1667,7 +2398,7 @@ def _private_native_input_selection_v1(context):
     literal OWNED_STDIO_SELECTION_PIN and require the exact reviewed template.
     Retain physical producer/provider files through the live canonical CAS.
     """
-    global _NATIVE_PRIVATE_PROFILE_V1
+    global _NATIVE_PRIVATE_PROFILE_V1, _NATIVE_PRIVATE_OWNER_V1
     if _NATIVE_PRIVATE_PROFILE_V1 is not None:
         repo, selected, held = _NATIVE_PRIVATE_PROFILE_V1
         if context['repo'] != repo:
@@ -1687,51 +2418,85 @@ def _private_native_input_selection_v1(context):
         producer = PinnedFile(path, max_bytes=512 * 1024)
         held.append(producer)
         raw = producer.read()
-        declarations = [node for node in ast.parse(raw).body if isinstance(node, ast.Assign)
-                        and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name)
-                        and node.targets[0].id == 'OWNED_STDIO_SELECTION_PIN']
-        if len(declarations) != 1:
-            raise RotationError('private native selector is not one declared literal')
-        value = declarations[0].value
-        pin = ast.literal_eval(value)
-        rows = raw.splitlines(keepends=True)
-        start = sum(map(len, rows[:value.lineno - 1])) + value.col_offset
-        end = sum(map(len, rows[:value.end_lineno - 1])) + value.end_col_offset
-        normalized = raw[:start] + b'None' + raw[end:]
-        normalized_digest = hashlib.sha256(normalized).hexdigest()
-        if normalized_digest != _NATIVE_OR_SOURCE_OWNER_TEMPLATE_SHA256 and _h0_mechanical_source_template_v1(raw):
+        pin, normalized_digest = _owned_source_template_pin_v1(
+            raw, 'private native selector is not one declared literal', ast)
+        if normalized_digest not in {_NATIVE_WINDOW_TEMPLATE_SHA256, _NATIVE_OR_SOURCE_OWNER_TEMPLATE_SHA256} and _h0_mechanical_source_template_v1(raw):
             return None  # Mechanical H0 never becomes an authentic rotation-input owner.
         if normalized_digest not in (
-                _NATIVE_SOURCE_OWNER_TEMPLATE_SHA256S | {_NATIVE_OR_SOURCE_OWNER_TEMPLATE_SHA256}):
+                _NATIVE_SOURCE_OWNER_TEMPLATE_SHA256S | {_NATIVE_OR_SOURCE_OWNER_TEMPLATE_SHA256, _NATIVE_WINDOW_TEMPLATE_SHA256}):
             raise RotationError('private native owner differs from the reviewed source template')
         if pin is None:
             return None
-        if (type(pin) is not dict or set(pin) != {'path', 'bytes', 'sha256'}
-                or type(pin['path']) is not str or not Path(pin['path']).is_absolute()
-                or type(pin['bytes']) is not int or not 0 < pin['bytes'] <= 256 * 1024
-                or type(pin['sha256']) is not str or not SHA256.fullmatch(pin['sha256'])):
+        if (_source_provider_pin_invalid_v1(pin)):
             raise RotationError('private native provider pin is malformed')
         provider = PinnedFile(Path(pin['path']), max_bytes=256 * 1024)
         held.append(provider)
         payload = provider.read()
-        if len(payload) != pin['bytes'] or hashlib.sha256(payload).hexdigest() != pin['sha256']:
+        if len(payload) != pin['bytes'] or _sha256(payload) != pin['sha256']:
             raise RotationError('private native provider differs from its governed pin')
-        name = '_native_private_owner_' + hashlib.sha256(os.fsencode(path) + b'\0' + raw).hexdigest()
+        name = '_native_private_owner_' + _sha256(os.fsencode(path) + b'\0' + raw)
         module = types.ModuleType(name)
         module.__file__ = str(path)
         exec(compile(raw, str(path), 'exec', dont_inherit=True), module.__dict__)
         selected = module.rotation_input_owner_selection_v1()
         if selected is None:
             return None
-        if (selected.get('producer_sha256') != hashlib.sha256(raw).hexdigest()
+        if (selected.get('producer_sha256') != _sha256(raw)
                 or selected.get('provider_selection_sha256') != pin['sha256']):
             raise RotationError('private owner returned a different physical source or provider')
+        if selected['source_owner'] == 'codex-owned-stdio-window-v2':
+            if normalized_digest != _NATIVE_WINDOW_TEMPLATE_SHA256:
+                raise RotationError('native window requires reviewed window-specific provider')
+            data = decode_json(payload)
+            release = PinnedFile(Path(pin['path']).with_name('selected-stable-release.json'), max_bytes=16384)
+            held.append(release)
+            _verify_selected_release_v2(data, release.read())
+            if selected['owner_decision_locator'].startswith('sha256:'):
+                decision = PinnedFile(Path(pin['path']).with_name('window-issuer-decision.json'), max_bytes=16384)
+                held.append(decision)
+                _window_entitlement_v2(selected, data['window_activation'], decision.read())
         _NATIVE_PRIVATE_PROFILE_V1 = (context['repo'], selected, tuple(held))
+        _NATIVE_PRIVATE_OWNER_V1 = module
         held = []
         return selected
     finally:
         for item in reversed(held):
             item.close()
+
+
+def _maintenance_ref(context):
+    return 'refs/implementaudit/dg18-maintenance-denials/' + context['controller']
+
+
+def _dg18_maintenance_effect_v1(context, method, *args, **operands):
+    denial = read_ref(context['repo'], _maintenance_ref(context))
+    if denial:
+        historical = projection_helper()._hot_projection_module
+        try:
+            discharged = historical.read_retained_dg18_discharge_v1(
+                types.SimpleNamespace(**globals()), context, denial)
+        except (AttributeError, KeyError, TypeError, ValueError) as error:
+            raise RotationError('DG18_MAINTENANCE_DISCHARGE_REFUSED: ' + str(error)) from error
+        if discharged is not None:
+            return discharged
+    selected = _private_native_input_selection_v1(context)
+    effect = getattr(_NATIVE_PRIVATE_OWNER_V1, 'dg18_maintenance_effect_v1', None) if selected else None
+    if effect is None:
+        if read_ref(context['repo'], _maintenance_ref(context)):
+            raise RotationError('DG18_MAINTENANCE_OWNER_ABSENT_OR_HISTORICAL')
+        return None
+    _native_selection_v1(context)
+    try:
+        return effect(types.SimpleNamespace(**globals()), context, method, *args, **operands)
+    finally:
+        _private_native_input_selection_v1(context)
+
+
+def _dg18_unheld_effect_v1(context):
+    if read_ref(context['repo'], _maintenance_ref(context)):
+        result = _dg18_maintenance_effect_v1(context, 'read_selected_dg18_rotation_hold_v1')
+        if not result or result.get('status') != 'DG18_MAINTENANCE_DISCHARGED':
+            raise RotationError('DG18_MAINTENANCE_FRESH_EFFECT_REFUSED')
 
 
 def native_input_revision_refs_v1(context):
@@ -1793,7 +2558,7 @@ def _native_selection_v1(context):
     if (type(selected) is not dict or set(selected) != required
             or any(type(value) is not str or not value for value in selected.values())
             or Path(selected['repo']).resolve(strict=True) != context['repo'].resolve(strict=True)
-            or any(selected[key] != context[key] for key in ('controller', 'claim_id', 'run_root_identity'))
+            or any(selected[key] != context[key] for key in _CLAIM_IDENTITY_FIELDS)
             or any(not SHA256.fullmatch(selected[key]) for key in
                    ('source_contract_sha256', 'provider_selection_sha256', 'producer_sha256'))):
         raise RotationError('native input fixed owner selection does not match the actual claim')
@@ -1868,7 +2633,7 @@ def _native_preparation_validate_v1(context, record, selected, *, requested=Fals
             or record['phase'] != ('REQUESTED' if requested else 'REGISTERED')
             or record['selection'] != selected
             or type(record['reservation_id']) is not str or not re.fullmatch('[0-9a-f]{32}', record['reservation_id'])
-            or record['consumer_sha256'] != hashlib.sha256(_verify_claim_load_identity_v1()).hexdigest()
+            or record['consumer_sha256'] != _sha256(_verify_claim_load_identity_v1())
             or record['prior_grant_oid'] is not None and (type(record['prior_grant_oid']) is not str
                 or not OID.fullmatch(record['prior_grant_oid']))
             or record['previous_response_id'] is not None and (type(record['previous_response_id']) is not str
@@ -1876,6 +2641,9 @@ def _native_preparation_validate_v1(context, record, selected, *, requested=Fals
         raise RotationError('native preparation source, profile, code or record differs')
     _native_preparation_process_v1(record['producer_process'])
     _native_preparation_process_v1(record['host_process'])
+    if selected.get('source_owner') == 'codex-owned-stdio-window-v2':
+        _held_window_activation_v2(context, selected, processes=(
+            record['producer_process'], record['host_process']))
     for key in ('created_wall_ms', 'created_monotonic_ns', 'deadline_wall_ms', 'deadline_monotonic_ns'):
         if type(record[key]) is not int or record[key] < 0:
             raise RotationError('native preparation scheduling clock is malformed')
@@ -1898,7 +2666,7 @@ def _native_preparation_validate_v1(context, record, selected, *, requested=Fals
                 or type(record['subject']) is not dict
                 or set(record['subject']) != {'controller', 'claim_id', 'run_root_identity',
                                                'receipt_token', 'state_sha256', 'roadmap_sha256'}
-                or any(record['subject'][key] != context[key] for key in ('controller', 'claim_id', 'run_root_identity'))
+                or any(record['subject'][key] != context[key] for key in _CLAIM_IDENTITY_FIELDS)
                 or any(type(value) is not str or not 0 < len(value) <= 1024 for value in record['subject'].values())
                 or any(type(record[key]) is not int or not 0 <= record[key] <= 2**63 - 1
                        for key in ('source_bytes', 'source_tokens'))
@@ -1945,6 +2713,8 @@ class NativeInputPreparationV1:
         self._bound_source = None
         self._producer = None
         self._owned_observation = False
+        self._window_attempted = False
+        self._window_issued = None
         self._lock = _native_preparation_threading.RLock()
 
     def _check(self):
@@ -1981,9 +2751,9 @@ class NativeInputPreparationV1:
             old = previous[refs['source']]
             response = None
             if old is not None:
-                value = decode_json(read_blob(self.context['repo'], old))
+                value = _json_blob(self.context['repo'], old)
                 resolved = value.get('phase') == 'CLOSED' and value.get('resolution', {}).get('status') == 'EXACT_CANONICAL_JOIN_VERIFIED'
-                if (value.get('schema') not in {'implementaudit.native-rotation-source.v3', 'implementaudit.native-rotation-source.v4'}
+                if (value.get('schema') not in {'implementaudit.native-rotation-source.v3', 'implementaudit.native-rotation-source.v4', 'implementaudit.native-rotation-source.v5'}
                         or value.get('phase') not in {'REVOKED', 'CLOSED'}
                         or 'transaction_id' in value and not resolved):
                     raise RotationError('prior native source or preparation requires owner reconciliation')
@@ -1991,7 +2761,7 @@ class NativeInputPreparationV1:
             wall, mono = _native_preparation_clock_v1()
             record = {'schema': _NATIVE_PREPARATION_SCHEMA_V1, 'phase': 'REGISTERED',
                 'reservation_id': self.reservation_id, 'selection': dict(self.selected),
-                'consumer_sha256': hashlib.sha256(_verify_claim_load_identity_v1()).hexdigest(),
+                'consumer_sha256': _sha256(_verify_claim_load_identity_v1()),
                 'producer_process': self.producer, 'host_process': self.host,
                 'cancellation': self.cancellation.descriptor,
                 'created_wall_ms': wall, 'created_monotonic_ns': mono,
@@ -2055,6 +2825,9 @@ class NativeInputPreparationV1:
         self._check()
         if self.request is None or self.accepted_at is None or self._bound:
             raise RotationError('native preparation has no unused actual request')
+        if self.selected['source_owner'] == 'codex-owned-stdio-window-v2' and (
+                self._window_issued is None or self._window_issued != canonical(grant)):
+            raise RotationError('window grant did not originate from this accepted request')
         _native_preparation_process_v1(self.request['executor'])
         self._bound = True  # A refused observation cannot retry this rendezvous.
         binding, exact, window = native_state._binding, native_state._snapshot, native_state._reported_window
@@ -2081,7 +2854,8 @@ class NativeInputPreparationV1:
         metadata.update(request_oid=self.request_oid, observation_after_wall_ms=self.accepted_at[0],
                         observation_after_monotonic_ns=self.accepted_at[1],
                         previous_response_id=self.registration['previous_response_id'])
-        value = dict(snapshot, schema='implementaudit.native-rotation-source.v4', preparation=metadata)
+        version = 'v5' if 'terminal_receipt' in snapshot else 'v4'
+        value = dict(snapshot, schema='implementaudit.native-rotation-source.' + version, preparation=metadata)
         self._bound_source = canonical(value)
         return value
 
@@ -2126,7 +2900,11 @@ def native_preparation_for_owned_stdio_v1(runtime, producer, context, source_pat
         **{key: dependencies.get(name) for key, name in
            (('loop', 'owned_stdio_loop.py'), ('claim', 'claim-run-rotation.py'),
             ('helper', 'bounded_source_owner.py'), ('source_owner', 'compaction-source-owner-codex-app.py'))}}
-    template = (_NATIVE_OR_SOURCE_OWNER_TEMPLATE_SHA256 if owned_observation is True
+    window = selected.get('source_owner') == 'codex-owned-stdio-window-v2'
+    if window and owned_observation is not True:
+        raise RotationError('window preparation requires owned observation')
+    template = (_NATIVE_WINDOW_TEMPLATE_SHA256 if window else
+                _NATIVE_OR_SOURCE_OWNER_TEMPLATE_SHA256 if owned_observation is True
                 else _NATIVE_SOURCE_OWNER_TEMPLATE_SHA256)
     # The selected executing owner and the unselected producer copy are distinct
     # existing roles. Bind both to their held provider pins, never a caller path.
@@ -2136,7 +2914,7 @@ def native_preparation_for_owned_stdio_v1(runtime, producer, context, source_pat
             or producer.loop._live_producer is not producer
             or producer.producer_identity != native_process_identity_v1(os.getpid())
             or pins['source_owner']['sha256'] != template
-            or hashlib.sha256(_NATIVE_PRIVATE_PROFILE_V1[2][0].read()).hexdigest() != selected['producer_sha256']):
+            or _sha256(_NATIVE_PRIVATE_PROFILE_V1[2][0].read()) != selected['producer_sha256']):
         raise RotationError('native preparation producer differs from its selected dependency closure')
     producer.check()  # Existing loaded-code/process/source custody; no send.
     result = NativeInputPreparationV1(context, producer.process)
@@ -2175,6 +2953,14 @@ def native_preparation_prior_v1(context, heads):
 
 
 def _native_preparation_source_v1(context, source, grant):
+    if (type(source) is not dict or type(grant) is not dict or type(source.get('preparation')) is not dict
+            or type(source.get('exact_usage')) is not dict or type(source.get('reported_window')) is not dict
+            or type(source['exact_usage'].get('response_id')) is not str
+            or type(source.get('observed_monotonic_ns')) is not int
+            or type(source['reported_window'].get('received_monotonic_ns')) is not int
+            or any(type(source[k].get('received_at_unix_ms')) is not int for k in ('exact_usage','reported_window'))
+            or not {'consumer_sha256','not_before_unix_ms','expires_at_unix_ms'} <= set(grant)):
+        raise RotationError('malformed native preparation observation')
     value = source['preparation']
     if (type(value) is not dict or set(value) != _NATIVE_PREPARATION_SOURCE_KEYS_V1
             or any(type(value[key]) is not str or not OID.fullmatch(value[key]) for key in ('registration_oid', 'request_oid'))
@@ -2231,7 +3017,10 @@ class _NativePreparationConsumerV1:
         # Existing retained-image pinning is source-independent for this exact
         # already-live host. Later process/path/custody checks remain unchanged.
         native = projection_helper().native_inputs_module_v1()
-        _hold_native_input_image_v1(Path(record['host_process']['image']), native.NATIVE_BINARY_SHA256)
+        activation = (_held_window_activation_v2(self.context, self.selected)
+                      if self.selected['source_owner'] == 'codex-owned-stdio-window-v2' else None)
+        _hold_native_input_image_v1(Path(record['host_process']['image']),
+            activation['host']['binary_sha256'] if activation else native.NATIVE_BINARY_SHA256)
         self.verify()
         wall, mono = _native_preparation_clock_v1()
         request = dict(record, phase='REQUESTED', registration_oid=self.registration_oid,
@@ -2259,11 +3048,11 @@ class _NativePreparationConsumerV1:
                     raise RotationError('native preparation grant changed before READY')
                 time.sleep(.01)
                 continue
-            source = decode_json(read_blob(self.context['repo'], current[refs['source']]))
-            if (type(source) is not dict or source.get('schema') != 'implementaudit.native-rotation-source.v4'
+            source = _json_blob(self.context['repo'], current[refs['source']])
+            if (type(source) is not dict or source.get('schema') not in {'implementaudit.native-rotation-source.v4', 'implementaudit.native-rotation-source.v5'}
                     or source.get('phase') != 'READY' or current[refs['grant']] is None):
                 raise RotationError('native preparation request was replaced without prepared READY')
-            grant = decode_json(read_blob(self.context['repo'], current[refs['grant']]))
+            grant = _json_blob(self.context['repo'], current[refs['grant']])
             self.ready_heads = current
             self.verify_ready(source, grant, current)
             self.verify()  # Local canonical recheck; JSON supplied no read authority.
@@ -2273,7 +3062,7 @@ class _NativePreparationConsumerV1:
     def verify_ready(self, source, grant, heads):
         self.cancel.check()
         value = source.get('preparation')
-        if (source.get('schema') != 'implementaudit.native-rotation-source.v4' or source.get('phase') != 'READY'
+        if (source.get('schema') not in {'implementaudit.native-rotation-source.v4', 'implementaudit.native-rotation-source.v5'} or source.get('phase') != 'READY'
                 or source.get('reservation_id') != self.registration['reservation_id']
                 or source.get('producer_process') != self.registration['producer_process']
                 or source.get('host_process') != self.registration['host_process']
@@ -2283,7 +3072,7 @@ class _NativePreparationConsumerV1:
                 or value.get('executor') != self.request['executor']
                 or value.get('previous_response_id') != self.registration['previous_response_id']
                 or any(value.get(key) != self.request[key] for key in ('consumer_sha256','prepared_wall_ms','prepared_monotonic_ns'))
-                or source.get('binding', {}).get('subject') != self.subject
+                or type(source.get('binding')) is not dict or source['binding'].get('subject') != self.subject
                 or (source['binding'].get('source_bytes'), source['binding'].get('source_tokens')) != self.counts
                 or self.ready_heads != heads):
             raise RotationError('native preparation READY is foreign, replaced or replayed')
@@ -2321,7 +3110,7 @@ def _native_preparation_scope_v1(context, read, retained, subject, source_bytes,
     heads = _native_preparation_heads_v1(context, refs.values())
     if heads[refs['source']] is None:
         raise RotationError('native input source or inert preparation is absent')
-    record = decode_json(read_blob(context['repo'], heads[refs['source']]))
+    record = _json_blob(context['repo'], heads[refs['source']])
     if record.get('schema') == 'implementaudit.native-rotation-source.v3' and record.get('phase') == 'READY':
         yield None  # Legacy immediate READY retains ALL existing freshness gates.
         return
@@ -2339,7 +3128,7 @@ def _native_preparation_scope_v1(context, read, retained, subject, source_bytes,
 
 
 def _native_preparation_require_consumer_v1(context, source, grant, heads, *, claimed=False):
-    if source.get('schema') != 'implementaudit.native-rotation-source.v4':
+    if source.get('schema') not in {'implementaudit.native-rotation-source.v4', 'implementaudit.native-rotation-source.v5'}:
         return
     current = _NATIVE_PREPARATION_CONSUMER_V1
     if (type(current) is not _NativePreparationConsumerV1 or current.closed or current.context != context
@@ -2360,38 +3149,288 @@ def _native_preparation_require_consumer_v1(context, source, grant, heads, *, cl
 
 
 
+def _window_entitlement_v2(selected, activation, raw):
+    """Only the operator-selected profile can pin an issuance decision."""
+    digest = _sha256(raw)
+    if selected['owner_decision_locator'] != 'sha256:' + digest:
+        raise RotationError('window issuer decision is not selected')
+    expected = dict(schema='implementaudit.window-issuer-entitlement.v2',
+        effect='ISSUE_FOR_CURRENT_ACCEPTED_PREPARATION_ONLY', issuer=selected['issuer'],
+        activation_sha256=_canonical_digest(activation),
+        source_contract_sha256=selected['source_contract_sha256'],
+        template_sha256=_NATIVE_WINDOW_TEMPLATE_SHA256,
+        consumer_sha256=_sha256(_verify_claim_load_identity_v1()),
+        **{k:selected[k] for k in ('repo','controller','claim_id','run_root_identity')})
+    if raw != canonical(expected):
+        raise RotationError('window issuer decision differs from held scope')
+    return expected
+
+
+def _require_window_entitlement_v2(selected, activation):
+    if _NATIVE_PRIVATE_PROFILE_V1 is None or len(_NATIVE_PRIVATE_PROFILE_V1[2]) != 4:
+        raise RotationError('window source lacks held issuer decision')
+    return _window_entitlement_v2(selected, activation, _NATIVE_PRIVATE_PROFILE_V1[2][3].read())
+
+
+def _issue_prepared_window_v2(preparation, episode_digest):
+    """One-shot issuance by the selected physical owner. No caller grant or timing input."""
+    context = preparation.context
+    if (_native_preparation_producer_v1(context) is not preparation or not preparation._owned_observation
+            or preparation.request is None or preparation.accepted_at is None or preparation._bound
+            or preparation._window_attempted or type(episode_digest) is not str
+            or not SHA256.fullmatch(episode_digest)):
+        raise RotationError('no unused selected window request')
+    preparation._window_attempted = True
+    selected = _native_selection_v1(context)
+    activation = _held_window_activation_v2(context, selected)
+    held = _NATIVE_PRIVATE_PROFILE_V1[2]
+    if len(held) != 4 or selected['source_owner'] != 'codex-owned-stdio-window-v2':
+        raise RotationError('window issuance requires independent operator entitlement')
+    decision = _window_entitlement_v2(selected, activation, held[3].read())
+    request = preparation.request
+    def current():
+        refs = native_input_revision_refs_v1(context)
+        preparation.check_publish(_native_preparation_heads_v1(context, refs.values()))
+        _native_preparation_validate_v1(context, request, selected, requested=True)
+    current()
+    _measure_window_request_v2(context, request, held[1].path.with_name('cl100k_base.tiktoken'))
+    current()
+    wall, mono = _native_preparation_clock_v1()
+    end = min(request['deadline_wall_ms'], wall + (request['deadline_monotonic_ns'] - mono) // 1000000,
+              wall + 30000)
+    if (not preparation.accepted_at[0] <= wall < end or mono < preparation.accepted_at[1]
+            or request['consumer_sha256'] != decision['consumer_sha256']):
+        raise RotationError('window issuance outside accepted preparation')
+    grant = dict(schema='implementaudit.native-rotation-owner-grant.v2', status='ACTIVE',
+        episode_binding_sha256=episode_digest, request_oid=preparation.request_oid,
+        consumer_sha256=decision['consumer_sha256'], activation_sha256=decision['activation_sha256'],
+        subject=request['subject'], not_before_unix_ms=wall, expires_at_unix_ms=end,
+        **{k:activation[k] for k in ('thread_id','host','budget_policy','tokenizer')},
+        **{k:selected[k] for k in ('issuer','source_owner','source_contract_sha256',
+            'provider_selection_sha256','producer_sha256','owner_decision_locator')})
+    nomination = dict(grant_sha256=_canonical_digest(grant),
+        **{k:grant[k] for k in ('activation_sha256','thread_id','host','budget_policy','tokenizer',
+                              'issuer','producer_sha256','subject')},
+        **{k:activation[k] for k in ('channel','semantic_contract_sha256')},
+        **{k:request[k] for k in ('source_bytes','source_tokens')})
+    preparation._window_issued = canonical(grant)
+    return decode_json(canonical(nomination))
+
+
+def _measure_window_request_v2(context, request, encoding_path):
+    """Independently measure the prepared pair. The sender cannot nominate counts."""
+    helper = projection_helper()
+    before = resolve_predecessor(context)
+    if request['subject'] != helper._native_subject(before):
+        raise RotationError('window request differs from current predecessor')
+    components = []
+    try:
+        for role in ('STATE', 'ROADMAP'):
+            path = helper._source_path(context['repo'], context['run_root'],
+                                       before[role.lower() + '_path'], role)
+            raw, _ = helper.read_regular(path, context['run_root'], role, require_owner_write=False)
+            if helper.sha256(raw) != before[role.lower() + '_sha256']:
+                raise RotationError('window source changed during measurement')
+            components.append(raw)
+        with PinnedFile(encoding_path, max_bytes=1681126) as pinned:
+            tokens = sum(helper.count_rotation_tokens_v1(pinned.read(), tuple(components)))
+            pinned.verify()
+    except helper.RotationError as exc:
+        raise RotationError('window source or tokenizer could not be authenticated') from exc
+    if (request['source_bytes'] != sum(map(len, components)) or request['source_tokens'] != tokens
+            or resolve_predecessor(context) != before):
+        raise RotationError('window measurement or currentness changed')
+    return before
+
+
+def _match_window_activation_v2(native, binding, activation):
+    """Compare only to the held selected provider, never an activation from the event."""
+    native.validate_window_shape_v2(binding)
+    keys = ('issuer','thread_id','host','budget_policy','tokenizer','channel','semantic_contract_sha256')
+    identity = _CLAIM_IDENTITY_FIELDS
+    if (type(activation) is not dict
+            or set(activation) != set(keys + identity) | {'schema','release_evidence_sha256'}
+            or activation['schema'] != 'implementaudit.selected-native-window.v2'
+            or type(activation['release_evidence_sha256']) is not str
+            or not SHA256.fullmatch(activation['release_evidence_sha256'])
+            or binding['activation_sha256'] != _canonical_digest(activation)
+            or any(canonical(activation[k]) != canonical(binding[k]) for k in keys)
+            or any(activation[k] != binding['subject'][k] for k in identity)):
+        raise RotationError('native window differs from held activation')
+
+
+def _verify_selected_release_v2(provider, raw, *, processes=None):
+    """Verify the operator's retained release readback. Does not discover latest or grant authority."""
+    import datetime
+    activation = provider.get('window_activation')
+    if (type(activation) is not dict or type(activation.get('host')) is not dict
+            or type(raw) is not bytes or not 0 < len(raw) <= 16384
+            or _sha256(raw) != activation.get('release_evidence_sha256')):
+        raise RotationError('release readback differs from governed activation')
+    try:
+        record = json.loads(raw.decode('ascii'))
+        if type(record) is not dict or json.dumps(record,indent=2).encode('ascii') != raw.replace(b'\r\n',b'\n'):
+            raise ValueError
+        stamp = datetime.datetime.fromisoformat(record['utc'])
+        if processes is not None:
+            # A new producer must obtain a new operator selection before starting its host.
+            # Compare exact Windows FILETIME ticks. Historical reads have no live pair.
+            producer, child = processes
+            origin = datetime.datetime(1601, 1, 1, tzinfo=datetime.timezone.utc)
+            elapsed = stamp - origin
+            observed = ((elapsed.days * 86400 + elapsed.seconds) * 1000000 + elapsed.microseconds) * 10
+            start, launch = producer['creation_filetime'], child['creation_filetime']
+            if (type(start) is not int or type(launch) is not int
+                    or not 0 < start < observed < launch <= time.time_ns() // 100 + 116444736000000000
+                    or child['image'] != provider['native_executable']['path']
+                    or producer['pid'] == child['pid']):
+                raise ValueError
+        version = record['stable']
+        exe = provider['native_executable']
+        host = activation['host']
+        fields = {'utc','scope','release','stable','windows_path','sha256','observed','controls'}
+        if provider.get('schema') == 'implementaudit.codex-owned-stdio-provider-selection.v3':
+            # The selected CSO admits bounded runtime acquisition. This readback
+            # binds its exact image/record; it asserts no observed support or grant.
+            compatibility = provider.get('native_compatibility')
+            artifact = compatibility.get('artifact') if type(compatibility) is dict else None
+            if (set(record) != fields | {'schema','compatibility_sha256'}
+                    or record['schema'] != 'implementaudit.codex-runtime-release-selection.v1'
+                    or record['scope'] != 'FRESH_CODEX_IMAGE_SELECTION_FOR_RUNTIME_ADMISSION_NO_HOST_OR_ROTATION_GRANT'
+                    or record['controls'] != 'unreceived images and prerelease refused; runtime compatibility checked at use'
+                    or type(artifact) is not dict or set(artifact) != {'release','platform','bytes','sha256'}
+                    or compatibility.get('schema') != 'implementaudit.codex-owned-stdio-compatibility.v2'
+                    or artifact['release'] != version or artifact['platform'] != 'windows-x86_64'
+                    or type(exe) is not dict or type(exe.get('bytes')) is not int
+                    or type(artifact['bytes']) is not int or not 0 < artifact['bytes'] == exe['bytes']
+                    or artifact['sha256'] != exe['sha256']
+                    or record['compatibility_sha256'] != _sha256(json.dumps(compatibility,
+                        sort_keys=True,separators=(',',':'),ensure_ascii=True,allow_nan=False).encode('ascii'))):
+                raise ValueError
+        elif (set(record) != fields
+                or record['scope'] != 'FRESH_CODEX_CLI_SELECTION_ONLY_NO_HOST_OR_ROTATION_GRANT'
+                or record['controls'] != 'older and prerelease refused'):
+            raise ValueError
+        if (stamp.utcoffset() != datetime.timedelta(0) or stamp.timestamp() > time.time()
+                or not re.fullmatch(r'[0-9]+[.][0-9]+[.][0-9]+',version)
+                or record['release'] != 'https://github.com/openai/codex/releases/tag/rust-v'+version
+                or record['observed'] != ['codex-cli '+version]*4
+                or not SHA256.fullmatch(record['sha256']) or host['name'] != 'codex'
+                or version != provider['cli_version'] or version != host['version']
+                or provider['native_version'] != 'codex-cli '+version
+                or record['windows_path'] != exe['path']
+                or record['sha256'] != exe['sha256'] or record['sha256'] != host['binary_sha256']):
+            raise ValueError
+    except (KeyError, TypeError, ValueError, OverflowError, OSError) as exc:
+        raise RotationError('stable selection readback failed') from exc
+
+
+def _held_window_activation_v2(context, selected, *, processes=None):
+    """The private template, provider bytes and selection are held by the claim reader."""
+    if _NATIVE_PRIVATE_PROFILE_V1 is None:
+        raise RotationError('native window provider not held')
+    repo, identity, held = _NATIVE_PRIVATE_PROFILE_V1
+    if repo != context['repo'] or identity != selected:
+        raise RotationError('native window selection changed')
+    raw = held[1].read()
+    if _sha256(raw) != selected['provider_selection_sha256']:
+        raise RotationError('native window provider changed')
+    provider = decode_json(raw)
+    if len(held) not in (3, 4):
+        raise RotationError('native window requires held release evidence')
+    _verify_selected_release_v2(provider, held[2].read(), processes=processes)
+    activation = provider.get('window_activation')
+    if activation is None:
+        return None
+    if (provider.get('schema') not in ('implementaudit.codex-owned-stdio-provider-selection.v2',
+                                     'implementaudit.codex-owned-stdio-provider-selection.v3')
+            or type(activation) is not dict or type(activation.get('host')) is not dict
+            or activation.get('thread_id') != provider['root_thread_id']
+            or activation['host'].get('name') != 'codex'
+            or activation['host'].get('version') != provider['cli_version']
+            or activation['host'].get('binary_sha256') != provider['native_executable']['sha256']
+            or activation.get('semantic_contract_sha256') != selected['source_contract_sha256']
+            or any(activation.get(k) != selected[k] for k in ('issuer','controller','claim_id','run_root_identity'))):
+        raise RotationError('native window provider identity mismatch')
+    return activation
+
+
+_WINDOW_EXTRA_V2 = {'terminal_receipt','health_semantics','authority_ceiling','context_health_bp'}
+_WINDOW_FIELDS_V2 = _WINDOW_EXTRA_V2 | {'binding','observed_monotonic_ns','exact_usage','reported_window','cutoff_revision'}
+
+
+def _restore_window_state_v2(native, payload, grant):
+    """Recompute measurement only. No selection, owner, reservation or grant authority."""
+    import copy
+    fields = {'binding','observed_monotonic_ns','exact_usage','reported_window','cutoff_revision',
+              'terminal_receipt','context_health_bp','authority_ceiling','health_semantics'}
+    if type(payload) is not dict or set(payload) != fields:
+        raise RotationError('unexpected native window payload')
+    data = copy.deepcopy(payload)
+    binding = data.pop('binding')
+    native.validate_window_shape_v2(binding)
+    data['first_mono_ns'] = data.pop('observed_monotonic_ns')
+    observation = dict(binding, **data)
+    native.verify_frozen_codex_window_v2(observation, binding, time.time_ns() // 1000000)
+    state = native.WindowStateV2(binding)
+    state._snapshot = data['exact_usage']
+    state._reported_window = data['reported_window']
+    state._terminal_receipt = data['terminal_receipt']
+    state._received_monotonic_ns = data['first_mono_ns']
+    state._revision = data['cutoff_revision']
+    state._quiescent = True
+    with state._signal_lock:
+        native.recheck_window_v2(state, observation, grant['not_before_unix_ms'], grant['expires_at_unix_ms'])
+    return state
+
+
 def _validate_native_revision_v1(context, source, grant, native, *, claimed=False):
     """Consume an already-admitted owner's revision; hashes do not mint authority."""
     selected = _native_selection_v1(context)
-    prepared_source = type(source) is dict and source.get('schema') == 'implementaudit.native-rotation-source.v4'
+    r2 = type(source) is dict and source.get('schema') == 'implementaudit.native-rotation-source.v5'
+    prepared_source = r2 or type(source) is dict and source.get('schema') == 'implementaudit.native-rotation-source.v4'
+    activation = _held_window_activation_v2(context, selected) if r2 or selected.get('source_owner') == 'codex-owned-stdio-window-v2' else None
+    if r2 != (activation is not None) or r2 != (selected.get('source_owner') == 'codex-owned-stdio-window-v2'):
+        raise RotationError('native window provider downgrade or cross-version source')
     base = {'schema', 'phase', 'binding', 'exact_usage', 'reported_window', 'cutoff_revision',
             'observed_monotonic_ns', 'reservation_id', 'producer_process', 'host_process',
             'source_owner', 'source_contract_sha256', 'provider_selection_sha256', 'episode_binding_sha256',
             'cancellation'}
-    if (type(source) is not dict or set(source) != base | ({'preparation'} if prepared_source else set()) | ({'executor', 'transaction_id', 'ready_oid'} if claimed else set())
-            or source['schema'] != ('implementaudit.native-rotation-source.v4' if prepared_source else 'implementaudit.native-rotation-source.v3')
+    if (type(source) is not dict or set(source) != base | (_WINDOW_EXTRA_V2 if r2 else set()) | ({'preparation'} if prepared_source else set()) | ({'executor', 'transaction_id', 'ready_oid'} if claimed else set())
+            or source['schema'] != ('implementaudit.native-rotation-source.v5' if r2 else 'implementaudit.native-rotation-source.v4' if prepared_source else 'implementaudit.native-rotation-source.v3')
             or source['phase'] != ('CLAIMED' if claimed else 'READY')
             or type(source['reservation_id']) is not str or not re.fullmatch('[0-9a-f]{32}', source['reservation_id'])
             or any(source[key] != selected[key] for key in
                    ('source_owner', 'source_contract_sha256', 'provider_selection_sha256'))):
         raise RotationError('native input source is absent, foreign, revoked, or already consumed')
     binding, exact = source['binding'], source['exact_usage']
-    native._validate_binding(binding)
+    if r2:
+        _match_window_activation_v2(native, binding, activation)
+        _require_window_entitlement_v2(selected, activation)
+    else:
+        native._validate_binding(binding)
     grant_fields = {'schema', 'status', 'issuer', 'source_owner', 'source_contract_sha256',
                     'provider_selection_sha256', 'episode_binding_sha256', 'producer_sha256',
                     'consumer_sha256', 'subject', 'host', 'budget_policy', 'tokenizer',
                     'not_before_unix_ms', 'expires_at_unix_ms', 'owner_decision_locator'}
+    if r2:
+        grant_fields |= {'activation_sha256','thread_id','request_oid'}
+        if (type(grant) is not dict or grant.get('activation_sha256') != binding['activation_sha256']
+                or grant.get('thread_id') != binding['thread_id']
+                or type(source.get('preparation')) is not dict
+                or grant.get('request_oid') != source['preparation'].get('request_oid')):
+            raise RotationError('window issuer grant differs from selected request')
     if (type(grant) is not dict or set(grant) != grant_fields
-            or grant['schema'] != 'implementaudit.native-rotation-owner-grant.v1' or grant['status'] != 'ACTIVE'
+            or grant['schema'] != ('implementaudit.native-rotation-owner-grant.v2' if r2 else 'implementaudit.native-rotation-owner-grant.v1') or grant['status'] != 'ACTIVE'
             or any(grant[key] != selected[key] for key in
                    ('issuer', 'source_owner', 'source_contract_sha256', 'provider_selection_sha256',
                     'producer_sha256', 'owner_decision_locator'))
             or type(grant['episode_binding_sha256']) is not str or not SHA256.fullmatch(grant['episode_binding_sha256'])
             or source['episode_binding_sha256'] != grant['episode_binding_sha256']
-            or grant['consumer_sha256'] != hashlib.sha256(read_regular(Path(__file__).absolute())).hexdigest()
+            or grant['consumer_sha256'] != _sha256(read_regular(Path(__file__).absolute()))
             or any(grant[key] != binding[key] for key in ('issuer', 'producer_sha256', 'subject', 'host', 'budget_policy', 'tokenizer'))
             or binding['semantic_contract_sha256'] != selected['source_contract_sha256']
-            or binding['grant_sha256'] != hashlib.sha256(canonical(grant)).hexdigest()):
+            or binding['grant_sha256'] != _canonical_digest(grant)):
         raise RotationError('actual native source, issuer grant, semantics, or consumer code differ')
     if prepared_source:
         _native_preparation_source_v1(context, source, grant)
@@ -2401,6 +3440,9 @@ def _validate_native_revision_v1(context, source, grant, native, *, claimed=Fals
             or type(source['observed_monotonic_ns']) is not int
             or not 0 <= now_mono - source['observed_monotonic_ns'] <= 30000000000):
         raise RotationError('native source monotonic cutoff or issuer grant is not current')
+    if (type(exact) is not dict or set(exact) != {'thread_id','turn_id','response_id','usage',
+            'received_at_unix_ms','stream_revision'}):
+        raise RotationError('incomplete exact usage record')
     parsed = native.parse_exact_usage_v1({'method': 'rawResponse/completed', 'params': {
         'threadId': exact['thread_id'], 'turnId': exact['turn_id'], 'responseId': exact['response_id'],
         'usage': exact['usage']}}, binding['thread_id'], binding['turn_id'], exact['received_at_unix_ms'], exact['stream_revision'])
@@ -2408,8 +3450,12 @@ def _validate_native_revision_v1(context, source, grant, native, *, claimed=Fals
             or source['cutoff_revision'] <= exact['stream_revision']
             or not 0 <= now_wall - exact['received_at_unix_ms'] <= min(30000, binding['budget_policy']['maximum_age_ms'])):
         raise RotationError('native exact-event cutoff is stale, future or unbound')
-    native.validate_reported_window_v1(source['reported_window'], binding, exact, source['cutoff_revision'])
-    if not source['observed_monotonic_ns'] <= source['reported_window']['received_monotonic_ns'] <= now_mono:
+    if r2:
+        _restore_window_state_v2(native, {k:source[k] for k in _WINDOW_FIELDS_V2}, grant)
+    else:
+        native.validate_reported_window_v1(source['reported_window'], binding, exact, source['cutoff_revision'])
+    if (source['reported_window']['received_at_unix_ms'] > now_wall
+            or not source['observed_monotonic_ns'] <= source['reported_window']['received_monotonic_ns'] <= now_mono):
         raise RotationError('native reported window has a foreign receipt clock')
     for key in ('producer_process', 'host_process'):
         record = source[key]
@@ -2417,8 +3463,16 @@ def _validate_native_revision_v1(context, source, grant, native, *, claimed=Fals
             raise RotationError('native source process died, changed or was reused')
     _hold_native_input_image_v1(Path(source['host_process']['image']), binding['host']['binary_sha256'])
     if claimed and (source['executor'] != native_process_identity_v1(os.getpid())
+                    or type(source['transaction_id']) is not str or type(source['ready_oid']) is not str
                     or not re.fullmatch('[0-9a-f]{32}', source['transaction_id']) or not OID.fullmatch(source['ready_oid'])):
         raise RotationError('native input consumption belongs to a different or interrupted executor')
+
+
+def _revision_plan(snapshot, grant, source_ref, grant_ref, old_source, old_grant, ceiling):
+    source, authority = canonical(snapshot), canonical(grant)
+    return dict(source_bytes=source, grant_bytes=authority, authority_ceiling=ceiling,
+                updates={source_ref: (_typed_blob_oid(source), old_source),
+                         grant_ref: (_typed_blob_oid(authority), old_grant)})
 
 
 def prepare_native_source_update_v1(context, snapshot, grant, *, expected_source_oid, expected_grant_oid):
@@ -2430,16 +3484,13 @@ def prepare_native_source_update_v1(context, snapshot, grant, *, expected_source
     under the existing retained-object anchors. No new storage service is added.
     """
     refs = native_input_revision_refs_v1(context)
-    if (type(snapshot) is not dict or snapshot.get('schema') not in {'implementaudit.native-rotation-source.v3', 'implementaudit.native-rotation-source.v4'}
+    if (type(snapshot) is not dict or snapshot.get('schema') not in {'implementaudit.native-rotation-source.v3', 'implementaudit.native-rotation-source.v4', 'implementaudit.native-rotation-source.v5'}
             or snapshot.get('phase') not in {'READY', 'REVOKED', 'CLOSED'}
-            or type(grant) is not dict or grant.get('schema') != 'implementaudit.native-rotation-owner-grant.v1'
+            or type(grant) is not dict or grant.get('schema') != ('implementaudit.native-rotation-owner-grant.v2' if snapshot.get('schema') == 'implementaudit.native-rotation-source.v5' else 'implementaudit.native-rotation-owner-grant.v1')
             or any(value is not None and not OID.fullmatch(value) for value in (expected_source_oid, expected_grant_oid))):
         raise RotationError('native source revision plan is malformed')
-    raw, grant_raw = canonical(snapshot), canonical(grant)
-    oid = lambda value: hashlib.sha1(b'blob ' + str(len(value)).encode() + b'\0' + value).hexdigest()
-    return {'source_bytes': raw, 'grant_bytes': grant_raw,
-            'updates': {refs['source']: (oid(raw), expected_source_oid), refs['grant']: (oid(grant_raw), expected_grant_oid)},
-            'authority_ceiling': 'INERT_OWNER_UPDATE_PLAN_NO_ADMISSION'}
+    return _revision_plan(snapshot, grant, refs['source'], refs['grant'], expected_source_oid,
+                          expected_grant_oid, 'INERT_OWNER_UPDATE_PLAN_NO_ADMISSION')
 
 
 def reconcile_native_publication_v1(context, reservation_id):
@@ -2452,7 +3503,7 @@ def reconcile_native_publication_v1(context, reservation_id):
     _native_selection_v1(context)
     refs = native_input_revision_refs_v1(context)
     source_oid = read_ref(context['repo'], refs['source'])
-    source = decode_json(read_blob(context['repo'], source_oid))
+    source = _json_blob(context['repo'], source_oid)
     if (source.get('reservation_id') != reservation_id or 'transaction_id' not in source
             or source.get('phase') not in {'CLAIMED', 'REVOKED'}):
         raise RotationError('native reservation has no exact issued consumption to reconcile')
@@ -2502,14 +3553,21 @@ def _resolve_native_input_state_v1(native, controller):
             raise native.NativeInputError('FRESH_NATIVE_FOREIGN_CONTROLLER')
         return source.resolve_v1(native,controller)
     waiter = None
+    effect = None
+    def mark_attempt():
+        nonlocal effect
+        effect = 'attempted'
     try:
         if _NATIVE_INPUT_RESOLVED_V1 is not None:
             state, context, expected, source, grant, waiter = _NATIVE_INPUT_RESOLVED_V1
-            waiter.check()  # Independent signal before any Git/namespace work.
             if context['controller'] != controller:
                 raise RotationError('native input cannot cross its actual selected controller')
-            if read_refs(context['repo'], expected) != expected:
+            effect = 'confirmed'
+            waiter.check()  # Independent signal before any Git/namespace work.
+            effect = 'cached_readback'
+            if not refs_match(context['repo'], expected):
                 raise RotationError('native source or grant head changed')
+            effect = 'confirmed'
             _validate_native_revision_v1(context, source, grant, native, claimed=True)
             _native_preparation_require_consumer_v1(context, source, grant, expected, claimed=True)
             waiter.check()
@@ -2526,8 +3584,8 @@ def _resolve_native_input_state_v1(native, controller):
         heads = read_refs(context['repo'], refs.values())
         if any(value is None for value in heads.values()):
             raise RotationError('native source or grant revision is absent')
-        source = decode_json(read_blob(context['repo'], heads[refs['source']]))
-        grant = decode_json(read_blob(context['repo'], heads[refs['grant']]))
+        source = _json_blob(context['repo'], heads[refs['source']])
+        grant = _json_blob(context['repo'], heads[refs['grant']])
         _validate_native_revision_v1(context, source, grant, native)
         _native_preparation_require_consumer_v1(context, source, grant, heads)
         waiter = NativeCancellationWaitV1(source['cancellation'], source['producer_process'], source['reservation_id'])
@@ -2539,26 +3597,43 @@ def _resolve_native_input_state_v1(native, controller):
         import secrets
         claimed = dict(source, phase='CLAIMED', ready_oid=heads[refs['source']],
                        executor=native_process_identity_v1(os.getpid()), transaction_id=secrets.token_hex(16))
+        def recheck_claim():
+            waiter.check()
+            _validate_native_revision_v1(context, source, grant, native)
+            waiter.check()
+        check_claim = recheck_claim if source['schema'] == 'implementaudit.native-rotation-source.v5' else None
+        if check_claim:
+            check_claim()
+        _dg18_maintenance_effect_v1(context, 'spend_selected_dg18_rotation_once_v1', canonical(claimed),
+            source_ref=refs['source'], expected_source_oid=heads[refs['source']], grant_oid=heads[refs['grant']])
         oid = write_blob(context, canonical(claimed))
         updates = retention_updates(context, [oid, *heads.values()])
         updates[refs['source']] = (oid, heads[refs['source']])
         guards = predecessor_guards(context, predecessor)
         guards[refs['grant']] = heads[refs['grant']]
         waiter.check()
-        update_refs(context, updates, guards)
+        update_refs(context, updates, guards, claim_recheck=check_claim, claim_started=mark_attempt)
+        # update_refs verified the entire transaction. Later cancellation cannot undo consumption.
+        effect = 'confirmed'
         waiter.check()
         expected = {refs['source']: oid, refs['grant']: heads[refs['grant']]}
-        if read_refs(context['repo'], expected) != expected:
+        effect = 'rechecking'
+        if not refs_match(context['repo'], expected):
             raise RotationError('native source consumption has an unknown effect; reconcile before retry')
+        effect = 'confirmed'
         _validate_native_revision_v1(context, claimed, grant, native, claimed=True)
         if borrowed is not None:
             borrowed.verify()  # Fresh full tuple after acquisition; never a cached authority.
-        state = native.NativeInputState(source['binding'])
-        state._snapshot = source['exact_usage']
-        state._reported_window = source['reported_window']
-        state._received_monotonic_ns = source['observed_monotonic_ns']
-        state._revision = source['cutoff_revision']
-        state._quiescent = True
+        if source['schema'] == 'implementaudit.native-rotation-source.v5':
+            state = _restore_window_state_v2(native, {k:source[k] for k in _WINDOW_FIELDS_V2}, grant)
+            state._verified_window_interval = grant['not_before_unix_ms'], grant['expires_at_unix_ms']
+        else:
+            state = native.NativeInputState(source['binding'])
+            state._snapshot = source['exact_usage']
+            state._reported_window = source['reported_window']
+            state._received_monotonic_ns = source['observed_monotonic_ns']
+            state._revision = source['cutoff_revision']
+            state._quiescent = True
         state._native_revision_guards = expected
         state._native_cancellation_wait = waiter
         _NATIVE_INPUT_RESOLVED_V1 = (state, context, expected, claimed, grant, waiter)
@@ -2566,6 +3641,12 @@ def _resolve_native_input_state_v1(native, controller):
     except (RotationError, native.NativeInputError, OSError, KeyError, TypeError, ValueError) as exc:
         if waiter is not None and _NATIVE_INPUT_RESOLVED_V1 is None:
             waiter.close()
+        if effect == 'cached_readback':
+            raise native.NativeInputOutcomeUnknown('NATIVE_CLAIM_CONFIRMED_CURRENT_HEADS_UNKNOWN_RECONCILIATION_REQUIRED') from exc
+        if effect == 'confirmed':
+            raise native.NativeInputError('NATIVE_CLAIM_CONFIRMED_VALIDATION_FAILED_RECONCILIATION_REQUIRED') from exc
+        if effect is not None or isinstance(exc, (NativeClaimUncertain, native.NativeInputOutcomeUnknown)):
+            raise native.NativeInputOutcomeUnknown('NATIVE_CLAIM_OUTCOME_UNKNOWN_RECONCILIATION_REQUIRED') from exc
         raise native.NativeInputError('NATIVE_INPUT_DURABLE_SOURCE_UNAVAILABLE_OR_CONSUMED') from exc
 
 
@@ -2614,7 +3695,7 @@ def _c02_materializer_selection_v1(context):
     if (type(selected) is not dict or set(selected) != keys
             or any(not isinstance(value, str) or not value for value in selected.values())
             or Path(selected['repo']) != context['repo'] or not Path(selected['repo']).is_absolute()
-            or any(selected[key] != context[key] for key in ('controller', 'claim_id', 'run_root_identity'))):
+            or any(selected[key] != context[key] for key in _CLAIM_IDENTITY_FIELDS)):
         raise RotationError('C02 actual scoped owner selection is unavailable or foreign')
     safe_chain(context['repo'])
     return selected
@@ -2682,7 +3763,7 @@ def _c02_withdraw_owned_revision_v1(context, role, owned_oids):
     old = read_ref(context['repo'], ref)
     if old is None or old not in owned_oids:
         return
-    value = decode_json(read_blob(context['repo'], old))
+    value = _json_blob(context['repo'], old)
     if role == 'issuer':
         if value.get('revoked') is True:
             return
@@ -2791,6 +3872,40 @@ class _C02OwnedOperation:
 _FRESH_NATIVE_OPERATION_V1 = _c02_contextvars.ContextVar('claim_fresh_native_operation', default=None)
 
 
+def _selected_provider(held, expected, module, *, c02):
+    import ast
+    producer = held.enter_context(PinnedFile(expected, max_bytes=512 * 1024))
+    raw = producer.read()
+    pin, template = _owned_source_template_pin_v1(
+        raw, 'C02 selected owner has no unique fixed provider declaration' if c02 else
+        'fresh native provider declaration is not unique', ast)
+    if template not in _NATIVE_SOURCE_OWNER_TEMPLATE_SHA256S:
+        raise RotationError('C02 materialized owner differs from the shared reviewed source template' if c02 else
+                            'fresh native source differs from reviewed template')
+    if _source_provider_pin_invalid_v1(pin):
+        raise RotationError('C02 actual provider is not selected' if c02 else 'fresh native fixed provider pin is invalid')
+    provider = held.enter_context(PinnedFile(Path(pin['path']), max_bytes=256 * 1024))
+    payload = provider.read()
+    if len(payload) != pin['bytes'] or _sha256(payload) != pin['sha256']:
+        raise RotationError('C02 provider differs from its governed pin' if c02 else 'fresh native fixed provider changed')
+    if c02:
+        custody = held.enter_context(RetainedInputs([expected, Path(pin['path'])]))
+        name = 'get_selected_c02_materializer_v1'
+    else:
+        custody = producer, provider
+        name = 'get_selected_fresh_rotation_v1'
+    getter = getattr(module, name, None)
+    compiled = compile(raw, str(expected), 'exec', dont_inherit=True)
+    code = next((item for item in compiled.co_consts if isinstance(item, types.CodeType)
+                 and item.co_name == name), None)
+    if (type(getter) is not types.FunctionType or code is None or getter.__closure__ is not None
+            or getter.__globals__ is not module.__dict__
+            or getter.__code__.replace(co_filename=str(expected)) != code):
+        raise RotationError('C02 source getter is not the fixed reviewed source function' if c02 else
+                            'fresh native getter is not the fixed physical function')
+    return getter, custody
+
+
 @contextlib.contextmanager
 def fresh_canary_native_operation_v1(context, *, _selected_source_owner):
     """Actual selected current-native source in this one existing owner process.
@@ -2799,7 +3914,6 @@ def fresh_canary_native_operation_v1(context, *, _selected_source_owner):
     fixed getter is verified against the governed physical template and provider.
     The source itself owns the live pipe, issuer, clocks and source/grant CAS.
     """
-    import ast
     if _FRESH_NATIVE_OPERATION_V1.get() is not None:
         raise RotationError('fresh native operation cannot nest')
     expected = context['repo'] / 'skills/implementaudit/scripts/compaction-source-owner-codex-app.py'  # source repo: separately provisioned current-native owner
@@ -2807,34 +3921,7 @@ def fresh_canary_native_operation_v1(context, *, _selected_source_owner):
             Path(_selected_source_owner.__file__).absolute() != expected):
         raise RotationError('fresh native source must be the physical materialized owner')
     with contextlib.ExitStack() as held:
-        producer = held.enter_context(PinnedFile(expected,max_bytes=512*1024))
-        raw = producer.read()
-        declarations = [node for node in ast.parse(raw).body if isinstance(node,ast.Assign)
-            and len(node.targets)==1 and isinstance(node.targets[0],ast.Name)
-            and node.targets[0].id=='OWNED_STDIO_SELECTION_PIN']
-        if len(declarations)!=1:
-            raise RotationError('fresh native provider declaration is not unique')
-        value=declarations[0].value; pin=ast.literal_eval(value); rows=raw.splitlines(keepends=True)
-        start=sum(map(len,rows[:value.lineno-1]))+value.col_offset
-        end=sum(map(len,rows[:value.end_lineno-1]))+value.end_col_offset
-        if hashlib.sha256(raw[:start]+b'None'+raw[end:]).hexdigest() not in _NATIVE_SOURCE_OWNER_TEMPLATE_SHA256S:
-            raise RotationError('fresh native source differs from reviewed template')
-        if (type(pin) is not dict or set(pin)!={'path','bytes','sha256'} or
-                type(pin['path']) is not str or not Path(pin['path']).is_absolute() or
-                type(pin['bytes']) is not int or not 0<pin['bytes']<=256*1024 or
-                type(pin['sha256']) is not str or not SHA256.fullmatch(pin['sha256'])):
-            raise RotationError('fresh native fixed provider pin is invalid')
-        provider=held.enter_context(PinnedFile(Path(pin['path']),max_bytes=256*1024)); payload=provider.read()
-        if len(payload)!=pin['bytes'] or hashlib.sha256(payload).hexdigest()!=pin['sha256']:
-            raise RotationError('fresh native fixed provider changed')
-        getter=getattr(_selected_source_owner,'get_selected_fresh_rotation_v1',None)
-        compiled=compile(raw,str(expected),'exec',dont_inherit=True)
-        code=next((v for v in compiled.co_consts if isinstance(v,types.CodeType) and
-            v.co_name=='get_selected_fresh_rotation_v1'),None)
-        if (type(getter) is not types.FunctionType or code is None or getter.__closure__ is not None or
-                getter.__globals__ is not _selected_source_owner.__dict__ or
-                getter.__code__.replace(co_filename=str(expected)) != code):
-            raise RotationError('fresh native getter is not the fixed physical function')
+        getter, (producer, provider) = _selected_provider(held, expected, _selected_source_owner, c02=False)
         source=getter(context)
         token=_FRESH_NATIVE_OPERATION_V1.set((context,source))
         try:
@@ -2850,46 +3937,13 @@ def c02_owned_operation_v1(context, invalidation_token, decision, *, _selected_s
     selected_token = custody_token = None
     with contextlib.ExitStack() as held:
         if _selected_source_owner is not None:
-            import ast
             # Admission binds the separately provisioned source repo companion.
             expected = context['repo'] / 'skills/implementaudit/scripts/compaction-source-owner-codex-app.py'  # source repo owner
             if (type(_selected_source_owner) is not types.ModuleType
                     or Path(_selected_source_owner.__file__).absolute() != expected
                     or _C02_SELECTED_SOURCE_V1.get() is not None):
                 raise RotationError('C02 binding must come from the existing materialized source owner')
-            producer = held.enter_context(PinnedFile(expected, max_bytes=512 * 1024))
-            raw = producer.read()
-            declarations = [node for node in ast.parse(raw).body if isinstance(node, ast.Assign)
-                            and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name)
-                            and node.targets[0].id == 'OWNED_STDIO_SELECTION_PIN']
-            if len(declarations) != 1:
-                raise RotationError('C02 selected owner has no unique fixed provider declaration')
-            value = declarations[0].value
-            pin = ast.literal_eval(value)
-            rows = raw.splitlines(keepends=True)
-            start = sum(map(len, rows[:value.lineno - 1])) + value.col_offset
-            end = sum(map(len, rows[:value.end_lineno - 1])) + value.end_col_offset
-            if hashlib.sha256(raw[:start] + b'None' + raw[end:]).hexdigest() not in _NATIVE_SOURCE_OWNER_TEMPLATE_SHA256S:
-                raise RotationError('C02 materialized owner differs from the shared reviewed source template')
-            if (type(pin) is not dict or set(pin) != {'path', 'bytes', 'sha256'}
-                    or type(pin['path']) is not str or not Path(pin['path']).is_absolute()
-                    or type(pin['bytes']) is not int or not 0 < pin['bytes'] <= 256 * 1024
-                    or type(pin['sha256']) is not str or not SHA256.fullmatch(pin['sha256'])):
-                raise RotationError('C02 actual provider is not selected')
-            provider = held.enter_context(PinnedFile(Path(pin['path']), max_bytes=256 * 1024))
-            payload = provider.read()
-            if len(payload) != pin['bytes'] or hashlib.sha256(payload).hexdigest() != pin['sha256']:
-                raise RotationError('C02 provider differs from its governed pin')
-            retained = held.enter_context(RetainedInputs([expected, Path(pin['path'])]))
-            getter = getattr(_selected_source_owner, 'get_selected_c02_materializer_v1', None)
-            compiled = compile(raw, str(expected), 'exec', dont_inherit=True)
-            actual_code = next((item for item in compiled.co_consts if isinstance(item, types.CodeType)
-                                and item.co_name == 'get_selected_c02_materializer_v1'), None)
-            if (type(getter) is not types.FunctionType or actual_code is None
-                    or getter.__globals__ is not _selected_source_owner.__dict__
-                    or getter.__closure__ is not None
-                    or getter.__code__.replace(co_filename=str(expected)) != actual_code):
-                raise RotationError('C02 source getter is not the fixed reviewed source function')
+            getter, retained = _selected_provider(held, expected, _selected_source_owner, c02=True)
             binding = getter(context, decision)
             selected_token = _C02_SELECTED_SOURCE_V1.set(binding)
             custody_token = _C02_SOURCE_CUSTODY_V1.set(retained)
@@ -2908,7 +3962,7 @@ def _c02_acquired_operation_v1(context, invalidation_token, decision):
     exact_authority_token(context, 'invalidation', invalidation_token)
     if _C02_LIVE_OPERATION_V1.get() is not None:
         raise RotationError('nested C02 owner operation is forbidden')
-    request = {key: context[key] for key in ('controller', 'claim_id', 'run_root_identity')}
+    request = {key: context[key] for key in _CLAIM_IDENTITY_FIELDS}
     request.update(invalidation_token=invalidation_token, decision_id=decision.get('decision_id'))
     source, issuer = _resolve_c02_materializer_capabilities_v1(context, request)
     operation = _C02OwnedOperation(context, invalidation_token, decision, source, issuer)
@@ -2937,7 +3991,7 @@ def _c02_project_owned_interval_v1(context, interval, original):
     if (type(interval) is not dict or set(interval) != keys
             or interval['schema'] != 'implementaudit.c02-owned-interval.v1'
             or interval['source_owner'] != selected['census_owner']
-            or interval['subject'] != {key: context[key] for key in ('controller', 'claim_id', 'run_root_identity')}
+            or interval['subject'] != {key: context[key] for key in _CLAIM_IDENTITY_FIELDS}
             or interval['complete'] is not True or interval['covers_adjudications'] is not True
             or interval['covered_boundary_kinds'] != sorted(BOUNDARIES)
             or not isinstance(interval['source_cutoff'], str) or not interval['source_cutoff']
@@ -3006,6 +4060,7 @@ def materialize_c02_owner_revisions_v1(context, invalidation_token, decision, *,
     if operation.token != invalidation_token or operation.decision_bytes != canonical(decision):
         raise RotationError('C02 materialization substituted its selected operation')
     with rotation_lease(context):
+        _superseding_action(context)
         source = native_resume_source(context)
         predecessor, observed = source['predecessor'], source['observed']
         event_oid = exact_authority_token(context, 'invalidation', invalidation_token)
@@ -3015,15 +4070,15 @@ def materialize_c02_owner_revisions_v1(context, invalidation_token, decision, *,
         original = {'event_id': event['event'], 'invalidation_oid': event_oid, 'boundary': event['boundary']}
         refs = _c02_owner_revision_refs_v1(context)
         old = read_refs(context['repo'], refs.values())
-        request = {key: context[key] for key in ('controller', 'claim_id', 'run_root_identity')}
+        request = {key: context[key] for key in _CLAIM_IDENTITY_FIELDS}
         request.update(context=context, invalidation_token=invalidation_token, decision_id=decision['decision_id'],
-            code_sha256=hashlib.sha256(read_regular(Path(__file__).absolute())).hexdigest(),
-            projection_code_sha256=hashlib.sha256(read_regular(Path(__file__).absolute().with_name('rotate-canonical-state.py'))).hexdigest(),
+            code_sha256=_sha256(read_regular(Path(__file__).absolute())),
+            projection_code_sha256=_sha256(read_regular(Path(__file__).absolute().with_name('rotate-canonical-state.py'))),
             correction_record_oid=correction_record_oid,
             effect='C02_FRESH_TRANSITION' if correction_record_oid is not None else 'APPEND_ONLY_NO_CURRENTNESS')
         snapshot, history_guards = _c02_project_owned_interval_v1(context, operation.source.census(request), original)
         observation = {'schema': 'implementaudit.c02-observation.v1',
-            **{key: context[key] for key in ('controller', 'claim_id', 'run_root_identity')},
+            **{key: context[key] for key in _CLAIM_IDENTITY_FIELDS},
             'pointer_oid': observed['pointer'], 'receipt_oid': predecessor['receipt_oid'],
             'marker_oid': observed['marker'], **original, 'later_boundaries': snapshot['later_boundaries']}
         proposal = propose_c02_correction_v1(observation, decision, snapshot['prior_decisions'])
@@ -3125,13 +4180,8 @@ def prepare_c02_owner_revision_update_v1(context, snapshot, grant, *, expected_s
             or any(value is not None and (not isinstance(value, str) or not OID.fullmatch(value))
                    for value in (expected_source_oid, expected_grant_oid))):
         raise RotationError('C02 revision proposal is malformed; no authority is inferred')
-    source_bytes, grant_bytes = canonical(snapshot), canonical(grant)
-    def blob_oid(data):
-        return hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest()
-    return {'source_bytes': source_bytes, 'grant_bytes': grant_bytes,
-            'updates': {refs['ref']: (blob_oid(source_bytes), expected_source_oid),
-                        refs['grant_ref']: (blob_oid(grant_bytes), expected_grant_oid)},
-            'authority_ceiling': 'INERT_REVISION_PLAN_NO_EFFECT_AUTHORITY'}
+    return _revision_plan(snapshot, grant, refs['ref'], refs['grant_ref'], expected_source_oid,
+                          expected_grant_oid, 'INERT_REVISION_PLAN_NO_EFFECT_AUTHORITY')
 
 
 def _resolve_c02_source_owner_v1(context, request):
@@ -3149,7 +4199,7 @@ def _resolve_c02_source_owner_v1(context, request):
     if (type(selected) is not dict or set(selected) != keys
             or any(not isinstance(value, str) or not value for value in selected.values())
             or any(selected[key] != context[key] or request.get(key) != context[key]
-                   for key in ('controller', 'claim_id', 'run_root_identity'))
+                   for key in _CLAIM_IDENTITY_FIELDS)
             or request.get('effect') not in {'APPEND_ONLY_NO_CURRENTNESS', 'C02_FRESH_TRANSITION'}):
         raise RotationError('C02 request is outside the fixed admitted episode')
     try:
@@ -3166,8 +4216,8 @@ def _resolve_c02_source_owner_v1(context, request):
     grant_oid = read_ref(context['repo'], locator['grant_ref'])
     if source_oid is None or grant_oid is None:
         raise RotationError('C02 actual source or issuer revision has not been admitted')
-    snapshot = decode_json(read_blob(context['repo'], source_oid))
-    grant = decode_json(read_blob(context['repo'], grant_oid))
+    snapshot = _json_blob(context['repo'], source_oid)
+    grant = _json_blob(context['repo'], grant_oid)
     if (type(snapshot) is not dict or snapshot.get('source_owner') != selected['census_owner']
             or type(grant) is not dict or grant.get('issuer') != selected['issuer']
             or snapshot.get('grant') != grant):
@@ -3187,13 +4237,13 @@ def _c02_source_census_v1(context, invalidation_token, decision, *, effect='APPE
     original = invalidation_record(context, oid)
     if original is None or original['boundary'] not in BOUNDARIES:
         raise RotationError("C02 requires one exact original native invalidation")
-    request = {key: context[key] for key in ('controller', 'claim_id', 'run_root_identity')}
+    request = {key: context[key] for key in _CLAIM_IDENTITY_FIELDS}
     request.update(invalidation_token=invalidation_token, event_id=original['event'],
                    decision_id=decision.get('decision_id') if type(decision) is dict else None,
-                   code_sha256=hashlib.sha256(read_regular(Path(__file__).absolute())).hexdigest(),
+                   code_sha256=_sha256(read_regular(Path(__file__).absolute())),
                    effect=effect)
     if effect == 'C02_FRESH_TRANSITION':
-        request['projection_code_sha256'] = hashlib.sha256(read_regular(Path(__file__).absolute().with_name('rotate-canonical-state.py'))).hexdigest()
+        request['projection_code_sha256'] = _sha256(read_regular(Path(__file__).absolute().with_name('rotate-canonical-state.py')))
     locator = _resolve_c02_source_owner_v1(context, request)
     if (type(locator) is not dict or set(locator) != {'ref', 'oid', 'grant_ref', 'grant_oid'}
             or any(not isinstance(locator[key], str) for key in locator)
@@ -3203,8 +4253,8 @@ def _c02_source_census_v1(context, invalidation_token, decision, *, effect='APPE
     if (read_ref(context['repo'], locator['ref']) != locator['oid']
             or read_ref(context['repo'], locator['grant_ref']) != locator['grant_oid']):
         raise RotationError("C02 source or issuer grant revision changed before census read")
-    source = decode_json(read_blob(context['repo'], locator['oid']))
-    grant = decode_json(read_blob(context['repo'], locator['grant_oid']))
+    source = _json_blob(context['repo'], locator['oid'])
+    grant = _json_blob(context['repo'], locator['grant_oid'])
     keys = {'schema', 'source_owner', 'source_cutoff', 'ordering', 'census_complete',
             'erroneous_event', 'later_boundaries', 'prior_decisions', 'grant'}
     if (type(source) is not dict or set(source) != keys
@@ -3252,8 +4302,14 @@ def _c02_verify_grant_v1(source, request, observed, decision):
             or grant['issuer'] != decision['issuer'] or grant['scope'] != scope
             or grant['kind'] != decision['kind'] or grant['effect'] != request['effect']
             or grant['code_sha256'] != request['code_sha256'] or grant['revoked'] is not False
-            or hashlib.sha256(canonical(grant)).hexdigest() != decision['grant_sha256']):
+            or _canonical_digest(grant) != decision['grant_sha256']):
         raise RotationError("C02 issuer grant is missing, revoked, or outside exact scope/code/applicability")
+
+
+def _is_c02_record(record):
+    return (type(record) is dict and set(record) == {'schema', 'observation', 'decision', 'source', 'expected_old', 'currentness'}
+            and record['schema'] == 'implementaudit.c02-correction-record.v1'
+            and record['currentness'] == 'DISABLED_PENDING_OWNER_PROTOCOL')
 
 
 def _c02_retained_decisions_v1(context):
@@ -3274,12 +4330,10 @@ def _c02_retained_decisions_v1(context):
         record = decode_json(data)
         if type(record) is not dict or record.get('schema') != 'implementaudit.c02-correction-record.v1':
             continue
-        if (type(record) is not dict or set(record) != {'schema', 'observation', 'decision', 'source', 'expected_old', 'currentness'}
-                or record['schema'] != 'implementaudit.c02-correction-record.v1'
-                or record['currentness'] != 'DISABLED_PENDING_OWNER_PROTOCOL'):
+        if not _is_c02_record(record):
             raise RotationError("retained C02 correction record is malformed")
         propose_c02_correction_v1(record['observation'], record['decision'], [])
-        if any(record['observation'][key] != context[key] for key in ('controller', 'claim_id', 'run_root_identity')):
+        if any(record['observation'][key] != context[key] for key in _CLAIM_IDENTITY_FIELDS):
             raise RotationError("retained C02 decision belongs to another claim")
         records.append((record, oid))
         guards[ref] = oid
@@ -3300,7 +4354,7 @@ def prepare_c02_correction_v1(context, invalidation_token, decision):
     receipt, receipt_oid = split_receipt_token(context, joined['receipt_token'])
     event = source['erroneous_event']
     observed = {'schema': 'implementaudit.c02-observation.v1',
-                **{key: context[key] for key in ('controller', 'claim_id', 'run_root_identity')},
+                **{key: context[key] for key in _CLAIM_IDENTITY_FIELDS},
                 'pointer_oid': live['pointer'], 'receipt_oid': receipt_oid, 'marker_oid': live['marker'],
                 **event, 'later_boundaries': source['later_boundaries']}
     local, local_guards = _c02_retained_decisions_v1(context)
@@ -3319,11 +4373,11 @@ def prepare_c02_correction_v1(context, invalidation_token, decision):
               'expected_old': dict(proposal['expected_old'], controller_oid=live['controller'], receipt_ref=receipt),
               'currentness': 'DISABLED_PENDING_OWNER_PROTOCOL'}
     raw = canonical(record)
-    record_oid = hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
+    record_oid = _typed_blob_oid(raw)
     existing = [oid for row, oid in local if row['observation']['invalidation_oid'] == event['invalidation_oid']]
     if len(existing) > 1:
         raise RotationError("C02 conflicting duplicate adjudication requires owner reconciliation")
-    if read_refs(context['repo'], expected) != expected:
+    if not refs_match(context['repo'], expected):
         raise CASFailure("C02 expected-old or source/grant revision changed during preparation")
     return {'schema': 'implementaudit.c02-prepared-correction.v1', 'invalidation_token': invalidation_token,
             'decision': decision, 'record': record, 'record_oid': record_oid, 'guards': expected,
@@ -3359,6 +4413,7 @@ def publish_c02_correction_v1(context, prepared):
         if fresh['existing_record_oid'] is not None:
             require_anchor(context, fresh['existing_record_oid'])
             return {'status': 'EXACT_RETRY_NO_EFFECT', 'record_oid': fresh['existing_record_oid'], 'currentness_restored': False}
+        _superseding_action(context)
         record_oid = write_blob(context, canonical(fresh['record']))
         if record_oid != fresh['record_oid']:
             raise RotationError("C02 correction object differs from its inert preparation")
@@ -3379,16 +4434,14 @@ def publish_c02_correction_v1(context, prepared):
 
 def _c02_read_correction_v1(context, oid):
     require_anchor(context, oid)
-    record = decode_json(read_blob(context['repo'], oid))
-    if (type(record) is not dict or set(record) != {'schema', 'observation', 'decision', 'source', 'expected_old', 'currentness'}
-            or record['schema'] != 'implementaudit.c02-correction-record.v1'
-            or record['currentness'] != 'DISABLED_PENDING_OWNER_PROTOCOL'):
+    record = _json_blob(context['repo'], oid)
+    if not _is_c02_record(record):
         raise RotationError('C02 transition lacks an exact append-only correction record')
     proposal = propose_c02_correction_v1(record['observation'], record['decision'], [])
     expected = dict(proposal['expected_old'], controller_oid=context['controller_oid'])
     receipt = record['expected_old'].get('receipt_ref') if type(record['expected_old']) is dict else None
     if (not isinstance(receipt, str) or record['expected_old'] != dict(expected, receipt_ref=receipt)
-            or any(expected[key] != context[key] for key in ('controller', 'claim_id', 'run_root_identity'))
+            or any(expected[key] != context[key] for key in _CLAIM_IDENTITY_FIELDS)
             or record['observation']['later_boundaries']):
         raise RotationError('C02 correction record has changed or superseded expected-old bindings')
     split_receipt_token(context, receipt + '@' + expected['receipt_oid'])
@@ -3403,7 +4456,7 @@ def _c02_read_correction_v1(context, oid):
     ref_path(context['repo'], custody['grant_ref'])
     require_anchor(context, custody['oid'])
     require_anchor(context, custody['grant_oid'])
-    original_source = decode_json(read_blob(context['repo'], custody['oid']))
+    original_source = _json_blob(context['repo'], custody['oid'])
     if (type(original_source) is not dict or original_source.get('schema') != 'implementaudit.c02-owner-snapshot.v1'
             or original_source.get('census_complete') is not True
             or original_source.get('ordering') != 'SOURCE_OWNER_COMPLETE_SEQUENCE'
@@ -3428,7 +4481,7 @@ def _c02_fresh_grant_scope_v1(context, correction, oid, predecessor, source_cuto
                 'marker_oid': predecessor['migration_marker_oid']}
     if (predecessor['receipt_schema'] != RECEIPT_SCHEMA
             or any(expected[key] != value for key, value in bindings.items())
-            or any(predecessor[key] != context[key] for key in ('controller', 'claim_id', 'run_root_identity'))
+            or any(predecessor[key] != context[key] for key in _CLAIM_IDENTITY_FIELDS)
             or expected['invalidation_oid'] == predecessor['invalidation_oid']):
         raise RotationError('C02 fresh transition substituted its exact migrated predecessor')
     scope = {key: expected[key] for key in ('controller', 'claim_id', 'run_root_identity',
@@ -3465,7 +4518,7 @@ def _c02_admission_material_v1(context, correction, oid, predecessor, source, lo
             'corrected_invalidation_oid': scope['corrected_invalidation_oid'], 'source_ref': locator['ref'],
             'source_oid': locator['oid'], 'source_cutoff': source['source_cutoff'], 'source_owner': source['source_owner'],
             'grant_ref': locator['grant_ref'], 'grant_oid': locator['grant_oid'],
-            'grant_sha256': hashlib.sha256(canonical(grant)).hexdigest(), 'grant_issuer': grant['issuer'],
+            'grant_sha256': _canonical_digest(grant), 'grant_issuer': grant['issuer'],
             'code_sha256': code_sha256, 'projection_code_sha256': projection_code_sha256}
 
 
@@ -3486,7 +4539,7 @@ def _c02_validate_admission_record_v1(context, record):
             or admission['schema'] != 'implementaudit.c02-transition-admission.v1'):
         raise RotationError('C02 epoch admission is malformed')
     correction = _c02_read_correction_v1(context, admission['correction_record_oid'])
-    source = decode_json(read_blob(context['repo'], admission['source_oid']))
+    source = _json_blob(context['repo'], admission['source_oid'])
     expected = _c02_admission_material_v1(context, correction, admission['correction_record_oid'], record['prepared']['predecessor'],
         source, {'ref': admission['source_ref'], 'oid': admission['source_oid'],
                  'grant_ref': admission['grant_ref'], 'grant_oid': admission['grant_oid']}, admission['code_sha256'], admission['projection_code_sha256'])
@@ -3512,16 +4565,21 @@ def _c02_transition_grant_guards_v1(context, record):
 
 def transition_guards(context, observed, record, epoch_oid, *, exclude=(), intent_oid=None):
     guards = owner_guards(context, observed, exclude=exclude)
-    prepared, transition = record["prepared"], record["transition"]
-    guards.update({"HEAD": transition["head"], epoch_ref(context, transition["continuity_epoch"]): epoch_oid,
-                   prepared["archive_ref"]: prepared["archive_manifest_oid"],
-                   prepared["predecessor"]["receipt_ref"]: prepared["predecessor"]["receipt_oid"]})
+    prepared, transition = record['prepared'], record['transition']
+    guards.update({"HEAD": transition['head'], epoch_ref(context, transition['continuity_epoch']): epoch_oid,
+                   prepared['archive_ref']: prepared['archive_manifest_oid'],
+                   prepared['predecessor']['receipt_ref']: prepared['predecessor']['receipt_oid']})
     guards.update(archive_retention_guards(context, prepared))
     if intent_oid is not None:
-        guards[publication_ref(context, transition["continuity_epoch"])] = intent_oid
-    if transition["failed_transition_receipt_ref_oid"]:
-        ref, oid = split_receipt_token(context, transition["failed_transition_receipt_ref_oid"])
+        guards[publication_ref(context, transition['continuity_epoch'])] = intent_oid
+    if transition['failed_transition_receipt_ref_oid']:
+        ref, oid = split_receipt_token(context, transition['failed_transition_receipt_ref_oid'])
         guards[ref] = oid
+    if transition['transition_kind'] == 'ordinary-progress':
+        guards.update(_progress_maintenance(context))
+        guards[_typed_publication_ref(context, transition['continuity_epoch'])] = None
+        for oid in (epoch_oid, *_progress_evidence(record['progress_review']), transition['invalidation_oid']):
+            guards[anchor_ref(context, oid)] = oid
     if transition['transition_kind'] == 'c02-correction':
         guards.update(_c02_transition_grant_guards_v1(context, record))
     return guards
@@ -3529,66 +4587,66 @@ def transition_guards(context, observed, record, epoch_oid, *, exclude=(), inten
 
 def resolve_predecessor(context):
     observed = authorities(context)
-    if observed["controller"] != context["controller_oid"]:
+    if observed['controller'] != context['controller_oid']:
         raise RotationError("controller custody changed")
-    if observed["pointer"] is not None or observed["marker"] is not None:
+    if observed['pointer'] is not None or observed['marker'] is not None:
         joined = require_current_generation_join_v1(context)
-        token = joined["receipt_token"]
-        state_path, road_path = joined["state_path"], joined["roadmap_path"]
-        generation = joined["pointer"]["projection_generation_id"]
+        token = joined['receipt_token']
+        state_path, road_path = joined['state_path'], joined['roadmap_path']
+        generation = joined['pointer']['projection_generation_id']
     else:
-        token = owner_call(context["repo"], "--require-current-continuity", context["controller"]).decode().strip()
-        state_path, road_path = context["run_root"] / "STATE.md", context["run_root"] / "ROADMAP.md"
+        token = owner_call(context['repo'], "--require-current-continuity", context['controller']).decode().strip()
+        state_path, road_path = context['run_root'] / "STATE.md", context['run_root'] / "ROADMAP.md"
         generation = token.split("@", 1)[0].rsplit("/", 1)[-1]
     receipt = read_receipt(context, token)
     ref, oid = split_receipt_token(context, token)
-    head = git(context["repo"], "rev-parse", "HEAD").decode().strip()
-    tree = git(context["repo"], "rev-parse", "HEAD^{tree}").decode().strip()
-    if receipt["schema"] != RECEIPT_SCHEMA and (receipt["head"], receipt["tree"]) != (head, tree):
+    head = _git_text(context['repo'], "rev-parse", "HEAD")
+    tree = _git_text(context['repo'], "rev-parse", "HEAD^{tree}")
+    if receipt['schema'] != RECEIPT_SCHEMA and (receipt['head'], receipt['tree']) != (head, tree):
         raise RotationError("legacy source receipt binds another candidate")
     for role, path in (("state", state_path), ("roadmap", road_path)):
-        if hashlib.sha256(read_regular(path)).hexdigest() != receipt[role + "_sha256"]:
+        if _sha256(read_regular(path)) != receipt[role + "_sha256"]:
             raise RotationError("current source pair differs from its real receipt")
-    if receipt["invalidation_oid"] != (observed["invalidation"] or "none") or authorities(context) != observed:
+    if receipt['invalidation_oid'] != (observed['invalidation'] or "none") or authorities(context) != observed:
         raise RotationError("source currentness changed during admission")
-    return {"controller": context["controller"], "claim_id": context["claim_id"],
-            "run_root_identity": context["run_root_identity"], "controller_oid": context["controller_oid"],
-            "receipt_ref": ref, "receipt_oid": oid, "receipt_schema": receipt["schema"],
-            "projection_generation_id": generation, "continuity_epoch": receipt["continuity_epoch"],
-            "invalidation_oid": receipt["invalidation_oid"], "pointer_ref": context["pointer_ref"],
-            "pointer_oid": observed["pointer"], "migration_marker_oid": observed["marker"],
-            "head": head, "tree": tree, "exact_next_action": receipt["exact_next_action"],
-            "state_sha256": receipt["state_sha256"], "roadmap_sha256": receipt["roadmap_sha256"],
-            "state_path": Path(state_path).relative_to(context["repo"]).as_posix(),
-            "roadmap_path": Path(road_path).relative_to(context["repo"]).as_posix()}
+    return {"controller": context['controller'], "claim_id": context['claim_id'],
+            "run_root_identity": context['run_root_identity'], "controller_oid": context['controller_oid'],
+            "receipt_ref": ref, "receipt_oid": oid, "receipt_schema": receipt['schema'],
+            "projection_generation_id": generation, "continuity_epoch": receipt['continuity_epoch'],
+            "invalidation_oid": receipt['invalidation_oid'], "pointer_ref": context['pointer_ref'],
+            "pointer_oid": observed['pointer'], "migration_marker_oid": observed['marker'],
+            "head": head, "tree": tree, "exact_next_action": receipt['exact_next_action'],
+            "state_sha256": receipt['state_sha256'], "roadmap_sha256": receipt['roadmap_sha256'],
+            "state_path": Path(state_path).relative_to(context['repo']).as_posix(),
+            "roadmap_path": Path(road_path).relative_to(context['repo']).as_posix()}
 
 
 def native_resume_source(context):
     """Read a prior immutable JOIN only beneath one distinct native invalidation."""
     observed = managed(context)
-    invalidation = invalidation_record(context, observed["invalidation"])
-    if invalidation is None or invalidation["boundary"] not in BOUNDARIES:
+    invalidation = invalidation_record(context, observed['invalidation'])
+    if invalidation is None or invalidation['boundary'] not in BOUNDARIES:
         raise RotationError("PRE_RESUME_EVIDENCE requires a retained pending native boundary")
     joined = _read_generation_evidence_v1(context, observed)
-    pointer = joined["pointer"]
-    if pointer["invalidation_oid"] == observed["invalidation"]:
+    pointer = joined['pointer']
+    if pointer['invalidation_oid'] == observed['invalidation']:
         raise RotationError("native boundary is already consumed by the current generation")
-    ref, oid = split_receipt_token(context, joined["receipt_token"])
-    predecessor = {"controller": context["controller"], "claim_id": context["claim_id"],
-                   "run_root_identity": context["run_root_identity"], "controller_oid": context["controller_oid"],
+    ref, oid = split_receipt_token(context, joined['receipt_token'])
+    predecessor = {"controller": context['controller'], "claim_id": context['claim_id'],
+                   "run_root_identity": context['run_root_identity'], "controller_oid": context['controller_oid'],
                    "receipt_ref": ref, "receipt_oid": oid, "receipt_schema": RECEIPT_SCHEMA,
-                   "projection_generation_id": pointer["projection_generation_id"],
-                   "continuity_epoch": pointer["continuity_epoch"], "invalidation_oid": pointer["invalidation_oid"],
-                   "pointer_ref": context["pointer_ref"], "pointer_oid": joined["pointer_oid"],
-                   "migration_marker_oid": joined["marker_oid"],
-                   "head": git(context["repo"], "rev-parse", "HEAD").decode().strip(),
-                   "tree": git(context["repo"], "rev-parse", "HEAD^{tree}").decode().strip(),
-                   "exact_next_action": pointer["exact_next_action"],
-                   "state_sha256": pointer["state_sha256"], "roadmap_sha256": pointer["roadmap_sha256"],
-                   "state_path": Path(joined["state_path"]).relative_to(context["repo"]).as_posix(),
-                   "roadmap_path": Path(joined["roadmap_path"]).relative_to(context["repo"]).as_posix()}
-    record, _ = read_epoch(context, pointer["continuity_epoch"])
-    if ((predecessor["head"], predecessor["tree"]) != (record["transition"]["head"], record["transition"]["tree"])
+                   "projection_generation_id": pointer['projection_generation_id'],
+                   "continuity_epoch": pointer['continuity_epoch'], "invalidation_oid": pointer['invalidation_oid'],
+                   "pointer_ref": context['pointer_ref'], "pointer_oid": joined['pointer_oid'],
+                   "migration_marker_oid": joined['marker_oid'],
+                   "head": _git_text(context['repo'], "rev-parse", "HEAD"),
+                   "tree": _git_text(context['repo'], "rev-parse", "HEAD^{tree}"),
+                   "exact_next_action": pointer['exact_next_action'],
+                   "state_sha256": pointer['state_sha256'], "roadmap_sha256": pointer['roadmap_sha256'],
+                   "state_path": Path(joined['state_path']).relative_to(context['repo']).as_posix(),
+                   "roadmap_path": Path(joined['roadmap_path']).relative_to(context['repo']).as_posix()}
+    record, _ = read_epoch(context, pointer['continuity_epoch'])
+    if ((predecessor['head'], predecessor['tree']) != (record['transition']['head'], record['transition']['tree'])
             or authorities(context) != observed):
         raise RotationError("native resume evidence changed during source resolution")
     return {"joined": joined, "observed": observed, "predecessor": predecessor, "invalidation": invalidation}
@@ -3605,17 +4663,15 @@ def bound_native_resume_source(context, pointer_token, invalidation_token):
     pointer_oid = exact_authority_token(context, "pointer", pointer_token)
     invalidation_oid = exact_authority_token(context, "invalidation", invalidation_token)
     source = native_resume_source(context)
-    if source["observed"]["pointer"] != pointer_oid or source["observed"]["invalidation"] != invalidation_oid:
+    if source['observed']['pointer'] != pointer_oid or source['observed']['invalidation'] != invalidation_oid:
         raise RotationError("native resume source tokens are stale or mismatched")
     return source
 
 
-def archive_retention_guards(context, prepared):
-    """Fence the helper's fully verified historical population in owner CAS."""
-    guards = projection_helper().archive_retention_guards(context["repo"], context["controller"],
-                prepared["archive_ref"], prepared["archive_manifest_sha256"])
+def _checked_archive_retention_guards_v1(context, prepared, guards):
+    """Check the fixed helper's complete census with fresh owner readbacks."""
     prefix = f"refs/implementaudit/state-archives/{context['controller']}/"
-    if (type(guards) is not dict or guards.get(prepared["archive_ref"]) != prepared["archive_manifest_oid"]
+    if (type(guards) is not dict or guards.get(prepared['archive_ref']) != prepared['archive_manifest_oid']
             or len(canonical(guards)) > MAX_BYTES):
         raise RotationError("archive retention census is malformed or does not bind its exact root")
     for ref, oid in guards.items():
@@ -3624,109 +4680,131 @@ def archive_retention_guards(context, prepared):
                 or not isinstance(oid, str) or not OID.fullmatch(oid)
                 or ("/objects/" in ref and ref.rsplit("/", 1)[-1] != oid)):
             raise RotationError("archive retention census drifted or escaped declared history custody")
-        read_blob(context["repo"], oid)
-    if read_refs(context['repo'], guards) != guards:
+        read_blob(context['repo'], oid)
+    if not refs_match(context['repo'], guards):
         raise RotationError("archive retention census drifted or escaped declared history custody")
     return guards
 
 
+@_scoped_git
+def archive_retention_guards(context, prepared):
+    """Fence one fresh fixed-helper retention read in its actual owner custody."""
+    with _current_join_reference_scope_v1(context['repo']):
+        reader = getattr(projection_helper(), 'read_archive_retention_for_publication_v1', None)
+        if not callable(reader):
+            raise RotationError('selected projection helper lacks the publication retention companion')
+        guards = reader(context['repo'], context['controller'],
+                    prepared['archive_ref'], prepared['archive_manifest_sha256'])
+        return _checked_archive_retention_guards_v1(context, prepared, guards)
+
+
 def verify_custody(context):
-    expected = "\t".join((context["controller"], str(context["repo"]), str(context["run_root"]), context["claim_id"])) + "\n"
-    if owner_call(context["repo"], "--current-controller", context["controller"]) != context.get("custody_output", expected.encode()):
+    expected = "\t".join((context['controller'], str(context['repo']), str(context['run_root']), context['claim_id'])) + "\n"
+    if owner_call(context['repo'], "--current-controller", context['controller']) != context.get("custody_output", expected.encode()):
         raise CustodyError("native claim custody changed during the operation")
-    if read_ref(context["repo"], context["controller_ref"]) != context["controller_oid"]:
+    if read_ref(context['repo'], context['controller_ref']) != context['controller_oid']:
         raise CustodyError("controller custody changed during the operation")
 
 
+_GENERATION_FILES = ('STATE.md', 'ROADMAP.md', 'protected-state.json', 'archive-manifest.json', 'generation-manifest.json')
+
+
 def retained_owner_paths(context):
-    return [context["run_root"] / ".claimed", *(Path(__file__).absolute().with_name(name) for name in
+    return [context['run_root'] / ".claimed", *(Path(__file__).absolute().with_name(name) for name in
             ("claim-run.sh", "claim-run-rotation.py", "rotate-canonical-state.py", "canonical_hot_projection.py",
              "canonical_custody.py"))]
 
 
+def retained_generation_paths(context, generation):
+    return retained_owner_paths(context) + [generation / name for name in _GENERATION_FILES]
+
+
 def predecessor_guards(context, predecessor):
-    return {context["controller_ref"]: predecessor["controller_oid"],
-            context["pointer_ref"]: predecessor["pointer_oid"],
-            context["marker_ref"]: predecessor["migration_marker_oid"],
-            context["invalidation_ref"]: None if predecessor["invalidation_oid"] == "none" else predecessor["invalidation_oid"],
-            predecessor["receipt_ref"]: predecessor["receipt_oid"]}
+    return {context['controller_ref']: predecessor['controller_oid'],
+            context['pointer_ref']: predecessor['pointer_oid'],
+            context['marker_ref']: predecessor['migration_marker_oid'],
+            context['invalidation_ref']: None if predecessor['invalidation_oid'] == "none" else predecessor['invalidation_oid'],
+            predecessor['receipt_ref']: predecessor['receipt_oid']}
 
 
-def validate_prepared(context, prepared, predecessor):
+def validate_prepared(context, prepared, predecessor, *, progress_action=None):
     if type(prepared) is not dict or prepared.get("triggered") is not True:
         raise RotationError("projection helper did not return a prepared transaction")
-    generation = next_epoch(predecessor["projection_generation_id"])
-    if (prepared["predecessor"] != predecessor or prepared["generation_id"] != generation
-            or prepared["source_state_sha256"] != predecessor["state_sha256"]
-            or prepared["source_roadmap_sha256"] != predecessor["roadmap_sha256"]
-            or prepared["exact_next_action"] != predecessor["exact_next_action"]
-            or prepared["archive_ref"] != f"refs/implementaudit/state-archives/{context['controller']}/{generation}"):
+    generation = next_epoch(predecessor['projection_generation_id'])
+    if (prepared['predecessor'] != predecessor or prepared['generation_id'] != generation
+            or prepared['source_state_sha256'] != predecessor['state_sha256']
+            or prepared['source_roadmap_sha256'] != predecessor['roadmap_sha256']
+            or prepared['exact_next_action'] != (predecessor['exact_next_action'] if progress_action is None else progress_action)
+            or (progress_action is not None) != (prepared.get("schema") == "implementaudit.ordinary-progress-prepared.v1")
+            or prepared['archive_ref'] != f"refs/implementaudit/state-archives/{context['controller']}/{generation}"):
         raise RotationError("prepared projection substituted the source or its successor")
     raw = canonical(prepared)  # Crash recovery must not depend on Python objects or handles.
     if len(raw) > MAX_BYTES:
         raise RotationError("prepared descriptor exceeds bounded retention")
-    if read_ref(context["repo"], prepared["archive_ref"]) != prepared["archive_manifest_oid"]:
+    if read_ref(context['repo'], prepared['archive_ref']) != prepared['archive_manifest_oid']:
         raise RotationError("archive manifest ref failed exact readback")
-    archive = read_blob(context["repo"], prepared["archive_manifest_oid"])
-    if hashlib.sha256(archive).hexdigest() != prepared["archive_manifest_sha256"]:
+    archive = read_blob(context['repo'], prepared['archive_manifest_oid'])
+    if _sha256(archive) != prepared['archive_manifest_sha256']:
         raise RotationError("archive manifest identity differs from prepared bytes")
     archive_retention_guards(context, prepared)
 
 
 def allocate_epoch(context, prepared, observed, *, failed=None, failed_oid=None, observation=None):
-    predecessor = prepared["predecessor"]
+    predecessor = prepared['predecessor']
     recovery = failed is not None
-    epoch = next_epoch(predecessor["continuity_epoch"])
-    generation = next_epoch(predecessor["projection_generation_id"])
+    epoch = next_epoch(predecessor['continuity_epoch'])
+    generation = next_epoch(predecessor['projection_generation_id'])
     if recovery:
         epoch, generation = next_epoch(epoch), next_epoch(generation)
     failed_receipt = None
     if recovery:
-        failed_ref = receipt_ref(context, failed["transition"]["continuity_epoch"])
-        failed_receipt_oid = read_ref(context["repo"], failed_ref)
+        failed_ref = receipt_ref(context, failed['transition']['continuity_epoch'])
+        failed_receipt_oid = read_ref(context['repo'], failed_ref)
         if failed_receipt_oid is not None:
-            if observed["pointer"] is None or observed["pointer"] == failed["expected_pointer_oid"]:
+            if observed['pointer'] is None or observed['pointer'] == failed['expected_pointer_oid']:
                 raise RotationError("failed-epoch receipt exists without its exact failed pointer")
-            failed_pointer = validate_pointer(context, decode_json(read_blob(context["repo"], observed["pointer"])))
+            failed_pointer = _read_pointer(context, observed['pointer'])
             failed_receipt = failed_ref + "@" + failed_receipt_oid
-            receipt_matches_pointer(context, read_receipt(context, failed_receipt), failed_pointer, observed["pointer"])
+            receipt_matches_pointer(context, read_receipt(context, failed_receipt), failed_pointer, observed['pointer'])
             for key in ("continuity_epoch", "projection_generation_id", "invalidation_oid", "predecessor_receipt_ref_oid"):
-                if failed_pointer[key] != failed["transition"][key]:
+                if failed_pointer[key] != failed['transition'][key]:
                     raise RotationError("available failed receipt substituted an owner transition")
     ref = receipt_ref(context, epoch)
-    if read_ref(context["repo"], ref) is not None or read_ref(context["repo"], epoch_ref(context, epoch)) is not None:
+    if read_ref(context['repo'], ref) is not None or read_ref(context['repo'], epoch_ref(context, epoch)) is not None:
         raise RotationError("fresh epoch or receipt ref was already allocated")
-    transition = {"schema": TRANSITION_SCHEMA, "controller": context["controller"], "claim_id": context["claim_id"],
-                  "run_root_identity": context["run_root_identity"], "projection_generation_id": generation,
+    transition = {"schema": TRANSITION_SCHEMA, "controller": context['controller'], "claim_id": context['claim_id'],
+                  "run_root_identity": context['run_root_identity'], "projection_generation_id": generation,
                   "continuity_epoch": epoch, "boundary": "canonical-state-rotation", "invalidation_oid": None,
-                  "predecessor_receipt_ref_oid": failed_receipt or predecessor["receipt_ref"] + "@" + predecessor["receipt_oid"],
+                  "predecessor_receipt_ref_oid": failed_receipt or predecessor['receipt_ref'] + "@" + predecessor['receipt_oid'],
                   "expected_receipt_ref_schema": {"ref": ref, "schema": RECEIPT_SCHEMA},
                   "transition_kind": "recovery" if recovery else "rotation",
                   "payload_source": "preimage" if recovery else "draft",
-                  "failed_transition_epoch": failed["transition"]["continuity_epoch"] if recovery else None,
-                  "failed_transition_generation": failed["transition"]["projection_generation_id"] if recovery else None,
+                  "failed_transition_epoch": failed['transition']['continuity_epoch'] if recovery else None,
+                  "failed_transition_generation": failed['transition']['projection_generation_id'] if recovery else None,
                   "failed_transition_receipt_ref_oid": failed_receipt,
-                  "head": predecessor["head"], "tree": predecessor["tree"]}
+                  "head": predecessor['head'], "tree": predecessor['tree']}
     record = {"schema": "implementaudit.rotation-epoch.v1", "transition": transition, "prepared": prepared,
-              "controller_oid": context["controller_oid"], "expected_pointer_oid": observed["pointer"],
-              "expected_marker_oid": observed["marker"], "failed_epoch_oid": failed_oid,
-              "failed_pointer_oid": observed["pointer"] if recovery and observed["pointer"] != failed["expected_pointer_oid"] else None}
-    event = "canonical-state-rotation/" + epoch + "/" + hashlib.sha256(canonical(record)).hexdigest()
-    invalidation = ("\t".join(("implementaudit.continuity-invalidation.v1", context["controller"],
-                              context["controller_oid"], context["claim_id"], "canonical-state-rotation", event)) + "\n").encode()
+              "controller_oid": context['controller_oid'], "expected_pointer_oid": observed['pointer'],
+              "expected_marker_oid": observed['marker'], "failed_epoch_oid": failed_oid,
+              "failed_pointer_oid": observed['pointer'] if recovery and observed['pointer'] != failed['expected_pointer_oid'] else None}
+    event = "canonical-state-rotation/" + epoch + "/" + _canonical_digest(record)
+    invalidation = ("\t".join(("implementaudit.continuity-invalidation.v1", context['controller'],
+                              context['controller_oid'], context['claim_id'], "canonical-state-rotation", event)) + "\n").encode()
     invalidation_oid = write_blob(context, invalidation)
-    transition["invalidation_oid"] = invalidation_oid
+    transition['invalidation_oid'] = invalidation_oid
     validate_epoch(context, record, epoch)
+    if recovery:
+        projection_helper().check_recovery_output(context['repo'], context['run_root'], prepared, transition)
     epoch_oid = write_blob(context, canonical(record))
-    updates = retention_updates(context, [*observed.values(), predecessor["receipt_oid"],
-                                         prepared["archive_manifest_oid"], invalidation_oid, epoch_oid, failed_oid,
+    updates = retention_updates(context, [*observed.values(), predecessor['receipt_oid'],
+                                         prepared['archive_manifest_oid'], invalidation_oid, epoch_oid, failed_oid,
                                          failed_receipt.split("@")[1] if failed_receipt else None])
-    updates[context["invalidation_ref"]] = (invalidation_oid, observed["invalidation"])
+    updates[context['invalidation_ref']] = (invalidation_oid, observed['invalidation'])
     updates[epoch_ref(context, epoch)] = (epoch_oid, None)
     guards = owner_guards(context, observed, exclude=("invalidation",))
-    guards[predecessor["receipt_ref"]] = predecessor["receipt_oid"]
-    guards["HEAD"] = predecessor["head"]
-    guards[prepared["archive_ref"]] = prepared["archive_manifest_oid"]
+    guards[predecessor['receipt_ref']] = predecessor['receipt_oid']
+    guards['HEAD'] = predecessor['head']
+    guards[prepared['archive_ref']] = prepared['archive_manifest_oid']
     guards.update(archive_retention_guards(context, prepared))
     if failed_receipt:
         failed_ref, failed_receipt_oid = split_receipt_token(context, failed_receipt)
@@ -3736,38 +4814,21 @@ def allocate_epoch(context, prepared, observed, *, failed=None, failed_oid=None,
 
 
 def allocate_native_resume_epoch(context, prepared, source, *, observation=None):
-    predecessor, observed = source["predecessor"], source["observed"]
-    epoch = next_epoch(predecessor["continuity_epoch"])
+    predecessor, observed = source['predecessor'], source['observed']
+    if predecessor != prepared['predecessor']:
+        raise RotationError("migrated preparation predecessor differs from the selected source")
+    epoch = next_epoch(predecessor['continuity_epoch'])
     ref = receipt_ref(context, epoch)
-    if read_ref(context["repo"], ref) is not None or read_ref(context["repo"], epoch_ref(context, epoch)) is not None:
+    if read_ref(context['repo'], ref) is not None or read_ref(context['repo'], epoch_ref(context, epoch)) is not None:
         raise RotationError("NATIVE_RESUME_ALLOCATION_EXISTS: retained partial publication requires inspection")
-    transition = {"schema": NATIVE_TRANSITION_SCHEMA, "controller": context["controller"],
-                  "claim_id": context["claim_id"], "run_root_identity": context["run_root_identity"],
-                  "projection_generation_id": next_epoch(predecessor["projection_generation_id"]),
-                  "continuity_epoch": epoch, "boundary": source["invalidation"]["boundary"],
-                  "invalidation_oid": observed["invalidation"],
-                  "predecessor_receipt_ref_oid": predecessor["receipt_ref"] + "@" + predecessor["receipt_oid"],
-                  "expected_receipt_ref_schema": {"ref": ref, "schema": RECEIPT_SCHEMA},
-                  "transition_kind": "native-resume", "payload_source": "preimage",
-                  "failed_transition_epoch": None, "failed_transition_generation": None,
-                  "failed_transition_receipt_ref_oid": None, "head": predecessor["head"], "tree": predecessor["tree"]}
-    record = {"schema": "implementaudit.native-resume-epoch.v1", "transition": transition, "prepared": prepared,
-              "controller_oid": context["controller_oid"], "expected_pointer_oid": observed["pointer"],
-              "expected_marker_oid": observed["marker"], "failed_epoch_oid": None, "failed_pointer_oid": None}
-    validate_epoch(context, record, epoch)
-    epoch_oid = write_blob(context, canonical(record))
-    updates = retention_updates(context, [*observed.values(), predecessor["receipt_oid"],
-                                         prepared["archive_manifest_oid"], epoch_oid])
-    updates[epoch_ref(context, epoch)] = (epoch_oid, None)
-    guards = owner_guards(context, observed)
-    guards.update({"HEAD": predecessor["head"], predecessor["receipt_ref"]: predecessor["receipt_oid"]})
-    guards.update(archive_retention_guards(context, prepared))
-    update_refs(context, updates, guards, observation=observation)
-    return record, epoch_oid
+    return _allocate_migrated_epoch(context, prepared, observed, 'native-resume',
+                                    source['invalidation']['boundary'], observed['invalidation'], observation)
 
 
 def allocate_c02_correction_epoch(context, prepared, source, admission, *, observation=None):
     predecessor, observed = source['predecessor'], source['observed']
+    if predecessor != prepared['predecessor']:
+        raise RotationError("migrated preparation predecessor differs from the selected source")
     fresh = _c02_fresh_admission_v1(context, admission['correction_record_oid'], predecessor)
     if fresh != admission or observed['invalidation'] != admission['corrected_invalidation_oid']:
         raise CASFailure('C02 source or grant changed before its fresh allocation')
@@ -3779,138 +4840,217 @@ def allocate_c02_correction_epoch(context, prepared, source, admission, *, obser
     raw = ('\t'.join(('implementaudit.continuity-invalidation.v1', context['controller'],
                      context['controller_oid'], context['claim_id'], C02_BOUNDARY, event)) + '\n').encode()
     invalidation_oid = write_blob(context, raw)
-    transition = {'schema': C02_TRANSITION_SCHEMA, 'controller': context['controller'], 'claim_id': context['claim_id'],
-                  'run_root_identity': context['run_root_identity'], 'projection_generation_id': next_epoch(predecessor['projection_generation_id']),
-                  'continuity_epoch': epoch, 'boundary': C02_BOUNDARY, 'invalidation_oid': invalidation_oid,
-                  'predecessor_receipt_ref_oid': predecessor['receipt_ref'] + '@' + predecessor['receipt_oid'],
-                  'expected_receipt_ref_schema': {'ref': ref, 'schema': RECEIPT_SCHEMA},
-                  'transition_kind': 'c02-correction', 'payload_source': 'preimage',
-                  'failed_transition_epoch': None, 'failed_transition_generation': None,
-                  'failed_transition_receipt_ref_oid': None, 'head': predecessor['head'], 'tree': predecessor['tree']}
-    record = {'schema': 'implementaudit.c02-correction-epoch.v1', 'transition': transition, 'prepared': prepared,
-              'controller_oid': context['controller_oid'], 'expected_pointer_oid': observed['pointer'],
-              'expected_marker_oid': observed['marker'], 'failed_epoch_oid': None, 'failed_pointer_oid': None,
-              'c02_admission': admission}
+    return _allocate_migrated_epoch(context, prepared, observed, 'c02-correction',
+                                    C02_BOUNDARY, invalidation_oid, observation, admission=admission)
+
+
+def _allocate_migrated_epoch(context, prepared, observed, kind, boundary, invalidation_oid,
+                             observation, *, admission=None, review=None):
+    pred = prepared['predecessor']
+    epoch = next_epoch(pred['continuity_epoch'])
+    transition = projection_helper()._successor_transition(pred, kind, boundary, invalidation_oid)
+    record = dict(schema="implementaudit." + kind + "-epoch.v1", transition=transition, prepared=prepared,
+                  controller_oid=context['controller_oid'], expected_pointer_oid=observed['pointer'],
+                  expected_marker_oid=observed['marker'], failed_epoch_oid=None, failed_pointer_oid=None)
+    guards = owner_guards(context, observed)
+    guards.update({"HEAD": pred['head'], pred['receipt_ref']: pred['receipt_oid']})
+    retained = [*observed.values(), pred['receipt_oid'], invalidation_oid]
+    if kind == "ordinary-progress":
+        record['progress_review'] = review
+        retained.extend(_progress_evidence(review))
+        guards.update(_progress_slots(context, epoch))
+        guards.pop(epoch_ref(context, epoch))
+    elif kind == "c02-correction":
+        record['c02_admission'] = admission
+        correction = admission['correction_record_oid']
+        retained.extend([prepared['archive_manifest_oid'], admission['source_oid'], admission['grant_oid'], correction])
+        guards.update({admission['source_ref']: admission['source_oid'],
+                       admission['grant_ref']: admission['grant_oid'], anchor_ref(context, correction): correction})
+    elif kind == "native-resume":
+        retained.append(prepared['archive_manifest_oid'])
+    else:
+        raise RotationError("unknown migrated allocation")
     validate_epoch(context, record, epoch)
-    epoch_oid = write_blob(context, canonical(record))
-    updates = retention_updates(context, [*observed.values(), predecessor['receipt_oid'], prepared['archive_manifest_oid'],
-                                         invalidation_oid, epoch_oid, admission['source_oid'], admission['grant_oid'], admission['correction_record_oid']])
-    updates[epoch_ref(context, epoch)] = (epoch_oid, None)
-    updates[context['invalidation_ref']] = (invalidation_oid, observed['invalidation'])
-    guards = owner_guards(context, observed, exclude=('invalidation',))
-    guards.update({'HEAD': predecessor['head'], predecessor['receipt_ref']: predecessor['receipt_oid'],
-                   admission['source_ref']: admission['source_oid'],
-                   admission['grant_ref']: admission['grant_oid'],
-                   anchor_ref(context, admission['correction_record_oid']): admission['correction_record_oid']})
+    oid = write_blob(context, canonical(record))
+    updates = retention_updates(context, retained + [oid])
+    updates[epoch_ref(context, epoch)] = (oid, None)
+    if kind != "native-resume":
+        updates[context['invalidation_ref']] = (invalidation_oid, guards.pop(context['invalidation_ref']))
     guards.update(archive_retention_guards(context, prepared))
+    if kind == "ordinary-progress":
+        guards.update(_progress_maintenance(context))
     update_refs(context, updates, guards, observation=observation)
-    return record, epoch_oid
+    return record, oid
 
 
 def stage_observation(context, record, pointer_oid):
     observed = authorities(context)
-    if observed["controller"] != context["controller_oid"] or observed["invalidation"] != record["transition"]["invalidation_oid"]:
+    if observed['controller'] != context['controller_oid'] or observed['invalidation'] != record['transition']['invalidation_oid']:
         raise RotationError("NEWER_BOUNDARY_PREEMPTED_ROTATION: retain the native boundary and stop")
-    if observed["pointer"] != pointer_oid or observed["marker"] != record["expected_marker_oid"]:
+    if observed['pointer'] != pointer_oid or observed['marker'] != record['expected_marker_oid']:
         raise CASFailure("rotation pointer or permanent marker changed")
-    if (git(context["repo"], "rev-parse", "HEAD").decode().strip() != record["transition"]["head"]
-            or git(context["repo"], "rev-parse", "HEAD^{tree}").decode().strip() != record["transition"]["tree"]):
+    if (_git_text(context['repo'], "rev-parse", "HEAD") != record['transition']['head']
+            or _git_text(context['repo'], "rev-parse", "HEAD^{tree}") != record['transition']['tree']):
         raise RotationError("candidate changed during rotation")
     return observed
 
 
-def complete_epoch(context, record, epoch_oid, *, observation=None):
-    transition, prepared = record["transition"], record["prepared"]
-    stage_observation(context, record, record["expected_pointer_oid"])
-    final = projection_helper().finalize_canonical_projection(context["repo"], context["run_root"], prepared, transition)
-    pointer = validate_pointer(context, final["pointer"])
-    if Path(final["generation_dir"]) != context["run_root"] / "state-generations" / transition["projection_generation_id"]:
+def _pending_progress_phase(record, observed, intent):
+    """Classify an unreceipted allocation under the original live authority."""
+    transition = record['transition']
+    prior = record['expected_pointer_oid']
+    if (transition['transition_kind'] != 'ordinary-progress' or not prior
+            or observed['controller'] != record['controller_oid']
+            or observed['marker'] != record['expected_marker_oid'] or not observed['marker']
+            or observed['invalidation'] != transition['invalidation_oid']):
+        raise RotationError('ordinary progress preempted; reconcile retained allocation')
+    if intent is None:
+        if observed['pointer'] == prior:
+            return 'ALLOCATED'
+    elif intent['pointer_oid'] != prior:
+        if observed['pointer'] == prior:
+            return 'INTENT'
+        if observed['pointer'] == intent['pointer_oid']:
+            return 'POINTER'
+    raise RotationError('unreceipted progress pointer conflicts with retained intent')
+
+
+def _resume_progress(context, record, oid, observation):
+    tr, prepared = record['transition'], record['prepared']
+    repo = context['repo']
+    epoch = tr['continuity_epoch']
+    verify_custody(context)
+    _dg18_unheld_effect_v1(context)
+    intent, intent_oid = read_publication(context, record, oid, absent=True)
+    observed = authorities(context)
+    phase = _pending_progress_phase(record, observed, intent)
+    stage_observation(context, record, observed['pointer'])
+    pred = prepared['predecessor']
+    validate_prepared(context, prepared, pred, progress_action=record['progress_review']['manifest']['preview']['exact_next_action'])
+    previous = validate_pointer(context, _json_blob(repo, record['expected_pointer_oid']))
+    verify_marker(context, observed['marker'], previous)
+    verify_generation(context, previous)
+    observation.verify()
+    guards = transition_guards(context, observed, record, oid, intent_oid=intent_oid)
+    guards.update({receipt_ref(context, epoch): None, publication_ref(context, epoch): intent_oid,
+                   _typed_publication_ref(context, epoch): None})
+    if not refs_match(repo, guards):
+        raise RotationError('progress custody changed during reconciliation')
+    if phase == 'ALLOCATED':
+        return complete_epoch(context, record, oid, observation=observation, resume_progress=True)
+    pointer_oid = intent['pointer_oid']
+    pointer = validate_pointer(context, _json_blob(repo, pointer_oid))
+    if (pointer['archive_manifest_sha256'] != prepared['archive_manifest_sha256']
+            or pointer['exact_next_action'] != prepared['exact_next_action']):
+        raise RotationError('retained progress pointer does not match allocation')
+    verify_generation(context, pointer)
+    return _finish_publication(context, record, oid, pointer, pointer_oid, intent_oid, observation,
+                               pointer_landed=phase == 'POINTER')
+
+
+def complete_epoch(context, record, epoch_oid, *, observation=None, resume_progress=False):
+    transition, prepared = record['transition'], record['prepared']
+    stage_observation(context, record, record['expected_pointer_oid'])
+    final = projection_helper().finalize_canonical_projection(
+        context['repo'], context['run_root'], prepared, transition,
+        **({"resume_progress": True} if resume_progress else {}))
+    pointer = validate_pointer(context, final['pointer'])
+    if Path(final['generation_dir']) != context['run_root'] / "state-generations" / transition['projection_generation_id']:
         raise RotationError("final generation directory is outside exact custody")
-    for key in ("controller", "claim_id", "run_root_identity", "projection_generation_id", "continuity_epoch",
-                "invalidation_oid", "predecessor_receipt_ref_oid", "expected_receipt_ref_schema"):
-        if pointer[key] != transition[key]:
-            raise RotationError("finalized pointer substituted the owner transition")
-    if (pointer["archive_manifest_sha256"] != prepared["archive_manifest_sha256"]
-            or pointer["exact_next_action"] != prepared["exact_next_action"]):
+    if not _matches_transition(pointer, transition):
+        raise RotationError('finalized pointer substituted the owner transition')
+    if (pointer['archive_manifest_sha256'] != prepared['archive_manifest_sha256']
+            or pointer['exact_next_action'] != prepared['exact_next_action']):
         raise RotationError("finalized pointer substituted preserved bindings")
     verify_generation(context, pointer)
     pointer_oid = write_blob(context, canonical(pointer))
-    observed = stage_observation(context, record, record["expected_pointer_oid"])
-    intent = {"schema": "implementaudit.rotation-publication.v1", "controller": context["controller"],
-              "claim_id": context["claim_id"], "run_root_identity": context["run_root_identity"],
-              "continuity_epoch": transition["continuity_epoch"], "epoch_oid": epoch_oid,
-              "pointer_ref": context["pointer_ref"], "pointer_oid": pointer_oid,
-              "expected_pointer_oid": record["expected_pointer_oid"]}
+    observed = stage_observation(context, record, record['expected_pointer_oid'])
+    intent = {"schema": "implementaudit.rotation-publication.v1", "controller": context['controller'],
+              "claim_id": context['claim_id'], "run_root_identity": context['run_root_identity'],
+              "continuity_epoch": transition['continuity_epoch'], "epoch_oid": epoch_oid,
+              "pointer_ref": context['pointer_ref'], "pointer_oid": pointer_oid,
+              "expected_pointer_oid": record['expected_pointer_oid']}
     intent_oid = write_blob(context, canonical(intent))
     updates = retention_updates(context, [pointer_oid, intent_oid, epoch_oid, *observed.values()])
-    updates[publication_ref(context, transition["continuity_epoch"])] = (intent_oid, None)
-    update_refs(context, updates, transition_guards(context, observed, record, epoch_oid), observation=observation)
-    observed = stage_observation(context, record, record["expected_pointer_oid"])
-    updates = {}
-    updates[context["pointer_ref"]] = (pointer_oid, record["expected_pointer_oid"])
-    update_refs(context, updates, transition_guards(context, observed, record, epoch_oid,
-                exclude=("pointer",), intent_oid=intent_oid), observation=observation)
+    updates[publication_ref(context, transition['continuity_epoch'])] = (intent_oid, None)
+    guards = transition_guards(context, observed, record, epoch_oid)
+    if transition['transition_kind'] == 'ordinary-progress':
+        guards[receipt_ref(context, transition['continuity_epoch'])] = None
+    update_refs(context, updates, guards, observation=observation)
+    return _finish_publication(context, record, epoch_oid, pointer, pointer_oid, intent_oid, observation)
+
+
+def _finish_publication(context, record, epoch_oid, pointer, pointer_oid, intent_oid, observation, *,
+                        pointer_landed=False):
+    transition = record['transition']
+    if not pointer_landed:
+        observed = stage_observation(context, record, record['expected_pointer_oid'])
+        updates = {context['pointer_ref']: (pointer_oid, record['expected_pointer_oid'])}
+        guards = transition_guards(context, observed, record, epoch_oid, exclude=("pointer",), intent_oid=intent_oid)
+        if transition['transition_kind'] == 'ordinary-progress':
+            guards[receipt_ref(context, transition['continuity_epoch'])] = None
+        update_refs(context, updates, guards, observation=observation)
     # A fresh resolved read is mandatory after CAS; the finalizer's PASS is not a receipt.
     verify_generation(context, pointer)
     observed = stage_observation(context, record, pointer_oid)
-    receipt = [RECEIPT_SCHEMA, context["controller"], context["claim_id"], context["run_root_identity"],
-               pointer["continuity_epoch"], pointer["invalidation_oid"], context["pointer_ref"], pointer_oid,
-               pointer["state_sha256"], pointer["roadmap_sha256"], pointer["protected_manifest_sha256"],
-               pointer["archive_manifest_sha256"], pointer["exact_next_action"], pointer["predecessor_receipt_ref_oid"]]
+    receipt = [RECEIPT_SCHEMA, context['controller'], context['claim_id'], context['run_root_identity'],
+               pointer['continuity_epoch'], pointer['invalidation_oid'], context['pointer_ref'], pointer_oid,
+               pointer['state_sha256'], pointer['roadmap_sha256'], pointer['protected_manifest_sha256'],
+               pointer['archive_manifest_sha256'], pointer['exact_next_action'], pointer['predecessor_receipt_ref_oid']]
     receipt_oid = write_blob(context, ("\t".join(receipt) + "\n").encode())
-    ref = pointer["expected_receipt_ref_schema"]["ref"]
+    ref = pointer['expected_receipt_ref_schema']['ref']
     updates = retention_updates(context, [receipt_oid])
     updates[ref] = (receipt_oid, None)
     update_refs(context, updates, transition_guards(context, observed, record, epoch_oid, intent_oid=intent_oid), observation=observation)
     token = ref + "@" + receipt_oid
     receipt_matches_pointer(context, read_receipt(context, token), pointer, pointer_oid)
-    if observed["marker"] is None:
-        marker = [MARKER_SCHEMA, context["controller"], context["claim_id"], context["run_root_identity"],
-                  pointer["continuity_epoch"], context["pointer_ref"], POINTER_SCHEMA, ref, receipt_oid, "true"]
+    if observed['marker'] is None:
+        marker = [MARKER_SCHEMA, context['controller'], context['claim_id'], context['run_root_identity'],
+                  pointer['continuity_epoch'], context['pointer_ref'], POINTER_SCHEMA, ref, receipt_oid, "true"]
         marker_oid = write_blob(context, "\t".join(marker).encode())
         observed = stage_observation(context, record, pointer_oid)
         updates = retention_updates(context, [marker_oid])
-        updates[context["marker_ref"]] = (marker_oid, None)
+        updates[context['marker_ref']] = (marker_oid, None)
         guards = transition_guards(context, observed, record, epoch_oid, exclude=("marker",), intent_oid=intent_oid)
         guards[ref] = receipt_oid
         update_refs(context, updates, guards, observation=observation)
     joined = require_current_generation_join_v1(context)
-    if joined["pointer_oid"] != pointer_oid or joined["receipt_token"] != token:
+    if joined['pointer_oid'] != pointer_oid or joined['receipt_token'] != token:
         raise RotationError("terminal currentness JOIN did not bind this completed transaction")
     return {"status": {"recovery": "RECOVERED_PRIOR", "rotation": "ROTATED", "native-resume": "RESUMED",
-                       "c02-correction": "CORRECTED_FRESH"}[transition["transition_kind"]],
-            "receipt_token": token, "pointer_token": context["pointer_ref"] + "@" + pointer_oid,
-            "continuity_epoch": transition["continuity_epoch"], "marker_oid": joined["marker_oid"]}
+                       "ordinary-progress": "PUBLISHED", "c02-correction": "CORRECTED_FRESH"}[transition['transition_kind']],
+            "receipt_token": token, "pointer_token": context['pointer_ref'] + "@" + pointer_oid,
+            "continuity_epoch": transition['continuity_epoch'], "marker_oid": joined['marker_oid']}
 
 
 def recover_failed_epoch(context, failed, failed_oid):
     verify_custody(context)
     observed = authorities(context)
-    transition = failed["transition"]
-    if observed["controller"] != context["controller_oid"]:
+    transition = failed['transition']
+    if observed['controller'] != context['controller_oid']:
         raise RotationError("controller changed; no compensation outside current custody")
-    if transition["transition_kind"] != "rotation":
+    if transition['transition_kind'] != "rotation":
         raise RotationError("recovery outcome is uncertain; a recovery epoch cannot be reused")
-    expected = failed["expected_pointer_oid"]
-    if observed["pointer"] != expected:
+    expected = failed['expected_pointer_oid']
+    if observed['pointer'] != expected:
         intent, intent_oid = read_publication(context, failed, failed_oid, absent=True)
-        ours = intent is not None and observed["pointer"] == intent["pointer_oid"]
+        ours = intent is not None and observed['pointer'] == intent['pointer_oid']
         if not ours:
             winner = require_current_generation_join_v1(context)
-            return {"status": "VERIFIED_WINNER", "receipt_token": winner["receipt_token"],
-                    "pointer_token": context["pointer_ref"] + "@" + winner["pointer_oid"],
-                    "marker_oid": winner["marker_oid"]}
-    if observed["invalidation"] != transition["invalidation_oid"]:
+            return {"status": "VERIFIED_WINNER", "receipt_token": winner['receipt_token'],
+                    "pointer_token": context['pointer_ref'] + "@" + winner['pointer_oid'],
+                    "marker_oid": winner['marker_oid']}
+    if observed['invalidation'] != transition['invalidation_oid']:
         raise RotationError("NEWER_BOUNDARY_PREEMPTED_ROTATION: no compensation over another event")
-    if observed["marker"] != failed["expected_marker_oid"]:
-        if (failed["expected_marker_oid"] is not None or observed["marker"] is None
-                or observed["pointer"] is None):
+    if observed['marker'] != failed['expected_marker_oid']:
+        if (failed['expected_marker_oid'] is not None or observed['marker'] is None
+                or observed['pointer'] is None):
             raise RotationError("permanent marker changed outside the failed first migration")
-        pointer = validate_pointer(context, decode_json(read_blob(context["repo"], observed["pointer"])))
-        verify_marker(context, observed["marker"], pointer)
-    prepared = failed["prepared"]
-    validate_prepared(context, prepared, prepared["predecessor"])
-    read_receipt(context, prepared["predecessor"]["receipt_ref"] + "@" + prepared["predecessor"]["receipt_oid"])
+        pointer = _read_pointer(context, observed['pointer'])
+        verify_marker(context, observed['marker'], pointer)
+    prepared = failed['prepared']
+    validate_prepared(context, prepared, prepared['predecessor'])
+    read_receipt(context, prepared['predecessor']['receipt_ref'] + "@" + prepared['predecessor']['receipt_oid'])
     with RetainedInputs(retained_owner_paths(context)) as observation:
         record, epoch_oid = allocate_epoch(context, prepared, observed, failed=failed, failed_oid=failed_oid, observation=observation)
         try:
@@ -3920,21 +5060,43 @@ def recover_failed_epoch(context, failed, failed_oid):
 
 
 @_scoped_git
-def run_canonical_rotation_v1(context, owner_map_path, calibration, *, tokenizer_encoding=None, native_input=False):
+def _selected_or_contract(context, helper):
+    fresh = _FRESH_NATIVE_OPERATION_V1.get()
+    if fresh is not None:
+        if context != fresh[0]:
+            raise RotationError('foreign active native operation')
+        return helper.fresh_canary_or_calibration_contract_v1()
+    selected = _native_selection_v1(context)
+    if selected['source_owner'] == 'codex-owned-stdio-window-v2':
+        if _held_window_activation_v2(context, selected) is None:
+            raise RotationError('window owner requires a held activation')
+        return helper.window_calibration_r2()
+    return helper.full_or_calibration_contract_v1()
+
+
+@_with_forwarded_owner_operation_v1
+@_scoped_git
+def run_canonical_rotation_v1(context, owner_map_path, calibration, *, tokenizer_encoding=None, native_input=False,
+                              archive_profile=None, successor_output_profile=None, _owner_operation_v1=None):
     if type(native_input) is not bool:
         raise RotationError("native input selection must be explicit")
     if native_input and tokenizer_encoding is None:
         raise RotationError("native input selection requires the exact offline tokenizer encoding")
+    if archive_profile is not None and archive_profile not in ('pointer-v2', 'group-v1'):
+        raise RotationError('unknown hot archive representation')
+    if successor_output_profile is not None and successor_output_profile != 'pooled-pair-v1':
+        raise RotationError('unknown successor output profile')
     with rotation_lease(context):
+        _superseding_action(context)
         predecessor_read = _NativePredecessorReadV1(context) if native_input else None
         predecessor = predecessor_read.predecessor() if predecessor_read is not None else resolve_predecessor(context)
         owner_map_path = Path(owner_map_path)
         if not owner_map_path.is_absolute():
-            owner_map_path = context["run_root"] / owner_map_path
-        if not owner_map_path.is_relative_to(context["run_root"]):
+            owner_map_path = context['run_root'] / owner_map_path
+        if not owner_map_path.is_relative_to(context['run_root']):
             raise RotationError("owner map is outside the claimed run root")
-        paths = [*retained_owner_paths(context), context["repo"] / predecessor["state_path"],
-                 context["repo"] / predecessor["roadmap_path"]]
+        paths = [*retained_owner_paths(context), context['repo'] / predecessor['state_path'],
+                 context['repo'] / predecessor['roadmap_path']]
         # The cheap path need not possess an owner map. Triggered preparation itself
         # validates it, and an existing map is held for the entire transaction.
         if os.path.lexists(owner_map_path):
@@ -3942,22 +5104,31 @@ def run_canonical_rotation_v1(context, owner_map_path, calibration, *, tokenizer
         if native_input:
             paths.append(Path(__file__).absolute().with_name('canonical_rotation_inputs.py'))
         with RetainedInputs(paths) as observation, contextlib.ExitStack() as native_scope:
-            generation = next_epoch(predecessor["projection_generation_id"])
+            generation = next_epoch(predecessor['projection_generation_id'])
             helper = projection_helper()
             token_input = {}
+            if archive_profile is not None:
+                token_input['profile'] = archive_profile
+            if successor_output_profile is not None:
+                token_input['successor_output_profile'] = successor_output_profile
+            if _owner_operation_v1 is not None:
+                token_input['_owner_operation_v1'] = _owner_operation_v1
             if tokenizer_encoding is not None:
                 # Data only: retained exact encoding bytes, never caller code or
                 # a caller-authored count/context-health envelope.
                 token_input['tokenizer_bytes'] = read_regular(Path(tokenizer_encoding).absolute())
             native_lease = None
             if native_input:
-                if calibration not in helper._live_or_calibrations_v1():
+                if (calibration not in helper._live_or_calibrations_v1()
+                        or calibration != _selected_or_contract(context, helper)):
                     raise RotationError("native input requires the exact complete OR policy")
                 source = tuple(read_regular(context['repo'] / predecessor[key + '_path'])
                                for key in ('state', 'roadmap'))
-                if any(hashlib.sha256(raw).hexdigest() != predecessor[key + '_sha256']
+                if any(_sha256(raw) != predecessor[key + '_sha256']
                        for key, raw in zip(('state', 'roadmap'), source)):
                     raise RotationError("native input source differs from exact predecessor")
+                if archive_profile is not None or any(re.search(br'"protected_row_encoding"\s*:', raw) for raw in source):
+                    helper._select_archive_profile({'bodies': helper._preliminary_pair_v1(*source)}, archive_profile)
                 source_bytes = sum(map(len, source))
                 source_tokens = sum(helper.count_rotation_tokens_v1(token_input['tokenizer_bytes'], source))
                 native_subject = helper._native_subject(predecessor)
@@ -3967,16 +5138,34 @@ def run_canonical_rotation_v1(context, owner_map_path, calibration, *, tokenizer
                 native_lease = native_scope.enter_context(helper.native_inputs_module_v1().rotation_input_lease_v1(
                     native_subject, source_bytes, source_tokens))
                 token_input['native_observation'] = native_lease
-            prepared = helper.prepare_canonical_draft(context["repo"], context["run_root"],
-                        context["controller"], generation, owner_map_path, predecessor, calibration, **token_input)
+            preparation_args = (context['repo'], context['run_root'], context['controller'], generation,
+                                owner_map_path, predecessor, calibration)
+            preparation_options = dict(token_input, _before_archive=lambda: _dg18_maintenance_effect_v1(
+                context, 'read_selected_dg18_rotation_hold_v1'))
+            try:
+                prepared = helper.prepare_canonical_draft(*preparation_args, **preparation_options)
+            except Exception as exc:
+                if type(exc) is not getattr(helper, '_CompletePreparationV1', None):
+                    raise
+                target = next_epoch(predecessor['continuity_epoch'])
+                if any(read_ref(context['repo'], ref) is not None for ref in
+                       (epoch_ref(context, target), publication_ref(context, target), receipt_ref(context, target))):
+                    raise RotationError('retained allocation requires its existing recovery owner') from exc
+                observation.verify()
+                guards = predecessor_guards(context, predecessor)
+                if not refs_match(context['repo'], guards):
+                    raise RotationError('preparation predecessor changed before complete read') from exc
+                prepared = helper._read_complete_preparation_v1(*preparation_args, **preparation_options)
             observation.verify()
             if type(prepared) is dict and prepared.get("triggered") is False:
-                if read_refs(context['repo'], predecessor_guards(context, predecessor)) != predecessor_guards(context, predecessor):
+                if not refs_match(context['repo'], predecessor_guards(context, predecessor)):
                     raise RotationError("source changed during cheap-path admission")
-                result = {"status": "NOT_TRIGGERED", "receipt_token": predecessor["receipt_ref"] + "@" + predecessor["receipt_oid"]}
+                result = {"status": "NOT_TRIGGERED", "receipt_token": predecessor['receipt_ref'] + "@" + predecessor['receipt_oid']}
                 if native_lease is not None:
                     helper._verify_live_native_lease(native_lease, predecessor, source_bytes, source_tokens)
-                    result.update(input_scope='BYTES_TOKENS_AND_CONFIGURED_HEADROOM',
+                    result.update(input_scope=('BYTES_TOKENS_AND_NATIVE_REMAINING_WINDOW'
+                                               if calibration == helper.window_calibration_r2()
+                                               else 'BYTES_TOKENS_AND_CONFIGURED_HEADROOM'),
                                   context_health_semantics=prepared['native_input']['observation']['health_semantics'],
                                   context_health_bp=prepared['context_health_bp'],
                                   live_bytes=prepared['live_bytes'], live_tokens=prepared['live_tokens'])
@@ -3985,7 +5174,7 @@ def run_canonical_rotation_v1(context, owner_map_path, calibration, *, tokenizer
                                   live_bytes=prepared['live_bytes'], live_tokens=prepared['live_tokens'])
                 return result
             validate_prepared(context, prepared, predecessor)
-            if read_refs(context['repo'], predecessor_guards(context, predecessor)) != predecessor_guards(context, predecessor):
+            if not refs_match(context['repo'], predecessor_guards(context, predecessor)):
                 raise RotationError("source boundary or authority changed during F2")
             observed = authorities(context)
             if native_lease is not None:
@@ -4007,9 +5196,18 @@ def run_canonical_rotation_v1(context, owner_map_path, calibration, *, tokenizer
             except Exception as exc:
                 observation.verify()
                 try:
+                    _check_forwarded_owner_operation_v1()
                     return recover_failed_epoch(context, record, epoch_oid)
                 except Exception as recovery_exc:
                     raise RotationError(str(recovery_exc)) from exc
+
+
+def _fresh_transition_paths(context, epoch, predecessor, kind):
+    if any(read_ref(context['repo'], ref) is not None for ref in
+           (epoch_ref(context, epoch), publication_ref(context, epoch), receipt_ref(context, epoch))):
+        raise RotationError(kind + '_ALLOCATION_EXISTS: retained partial publication requires inspection')
+    generation = context['run_root'] / 'state-generations' / predecessor['projection_generation_id']
+    return retained_generation_paths(context, generation)
 
 
 @_scoped_git
@@ -4025,31 +5223,29 @@ def resume_native_generation_v1(context, boundary, epoch, pointer_token, invalid
         except RotationError:
             pass
         else:
-            record, _ = read_epoch(context, joined["pointer"]["continuity_epoch"])
-            transition = record["transition"]
-            if (transition["transition_kind"] == "native-resume" and transition["continuity_epoch"] == epoch
-                    and transition["boundary"] == boundary and transition["invalidation_oid"] == expected_invalidation
-                    and record["expected_pointer_oid"] == expected_pointer):
-                return {"status": "ALREADY_RESUMED", "receipt_token": joined["receipt_token"],
-                        "pointer_token": context["pointer_ref"] + "@" + joined["pointer_oid"],
-                        "continuity_epoch": epoch, "marker_oid": joined["marker_oid"]}
+            record, _ = read_epoch(context, joined['pointer']['continuity_epoch'])
+            transition = record['transition']
+            if (transition['transition_kind'] == "native-resume" and transition['continuity_epoch'] == epoch
+                    and transition['boundary'] == boundary and transition['invalidation_oid'] == expected_invalidation
+                    and record['expected_pointer_oid'] == expected_pointer):
+                return {"status": "ALREADY_RESUMED", "receipt_token": joined['receipt_token'],
+                        "pointer_token": context['pointer_ref'] + "@" + joined['pointer_oid'],
+                        "continuity_epoch": epoch, "marker_oid": joined['marker_oid']}
             raise RotationError("native resume tokens do not identify one exact completed native successor")
+        _superseding_action(context)
+        _dg18_unheld_effect_v1(context)
         source = bound_native_resume_source(context, pointer_token, invalidation_token)
-        predecessor = source["predecessor"]
-        if boundary != source["invalidation"]["boundary"] or epoch != next_epoch(predecessor["continuity_epoch"]):
+        predecessor = source['predecessor']
+        if boundary != source['invalidation']['boundary'] or epoch != next_epoch(predecessor['continuity_epoch']):
             raise RotationError("native resume boundary or next epoch differs from the retained source")
-        if any(read_ref(context["repo"], ref) is not None for ref in
-               (epoch_ref(context, epoch), publication_ref(context, epoch), receipt_ref(context, epoch))):
-            raise RotationError("NATIVE_RESUME_ALLOCATION_EXISTS: retained partial publication requires inspection")
-        generation_dir = context["run_root"] / "state-generations" / predecessor["projection_generation_id"]
-        paths = [*retained_owner_paths(context), *(generation_dir / name for name in
-                 ("STATE.md", "ROADMAP.md", "protected-state.json", "archive-manifest.json", "generation-manifest.json"))]
+        paths = _fresh_transition_paths(context, epoch, predecessor, 'NATIVE_RESUME')
         with RetainedInputs(paths) as observation:
-            prepared = projection_helper().prepare_native_resume_draft(context["repo"], context["run_root"],
-                        context["controller"], next_epoch(predecessor["projection_generation_id"]), predecessor)
+            prepared = projection_helper().prepare_native_resume_draft(context['repo'], context['run_root'],
+                        context['controller'], next_epoch(predecessor['projection_generation_id']), predecessor,
+                        native_boundary=source['invalidation']['boundary'])
             observation.verify()
             validate_prepared(context, prepared, predecessor)
-            if authorities(context) != source["observed"]:
+            if authorities(context) != source['observed']:
                 raise RotationError("newer boundary or source authority preempted native resume preparation")
             record, epoch_oid = allocate_native_resume_epoch(context, prepared, source, observation=observation)
             try:
@@ -4087,23 +5283,20 @@ def run_c02_correction_v1(context, correction_record_oid):
             # Even a no-effect retry must not return the now-stale receipt.
             current = require_current_generation_join_v1(context)
             if (current['pointer_oid'] != joined['pointer_oid'] or current['receipt_token'] != joined['receipt_token']
-                    or read_refs(context['repo'], guards) != guards):
+                    or not refs_match(context['repo'], guards)):
                 raise CASFailure('C02 exact retry currentness or grant revision changed during readback')
             return {'status': 'ALREADY_CORRECTED', 'receipt_token': joined['receipt_token'],
                     'pointer_token': context['pointer_ref'] + '@' + joined['pointer_oid'],
                     'continuity_epoch': joined['pointer']['continuity_epoch'], 'marker_oid': joined['marker_oid']}
+        _superseding_action(context)
+        _dg18_unheld_effect_v1(context)
         source = native_resume_source(context)
         predecessor = source['predecessor']
         if source['observed']['invalidation'] != correction['observation']['invalidation_oid']:
             raise CASFailure('C02 correction was preempted by a newer genuine boundary')
         admission = _c02_fresh_admission_v1(context, correction_record_oid, predecessor)
         epoch = next_epoch(predecessor['continuity_epoch'])
-        if any(read_ref(context['repo'], ref) is not None for ref in
-               (epoch_ref(context, epoch), publication_ref(context, epoch), receipt_ref(context, epoch))):
-            raise RotationError('C02_TRANSITION_ALLOCATION_EXISTS: retained partial publication requires inspection')
-        generation = context['run_root'] / 'state-generations' / predecessor['projection_generation_id']
-        paths = [*retained_owner_paths(context), *(generation / name for name in
-                 ('STATE.md', 'ROADMAP.md', 'protected-state.json', 'archive-manifest.json', 'generation-manifest.json'))]
+        paths = _fresh_transition_paths(context, epoch, predecessor, 'C02_TRANSITION')
         with RetainedInputs(paths) as observation:
             observation = _c02_compose_live_inputs_v1(context, observation)
             helper = projection_helper()
@@ -4129,24 +5322,25 @@ def run_c02_correction_v1(context, correction_record_oid):
 def recover_rotation_v1(context):
     with rotation_lease(context):
         observed = authorities(context)
-        if observed["controller"] != context["controller_oid"]:
+        if observed['controller'] != context['controller_oid']:
             raise RotationError("recovery controller custody changed")
         try:
             joined = require_current_generation_join_v1(context)
         except (RotationError, LegacyRoute):
             pass
         else:
-            return {"status": "ALREADY_CURRENT", "receipt_token": joined["receipt_token"],
-                    "pointer_token": context["pointer_ref"] + "@" + joined["pointer_oid"],
-                    "marker_oid": joined["marker_oid"]}
-        invalidation = invalidation_record(context, observed["invalidation"])
-        if invalidation is None or invalidation["boundary"] != "canonical-state-rotation":
+            return {"status": "ALREADY_CURRENT", "receipt_token": joined['receipt_token'],
+                    "pointer_token": context['pointer_ref'] + "@" + joined['pointer_oid'],
+                    "marker_oid": joined['marker_oid']}
+        _superseding_action(context)
+        invalidation = invalidation_record(context, observed['invalidation'])
+        if invalidation is None or invalidation['boundary'] != "canonical-state-rotation":
             raise RotationError("no recoverable owned rotation invalidation; native boundary remains authoritative")
-        match = re.fullmatch(r"canonical-state-rotation/(G[0-9A-F]{4})/([0-9a-f]{64})", invalidation["event"])
+        match = re.fullmatch(r"canonical-state-rotation/(G[0-9A-F]{4})/([0-9a-f]{64})", invalidation['event'])
         if not match:
             raise RotationError("rotation invalidation has no exact retained epoch")
         record, oid = read_epoch(context, match[1])
-        if record["transition"]["invalidation_oid"] != observed["invalidation"]:
+        if record['transition']['invalidation_oid'] != observed['invalidation']:
             raise RotationError("recovery epoch is not the current invalidation")
         return recover_failed_epoch(context, record, oid)
 
@@ -4159,66 +5353,98 @@ def invalidate_current_generation_v1(context, boundary, event, *, _expected_old=
     observed = managed(context)
     if _expected_old is not None and observed != _expected_old:
         raise CASFailure("controlled C02 fault was preempted by a genuine boundary")
-    raw = ("\t".join(("implementaudit.continuity-invalidation.v1", context["controller"],
-                      context["controller_oid"], context["claim_id"], boundary, event)) + "\n").encode()
-    oid = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+    raw = ("\t".join(("implementaudit.continuity-invalidation.v1", context['controller'],
+                      context['controller_oid'], context['claim_id'], boundary, event)) + "\n").encode()
+    oid = _typed_blob_oid(raw)
     # A physical occurrence has one boundary kind. Reuse existing append-only
     # object anchors to distinguish exact retry from conflicting provenance;
     # neither an observer nor another event/currentness store is introduced.
     for kind in sorted((BOUNDARIES | {"canonical-state-rotation", C02_BOUNDARY}) - {boundary}):
-        other = ("\t".join(("implementaudit.continuity-invalidation.v1", context["controller"],
-                            context["controller_oid"], context["claim_id"], kind, event)) + "\n").encode()
-        other_oid = hashlib.sha1(b"blob " + str(len(other)).encode() + b"\0" + other).hexdigest()
-        retained = read_ref(context["repo"], anchor_ref(context, other_oid))
+        other = ("\t".join(("implementaudit.continuity-invalidation.v1", context['controller'],
+                            context['controller_oid'], context['claim_id'], kind, event)) + "\n").encode()
+        other_oid = _typed_blob_oid(other)
+        retained = read_ref(context['repo'], anchor_ref(context, other_oid))
         if retained is not None:
             require_anchor(context, other_oid)
-        if retained is not None or observed["invalidation"] == other_oid:
+        if retained is not None or observed['invalidation'] == other_oid:
             raise RotationError("physical boundary occurrence has conflicting retained boundary kinds")
-    if observed["invalidation"] == oid:
-        return context["invalidation_ref"] + "@" + oid
+    if observed['invalidation'] == oid:
+        return context['invalidation_ref'] + "@" + oid
     # The source owner's stronger behavior is preserved: a genuinely newer event
     # is admitted even while the previous receipt is stale. No require-current here.
-    if read_ref(context["repo"], anchor_ref(context, oid)) is not None:
+    if read_ref(context['repo'], anchor_ref(context, oid)) is not None:
         raise RotationError("historical boundary occurrence cannot be replayed as new")
     if write_blob(context, raw) != oid:
         raise RotationError("native invalidation bytes changed before publication")
     updates = retention_updates(context, [*observed.values(), oid])
-    updates[context["invalidation_ref"]] = (oid, observed["invalidation"])
+    updates[context['invalidation_ref']] = (oid, observed['invalidation'])
     update_refs(context, updates, owner_guards(context, observed, exclude=("invalidation",)), observation=_observation)
-    return context["invalidation_ref"] + "@" + oid
+    return context['invalidation_ref'] + "@" + oid
+
+
+def _model_component_v1(state, roadmap, component):
+    helper = projection_helper()
+    helper._check_memory_budget(len(state) + len(roadmap))
+    try:
+        raw = helper._hot_projection_module._v2_model_view_pair(
+            state, roadmap, component, helper._hot_projection_module.PROTECTED_EXPANSION_LIMIT)
+    except ValueError as exc:
+        raise RotationError(str(exc)) from exc
+    helper._check_memory_budget()
+    return raw
 
 
 @_scoped_git
-def read_component(context, component, expected_pointer=None):
+def read_component(context, component, expected_pointer=None, *, model_view=False):
     if component not in {"STATE", "ROADMAP"}:
         raise RotationError("canonical component must be STATE or ROADMAP")
+    if type(model_view) is not bool:
+        raise RotationError('model view selection must be explicit')
     try:
         managed(context)
     except LegacyRoute:
         if expected_pointer not in (None, "none"):
             raise RotationError("legacy reader expected-pointer mismatch")
-        token = owner_call(context["repo"], "--require-current-continuity", context["controller"])
-        raw = read_regular(context["run_root"] / (component + ".md"))
-        if owner_call(context["repo"], "--require-current-continuity", context["controller"]) != token:
+        if model_view:
+            before = resolve_pre_pointer_guards(context)
+            pair = [read_regular(context['run_root'] / (role + '.md')) for role in ('STATE', 'ROADMAP')]
+            if any(_sha256(raw) != before['predecessor'][role.lower() + '_sha256']
+                   for role, raw in zip(('STATE', 'ROADMAP'), pair)):
+                raise RotationError('typed model read differs from the exact verified pair')
+            result = _model_component_v1(*pair, component)
+            if resolve_pre_pointer_guards(context) != before:
+                raise RotationError('typed predecessor changed during model read')
+            return result
+        token = owner_call(context['repo'], "--require-current-continuity", context['controller'])
+        raw = read_regular(context['run_root'] / (component + ".md"))
+        if owner_call(context['repo'], "--require-current-continuity", context['controller']) != token:
             raise RotationError("legacy pair changed during separate read")
         return raw
     joined = require_current_generation_join_v1(context)
-    if expected_pointer is not None and expected_pointer != context["pointer_ref"] + "@" + joined["pointer_oid"]:
+    if expected_pointer is not None and expected_pointer != context['pointer_ref'] + "@" + joined['pointer_oid']:
         raise RotationError("current pointer changed between separate reads")
+    if model_view:
+        state, roadmap = joined['state_bytes'], joined['roadmap_bytes']
+        del joined
+        return _model_component_v1(state, roadmap, component)
     return joined[component.lower() + "_bytes"]
+
+
+def _generation_outputs(context, joined):
+    generation = context['run_root'] / "state-generations" / joined['pointer']['projection_generation_id']
+    return {"receipt_token": joined['receipt_token'], "marker_oid": joined['marker_oid'],
+            "state_path": str(joined['state_path']), "roadmap_path": str(joined['roadmap_path']),
+            "protected_manifest_path": str(generation / "protected-state.json"),
+            "archive_manifest_path": str(generation / "archive-manifest.json"), "pointer": joined['pointer']}
 
 
 @_scoped_git
 def resolve_generation(context):
     joined = require_current_generation_join_v1(context)
-    generation = context["run_root"] / "state-generations" / joined["pointer"]["projection_generation_id"]
-    return {"schema": "implementaudit.canonical-generation-resolution.v1", "controller": context["controller"],
-            "claim_id": context["claim_id"], "run_root_identity": context["run_root_identity"],
-            "pointer_token": context["pointer_ref"] + "@" + joined["pointer_oid"],
-            "receipt_token": joined["receipt_token"], "marker_oid": joined["marker_oid"],
-            "state_path": str(joined["state_path"]), "roadmap_path": str(joined["roadmap_path"]),
-            "protected_manifest_path": str(generation / "protected-state.json"),
-            "archive_manifest_path": str(generation / "archive-manifest.json"), "pointer": joined["pointer"]}
+    return {"schema": "implementaudit.canonical-generation-resolution.v1", "controller": context['controller'],
+            "claim_id": context['claim_id'], "run_root_identity": context['run_root_identity'],
+            "pointer_token": context['pointer_ref'] + "@" + joined['pointer_oid'],
+            **_generation_outputs(context, joined)}
 
 
 @_scoped_git
@@ -4247,8 +5473,8 @@ def resolve_retained_predecessor_v1(context, receipt_token, expected_current):
         if requested_epoch > epoch_number(opening['pointer']['continuity_epoch']):
             raise RotationError('HISTORY_UNREACHABLE: requested receipt is beyond the actual current tip')
         guards = owner_guards(context, observed)
-        guards['HEAD'] = git(context['repo'], 'rev-parse', 'HEAD').decode().strip()
-        head_tree = git(context['repo'], 'rev-parse', 'HEAD^{tree}').decode().strip()
+        guards['HEAD'] = _git_text(context['repo'], 'rev-parse', 'HEAD')
+        head_tree = _git_text(context['repo'], 'rev-parse', 'HEAD^{tree}')
         held_generations = set()
 
         def guard(ref, oid):
@@ -4271,9 +5497,7 @@ def resolve_retained_predecessor_v1(context, receipt_token, expected_current):
         def hold_generation(generation):
             if generation not in held_generations:
                 directory = context['run_root'] / 'state-generations' / generation
-                generation_custody.enter_context(RetainedInputs([directory / name for name in
-                    ('STATE.md', 'ROADMAP.md', 'protected-state.json', 'archive-manifest.json',
-                     'generation-manifest.json')]))
+                generation_custody.enter_context(RetainedInputs([directory / name for name in _GENERATION_FILES]))
                 held_generations.add(generation)
 
         # A failed first-migration receipt may predate the permanent marker.
@@ -4304,26 +5528,21 @@ def resolve_retained_predecessor_v1(context, receipt_token, expected_current):
             if candidate_epoch < requested_epoch:
                 raise RotationError('HISTORY_UNREACHABLE: requested receipt is not an actual predecessor')
             pointer_oid = receipt['pointer_oid']
-            pointer = validate_pointer(context, decode_json(read_blob(context['repo'], pointer_oid)))
+            pointer = _read_pointer(context, pointer_oid)
             receipt_matches_pointer(context, receipt, pointer, pointer_oid)
             record, epoch_oid = read_epoch(context, receipt['continuity_epoch'])
             intent, intent_oid = read_publication(context, record, epoch_oid)
             if intent['pointer_oid'] != pointer_oid:
                 raise RotationError('HISTORY_PUBLICATION_MISMATCH: retained receipt has another publication')
             transition, prepared = record['transition'], record['prepared']
-            for key in ('controller', 'claim_id', 'run_root_identity', 'projection_generation_id',
-                        'continuity_epoch', 'invalidation_oid', 'predecessor_receipt_ref_oid',
-                        'expected_receipt_ref_schema'):
-                if pointer[key] != transition[key]:
-                    raise RotationError('HISTORY_ALLOCATION_MISMATCH: retained pointer differs from its allocation')
+            if not _matches_transition(pointer, transition):
+                raise RotationError('HISTORY_ALLOCATION_MISMATCH: retained pointer differs from its allocation')
             if record['expected_marker_oid'] is not None:
                 if record['expected_marker_oid'] != opening['marker_oid']:
                     raise RotationError('HISTORY_MARKER_MISMATCH: permanent marker was replaced')
             elif candidate_epoch > marker_epoch:
                 raise RotationError('HISTORY_MARKER_MISMATCH: later allocation omitted the permanent marker')
-            if (pointer['archive_manifest_sha256'] != prepared['archive_manifest_sha256']
-                    or pointer['exact_next_action'] != prepared['exact_next_action']
-                    or read_ref(context['repo'], prepared['archive_ref']) != prepared['archive_manifest_oid']):
+            if _archive_mismatch(context, pointer, prepared):
                 raise RotationError('HISTORY_ARCHIVE_MISMATCH: retained pointer changed its source archive')
             for ref, oid in archive_retention_guards(context, prepared).items():
                 guard(ref, oid)
@@ -4377,8 +5596,8 @@ def resolve_retained_predecessor_v1(context, receipt_token, expected_current):
         closing = require_current_generation_join_v1(context)
         if (closing['receipt_token'] != opening['receipt_token'] or closing['pointer'] != opening['pointer']
                 or closing['pointer_oid'] != opening['pointer_oid'] or closing['marker_oid'] != opening['marker_oid']
-                or authorities(context) != observed or read_refs(context['repo'], guards) != guards
-                or git(context['repo'], 'rev-parse', 'HEAD^{tree}').decode().strip() != head_tree):
+                or authorities(context) != observed or not refs_match(context['repo'], guards)
+                or _git_text(context['repo'], 'rev-parse', 'HEAD^{tree}') != head_tree):
             raise RotationError('HISTORY_READ_CHANGED: current tip or historical custody changed during observation')
         verify_custody(context)
         _verify_claim_load_identity_v1()
@@ -4389,28 +5608,30 @@ def resolve_retained_predecessor_v1(context, receipt_token, expected_current):
 @_scoped_git
 def resolve_resume_generation(context):
     source = native_resume_source(context)
-    joined, observed = source["joined"], source["observed"]
-    generation = context["run_root"] / "state-generations" / joined["pointer"]["projection_generation_id"]
+    joined, observed = source['joined'], source['observed']
     return {"schema": "implementaudit.native-resume-source.v1", "status": "PRE_RESUME_EVIDENCE",
-            "controller": context["controller"], "claim_id": context["claim_id"],
-            "run_root_identity": context["run_root_identity"],
-            "pointer_token": context["pointer_ref"] + "@" + observed["pointer"],
-            "invalidation_token": context["invalidation_ref"] + "@" + observed["invalidation"],
-            "boundary": source["invalidation"]["boundary"],
-            "next_continuity_epoch": next_epoch(joined["pointer"]["continuity_epoch"]),
-            "next_projection_generation_id": next_epoch(joined["pointer"]["projection_generation_id"]),
-            "receipt_token": joined["receipt_token"], "marker_oid": joined["marker_oid"],
-            "state_path": str(joined["state_path"]), "roadmap_path": str(joined["roadmap_path"]),
-            "protected_manifest_path": str(generation / "protected-state.json"),
-            "archive_manifest_path": str(generation / "archive-manifest.json"), "pointer": joined["pointer"]}
+            "controller": context['controller'], "claim_id": context['claim_id'],
+            "run_root_identity": context['run_root_identity'],
+            "pointer_token": context['pointer_ref'] + "@" + observed['pointer'],
+            "invalidation_token": context['invalidation_ref'] + "@" + observed['invalidation'],
+            "boundary": source['invalidation']['boundary'],
+            "next_continuity_epoch": next_epoch(joined['pointer']['continuity_epoch']),
+            "next_projection_generation_id": next_epoch(joined['pointer']['projection_generation_id']),
+            **_generation_outputs(context, joined)}
 
 
 @_scoped_git
-def read_resume_component(context, component, pointer_token, invalidation_token):
+def read_resume_component(context, component, pointer_token, invalidation_token, *, model_view=False):
     if component not in {"STATE", "ROADMAP"}:
         raise RotationError("native resume component must be STATE or ROADMAP")
+    if type(model_view) is not bool:
+        raise RotationError('model view selection must be explicit')
     source = bound_native_resume_source(context, pointer_token, invalidation_token)
-    return source["joined"][component.lower() + "_bytes"]
+    if model_view:
+        state, roadmap = source['joined']['state_bytes'], source['joined']['roadmap_bytes']
+        del source
+        return _model_component_v1(state, roadmap, component)
+    return source['joined'][component.lower() + "_bytes"]
 
 
 # Initialization is an additive claim-owner transition, not a currentness
@@ -4419,8 +5640,8 @@ _INITIALIZATION_SCHEMA = 'implementaudit.controller-initialization.v1'
 _INITIALIZATION_BOUND_SCHEMA = 'implementaudit.controller-initialization-bound.v1'
 _INITIALIZATION_TEMPLATES = ('STATE.md', 'PROTOCOL.md', 'ROADMAP.md', 'THINKING.md',
                              'sidecars.md', 'tools.md', 'context.md')
-_INITIALIZATION_VALIDATOR_BYTES = 128888
-_INITIALIZATION_VALIDATOR_SHA256 = 'fffefcbdea963b5f7d057748247344085b8cef23d8e200322c9eb7dd9cdb049f'
+_INITIALIZATION_VALIDATOR_BYTES = 129291
+_INITIALIZATION_VALIDATOR_SHA256 = '8f1725d7915176f47ae6c13a4b12ed241c5b0e02e2cbd7322a0b740ece28b28d'
 
 
 def _initialization_context(controller, run):
@@ -4429,8 +5650,8 @@ def _initialization_context(controller, run):
     if not isinstance(run, str) or not re.fullmatch(
             r'\.IMPLEMENTAUDIT/runs/[a-z0-9][a-z0-9-]*-[A-Za-z0-9]{6}', run):
         raise RotationError('initialization requires the exact relative claimed root')
-    repo = Path(git(Path.cwd(), 'rev-parse', '--path-format=absolute', '--show-toplevel').decode().strip())
-    common = Path(git(repo, 'rev-parse', '--path-format=absolute', '--git-common-dir').decode().strip())
+    repo = Path(_git_text(Path.cwd(), 'rev-parse', '--path-format=absolute', '--show-toplevel'))
+    common = Path(_git_text(repo, 'rev-parse', '--path-format=absolute', '--git-common-dir'))
     safe_chain(repo); safe_chain(common); safe_chain(repo / run)
     if git(repo, 'rev-parse', '--show-object-format') != b'sha1\n':
         raise RotationError('initialization requires the qualified SHA-1 object store')
@@ -4457,10 +5678,10 @@ def _initialization_sources():
     for path in paths:
         raw = read_regular(path, max_bytes=1024 * 1024)
         rows.append({'path': str(path), 'bytes': len(raw), 'mode': stat.S_IMODE(os.lstat(path).st_mode),
-                     'sha256': hashlib.sha256(raw).hexdigest()})
+                     'sha256': _sha256(raw)})
     validator = read_regular(owner / 'validate-run-root.sh', max_bytes=1024 * 1024)
     if (len(validator) != _INITIALIZATION_VALIDATOR_BYTES or
-            hashlib.sha256(validator).hexdigest() != _INITIALIZATION_VALIDATOR_SHA256):
+            _sha256(validator) != _INITIALIZATION_VALIDATOR_SHA256):
         raise RotationError('initialization validator differs from the paired owner source')
     return rows, paths
 
@@ -4487,7 +5708,7 @@ def _initialization_validation_process(context, name, arguments):
             else:
                 copied = base / 'source/scripts' / path.name
             raw = read_regular(path, max_bytes=1024 * 1024)
-            if len(raw) != row['bytes'] or hashlib.sha256(raw).hexdigest() != row['sha256']:
+            if len(raw) != row['bytes'] or _sha256(raw) != row['sha256']:
                 raise CustodyError('initialization validator capture changed before execution')
             copied.parent.mkdir(parents=True, exist_ok=True)
             copied.write_bytes(raw)
@@ -4496,8 +5717,14 @@ def _initialization_validation_process(context, name, arguments):
         empty.mkdir()
         retained.verify()
         shell = r'C:\Program Files\Git\bin\bash.exe' if os.name == 'nt' else '/bin/bash'
+        env = git_environment()
+        if os.name == "nt":
+            # Git Bash otherwise defaults to the installation's unwritable /tmp.
+            scratch = base / 'scratch'
+            scratch.mkdir()
+            env.update(TMPDIR=scratch.as_posix(), TEMP=str(scratch), TMP=str(scratch))
         result = subprocess.run([shell, str(copied_owner / name), *arguments],
-                                cwd=empty, env=git_environment(),
+                                cwd=empty, env=env,
                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                 timeout=30, check=False)
         retained.verify()
@@ -4525,7 +5752,7 @@ def _initialization_claim(context):
                                      context['controller'] + '/' + context['claim_id'])
     context['activation_ref'] = ('refs/implementaudit/controller-initialization-bindings/' +
                                 context['controller'] + '/' + context['claim_id'])
-    return hashlib.sha256(raw).hexdigest()
+    return _sha256(raw)
 
 
 def _initialization_guards(context):
@@ -4552,10 +5779,10 @@ def _initialization_predecessor(context, oid, expected):
     prior_context = dict(context, repo=Path(repo_text), run_root=prior,
                          run_root_identity='.IMPLEMENTAUDIT/runs/' + rel_tail)
     safe_chain(prior)
-    common = Path(git(prior_context['repo'], 'rev-parse', '--path-format=absolute', '--git-common-dir').decode().strip())
+    common = Path(_git_text(prior_context['repo'], 'rev-parse', '--path-format=absolute', '--git-common-dir'))
     if common != context['common']:
         raise RotationError('initialization predecessor is foreign Git-common custody')
-    if _initialization_claim(prior_context) != hashlib.sha256(read_regular(prior / '.claimed')).hexdigest() or prior_context['claim_id'] != expected:
+    if _initialization_claim(prior_context) != _sha256(read_regular(prior / '.claimed')) or prior_context['claim_id'] != expected:
         raise RotationError('initialization predecessor claim changed')
     missing = [name for name in _INITIALIZATION_TEMPLATES if not os.path.lexists(prior / name)]
     if not missing:
@@ -4583,7 +5810,7 @@ def prepare_controller_initialization(controller, expected, run):
               'claim_id': context['claim_id'], 'run_root_identity': run,
               'repo_root': str(context['repo']), 'git_common_dir': str(context['common']),
               'claim_sha256': claim_sha, 'source': sources, 'guards': guards,
-              'source_tree': git(context['repo'], 'rev-parse', 'HEAD^{tree}').decode().strip(),
+              'source_tree': _git_text(context['repo'], 'rev-parse', 'HEAD^{tree}'),
               'predecessor_kind': predecessor, 'expected_predecessor_claim': expected or None,
               'authority_ceiling': 'INITIALIZATION_ONLY_NO_EXECUTION_OR_CONTINUITY'}
     with RetainedInputs(paths + [context['run_root'] / '.claimed', context['run_root'] / '.controller']) as retained:
@@ -4601,7 +5828,7 @@ def _initialization_record(context, token=None):
     oid = read_ref(context['repo'], ref)
     if oid is None or (token is not None and token != ref + '@' + oid):
         raise RotationError('initialization token is absent, stale, copied or belongs to another claim')
-    record = decode_json(read_blob(context['repo'], oid))
+    record = _json_blob(context['repo'], oid)
     keys = {'schema', 'controller', 'claim_id', 'run_root_identity', 'repo_root', 'git_common_dir',
             'claim_sha256', 'source', 'guards', 'source_tree', 'predecessor_kind',
             'expected_predecessor_claim', 'authority_ceiling'}
@@ -4617,8 +5844,8 @@ def _initialization_record(context, token=None):
     if sources != record['source']:
         raise RotationError('initialization source differs from the prepared source')
     context['_initialization_source_rows'] = sources
-    if (git(context['repo'], 'rev-parse', 'HEAD').decode().strip() != record['guards'].get('HEAD') or
-            git(context['repo'], 'rev-parse', 'HEAD^{tree}').decode().strip() != record['source_tree']):
+    if (_git_text(context['repo'], 'rev-parse', 'HEAD') != record['guards'].get('HEAD') or
+            _git_text(context['repo'], 'rev-parse', 'HEAD^{tree}') != record['source_tree']):
         raise RotationError('initialization repository source changed')
     return record, oid, paths
 
@@ -4657,7 +5884,7 @@ def _initialization_population(root):
                 raw = pinned.read()
                 rows.append({'path': path.relative_to(root).as_posix(), 'bytes': len(raw),
                              'mode': stat.S_IMODE(os.lstat(path).st_mode),
-                             'sha256': hashlib.sha256(raw).hexdigest()})
+                             'sha256': _sha256(raw)})
             if len(rows) > 256 or sum(row['bytes'] for row in rows) > 16 * 1024 * 1024:
                 raise RotationError('initialization file population exceeds the bounded profile')
     return {'directories': sorted(directories), 'files': sorted(rows, key=lambda row: row['path'])}
@@ -4694,7 +5921,7 @@ def _validate_initialized_content(context, population):
             raise RotationError('initialized STATE requires one exact ' + name + ' row')
         return found[0].strip().strip('`')
     if (value('Run root') != context['run_root_identity'] or
-            value('Baseline ref') != git(context['repo'], 'rev-parse', 'HEAD').decode().strip()):
+            value('Baseline ref') != _git_text(context['repo'], 'rev-parse', 'HEAD')):
         raise RotationError('initialized STATE does not bind the real run and source baseline')
     if value('Status') not in {'open', 'READY_TO_DISPATCH', 'PAUSED', 'BLOCKED', 'INTERRUPTED'}:
         raise RotationError('initialization requires a truthful nonterminal initial state')
@@ -4738,7 +5965,7 @@ def _validate_initialized_content(context, population):
             if row['path'] in {'.claimed', '.controller'}:
                 continue
             raw = read_regular(root / row['path'], max_bytes=1024 * 1024)
-            if len(raw) != row['bytes'] or hashlib.sha256(raw).hexdigest() != row['sha256']:
+            if len(raw) != row['bytes'] or _sha256(raw) != row['sha256']:
                 raise CustodyError('initialization copy differs from the retained input')
             (target / row['path']).write_bytes(raw)
             (target / row['path']).chmod(row['mode'])
@@ -4791,12 +6018,1088 @@ def activate_controller_initialization(controller, run, token):
         observation.close()
 
 
+def resolve_pre_pointer_guards(context):
+    """Validation-only read of a typed v2 predecessor. No generation is created."""
+    before = resolve_predecessor(context)
+    if (before['pointer_oid'] is not None or before['migration_marker_oid'] is not None
+            or before['receipt_schema'] != 'implementaudit.continuity-receipt.v2'):
+        raise RotationError('pre-pointer validation requires current root v2')
+    repo, run = context['repo'], context['run_root']
+    helper = projection_helper()
+    pair = [read_regular(run / name) for name in ('STATE.md', 'ROADMAP.md')]
+    raw, _ = helper.read_regular(run / 'owner-map.json', run, 'owner map', require_owner_write=False)
+    index = helper._json(raw, 'owner map')
+    if (type(index) is not dict or set(index) != {'schema','owner_map'}
+            or index['schema'] != 'implementaudit.rotation-owner-map.v2'):
+        raise RotationError('expected complete typed predecessor owner map')
+    artifacts, _ = helper._artifacts(repo, run, helper._preliminary_artifacts(*pair),
+                                      source_bytes=sum(map(len,pair)) + len(raw))
+    parsed = helper._parse(*pair, index['owner_map'], artifacts,
+                           expansion_limit=helper._protected_expansion_limit_v1(raw, artifacts))
+    helper._validate_predecessor_binding(parsed, before)
+    helper._verify_retained_archives(repo, parsed)
+    if any(body['transition'] is not None for body in parsed['bodies'].values()):
+        raise RotationError('pre-pointer root must not assert a transition')
+    if resolve_predecessor(context) != before:
+        raise RotationError('pre-pointer predecessor changed')
+    return dict(schema='implementaudit.pre-pointer-guard-read.v1', predecessor=before,
+                owner_map_sha256=_sha256(raw),
+                artifacts={k:_sha256(v) for k,v in artifacts.items()})
+
+
+# Typed-pair publication (DG18). Pure derivation lives in canonical_typed_pair.py;
+# this owner keeps every effect: blobs, expected-old refs, run files, lease and
+# readback. The expected-zero v2 receipt CAS is the only visibility point.
+class TypedPublicationRefusal(RotationError):
+    def __init__(self, code, detail=''):
+        self.code = code
+        super().__init__(code + (': ' + detail if detail else ''))
+
+
+def _typed_receipts(context):
+    prefix = 'refs/implementaudit/continuity-receipts/' + context['controller'] + '/'
+    rows = git(context['repo'], 'for-each-ref', '--format=%(refname)', prefix).decode().split()
+    return {ref.rsplit('/', 1)[-1]: ref for ref in rows if EPOCH.fullmatch(ref.rsplit('/', 1)[-1])
+            and ref == receipt_ref(context, ref.rsplit('/', 1)[-1])}
+
+
+def _typed_intent_claim(context, oid):
+    """Claim id of a retained intent blob, or None when it is not readable as one."""
+    if oid is None:
+        return None
+    try:
+        record = _json_blob(context['repo'], oid)
+    except (RotationError, ValueError):
+        return None
+    return record.get('claim_id') if type(record) is dict and type(record.get('claim_id')) is str else None
+
+
+def _typed_read_intent(context, typed, epoch):
+    """Return (ref oid, this claim's pending record or None, this claim's chain).
+
+    An intent written by another (superseded) claim of the controller is
+    historical: it is never pending, never replayed and never widens the
+    allowed set. Only the ref oid is returned, as the T2 expected-old value.
+    """
+    oid = read_ref(context['repo'], _typed_publication_ref(context, epoch))
+    if oid is None:
+        return None, None, []
+    chain, current = [], oid
+    while current is not None and len(chain) < 64:
+        claim = _typed_intent_claim(context, current)
+        if claim is not None and claim != context['claim_id']:
+            break
+        try:
+            record = typed.check_intent_record(_json_blob(context['repo'], current),
+                                               context['controller'], context['claim_id'],
+                                               context['run_root_identity'], epoch)
+            _verify_retained_typed_compiler(context, record)
+        except (RotationError, ValueError, TypeError, KeyError, SyntaxError, RecursionError) as exc:
+            raise TypedPublicationRefusal('INTENT_MALFORMED', str(exc)) from exc
+        chain.append(record)
+        current = record['supersedes_intent_oid']
+    return oid, (chain[0] if chain else None), chain
+
+
+_TYPED_ORPHAN = re.compile(r'\.typed-pair-[0-9a-f]{32}\.tmp')
+
+
+def _typed_files(context):
+    # A killed _typed_replace_run_file can leave its own temp file; it is not run content.
+    population = _initialization_population(context['run_root'])
+    return {row['path']: read_regular(context['run_root'] / row['path'], max_bytes=1024 * 1024)
+            for row in population['files'] if not _TYPED_ORPHAN.fullmatch(row['path'])}
+
+
+def _typed_clear_orphans(context):
+    """Under the rotation lease no publisher is live, so its own temp names are orphans."""
+    root = context['run_root']
+    with DirectoryPin(root) as pin:
+        for name in sorted(pin.native.names() if pin.native is not None else os.listdir(pin.fd)):
+            if not _TYPED_ORPHAN.fullmatch(name):
+                continue
+            left = _typed_leaf(pin, name)
+            pin.verify()
+            if left is None or _typed_leaf(pin, name) != left:
+                continue
+            if pin.native is not None:
+                os.unlink(root / name)
+            else:
+                os.unlink(name, dir_fd=pin.fd)
+        pin.verify()
+
+
+def _typed_sources(compiler_identity):
+    return {'claim_sha256': _CLAIM_LOAD_IDENTITY_V1[2], 'module_sha256': _TYPED_PAIR_MODULE_SHA256,
+            'projection_sha256': _PROJECTION_MODULE_SHA256, **compiler_identity}
+
+
+def _verify_retained_typed_compiler(context, intent):
+    """Read old evidence from retained blobs, never today's installed compiler.
+
+    Legacy v1 records remain readable at their original evidence ceiling. Only
+    v2 records bind an independently selected admission for a current retry.
+    """
+    sources = intent['sources']
+    digest = sources['compiler_sha256']
+    if intent['schema'] == 'implementaudit.typed-pair-publication.v1':
+        if 'compiler_bytes' in sources:
+            record = _typed_compiler_record(sources['compiler_bytes'], digest)
+            if _canonical_digest(record) != sources['compiler_admission_sha256']:
+                raise RotationError('retained legacy compiler identity differs')
+        return
+    record = _check_typed_compiler_admission(sources['compiler_selection'])
+    if (sources['compiler_bytes'], digest) != (record['bytes'], record['sha256']):
+        raise RotationError('retained compiler tuple differs from selection')
+    repo = context['repo']
+
+    def retained(oid, maximum):
+        if not 0 < int(git(repo, 'cat-file', '-s', oid)) <= maximum:
+            raise RotationError('retained compiler source exceeds bound')
+        return read_blob(repo, oid)
+
+    raw = retained(sources['compiler_admission_blob'], 8192)
+    if (decode_json(raw) != record or _sha256(raw) != sources['compiler_admission_sha256']):
+        raise RotationError('retained admission blob differs')
+    compiler = retained(record['source_blob'], _typed_admission_limit(record))
+    if (len(compiler), _sha256(compiler)) != (record['bytes'], digest):
+        raise RotationError('retained compiler blob differs')
+    owner = retained(sources['compiler_owner_blob'], 512 * 1024)
+    pin, template = _typed_provisioner_slot(owner)
+    if (_sha256(owner) != sources['compiler_owner_sha256']
+            or record['issuer'] != {'path': _TYPED_PROVISIONER_PATH, 'bytes': len(template),
+                                     'sha256': _sha256(template)}
+            or pin != {'path': sources['compiler_admission_path'], 'bytes': len(raw),
+                       'sha256': sources['compiler_admission_sha256']}):
+        raise RotationError('retained compiler owner selection differs')
+    manifest = record['manifest']
+    if manifest is not None:
+        mraw = retained(manifest['blob_oid'], 256 * 1024)
+        if (len(mraw), _sha256(mraw)) != (manifest['bytes'], manifest['sha256']):
+            raise RotationError('retained route manifest differs')
+
+
+
+def _typed_native_checkpoints(context, typed, chp, intent):
+    """Acquire immutable CAP operands through the already admitted native owner.
+
+    Never execute CAP, accept an environment/file selector, or ask for current
+    native health. Once T2 retained the exact operands, recovery uses those Git
+    blobs so a retired source/store is not revived as current authority.
+    """
+    stages = ('W0', 'K1', 'K2', 'K3')
+    identifiers = {stage: chp.NATIVE_CHECKPOINT_FILES[stage][0] for stage in stages}
+    retained = intent and intent['candidate']['artifact_blobs']
+    if retained and all(identifier in retained for identifier in identifiers.values()):
+        result = {}
+        for stage, identifier in identifiers.items():
+            oid = retained[identifier]
+            if not 0 < int(git(context['repo'], 'cat-file', '-s', oid)) <= 1024 * 1024:
+                raise TypedPublicationRefusal('NATIVE_CHECKPOINT_ARTIFACT_BOUND_OR_COLLISION', stage)
+            result[stage] = read_blob(context['repo'], oid)
+        return result, {}
+    # Existing fixed source template/provider admission; no new selector slot.
+    _native_selection_v1(context)
+    repository, selected_owner, selected_inputs = _NATIVE_PRIVATE_PROFILE_V1
+    if repository != context['repo'] or len(selected_inputs) < 2:
+        raise TypedPublicationRefusal('NATIVE_CHECKPOINT_OWNER_ABSENT')
+    selected = decode_json(selected_inputs[1].read())
+    pointer = selected.get('pending_owner')
+    if (type(pointer) is not dict or set(pointer) != {'store', 'session_id', 'owner_id'}
+            or pointer['session_id'] != selected.get('root_thread_id')
+            or selected.get('episode_owner', {}).get('repository') != str(context['repo'])
+            or selected.get('episode_owner', {}).get('controller') != context['controller']):
+        raise TypedPublicationRefusal('NATIVE_CHECKPOINT_OWNER_ABSENT', 'fixed pending/episode owner differs')
+    store = Path(pointer['store'])
+    if not store.is_absolute() or str(store.resolve(strict=True)) != str(store):
+        raise TypedPublicationRefusal('NATIVE_CHECKPOINT_OWNER_ABSENT', 'store alias')
+    sources, result = {}, {}
+    with contextlib.ExitStack() as stack:
+        marker = stack.enter_context(PinnedFile(store / 'owner.json', max_bytes=16384))
+        marker_raw = marker.read()
+        if chp._v2_native_json(marker_raw) != {'schema': 'implementaudit.host-session-binding-store.v1',
+                'owner_id': pointer['owner_id'], 'trusted': True, 'enabled': True}:
+            raise TypedPublicationRefusal('NATIVE_CHECKPOINT_OWNER_ABSENT', 'untrusted store owner')
+        sources[marker.path] = _sha256(marker_raw)
+        key = _sha256(pointer['session_id'].encode('utf-8'))
+        parent = store / 'compaction-audits-v1' / key / 'native-checkpoints-v1'
+        holders = [marker]
+        for stage in stages:
+            held = stack.enter_context(PinnedFile(parent / (stage + '.json'), max_bytes=1024 * 1024))
+            holders.append(held)
+            raw = held.read()
+            record = chp._v2_native_json(raw)
+            if (record.get('owner') != {'store': str(store), 'owner_id': pointer['owner_id'],
+                    'session_id': pointer['session_id'], 'repository': str(context['repo']),
+                    'controller': context['controller']}
+                    or record.get('selection_sha256') != selected_owner['provider_selection_sha256']
+                    or {key.replace('\\', '/'): value for key, value in record.get('code_pins', {}).items()}.get(
+                        'implementaudit/scripts/compaction-source-owner-codex-app.py') != selected_owner['producer_sha256']
+                    or record.get('lifetime', {}).get('producer_capture_pin') != selected.get('producer_capture_pin')):
+                raise TypedPublicationRefusal('NATIVE_CHECKPOINT_OWNER_ABSENT', 'foreign retained CAP receipt')
+            result[stage] = raw
+            sources[held.path] = _sha256(raw)
+        for held in (*holders, *selected_inputs):
+            held.verify()
+        for held in selected_inputs:
+            sources[held.path] = _sha256(held.read())
+    return result, sources
+
+
+def _typed_observe(context, typed, rcs, facts, compiler_identity):
+    """Authorised reads only: refs, blobs and run-root bytes for the pure preparer."""
+    repo, controller = context['repo'], context['controller']
+    observed = authorities(context)
+    if observed['controller'] != context['controller_oid']:
+        raise TypedPublicationRefusal('CONTROLLER_DRIFT', 'controller custody changed')
+    receipts = _typed_receipts(context)
+    obs = {'controller': controller, 'claim_id': context['claim_id'],
+           'run_root_identity': context['run_root_identity'], 'controller_oid': context['controller_oid'],
+           'pointer_oid': observed['pointer'], 'marker_oid': observed['marker'],
+           'invalidation': invalidation_record(context, observed['invalidation']),
+           'head': _git_text(repo, 'rev-parse', 'HEAD'),
+           'tree': _git_text(repo, 'rev-parse', 'HEAD^{tree}'),
+           'receipts': sorted(receipts.values()), 'sources': _typed_sources(compiler_identity),
+           'files': _typed_files(context)}
+    if facts['kind'] == 'INITIAL':
+        target = 'G0001'
+    elif receipts:
+        latest = max(receipts, key=epoch_number)
+        target = next_epoch(latest)
+    else:
+        raise TypedPublicationRefusal('PREDECESSOR_NOT_CURRENT_OR_NOT_STALE_BY_ONE_INVALIDATION', 'no receipt')
+    intent_oid, intent, chain = _typed_read_intent(context, typed, target)
+    pending = intent is not None and read_ref(repo, receipt_ref(context, target)) is None
+    obs['pending_intent'] = intent if pending else None
+    obs['prior_candidates'] = [{row['path']: row['sha256'] for row in record['candidate']['files']}
+                               for record in chain]
+    files = obs['files']
+    blob = lambda oid: read_blob(repo, oid)
+    if facts['kind'] == 'INITIAL':
+        ref = ('refs/implementaudit/controller-initialization-bindings/' + controller + '/' + context['claim_id'])
+        boid = read_ref(repo, ref)
+        obs['binding'] = None if boid is None else {'oid': boid, 'record': decode_json(blob(boid)), 'ref': ref}
+        token = obs['binding'] and obs['binding']['record'].get('initialization_token')
+        obs['initialization'] = (decode_json(blob(token.rsplit('@', 1)[1]))
+                                 if isinstance(token, str) and '@' in token else None)
+        if pending:
+            obs['preimage'] = {'STATE.md': blob(intent['predecessor']['state_blob']),
+                               'ROADMAP.md': blob(intent['predecessor']['roadmap_blob'])}
+        else:
+            obs['preimage'] = {name: files.get(name, b'') for name in ('STATE.md', 'ROADMAP.md')}
+        return obs, target, intent_oid, intent
+    token = receipts[latest] + '@' + read_ref(repo, receipts[latest])
+    record = read_receipt(context, token)
+    if pending:
+        before = intent['predecessor']
+        state, roadmap = blob(before['state_blob']), blob(before['roadmap_blob'])
+        owner_map = blob(before['owner_map_blob']) if before['owner_map_blob'] else b''
+        artifacts = {key: blob(oid) for key, oid in before['artifact_blobs'].items()}
+    else:
+        state, roadmap, owner_map = (files.get(name, b'') for name in ('STATE.md', 'ROADMAP.md', 'owner-map.json'))
+        try:
+            declared = rcs._preliminary_artifacts(state, roadmap)
+        except rcs.RotationError as exc:
+            raise TypedPublicationRefusal('PREDECESSOR_NOT_CURRENT_OR_NOT_STALE_BY_ONE_INVALIDATION', str(exc)) from exc
+        artifacts = {}
+        for row in declared:
+            if type(row) is not dict or row.get('role') == 'CONTINUITY_RECEIPT':
+                continue
+            if row.get('locator') not in files:
+                raise TypedPublicationRefusal('PREDECESSOR_NOT_CURRENT_OR_NOT_STALE_BY_ONE_INVALIDATION',
+                                              'declared artifact absent: ' + str(row.get('locator')))
+            artifacts[row['artifact_id']] = files[row['locator']]
+    try:
+        receipt_id = next(row['artifact_id'] for row in rcs._preliminary_artifacts(state, roadmap)
+                          if row.get('role') == 'CONTINUITY_RECEIPT')
+    except (rcs.RotationError, StopIteration, AttributeError) as exc:
+        raise TypedPublicationRefusal('PREDECESSOR_NOT_CURRENT_OR_NOT_STALE_BY_ONE_INVALIDATION',
+                                      'predecessor receipt declaration') from exc
+    artifacts[receipt_id] = blob(token.split('@')[1])
+    obs.update(predecessor={'receipt': record, 'receipt_token': token, 'state': state, 'roadmap': roadmap,
+                            'owner_map': owner_map, 'artifacts': artifacts},
+               target_receipt_oid=read_ref(repo, receipt_ref(context, target)))
+    if facts.get('native_episode') == 'DERIVE':
+        obs['native_checkpoints'], obs['native_checkpoint_sources'] = _typed_native_checkpoints(
+            context, typed, rcs._hot_projection_module, intent if pending else None)
+        obs['native_checkpoint_run_root'] = str(context['run_root'])
+    return obs, target, intent_oid, intent
+
+
+def _typed_prepare(context, facts_path, *, selection, raw=None):
+    typed, compiler, compiler_identity = selection
+    rcs = projection_helper()
+    if raw is None:
+        raw = read_regular(Path(facts_path).absolute(), max_bytes=typed.MAX_FACTS_BYTES + 1)
+    facts = typed.parse_facts(raw, compiler)
+    obs, target, intent_oid, intent = _typed_observe(context, typed, rcs, facts, compiler_identity)
+    candidate = typed.prepare(raw, obs, projection=rcs, compiler=compiler)
+    if candidate['target_epoch'] != target:
+        raise TypedPublicationRefusal('TARGET_EPOCH_NOT_NEXT', candidate['target_epoch'])
+    obs['validator_source_rows'], obs['loaded_sources'] = _typed_closure(compiler_identity, rcs)
+    return typed, compiler, facts, obs, candidate, intent_oid, intent
+
+
+def _typed_closure(compiler_identity, rcs):
+    """The selected source closure: validator/helper rows bound to the loaded owner identities."""
+    try:
+        rows = _initialization_sources()[0]
+        owner = Path(__file__).absolute().parent
+        for name in ('canonical_typed_pair.py', 'compile-work-graph.py'):
+            path = owner / name
+            raw = read_regular(path, max_bytes=1024 * 1024)
+            rows.append({'path': str(path), 'bytes': len(raw), 'mode': stat.S_IMODE(os.lstat(path).st_mode),
+                         'sha256': _sha256(raw)})
+    except RotationError as exc:
+        raise TypedPublicationRefusal('SOURCE_PIN_MISMATCH', str(exc)) from exc
+    launcher = next(row['sha256'] for row in rows if Path(row['path']).name == 'claim-run.sh')
+    # The exact source identities this derivation executed (captured-buffer loads).
+    loaded = {'claim-run-rotation.py': _CLAIM_LOAD_IDENTITY_V1[2],
+              'claim-run.sh': launcher,
+              'canonical_custody.py': _CUSTODY.__name__[len('_canonical_custody_'):],
+              'rotate-canonical-state.py': _PROJECTION_MODULE_SHA256,
+              'canonical_hot_projection.py': rcs._HOT_PROJECTION_MODULE_SHA256,
+              'canonical_typed_pair.py': _TYPED_PAIR_MODULE_SHA256,
+              'compile-work-graph.py': compiler_identity['compiler_sha256']}
+    for row in rows:
+        if Path(row['path']).name in loaded and row['sha256'] != loaded[Path(row['path']).name]:
+            raise TypedPublicationRefusal('SOURCE_PIN_MISMATCH', 'validator source row differs from the loaded '
+                                          'derivation source: ' + Path(row['path']).name)
+    return rows, loaded
+
+
+def _typed_retained(context, expected, sources=None):
+    """Pin run files and owner sources; bind each pin to the exact bytes derived from.
+
+    Run files must equal the bytes the candidate was derived from, and every
+    retained source capture must equal the identity the derivation loaded.
+    """
+    sources = sources or {}
+    paths = [context['run_root'] / path for path in sorted(expected)] + list(sources)
+    retained = RetainedInputs(paths)
+    digests = [digest.hex() for _, digest in retained.items]
+    for digest, path in zip(digests, sorted(expected)):
+        if digest != _sha256(expected[path]):
+            retained.close()
+            raise TypedPublicationRefusal('FOREIGN_RUN_FILE', 'run file changed after derivation: ' + path)
+    for digest, (path, loaded) in zip(digests[len(expected):], sources.items()):
+        if digest != loaded:
+            retained.close()
+            raise TypedPublicationRefusal('SOURCE_PIN_MISMATCH', 'retained source differs from the loaded '
+                                          'derivation source: ' + Path(path).name)
+    return retained
+
+
+def _typed_owner_sources(obs):
+    owner = Path(__file__).absolute().parent
+    paths = {owner / name: digest for name, digest in sorted(obs['loaded_sources'].items())}
+    sources = obs['sources']
+    paths[Path(sources['compiler_selection']['target_repo']) / _TYPED_PROVISIONER_PATH] = sources['compiler_owner_sha256']
+    paths[Path(sources['compiler_admission_path'])] = sources['compiler_admission_sha256']
+    paths.update(obs.get('native_checkpoint_sources', {}))
+    return paths
+
+
+def _typed_leaf(pin, name):
+    """Identity of one run-root child through the retained directory, or None."""
+    try:
+        info = (os.lstat(pin.path / name) if pin.native is not None
+                else os.stat(name, dir_fd=pin.fd, follow_symlinks=False))
+    except FileNotFoundError:
+        return None
+    if unsafe(info) or not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+        raise TypedPublicationRefusal('FOREIGN_RUN_FILE', 'aliased or nonregular ' + name)
+    return info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, stat.S_IMODE(info.st_mode)
+
+
+def _typed_leaf_read(pin, name, expected):
+    """Read the exact object `expected` names, opened relative to the retained directory."""
+    if pin.native is not None:
+        with _WINDOWS.File(pin.native, name, maximum=1024 * 1024) as handle:
+            raw, opened = handle.read(), handle.stat()
+        same = (opened.st_ino, opened.st_size) == (expected[1], expected[2])
+    else:
+        flags = os.O_RDONLY | os.O_NOFOLLOW | getattr(os, 'O_CLOEXEC', 0)
+        descriptor = os.open(name, flags, dir_fd=pin.fd)
+        try:
+            opened = os.fstat(descriptor)
+            chunks = []
+            while sum(map(len, chunks)) <= 1024 * 1024:
+                chunk = os.read(descriptor, 1024 * 1024)
+                if not chunk:
+                    break
+                chunks.append(chunk)
+            raw = b''.join(chunks)
+        finally:
+            os.close(descriptor)
+        same = (opened.st_dev, opened.st_ino, opened.st_size) == expected[:3]
+    if not same or _typed_leaf(pin, name) != expected:
+        raise TypedPublicationRefusal('FOREIGN_RUN_FILE', name + ' changed while it was read')
+    return raw
+
+
+def _typed_replace_run_file(context, name, allowed, raw):
+    """Replace one owned run file only from an allowed predecessor/candidate state.
+
+    The run root and every ancestor stay retained (DirectoryPin) from the
+    preimage check through temp creation, replacement, cleanup and readback, so
+    a switched ancestor cannot redirect the effect. The allowed preimage is the
+    exact object read; it must still occupy the name immediately before replace.
+    """
+    root = context['run_root']
+    with DirectoryPin(root) as pin:
+        before = _typed_leaf(pin, name)
+        if before is not None:
+            current = _typed_leaf_read(pin, name, before)
+            if current == raw:
+                return 'UNCHANGED'
+            if _sha256(current) not in allowed:
+                raise TypedPublicationRefusal('FOREIGN_RUN_FILE', name + ' is outside the retained allowed set')
+            mode = before[4]
+        elif None in allowed:
+            mode = 0o644
+        else:
+            raise TypedPublicationRefusal('FOREIGN_RUN_FILE', name + ' is absent')
+        temporary = '.typed-pair-' + os.urandom(16).hex() + '.tmp'
+        pin.verify()
+        if pin.native is not None:
+            with _WINDOWS.File(pin.native, temporary, create=True, writable=True,
+                               maximum=1024 * 1024) as handle:
+                handle.write(raw, mode | stat.S_IWUSR)
+                created = handle.stat().st_ino
+        else:
+            flags = (os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | getattr(os, 'O_CLOEXEC', 0))
+            descriptor = os.open(temporary, flags, mode, dir_fd=pin.fd)
+            try:
+                remaining = memoryview(raw)
+                while remaining:
+                    remaining = remaining[os.write(descriptor, remaining):]
+                os.fsync(descriptor)
+                created = os.fstat(descriptor).st_ino
+            finally:
+                os.close(descriptor)
+        try:
+            with contextlib.ExitStack() as stack:
+                if _RECEIVING_LEASE.get() is not None or context.get('_progress_leaves'):
+                    stack.enter_context(namespace_gate(context))
+                    stack.enter_context(_receiving_file_effect(context, _receiving_guard(context)))
+                pin.verify()
+                if _typed_leaf(pin, name) != before:
+                    raise TypedPublicationRefusal('FOREIGN_RUN_FILE', name + ' changed before replacement')
+                if '_receiving_deadline' in context:
+                    context['_receiving_deadline']()
+                if pin.native is not None:
+                    os.replace(root / temporary, root / name)
+                else:
+                    os.replace(temporary, name, src_dir_fd=pin.fd, dst_dir_fd=pin.fd)
+        finally:
+            left = _typed_leaf(pin, temporary)
+            if left is not None and left[1] == created:
+                if pin.native is not None:
+                    os.unlink(root / temporary)
+                else:
+                    os.unlink(temporary, dir_fd=pin.fd)
+        pin.verify()
+        after = _typed_leaf(pin, name)
+        if after is None or after[1] != created or _typed_leaf_read(pin, name, after) != raw:
+            raise CustodyError('typed run file readback differs: ' + name)
+    return 'WRITTEN'
+
+
+def _typed_validate_native_view(context, views, files):
+    import tempfile
+    if not context.get('_initialization_source_rows'):
+        raise TypedPublicationRefusal('SOURCE_PIN_MISMATCH', 'no selected validator source closure')
+    with tempfile.TemporaryDirectory(prefix='implementaudit-typed-native-view-') as temporary:
+        target = Path(temporary)
+        for path, raw in sorted(files.items()):
+            if path in ('.claimed', '.controller', 'owner-map.json', 'WORK_GRAPH.json'):
+                continue
+            destination = target / path
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_bytes(views['STATE'] if path == 'STATE.md' else
+                                    views['ROADMAP'] if path == 'ROADMAP.md' else raw)
+        try:
+            _initialization_validator(context, '', target)
+        except RotationError as exc:
+            raise TypedPublicationRefusal('NATIVE_VIEW_INVALID', str(exc)) from exc
+        for path in sorted(files):
+            if re.fullmatch(r'phases/phase-[1-9][0-9]*\.md', path):
+                result = _initialization_validation_process(context, 'validate-phase.sh', [str(target / path)])
+                if result.returncode:
+                    raise TypedPublicationRefusal('NATIVE_VIEW_INVALID', result.stderr[-4096:].decode(
+                        'utf-8', 'replace').strip())
+
+
+def _typed_guards(context, obs, facts, target):
+    guards = {context['controller_ref']: context['controller_oid'], context['pointer_ref']: None,
+              context['marker_ref']: None,
+              context['invalidation_ref']: None if obs['invalidation'] is None else obs['invalidation']['oid'],
+              'HEAD': obs['head']}
+    if facts['kind'] == 'INITIAL':
+        guards[obs['binding']['ref']] = obs['binding']['oid']
+    else:
+        ref, oid = obs['predecessor']['receipt_token'].split('@')
+        guards[ref] = oid
+    return guards
+
+
+def _typed_readback(context, candidate):
+    result = resolve_pre_pointer_guards(context)
+    if canonical(result) != canonical(candidate['preview']):
+        raise TypedPublicationRefusal('PREVIEW_BINDING_MISMATCH', 'published root differs from its prepared preview')
+    return result
+
+
+def _progress_route(context, facts):
+    if facts['kind'] != 'UPDATE' or facts['expected'].get('boundary') != 'ordinary-progress':
+        return False
+    heads = authorities(context)
+    if (heads['pointer'] is None) != (heads['marker'] is None):
+        raise RotationError('incomplete migration requires reconciliation')
+    return heads['pointer'] is not None
+
+
+def _progress_manifest(predecessor, raw, preview, sources):
+    return dict(schema='implementaudit.progress-review.v1', predecessor=predecessor,
+                facts_sha256=_sha256(raw), preview=preview, sources=sources,
+                authority_ceiling='NO_CURRENTNESS_AUTHORITY')
+
+
+def _check_progress_receipt(context, receipt, oid):
+    """Historical binding only. Never recurse through the shell currentness reader."""
+    repo, epoch = context['repo'], receipt['continuity_epoch']
+    number = epoch_number(epoch)
+    if number < 2 or receipt['invalidation_oid'] == "none":
+        raise RotationError("ordinary progress requires a prior receipt and event")
+    previous = receipt_ref(context, "G%04X" % (number - 1))
+    prior_oid = read_ref(repo, previous)
+    if prior_oid is None:
+        raise RotationError("ordinary progress predecessor is missing")
+    typed = _load_typed_pair_module()
+    intent_oid, intent, _ = _typed_read_intent(context, typed, epoch)
+    event = invalidation_record(context, receipt['invalidation_oid'])
+    typed.check_progress_binding(intent, receipt, oid, previous + "@" + prior_oid, event)
+    expected = {previous: prior_oid, receipt_ref(context, epoch): oid,
+                _typed_publication_ref(context, epoch): intent_oid, anchor_ref(context, intent_oid): intent_oid}
+    if not refs_match(repo, expected):
+        raise RotationError("ordinary progress custody changed during readback")
+
+
+def _validate_progress_review(context, record):
+    prepared = record['prepared']
+    predecessor, facts = prepared['predecessor'], prepared['progress_facts']
+    review = record['progress_review']
+    manifest = review['manifest']
+    raw = read_blob(context['repo'], review['facts_oid'])
+    if (set(review) != {'manifest', 'manifest_sha256', 'facts_oid'}
+            or raw not in (canonical(facts), canonical(facts) + b'\n')
+            or manifest != _progress_manifest(predecessor, raw, manifest['preview'], manifest['sources'])
+            or _canonical_digest(manifest) != review['manifest_sha256']
+            or manifest['preview']['exact_next_action'] != prepared['exact_next_action']
+            or manifest['preview']['facts_digest'] != _canonical_digest(facts)
+            or predecessor['controller_oid'] != context['controller_oid']
+            or facts['expected']['controller_oid'] != context['controller_oid']):
+        raise RotationError('ordinary progress review or source changed')
+    tr, event = projection_helper().progress_transition(predecessor, facts)
+    if tr != record['transition'] or read_blob(context['repo'], tr['invalidation_oid']) != event:
+        raise RotationError('ordinary progress event or transition changed')
+    _verify_retained_typed_compiler(context, manifest)
+
+
+def _progress_evidence(review):
+    sources = review['manifest']['sources']
+    selection = sources['compiler_selection']
+    return [review['facts_oid'], sources['compiler_admission_blob'], sources['compiler_owner_blob'],
+            selection['source_blob'], *([selection['manifest']['blob_oid']] if selection['manifest'] is not None else [])]
+
+
+def receiving_leaf_gate(context):
+    return native_lock(context['repo'] / '.IMPLEMENTAUDIT/.r36-locks/receiving-leaf.gate', blocking=True)
+
+
+def receiving_ref(context):
+    return 'refs/implementaudit/receiving/' + context['controller']
+
+
+def _dependency_refs(context):
+    scope = _RECEIVING_LEASE.get()
+    return scope[1] if scope and scope[0] is context else {}
+
+
+@contextlib.contextmanager
+def _receiving_file_effect(context, refs):
+    with receiving_leaf_gate(context):
+        if not refs_match(context['repo'], refs):
+            raise TypedPublicationRefusal('RECEIVING_REQUIRED')
+        if '_receiving_deadline' in context:
+            context['_receiving_deadline']()
+        yield
+
+
+def _bind_receiving_cut(context, refs):
+    scope = _RECEIVING_LEASE.get()
+    if not scope or scope[0] is not context:
+        raise RotationError('receiving check outside its owned lease')
+    scope[1].update(refs)
+    gate = projection_helper()._RECEIVING
+    effect = functools.partial(_receiving_file_effect, context, refs) if refs[receiving_ref(context)] else contextlib.nullcontext
+    scope[2].callback(gate.reset, gate.set((refs, effect)))
+
+
+def _receiving_guard(context):
+    check = context.get('_receiving')
+    return check() if check else (_dependency_refs(context) or {receiving_ref(context): None})
+
+
+def _superseding_action(context):
+    """Fence independent authority-changing work against the enrolled operation."""
+    ref = receiving_ref(context)
+    oid = read_ref(context['repo'], ref)
+    refs = {ref: oid}
+    if oid:
+        record = _json_blob(context['repo'], oid)
+        if record['phase'] != 'received':
+            raise TypedPublicationRefusal('RECEIVING_REQUIRED')
+        refs.update(dict.fromkeys(record['fields']['vetoes']))
+        if not refs_match(context['repo'], refs):
+            raise TypedPublicationRefusal('RECEIVING_REQUIRED')
+    _bind_receiving_cut(context, refs)
+
+
+def _check_receiving(context):
+    receiving = _receiving_guard(context)
+    if not refs_match(context['repo'], receiving):
+        raise TypedPublicationRefusal('RECEIVING_REQUIRED')
+
+
+def _progress_maintenance(context):
+    ref = _maintenance_ref(context)
+    current = read_ref(context['repo'], ref)
+    if current is not None:
+        _dg18_unheld_effect_v1(context)
+        if read_ref(context['repo'], ref) != current:
+            raise RotationError('maintenance changed during admission')
+    return {ref: current, **_receiving_guard(context)}
+
+
+def _progress_slots(context, target):
+    return {name: None for name in (epoch_ref(context, target), publication_ref(context, target),
+                                    receipt_ref(context, target), _typed_publication_ref(context, target))}
+
+
+@_scoped_git
+def _progress_review(context, facts, raw, identity):
+    pred = resolve_predecessor(context)
+    target = facts['expected']['target_epoch']
+    slots = _progress_slots(context, target)
+    if not refs_match(context['repo'], slots):
+        raise TypedPublicationRefusal('PROGRESS_INCOMPLETE', 'inspect retained successor records before retry')
+    helper = projection_helper()
+    preview = helper.prepare_progress_draft(context['repo'], context['run_root'], context['controller'],
+                                            next_epoch(pred['projection_generation_id']), pred, facts, preview=True)
+    guards = dict(predecessor_guards(context, pred), **slots)
+    guards['HEAD'] = pred['head']
+    if not refs_match(context['repo'], guards):
+        raise TypedPublicationRefusal('STALE_CANDIDATE', 'progress changed during preview')
+    return _progress_manifest(pred, raw, preview, _typed_sources(identity))
+
+
+def _allocate_progress(context, prepared, review, observation):
+    pred = prepared['predecessor']
+    tr, event = projection_helper().progress_transition(pred, prepared['progress_facts'])
+    if write_blob(context, event) != tr['invalidation_oid']:
+        raise RotationError('ordinary progress event digest changed')
+    observed = dict(controller=pred['controller_oid'], pointer=pred['pointer_oid'],
+                    marker=pred['migration_marker_oid'], invalidation=pred['invalidation_oid'])
+    return _allocate_migrated_epoch(context, prepared, observed, 'ordinary-progress',
+                                    tr['boundary'], tr['invalidation_oid'], observation, review=review)
+
+
+def _typed_result(target, digest, **fields):
+    return dict(fields, schema='implementaudit.typed-pair-publication-result.v1',
+                target_epoch=target, manifest_sha256=digest, authority_ceiling='NO_CURRENTNESS_AUTHORITY')
+
+
+@_scoped_git
+def _publish_progress(context, facts, raw, expected, stack):
+    target = facts['expected']['target_epoch']
+    if read_ref(context['repo'], receipt_ref(context, target)) is not None:
+        joined = require_current_generation_join_v1(context)
+        record, _ = read_epoch(context, target)
+        review = record.get('progress_review')
+        if (joined['pointer']['continuity_epoch'] != target or not review
+                or review['manifest_sha256'] != expected or read_blob(context['repo'], review['facts_oid']) != raw):
+            raise TypedPublicationRefusal('EPOCH_ALREADY_RECEIPTED', target)
+        return _typed_result(target, expected, status='EXACT_RETRY_NO_EFFECT',
+                             receipt_token=joined['receipt_token'], warnings=[])
+    _check_receiving(context)
+    if '_receiving' in context:
+        _bind_receiving_cut(context, _receiving_guard(context))
+    _dg18_unheld_effect_v1(context)
+    admission = stack.enter_context(_typed_compiler_admission(context))
+    typed, compiler, identity = typed_pair_helper(context, admission)
+    facts = typed.parse_facts(raw, compiler)
+    pending = read_ref(context['repo'], epoch_ref(context, target))
+    if pending is None:
+        manifest = _progress_review(context, facts, raw, identity)
+    else:
+        record, oid = read_epoch(context, target)
+        review = record.get('progress_review')
+        if (oid != pending or not review or review['manifest_sha256'] != expected
+                or read_blob(context['repo'], review['facts_oid']) != raw
+                or review['manifest']['sources'] != _typed_sources(identity)):
+            raise TypedPublicationRefusal('STALE_CANDIDATE', 'different pending progress operation')
+        manifest = review['manifest']
+    if _canonical_digest(manifest) != expected:
+        raise TypedPublicationRefusal('STALE_CANDIDATE', 'ordinary progress preview changed')
+    pred = manifest['predecessor']
+    helper = projection_helper()
+    _, loaded = _typed_closure(identity, helper)
+    paths = _typed_owner_sources(dict(loaded_sources=loaded, sources=manifest['sources']))
+    folder = context['run_root'] / 'state-generations' / pred['projection_generation_id']
+    for name in _GENERATION_FILES:
+        path = folder / name
+        paths[path] = _sha256(read_regular(path))
+    observation = stack.enter_context(_typed_retained(context, {}, paths))
+    if pending is not None:
+        result = _resume_progress(context, record, oid, observation)
+    else:
+        if resolve_predecessor(context) != pred:
+            raise TypedPublicationRefusal('STALE_CANDIDATE', 'progress predecessor changed')
+        archive_guards = _progress_slots(context, target)
+        archive_guards.update(_progress_maintenance(context))
+        archive_guards.update({context['controller_ref']: context['controller_oid'], 'HEAD': pred['head']})
+        prepared = helper.prepare_progress_draft(context['repo'], context['run_root'], context['controller'],
+                                                 next_epoch(pred['projection_generation_id']), pred, facts,
+                                                 owner_guards=lambda: dict(archive_guards, **_receiving_guard(context)))
+        validate_prepared(context, prepared, pred, progress_action=manifest['preview']['exact_next_action'])
+        for body in (admission['raw'], admission['owner_raw']):
+            write_blob(context, body)
+        review = dict(manifest=manifest, manifest_sha256=expected, facts_oid=write_blob(context, raw))
+        record, oid = _allocate_progress(context, prepared, review, observation)
+        result = complete_epoch(context, record, oid, observation=observation)
+    return _typed_result(target, expected, **dict(result, warnings=[]))
+
+
+def _typed_progress_guards(context, guards, updates, raw, expected, intent_oid):
+    """T2 publishes the private invalidation and intent in the same CAS."""
+    oid = write_blob(context, raw)
+    if oid != expected:
+        raise TypedPublicationRefusal('INVALIDATION_DRIFT', 'progress object changed')
+    check = dict(guards)
+    ref = context['invalidation_ref']
+    old = check.pop(ref)
+    updates[ref] = (oid, old)
+    updates.update(retention_updates(context, [old, oid]))
+    # Independently retain the entire exact intent in the same transaction.
+    # A replaced publication ref cannot authenticate its own replacement.
+    updates[anchor_ref(context, intent_oid)] = (intent_oid, None)
+    return check
+
+
+def publish_typed_pair_v1(context, facts_path, expected_candidate):
+    if not isinstance(expected_candidate, str) or not SHA256.fullmatch(expected_candidate):
+        raise TypedPublicationRefusal('FACTS_SCHEMA', 'expected candidate is not a sha256')
+    stack = contextlib.ExitStack()
+    try:
+        stack.enter_context(rotation_lease(context))
+    except (OSError, RotationError) as exc:
+        stack.close()
+        raise TypedPublicationRefusal('PUBLICATION_LEASE_HELD', str(exc)) from exc
+    with stack:
+        typed = _load_typed_pair_module()
+        raw = read_regular(Path(facts_path).absolute(), max_bytes=typed.MAX_FACTS_BYTES + 1)
+        # Only the canonical envelope is needed to locate a retained intent.
+        # The already-published raw facts are matched byte-for-byte below; no
+        # current compiler (even a newly owner-selected one) executes on retry.
+        try:
+            facts = decode_json(raw[:-1] if raw.endswith(b'\n') else raw)
+            target = facts['expected']['target_epoch']
+            if (len(raw) > typed.MAX_FACTS_BYTES or facts['schema'] != typed.FACTS_SCHEMA
+                    or facts['kind'] not in ('INITIAL', 'UPDATE')
+                    or type(target) is not str or not EPOCH.fullmatch(target) or target == 'G0000'):
+                raise RotationError('invalid facts envelope')
+        except (RotationError, TypeError, KeyError, RecursionError) as exc:
+            raise TypedPublicationRefusal('FACTS_SCHEMA', str(exc)) from exc
+        cut = context.get('_publication_cut')
+        if cut is not None and not refs_match(context['repo'], cut):
+            raise TypedPublicationRefusal('RECEIVING_REQUIRED', 'publication cut changed after dispatch')
+        if _progress_route(context, facts):
+            return _publish_progress(context, facts, raw, expected_candidate, stack)
+        intent_oid, intent, _ = _typed_read_intent(context, typed, target)
+        landed = read_ref(context['repo'], receipt_ref(context, target))
+        if landed is not None:  # T4 already happened for this epoch
+            if (intent is not None and intent['candidate']['manifest_sha256'] == expected_candidate
+                    and intent['candidate']['predicted_receipt_oid'] == landed
+                    and intent['candidate']['facts_sha256'] == _sha256(raw)
+                    and intent['kind'] == facts['kind']):
+                if intent['schema'] != typed.INTENT_SCHEMA:
+                    raise TypedPublicationRefusal('LEGACY_INTENT_NO_CURRENT_ADMISSION',
+                                                  'retained v1 evidence is not independent retry authority')
+                admission = stack.enter_context(_typed_compiler_admission(context))
+                compiler_identity = admission['identity']
+                if intent['sources'] != _typed_sources(compiler_identity):
+                    raise TypedPublicationRefusal('COMPILER_RETRY_ADMISSION_CHANGED',
+                                                  'retry source selection differs from retained intent')
+                _load_typed_compiler(admission, execute=False)
+                result = resolve_pre_pointer_guards(context)
+                if _canonical_digest(result) != intent['candidate']['guard_preview_sha256']:
+                    raise TypedPublicationRefusal('EPOCH_ALREADY_RECEIPTED', target + ' was superseded')
+                _, loaded = _typed_closure(compiler_identity, projection_helper())
+                _typed_retained(context, {}, _typed_owner_sources(
+                    {'loaded_sources': loaded, 'sources': intent['sources']})).close()
+                _typed_clear_orphans(context)
+                return _typed_result(target, expected_candidate, status='EXACT_RETRY_NO_EFFECT',
+                        receipt_token=receipt_ref(context, target) + '@' + landed,
+                        intent_token=_typed_publication_ref(context, target) + '@' + intent_oid)
+            if facts['kind'] == 'INITIAL' and intent is None:
+                raise TypedPublicationRefusal('RECEIPT_EXISTS', receipt_ref(context, target))
+            raise TypedPublicationRefusal('EPOCH_ALREADY_RECEIPTED', target)
+        progress = facts['expected']['boundary'] == typed.PROGRESS
+        if not progress:
+            _superseding_action(context)
+        admission = stack.enter_context(_typed_compiler_admission(context))
+        if intent is not None and intent['candidate']['manifest_sha256'] == expected_candidate:
+            if (intent['schema'] != typed.INTENT_SCHEMA
+                    or intent['sources'] != _typed_sources(admission['identity'])):
+                raise TypedPublicationRefusal('COMPILER_RETRY_ADMISSION_CHANGED',
+                                              'pending exact retry cannot reselect source authority')
+            if intent['candidate']['facts_sha256'] != _sha256(raw):
+                raise TypedPublicationRefusal('STALE_CANDIDATE', 'pending exact retry facts differ')
+        selection = typed_pair_helper(context, admission)
+        # T0: re-derive from the live state; the reviewed manifest must be exact.
+        try:
+            typed, compiler, facts, obs, candidate, intent_oid, intent = _typed_prepare(
+                context, facts_path, selection=selection, raw=raw)
+        except typed.TypedPairRefusal as exc:
+            if exc.code in typed.DRIFT_CODES:
+                raise TypedPublicationRefusal('STALE_CANDIDATE(' + exc.code + ')', str(exc)) from exc
+            raise
+        if candidate['manifest_sha256'] != expected_candidate:
+            raise TypedPublicationRefusal('STALE_CANDIDATE', 'manifest ' + candidate['manifest_sha256'])
+        guards = _typed_guards(context, obs, facts, target)
+        if progress:
+            _check_receiving(context)
+            guards.update(_progress_maintenance(context))
+        guards[receipt_ref(context, target)] = None
+        intent_ref = _typed_publication_ref(context, target)
+        observed_files = obs['files']
+        # Before any effect: retained run files and sources equal what this derivation used.
+        _typed_retained(context, observed_files, _typed_owner_sources(obs)).close()
+        # The typed derivation retains its complete closure above. The native
+        # view validator executes the unchanged initialization population only.
+        typed_only = {str(Path(__file__).absolute().with_name(name)) for name in
+                      ('canonical_typed_pair.py', 'compile-work-graph.py')}
+        rows = obs['validator_source_rows']
+        if len([row for row in rows if row['path'] in typed_only]) != 2:
+            raise TypedPublicationRefusal('SOURCE_PIN_MISMATCH', 'typed derivation descriptor population changed')
+        context['_initialization_source_rows'] = [row for row in rows if row['path'] not in typed_only]
+        new_intent_required = intent is None or intent['candidate']['manifest_sha256'] != candidate['manifest_sha256']
+        if new_intent_required:
+            predecessor_artifacts = (obs['predecessor']['artifacts'] if facts['kind'] == 'UPDATE' else {})
+            record = typed.intent_record(candidate, predecessor_artifacts=predecessor_artifacts,
+                                         supersedes=intent_oid)
+            _dg18_maintenance_effect_v1(context, 'bind_selected_dg18_publication_v1', canonical(record),
+                intent_ref=intent_ref, expected_intent_oid=intent_oid, receipt_ref=receipt_ref(context, target))
+        _typed_clear_orphans(context)
+        _typed_validate_native_view(context, candidate['native_views'], observed_files)
+        if new_intent_required:
+            # T1: loose objects only.
+            for value in (*candidate['files_before'].values(), *candidate['files'].values(),
+                          *candidate['artifacts'].values(), *predecessor_artifacts.values(),
+                          admission['raw'], admission['owner_raw']):
+                write_blob(context, value)
+            new_intent = write_blob(context, canonical(record))
+            updates = {intent_ref: (new_intent, intent_oid)}
+            updates.update(retention_updates(context, typed.intent_oids(record) + [intent_oid]))
+            t2_guards = guards
+            if progress:
+                t2_guards = _typed_progress_guards(
+                    context, guards, updates, typed.progress_invalidation(facts, dict(obs, facts_raw=raw)),
+                    record['invalidation_oid'], new_intent)
+            # T2: retained publication intent; no currentness.
+            retained = _typed_retained(context, observed_files, _typed_owner_sources(obs))
+            try:
+                update_refs(context, updates, t2_guards, observation=retained)
+            except CASFailure as exc:
+                if t2_guards is not guards or read_ref(context['repo'], intent_ref) != new_intent:
+                    raise TypedPublicationRefusal('STALE_CANDIDATE', 'intent CAS: ' + str(exc)) from exc
+            finally:
+                retained.close()
+            intent_oid = new_intent
+            if progress:
+                guards[context['invalidation_ref']] = record['invalidation_oid']
+        guards[intent_ref] = intent_oid
+        if progress:
+            guards[anchor_ref(context, intent_oid)] = intent_oid
+            if not refs_match(context['repo'], guards):
+                raise TypedPublicationRefusal('STALE_CANDIDATE', 'progress custody changed before replacement')
+        # T3: owned files in fixed order; never over bytes outside the allowed set.
+        for name in candidate['write_order']:
+            for selected in admission['retained']:
+                selected.verify()
+            allowed = set(candidate['allowed'].get(name, ()))
+            if name not in candidate['files_before']:
+                allowed.add(None)
+            _typed_replace_run_file(context, name, allowed, candidate['files'][name])
+        # T4: the single visibility point.
+        disk = {role: read_regular(context['run_root'] / (role + '.md')) for role in ('STATE', 'ROADMAP')}
+        continuity = candidate['bodies']['STATE']['continuity']
+        identity = candidate['bodies']['STATE']['payload']['identity']['value']
+        action = candidate['bodies']['STATE']['payload']['continuation']['value']['next_action']
+        if typed.predict_receipt(identity, context['controller_oid'], disk, continuity, action) != candidate['receipt']:
+            raise TypedPublicationRefusal('FOREIGN_RUN_FILE', 'on-disk pair differs from the prepared candidate')
+        receipt_oid = write_blob(context, candidate['receipt'])
+        written = dict(observed_files)
+        written.update(candidate['files'])
+        del guards[receipt_ref(context, target)]
+        try:
+            retained = _typed_retained(context, written, _typed_owner_sources(obs))
+            try:
+                update_refs(context, {receipt_ref(context, target): (receipt_oid, None)}, guards,
+                            observation=retained)
+            finally:
+                retained.close()
+        except (CASFailure, CustodyError, TypedPublicationRefusal) as exc:
+            now = read_ref(context['repo'], receipt_ref(context, target))
+            if now is None:
+                code = 'STALE_CANDIDATE' if isinstance(exc, CASFailure) else 'FOREIGN_RUN_FILE'
+                raise TypedPublicationRefusal(code, 'receipt CAS: ' + str(exc)) from exc
+            if now != receipt_oid:
+                raise TypedPublicationRefusal('RECEIPT_CONFLICT', now) from exc
+        # T5: exact readback and structural validation of the published native view.
+        _typed_readback(context, candidate)
+        _typed_validate_native_view(context, candidate['native_views'], _typed_files(context))
+        return _typed_result(target, candidate['manifest_sha256'], status='PUBLISHED',
+                receipt_token=receipt_ref(context, target) + '@' + receipt_oid,
+                intent_token=intent_ref + '@' + intent_oid, warnings=candidate['warnings'])
+
+
+def prepare_typed_pair_v1(context, facts_path, output):
+    output = Path(output).absolute()
+    runs = (context['repo'] / '.IMPLEMENTAUDIT/runs').absolute()
+    if output == runs or runs in output.parents:
+        raise TypedPublicationRefusal('FACTS_SCHEMA', 'output must be outside .IMPLEMENTAUDIT/runs')
+    with _typed_compiler_admission(context) as admission, DirectoryPin(output) as pinned:
+        if os.listdir(output):
+            raise TypedPublicationRefusal('FACTS_SCHEMA', 'output directory is not empty')
+        selection = typed_pair_helper(context, admission)
+        typed, compiler, identity = selection
+        raw = read_regular(Path(facts_path).absolute(), max_bytes=typed.MAX_FACTS_BYTES + 1)
+        facts = typed.parse_facts(raw, compiler)
+        if _progress_route(context, facts):
+            manifest = _progress_review(context, facts, raw, identity)
+            body = canonical(manifest)
+            candidate = dict(target_epoch=facts['expected']['target_epoch'],
+                             manifest_sha256=_sha256(body), warnings=[])
+            rows = {'candidate-manifest.json': body, 'progress-facts.json': raw}
+        else:
+            typed, _, _, _, candidate, _, _ = _typed_prepare(context, facts_path, selection=selection, raw=raw)
+            rows = dict(candidate['files'])
+            rows.update({'receipt.predicted': candidate['receipt'], 'candidate-manifest.json': candidate['manifest_bytes'],
+                         'native-STATE.md': candidate['native_views']['STATE'],
+                         'native-ROADMAP.md': candidate['native_views']['ROADMAP']})
+        for name, raw in sorted(rows.items()):
+            flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, 'O_BINARY', 0) | getattr(os, 'O_NOFOLLOW', 0)
+            with os.fdopen(os.open(output / name, flags, 0o644), 'wb') as stream:
+                stream.write(raw)
+        pinned.verify()
+    return {'schema': 'implementaudit.typed-pair-preparation.v1', 'status': 'PREPARED',
+            'target_epoch': candidate['target_epoch'], 'manifest_sha256': candidate['manifest_sha256'],
+            'warnings': candidate['warnings'], 'authority_ceiling': 'NO_CURRENTNESS_AUTHORITY'}
+
+
+def _typed_pending_resume_block(context):
+    prefix = 'refs/implementaudit/typed-pair-publications/' + context['controller'] + '/'
+    for ref in git(context['repo'], 'for-each-ref', '--format=%(refname)', prefix).decode().split():
+        epoch = ref.rsplit('/', 1)[-1]
+        if EPOCH.fullmatch(epoch) and read_ref(context['repo'], receipt_ref(context, epoch)) is not None:
+            continue
+        claim = _typed_intent_claim(context, read_ref(context['repo'], ref))
+        if claim is None or claim == context['claim_id']:  # a superseded claim's intent is historical
+            raise RotationError('typed publication pending; legacy resume refused: ' + ref)
+
+
+@_scoped_git
+def resume_legacy_continuity_v1(context, boundary, epoch):
+    """Own the original v2 receipt effect under the shared publication lease.
+
+    The public shell must never fall back to an unlocked receipt writer after
+    this process exits. Legacy roots keep their original wire/epoch grammar;
+    selected compiler admission is not required for this legacy operation.
+    """
+    if boundary not in BOUNDARIES:
+        raise RotationError('legacy resume requires one original boundary')
+    epoch = canonical_epoch(epoch)
+    with rotation_lease(context):
+        _typed_pending_resume_block(context)
+        observed = authorities(context)
+        if (observed['controller'] != context['controller_oid']
+                or observed['pointer'] is not None or observed['marker'] is not None):
+            raise RotationError('legacy resume custody changed or migration authority is present')
+        invalidation = invalidation_record(context, observed['invalidation'])
+        if invalidation is not None and invalidation['boundary'] != boundary:
+            raise RotationError('legacy resume boundary differs from current invalidation')
+        root = context['run_root']
+        paths = [root / name for name in ('STATE.md', 'ROADMAP.md', '.claimed', '.controller')]
+        paths.append(Path(__file__).absolute().with_name('canonical_typed_pair.py'))
+        with RetainedInputs(paths) as held:
+            state, roadmap = (held.items[index][0].read() for index in (0, 1))
+            head = _git_text(context['repo'], 'rev-parse', 'HEAD')
+            tree = _git_text(context['repo'], 'rev-parse', head + '^{tree}')
+            # Reuse the existing byte-faithful implementation of the shell's
+            # last-match-wins AWK grammar; no compiler selection or migration.
+            action = _load_typed_pair_module().awk_next_action(state, epoch, boundary, head, tree)
+            if action is None:
+                raise RotationError('legacy resume epoch/next-action evidence is incomplete')
+            field(action, 'legacy exact next action')
+            row = ['implementaudit.continuity-receipt.v2', context['controller'],
+                   context['controller_oid'], context['claim_id'], head, tree,
+                   _sha256(state), _sha256(roadmap),
+                   observed['invalidation'] or 'none', boundary, epoch, action]
+            raw = ('\t'.join(row) + '\n').encode('utf-8')
+            ref = receipt_ref(context, epoch)
+            _superseding_action(context)
+            _dg18_unheld_effect_v1(context)
+            oid = write_blob(context, raw)
+            guards = {context[name + '_ref']: observed[name]
+                      for name in ('controller', 'pointer', 'marker', 'invalidation')}
+            guards['HEAD'] = head
+            update_refs(context, {ref: (oid, None)}, guards, observation=held)
+            return {'receipt_token': ref + '@' + oid}
+
+
+def _write_canonical(result):
+    sys.stdout.buffer.write(canonical(result) + b'\n')
+    return 0
+
+
+def _typed_pair_main(args):
+    parser = argparse.ArgumentParser(prog='claim-run.sh --' + {
+        'typed-prepare': 'prepare-typed-pair', 'typed-publish': 'publish-typed-pair'}[args.command])
+    if args.command == 'typed-prepare' and args.arguments[:1] == ['--check-native']:
+        parser.add_argument('--check-native', required=True)
+        options = parser.parse_args(args.arguments)
+        typed = _load_typed_pair_module()
+        raw = read_regular(Path(options.check_native).absolute() / 'STATE.md', max_bytes=1024 * 1024)
+        return _write_canonical(typed.check_native(raw))
+    parser.add_argument('--facts', required=True)
+    parser.add_argument('--output' if args.command == 'typed-prepare' else '--expected-candidate', required=True)
+    options = parser.parse_args(args.arguments)
+    context = discover(args.controller)
+    result = (prepare_typed_pair_v1(context, options.facts, options.output) if args.command == 'typed-prepare'
+              else publish_typed_pair_v1(context, options.facts, options.expected_candidate))
+    return _write_canonical(result)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("require", "verify", "resume", "invalidate", "read", "read-role", "resolve", "resolve-retained-predecessor",
+    parser.add_argument("command", choices=("require", "verify", "progress-check", "resume", "invalidate", "read", "read-role", "pre-pointer-guards", "resolve", "resolve-retained-predecessor",
                                            "resolve-resume", "read-resume", "rotate", "recover",
                                            "c02-prepare", "c02-append", "c02-apply",
-                                           "initialization-prepare", "initialization-inspect", "initialization-activate"))
+                                           "initialization-prepare", "initialization-inspect", "initialization-activate",
+                                           "typed-prepare", "typed-publish"))
     parser.add_argument("controller")
     parser.add_argument("arguments", nargs=argparse.REMAINDER)
     args = parser.parse_args(argv)
@@ -4815,17 +7118,26 @@ def main(argv=None):
         result = (activate_controller_initialization(args.controller, options.run_root, options.expected_initialization)
                   if args.command == 'initialization-activate' else
                   inspect_controller_initialization(args.controller, options.run_root))
-        sys.stdout.buffer.write(canonical(result) + b'\n')
-        return 0
+        return _write_canonical(result)
+    if args.command in ("typed-prepare", "typed-publish"):
+        return _typed_pair_main(args)
     context = discover(args.controller)
+    if args.command == "progress-check":
+        if len(args.arguments) != 1:
+            raise RotationError("expected one progress receipt")
+        receipt = read_receipt(context, args.arguments[0])
+        if (receipt.get("boundary") != "ordinary-progress"
+                or authorities(context) != dict(controller=context['controller_oid'], pointer=None,
+                                                marker=None, invalidation=receipt['invalidation_oid'])):
+            raise RotationError("ordinary progress was superseded")
+        return 0
     if args.command == "resolve-retained-predecessor":
         reader = argparse.ArgumentParser(prog="claim-run.sh --resolve-retained-continuity-predecessor")
         reader.add_argument("--receipt", required=True)
         reader.add_argument("--expected-current", required=True)
         options = reader.parse_args(args.arguments)
         result = resolve_retained_predecessor_v1(context, options.receipt, options.expected_current)
-        sys.stdout.buffer.write(canonical(result) + b"\n")
-        return 0
+        return _write_canonical(result)
     if args.command in {"c02-prepare", "c02-append", "c02-apply"}:
         correction = argparse.ArgumentParser(prog="claim-run.sh " + {
             "c02-prepare": "--prepare-c02-correction", "c02-append": "--append-c02-correction",
@@ -4844,37 +7156,38 @@ def main(argv=None):
             prepared = prepare_c02_correction_v1(context, options.expected_invalidation, decision)
             result = (publish_c02_correction_v1(context, prepared)
                       if args.command == "c02-append" else prepared)
-        sys.stdout.buffer.write(canonical(result) + b"\n")
-        return 0
-    if args.command == "read-resume":
-        reader = argparse.ArgumentParser(prog="claim-run.sh --read-resume-state")
+        return _write_canonical(result)
+    if args.command in ("read-resume", "read-role"):
+        resume = args.command == "read-resume"
+        reader = argparse.ArgumentParser(prog="claim-run.sh " + ("--read-resume-state" if resume else "--read-canonical-state"))
         reader.add_argument("--role", required=True, choices=("STATE", "ROADMAP"))
-        reader.add_argument("--expected-pointer", required=True)
-        reader.add_argument("--expected-invalidation", required=True)
+        reader.add_argument("--expected-pointer", required=resume)
+        if resume:
+            reader.add_argument("--expected-invalidation", required=True)
+        reader.add_argument("--model-view", action="store_true")
         options = reader.parse_args(args.arguments)
-        sys.stdout.buffer.write(read_resume_component(context, options.role, options.expected_pointer, options.expected_invalidation))
+        if resume:
+            raw = read_resume_component(context, options.role, options.expected_pointer,
+                                        options.expected_invalidation, model_view=options.model_view)
+        else:
+            raw = read_component(context, options.role, options.expected_pointer, model_view=options.model_view)
+        sys.stdout.buffer.write(raw)
         return 0
-    if args.command == "resolve-resume":
+    no_args = {
+        "resolve-resume": (resolve_resume_generation, "resume evidence resolution does not accept additional arguments"),
+        "pre-pointer-guards": (resolve_pre_pointer_guards, "pre-pointer read does not accept extra arguments"),
+        "resolve": (resolve_generation, "resolve does not accept additional arguments"),
+        "recover": (recover_rotation_v1, "recover does not accept additional arguments"),
+    }
+    if args.command in no_args:
+        function, message = no_args[args.command]
         if args.arguments:
-            raise RotationError("resume evidence resolution does not accept additional arguments")
-        sys.stdout.buffer.write(canonical(resolve_resume_generation(context)) + b"\n")
-        return 0
+            raise RotationError(message)
+        return _write_canonical(function(context))
     if args.command == "read":
         if len(args.arguments) != 3 or args.arguments[1] != "--expected-pointer":
             raise RotationError("read requires component and exact expected pointer")
         sys.stdout.buffer.write(read_component(context, args.arguments[0], args.arguments[2]))
-        return 0
-    if args.command == "read-role":
-        reader = argparse.ArgumentParser(prog="claim-run.sh --read-canonical-state")
-        reader.add_argument("--role", required=True, choices=("STATE", "ROADMAP"))
-        reader.add_argument("--expected-pointer")
-        options = reader.parse_args(args.arguments)
-        sys.stdout.buffer.write(read_component(context, options.role, options.expected_pointer))
-        return 0
-    if args.command == "resolve":
-        if args.arguments:
-            raise RotationError("resolve does not accept additional arguments")
-        sys.stdout.buffer.write(canonical(resolve_generation(context)) + b"\n")
         return 0
     if args.command == "rotate":
         rotation = argparse.ArgumentParser(prog="claim-run.sh --rotate-canonical-state")
@@ -4882,38 +7195,46 @@ def main(argv=None):
         rotation.add_argument("--tokenizer-encoding", help="exact offline cl100k_base encoding; requires tiktoken 0.13.0")
         rotation.add_argument("--native-input", action="store_true",
                               help="require the admitted existing-owner native input lease; no caller observations")
+        rotation.add_argument("--archive-profile", choices=("pointer-v2", "group-v1"),
+                              help="keyed source archive choice; compact sources require group-v1")
+        rotation.add_argument("--successor-output-profile", choices=("pooled-pair-v1",),
+                              help="explicit versioned 131072-byte combined STATE/ROADMAP successor budget")
         options = rotation.parse_args(args.arguments)
         if options.native_input and not options.tokenizer_encoding:
             rotation.error("--native-input requires --tokenizer-encoding")
         helper = projection_helper()
-        calibration = (helper.full_or_calibration_contract_v1() if options.native_input
+        calibration = (_selected_or_contract(context, helper) if options.native_input
                        else helper.token_calibration_contract_v1() if options.tokenizer_encoding
                        else helper.calibration_contract_v1())
         result = run_canonical_rotation_v1(context, Path(options.owner_map), calibration,
-                                         tokenizer_encoding=options.tokenizer_encoding, native_input=options.native_input)
-        sys.stdout.buffer.write(canonical(result) + b"\n")
-        return 0
-    if args.command == "recover":
-        if args.arguments:
-            raise RotationError("recover does not accept additional arguments")
-        sys.stdout.buffer.write(canonical(recover_rotation_v1(context)) + b"\n")
-        return 0
-    managed(context)
+                                         tokenizer_encoding=options.tokenizer_encoding, native_input=options.native_input,
+                                         archive_profile=options.archive_profile,
+                                         successor_output_profile=options.successor_output_profile)
+        return _write_canonical(result)
     if args.command == "resume":
+        _typed_pending_resume_block(context)
         if len(args.arguments) != 4:
             raise RotationError("native resume requires boundary, next epoch and both exact authority tokens")
-        result = resume_native_generation_v1(context, *args.arguments)
-        print(result["receipt_token"])
+        try:
+            managed(context)
+        except LegacyRoute:
+            if any(args.arguments[2:]):
+                raise RotationError('migrated resume tokens cannot route through legacy continuity')
+            result = resume_legacy_continuity_v1(context, *args.arguments[:2])
+        else:
+            result = resume_native_generation_v1(context, *args.arguments)
+        print(result['receipt_token'])
         return 0
+    managed(context)
     if args.command == "invalidate":
         if len(args.arguments) != 2:
             raise RotationError("invalidation requires boundary and physical event")
         print(invalidate_current_generation_v1(context, *args.arguments))
         return 0
     result = require_current_generation_join_v1(context)
-    if args.command == "verify" and args.arguments != [result["receipt_token"]]:
+    if args.command == "verify" and args.arguments != [result['receipt_token']]:
         raise RotationError("receipt does not name the current generation")
-    print(result["receipt_token"])
+    print(result['receipt_token'])
     return 0
 
 

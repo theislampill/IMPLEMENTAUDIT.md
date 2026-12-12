@@ -1,0 +1,11 @@
+{
+  "schema": "dg18.qualification-product-commit-rebind.v1",
+  "at_utc": "2026-12-03T20:06:36.487624+00:00",
+  "old_local_commit": "288d84d3970f7196dad21ff971ba2be8db98b5f9",
+  "published_product_commit": "4bf69bd5a20fd514fd127a44acd023c9cff251e6",
+  "identical_tree": "e56a0bad4a79aef5700285083494f158eacbea76",
+  "worktree_and_index_clean_before_and_after": true,
+  "product_byte_changes": 0,
+  "reason": "Bind required full registered gate to actual published product identity; retain original local-commit scoped qualification and differing embedded inventory commit metadata.",
+  "not_record_checkpoint": "bfc9b0bac3f35349e536c2bf6bb46d9a9222a8d2"
+}

@@ -186,6 +186,17 @@ class CorrectionPublication(unittest.TestCase):
         with self.assertRaisesRegex(self.owner.RotationError, 'stale'):
             self.owner.require_current_generation_join_v1(self.context)
 
+    def test_receiving_hold_withholds_append_and_preserves_inert_preparation(self):
+        ref = self.owner.receiving_ref(self.context)
+        pending = self.owner.write_blob(self.context, self.owner.canonical(dict(phase='pending')))
+        self.owner.git(self.fixture.repo, 'update-ref', ref, pending, '0' * 40)
+        before = self.refs()
+        with self.fixture_owner():
+            prepared = self.prepare()
+            with self.assertRaisesRegex(self.owner.TypedPublicationRefusal, 'RECEIVING_REQUIRED'):
+                self.publish(prepared)
+        self.assertEqual(self.refs(), before)
+
     def test_exact_retry_is_no_effect_and_conflicting_replay_refuses(self):
         with self.fixture_owner():
             first = self.publish()
@@ -748,4 +759,20 @@ class FreshCorrection(unittest.TestCase):
 
 
 if __name__ == '__main__':
-    unittest.main()
+    import subprocess, sys
+    from pathlib import Path
+    if sys.argv[1:] == ['--each-test-in-fresh-process']:
+        # The 64 MiB bound is per claim process (lifetime peak). One interpreter
+        # per test keeps that lifetime; a shared one accumulates unrelated claims.
+        names = sorted(case.id().split('.', 1)[1] for group in
+                       unittest.defaultTestLoader.loadTestsFromModule(sys.modules[__name__])
+                       for case in group)
+        if not names:
+            raise SystemExit('c02_publication_test: no tests enumerated')
+        failed = [name for name in names if subprocess.run(
+            [sys.executable, '-B', str(Path(__file__).resolve()), name]).returncode != 0]
+        print(f'c02_publication_test: fresh-process tests {len(names) - len(failed)}/{len(names)} passed')
+        if failed:
+            raise SystemExit('c02_publication_test: failed: ' + ', '.join(failed))
+    else:
+        unittest.main()

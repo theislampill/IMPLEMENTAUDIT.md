@@ -26,9 +26,12 @@ PROFILE = "DOCS_PORTAL_TEST_V1"
 COMPOSED_PROFILE = "DOCS_PORTAL_TEST_V2"
 PRIOR_PROFILE = "DOCS_PORTAL_TEST_V3"
 CLAIM_PROFILE = "DOCS_PORTAL_TEST_V4"
-SOURCE_LICENSE_PROFILE = "DOCS_PORTAL_TEST_V5"
-CURRENT_PROFILE = "DOCS_PORTAL_TEST_V6"
-PACKED_PROFILES = (COMPOSED_PROFILE, PRIOR_PROFILE, CLAIM_PROFILE, SOURCE_LICENSE_PROFILE, CURRENT_PROFILE)
+LICENSE_PROFILE = "DOCS_PORTAL_TEST_V5"
+RELEASE_PROFILE = "DOCS_PORTAL_TEST_V6"
+QARCH_PROFILE = "DOCS_PORTAL_TEST_V7"
+IMKE_PROFILE = "DOCS_PORTAL_TEST_V8"
+CURRENT_PROFILE = "DOCS_PORTAL_TEST_V9"
+PACKED_PROFILES = (COMPOSED_PROFILE, PRIOR_PROFILE, CLAIM_PROFILE, LICENSE_PROFILE, RELEASE_PROFILE, QARCH_PROFILE, IMKE_PROFILE, CURRENT_PROFILE)
 NODE = "COMMAND:tests/docs-portal.test.sh:0"
 SOURCES = ("scripts/build-docs-portal.py", "scripts/check-docs-portal.py",
            "tests/docs-portal.test.sh", "scripts/verify-docs-portal.sh")
@@ -55,16 +58,41 @@ SOURCE_CONTRACTS = {
 }
 # V5 admits the reviewed source-license controls and their newly invoked helper.
 # The 49 portal invocations, custody checks and V1–V4 bindings stay unchanged.
-SOURCE_CONTRACTS[SOURCE_LICENSE_PROFILE] = SOURCE_CONTRACTS[CLAIM_PROFILE] | {
+SOURCE_CONTRACTS[LICENSE_PROFILE] = SOURCE_CONTRACTS[CLAIM_PROFILE] | {
     'tests/docs-portal.test.sh': 'd41b12d1876b061538b39b8180412a242583d0739071305dffbf3176b34405e8',
     'scripts/check-public-claim-boundaries.sh': 'e34b1866bc31c19ca2fbce5d8401045b2320e826f51bd5c33c251d3e91868016',
     'tests/claim-boundary-source-license-cases.py': 'cd5ba572db1967e8d6a287d315ad034cd566af1e910f24e23e17c35ec6e2e249',
 }
-# V6 admits only the reviewed four-line IMKE navigation expectation.
-# The 49 portal invocations, ceilings and V1-V5 bindings remain unchanged.
-SOURCE_CONTRACTS[CURRENT_PROFILE] = SOURCE_CONTRACTS[SOURCE_LICENSE_PROFILE] | {
+# V6 changes only the docs-portal test: runtime 0.4.1 identity, publication-state-aware
+# label checks and the v0.4.1.0 fixture. Its 49 portal invocations are unchanged.
+RELEASE_BRANCH_PINS = SOURCE_CONTRACTS[LICENSE_PROFILE] | {
+    'tests/docs-portal.test.sh': '32870277a91405535ef1b79f4fea90f0348e72e269c495b21acf83ea91cfb048',
+}
+# V7 binds the paired scanner and language-control changes to the same event plan.
+SOURCE_CONTRACTS[QARCH_PROFILE] = RELEASE_BRANCH_PINS | {
+    'tests/docs-portal.test.sh': '83cb71fe7983af6f1117569c4fd48d797a21df5b31e8e81d8b19b9ba6129020b',
+    'scripts/check-public-claim-boundaries.sh': 'f9d1c30bdc03eac14df91065c7fc6743999ea6a24537489db27cc7ca57e47731',
+}
+# Main and the parallel release branch assigned V6 to different test bytes.
+# Both retain the V6 plan and ceilings. V8 combines V7 and IMKE.
+SOURCE_CONTRACTS[RELEASE_PROFILE] = SOURCE_CONTRACTS[LICENSE_PROFILE] | {
     'tests/docs-portal.test.sh': '0b3708d0bd85080b86f0deab1ab178b3fd3f22cb5acbfecb3541153501d3d970',
 }
+SOURCE_CONTRACTS[IMKE_PROFILE] = SOURCE_CONTRACTS[QARCH_PROFILE] | {
+    'tests/docs-portal.test.sh': '0ed9062b55bb9db6fa5e5cbbb3d1780bc042d6015a1263e10e1673e2a27211b4',
+}
+# V9 cross-checks lineage navigation inside the same portal invocation.
+SOURCE_CONTRACTS[CURRENT_PROFILE] = SOURCE_CONTRACTS[IMKE_PROFILE] | {
+    'tests/docs-portal.test.sh': '9da05c72cbb13558e954de90514824a2a23f4e1c99fd46ffc32b704209113cd0',
+}
+
+
+def _contracts(test_sha):
+    if test_sha == RELEASE_BRANCH_PINS[SOURCES[2]]:
+        return SOURCE_CONTRACTS | {RELEASE_PROFILE: RELEASE_BRANCH_PINS}
+    return SOURCE_CONTRACTS
+
+
 LIMITS = dict(events=64, entries=4096, depth=32, file_bytes=16 * 1024 * 1024,
               tree_bytes=64 * 1024 * 1024, stream_bytes=8 * 1024 * 1024,
               session_bytes=512 * 1024 * 1024, runtime_bytes=128 * 1024 * 1024, wall_seconds=120)
@@ -451,15 +479,16 @@ def profile():
 def observed_sources(root):
     checker, test = SOURCES[1:3]
     _, test_member = read(root / test)
-    candidates = [name for name, pins in SOURCE_CONTRACTS.items() if pins[test] == test_member["sha256"]]
+    contracts = _contracts(test_member["sha256"])
+    candidates = [name for name, pins in contracts.items() if pins[test] == test_member["sha256"]]
     if not candidates:
         raise CaptureError("unsupported portal source contract: " + test)
     _, checker_member = read(root / checker)
-    selected = next((name for name in candidates if SOURCE_CONTRACTS[name][checker] == checker_member["sha256"]), None)
+    selected = next((name for name in candidates if contracts[name][checker] == checker_member["sha256"]), None)
     if selected is None:
         raise CaptureError("unsupported portal source contract: " + checker)
     result = {test: test_member, checker: checker_member}
-    for name, pin in SOURCE_CONTRACTS[selected].items():
+    for name, pin in contracts[selected].items():
         if name in result:
             continue
         _, member = read(root / name)
@@ -516,7 +545,8 @@ def validate_request(request):
             request["mapping"]["node"]["id"] != NODE or
             request["mapping"]["node"]["source"].strip() != "bash tests/docs-portal.test.sh"):
         raise CaptureError("unsupported portal request/profile")
-    for name, pin in SOURCE_CONTRACTS[selected].items():
+    contracts = _contracts(request["sources"][SOURCES[2]]["sha256"])
+    for name, pin in contracts[selected].items():
         if request["sources"][name]["sha256"] != pin:
             raise CaptureError("stale portal producer/checker/test contract")
     validate_process(request["qualifier"])

@@ -563,13 +563,17 @@ class ShellCompanionSourceCustody(unittest.TestCase):
     def instrument_activation(self, before='', after=''):
         import re
         original = self.companion.read_text()
-        anchor = '            result = git_process(repo, "update-ref", "--stdin", "-z", input_bytes=b"".join(chunks))\n'
+        # Bind the exact CAS line, including its actual indentation.
+        found = re.findall(r'(?m)^( *)result = git_process\(repo, "update-ref", "--stdin", "-z", input_bytes=b""\.join\(chunks\)\)\n', original)
+        self.assertEqual(len(found), 1)
+        pad = found[0]
+        anchor = pad + 'result = git_process(repo, "update-ref", "--stdin", "-z", input_bytes=b"".join(chunks))\n'
         self.assertEqual(original.count(anchor), 1)
         active = "any(ref.startswith('refs/implementaudit/controllers/') for ref in updates)"
         if before:
-            replacement = '            if ' + active + ':\n' + ''.join('                ' + line + '\n' for line in before.splitlines()) + '            else:\n    ' + anchor
+            replacement = pad + 'if ' + active + ':\n' + ''.join(pad + '    ' + line + '\n' for line in before.splitlines()) + pad + 'else:\n    ' + anchor
         else:
-            replacement = anchor + '            if ' + active + ':\n' + ''.join('                ' + line + '\n' for line in after.splitlines())
+            replacement = anchor + pad + 'if ' + active + ':\n' + ''.join(pad + '    ' + line + '\n' for line in after.splitlines())
         changed = original.replace(anchor, replacement)
         self.assertEqual(changed.replace(replacement, anchor), original)
         self.companion.write_text(changed)

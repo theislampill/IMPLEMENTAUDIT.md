@@ -339,6 +339,7 @@ class NativeInputMechanics(unittest.TestCase):
         # and upgrade refusals for every historical calibration below.
         v2_producers = {
             rotation.NATIVE_INPUT_MODULE_SHA256,
+            '33c9ae520aa7c9695a03a6849e8eb8a919449f2c6af36ac0bf757eb901ba91e3',
             'dc95d31e4a1fabb922013fe4b1da051ba5ec6194f12a5ca0eb02a6eef1637d76',
             '96aefca5859a974ebbccfd9a6d8bac80b472017366ba45aee07d4c0f36099489',
         }
@@ -347,8 +348,21 @@ class NativeInputMechanics(unittest.TestCase):
             {row['native_input_module_sha256'] for row in calibrations}))
         self.assertTrue(all(dict(selected, native_input_module_sha256=
                                 'dc95d31e4a1fabb922013fe4b1da051ba5ec6194f12a5ca0eb02a6eef1637d76') in calibrations
-                            for selected in rotation._live_or_calibrations_v1()))
+                            for selected in (current, rotation.fresh_canary_or_calibration_contract_v1())))
+        window = rotation.window_calibration_r2()
+        self.assertIn(window, rotation._live_or_calibrations_v1())
+        self.assertIn(window, calibrations)
+        for sha in v2_producers - {rotation.NATIVE_INPUT_MODULE_SHA256}:
+            self.assertNotIn(dict(window, native_input_module_sha256=sha), calibrations)
         for calibration in calibrations:
+            if calibration == window:
+                for suffix in ('v1', 'v2', 'v3'):
+                    legacy = dict(schema='implementaudit.rotation-native-input.' + suffix,
+                                  observation=copy.deepcopy(observation), prepared_at_unix_ms=NOW,
+                                  authority_ceiling='HISTORICAL_INPUT_NOT_REAUTHENTICATED')
+                    with self.assertRaises(rotation.RotationError):
+                        rotation._check_native_input_record(legacy, predecessor, 100000, 30000, calibration)
+                continue
             current_schema = calibration['native_input_module_sha256'] in v2_producers
             selected_observation = copy.deepcopy(observation)
             selected_observation['host'].update(calibration['native_input_host'])

@@ -607,6 +607,59 @@ SOURCE_PROFILES_V1['composite-20261130-closure-f-w-full-v1-core'] = (
     ('canonical_rotation_inputs.py', 27931, '33c9ae520aa7c9695a03a6849e8eb8a919449f2c6af36ac0bf757eb901ba91e3', 420),
     ('read-canonical-pair.py', 27024, '733964e51ed4d65ebf8bdfba0e63cae1942e3697cab6a5cb95825d1a62f97b8c', 493),
 )
+# DG18 current-window clock refusal; all earlier source domains remain unchanged.
+SOURCE_PROFILES_V1['composite-20261203-dg18-window-clock-v1-core'] = (
+    ('claim-run.sh', 32290, '19e789f945adfabe84eb4799b27dac25610dfaaa931103d4e8479bf8922dc0e0', 420),
+    ('validate-run-root.sh', 126687, '14dd009ba3a28fbb63449a50e48b7b81debb057d0d9af1e4b44e985f1ab82961', 420),
+    ('claim-run-rotation.py', 292295, '71e4655f3cf3dc9485c737f6a4ddc120b3596c10bb49b91e957b064b6d2d451c', 420),
+    ('rotate-canonical-state.py', 127141, '008d63f41e647c85fa0b2d7ce3d8ceb02e5d4a587dd5a6213969446fb62a9a08', 493),
+    ('canonical_hot_projection.py', 94767, '6ff0fe3414f1f5af67f5cdb099062985852adabb81669acff864a625727d6254', 493),
+    ('canonical_custody.py', 36367, 'd52369e56c9e06d0b10b43ddffbae8f353c37b53aac8f7642bbaea356c31a389', 493),
+    ('canonical_rotation_inputs.py', 27931, '33c9ae520aa7c9695a03a6849e8eb8a919449f2c6af36ac0bf757eb901ba91e3', 420),
+    ('read-canonical-pair.py', 27024, '733964e51ed4d65ebf8bdfba0e63cae1942e3697cab6a5cb95825d1a62f97b8c', 493),
+)
+SOURCE_PROFILES_V1['composite-20261204-dg18-principal-v1-core'] = (
+    ('claim-run.sh', 32390, '7163568a8808dee80532375c7e2731df6593a720c75b24d8cf1866357324b451', 420),
+    ('validate-run-root.sh', 126687, '14dd009ba3a28fbb63449a50e48b7b81debb057d0d9af1e4b44e985f1ab82961', 420),
+    ('claim-run-rotation.py', 315316, 'fdc578a8cf4df6e44d84d46c966c1324e7f0a134957b5dd173013b679ec95f31', 420),
+    ('rotate-canonical-state.py', 132567, '335d0411e983cf3b2274015d1f7f1164cb26dc2a90ec4d231eabdc73973a234a', 493),
+    ('canonical_hot_projection.py', 94767, '6ff0fe3414f1f5af67f5cdb099062985852adabb81669acff864a625727d6254', 493),
+    ('canonical_custody.py', 36367, 'd52369e56c9e06d0b10b43ddffbae8f353c37b53aac8f7642bbaea356c31a389', 493),
+    ('canonical_rotation_inputs.py', 66829, '949aa1de721fb6e151aa490692682a903a22385761716c47155729a07ae29be5', 420),
+    ('read-canonical-pair.py', 31646, 'd98accc46e5894b613162ff724752969c368785d02f949dd4a518b4075a38c46', 493),
+)
+SOURCE_PROFILES_V1['composite-20261204-dg18-named-v1-core'] = (
+    ('claim-run.sh', 32390, '2b5c5d39c0af34ff628c440017c26d9538ec984ae91d739b4f48c8c8a8e1da7c', 420),
+    ('validate-run-root.sh', 126687, '14dd009ba3a28fbb63449a50e48b7b81debb057d0d9af1e4b44e985f1ab82961', 420),
+    ('claim-run-rotation.py', 315316, 'daa173b8ab5337f66975cd06133f9cbe7f5f60091244b1be6bc06889d29bf69b', 420),
+    ('rotate-canonical-state.py', 132567, '335d0411e983cf3b2274015d1f7f1164cb26dc2a90ec4d231eabdc73973a234a', 493),
+    ('canonical_hot_projection.py', 94767, '6ff0fe3414f1f5af67f5cdb099062985852adabb81669acff864a625727d6254', 493),
+    ('canonical_custody.py', 36367, 'd52369e56c9e06d0b10b43ddffbae8f353c37b53aac8f7642bbaea356c31a389', 493),
+    ('canonical_rotation_inputs.py', 66829, '949aa1de721fb6e151aa490692682a903a22385761716c47155729a07ae29be5', 420),
+    ('read-canonical-pair.py', 31646, 'd98accc46e5894b613162ff724752969c368785d02f949dd4a518b4075a38c46', 493),
+)
+# Exact current source only; all earlier source domains remain unchanged.
+SOURCE_PROFILES_V1['composite-20261205-dg18-open-verified-v1-core'] = (
+    ('claim-run.sh', 32390, 'c75d982ad3b387b46b791eea88250a018a224eb8ef3c41ec5aca8c1aa24d8ed9', 420),
+    ('validate-run-root.sh', 126687, '14dd009ba3a28fbb63449a50e48b7b81debb057d0d9af1e4b44e985f1ab82961', 420),
+    ('claim-run-rotation.py', 315316, '399f58c6790c4783302edee82730df2a4a0f7185187ccebdfbb78e2734a16875', 420),
+    ('rotate-canonical-state.py', 132567, '335d0411e983cf3b2274015d1f7f1164cb26dc2a90ec4d231eabdc73973a234a', 493),
+    ('canonical_hot_projection.py', 94767, '6ff0fe3414f1f5af67f5cdb099062985852adabb81669acff864a625727d6254', 493),
+    ('canonical_custody.py', 36367, 'd52369e56c9e06d0b10b43ddffbae8f353c37b53aac8f7642bbaea356c31a389', 493),
+    ('canonical_rotation_inputs.py', 66829, '949aa1de721fb6e151aa490692682a903a22385761716c47155729a07ae29be5', 420),
+    ('read-canonical-pair.py', 31646, 'd98accc46e5894b613162ff724752969c368785d02f949dd4a518b4075a38c46', 493),
+)
+# Exact scoped-Git claim successor; every prior source domain remains frozen.
+SOURCE_PROFILES_V1['composite-20261206-dg18-claim-scope-v1-core'] = (
+    ('claim-run.sh', 32390, '2dae2799ca232c5149f7f57b317c27e63bb2122ce814a0922601c499ee587da7', 420),
+    ('validate-run-root.sh', 126687, '14dd009ba3a28fbb63449a50e48b7b81debb057d0d9af1e4b44e985f1ab82961', 420),
+    ('claim-run-rotation.py', 315329, 'd51e6b3edbb1b18fc22f01cacc6e4a5036be66f6b65daf5e212e0f1bf8026005', 420),
+    ('rotate-canonical-state.py', 132567, '335d0411e983cf3b2274015d1f7f1164cb26dc2a90ec4d231eabdc73973a234a', 493),
+    ('canonical_hot_projection.py', 94767, '6ff0fe3414f1f5af67f5cdb099062985852adabb81669acff864a625727d6254', 493),
+    ('canonical_custody.py', 36367, 'd52369e56c9e06d0b10b43ddffbae8f353c37b53aac8f7642bbaea356c31a389', 493),
+    ('canonical_rotation_inputs.py', 66829, '949aa1de721fb6e151aa490692682a903a22385761716c47155729a07ae29be5', 420),
+    ('read-canonical-pair.py', 31646, 'd98accc46e5894b613162ff724752969c368785d02f949dd4a518b4075a38c46', 493),
+)
 # Exact R0007 authoritative recurrence-input consumer; no native admission.
 SOURCE_PROFILES_V1['composite-20261206-r0007-recurrence-input-v1-core'] = (
     ('claim-run.sh', 32290, '2476aa5f4d1883533fa3a8a93c923e8a3f9397fb6187c51f87565bb36ea19d96', 420),
@@ -630,30 +683,48 @@ SOURCE_PROFILES_V1['composite-20261208-commission03-closure-binding-v1-core'] = 
     ('canonical_rotation_inputs.py', 27931, '33c9ae520aa7c9695a03a6849e8eb8a919449f2c6af36ac0bf757eb901ba91e3', 420),
     ('read-canonical-pair.py', 27024, '733964e51ed4d65ebf8bdfba0e63cae1942e3697cab6a5cb95825d1a62f97b8c', 493),
 )
-
-# Commission03 POSIX population-read source; historical domains retained.
-SOURCE_PROFILES_V1['composite-20261209-commission03-posix-population-v1-core'] = (
-    ('claim-run.sh', 32290, 'bc232d2dd54bdd1b7c867cf801b294fff3c4abe6155fd3cb59211de13a146bb4', 420),
-    ('validate-run-root.sh', 128888, 'fffefcbdea963b5f7d057748247344085b8cef23d8e200322c9eb7dd9cdb049f', 420),
-    ('claim-run-rotation.py', 292418, '55d1aab402cfb90bca359a8308e0802bc8741590ddd1435ed90f729a7bb03f3a', 420),
-    ('rotate-canonical-state.py', 139564, '5d5df3b566313a6d392debfdbe6a589e62164ebb9d502ac5654804f95b5e292f', 493),
+# Merged DG18 claim-scope and R0007 recurrence-input core; both lineages stay frozen.
+SOURCE_PROFILES_V1['composite-20261207-dg18-r0007-combined-v1-core'] = (
+    ('claim-run.sh', 32390, 'abcce86fe0da887df3b478139539154806390e78505a316e9e714cdabaa27a4c', 420),
+    ('validate-run-root.sh', 126764, '11d80e5a89bf09cba88d9a0012e0afaa8d65a3a3b6b6f543ea52c9f53ac2076f', 420),
+    ('claim-run-rotation.py', 315329, 'c8006fc81ff451bcccf2c13a0491428753aaf57edbe6a285ef7aea97a93d7550', 420),
+    ('rotate-canonical-state.py', 132567, '335d0411e983cf3b2274015d1f7f1164cb26dc2a90ec4d231eabdc73973a234a', 493),
     ('canonical_hot_projection.py', 94767, '6ff0fe3414f1f5af67f5cdb099062985852adabb81669acff864a625727d6254', 493),
     ('canonical_custody.py', 36367, 'd52369e56c9e06d0b10b43ddffbae8f353c37b53aac8f7642bbaea356c31a389', 493),
-    ('canonical_rotation_inputs.py', 27931, '33c9ae520aa7c9695a03a6849e8eb8a919449f2c6af36ac0bf757eb901ba91e3', 420),
-    ('read-canonical-pair.py', 27024, '733964e51ed4d65ebf8bdfba0e63cae1942e3697cab6a5cb95825d1a62f97b8c', 493),
+    ('canonical_rotation_inputs.py', 66829, '949aa1de721fb6e151aa490692682a903a22385761716c47155729a07ae29be5', 420),
+    ('read-canonical-pair.py', 31646, 'd98accc46e5894b613162ff724752969c368785d02f949dd4a518b4075a38c46', 493),
 )
+# Exact bounded DG18 typed-admission successor; prior profiles remain frozen.
+SOURCE_PROFILES_V1['dg18-typed-admission-20261207'] = (
+    ('claim-run.sh', 32560, 'c723680ac06641c443510cabcf2513ebd68f01714bb289fab66339c9c6041588', 420),
+    ('validate-run-root.sh', 126764, '11d80e5a89bf09cba88d9a0012e0afaa8d65a3a3b6b6f543ea52c9f53ac2076f', 420),
+    ('claim-run-rotation.py', 365973, '3a8b94f34fc83fe6a50fc85ce90f8f0ebd791075353fb1b796e145f97bd263af', 420),
+    ('rotate-canonical-state.py', 139689, '342065928aca9a091aedaf117eb98e41e557ef7006a0b31dbaa5bf53e867abc6', 493),
+    ('canonical_hot_projection.py', 100496, 'cb5ba61e0c9d23cecb5b88d9cdd54a05c88b29b5749793ffb687352e315f8b13', 493),
+    ('canonical_custody.py', 36367, 'd52369e56c9e06d0b10b43ddffbae8f353c37b53aac8f7642bbaea356c31a389', 493),
+    ('canonical_rotation_inputs.py', 66829, '949aa1de721fb6e151aa490692682a903a22385761716c47155729a07ae29be5', 420),
+    ('read-canonical-pair.py', 32613, '15118fd267b7f6e09533e59a210509fdecc2f9f9fed903fabc66fcc494422262', 493),
+)
+# Exact complementary current source; retained profiles are unchanged.
+SOURCE_PROFILES_V1['dg18-complementary-adopted-v1'] = (('claim-run.sh', 31252, 'e420b47fd4a377b48177227531ef8d81d465194cae024efa7496817becb479ab', 420), ('validate-run-root.sh', 128888, 'fffefcbdea963b5f7d057748247344085b8cef23d8e200322c9eb7dd9cdb049f', 420), ('claim-run-rotation.py', 403301, '899369d4510b163b3b3d8d45ebdd750101ba7ecebe9793cce79f748ac411eec4', 420), ('rotate-canonical-state.py', 179259, '34a665ceaa3984b19946caaafae82eda67987eb6f75c69d0ad093f3da300105d', 493), ('canonical_hot_projection.py', 144697, '0eca9d1d9e857c2a564fb49c5ed03788e624abb2fbdad19e28246c6e8c2c1b86', 493), ('canonical_custody.py', 40297, 'd79a56bfaa5feccae916e1c4c061e5f379f222ff09acf81be3c52497ac4babe3', 493), ('canonical_rotation_inputs.py', 66829, '949aa1de721fb6e151aa490692682a903a22385761716c47155729a07ae29be5', 420), ('read-canonical-pair.py', 33954, '0b7f541fe8950cff7706a9fa7082fe5177700c5a92d8d5d4a019107dbcbbbedb', 493))
+SOURCE_PROFILES_V1['dg18-native-compatibility-v1'] = (('claim-run.sh', 31252, 'ed73a5ecce6ecf7083580e369f320c1306e496df3ef1375165380a7c2252b7c3', 420), ('validate-run-root.sh', 128888, 'fffefcbdea963b5f7d057748247344085b8cef23d8e200322c9eb7dd9cdb049f', 420), ('claim-run-rotation.py', 405102, '7b17ec56a4471b95a57a1c3f0fb4e746dd1c8e00a1bd850263c6cd6abffceb8a', 420), ('rotate-canonical-state.py', 179259, '34a665ceaa3984b19946caaafae82eda67987eb6f75c69d0ad093f3da300105d', 493), ('canonical_hot_projection.py', 144697, '0eca9d1d9e857c2a564fb49c5ed03788e624abb2fbdad19e28246c6e8c2c1b86', 493), ('canonical_custody.py', 40297, 'd79a56bfaa5feccae916e1c4c061e5f379f222ff09acf81be3c52497ac4babe3', 493), ('canonical_rotation_inputs.py', 66829, '949aa1de721fb6e151aa490692682a903a22385761716c47155729a07ae29be5', 420), ('read-canonical-pair.py', 33954, '0b7f541fe8950cff7706a9fa7082fe5177700c5a92d8d5d4a019107dbcbbbedb', 493))
 
-# Commission03 event-wait source; historical domains retained.
-SOURCE_PROFILES_V1['composite-20261209-commission03-event-wait-v1-core'] = (
-    ('claim-run.sh', 32290, '870e98527fec68d790bf4b3fca77d64b6bc5ed2074151dfd1a5e0489dd6e8588', 420),
-    ('validate-run-root.sh', 128888, 'fffefcbdea963b5f7d057748247344085b8cef23d8e200322c9eb7dd9cdb049f', 420),
-    ('claim-run-rotation.py', 292418, '1914b86da118f454711bae7cd3b4c8fd5f122c5b4e9009cf8d59cabaf4dcb31f', 420),
-    ('rotate-canonical-state.py', 139564, 'bab5481a93f93a225e264cd2f69585f028e2e13c28cc0a8a6b79020027702829', 493),
-    ('canonical_hot_projection.py', 94767, '6ff0fe3414f1f5af67f5cdb099062985852adabb81669acff864a625727d6254', 493),
-    ('canonical_custody.py', 39946, '0cab14175f5076fd063dde5f8b59f87300ca93ca05dd97c57e492ca63836da99', 493),
-    ('canonical_rotation_inputs.py', 27931, '33c9ae520aa7c9695a03a6849e8eb8a919449f2c6af36ac0bf757eb901ba91e3', 420),
-    ('read-canonical-pair.py', 27024, '3118d66b34568205b0999d6b83a1438817922195824ff2313e2773987f279a95', 493),
-)
+SOURCE_PROFILES_V1['dg18-managed-named-final-integration-v1'] = (('claim-run.sh', 31252, '3ad89898aeb6b0254f685429d81a1403781cc5593808158e3a0b26ce228c50e3', 420), ('validate-run-root.sh', 128888, 'fffefcbdea963b5f7d057748247344085b8cef23d8e200322c9eb7dd9cdb049f', 420), ('claim-run-rotation.py', 405334, '913bbc2bfadac6aa566d8c1b055d7a57a720cd9584a3bf47bee77995598c35a8', 420), ('rotate-canonical-state.py', 191703, '2c83147afe58c274df9081534c2e9df92a48487013f73eabdd6663e420a95aa0', 493), ('canonical_hot_projection.py', 144711, '5e9835369f9f5ea45557654771c85bdd220616cae0ee0caf1f2db84f775e5a16', 493), ('canonical_custody.py', 43865, '31df67211e0f0239093fc82473cfffe0cf43dae19971ab7c0171795aa01838e6', 493), ('canonical_rotation_inputs.py', 66829, '949aa1de721fb6e151aa490692682a903a22385761716c47155729a07ae29be5', 420), ('read-canonical-pair.py', 33954, '4cd0a53d4a86789514046f12a528f9b6159bfe9afde8a3ff2f5c76eafca8143b', 493))
+
+SOURCE_PROFILES_V1['dg18-realhost-0175-final-integration-v1'] = (('claim-run.sh', 31252, '4b5a36bb92bfd3159c25b27876ca2765cf83ffd10e9edc8618b24c27485f95cd', 420), ('validate-run-root.sh', 128888, 'fffefcbdea963b5f7d057748247344085b8cef23d8e200322c9eb7dd9cdb049f', 420), ('claim-run-rotation.py', 405334, 'c6bc4eefe896d6ee027c93d38fb53f15defd7b852ebe9244f1d5c53254e408dc', 420), ('rotate-canonical-state.py', 191703, '2c83147afe58c274df9081534c2e9df92a48487013f73eabdd6663e420a95aa0', 493), ('canonical_hot_projection.py', 144711, '5e9835369f9f5ea45557654771c85bdd220616cae0ee0caf1f2db84f775e5a16', 493), ('canonical_custody.py', 43865, '31df67211e0f0239093fc82473cfffe0cf43dae19971ab7c0171795aa01838e6', 493), ('canonical_rotation_inputs.py', 66829, '949aa1de721fb6e151aa490692682a903a22385761716c47155729a07ae29be5', 420), ('read-canonical-pair.py', 33954, '4cd0a53d4a86789514046f12a528f9b6159bfe9afde8a3ff2f5c76eafca8143b', 493))
+SOURCE_PROFILES_V1['dg18-final-admission-final-integration-v1'] = (('claim-run.sh', 31252, '32800a014a1f0e7cb6cedca9be98fa9b75c7126e9b1cfa1fd2cd4e323854aedd', 420), ('validate-run-root.sh', 128888, 'fffefcbdea963b5f7d057748247344085b8cef23d8e200322c9eb7dd9cdb049f', 420), ('claim-run-rotation.py', 405537, 'f67699a5ad58d4fe1bfe94b4a9fa4ed91551b12b5bf504c83bb96343cfb85b41', 420), ('rotate-canonical-state.py', 198016, '3708e860033834f643b7e719536af43d43726da4621272a56e065a2f9c8f09c0', 493), ('canonical_hot_projection.py', 144711, '5e9835369f9f5ea45557654771c85bdd220616cae0ee0caf1f2db84f775e5a16', 493), ('canonical_custody.py', 43865, '31df67211e0f0239093fc82473cfffe0cf43dae19971ab7c0171795aa01838e6', 493), ('canonical_rotation_inputs.py', 66829, '949aa1de721fb6e151aa490692682a903a22385761716c47155729a07ae29be5', 420), ('read-canonical-pair.py', 33954, '4cd0a53d4a86789514046f12a528f9b6159bfe9afde8a3ff2f5c76eafca8143b', 493))
+SOURCE_PROFILES_V1['dg18-ordinary-progress-final-integration-v1'] = (('claim-run.sh', 31524, 'ec0815ae344b4c7b636304b2a570c0e667605db1ab92d99d7e198f0411957d78', 420), ('validate-run-root.sh', 129117, '0a4d924300577efdb172fe4589b1057d8ffd8094d5c1dea43ce6d259679ede1c', 420), ('claim-run-rotation.py', 421479, '6895aa23e8407b9950e1e605d3404ae7794d42815091ce1ede458044370ad400', 420), ('rotate-canonical-state.py', 210978, 'a1f2341b84175206c7c53c42041da6d35186f1367f04f1f92352eccaf60e3472', 493), ('canonical_hot_projection.py', 152832, '2d8a6835e56d83a32f1c866a9418cf5c0b4f6b1594cee8632a3962afc185618f', 493), ('canonical_custody.py', 43865, '31df67211e0f0239093fc82473cfffe0cf43dae19971ab7c0171795aa01838e6', 493), ('canonical_rotation_inputs.py', 66829, '949aa1de721fb6e151aa490692682a903a22385761716c47155729a07ae29be5', 420), ('read-canonical-pair.py', 31958, 'e3ad048dfb6b128800edc62ba9cd8c41fa9d5fe1bd8d917f9fb82c6fc9f8be70', 493))
+SOURCE_PROFILES_V1['dg18-typed-continuity-v1'] = (('claim-run.sh', 31615, '53805e3858931051f2ae68b7af1b81059eb5a8ad7eb006efa837734e773eaaed', 420), ('validate-run-root.sh', 129117, '0a4d924300577efdb172fe4589b1057d8ffd8094d5c1dea43ce6d259679ede1c', 420), ('claim-run-rotation.py', 421479, '6895aa23e8407b9950e1e605d3404ae7794d42815091ce1ede458044370ad400', 420), ('rotate-canonical-state.py', 210978, 'a1f2341b84175206c7c53c42041da6d35186f1367f04f1f92352eccaf60e3472', 493), ('canonical_hot_projection.py', 152832, '2d8a6835e56d83a32f1c866a9418cf5c0b4f6b1594cee8632a3962afc185618f', 493), ('canonical_custody.py', 43865, '31df67211e0f0239093fc82473cfffe0cf43dae19971ab7c0171795aa01838e6', 493), ('canonical_rotation_inputs.py', 66829, '949aa1de721fb6e151aa490692682a903a22385761716c47155729a07ae29be5', 420), ('canonical_typed_pair.py', 71508, '1f76dd75deace01d6ab94821961b0e668edf4a2203c067d64814f4c37d91a92f', 420), ('read-canonical-pair.py', 31958, 'e3ad048dfb6b128800edc62ba9cd8c41fa9d5fe1bd8d917f9fb82c6fc9f8be70', 493))
+SOURCE_PROFILES_V1['dg18-selected-action-v1'] = (('claim-run.sh', 31615, '8618d823492b656c2341a0e4fe0e02c9b9666470b4434686836dcac9775424ea', 420), ('validate-run-root.sh', 129117, '0a4d924300577efdb172fe4589b1057d8ffd8094d5c1dea43ce6d259679ede1c', 420), ('claim-run-rotation.py', 420237, '706bee8a3ea02e6e50d785d5ae5c604038486fd8cc8c3eb2f6750dc0de8f8e3e', 420), ('rotate-canonical-state.py', 210978, 'cc2e7c73856537b6fc937af14f33ad3cb64d873b3f7d3ca59d69bcbb02aa56fb', 493), ('canonical_hot_projection.py', 153550, '0eb66a7fed96bfa8c7b313ed03f1f6ffef5f9337e178d2cf6e28fab647d318d1', 493), ('canonical_custody.py', 43865, '31df67211e0f0239093fc82473cfffe0cf43dae19971ab7c0171795aa01838e6', 493), ('canonical_rotation_inputs.py', 66829, '949aa1de721fb6e151aa490692682a903a22385761716c47155729a07ae29be5', 420), ('canonical_typed_pair.py', 71508, '1f76dd75deace01d6ab94821961b0e668edf4a2203c067d64814f4c37d91a92f', 420), ('read-canonical-pair.py', 31958, '5af86013c884168016f8c5eba0a7c93a684109ef5a8685c61fac69517d1abdff', 493))
+SOURCE_PROFILES_V1['dg18-serial-archive-v1'] = (('claim-run.sh', 31615, '2897479f1c2fa13f4bf157b8322c57efc6d868b0d4aed66130e4b4cf4827c6a5', 420), ('validate-run-root.sh', 129117, '0a4d924300577efdb172fe4589b1057d8ffd8094d5c1dea43ce6d259679ede1c', 420), ('claim-run-rotation.py', 415197, 'e48014c3d729b4712ecc6f0f8a6afecbcc93b4f9993c3e598242eb481beeeb7e', 420), ('rotate-canonical-state.py', 206922, '6fbca51802a7b85f124402c97c17b6103eb29736a88728261a63f65cb67f45be', 493), ('canonical_hot_projection.py', 153550, '0eb66a7fed96bfa8c7b313ed03f1f6ffef5f9337e178d2cf6e28fab647d318d1', 493), ('canonical_custody.py', 48070, '1b614ccfec681f8eb4d0b7b3b8815e6edf52ae63516de26b47778fd0514b6b2e', 493), ('canonical_rotation_inputs.py', 66829, '949aa1de721fb6e151aa490692682a903a22385761716c47155729a07ae29be5', 420), ('canonical_typed_pair.py', 71508, '1f76dd75deace01d6ab94821961b0e668edf4a2203c067d64814f4c37d91a92f', 420), ('read-canonical-pair.py', 31958, '0c5562583e2ba4ff4b998b2eb3cc6ff11989f890a7371cd3a98a1ad4377410ee', 493))
+SOURCE_PROFILES_V1['dg18-receiving-v1'] = (('claim-run.sh', 31615, '591d3debe4d29d5bdb91eadbcf991e8f1e0c666bbcfa912fef7c6e1d90e8b4c9', 420), ('validate-run-root.sh', 129117, '0a4d924300577efdb172fe4589b1057d8ffd8094d5c1dea43ce6d259679ede1c', 420), ('claim-run-rotation.py', 413771, '1577670a76c7181e6560c1e09e7259b7e6b448d2c7554a50bad6d7d3132865b4', 420), ('rotate-canonical-state.py', 206922, '6fbca51802a7b85f124402c97c17b6103eb29736a88728261a63f65cb67f45be', 493), ('canonical_hot_projection.py', 153550, '0eb66a7fed96bfa8c7b313ed03f1f6ffef5f9337e178d2cf6e28fab647d318d1', 493), ('canonical_custody.py', 48070, '1b614ccfec681f8eb4d0b7b3b8815e6edf52ae63516de26b47778fd0514b6b2e', 493), ('canonical_rotation_inputs.py', 66829, '949aa1de721fb6e151aa490692682a903a22385761716c47155729a07ae29be5', 420), ('canonical_typed_pair.py', 71508, '1f76dd75deace01d6ab94821961b0e668edf4a2203c067d64814f4c37d91a92f', 420), ('read-canonical-pair.py', 31958, '0c5562583e2ba4ff4b998b2eb3cc6ff11989f890a7371cd3a98a1ad4377410ee', 493))
+SOURCE_PROFILES_V1['dg18-lifecycle-v1'] = (('claim-run.sh', 30945, '148e277d2b01f50a9a14cd5d1a8997713feee8a36bfa6e89a83136482ab65aee', 420), ('validate-run-root.sh', 129117, '0a4d924300577efdb172fe4589b1057d8ffd8094d5c1dea43ce6d259679ede1c', 420), ('claim-run-rotation.py', 414766, '80e642baf8630e469bdabb5fee23c7ad4875ee06ec700c2b7d1ee3987424f7dd', 420), ('rotate-canonical-state.py', 206136, 'ff01f4ba80ec33515e718d7c29db55d062ffc3b609f72e9fc08fcf29ea956c3e', 493), ('canonical_hot_projection.py', 153550, '0eb66a7fed96bfa8c7b313ed03f1f6ffef5f9337e178d2cf6e28fab647d318d1', 493), ('canonical_custody.py', 48070, '1b614ccfec681f8eb4d0b7b3b8815e6edf52ae63516de26b47778fd0514b6b2e', 493), ('canonical_rotation_inputs.py', 66829, '949aa1de721fb6e151aa490692682a903a22385761716c47155729a07ae29be5', 420), ('canonical_typed_pair.py', 71508, '1f76dd75deace01d6ab94821961b0e668edf4a2203c067d64814f4c37d91a92f', 420), ('read-canonical-pair.py', 31958, '0c5562583e2ba4ff4b998b2eb3cc6ff11989f890a7371cd3a98a1ad4377410ee', 493))
+SOURCE_PROFILES_V1['dg18-window-v2-projection-v1'] = (('claim-run.sh', 30945, 'ec128dc1a94172f2657d3c61ed05c0258f3aadcc7fde0734a110c9afbf2a053b', 420), ('validate-run-root.sh', 129117, '0a4d924300577efdb172fe4589b1057d8ffd8094d5c1dea43ce6d259679ede1c', 420), ('claim-run-rotation.py', 414766, '8f1fdf4bcf03eb007c5253c98d22566cf044bfce17943ec54916b3ddc425ec4e', 420), ('rotate-canonical-state.py', 206136, '71dc2db17be720a48e19ba4d65534cdb411d192280e2b59bde591c8509765757', 493), ('canonical_hot_projection.py', 154256, 'ac1679527ed21f464301b19242080b2d001d444526bcc70302734d7a7147282f', 493), ('canonical_custody.py', 48070, '1b614ccfec681f8eb4d0b7b3b8815e6edf52ae63516de26b47778fd0514b6b2e', 493), ('canonical_rotation_inputs.py', 66829, '949aa1de721fb6e151aa490692682a903a22385761716c47155729a07ae29be5', 420), ('canonical_typed_pair.py', 71508, '1f76dd75deace01d6ab94821961b0e668edf4a2203c067d64814f4c37d91a92f', 420), ('read-canonical-pair.py', 31958, '3c4fbc55c98dbf511bf0958e81087c00a7a3ef013383f579a9bd9f8ea9ab844f', 493))
+SOURCE_PROFILES_V1['dg18-discharge-v1'] = (('claim-run.sh', 30945, 'dc18631867670168c16da77ca07ba4ea4160b45e8c584940636ff9ab5f566725', 420), ('validate-run-root.sh', 129117, '0a4d924300577efdb172fe4589b1057d8ffd8094d5c1dea43ce6d259679ede1c', 420), ('claim-run-rotation.py', 414766, '4c88b684316ca583d0060df64174c0f978022e74eab41e0c28ace5423e139dd1', 420), ('rotate-canonical-state.py', 206136, '285939f452565f3943e108f9fda559cf8dec0690063e177f4f675730d54f0e87', 493), ('canonical_hot_projection.py', 154422, '1529b7fee35672cc306c51af0b45214314d4d0cfb3202b9ced8943162fffcbcd', 493), ('canonical_custody.py', 48070, '1b614ccfec681f8eb4d0b7b3b8815e6edf52ae63516de26b47778fd0514b6b2e', 493), ('canonical_rotation_inputs.py', 66829, '949aa1de721fb6e151aa490692682a903a22385761716c47155729a07ae29be5', 420), ('canonical_typed_pair.py', 71508, '1f76dd75deace01d6ab94821961b0e668edf4a2203c067d64814f4c37d91a92f', 420), ('read-canonical-pair.py', 31958, '177da9fbf9b05b4fd789508a94ab593404b99452d79a0d9b826f933cc3bb36e7', 493))
+SOURCE_PROFILES_V1['dg18-bracket-v1'] = (('claim-run.sh', 30945, '6ac599ea73e547163f8306176a4ac423da88fea409e3650fd34a26c4f289d24a', 420), ('validate-run-root.sh', 129117, '0a4d924300577efdb172fe4589b1057d8ffd8094d5c1dea43ce6d259679ede1c', 420), ('claim-run-rotation.py', 415894, '6a83ba999958b10d590f0e252fe055ebdd3fc4ea59598b6a3752f8a1d3c23dee', 420), ('rotate-canonical-state.py', 206084, '771876ce483ee55ae90aa90d5cc070dc9d80b77eb811d99bcb831246cdff3c1c', 493), ('canonical_hot_projection.py', 154496, '9e84a61f71f3fb2159009e5c338975018184b7e09278fcd039a383ecaee2448d', 493), ('canonical_custody.py', 48070, '1b614ccfec681f8eb4d0b7b3b8815e6edf52ae63516de26b47778fd0514b6b2e', 493), ('canonical_rotation_inputs.py', 66829, '949aa1de721fb6e151aa490692682a903a22385761716c47155729a07ae29be5', 420), ('canonical_typed_pair.py', 71508, '1f76dd75deace01d6ab94821961b0e668edf4a2203c067d64814f4c37d91a92f', 420), ('read-canonical-pair.py', 31958, '814ede31468357385c55a69d1ba52217629133acb79fcd120d0702f8ae70a31c', 493))
+SOURCE_PROFILES_V1['dg18-counter-v1'] = (('claim-run.sh', 30945, 'f538adb528362504f2c8b535e3f5769df956ee833dfcfaa04355337e36579fec', 420), ('validate-run-root.sh', 129117, '0a4d924300577efdb172fe4589b1057d8ffd8094d5c1dea43ce6d259679ede1c', 420), ('claim-run-rotation.py', 416634, '2b8d06b116871313c80598a1ee8d9e58dba73e1d633e1b645531af217e923f16', 420), ('rotate-canonical-state.py', 208121, 'f77bfe0f28a2f58f0659d0e3e5ec7915a104127ee8b7df31ec8eafc7bfb47c02', 493), ('canonical_hot_projection.py', 154777, '87d8fcc32ad489a42399ade854d83346194bcbdc1be2f3985ac0004c9f6f6d20', 493), ('canonical_custody.py', 48070, '1b614ccfec681f8eb4d0b7b3b8815e6edf52ae63516de26b47778fd0514b6b2e', 493), ('canonical_rotation_inputs.py', 66829, '949aa1de721fb6e151aa490692682a903a22385761716c47155729a07ae29be5', 420), ('canonical_typed_pair.py', 71508, '1f76dd75deace01d6ab94821961b0e668edf4a2203c067d64814f4c37d91a92f', 420), ('read-canonical-pair.py', 31958, '8f9a383ac523b2f4cdd390e7ac6b633ffd58904219ff56867044d6d286e8883d', 493))
+SOURCE_PROFILES_V1['dg18-review-binding-v1'] = (('claim-run.sh', 30945, '3f595d7051ebc368297d63ddc905ad4a0decdc6ca51585b3239dc2890a127a38', 420), ('validate-run-root.sh', 129291, '8f1725d7915176f47ae6c13a4b12ed241c5b0e02e2cbd7322a0b740ece28b28d', 420), ('claim-run-rotation.py', 416634, '2dc0739c2fed1e8bed1f6cc01e27663cf1ede6ee6a2a61f9e91fbcc15d56ab0e', 420), ('rotate-canonical-state.py', 208121, 'f77bfe0f28a2f58f0659d0e3e5ec7915a104127ee8b7df31ec8eafc7bfb47c02', 493), ('canonical_hot_projection.py', 154777, '87d8fcc32ad489a42399ade854d83346194bcbdc1be2f3985ac0004c9f6f6d20', 493), ('canonical_custody.py', 48070, '1b614ccfec681f8eb4d0b7b3b8815e6edf52ae63516de26b47778fd0514b6b2e', 493), ('canonical_rotation_inputs.py', 66829, '949aa1de721fb6e151aa490692682a903a22385761716c47155729a07ae29be5', 420), ('canonical_typed_pair.py', 71508, '1f76dd75deace01d6ab94821961b0e668edf4a2203c067d64814f4c37d91a92f', 420), ('read-canonical-pair.py', 31958, '8f9a383ac523b2f4cdd390e7ac6b633ffd58904219ff56867044d6d286e8883d', 493))
+
 ORIGINAL14_SOURCE_PROFILES_V1 = tuple(rows for rows in SOURCE_PROFILES_V1.values() if rows[0][3] is None)
 ORIGINAL14_SOURCE_PROFILE_V1 = SOURCE_PROFILES_V1["r0039-original14-windows"]
 
@@ -770,23 +841,72 @@ _WINDOWS_DG17_5S_CORE8_PAIR_V1 = ('dfcb8f4aa56552494da8d1c2fc144dadaba6703b4b7d0
 _WINDOWS_DG18_OR_ROTATION_CORE8_PAIR_V1 = ('c059ad1b409d57cd878c0746820f533c85a22fe41fb218db63aadfff1101c26b', '9ff4ffb1503c4f12642ad5d87be15aefc70b07a09330aff64a93cd27ab1413b8')
 _WINDOWS_DG17_CURRENT_PHASE_CORE8_PAIR_V1 = ('b3784da915d4b24e8610705a9cf4941a85f10bb32aa1b7e238537619a61a71d6', '360dd2014a4d7050ea21b122bb45401a00b657d7db3a2d33117c5f7a9048846d')
 _WINDOWS_CLOSURE_F_W_FULL_CORE8_PAIR_V1 = ('448d05275ed37eda28ca93df0cee8aeed9c0ad466504441fee20aea0e06834d4', '14dd009ba3a28fbb63449a50e48b7b81debb057d0d9af1e4b44e985f1ab82961')
+_WINDOWS_DG18_WINDOW_CLOCK_CORE8_PAIR_V1 = ('19e789f945adfabe84eb4799b27dac25610dfaaa931103d4e8479bf8922dc0e0', '14dd009ba3a28fbb63449a50e48b7b81debb057d0d9af1e4b44e985f1ab82961')
+_WINDOWS_DG18_PRINCIPAL_PAIR_V1 = ('7163568a8808dee80532375c7e2731df6593a720c75b24d8cf1866357324b451', '14dd009ba3a28fbb63449a50e48b7b81debb057d0d9af1e4b44e985f1ab82961')
+_WINDOWS_DG18_NAMED_PAIR_V1 = ('2b5c5d39c0af34ff628c440017c26d9538ec984ae91d739b4f48c8c8a8e1da7c', '14dd009ba3a28fbb63449a50e48b7b81debb057d0d9af1e4b44e985f1ab82961')
 
+_WINDOWS_DG18_OPEN_VERIFIED_PAIR_V1 = ('c75d982ad3b387b46b791eea88250a018a224eb8ef3c41ec5aca8c1aa24d8ed9', '14dd009ba3a28fbb63449a50e48b7b81debb057d0d9af1e4b44e985f1ab82961')
 
+_WINDOWS_DG18_CLAIM_SCOPE_PAIR_V1 = ('2dae2799ca232c5149f7f57b317c27e63bb2122ce814a0922601c499ee587da7', '14dd009ba3a28fbb63449a50e48b7b81debb057d0d9af1e4b44e985f1ab82961')
 _WINDOWS_R0007_RECURRENCE_INPUT_CORE8_PAIR_V1 = ('2476aa5f4d1883533fa3a8a93c923e8a3f9397fb6187c51f87565bb36ea19d96', '11d80e5a89bf09cba88d9a0012e0afaa8d65a3a3b6b6f543ea52c9f53ac2076f')
+_WINDOWS_DG18_R0007_COMBINED_PAIR_V1 = ('abcce86fe0da887df3b478139539154806390e78505a316e9e714cdabaa27a4c', '11d80e5a89bf09cba88d9a0012e0afaa8d65a3a3b6b6f543ea52c9f53ac2076f')
+
+_WINDOWS_DG18_TYPED_ADMISSION_PAIR_V1 = ('c723680ac06641c443510cabcf2513ebd68f01714bb289fab66339c9c6041588', '11d80e5a89bf09cba88d9a0012e0afaa8d65a3a3b6b6f543ea52c9f53ac2076f')
 
 _WINDOWS_COMMISSION03_CLOSURE_CORE8_PAIR_V1 = ('bd4e6a9c5f2eda56e970406de1cf8afadd54e1604fa486aeef749783d3084042', 'fffefcbdea963b5f7d057748247344085b8cef23d8e200322c9eb7dd9cdb049f')
 
-_WINDOWS_COMMISSION03_POSIX_POPULATION_CORE8_PAIR_V1 = ('bc232d2dd54bdd1b7c867cf801b294fff3c4abe6155fd3cb59211de13a146bb4', 'fffefcbdea963b5f7d057748247344085b8cef23d8e200322c9eb7dd9cdb049f')
+_WINDOWS_DG18_COMPLEMENTARY_ADOPTED_PAIR_V1 = ('e420b47fd4a377b48177227531ef8d81d465194cae024efa7496817becb479ab', 'fffefcbdea963b5f7d057748247344085b8cef23d8e200322c9eb7dd9cdb049f')
 
-_WINDOWS_COMMISSION03_EVENT_WAIT_CORE8_PAIR_V1 = ('870e98527fec68d790bf4b3fca77d64b6bc5ed2074151dfd1a5e0489dd6e8588', 'fffefcbdea963b5f7d057748247344085b8cef23d8e200322c9eb7dd9cdb049f')
+_WINDOWS_DG18_NATIVE_COMPATIBILITY_PAIR_V1 = ('ed73a5ecce6ecf7083580e369f320c1306e496df3ef1375165380a7c2252b7c3', 'fffefcbdea963b5f7d057748247344085b8cef23d8e200322c9eb7dd9cdb049f')
+
+_WINDOWS_DG18_MANAGED_NAMED_PAIR_V1 = ('3ad89898aeb6b0254f685429d81a1403781cc5593808158e3a0b26ce228c50e3', 'fffefcbdea963b5f7d057748247344085b8cef23d8e200322c9eb7dd9cdb049f')
+
+_WINDOWS_DG18_REALHOST_0175_PAIR_V1 = ('4b5a36bb92bfd3159c25b27876ca2765cf83ffd10e9edc8618b24c27485f95cd', 'fffefcbdea963b5f7d057748247344085b8cef23d8e200322c9eb7dd9cdb049f')
+_WINDOWS_DG18_FINAL_ADMISSION_PAIR_V1 = ('32800a014a1f0e7cb6cedca9be98fa9b75c7126e9b1cfa1fd2cd4e323854aedd', 'fffefcbdea963b5f7d057748247344085b8cef23d8e200322c9eb7dd9cdb049f')
+_WINDOWS_DG18_ORDINARY_PROGRESS_PAIR_V1 = ('ec0815ae344b4c7b636304b2a570c0e667605db1ab92d99d7e198f0411957d78', '0a4d924300577efdb172fe4589b1057d8ffd8094d5c1dea43ce6d259679ede1c')
+
+_TYPED_BUDGETS = (
+    (SOURCE_PROFILES_V1["dg18-typed-continuity-v1"], 1160181),
+    (SOURCE_PROFILES_V1["dg18-selected-action-v1"], 1159657),
+    (SOURCE_PROFILES_V1["dg18-serial-archive-v1"], 1154766),
+    (SOURCE_PROFILES_V1["dg18-receiving-v1"], 1153340),
+    (SOURCE_PROFILES_V1["dg18-lifecycle-v1"], 1152879),
+    (SOURCE_PROFILES_V1["dg18-window-v2-projection-v1"], 1153585),
+    (SOURCE_PROFILES_V1["dg18-discharge-v1"], 1153751),
+    (SOURCE_PROFILES_V1["dg18-bracket-v1"], 1154901),
+    (SOURCE_PROFILES_V1["dg18-counter-v1"], 1157959),
+    (SOURCE_PROFILES_V1["dg18-review-binding-v1"], 1158133),
+)
+
+
+def _typed_budget(profile):
+    for exact, allocation in _TYPED_BUDGETS:
+        if profile == exact or (os.name == "nt" and profile == tuple((*row[:3], None) for row in exact)):
+            return allocation
+    return None
+
+
+def source_budget_v1(profiles):
+    """Each distinct typed profile gets only its own exact measured allocation."""
+    if len(profiles) == 1:
+        return _typed_budget(profiles[0]) or 1024 * 1024
+    return 1024 * 1024
+
+
+SOURCE_PROFILES_V1['composite-20261209-commission03-posix-population-v1-core'] = (('claim-run.sh', 32290, 'bc232d2dd54bdd1b7c867cf801b294fff3c4abe6155fd3cb59211de13a146bb4', 420), ('validate-run-root.sh', 128888, 'fffefcbdea963b5f7d057748247344085b8cef23d8e200322c9eb7dd9cdb049f', 420), ('claim-run-rotation.py', 292418, '55d1aab402cfb90bca359a8308e0802bc8741590ddd1435ed90f729a7bb03f3a', 420), ('rotate-canonical-state.py', 139564, '5d5df3b566313a6d392debfdbe6a589e62164ebb9d502ac5654804f95b5e292f', 493), ('canonical_hot_projection.py', 94767, '6ff0fe3414f1f5af67f5cdb099062985852adabb81669acff864a625727d6254', 493), ('canonical_custody.py', 36367, 'd52369e56c9e06d0b10b43ddffbae8f353c37b53aac8f7642bbaea356c31a389', 493), ('canonical_rotation_inputs.py', 27931, '33c9ae520aa7c9695a03a6849e8eb8a919449f2c6af36ac0bf757eb901ba91e3', 420), ('read-canonical-pair.py', 27024, '733964e51ed4d65ebf8bdfba0e63cae1942e3697cab6a5cb95825d1a62f97b8c', 493))
+SOURCE_PROFILES_V1['composite-20261209-commission03-event-wait-v1-core'] = (('claim-run.sh', 32290, '870e98527fec68d790bf4b3fca77d64b6bc5ed2074151dfd1a5e0489dd6e8588', 420), ('validate-run-root.sh', 128888, 'fffefcbdea963b5f7d057748247344085b8cef23d8e200322c9eb7dd9cdb049f', 420), ('claim-run-rotation.py', 292418, '1914b86da118f454711bae7cd3b4c8fd5f122c5b4e9009cf8d59cabaf4dcb31f', 420), ('rotate-canonical-state.py', 139564, 'bab5481a93f93a225e264cd2f69585f028e2e13c28cc0a8a6b79020027702829', 493), ('canonical_hot_projection.py', 94767, '6ff0fe3414f1f5af67f5cdb099062985852adabb81669acff864a625727d6254', 493), ('canonical_custody.py', 39946, '0cab14175f5076fd063dde5f8b59f87300ca93ca05dd97c57e492ca63836da99', 493), ('canonical_rotation_inputs.py', 27931, '33c9ae520aa7c9695a03a6849e8eb8a919449f2c6af36ac0bf757eb901ba91e3', 420), ('read-canonical-pair.py', 27024, '3118d66b34568205b0999d6b83a1438817922195824ff2313e2773987f279a95', 493))
 
 def _windows_core_profile_v1(profile):
+    if _typed_budget(profile) or profile in (
+        SOURCE_PROFILES_V1['composite-20261209-commission03-posix-population-v1-core'],
+        SOURCE_PROFILES_V1['composite-20261209-commission03-event-wait-v1-core']):
+        return True
     return len(profile)==8 and tuple(row[2] for row in profile[:2]) in (
         _WINDOWS_CORE8_PAIR_V1, _WINDOWS_DG18_CORE8_PAIR_V1,
         _WINDOWS_DG17_DG18_CUSTODY_CORE8_PAIR_V1, _WINDOWS_R4_CANARY_CORE8_PAIR_V1, _WINDOWS_R4_INITIALIZATION_CORE8_PAIR_V1, _WINDOWS_R5_WINDOWS_INITIALIZATION_CORE8_PAIR_V1, _WINDOWS_R5_WINDOWS_CAPTURE_CORE8_PAIR_V1, _WINDOWS_R5_WINDOWS_LOAD_BINDING_CORE8_PAIR_V1, _WINDOWS_H0_TEMPLATE_CORE8_PAIR_V1, _WINDOWS_DG17_OWNER_TIMEOUT_REASON_CORE8_PAIR_V1, _WINDOWS_DG17_YIELD_SCHEDULE_OWNER_TREE_CORE8_PAIR_V1, _WINDOWS_DG17_WINDOWS_JOB_COMPLETION_CORE8_PAIR_V1, _WINDOWS_DG17_UNOWNED_CONTAINMENT_CORE8_PAIR_V1, _WINDOWS_DG17_OWNER_TEMPORARY_CORE8_PAIR_V1, _WINDOWS_NATIVE_OWNER_PROFILE_CORE8_PAIR_V1,
         _WINDOWS_DG18_A5_CORE8_PAIR_V1, _WINDOWS_DG17_N07_CORE8_PAIR_V1, _WINDOWS_DG17_CURRENT_PHASE_CORE8_PAIR_V1,
         _WINDOWS_DG17_SHARED_SUCCESSOR_CORE8_PAIR_V1, _WINDOWS_DG18_OR_CORE8_PAIR_V1, _WINDOWS_DG17_T14_CORE8_PAIR_V1, _WINDOWS_DG17_5S_CORE8_PAIR_V1, _WINDOWS_DG18_OR_ROTATION_CORE8_PAIR_V1,
-        _WINDOWS_CLOSURE_F_W_FULL_CORE8_PAIR_V1, _WINDOWS_R0007_RECURRENCE_INPUT_CORE8_PAIR_V1, _WINDOWS_COMMISSION03_CLOSURE_CORE8_PAIR_V1, _WINDOWS_COMMISSION03_POSIX_POPULATION_CORE8_PAIR_V1, _WINDOWS_COMMISSION03_EVENT_WAIT_CORE8_PAIR_V1)
+        _WINDOWS_CLOSURE_F_W_FULL_CORE8_PAIR_V1, _WINDOWS_DG18_WINDOW_CLOCK_CORE8_PAIR_V1, _WINDOWS_DG18_PRINCIPAL_PAIR_V1, _WINDOWS_DG18_NAMED_PAIR_V1, _WINDOWS_DG18_OPEN_VERIFIED_PAIR_V1, _WINDOWS_DG18_CLAIM_SCOPE_PAIR_V1, _WINDOWS_R0007_RECURRENCE_INPUT_CORE8_PAIR_V1, _WINDOWS_DG18_R0007_COMBINED_PAIR_V1, _WINDOWS_DG18_TYPED_ADMISSION_PAIR_V1, _WINDOWS_COMMISSION03_CLOSURE_CORE8_PAIR_V1, _WINDOWS_DG18_COMPLEMENTARY_ADOPTED_PAIR_V1, _WINDOWS_DG18_NATIVE_COMPATIBILITY_PAIR_V1, _WINDOWS_DG18_MANAGED_NAMED_PAIR_V1, _WINDOWS_DG18_REALHOST_0175_PAIR_V1, _WINDOWS_DG18_FINAL_ADMISSION_PAIR_V1, _WINDOWS_DG18_ORDINARY_PROGRESS_PAIR_V1)
 
 def _platform_source_profile_v1(profile):
     if os.name=='nt' and _windows_core_profile_v1(profile):
@@ -1292,7 +1412,7 @@ def call_canonical_native_snapshot_v1(owner, *, repository, run_root, sources, r
     Returned data remains provisional until the enclosing compiler closes use.
     """
     profile=_source_profile(sources)
-    if (len(profile)!=8 or profile[-1][0]!='read-canonical-pair.py' or
+    if not _typed_budget(profile) and (len(profile)!=8 or profile[-1][0]!='read-canonical-pair.py' or
             tuple(row[0] for row in profile)!=('claim-run.sh','validate-run-root.sh',
               'claim-run-rotation.py','rotate-canonical-state.py','canonical_hot_projection.py',
               'canonical_custody.py','canonical_rotation_inputs.py','read-canonical-pair.py')):
@@ -1355,7 +1475,7 @@ for row in request['members']:
 @contextlib.contextmanager
 def _windows_held_source_context_v1(owner,sources,*,closed=False):
     profile=_source_profile(sources)
-    if os.name!='nt' or len(profile)!=8:
+    if os.name!='nt' or (len(profile)!=8 and not _typed_budget(profile)):
         _refuse('UNSUPPORTED_HOST','NTFS canonical source hold requires eight selected Windows sources')
     raw_by_name={Path(path).name:raw for path,raw in sources}
     source_dir=_path(sources[0][0]).parent

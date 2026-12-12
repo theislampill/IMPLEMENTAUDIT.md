@@ -80,6 +80,21 @@ cp fixtures/cold-review/issue-86-runtime-non-verdict-replacement.md \
   "$successor_root/issue-86-runtime-non-verdict-replacement.md"
 bash scripts/check-cold-review-contract.sh --run-root "$successor_root" \
   >/dev/null 2>&1 || fail "#86 run-root mode rejected carried provisional findings"
+packet="$successor_root/issue-86-runtime-non-verdict-replacement.md"
+second="$(sed -n 's/^successor-review: attempt: 1 /successor-review: attempt: 2 /p' "$packet")"
+printf '%s\n' "$second" >> "$packet"
+bash scripts/check-cold-review-contract.sh --run-root "$successor_root" >/dev/null 2>&1 ||
+  fail "#86 rejected a second complete attempt"
+sed -i '/^successor-review: attempt: 2 /s/provisional_findings_carried: .*/provisional_findings_carried: none/' "$packet"
+if bash scripts/check-cold-review-contract.sh --run-root "$successor_root" >/dev/null 2>&1; then
+  fail "#86 first attempt hid dropped findings in the second"
+fi
+sed -i '/^successor-review: attempt: 2 /d' "$packet"
+printf '%s\n' "$second" | sed 's/origin_detail: interruption/origin_detail: unrelated/' >> "$packet"
+if bash scripts/check-cold-review-contract.sh --run-root "$successor_root" >/dev/null 2>&1; then
+  fail "#86 accepted changed failure origin in the second attempt"
+fi
+sed -i '/^successor-review: attempt: 2 /d' "$packet"
 sed -i 's|provisional_findings_carried: issue-86-runtime-non-verdict-replacement.md#finding-a|provisional_findings_carried: none|' \
   "$successor_root/issue-86-runtime-non-verdict-replacement.md"
 if bash scripts/check-cold-review-contract.sh --run-root "$successor_root" \

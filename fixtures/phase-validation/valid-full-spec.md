@@ -49,8 +49,8 @@ Out of scope: src/middleware/auth.ts — reused, not modified; any response-shap
 
 ## Mandatory commands (run each; surface last ~10 lines + exit code in transcript)
 
-- npm run build — property: behavioral; scope: the app compiles from current sources; expected: exit 0 with no errors
-- npm test -- --testPathPattern=settings — property: behavioral; scope: settings behavior under the test suite, not full-app correctness; expected: exit 0 with settings tests passing
+- npm run build — property: behavioral; acceptance: non-textual; scope: the app compiles from current sources; expected: exit 0 with no errors
+- npm test -- --testPathPattern=settings — property: behavioral; acceptance: non-textual; scope: settings behavior under the test suite, not full-app correctness; expected: exit 0 with settings tests passing
 
 ## Evidence required in transcript
 

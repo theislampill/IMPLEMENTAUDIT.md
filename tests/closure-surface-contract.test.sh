@@ -917,7 +917,6 @@ expect_fail_diag "$fx/stale-snapshot-terminal-FAIL.md" \
   'still-producing snapshot was accepted for terminal closure'
 expect_pass "$fx/snapshot-orientation-only-PASS.md"
 expect_pass "$fx/terminal-restat-matches-PASS.md"
-
 expect_fail_diag 'fixtures/claim-boundaries/negative-commit-message-unanchored-count.md' \
   'check-closure-surface: proposed commit message: digit or verdict claim requires exactly one Evidence anchor: claim:<Claim-ID>' \
   'numeric and verdict claims in the proposed commit block were accepted unanchored'
@@ -928,6 +927,11 @@ expect_fail_diag 'fixtures/claim-boundaries/negative-proposed-block-omitted-anch
 
 # --- Fable review of PR #31: adversarial regressions -----------------------
 tmp="$(mktemp -d)"
+sed 's/still-producing: false/still-producing: true/' "$fx/terminal-restat-matches-PASS.md" > "$tmp/producing-terminal.md"
+expect_fail_diag "$tmp/producing-terminal.md" \
+  'check-closure-surface: external evidence transcript-a: still-producing snapshot cannot support terminal use' \
+  'terminal label hid an active producer'
+
 
 # Derive one-field mutations from the positive witness so target binding,
 # zero-exit postconditions, digest identity, and path containment each have an

@@ -1,0 +1,87 @@
+{
+  "census_sha256": "af8099d528d7baa5776457d0be4539507c89a9b100f978f4dbe69f30c80add3c",
+  "rows": [
+    {
+      "id": "CP03",
+      "workstream": "Context-health producer",
+      "obligation": "Qualify stale, foreign, replayed, incomplete, contradictory and superseded refusals",
+      "contract": "original additional 1; commission 7",
+      "closed": false,
+      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
+      "state": "ACTIVE",
+      "evidence": [],
+      "review": "Engineering evidence collected; final scope and independent receiving pending"
+    },
+    {
+      "id": "CP06",
+      "workstream": "Context-health producer",
+      "obligation": "Reject future reported-window wall timestamps at current native admission; preserve historical structural parser",
+      "contract": "original additional 1 future refusal; commission 7,10",
+      "closed": false,
+      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
+      "state": "ACTIVE",
+      "evidence": [
+        "engineering-source-manifest.json",
+        "PRODUCER-FINDINGS.md",
+        "SOURCE-REVIEW.md"
+      ],
+      "review": "Exact integrated source review PASS; full registered/package qualification pending"
+    },
+    {
+      "id": "RI01",
+      "workstream": "Rotation integration",
+      "obligation": "Verify predecessor/currentness, native-input and lease binding",
+      "contract": "original numbered 4,10,12; commission 8",
+      "closed": false,
+      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
+      "state": "ACTIVE",
+      "evidence": [],
+      "review": "Engineering evidence collected; final scope and independent receiving pending"
+    },
+    {
+      "id": "RI03",
+      "workstream": "Rotation integration",
+      "obligation": "Verify archive/generation/pointer/permanent-marker transaction and readers",
+      "contract": "original numbered 1,3,6,13,14; commission 8",
+      "closed": false,
+      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
+      "state": "ACTIVE",
+      "evidence": [],
+      "review": "Engineering evidence collected; final scope and independent receiving pending"
+    },
+    {
+      "id": "RI04",
+      "workstream": "Rotation integration",
+      "obligation": "Verify interruption, competing-writer refusal and compensating recovery",
+      "contract": "original numbered 4,8,9,12; commission 8",
+      "closed": false,
+      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
+      "state": "ACTIVE",
+      "evidence": [],
+      "review": "Engineering evidence collected; final scope and independent receiving pending"
+    },
+    {
+      "id": "DP02",
+      "workstream": "Draft publication and receiving",
+      "obligation": "Applicable package/inventory and isolated-install parity at candidate identity",
+      "contract": "original numbered 10,11; R001E/R0034; commission 10,11",
+      "closed": false,
+      "result": "NOT_CLAIMED",
+      "state": "READY",
+      "evidence": [],
+      "review": "pending"
+    },
+    {
+      "id": "DP05",
+      "workstream": "Draft publication and receiving",
+      "obligation": "Deliver principal receiving packet with dependencies, conflicts, rollback and residuals",
+      "contract": "commission 11,12",
+      "closed": false,
+      "result": "NOT_CLAIMED",
+      "state": "READY",
+      "evidence": [],
+      "review": "pending"
+    }
+  ],
+  "unchanged_from_R8_proposal": true
+}

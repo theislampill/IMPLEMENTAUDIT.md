@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
 """Exercise source custody and the actual standalone install admission boundary.
 
-These disposable Git fixtures use real source identities and the existing
-contractual Zopfli archive writer. Full release qualification remains in the
-release-asset tests; no identity or verifier seam is used here.
+These disposable Git fixtures use real source identities. Healthy and dirty
+artifacts use the product's archive writer and pinned Zopfli compressor, the
+subject of the reviewed size limit; rebound transport stays standard DEFLATE.
+Two bounded transport controls use a deliberately small, newly committed
+fixture package and only the standard-library ZIP writer. They do not measure
+the full product's compressed size or replace its writer/install controls.
+Full release qualification remains in the existing release-asset tests; no
+identity or verifier seam is used here.
 """
 
 import hashlib
@@ -131,9 +136,79 @@ class SourceBoundaryCases(unittest.TestCase):
     def artifacts(self, label):
         output = self.work / label
         output.mkdir()
-        self.owner.build_artifacts(self.repo, output, self.contract)
-        return {role: output / self.contract["generated_projections"][role]["artifact"]
-                for role in ROLES}
+        identity = self.owner.source_identity(self.repo)
+        result = {}
+        # The reviewed size limit governs the final deterministic Zopfli artifact,
+        # so write with the product's own archive writer and pinned compressor.
+        zopfli_module = self.owner._BuildLocalZopfli(self.owner.require_zopfli())
+        try:
+            for role in ROLES:
+                entries = self.owner.artifact_payload_entries(self.repo, role, self.contract)
+                entries.append((self.owner.INVENTORY_NAME,
+                                self.owner.inventory_bytes(role, self.contract, identity, entries), 0o644))
+                asset = output / self.contract["generated_projections"][role]["artifact"]
+                self.owner.write_archive(asset, entries, zopfli_module)
+                self.owner.verify_artifact(self.repo, role, asset, self.contract)
+                result[role] = asset
+        finally:
+            zopfli_module.clear()
+        return result
+
+    def small_transport_source(self):
+        # Create a separate tiny source subject within this disposable fixture.
+        # Product source, contract/budgets and verifier/installer bytes stay intact.
+        # Preserve the actual selected member names/modes: standalone installers
+        # require the existing resource entry set even for a transport fixture.
+        members = command("git", "-C", str(self.repo), "ls-files", "--", "skills").stdout.splitlines()
+        modes = {relative: stat.S_IMODE((self.repo / relative).stat().st_mode)
+                 for relative in members}
+        shutil.rmtree(self.repo / "skills")
+        for relative in members:
+            path = self.repo / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b"Regular source fixture member.\n")
+            path.chmod(modes[relative])
+        for name in self.contract["required_skills"]:
+            path = self.repo / "skills" / name / "SKILL.md"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(
+                f'---\nname: {name}\nmetadata:\n  version: "0.4.1"\n---\n\n'
+                f'# {name}\nDisposable source-bound ZIP transport fixture.\n', encoding="utf-8",
+            )
+        for relative in self.contract["shared_resource_roots"]:
+            path = self.repo / relative
+            path.mkdir(exist_ok=True)
+            (path / "fixture.txt").write_bytes(b"Regular source fixture member.\n")
+        # Same source/member bytes produce both the small positive and a valid
+        # uncompressed-DEFLATE oversize artifact; only transport encoding differs.
+        (self.repo / "skills/implementaudit/references/payload.txt").write_bytes(
+            b"Bounded independent ZIP size fixture.\n" * 24000
+        )
+        self.commit()
+        self.assertEqual(self.owner.validate_contract(self.repo), self.contract)
+        self.assertEqual(self.fixture_identity()["worktree_state"], "clean")
+
+    def independent_artifacts(self, label, compresslevel):
+        # Native owners still derive source membership/inventory. ZIP metadata
+        # and compression are authored independently of write_archive/Zopfli.
+        output = self.work / label
+        output.mkdir()
+        result = {}
+        for role in ROLES:
+            entries = self.owner.artifact_payload_entries(self.repo, role, self.contract)
+            entries.append(("IMPLEMENTAUDIT_INVENTORY.json", self.owner.inventory_bytes(
+                role, self.contract, self.fixture_identity(), entries), 0o644))
+            asset = output / self.contract["generated_projections"][role]["artifact"]
+            with zipfile.ZipFile(asset, "w", compression=zipfile.ZIP_DEFLATED,
+                                 compresslevel=compresslevel) as archive:
+                for name, data, mode in sorted(entries):
+                    info = zipfile.ZipInfo(name, (1980, 1, 1, 0, 0, 0))
+                    info.create_system = 3
+                    info.external_attr = (stat.S_IFREG | mode) << 16
+                    info.compress_type = zipfile.ZIP_DEFLATED
+                    archive.writestr(info, data, compresslevel=compresslevel)
+            result[role] = asset
+        return result
 
     def install(self, consumer, asset, destination):
         if consumer == "codex":
@@ -421,6 +496,54 @@ class SourceBoundaryCases(unittest.TestCase):
                 self.assertEqual(installed.returncode, 0, installed.stdout + installed.stderr)
                 self.assert_copy(artifacts["standalone_compatibility"],
                                  self.installed_target(consumer, destination))
+
+    def test_small_independent_zip_reaches_verifiers_and_clean_installers(self):
+        self.small_transport_source()
+        artifacts = self.independent_artifacts("independent-small", compresslevel=9)
+        for role, asset in artifacts.items():
+            budget = self.contract["budgets"][role]
+            self.assertLess(asset.stat().st_size, budget["cap_bytes"] - budget["reserve_bytes"])
+            self.owner.verify_artifact(self.repo, role, asset, self.contract,
+                                       require_clean_source=True)
+            result = self.cli("--require-clean-source", "--verify-artifact", role, asset)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        for consumer in ("codex", "claude"):
+            with self.subTest(consumer=consumer):
+                destination = self.work / ("independent-" + consumer)
+                installed = self.install(consumer, artifacts["standalone_compatibility"], destination)
+                self.assertEqual(installed.returncode, 0, installed.stdout + installed.stderr)
+                self.assert_copy(artifacts["standalone_compatibility"],
+                                 self.installed_target(consumer, destination))
+                host = self.work / ("independent-plugin-" + consumer)
+                host.mkdir()
+                (host / ".implementaudit-isolated-host-root").touch()
+                installed = self.cli("--install-plugin", consumer, host, artifacts["canonical_plugin"])
+                self.assertEqual(installed.returncode, 0, installed.stdout + installed.stderr)
+                self.assert_copy(artifacts["canonical_plugin"], host / "plugins/implementaudit")
+
+    def test_structurally_valid_oversize_zip_reaches_actual_size_refusal(self):
+        self.small_transport_source()
+        small = self.independent_artifacts("independent-small", compresslevel=9)
+        oversized = self.independent_artifacts("independent-oversize", compresslevel=0)
+        for role in ROLES:
+            with self.subTest(role=role):
+                self.owner.verify_artifact(self.repo, role, small[role], self.contract,
+                                           require_clean_source=True)
+                with zipfile.ZipFile(small[role]) as positive, zipfile.ZipFile(oversized[role]) as negative:
+                    self.assertIsNone(negative.testzip())
+                    self.assertEqual(positive.namelist(), negative.namelist())
+                    for name in positive.namelist():
+                        self.assertEqual(positive.read(name), negative.read(name), name)
+                self.assertGreater(oversized[role].stat().st_size,
+                                   self.contract["budgets"][role]["cap_bytes"])
+                # This error follows all shape, inventory and source-parity checks
+                # and consumes asset.stat().st_size; a numeric mock cannot satisfy it.
+                with self.assertRaisesRegex(self.owner.ContractError, "artifact exceeds reviewed cap"):
+                    self.owner.verify_artifact(self.repo, role, oversized[role], self.contract,
+                                               require_clean_source=True)
+                refused = self.cli("--require-clean-source", "--verify-artifact", role, oversized[role])
+                self.assertNotEqual(refused.returncode, 0)
+                self.assertIn("artifact exceeds reviewed cap", refused.stdout + refused.stderr)
 
     def test_matching_dirty_artifacts_refuse_before_destination_changes(self):
         clean = self.artifacts("clean")

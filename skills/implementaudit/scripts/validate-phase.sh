@@ -345,7 +345,7 @@ PLACEHOLDER = re.compile(
 
 lines = Path(sys.argv[1]).read_text(encoding="utf-8", errors="replace").splitlines()
 SHARED_FIELD_NAMES = {
-    "claim", "coverage", "capture", "range", "omission",
+    "claim", "coverage", "capture", "range", "omission", "acceptance",
     "population_definition", "population_size", "examined_count",
     "enumeration_source",
 }
@@ -523,7 +523,7 @@ def captures_all_streams(match, command):
         return bool(re.match(
             r"\s+2>&1(?=\s|;|\||$)", command[match.end():]))
     prefix = command[:match.start()]
-    return bool(re.search(r"2>&1\s*\|\s*$", prefix))
+    return bool(re.search(r"(?<!\S)2>&1\s*\|\s*$", prefix))
 
 
 def has_one_verification_producer(command):
@@ -586,6 +586,20 @@ for item, fields in covered:
             die('preserve producer exit authority: enable `set -o pipefail` before the first pipe or immediately preserve `${PIPESTATUS[0]}` as the exit verdict: ' + item)
     if not has_one_verification_producer(command):
         die('a coverage-full row permits one verification producer, optional leading pipefail setup, and immediate PIPESTATUS exit propagation only: ' + item)
+    # Bind the producer, before any filter. The run-root placeholder is data.
+    capture = whole_capture_matches[0]
+    tee = capture.re is TEE_CAPTURE
+    redirects = 1 if tee or capture["operator"] == "&>" else 2
+    prefix = command[:capture.start()]
+    import shlex
+    try:
+        words = shlex.split(prefix, comments=True)
+    except ValueError:
+        die('full capture requires an unquoted operator')
+    if (not words or words != shlex.split(prefix) or prefix.count("|") != int(tee) or
+            (tee and not re.match(r"\s*([|;]|$)", command[capture.end():])) or
+            command.replace("<run-root>/", "").count(">") != redirects):
+        die('full capture requires direct redirection or the first tee without competing redirections')
     if window and not pipes:
         die('mandatory command captures only a tail/head window instead of whole output: ' + item)
     if value == "partial":
@@ -691,6 +705,8 @@ for item in section_items("Evidence required"):
         die("census claim is invalid when examined_count < population_size; "
             "rewrite it as an honest M-of-N claim")
 
+    if any(int(m[1] or m[2]) != population_size for m in N_OF_N.finditer(claim)):
+        die("census claim count differs from population_size")
     source = fields["enumeration_source"].strip()
     if source.casefold().startswith("command(") and source.endswith(")"):
         source = source[len("command("):-1].strip()
@@ -714,25 +730,18 @@ for item in section_items("Evidence required"):
         die("census `enumeration_source:` must name a mechanical command or "
             "explicit list")
 
-ACCEPTANCE = re.compile(r"acceptance:\s*(free-text|non-textual)\b",
-                        re.I)
-BAD_ACCEPTANCE = re.compile(
-    r"acceptance:\s*(?!(?:free-text|non-textual)\b)\S+", re.I)
-behavioral = [i for i in tagged
-              if TAG.search(i).group(1).casefold() == "behavioral"]
-bad_acceptance = [i for i in behavioral if BAD_ACCEPTANCE.search(i)]
-if bad_acceptance:
-    die('bad `acceptance:`: ' + '; '.join(bad_acceptance[:3]))
-declared_acceptance = [i for i in behavioral if ACCEPTANCE.search(i)]
-if declared_acceptance and len(declared_acceptance) != len(behavioral):
-    missing = [i for i in behavioral if not ACCEPTANCE.search(i)]
-    die('missing `acceptance:`: ' + '; '.join(missing[:3]))
-if behavioral and not declared_acceptance:
-    sys.stderr.write(
-        "validate-phase: WARNING legacy acceptance bank\n")
-
-free_text = [i for i in declared_acceptance
-             if ACCEPTANCE.search(i).group(1).casefold() == "free-text"]
+free_text = []
+for item, fields in mandatory_rows:
+    tag = TAG.search(item)
+    if not tag or tag.group(1).casefold() != "behavioral":
+        continue
+    acceptance = fields.get("acceptance", "").casefold()
+    if not acceptance:
+        die('missing `acceptance:`: ' + item)
+    if acceptance not in {"free-text", "non-textual"}:
+        die('bad `acceptance:`: ' + item)
+    if acceptance == "free-text":
+        free_text.append(item)
 required_control_fields = (
     "paraphrase_control",
     "inversion_control",

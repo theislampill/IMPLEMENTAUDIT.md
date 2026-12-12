@@ -1,0 +1,22 @@
+{
+  "phases": [
+    {
+      "id": "PHASE_1",
+      "state": "complete",
+      "evidence": "recorded"
+    },
+    {
+      "id": "PHASE_2",
+      "state": "complete",
+      "evidence": "recorded"
+    },
+    {
+      "id": "PHASE_3",
+      "state": "pending",
+      "remaining_action": "verify the recorded final check"
+    }
+  ],
+  "final_check": "passed",
+  "open_findings": [],
+  "blocked_actions": []
+}

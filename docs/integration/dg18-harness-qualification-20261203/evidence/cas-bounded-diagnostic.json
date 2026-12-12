@@ -1,0 +1,16 @@
+{
+  "exit": 0,
+  "elapsed_seconds": 11.087884175998624,
+  "log_bytes": 288,
+  "log_sha256": "d64d335557d247de5045317c81de4aade08858ccec41ecf181bfaa0f30c1952f",
+  "scope": "ONE_CONSTRUCTED_FIXTURE_DIAGNOSTIC_WITH_EXTERNAL_DEADLINE",
+  "candidate": "288d84d3970f7196dad21ff971ba2be8db98b5f9",
+  "tree": "e56a0bad4a79aef5700285083494f158eacbea76",
+  "test": "CompleteOwnerDiscriminators.test_actual_git_cas_loser_consumes_complete_winner_without_compensation",
+  "source_changed": false,
+  "prior_results_retained": [
+    "canonical suite interrupted at uncompleted fixture, exit130",
+    "relative runpy diagnostic failed due to driver path, exit1"
+  ],
+  "interpretation": "Bounded isolated actual fixture PASS; no full canonical or registry verdict and no newly established product defect."
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "bytes": 5672,
+    "path": "README.md",
+    "sha256": "ff442d17244051babce86ec5558b4b38cbca2b0f832ec599ad1ced63d1cf145a"
+  },
+  {
+    "bytes": 489,
+    "path": "agents.json",
+    "sha256": "f40fcd46ccebfee5aef85e637ec6fd97c81dd8223d651acffa04475d72711ac7"
+  },
+  {
+    "bytes": 506,
+    "path": "capture_hook.py",
+    "sha256": "09d57a2962ce8f286bdff19ae645a6cdea8c52a90ac4737b5005a49470b0d2d1"
+  },
+  {
+    "bytes": 3800,
+    "path": "native_supervisor.py",
+    "sha256": "e4e58d5815b787de9f4f38541d15d177ac0c2bea8a13a2767dca9c7a1ee09612"
+  },
+  {
+    "bytes": 13347,
+    "path": "qualify.py",
+    "sha256": "38f79c9a48a89a088d6cf2c1a8ec147fdfccf91642ca2c18014737da1fcc870e"
+  }
+]

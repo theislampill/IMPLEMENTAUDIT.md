@@ -6017,6 +6017,27 @@ _R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({
 },)
 
 
+# DG18 future-window refusal's exact current initializer; history is retained.
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({
+    'claim-run.sh': (32290, '19e789f945adfabe84eb4799b27dac25610dfaaa931103d4e8479bf8922dc0e0'),
+    'claim-run-rotation.py': (292295, '71e4655f3cf3dc9485c737f6a4ddc120b3596c10bb49b91e957b064b6d2d451c'),
+},)
+
+
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (32390, '7163568a8808dee80532375c7e2731df6593a720c75b24d8cf1866357324b451'), 'claim-run-rotation.py': (315316, 'fdc578a8cf4df6e44d84d46c966c1324e7f0a134957b5dd173013b679ec95f31')},)
+
+
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (32390, '2b5c5d39c0af34ff628c440017c26d9538ec984ae91d739b4f48c8c8a8e1da7c'), 'claim-run-rotation.py': (315316, 'daa173b8ab5337f66975cd06133f9cbe7f5f60091244b1be6bc06889d29bf69b')},)
+
+
+# Exact DG18 observation-readiness source successor; no new receipt authority.
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (32390, 'c75d982ad3b387b46b791eea88250a018a224eb8ef3c41ec5aca8c1aa24d8ed9'), 'claim-run-rotation.py': (315316, '399f58c6790c4783302edee82730df2a4a0f7185187ccebdfbb78e2734a16875')},)
+
+
+# Exact scoped-Git claim successor; retained predecessor domains are unchanged.
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (32390, '2dae2799ca232c5149f7f57b317c27e63bb2122ce814a0922601c499ee587da7'), 'claim-run-rotation.py': (315329, 'd51e6b3edbb1b18fc22f01cacc6e4a5036be66f6b65daf5e212e0f1bf8026005')},)
+
+
 # Exact R0007 recurrence-input initializer; historical owners remain frozen.
 _R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({
     'claim-run.sh': (32290, '2476aa5f4d1883533fa3a8a93c923e8a3f9397fb6187c51f87565bb36ea19d96'),
@@ -6032,6 +6053,34 @@ _R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (32290, 'bc232d2dd54b
 # Commission03 event-wait companion pair; historical owners remain frozen.
 _R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (32290, '870e98527fec68d790bf4b3fca77d64b6bc5ed2074151dfd1a5e0489dd6e8588'), 'claim-run-rotation.py': (292418, '1914b86da118f454711bae7cd3b4c8fd5f122c5b4e9009cf8d59cabaf4dcb31f')},)
 
+
+# Merged DG18 claim-scope and R0007 recurrence-input initializer; history is retained.
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (32390, 'abcce86fe0da887df3b478139539154806390e78505a316e9e714cdabaa27a4c'), 'claim-run-rotation.py': (315329, 'c8006fc81ff451bcccf2c13a0491428753aaf57edbe6a285ef7aea97a93d7550')},)
+
+
+# Exact bounded typed-admission pair; historical domains remain frozen.
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (32560, 'c723680ac06641c443510cabcf2513ebd68f01714bb289fab66339c9c6041588'), 'claim-run-rotation.py': (365973, '3a8b94f34fc83fe6a50fc85ce90f8f0ebd791075353fb1b796e145f97bd263af')},)
+
+# Exact complementary current pair; historical route domains remain unchanged.
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (31252, 'e420b47fd4a377b48177227531ef8d81d465194cae024efa7496817becb479ab'), 'claim-run-rotation.py': (403301, '899369d4510b163b3b3d8d45ebdd750101ba7ecebe9793cce79f748ac411eec4')},)
+
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (31252, 'ed73a5ecce6ecf7083580e369f320c1306e496df3ef1375165380a7c2252b7c3'), 'claim-run-rotation.py': (405102, '7b17ec56a4471b95a57a1c3f0fb4e746dd1c8e00a1bd850263c6cd6abffceb8a')},)
+
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (31252, '3ad89898aeb6b0254f685429d81a1403781cc5593808158e3a0b26ce228c50e3'), 'claim-run-rotation.py': (405334, '913bbc2bfadac6aa566d8c1b055d7a57a720cd9584a3bf47bee77995598c35a8')},)
+
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (31252, '4b5a36bb92bfd3159c25b27876ca2765cf83ffd10e9edc8618b24c27485f95cd'), 'claim-run-rotation.py': (405334, 'c6bc4eefe896d6ee027c93d38fb53f15defd7b852ebe9244f1d5c53254e408dc')},)
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (31252, '32800a014a1f0e7cb6cedca9be98fa9b75c7126e9b1cfa1fd2cd4e323854aedd'), 'claim-run-rotation.py': (405537, 'f67699a5ad58d4fe1bfe94b4a9fa4ed91551b12b5bf504c83bb96343cfb85b41')},)
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (31524, 'ec0815ae344b4c7b636304b2a570c0e667605db1ab92d99d7e198f0411957d78'), 'claim-run-rotation.py': (421479, '6895aa23e8407b9950e1e605d3404ae7794d42815091ce1ede458044370ad400')},)
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (31615, '53805e3858931051f2ae68b7af1b81059eb5a8ad7eb006efa837734e773eaaed'), 'claim-run-rotation.py': (421479, '6895aa23e8407b9950e1e605d3404ae7794d42815091ce1ede458044370ad400')},)
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (31615, '8618d823492b656c2341a0e4fe0e02c9b9666470b4434686836dcac9775424ea'), 'claim-run-rotation.py': (420237, '706bee8a3ea02e6e50d785d5ae5c604038486fd8cc8c3eb2f6750dc0de8f8e3e')},)
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (31615, '2897479f1c2fa13f4bf157b8322c57efc6d868b0d4aed66130e4b4cf4827c6a5'), 'claim-run-rotation.py': (415197, 'e48014c3d729b4712ecc6f0f8a6afecbcc93b4f9993c3e598242eb481beeeb7e')},)
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (31615, '591d3debe4d29d5bdb91eadbcf991e8f1e0c666bbcfa912fef7c6e1d90e8b4c9'), 'claim-run-rotation.py': (413771, '1577670a76c7181e6560c1e09e7259b7e6b448d2c7554a50bad6d7d3132865b4')},)
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (30945, '148e277d2b01f50a9a14cd5d1a8997713feee8a36bfa6e89a83136482ab65aee'), 'claim-run-rotation.py': (414766, '80e642baf8630e469bdabb5fee23c7ad4875ee06ec700c2b7d1ee3987424f7dd')},)
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (30945, 'ec128dc1a94172f2657d3c61ed05c0258f3aadcc7fde0734a110c9afbf2a053b'), 'claim-run-rotation.py': (414766, '8f1fdf4bcf03eb007c5253c98d22566cf044bfce17943ec54916b3ddc425ec4e')},)
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (30945, 'dc18631867670168c16da77ca07ba4ea4160b45e8c584940636ff9ab5f566725'), 'claim-run-rotation.py': (414766, '4c88b684316ca583d0060df64174c0f978022e74eab41e0c28ace5423e139dd1')},)
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (30945, '6ac599ea73e547163f8306176a4ac423da88fea409e3650fd34a26c4f289d24a'), 'claim-run-rotation.py': (415894, '6a83ba999958b10d590f0e252fe055ebdd3fc4ea59598b6a3752f8a1d3c23dee')},)
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (30945, 'f538adb528362504f2c8b535e3f5769df956ee833dfcfaa04355337e36579fec'), 'claim-run-rotation.py': (416634, '2b8d06b116871313c80598a1ee8d9e58dba73e1d633e1b645531af217e923f16')},)
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (30945, '3f595d7051ebc368297d63ddc905ad4a0decdc6ca51585b3239dc2890a127a38'), 'claim-run-rotation.py': (416634, '2dc0739c2fed1e8bed1f6cc01e27663cf1ede6ee6a2a61f9e91fbcc15d56ab0e')},)
 
 def original14_retained_predecessor_v1(
     repo, token, fields, *, controller, claim, run_identity, generation,

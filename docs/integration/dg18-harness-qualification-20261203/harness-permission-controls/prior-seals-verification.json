@@ -1,0 +1,23 @@
+[
+  {
+    "index": "harness-lab/reports/evidence-index.json",
+    "expected_sha256": "98ae984e1ac678d4cf8fbe46da2d64920d75588e31f6a4811b77e48ddcb82a4c",
+    "actual_sha256": "98ae984e1ac678d4cf8fbe46da2d64920d75588e31f6a4811b77e48ddcb82a4c",
+    "indexed_files_reverified": 98,
+    "mismatches": []
+  },
+  {
+    "index": "harness-lab/supplemental/reports/supplemental-index.json",
+    "expected_sha256": "3c92491152547761d675798fb398e72a1ae0d9ebe88660947cef167535d4fb20",
+    "actual_sha256": "3c92491152547761d675798fb398e72a1ae0d9ebe88660947cef167535d4fb20",
+    "indexed_files_reverified": 28,
+    "mismatches": []
+  },
+  {
+    "index": "harness-final/reports/final-evidence-index.json",
+    "expected_sha256": "1ba23e801d6479d5f854c6f5d15d9e14783b1da6a3e61cdc74b4eaf895ccdd45",
+    "actual_sha256": "1ba23e801d6479d5f854c6f5d15d9e14783b1da6a3e61cdc74b4eaf895ccdd45",
+    "indexed_files_reverified": 88,
+    "mismatches": []
+  }
+]

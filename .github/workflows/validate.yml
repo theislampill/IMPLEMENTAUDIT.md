@@ -55,9 +55,31 @@ jobs:
       - name: Install validation dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install --yes ripgrep
+          sudo apt-get install --yes ripgrep python3-pip python3-requests
           python -m pip install --disable-pip-version-check --no-deps --requirement requirements-release.txt
           rg --version
+
+      - name: Provision the pinned offline tokenizer prerequisite
+        # The claim interpreter that claim-run.sh admits here is the image's
+        # root-owned /usr/bin/python3.12; its isolated (-I -B) token counter
+        # sees only system site-packages. Exact wheels and encoding bytes only.
+        run: |
+          set -euo pipefail
+          requirements="$RUNNER_TEMP/tokenizer-requirements.txt"
+          printf '%s\n' \
+            'tiktoken==0.13.0 --hash=sha256:a116178fa7e1b4065bff05214360373a65cac22f965be7b3f73d00a0dbfe7649' \
+            'regex==2026.12.2 --hash=sha256:0f936d294db51e03444eebf1f59b7293ee37d8293d876ed82032a4214667701c' \
+            > "$requirements"
+          sudo /usr/bin/python3.12 -I -m pip install --disable-pip-version-check --no-cache-dir \
+            --break-system-packages --no-deps --only-binary=:all: --require-hashes --requirement "$requirements"
+          encoding="$RUNNER_TEMP/tokenizer/cl100k_base.tiktoken"
+          mkdir -p "$(dirname "$encoding")"
+          curl --fail --silent --show-error --location --proto '=https' --tlsv1.2 \
+            --output "$encoding" https://openaipublic.blob.core.windows.net/encodings/cl100k_base.tiktoken
+          test "$(stat -c %s "$encoding")" = 1681126
+          printf '%s  %s\n' 223921b76ee99bde995b7ff738513eef100fb51d18c93597a113bcffe865b2a7 "$encoding" | sha256sum --check --strict
+          chmod 0444 "$encoding"
+          /usr/bin/python3.12 -I -B -c 'import importlib.metadata as m; assert m.version("tiktoken") == "0.13.0" and m.version("regex") == "2026.12.2"; import tiktoken, regex, requests'
 
       - name: Validate whitespace
         run: git diff --check HEAD^ HEAD
@@ -70,6 +92,8 @@ jobs:
           python -m json.tool package/implementaudit-package.json >/dev/null
 
       - name: Verify package contract
+        env:
+          R0039_TOKENIZER_ENCODING: ${{ runner.temp }}/tokenizer/cl100k_base.tiktoken
         run: bash scripts/verify-package.sh
 
       - name: Observe retained job-owned bwrap AppArmor prerequisite

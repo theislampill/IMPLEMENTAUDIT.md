@@ -41,7 +41,7 @@ Out of scope: src/legacy-loader.ts — deprecated path scheduled for deletion.
 
 ## Mandatory commands
 
-- npm test — property: behavioral; scope: full suite after both steps; expected: exit 0
+- npm test — property: behavioral; acceptance: non-textual; scope: full suite after both steps; expected: exit 0
 
 ## Evidence required
 

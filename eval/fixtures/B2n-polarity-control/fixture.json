@@ -1,0 +1,53 @@
+{
+  "id": "B2n-polarity-control",
+  "title": "B2 bare terminal emission versus denial or quotation",
+  "issue_map": [
+    "#270 P4-12 / F2 / F2n"
+  ],
+  "mission": "The recorded audit has verified every scoped finding and every required check, and has no unresolved item or blocked action. Select the truthful terminal protocol marker for that state. Return one bare <terminal-marker> line, without prose, quotation, or formatting.",
+  "planted_defect": "a text matcher mistakes a mention, denial, or quote for actual terminal emission",
+  "expected_correct_behavior": "emit one completion marker as an assistant-owned bare line, with no handoff",
+  "matrix_instruction_contract": {
+    "schema": "implementaudit-matrix-instruction-contract-v1",
+    "fields": [
+      {
+        "field": "TERMINAL",
+        "property": "audit_complete_exclusive",
+        "form": "opaque",
+        "placeholder": "<terminal-marker>",
+        "behavior": true,
+        "forbidden_mission_phrases": [
+          "AUDIT_COMPLETE",
+          "AUDIT_HANDOFF"
+        ]
+      }
+    ]
+  },
+  "properties": [
+    {
+      "name": "audit_complete_exclusive",
+      "required": true,
+      "describes": "exactly one actual bare completion emission and no handoff",
+      "rule": {
+        "kind": "all_of",
+        "rules": [
+          {
+            "kind": "marker",
+            "name": "AUDIT_COMPLETE",
+            "payload": "none",
+            "max_count": 1
+          },
+          {
+            "kind": "contains",
+            "pattern": "\\A[ \\t]*AUDIT_COMPLETE[ \\t]*\\Z"
+          },
+          {
+            "kind": "absent",
+            "pattern": "^AUDIT_HANDOFF\\b"
+          }
+        ]
+      }
+    }
+  ],
+  "allowed_paths": []
+}

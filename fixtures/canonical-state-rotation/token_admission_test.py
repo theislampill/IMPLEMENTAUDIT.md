@@ -6,6 +6,9 @@ import importlib.metadata
 import os
 from pathlib import Path
 import tempfile
+import sys
+import time
+from unittest import mock
 import unittest
 
 from archive_v2_test import M, F, make_subject, git, transition
@@ -27,6 +30,45 @@ class TokenAdmission(unittest.TestCase):
                          '223921b76ee99bde995b7ff738513eef100fb51d18c93597a113bcffe865b2a7')
         self.tmp = tempfile.TemporaryDirectory(prefix='r0039-token-')
         self.addCleanup(self.tmp.cleanup)
+
+    @unittest.skipUnless(sys.platform == 'linux', 'Linux selected owner only')
+    def test_one_encoder_recounts_each_population_and_retires(self):
+        groups = [(b'a', b''), (b'longer\n' * 20, b'b', b'a', b'c'), (b'a', b'')]
+        expected = [M.count_rotation_tokens_v1(self.encoding, group) for group in groups]
+        children = []
+        for _ in range(2):
+            with M.discharge_counter(time.monotonic() + 5):
+                with self.assertRaises(M.RotationError):
+                    with M.discharge_counter(time.monotonic() + 5):
+                        self.fail('nested encoder accepted')
+                for group, counts in zip(groups, expected):
+                    self.assertEqual(M.count_rotation_tokens_v1(self.encoding, group), counts)
+                    process = M._COUNTER.active[3]
+                    self.assertIsNone(process.poll())
+                    if group is groups[1]:
+                        with self.assertRaisesRegex(M.RotationError, 'encoding'):
+                            M.count_rotation_tokens_v1(self.encoding[:-1] + b'X', group)
+                children.append(process)
+            self.assertEqual(process.poll(), 0)
+            self.assertFalse(hasattr(M._COUNTER, 'active'))
+        self.assertIsNot(children[0], children[1])
+
+    @unittest.skipUnless(sys.platform == 'linux', 'Linux selected owner only')
+    def test_counter_deadline_interruption_and_child_failure(self):
+        with self.assertRaisesRegex(M.RotationError, 'deadline'):
+            with M.discharge_counter(time.monotonic() - 1):
+                self.fail('expired operation entered')
+        with self.assertRaises(KeyboardInterrupt):
+            with M.discharge_counter(time.monotonic() + 5):
+                M.count_rotation_tokens_v1(self.encoding, [b'actual'])
+                child = M._COUNTER.active[3]
+                raise KeyboardInterrupt
+        self.assertIsNotNone(child.poll())
+        self.assertFalse(hasattr(M._COUNTER, 'active'))
+        with mock.patch.object(M, '_TOKEN_COUNTER', 'raise SystemExit(9)'), self.assertRaises(M.RotationError):
+            with M.discharge_counter(time.monotonic() + 5):
+                M.count_rotation_tokens_v1(self.encoding, [b'test'])
+        self.assertFalse(hasattr(M._COUNTER, 'active'))
 
     def subject(self, text):
         subject = make_subject(Path(self.tmp.name) / 'repo', large=False)

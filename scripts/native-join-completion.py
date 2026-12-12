@@ -89,13 +89,17 @@ def worker(request):
                 started=started, finished=time.monotonic_ns(), refs=refs, size=len(raw))
 
 
+# Prospective D8 finite allocation; exact current compiler pin still governs.
+_DG18_COMPILER_ALLOCATION_BYTES_V2 = 524288
+
+
 class NativeJoinReader:
     """Single owner, single dispatch, bounded capabilities. Methods are serialized."""
 
     def __init__(self, run, repo, custody, *, join, operands, reconcile_node, manifest_node, manifest, session, host_store):
         source = Path(__file__).resolve().parents[1] / 'skills/implementaudit/scripts/compile-work-graph.py'
-        raw = ordinary(source, 1024 * 1024)
-        require(digest(raw) == '07540e7cb8123dee94ca6a0a03322648f093aedab9ca565f2d07df298ef4d331',
+        raw = ordinary(source, _DG18_COMPILER_ALLOCATION_BYTES_V2)
+        require(digest(raw) == 'd2fdd36cc3b0650d54dc38d1d4d8656f39c9109608709232cfdbf8be00f4ab98',
                 'unqualified native compiler')
         compiler = types.ModuleType('_native_join_compiler')
         compiler.__file__ = str(source)
@@ -166,7 +170,7 @@ class NativeJoinReader:
 
     def _host(self,graph):
         helper=Path(self.compiler.__file__).with_name('host-session-binding.py')
-        seal='6d2dac08a1d9454483bc3881b90ad65afb13b9e2a0f3c9c5f972f14ae591e487'
+        seal='e92d131156364fe35f46a7bf0e4a252383feb6e3440d7a13820a0eb5ee40f66d'
         require(digest(ordinary(helper,1024*1024))==seal,'host owner source changed')
         require(self.host_store.resolve(strict=True)==self.host_store and
                 not self.host_store.is_relative_to(self.repo),'unprotected host store')

@@ -5,15 +5,15 @@
   "files": [
     {
       "path": "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py",
-      "bytes": 409477,
-      "sha256": "0f658d0cf9a14e5af4c42be469c540d603eed2b24725569251682b49816460cb",
+      "bytes": 415524,
+      "sha256": "ee130e0e26fc2260a8d3394b36f564ba8d55eca58a1467d1cf93e07fd793b647",
       "semantic_owner": "R0033",
       "state": "SOURCE_PROPOSAL_NOT_NATIVE_ADMISSION",
       "materialized_path": "skills/implementaudit/scripts/route-transaction.py",
       "mode": "100755",
       "modified": true,
       "source_preimage_sha256": "8ed51e393f4f8a3be631e48255e9aeca59dcf120a803f1601a034e5ab9e02389",
-      "additional_delta": "R0039 original14 owner composition; verified R0033 read view; old native18 domain not reinterpreted; retained exact current source-map receiving from79316011; historical domains preserved; exact nonblocking delivery-capture fix from899d32f8, historical API excluded; exact recovered original14 historical receiver and paired core producer, with retained native companion override and separate unchanged native capability limit; DG07 nonblocking source acquisition and exact original14 recovery links, with prior profiles and native18 consecutive law retained; no native admission; DG07 current ordinary-owner Python selection retained with exact source closure; prior source profiles and native18 law unchanged; no native admission; exact CAS phase owner/source closure; prior profiles retained; no native admission; exact current preparation-template dependency closure; prior profiles retained; no native admission DG08 source-only correction and exact dependency binding; no native admission or evidence-window expansion. DG08 acquisition-v1/startup compatibility and exact dependency binding; selected-evidence limits retained; no native acceptance. Exact terminal-inventory startup classification and dependency bindings; no historical native admission. Exact DG18 original14 retained-predecessor owner/profile integration; historical profiles and native18 law retained; no native admission. Exact repaired issuer custody, post-CAS uncertainty and current source receiving closure; historical profiles and native admission boundaries unchanged. Explicit R4 fresh native-canary owner and composed source receiving; original acceptance not inherited. Additive R4 initialized-controller current-source receiving; prior native evidence retains its own subject. Additive R5 Windows initializer current-source receiving; prior native evidence retains its own subject. Additive R5 Windows capture current-source receiving; prior native evidence retains its own subject. Additive R5 Windows internal load-binding source receiving; historical domains retained; no native admission. Exact H0 mechanical prior/retry preparation; no native result, telemetry or RETURN/JOIN admission. Additive DG17 OWNER_TIMEOUT classification dependency closure; exit1 blocking without disposition or record invalidity. Historical profiles and source caps retained; no latency, descendant cleanup or native admission. Additive DG17 composed-yield scheduling and Windows owner-tree bound dependency closure; unchanged ten-second bound, checks and refusal precedence; historical profiles and source caps retained; no native admission. Additive DG17 Windows job-completion dependency closure: an owner is complete only when its whole job is empty inside the unchanged ten-second bound; historical profiles and source caps retained; no native admission. Additive unowned-Windows containment refusal and exact pin closure; retained route map consolidated without dropping rows; no native admission. Additive DG17 owner temporary-directory removal and exact pin closure; historical profiles and source caps retained; no native admission. Additive exact current native owner pair; retained predecessor, source custody and native18 guards unchanged; no native admission. Add the exact DG18 A5 owner pair for prospective composition. Historical domains retain their existing pins. Additive R0007 authoritative recurrence-input dependency closure; every historical profile and unchanged source bounds retained; no native admission. Additive Commission03 selected-STATE/declared-evidence source binding; all prior profiles and fixed source ceilings retained; no native admission. Additive Commission03 POSIX population-read source binding; all historical profiles and fixed source ceilings retained; no native admission. Additive Commission03 event-wait source binding; all historical profiles and fixed source ceilings retained; no native admission.",
+      "additional_delta": "R0039 original14 owner composition; verified R0033 read view; old native18 domain not reinterpreted; retained exact current source-map receiving from79316011; historical domains preserved; exact nonblocking delivery-capture fix from899d32f8, historical API excluded; exact recovered original14 historical receiver and paired core producer, with retained native companion override and separate unchanged native capability limit; DG07 nonblocking source acquisition and exact original14 recovery links, with prior profiles and native18 consecutive law retained; no native admission; DG07 current ordinary-owner Python selection retained with exact source closure; prior source profiles and native18 law unchanged; no native admission; exact CAS phase owner/source closure; prior profiles retained; no native admission; exact current preparation-template dependency closure; prior profiles retained; no native admission DG08 source-only correction and exact dependency binding; no native admission or evidence-window expansion. DG08 acquisition-v1/startup compatibility and exact dependency binding; selected-evidence limits retained; no native acceptance. Exact terminal-inventory startup classification and dependency bindings; no historical native admission. Exact DG18 original14 retained-predecessor owner/profile integration; historical profiles and native18 law retained; no native admission. Exact repaired issuer custody, post-CAS uncertainty and current source receiving closure; historical profiles and native admission boundaries unchanged. Explicit R4 fresh native-canary owner and composed source receiving; original acceptance not inherited. Additive R4 initialized-controller current-source receiving; prior native evidence retains its own subject. Additive R5 Windows initializer current-source receiving; prior native evidence retains its own subject. Additive R5 Windows capture current-source receiving; prior native evidence retains its own subject. Additive R5 Windows internal load-binding source receiving; historical domains retained; no native admission. Exact H0 mechanical prior/retry preparation; no native result, telemetry or RETURN/JOIN admission. Additive DG17 OWNER_TIMEOUT classification dependency closure; exit1 blocking without disposition or record invalidity. Historical profiles and source caps retained; no latency, descendant cleanup or native admission. Additive DG17 composed-yield scheduling and Windows owner-tree bound dependency closure; unchanged ten-second bound, checks and refusal precedence; historical profiles and source caps retained; no native admission. Additive DG17 Windows job-completion dependency closure: an owner is complete only when its whole job is empty inside the unchanged ten-second bound; historical profiles and source caps retained; no native admission. Additive unowned-Windows containment refusal and exact pin closure; retained route map consolidated without dropping rows; no native admission. Additive DG17 owner temporary-directory removal and exact pin closure; historical profiles and source caps retained; no native admission. Additive exact current native owner pair; retained predecessor, source custody and native18 guards unchanged; no native admission. Add the exact DG18 A5 owner pair for prospective composition. Historical domains retain their existing pins. Additive R0007 authoritative recurrence-input dependency closure; every historical profile and unchanged source bounds retained; no native admission. Additive Commission03 selected-STATE/declared-evidence source binding; all prior profiles and fixed source ceilings retained; no native admission. Preserved DG18 branch history: Additive DG18 future-window current-admission refusal dependency closure; all previous source domains and retained native peers remain unchanged; no native admission. Principal pre-pointer helper and continuity profile binding only. Named startup and continuity profile binding only. Exact DG18 observation-readiness source successor and retained historical pins only; no native admission. Additive DG18 scoped-Git claim successor pin closure; exact historical profiles and compiler bound retained; no native admission. Merge of delivered main R0007 recurrence-input closure into the DG18 claim-scope line; both lineages' historical profiles retained; Base85 route rows re-indented with identical AST under the unchanged 256-KiB compiler bound; no native admission.",
       "preparation_binding_preimage_sha256": "9d5190969b8667395f170cc18ceecd9576644bbdf5f87e14abd62b926680fc8f",
       "dg08_source_receiving_preimage_sha256": "82ac79404b0a4f3feb9ec2263ae2b86bfe274f13353ac6348ac30e91bf00310e",
       "dg08_acquisition_preimage_sha256": "f43f27cf176a16ea4b1f24b3639313ade487f9a1cab77ad4cd1b8543987feb9e",
@@ -81,13 +81,93 @@
         "bytes": 408518,
         "sha256": "d39bb7bea69517a958c4749402a34aa83b687ac6005630d6badb0ea3569a1e5a"
       },
-      "commission03_posix_population_preimage": {
-        "bytes": 408832,
-        "sha256": "33145f3ef9e861c447b2ec8b3fec5eb874b2ddfcd06852450c900af95118948c"
+      "dg18_window_clock_preimage": {
+        "bytes": 408187,
+        "sha256": "fb8ccdc8b3304d20ea0c6646b18646866bca056ae3d6e1abaa1017a894357182"
       },
-      "commission03_event_wait_preimage": {
-        "bytes": 409160,
-        "sha256": "21e3c68eef6cd508cb5e3e7298d09f12e88b62d7231326a786e2e097a51400f7"
+      "dg18_principal_preimage": {
+        "bytes": 408520,
+        "sha256": "839d96ef995a43a86034839eed86eba0ace5b5e31fb4ba43d147ae532bc1850b"
+      },
+      "dg18_named_preimage": {
+        "bytes": 408763,
+        "sha256": "30ab1a451326be4af7d46e69ace1acd04f67f8b289e21a9b168bd79af9fcd944"
+      },
+      "dg18_open_verified_preimage": {
+        "bytes": 409006,
+        "sha256": "96306e533184c471de81a88b000d4a3bff4b13b1e0aa33b53a6848fd47543543"
+      },
+      "dg18_claim_scope_preimage": {
+        "bytes": 409328,
+        "sha256": "2308eb3ca555489de9a349bd6879a7163086da8e9fbe06bc45bb04b980b964cc"
+      },
+      "dg18_r0007_combined_dg18_preimage": {
+        "bytes": 409651,
+        "sha256": "9afbc7e3a54059f9a7065c24b37a84d91bdc4dfd96a7ef0f508b5b1eb8e9c9e4"
+      },
+      "dg18_r0007_combined_main_preimage": {
+        "bytes": 408518,
+        "sha256": "d39bb7bea69517a958c4749402a34aa83b687ac6005630d6badb0ea3569a1e5a"
+      },
+      "dg18_native_compatibility_preimage": {
+        "bytes": 411261,
+        "sha256": "8101a2a2fd68059ca4bf1e04e9c486e402c4fea2a129d673dd11773a56e347cf"
+      },
+      "dg18_managed_named_final_integration_preimage": {
+        "bytes": 411503,
+        "sha256": "2b052c202de30a23c0d68b005860322b78733eeb53bacdc75b038b5fd044a354"
+      },
+      "dg18_realhost_0175_final_integration_preimage": {
+        "bytes": 411745,
+        "sha256": "ad3c2fec625e112ea3d2a0dada66be8a9800e650976bd3aca2509fd14246cb02"
+      },
+      "dg18_final_admission_preimage": {
+        "bytes": 411987,
+        "sha256": "6fe62ffb1186e0a2234147335bbd8038017eb8e6a75262c1473896d3f24bd2fc"
+      },
+      "dg18_ordinary_progress_preimage": {
+        "bytes": 412228,
+        "sha256": "ec740eea1bc0fcbdaff245fe6f7b1ff08b7c1dde5cf37ca6cf3e677cf590b7b2"
+      },
+      "dg18_typed_continuity_preimage": {
+        "bytes": 412469,
+        "sha256": "27524bf37cc5bf89b5c4ca1081352f1f67ac143a9c2f241bb81e2f025c69b262"
+      },
+      "dg18_selected_action_preimage": {
+        "bytes": 412710,
+        "sha256": "67f8fa0d0fd1dd1ff5908c80ca7cc95dd644c0977b8c7d717fd9fcfdcf8953e8"
+      },
+      "dg18_serial_archive_preimage": {
+        "bytes": 412951,
+        "sha256": "7ecab75ac5be430104252ca1f9cafe3f8bd18bd39e3b1633bf49ae9684a7edec"
+      },
+      "dg18_receiving_preimage": {
+        "bytes": 413192,
+        "sha256": "2b7ff48b45d8b6c858e34f3930049abcf2e6e1dfb6b4ca143f66ec88e9cfd5c9"
+      },
+      "dg18_lifecycle_preimage": {
+        "bytes": 413433,
+        "sha256": "a3481380128f9f8e79269652afb1929162d35f6095bccccd4addb2bbcfdd34ec"
+      },
+      "dg18_window_v2_projection_preimage": {
+        "bytes": 414319,
+        "sha256": "a1040b08c6fdd84a2a4c020a06ebad08cbcdfd55122979a88ad5430387e0cd6c"
+      },
+      "dg18_discharge_preimage": {
+        "bytes": 414560,
+        "sha256": "577449955f2e1ca3bba68020442a27ab5cd55f2305450312f43480024fc613bd"
+      },
+      "dg18_bracket_preimage": {
+        "bytes": 414801,
+        "sha256": "6771a5046f8d481396050cdc8d8936890996bd978680b59879e160c559c6c989"
+      },
+      "dg18_counter_preimage": {
+        "bytes": 415042,
+        "sha256": "0ed66bbd64611d365d98dab7762329ae1f9c471fd29126eb9877aadf9fc7b709"
+      },
+      "dg18_review_binding_preimage": {
+        "bytes": 415283,
+        "sha256": "47913c1d627c935cb1ad06752f133a1a7a85095007c1c13530be1f2d57799390"
       }
     },
     {
@@ -101,15 +181,15 @@
     },
     {
       "path": "source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py",
-      "bytes": 262144,
-      "sha256": "fe49e5f3ae0b009b5ecab76f7173b62d9456a0fcfd74532c71d230f9601834bb",
+      "bytes": 258834,
+      "sha256": "7f64e2b3d4546b2bed66c2f2ef4c8e8b084337b405c724a39f4c8ce8edb316d3",
       "semantic_owner": "R0035",
       "state": "SOURCE_PROPOSAL_NOT_NATIVE_ADMISSION",
       "materialized_path": "skills/implementaudit/scripts/compile-work-graph.py",
       "mode": "100644",
       "modified": true,
       "source_preimage_sha256": "ef000d06a60cec080c0c2fa1838b67729009b04373946634c73d32f7c08229e9",
-      "additional_delta": "R0039 original14 owner composition; verified R0033 read view; old native18 domain not reinterpreted; composed R0039 native-v3/C02 source candidate; no native admission; R0039 exact-source projection binding receiving candidate; captured buffer and physical-path cache retained; wave1 composite source reconciliation, see docs/integration/active-rlgwo-composite-20261025.md; no native admission; retained exact current source-map receiving from79316011; historical domains preserved; exact current transport receiving owner pin; old transport profile retained; exact current original14 Windows receiver tuple, no native authority; exact current-core POSIX three-read source contract; no native18/original14 receipt substitution; exact nonblocking delivery-capture fix from899d32f8, historical API excluded; PR255 actual post-lstat FIFO source substitution: nonblocking open and pre-read descriptor identity/type refusal; exact PR246 composed continuity transport and receiving owner pins; retained historical source domains; exact recovered original14 historical receiver and paired core producer, with retained native companion override and separate unchanged native capability limit; DG07 nonblocking source acquisition and exact original14 recovery links, with prior profiles and native18 consecutive law retained; no native admission; DG07 current ordinary-owner Python selection retained with exact source closure; prior source profiles and native18 law unchanged; no native admission; exact current direct continuity-transport bootstrap hash/length bound after actual hosted omission failure; historical profile maps unchanged; exact CAS phase owner/source closure; prior profiles retained; no native admission; exact current preparation-template dependency closure; prior profiles retained; no native admission DG08 source-only correction and exact dependency binding; no native admission or evidence-window expansion. DG08 acquisition-v1/startup compatibility and exact dependency binding; selected-evidence limits retained; no native acceptance.; exact DG17 closure-parser transport binding; no native acceptance Exact terminal-inventory startup classification and dependency bindings; no historical native admission. DG10 Windows owner invocation and current-source bindings; historical native qualification unchanged. Original14 current native-source reader/census/declaration and closing-source integration; current tuple only, no native admission. DG18 prospective Windows native-resume policy/dependency binding; historical profiles retained; no native admission. Exact registered-transport maximum read bound and static owner binding received frombc8; historical profiles/refusals unchanged; no native admission. Exact separately approved Windows fullsnapshot containment and dependency pins; thinread/freshness/test limits unchanged; no native admission. Exact DG18 original14 retained-predecessor owner/profile integration; historical profiles and native18 law retained; no native admission. Exact repaired issuer custody, post-CAS uncertainty and current source receiving closure; historical profiles and native admission boundaries unchanged. Explicit R4 fresh native-canary owner and composed source receiving; original acceptance not inherited. Redundant adjacent profile comments compacted; full executable AST identical; original 256-KiB compiler reader ceiling retained. Additive R4 initialized-controller current-source receiving; prior native evidence retains its own subject. Additive R5 Windows initializer current-source receiving; prior native evidence retains its own subject. Additive R5 Windows capture current-source receiving; prior native evidence retains its own subject. Additive R5 Windows internal load-binding source receiving; historical domains retained; no native admission. Exact H0 mechanical prior/retry preparation; no native result, telemetry or RETURN/JOIN admission. Exact current H0 Windows closure receiver source binding; historical profiles retained; no native admission. Additive DG17 OWNER_TIMEOUT classification dependency closure; exit1 blocking without disposition or record invalidity. Historical profiles and source caps retained; no latency, descendant cleanup or native admission. Additive DG17 composed-yield scheduling and Windows owner-tree bound dependency closure; unchanged ten-second bound, checks and refusal precedence; historical profiles and source caps retained; no native admission. Additive DG17 Windows job-completion dependency closure: an owner is complete only when its whole job is empty inside the unchanged ten-second bound; historical profiles and source caps retained; no native admission. Additive unowned-Windows containment refusal and exact pin closure; retained route map consolidated without dropping rows; no native admission. Additive DG17 owner temporary-directory removal and exact pin closure; historical profiles and source caps retained; no native admission. Exact current native owner source profile and paired transport/receiver pins; all historical profiles and guards retained; no native admission. Add the exact DG18 A5 owner pair for prospective composition. Historical domains retain their existing pins. Bind the assigned A5 operational-evidence and transport owner delta in the prospective compiler. BWP unresolved completion reservations use the existing bounded selector; captured occurrence footprints remain bound; pure unresolved overlays retain capacity; historical profiles and native admission unchanged. Additive R0007 authoritative recurrence-input dependency closure; every historical profile and unchanged source bounds retained; no native admission. Additive Commission03 selected-STATE/declared-evidence source binding; all prior profiles and fixed source ceilings retained; no native admission. Additive Commission03 POSIX population-read source binding; all historical profiles and fixed source ceilings retained; no native admission. Additive Commission03 event-wait source binding; all historical profiles and fixed source ceilings retained; no native admission.",
+      "additional_delta": "R0039 original14 owner composition; verified R0033 read view; old native18 domain not reinterpreted; composed R0039 native-v3/C02 source candidate; no native admission; R0039 exact-source projection binding receiving candidate; captured buffer and physical-path cache retained; wave1 composite source reconciliation, see docs/integration/active-rlgwo-composite-20261025.md; no native admission; retained exact current source-map receiving from79316011; historical domains preserved; exact current transport receiving owner pin; old transport profile retained; exact current original14 Windows receiver tuple, no native authority; exact current-core POSIX three-read source contract; no native18/original14 receipt substitution; exact nonblocking delivery-capture fix from899d32f8, historical API excluded; PR255 actual post-lstat FIFO source substitution: nonblocking open and pre-read descriptor identity/type refusal; exact PR246 composed continuity transport and receiving owner pins; retained historical source domains; exact recovered original14 historical receiver and paired core producer, with retained native companion override and separate unchanged native capability limit; DG07 nonblocking source acquisition and exact original14 recovery links, with prior profiles and native18 consecutive law retained; no native admission; DG07 current ordinary-owner Python selection retained with exact source closure; prior source profiles and native18 law unchanged; no native admission; exact current direct continuity-transport bootstrap hash/length bound after actual hosted omission failure; historical profile maps unchanged; exact CAS phase owner/source closure; prior profiles retained; no native admission; exact current preparation-template dependency closure; prior profiles retained; no native admission DG08 source-only correction and exact dependency binding; no native admission or evidence-window expansion. DG08 acquisition-v1/startup compatibility and exact dependency binding; selected-evidence limits retained; no native acceptance.; exact DG17 closure-parser transport binding; no native acceptance Exact terminal-inventory startup classification and dependency bindings; no historical native admission. DG10 Windows owner invocation and current-source bindings; historical native qualification unchanged. Original14 current native-source reader/census/declaration and closing-source integration; current tuple only, no native admission. DG18 prospective Windows native-resume policy/dependency binding; historical profiles retained; no native admission. Exact registered-transport maximum read bound and static owner binding received frombc8; historical profiles/refusals unchanged; no native admission. Exact separately approved Windows fullsnapshot containment and dependency pins; thinread/freshness/test limits unchanged; no native admission. Exact DG18 original14 retained-predecessor owner/profile integration; historical profiles and native18 law retained; no native admission. Exact repaired issuer custody, post-CAS uncertainty and current source receiving closure; historical profiles and native admission boundaries unchanged. Explicit R4 fresh native-canary owner and composed source receiving; original acceptance not inherited. Redundant adjacent profile comments compacted; full executable AST identical; original 256-KiB compiler reader ceiling retained. Additive R4 initialized-controller current-source receiving; prior native evidence retains its own subject. Additive R5 Windows initializer current-source receiving; prior native evidence retains its own subject. Additive R5 Windows capture current-source receiving; prior native evidence retains its own subject. Additive R5 Windows internal load-binding source receiving; historical domains retained; no native admission. Exact H0 mechanical prior/retry preparation; no native result, telemetry or RETURN/JOIN admission. Exact current H0 Windows closure receiver source binding; historical profiles retained; no native admission. Additive DG17 OWNER_TIMEOUT classification dependency closure; exit1 blocking without disposition or record invalidity. Historical profiles and source caps retained; no latency, descendant cleanup or native admission. Additive DG17 composed-yield scheduling and Windows owner-tree bound dependency closure; unchanged ten-second bound, checks and refusal precedence; historical profiles and source caps retained; no native admission. Additive DG17 Windows job-completion dependency closure: an owner is complete only when its whole job is empty inside the unchanged ten-second bound; historical profiles and source caps retained; no native admission. Additive unowned-Windows containment refusal and exact pin closure; retained route map consolidated without dropping rows; no native admission. Additive DG17 owner temporary-directory removal and exact pin closure; historical profiles and source caps retained; no native admission. Exact current native owner source profile and paired transport/receiver pins; all historical profiles and guards retained; no native admission. Add the exact DG18 A5 owner pair for prospective composition. Historical domains retain their existing pins. Bind the assigned A5 operational-evidence and transport owner delta in the prospective compiler. BWP unresolved completion reservations use the existing bounded selector; captured occurrence footprints remain bound; pure unresolved overlays retain capacity; historical profiles and native admission unchanged. Additive R0007 authoritative recurrence-input dependency closure; every historical profile and unchanged source bounds retained; no native admission. Additive Commission03 selected-STATE/declared-evidence source binding; all prior profiles and fixed source ceilings retained; no native admission. Preserved DG18 branch history: Additive DG18 future-window current-admission refusal dependency closure; all previous source domains and retained native peers remain unchanged; no native admission. Principal pre-pointer helper and continuity profile binding only. Named startup and continuity profile binding only. Exact DG18 observation-readiness source successor and retained historical pins only; no native admission. BWP unresolved completion reservations and exact DG18 final composition; historical profiles and native admission remain unchanged. Additive DG18 scoped-Git claim successor pin closure; exact historical profiles and compiler bound retained; no native admission. Merge of delivered main R0007 recurrence-input closure into the DG18 claim-scope line; both lineages' historical profiles retained; Base85 route rows re-indented with identical AST under the unchanged 256-KiB compiler bound; no native admission. Current DG18 D8 v3 compiler source allocation is 524288 bytes per copy; this descriptor binds the final selected compiler. Historical profile bounds are retained.",
       "composition_preimage_sha256": "ed1a0361533be2a4e6dd46a2525ab290c6a6bbfc4740dcd353657cb61048e5e1",
       "integration_preimage_sha256": "764bc5c701b1e67f1bb50bb8253955a772f1de5506d68de6f899788bf05eb6f1",
       "preparation_binding_preimage_sha256": "23d5fc3c06be0266027d9bb0e9da01190005253f9b70b31bd7386cd29f18b894",
@@ -187,13 +267,97 @@
         "bytes": 262082,
         "sha256": "76acaa638f40dadb2cc0814aca955afe4d2c7210153511d3424f0a2aa46f5466"
       },
-      "commission03_posix_population_preimage": {
-        "bytes": 262017,
-        "sha256": "d8e1ff021fd9c5a31696a403327ee4a1fee857f0d2701f93ad2a63fec68c1470"
+      "dg18_window_clock_preimage": {
+        "bytes": 261675,
+        "sha256": "b9910013cf4975802d057f496ac5411b0d29e9cedf4b0acfd8178e88e2eab19d"
       },
-      "commission03_event_wait_preimage": {
-        "bytes": 262144,
-        "sha256": "db6db0a32c5226040ce2988bdede765fe1828a147f6259d32a936b3e02f7f9d8"
+      "dg18_principal_preimage": {
+        "bytes": 261835,
+        "sha256": "1b550e7cfe48b74782476d84527b6e7d6dddf463763d640cd288f15170174061"
+      },
+      "dg18_named_preimage": {
+        "bytes": 261995,
+        "sha256": "7a2336743548a4bd4ae54ba66e8fca6b179cf432d20daf169010f2bb2e4cc16e"
+      },
+      "dg18_open_verified_preimage": {
+        "bytes": 261510,
+        "sha256": "ab5001d9d18a73399803d87de19ea338048b75981b3642f6b72dd6424fe9cb3b"
+      },
+      "dg18_claim_scope_preimage": {
+        "bytes": 261897,
+        "sha256": "5a046510565c31528d5e22659733b29c199ef27da7825f0be029277324e3ee32"
+      },
+      "dg18_r0007_combined_dg18_preimage": {
+        "bytes": 262037,
+        "sha256": "a5d3854fbd0c0485e10e00f41c25223789177eb36ae799b078bfb4e77767411a"
+      },
+      "dg18_r0007_combined_main_preimage": {
+        "bytes": 262082,
+        "sha256": "76acaa638f40dadb2cc0814aca955afe4d2c7210153511d3424f0a2aa46f5466"
+      },
+      "dg18_native_compatibility_preimage": {
+        "bytes": 262316,
+        "sha256": "b9eaddc4832a6b08f3b85d551bd13e57c52a1e0f20e189fb028d980ca2edc8be"
+      },
+      "dg18_managed_named_final_integration_preimage": {
+        "bytes": 262495,
+        "sha256": "ffa052928da8b0ac1590ae4320cf3b008e2bfeb5ada858ed49d87810ec6f3c26"
+      },
+      "dg18_realhost_0175_final_integration_preimage": {
+        "bytes": 262655,
+        "sha256": "4a233223cbc0fdddd590205eb77208e8d791a998fb3e09cc4b62acc01bd3fa16"
+      },
+      "dg18_final_admission_preimage": {
+        "bytes": 262815,
+        "sha256": "5727fb1474694157bb7a3a420e773995408dd61961e6ff8ab0edbb7129d662a7"
+      },
+      "dg18_ordinary_progress_preimage": {
+        "bytes": 262975,
+        "sha256": "41664b9badbc13ba989bbb9bf1d68cecc241e22894606b292ebc86a5399519b3"
+      },
+      "dg18_typed_continuity_preimage": {
+        "bytes": 263135,
+        "sha256": "dfeb51cf80edce9e0e5a4a963ce9333d6503f559e75815e122e0d8493e38ede8"
+      },
+      "dg18_selected_action_preimage": {
+        "bytes": 263317,
+        "sha256": "bfb84e72b8087f0020ae844c37a77e9b87e999fe8158bf1adf7b84eba2562fcf"
+      },
+      "dg18_serial_archive_preimage": {
+        "bytes": 263477,
+        "sha256": "2abf586e3b12d8325063015da6ca0603e5a60682d86ece6ad4beb2a2cb8ad382"
+      },
+      "dg18_receiving_preimage": {
+        "bytes": 263637,
+        "sha256": "b6329df43014c42ca76cc0b34a2349deccbe14c704ddb230f7168f268ab70ad1"
+      },
+      "dg18_lifecycle_preimage": {
+        "bytes": 263797,
+        "sha256": "99465d98332d1d8b4af09c930cfd4068707402a3d4d53d7c5f6cd7f2bce770a9"
+      },
+      "dg18_window_v2_projection_preimage": {
+        "bytes": 258042,
+        "sha256": "c42d8b905c523dd1c7b865dccb4be320e4fa8ae41ef46df0c94fb5a8bb0c67a7"
+      },
+      "dg18_discharge_preimage": {
+        "bytes": 258186,
+        "sha256": "f9571c3316f7069b58bccb1709f4a85d8bf91c00ae476bcf258162ec258da6d3"
+      },
+      "dg18_bracket_preimage": {
+        "bytes": 258330,
+        "sha256": "737f33b412ba42c7b0e1d4d1900f03df38834cdc0f154c002f989cf1771639f6"
+      },
+      "operational_evidence_population_preimage": {
+        "bytes": 258474,
+        "sha256": "a684b42d3a941befb6647d1f9b44f8c7dbdc39f21427f8dab5f5b0a63b3ab8ce"
+      },
+      "dg18_counter_preimage": {
+        "bytes": 258546,
+        "sha256": "3a2dc0d43a167644dbdfbe93c38f335b80b9976b05d7ea608652badbbfc2c620"
+      },
+      "dg18_review_binding_preimage": {
+        "bytes": 258690,
+        "sha256": "9794301f207b8f7449b2dd6eafdb7f6fe7d01bb5d0a1108d49225a5f332b8713"
       }
     }
   ],

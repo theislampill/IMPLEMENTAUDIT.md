@@ -542,7 +542,8 @@ p = Path(sys.argv[1])
 s = p.read_text(encoding="utf-8")
 s = s.replace("|---|---|---|---|---|---|---|---|",
               "|---|---|---|---|---|---|---|---|\n"
-              "| 87 | o87 | 1 | transport-infrastructure | model substitution | bind claims | host-event:" + os.environ["ANDON_EVENT"] + " | resolved |", 1)
+              "| 87 | o87 | 1 | transport-infrastructure | " + os.environ.get("ABNORMALITY", "model substitution") +
+              " | bind claims | " + os.environ.get("EVIDENCE_PREFIX", "host-event:") + os.environ["ANDON_EVENT"] + " | resolved |", 1)
 p.write_text(s, encoding="utf-8")
 PY
   fi
@@ -561,6 +562,10 @@ identity_case identity_unbound \
   'model-identity: requested_model: fable | actual_model: opus | evidence: host-event:G0001 | claims: IDENTITY_UNBOUND' G0001 pass
 identity_case identity_unbound_wrong_event \
   'model-identity: requested_model: fable | actual_model: opus | evidence: host-event:missing-G0001 | claims: IDENTITY_UNBOUND' G0001 fail
+self_mismatch='model-identity: requested_model: fable | actual_model: opus | evidence: self-report | claims: IDENTITY_UNBOUND'
+EVIDENCE_PREFIX='' ABNORMALITY='formatter timed out' identity_case unrelated_self "$self_mismatch" self-report fail
+EVIDENCE_PREFIX='' ABNORMALITY='model substitution: fable -> opus' identity_case matched_self "$self_mismatch" self-report pass
+EVIDENCE_PREFIX='' ABNORMALITY='model substitution: opus -> fable' identity_case reversed_self "$self_mismatch" self-report fail
 identity_case identity_mismatch_bound \
   'model-identity: requested_model: fable | actual_model: opus | evidence: host-event:G0001 | claims: bound' G0001 fail
 identity_case identity_malformed \

@@ -13,8 +13,36 @@ schema evidence proved four-component plugin manifest versions are accepted.
 
 ## [Unreleased]
 
+## [v0.4.1.0] - 2026-12-11
+
+### Governed Execution and Continuity
+
+- Strengthen the existing L1-L5 control loops and preserve the caller's verification duties when work resumes. One isolated tokenizer serves successive fresh counts in the selected Linux discharge operation.
+- Check producer capture before filtering, census denominators, terminal producer status, each replacement review and model substitution evidence. Check closed verification windows at their retained endpoints.
+- Resolve replacement paths relative to their impact record. Treat generated-file references as inspection leads and preserve ordered pin evidence.
+- Add an opt-in bounded large repository scan and reject frozen populations that contradict their declared collection profile.
+- Check retrospective citation witnesses, section coverage, replay identity and preservation order. Preserve the historical checker inputs.
+- Reuse invariant documentation checks within the qualification route. Preserve distinct historical portal profiles and incorporate the IMKE research and documentation.
+- Work-graph execution binds admission, compiler identity, dependency order and the consumer that receives each result. Nested control work retains its original acceptance boundaries.
+- Canonical continuity preserves typed checkpoints, archived records and current receipt identity. Disputed partial publications require a separate entitlement and a matching physical census.
+- Session attribution, evidence capture, closure destinations and retained decision records preserve their documented evidence limits.
+- The source includes the eight research trifectas and the mainline fixes for counted retry policies, bounded reference batches and Linux child readiness.
+- Upgrade from runtime 0.4.0 with the versioned installers. A downgrade requires explicit rollback authorization.
+
+### DG18 and composed source
+
+- Receive the bounded DG18 canonical continuity changes, with the unprovisioned native input configuration and the CLI/headless Windows qualification scope.
+- Retain Commission03 POSIX population and event-wait source selections alongside the DG18 lifecycle source. Preserve the separate current and historical compiler identities.
+- See the [release and operating scope](docs/audits/archive/v0.4.1.0-release-report.md) for evidence boundaries, custody and recovery duties.
+
 ### Changed
 
+- Current source requires explicit `free-text` or `non-textual` classification
+  for tagged behavioral commands and retains the distinct free-text control
+  requirements. E5 evaluation distinguishes local assertion polarity, with
+  separate paraphrase, emission and prompt-leak controls. Qualification remains
+  bound to exact subjects; native and whole-undertaking acceptance are recorded
+  separately.
 - Ordinary forward release qualification now checks the independently received
   published-tag and committed history population, refusing reuse of any retained
   runtime identity. Historical correction records and source/profile selections

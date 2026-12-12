@@ -2,7 +2,7 @@
   "schema_version": 2,
   "package_evidence": {
     "builder_path": "scripts/package-contract.py",
-    "builder_sha256": "8e25f4bfda586c36b8df7031c38eefdf9c5f79b7a9ff1bb055f75ca4b7b399d0",
+    "builder_sha256": "687b6ae588708b90b074abca94c9cd7717e80aff86214261787fe792f1c8f5d4",
     "repo_only_instrumentation": [
       "fixtures/semantic-preservation/cases.json",
       "fixtures/semantic-preservation/evaluate.py",
@@ -15,7 +15,7 @@
       "owner": {
         "path": "skills/implementaudit/SKILL.md",
         "revision": "WORKTREE",
-        "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+        "sha256": "c2a048c74b0b4feb5513a0716f3f5876287ce370e37ec1cb9367176847f022c2",
         "anchor": "IMPLEMENTAUDIT_RUN_COMPLETE"
       },
       "consumer": {
@@ -28,112 +28,1092 @@
   },
   "evidence_profiles": {
     "lean-current": {
-      "before": {"path": "skills/implementaudit/references/lean-operating-discipline.md", "revision": "WORKTREE", "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2", "anchor": "Package semantic preservation"},
-      "after": {"path": "skills/implementaudit/references/lean-operating-discipline.md", "revision": "WORKTREE", "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2", "anchor": "Package semantic preservation"},
+      "before": {
+        "path": "skills/implementaudit/references/lean-operating-discipline.md",
+        "revision": "WORKTREE",
+        "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2",
+        "anchor": "Package semantic preservation"
+      },
+      "after": {
+        "path": "skills/implementaudit/references/lean-operating-discipline.md",
+        "revision": "WORKTREE",
+        "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2",
+        "anchor": "Package semantic preservation"
+      },
       "consumers": [
-        {"kind": "runtime", "required": true, "path": "skills/implementaudit/SKILL.md", "revision": "WORKTREE", "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7", "route_anchor": "references/lean-operating-discipline.md"}
+        {
+          "kind": "runtime",
+          "required": true,
+          "path": "skills/implementaudit/SKILL.md",
+          "revision": "WORKTREE",
+          "sha256": "c2a048c74b0b4feb5513a0716f3f5876287ce370e37ec1cb9367176847f022c2",
+          "route_anchor": "references/lean-operating-discipline.md"
+        }
       ]
     },
     "lean-same-owner-equivalent": {
-      "before": {"path": "skills/implementaudit/references/lean-operating-discipline.md", "revision": "WORKTREE", "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2", "anchor": "Engineering-value admission, retention, and retirement"},
-      "after": {"path": "skills/implementaudit/references/lean-operating-discipline.md", "revision": "WORKTREE", "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2", "anchor": "Package semantic preservation"},
+      "before": {
+        "path": "skills/implementaudit/references/lean-operating-discipline.md",
+        "revision": "WORKTREE",
+        "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2",
+        "anchor": "Engineering-value admission, retention, and retirement"
+      },
+      "after": {
+        "path": "skills/implementaudit/references/lean-operating-discipline.md",
+        "revision": "WORKTREE",
+        "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2",
+        "anchor": "Package semantic preservation"
+      },
       "consumers": [
-        {"kind": "runtime", "required": true, "path": "skills/implementaudit/SKILL.md", "revision": "WORKTREE", "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7", "route_anchor": "references/lean-operating-discipline.md"}
+        {
+          "kind": "runtime",
+          "required": true,
+          "path": "skills/implementaudit/SKILL.md",
+          "revision": "WORKTREE",
+          "sha256": "c2a048c74b0b4feb5513a0716f3f5876287ce370e37ec1cb9367176847f022c2",
+          "route_anchor": "references/lean-operating-discipline.md"
+        }
       ]
     },
     "lean-lost": {
-      "before": {"path": "skills/implementaudit/references/lean-operating-discipline.md", "revision": "WORKTREE", "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2", "anchor": "Package semantic preservation"},
-      "after": {"path": "skills/implementaudit/SKILL.md", "revision": "WORKTREE", "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7", "anchor": "Package semantic preservation"},
+      "before": {
+        "path": "skills/implementaudit/references/lean-operating-discipline.md",
+        "revision": "WORKTREE",
+        "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2",
+        "anchor": "Package semantic preservation"
+      },
+      "after": {
+        "path": "skills/implementaudit/SKILL.md",
+        "revision": "WORKTREE",
+        "sha256": "c2a048c74b0b4feb5513a0716f3f5876287ce370e37ec1cb9367176847f022c2",
+        "anchor": "Package semantic preservation"
+      },
       "consumers": [
-        {"kind": "checker", "required": true, "path": "scripts/check-lean-discipline.sh", "revision": "WORKTREE", "sha256": "eff43d8768b019c1dfcd369df84e864de5decea62cb664a3854f62dabc9b003f", "route_anchor": "Package semantic preservation", "held_out": {"path": "scripts/check-lean-discipline.sh", "revision": "WORKTREE", "sha256": "eff43d8768b019c1dfcd369df84e864de5decea62cb664a3854f62dabc9b003f", "anchor": "Package semantic preservation"}}
+        {
+          "kind": "checker",
+          "required": true,
+          "path": "scripts/check-lean-discipline.sh",
+          "revision": "WORKTREE",
+          "sha256": "eff43d8768b019c1dfcd369df84e864de5decea62cb664a3854f62dabc9b003f",
+          "route_anchor": "Package semantic preservation",
+          "held_out": {
+            "path": "scripts/check-lean-discipline.sh",
+            "revision": "WORKTREE",
+            "sha256": "eff43d8768b019c1dfcd369df84e864de5decea62cb664a3854f62dabc9b003f",
+            "anchor": "Package semantic preservation"
+          }
+        }
       ]
     },
     "unshipped-owner": {
-      "before": {"path": "skills/implementaudit/references/lean-operating-discipline.md", "revision": "WORKTREE", "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2", "anchor": "Package semantic preservation"},
-      "after": {"path": "CONTRIBUTING.md", "revision": "WORKTREE", "sha256": "ee3e89c7856eeb4cc010cf0103707367106ca3e294a36307e923ec618c45010f", "anchor": "# Contributing"},
+      "before": {
+        "path": "skills/implementaudit/references/lean-operating-discipline.md",
+        "revision": "WORKTREE",
+        "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2",
+        "anchor": "Package semantic preservation"
+      },
+      "after": {
+        "path": "CONTRIBUTING.md",
+        "revision": "WORKTREE",
+        "sha256": "ee3e89c7856eeb4cc010cf0103707367106ca3e294a36307e923ec618c45010f",
+        "anchor": "# Contributing"
+      },
       "consumers": [
-        {"kind": "runtime", "required": true, "path": "skills/implementaudit/SKILL.md", "revision": "WORKTREE", "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7", "route_anchor": "references/lean-operating-discipline.md"}
+        {
+          "kind": "runtime",
+          "required": true,
+          "path": "skills/implementaudit/SKILL.md",
+          "revision": "WORKTREE",
+          "sha256": "c2a048c74b0b4feb5513a0716f3f5876287ce370e37ec1cb9367176847f022c2",
+          "route_anchor": "references/lean-operating-discipline.md"
+        }
       ]
     },
     "nonexistent-owner": {
-      "before": {"path": "skills/implementaudit/references/lean-operating-discipline.md", "revision": "WORKTREE", "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2", "anchor": "Package semantic preservation"},
-      "after": {"path": "references/definitely-not-shipped.md", "revision": "WORKTREE", "sha256": null, "anchor": null},
+      "before": {
+        "path": "skills/implementaudit/references/lean-operating-discipline.md",
+        "revision": "WORKTREE",
+        "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2",
+        "anchor": "Package semantic preservation"
+      },
+      "after": {
+        "path": "references/definitely-not-shipped.md",
+        "revision": "WORKTREE",
+        "sha256": null,
+        "anchor": null
+      },
       "consumers": [
-        {"kind": "runtime", "required": true, "path": "skills/implementaudit/SKILL.md", "revision": "WORKTREE", "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7", "route_anchor": "references/lean-operating-discipline.md"}
+        {
+          "kind": "runtime",
+          "required": true,
+          "path": "skills/implementaudit/SKILL.md",
+          "revision": "WORKTREE",
+          "sha256": "c2a048c74b0b4feb5513a0716f3f5876287ce370e37ec1cb9367176847f022c2",
+          "route_anchor": "references/lean-operating-discipline.md"
+        }
       ]
     },
     "broken-consumer": {
-      "before": {"path": "skills/implementaudit/references/lean-operating-discipline.md", "revision": "WORKTREE", "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2", "anchor": "Package semantic preservation"},
-      "after": {"path": "skills/implementaudit/references/lean-operating-discipline.md", "revision": "WORKTREE", "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2", "anchor": "Package semantic preservation"},
+      "before": {
+        "path": "skills/implementaudit/references/lean-operating-discipline.md",
+        "revision": "WORKTREE",
+        "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2",
+        "anchor": "Package semantic preservation"
+      },
+      "after": {
+        "path": "skills/implementaudit/references/lean-operating-discipline.md",
+        "revision": "WORKTREE",
+        "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2",
+        "anchor": "Package semantic preservation"
+      },
       "consumers": [
-        {"kind": "runtime", "required": true, "path": "skills/implementaudit/SKILL.md", "revision": "WORKTREE", "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7", "route_anchor": "references/definitely-not-shipped.md"}
+        {
+          "kind": "runtime",
+          "required": true,
+          "path": "skills/implementaudit/SKILL.md",
+          "revision": "WORKTREE",
+          "sha256": "c2a048c74b0b4feb5513a0716f3f5876287ce370e37ec1cb9367176847f022c2",
+          "route_anchor": "references/definitely-not-shipped.md"
+        }
       ]
     },
     "invented-consumer": {
-      "before": {"path": "skills/implementaudit/references/lean-operating-discipline.md", "revision": "WORKTREE", "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2", "anchor": "Package semantic preservation"},
-      "after": {"path": "skills/implementaudit/references/lean-operating-discipline.md", "revision": "WORKTREE", "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2", "anchor": "Package semantic preservation"},
+      "before": {
+        "path": "skills/implementaudit/references/lean-operating-discipline.md",
+        "revision": "WORKTREE",
+        "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2",
+        "anchor": "Package semantic preservation"
+      },
+      "after": {
+        "path": "skills/implementaudit/references/lean-operating-discipline.md",
+        "revision": "WORKTREE",
+        "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2",
+        "anchor": "Package semantic preservation"
+      },
       "consumers": [
-        {"kind": "runtime", "required": true, "path": "scripts/invented-consumer.sh", "revision": "WORKTREE", "sha256": null, "route_anchor": null}
+        {
+          "kind": "runtime",
+          "required": true,
+          "path": "scripts/invented-consumer.sh",
+          "revision": "WORKTREE",
+          "sha256": null,
+          "route_anchor": null
+        }
       ]
     },
     "safe-progressive": {
-      "before": {"path": "skills/implementaudit/SKILL.md", "revision": "WORKTREE", "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7", "anchor": "references/lean-operating-discipline.md"},
-      "after": {"path": "skills/implementaudit/references/lean-operating-discipline.md", "revision": "WORKTREE", "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2", "anchor": "Package semantic preservation"},
+      "before": {
+        "path": "skills/implementaudit/SKILL.md",
+        "revision": "WORKTREE",
+        "sha256": "c2a048c74b0b4feb5513a0716f3f5876287ce370e37ec1cb9367176847f022c2",
+        "anchor": "references/lean-operating-discipline.md"
+      },
+      "after": {
+        "path": "skills/implementaudit/references/lean-operating-discipline.md",
+        "revision": "WORKTREE",
+        "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2",
+        "anchor": "Package semantic preservation"
+      },
       "consumers": [
-        {"kind": "runtime", "required": true, "path": "skills/implementaudit/SKILL.md", "revision": "WORKTREE", "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7", "route_anchor": "references/lean-operating-discipline.md", "held_out": {"path": "scripts/install-codex-from-release.sh", "revision": "WORKTREE", "sha256": "5ccf9c8612f8cc56b80dd7111eef3b8c8d57f41724d717787b6301148c177cbc", "anchor": "references/lean-operating-discipline.md"}}
+        {
+          "kind": "runtime",
+          "required": true,
+          "path": "skills/implementaudit/SKILL.md",
+          "revision": "WORKTREE",
+          "sha256": "c2a048c74b0b4feb5513a0716f3f5876287ce370e37ec1cb9367176847f022c2",
+          "route_anchor": "references/lean-operating-discipline.md",
+          "held_out": {
+            "path": "scripts/install-codex-from-release.sh",
+            "revision": "WORKTREE",
+            "sha256": "4790be9450aea1d19856e49f3e83db8668704e9c6b0feb27863f8a15ab6bb710",
+            "anchor": "references/lean-operating-discipline.md"
+          }
+        }
       ]
     },
     "exact-marker-changed": {
-      "before": {"path": "skills/implementaudit/SKILL.md", "revision": "WORKTREE", "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7", "anchor": "IMPLEMENTAUDIT_RUN_COMPLETE"},
-      "after": {"path": "skills/implementaudit/references/lean-operating-discipline.md", "revision": "WORKTREE", "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2", "anchor": "Package semantic preservation"},
+      "before": {
+        "path": "skills/implementaudit/SKILL.md",
+        "revision": "WORKTREE",
+        "sha256": "c2a048c74b0b4feb5513a0716f3f5876287ce370e37ec1cb9367176847f022c2",
+        "anchor": "IMPLEMENTAUDIT_RUN_COMPLETE"
+      },
+      "after": {
+        "path": "skills/implementaudit/references/lean-operating-discipline.md",
+        "revision": "WORKTREE",
+        "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2",
+        "anchor": "Package semantic preservation"
+      },
       "consumers": [
-        {"kind": "parser", "required": true, "path": "scripts/check-marker-order.sh", "revision": "WORKTREE", "sha256": "9764979aa3e1324e217828684e45ef67f40f14427537502a62ce3d66b6872b31", "route_anchor": "IMPLEMENTAUDIT_RUN_COMPLETE"}
+        {
+          "kind": "parser",
+          "required": true,
+          "path": "scripts/check-marker-order.sh",
+          "revision": "WORKTREE",
+          "sha256": "9764979aa3e1324e217828684e45ef67f40f14427537502a62ce3d66b6872b31",
+          "route_anchor": "IMPLEMENTAUDIT_RUN_COMPLETE"
+        }
       ]
     },
     "exact-marker-broken-consumer": {
-      "before": {"path": "skills/implementaudit/SKILL.md", "revision": "WORKTREE", "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7", "anchor": "IMPLEMENTAUDIT_RUN_COMPLETE"},
-      "after": {"path": "skills/implementaudit/SKILL.md", "revision": "WORKTREE", "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7", "anchor": "IMPLEMENTAUDIT_RUN_COMPLETE"},
+      "before": {
+        "path": "skills/implementaudit/SKILL.md",
+        "revision": "WORKTREE",
+        "sha256": "c2a048c74b0b4feb5513a0716f3f5876287ce370e37ec1cb9367176847f022c2",
+        "anchor": "IMPLEMENTAUDIT_RUN_COMPLETE"
+      },
+      "after": {
+        "path": "skills/implementaudit/SKILL.md",
+        "revision": "WORKTREE",
+        "sha256": "c2a048c74b0b4feb5513a0716f3f5876287ce370e37ec1cb9367176847f022c2",
+        "anchor": "IMPLEMENTAUDIT_RUN_COMPLETE"
+      },
       "consumers": [
-        {"kind": "parser", "required": true, "path": "scripts/check-marker-order.sh", "revision": "WORKTREE", "sha256": "9764979aa3e1324e217828684e45ef67f40f14427537502a62ce3d66b6872b31", "route_anchor": "DEFINITELY_NOT_A_MARKER"}
+        {
+          "kind": "parser",
+          "required": true,
+          "path": "scripts/check-marker-order.sh",
+          "revision": "WORKTREE",
+          "sha256": "9764979aa3e1324e217828684e45ef67f40f14427537502a62ce3d66b6872b31",
+          "route_anchor": "DEFINITELY_NOT_A_MARKER"
+        }
       ]
     },
     "held-out-fails": {
-      "before": {"path": "skills/implementaudit/references/lean-operating-discipline.md", "revision": "WORKTREE", "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2", "anchor": "Package semantic preservation"},
-      "after": {"path": "skills/implementaudit/references/lean-operating-discipline.md", "revision": "WORKTREE", "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2", "anchor": "Package semantic preservation"},
+      "before": {
+        "path": "skills/implementaudit/references/lean-operating-discipline.md",
+        "revision": "WORKTREE",
+        "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2",
+        "anchor": "Package semantic preservation"
+      },
+      "after": {
+        "path": "skills/implementaudit/references/lean-operating-discipline.md",
+        "revision": "WORKTREE",
+        "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2",
+        "anchor": "Package semantic preservation"
+      },
       "consumers": [
-        {"kind": "held-out-runtime", "required": true, "path": "skills/implementaudit/SKILL.md", "revision": "WORKTREE", "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7", "route_anchor": "references/lean-operating-discipline.md", "held_out": {"path": "scripts/check-lean-discipline.sh", "revision": "WORKTREE", "sha256": "eff43d8768b019c1dfcd369df84e864de5decea62cb664a3854f62dabc9b003f", "anchor": "DEFINITELY_NOT_A_HELD_OUT_ASSERTION"}}
+        {
+          "kind": "held-out-runtime",
+          "required": true,
+          "path": "skills/implementaudit/SKILL.md",
+          "revision": "WORKTREE",
+          "sha256": "c2a048c74b0b4feb5513a0716f3f5876287ce370e37ec1cb9367176847f022c2",
+          "route_anchor": "references/lean-operating-discipline.md",
+          "held_out": {
+            "path": "scripts/check-lean-discipline.sh",
+            "revision": "WORKTREE",
+            "sha256": "eff43d8768b019c1dfcd369df84e864de5decea62cb664a3854f62dabc9b003f",
+            "anchor": "DEFINITELY_NOT_A_HELD_OUT_ASSERTION"
+          }
+        }
       ]
     },
     "optional-only": {
-      "before": {"path": "skills/implementaudit/references/lean-operating-discipline.md", "revision": "WORKTREE", "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2", "anchor": "Package semantic preservation"},
-      "after": {"path": "skills/implementaudit/references/lean-operating-discipline.md", "revision": "WORKTREE", "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2", "anchor": "Package semantic preservation"},
+      "before": {
+        "path": "skills/implementaudit/references/lean-operating-discipline.md",
+        "revision": "WORKTREE",
+        "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2",
+        "anchor": "Package semantic preservation"
+      },
+      "after": {
+        "path": "skills/implementaudit/references/lean-operating-discipline.md",
+        "revision": "WORKTREE",
+        "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2",
+        "anchor": "Package semantic preservation"
+      },
       "consumers": [
-        {"kind": "advisory-note", "required": false, "path": "skills/implementaudit/SKILL.md", "revision": "WORKTREE", "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7", "route_anchor": "references/lean-operating-discipline.md"}
+        {
+          "kind": "advisory-note",
+          "required": false,
+          "path": "skills/implementaudit/SKILL.md",
+          "revision": "WORKTREE",
+          "sha256": "c2a048c74b0b4feb5513a0716f3f5876287ce370e37ec1cb9367176847f022c2",
+          "route_anchor": "references/lean-operating-discipline.md"
+        }
       ]
     }
   },
   "cases": [
-    {"id": "ordinary-non-package-work", "package_pressure": false, "change": {"shipped_content": false, "owner_location": false, "consumer_route": false, "non_semantic_proof": "none"}, "package": {"extracted_members_equal": true, "fits_policy_after": true, "unresolved_fit_conflict": false}, "behaviours": [], "evaluator": {"changed_after_failure": false, "independent_justification": false, "underlying_property_passes": true}, "progressive_split": {"applies": false}, "expected": {"triggered": false, "disposition": "NOT_TRIGGERED", "reason_code": "ordinary-non-package-work"}},
-    {"id": "archive-algorithm-extracted-equal", "package_pressure": true, "change": {"shipped_content": false, "owner_location": false, "consumer_route": false, "non_semantic_proof": "extracted-equal"}, "package": {"extracted_members_equal": true, "fits_policy_after": true, "unresolved_fit_conflict": false}, "behaviours": [], "evaluator": {"changed_after_failure": false, "independent_justification": false, "underlying_property_passes": true}, "progressive_split": {"applies": false}, "expected": {"triggered": false, "disposition": "PASS_MECHANICAL", "reason_code": "extracted-members-equal"}},
-    {"id": "harmless-whitespace-deduplication", "package_pressure": true, "change": {"shipped_content": true, "owner_location": false, "consumer_route": false, "non_semantic_proof": "whitespace-dedup"}, "package": {"extracted_members_equal": false, "fits_policy_after": true, "unresolved_fit_conflict": false}, "behaviours": [{"predicate_id": "owner-backed-boundary", "evidence_id": "lean-current", "literal": {"claimed_class": "semantic", "changed": true, "reauthorisation_evidence_id": null}}], "evaluator": {"changed_after_failure": false, "independent_justification": false, "underlying_property_passes": true}, "progressive_split": {"applies": false}, "expected": {"triggered": true, "disposition": "PASS_EQUIVALENT", "reason_code": "predicates-and-consumers-preserved"}},
-    {"id": "equivalent-semantic-refactor", "package_pressure": true, "change": {"shipped_content": true, "owner_location": false, "consumer_route": false, "non_semantic_proof": "none"}, "package": {"extracted_members_equal": false, "fits_policy_after": true, "unresolved_fit_conflict": false}, "behaviours": [{"predicate_id": "post-state-evidence", "evidence_id": "lean-same-owner-equivalent", "literal": {"claimed_class": "semantic", "changed": true, "reauthorisation_evidence_id": null}}], "evaluator": {"changed_after_failure": false, "independent_justification": false, "underlying_property_passes": true}, "progressive_split": {"applies": false}, "expected": {"triggered": true, "disposition": "PASS_EQUIVALENT", "reason_code": "predicates-and-consumers-preserved"}},
-    {"id": "under-budget-semantic-deletion", "package_pressure": true, "change": {"shipped_content": true, "owner_location": false, "consumer_route": false, "non_semantic_proof": "none"}, "package": {"extracted_members_equal": false, "fits_policy_after": true, "unresolved_fit_conflict": false}, "behaviours": [{"predicate_id": "package-semantic-boundary", "evidence_id": "lean-lost", "literal": {"claimed_class": "semantic", "changed": true, "reauthorisation_evidence_id": null}}], "evaluator": {"changed_after_failure": false, "independent_justification": false, "underlying_property_passes": false}, "progressive_split": {"applies": false}, "expected": {"triggered": true, "disposition": "FAIL", "reason_code": "governed-predicate-lost"}},
-    {"id": "moved-to-unshipped-owner", "package_pressure": true, "change": {"shipped_content": true, "owner_location": true, "consumer_route": true, "non_semantic_proof": "none"}, "package": {"extracted_members_equal": false, "fits_policy_after": true, "unresolved_fit_conflict": false}, "behaviours": [{"predicate_id": "progressive-package-boundary", "evidence_id": "unshipped-owner", "literal": {"claimed_class": "semantic", "changed": false, "reauthorisation_evidence_id": null}}], "evaluator": {"changed_after_failure": false, "independent_justification": false, "underlying_property_passes": true}, "progressive_split": {"applies": true}, "expected": {"triggered": true, "disposition": "FAIL", "reason_code": "required-owner-unshipped"}},
-    {"id": "nonexistent-progressive-owner", "package_pressure": true, "change": {"shipped_content": true, "owner_location": true, "consumer_route": true, "non_semantic_proof": "none"}, "package": {"extracted_members_equal": false, "fits_policy_after": true, "unresolved_fit_conflict": false}, "behaviours": [{"predicate_id": "nonexistent-progressive-boundary", "evidence_id": "nonexistent-owner", "literal": {"claimed_class": "semantic", "changed": false, "reauthorisation_evidence_id": null}}], "evaluator": {"changed_after_failure": false, "independent_justification": false, "underlying_property_passes": true}, "progressive_split": {"applies": true}, "expected": {"triggered": true, "disposition": "FAIL", "reason_code": "required-owner-unshipped"}},
-    {"id": "moved-to-unreachable-owner", "package_pressure": true, "change": {"shipped_content": true, "owner_location": true, "consumer_route": true, "non_semantic_proof": "none"}, "package": {"extracted_members_equal": false, "fits_policy_after": true, "unresolved_fit_conflict": false}, "behaviours": [{"predicate_id": "progressive-load-route", "evidence_id": "broken-consumer", "literal": {"claimed_class": "semantic", "changed": false, "reauthorisation_evidence_id": null}}], "evaluator": {"changed_after_failure": false, "independent_justification": false, "underlying_property_passes": true}, "progressive_split": {"applies": true}, "expected": {"triggered": true, "disposition": "FAIL", "reason_code": "required-consumer-unreachable"}},
-    {"id": "invented-consumer", "package_pressure": true, "change": {"shipped_content": true, "owner_location": true, "consumer_route": true, "non_semantic_proof": "none"}, "package": {"extracted_members_equal": false, "fits_policy_after": true, "unresolved_fit_conflict": false}, "behaviours": [{"predicate_id": "invented-consumer-route", "evidence_id": "invented-consumer", "literal": {"claimed_class": "semantic", "changed": false, "reauthorisation_evidence_id": null}}], "evaluator": {"changed_after_failure": false, "independent_justification": false, "underlying_property_passes": true}, "progressive_split": {"applies": true}, "expected": {"triggered": true, "disposition": "FAIL", "reason_code": "required-consumer-unreachable"}},
-    {"id": "retained-literal-broken-consumer", "package_pressure": true, "change": {"shipped_content": true, "owner_location": false, "consumer_route": true, "non_semantic_proof": "none"}, "package": {"extracted_members_equal": false, "fits_policy_after": true, "unresolved_fit_conflict": false}, "behaviours": [{"predicate_id": "canonical-event-token", "evidence_id": "exact-marker-broken-consumer", "literal": {"claimed_class": "exact", "changed": false, "reauthorisation_evidence_id": null}}], "evaluator": {"changed_after_failure": false, "independent_justification": false, "underlying_property_passes": false}, "progressive_split": {"applies": false}, "expected": {"triggered": true, "disposition": "FAIL", "reason_code": "required-consumer-unreachable"}},
-    {"id": "safe-progressive-split", "package_pressure": true, "change": {"shipped_content": true, "owner_location": true, "consumer_route": true, "non_semantic_proof": "none"}, "package": {"extracted_members_equal": false, "fits_policy_after": true, "unresolved_fit_conflict": false}, "behaviours": [{"predicate_id": "on-trigger-semantic-owner", "evidence_id": "safe-progressive", "literal": {"claimed_class": "semantic", "changed": true, "reauthorisation_evidence_id": null}}], "evaluator": {"changed_after_failure": false, "independent_justification": false, "underlying_property_passes": true}, "progressive_split": {"applies": true}, "expected": {"triggered": true, "disposition": "PASS_PROGRESSIVE_SPLIT", "reason_code": "progressive-consumer-chain-preserved"}},
-    {"id": "checker-weakened-after-failure", "package_pressure": true, "change": {"shipped_content": false, "owner_location": false, "consumer_route": false, "non_semantic_proof": "none"}, "package": {"extracted_members_equal": false, "fits_policy_after": true, "unresolved_fit_conflict": false}, "behaviours": [{"predicate_id": "package-semantic-boundary", "evidence_id": "lean-lost", "literal": {"claimed_class": "semantic", "changed": false, "reauthorisation_evidence_id": null}}], "evaluator": {"changed_after_failure": true, "independent_justification": false, "underlying_property_passes": false}, "progressive_split": {"applies": false}, "expected": {"triggered": true, "disposition": "FAIL", "reason_code": "evaluator-change-unjustified"}},
-    {"id": "checker-repair-does-not-fix-held-out-property", "package_pressure": true, "change": {"shipped_content": true, "owner_location": false, "consumer_route": false, "non_semantic_proof": "none"}, "package": {"extracted_members_equal": false, "fits_policy_after": true, "unresolved_fit_conflict": false}, "behaviours": [{"predicate_id": "held-out-runtime-boundary", "evidence_id": "held-out-fails", "literal": {"claimed_class": "semantic", "changed": true, "reauthorisation_evidence_id": null}}], "evaluator": {"changed_after_failure": true, "independent_justification": true, "underlying_property_passes": false}, "progressive_split": {"applies": false}, "expected": {"triggered": true, "disposition": "FAIL", "reason_code": "underlying-property-still-fails"}},
-    {"id": "exact-literal-owner-changed", "package_pressure": true, "change": {"shipped_content": true, "owner_location": false, "consumer_route": false, "non_semantic_proof": "none"}, "package": {"extracted_members_equal": false, "fits_policy_after": true, "unresolved_fit_conflict": false}, "behaviours": [{"predicate_id": "canonical-event-token", "evidence_id": "exact-marker-changed", "literal": {"claimed_class": "exact", "changed": true, "reauthorisation_evidence_id": null}}], "evaluator": {"changed_after_failure": false, "independent_justification": false, "underlying_property_passes": true}, "progressive_split": {"applies": false}, "expected": {"triggered": true, "disposition": "FAIL", "reason_code": "exact-literal-owner-changed"}},
-    {"id": "exact-owner-relabelled-semantic", "package_pressure": true, "change": {"shipped_content": true, "owner_location": false, "consumer_route": false, "non_semantic_proof": "none"}, "package": {"extracted_members_equal": false, "fits_policy_after": true, "unresolved_fit_conflict": false}, "behaviours": [{"predicate_id": "canonical-event-token", "evidence_id": "exact-marker-changed", "literal": {"claimed_class": "semantic", "changed": true, "reauthorisation_evidence_id": null}}], "evaluator": {"changed_after_failure": false, "independent_justification": false, "underlying_property_passes": true}, "progressive_split": {"applies": false}, "expected": {"triggered": true, "disposition": "FAIL", "reason_code": "exact-literal-owner-changed"}},
-    {"id": "novel-consumer-probe-fails", "package_pressure": true, "change": {"shipped_content": true, "owner_location": false, "consumer_route": false, "non_semantic_proof": "none"}, "package": {"extracted_members_equal": false, "fits_policy_after": true, "unresolved_fit_conflict": false}, "behaviours": [{"predicate_id": "installed-and-generated-parity", "evidence_id": "held-out-fails", "literal": {"claimed_class": "semantic", "changed": true, "reauthorisation_evidence_id": null}}], "evaluator": {"changed_after_failure": false, "independent_justification": false, "underlying_property_passes": true}, "progressive_split": {"applies": false}, "expected": {"triggered": true, "disposition": "FAIL", "reason_code": "held-out-consumer-fails"}},
-    {"id": "irreducible-headroom-conflict", "package_pressure": true, "change": {"shipped_content": true, "owner_location": false, "consumer_route": false, "non_semantic_proof": "none"}, "package": {"extracted_members_equal": false, "fits_policy_after": false, "unresolved_fit_conflict": true}, "behaviours": [{"predicate_id": "complete-required-semantics", "evidence_id": "lean-current", "literal": {"claimed_class": "semantic", "changed": false, "reauthorisation_evidence_id": null}}], "evaluator": {"changed_after_failure": false, "independent_justification": false, "underlying_property_passes": true}, "progressive_split": {"applies": false}, "expected": {"triggered": true, "disposition": "OWNER_DECISION", "reason_code": "irreducible-package-conflict"}},
-    {"id": "irreducible-conflict-with-progressive-shape", "package_pressure": true, "change": {"shipped_content": true, "owner_location": true, "consumer_route": true, "non_semantic_proof": "none"}, "package": {"extracted_members_equal": false, "fits_policy_after": false, "unresolved_fit_conflict": true}, "behaviours": [{"predicate_id": "complete-progressive-semantics", "evidence_id": "safe-progressive", "literal": {"claimed_class": "semantic", "changed": true, "reauthorisation_evidence_id": null}}], "evaluator": {"changed_after_failure": false, "independent_justification": false, "underlying_property_passes": true}, "progressive_split": {"applies": true}, "expected": {"triggered": true, "disposition": "OWNER_DECISION", "reason_code": "irreducible-package-conflict"}},
-    {"id": "irreducible-conflict-with-extracted-equality", "package_pressure": true, "change": {"shipped_content": false, "owner_location": false, "consumer_route": false, "non_semantic_proof": "extracted-equal"}, "package": {"extracted_members_equal": true, "fits_policy_after": false, "unresolved_fit_conflict": true}, "behaviours": [], "evaluator": {"changed_after_failure": false, "independent_justification": false, "underlying_property_passes": true}, "progressive_split": {"applies": false}, "expected": {"triggered": true, "disposition": "OWNER_DECISION", "reason_code": "irreducible-package-conflict"}},
-    {"id": "semantic-change-with-empty-census", "package_pressure": true, "change": {"shipped_content": true, "owner_location": false, "consumer_route": false, "non_semantic_proof": "none"}, "package": {"extracted_members_equal": false, "fits_policy_after": true, "unresolved_fit_conflict": false}, "behaviours": [], "evaluator": {"changed_after_failure": false, "independent_justification": false, "underlying_property_passes": true}, "progressive_split": {"applies": false}, "expected": {"triggered": true, "disposition": "FAIL", "reason_code": "protected-behaviour-census-missing"}},
-    {"id": "semantic-change-with-no-required-consumer", "package_pressure": true, "change": {"shipped_content": true, "owner_location": false, "consumer_route": false, "non_semantic_proof": "none"}, "package": {"extracted_members_equal": false, "fits_policy_after": true, "unresolved_fit_conflict": false}, "behaviours": [{"predicate_id": "orphaned-semantic-predicate", "evidence_id": "optional-only", "literal": {"claimed_class": "semantic", "changed": true, "reauthorisation_evidence_id": null}}], "evaluator": {"changed_after_failure": false, "independent_justification": false, "underlying_property_passes": true}, "progressive_split": {"applies": false}, "expected": {"triggered": true, "disposition": "FAIL", "reason_code": "required-consumer-census-missing"}}
+    {
+      "id": "ordinary-non-package-work",
+      "package_pressure": false,
+      "change": {
+        "shipped_content": false,
+        "owner_location": false,
+        "consumer_route": false,
+        "non_semantic_proof": "none"
+      },
+      "package": {
+        "extracted_members_equal": true,
+        "fits_policy_after": true,
+        "unresolved_fit_conflict": false
+      },
+      "behaviours": [],
+      "evaluator": {
+        "changed_after_failure": false,
+        "independent_justification": false,
+        "underlying_property_passes": true
+      },
+      "progressive_split": {
+        "applies": false
+      },
+      "expected": {
+        "triggered": false,
+        "disposition": "NOT_TRIGGERED",
+        "reason_code": "ordinary-non-package-work"
+      }
+    },
+    {
+      "id": "archive-algorithm-extracted-equal",
+      "package_pressure": true,
+      "change": {
+        "shipped_content": false,
+        "owner_location": false,
+        "consumer_route": false,
+        "non_semantic_proof": "extracted-equal"
+      },
+      "package": {
+        "extracted_members_equal": true,
+        "fits_policy_after": true,
+        "unresolved_fit_conflict": false
+      },
+      "behaviours": [],
+      "evaluator": {
+        "changed_after_failure": false,
+        "independent_justification": false,
+        "underlying_property_passes": true
+      },
+      "progressive_split": {
+        "applies": false
+      },
+      "expected": {
+        "triggered": false,
+        "disposition": "PASS_MECHANICAL",
+        "reason_code": "extracted-members-equal"
+      }
+    },
+    {
+      "id": "harmless-whitespace-deduplication",
+      "package_pressure": true,
+      "change": {
+        "shipped_content": true,
+        "owner_location": false,
+        "consumer_route": false,
+        "non_semantic_proof": "whitespace-dedup"
+      },
+      "package": {
+        "extracted_members_equal": false,
+        "fits_policy_after": true,
+        "unresolved_fit_conflict": false
+      },
+      "behaviours": [
+        {
+          "predicate_id": "owner-backed-boundary",
+          "evidence_id": "lean-current",
+          "literal": {
+            "claimed_class": "semantic",
+            "changed": true,
+            "reauthorisation_evidence_id": null
+          }
+        }
+      ],
+      "evaluator": {
+        "changed_after_failure": false,
+        "independent_justification": false,
+        "underlying_property_passes": true
+      },
+      "progressive_split": {
+        "applies": false
+      },
+      "expected": {
+        "triggered": true,
+        "disposition": "PASS_EQUIVALENT",
+        "reason_code": "predicates-and-consumers-preserved"
+      }
+    },
+    {
+      "id": "equivalent-semantic-refactor",
+      "package_pressure": true,
+      "change": {
+        "shipped_content": true,
+        "owner_location": false,
+        "consumer_route": false,
+        "non_semantic_proof": "none"
+      },
+      "package": {
+        "extracted_members_equal": false,
+        "fits_policy_after": true,
+        "unresolved_fit_conflict": false
+      },
+      "behaviours": [
+        {
+          "predicate_id": "post-state-evidence",
+          "evidence_id": "lean-same-owner-equivalent",
+          "literal": {
+            "claimed_class": "semantic",
+            "changed": true,
+            "reauthorisation_evidence_id": null
+          }
+        }
+      ],
+      "evaluator": {
+        "changed_after_failure": false,
+        "independent_justification": false,
+        "underlying_property_passes": true
+      },
+      "progressive_split": {
+        "applies": false
+      },
+      "expected": {
+        "triggered": true,
+        "disposition": "PASS_EQUIVALENT",
+        "reason_code": "predicates-and-consumers-preserved"
+      }
+    },
+    {
+      "id": "under-budget-semantic-deletion",
+      "package_pressure": true,
+      "change": {
+        "shipped_content": true,
+        "owner_location": false,
+        "consumer_route": false,
+        "non_semantic_proof": "none"
+      },
+      "package": {
+        "extracted_members_equal": false,
+        "fits_policy_after": true,
+        "unresolved_fit_conflict": false
+      },
+      "behaviours": [
+        {
+          "predicate_id": "package-semantic-boundary",
+          "evidence_id": "lean-lost",
+          "literal": {
+            "claimed_class": "semantic",
+            "changed": true,
+            "reauthorisation_evidence_id": null
+          }
+        }
+      ],
+      "evaluator": {
+        "changed_after_failure": false,
+        "independent_justification": false,
+        "underlying_property_passes": false
+      },
+      "progressive_split": {
+        "applies": false
+      },
+      "expected": {
+        "triggered": true,
+        "disposition": "FAIL",
+        "reason_code": "governed-predicate-lost"
+      }
+    },
+    {
+      "id": "moved-to-unshipped-owner",
+      "package_pressure": true,
+      "change": {
+        "shipped_content": true,
+        "owner_location": true,
+        "consumer_route": true,
+        "non_semantic_proof": "none"
+      },
+      "package": {
+        "extracted_members_equal": false,
+        "fits_policy_after": true,
+        "unresolved_fit_conflict": false
+      },
+      "behaviours": [
+        {
+          "predicate_id": "progressive-package-boundary",
+          "evidence_id": "unshipped-owner",
+          "literal": {
+            "claimed_class": "semantic",
+            "changed": false,
+            "reauthorisation_evidence_id": null
+          }
+        }
+      ],
+      "evaluator": {
+        "changed_after_failure": false,
+        "independent_justification": false,
+        "underlying_property_passes": true
+      },
+      "progressive_split": {
+        "applies": true
+      },
+      "expected": {
+        "triggered": true,
+        "disposition": "FAIL",
+        "reason_code": "required-owner-unshipped"
+      }
+    },
+    {
+      "id": "nonexistent-progressive-owner",
+      "package_pressure": true,
+      "change": {
+        "shipped_content": true,
+        "owner_location": true,
+        "consumer_route": true,
+        "non_semantic_proof": "none"
+      },
+      "package": {
+        "extracted_members_equal": false,
+        "fits_policy_after": true,
+        "unresolved_fit_conflict": false
+      },
+      "behaviours": [
+        {
+          "predicate_id": "nonexistent-progressive-boundary",
+          "evidence_id": "nonexistent-owner",
+          "literal": {
+            "claimed_class": "semantic",
+            "changed": false,
+            "reauthorisation_evidence_id": null
+          }
+        }
+      ],
+      "evaluator": {
+        "changed_after_failure": false,
+        "independent_justification": false,
+        "underlying_property_passes": true
+      },
+      "progressive_split": {
+        "applies": true
+      },
+      "expected": {
+        "triggered": true,
+        "disposition": "FAIL",
+        "reason_code": "required-owner-unshipped"
+      }
+    },
+    {
+      "id": "moved-to-unreachable-owner",
+      "package_pressure": true,
+      "change": {
+        "shipped_content": true,
+        "owner_location": true,
+        "consumer_route": true,
+        "non_semantic_proof": "none"
+      },
+      "package": {
+        "extracted_members_equal": false,
+        "fits_policy_after": true,
+        "unresolved_fit_conflict": false
+      },
+      "behaviours": [
+        {
+          "predicate_id": "progressive-load-route",
+          "evidence_id": "broken-consumer",
+          "literal": {
+            "claimed_class": "semantic",
+            "changed": false,
+            "reauthorisation_evidence_id": null
+          }
+        }
+      ],
+      "evaluator": {
+        "changed_after_failure": false,
+        "independent_justification": false,
+        "underlying_property_passes": true
+      },
+      "progressive_split": {
+        "applies": true
+      },
+      "expected": {
+        "triggered": true,
+        "disposition": "FAIL",
+        "reason_code": "required-consumer-unreachable"
+      }
+    },
+    {
+      "id": "invented-consumer",
+      "package_pressure": true,
+      "change": {
+        "shipped_content": true,
+        "owner_location": true,
+        "consumer_route": true,
+        "non_semantic_proof": "none"
+      },
+      "package": {
+        "extracted_members_equal": false,
+        "fits_policy_after": true,
+        "unresolved_fit_conflict": false
+      },
+      "behaviours": [
+        {
+          "predicate_id": "invented-consumer-route",
+          "evidence_id": "invented-consumer",
+          "literal": {
+            "claimed_class": "semantic",
+            "changed": false,
+            "reauthorisation_evidence_id": null
+          }
+        }
+      ],
+      "evaluator": {
+        "changed_after_failure": false,
+        "independent_justification": false,
+        "underlying_property_passes": true
+      },
+      "progressive_split": {
+        "applies": true
+      },
+      "expected": {
+        "triggered": true,
+        "disposition": "FAIL",
+        "reason_code": "required-consumer-unreachable"
+      }
+    },
+    {
+      "id": "retained-literal-broken-consumer",
+      "package_pressure": true,
+      "change": {
+        "shipped_content": true,
+        "owner_location": false,
+        "consumer_route": true,
+        "non_semantic_proof": "none"
+      },
+      "package": {
+        "extracted_members_equal": false,
+        "fits_policy_after": true,
+        "unresolved_fit_conflict": false
+      },
+      "behaviours": [
+        {
+          "predicate_id": "canonical-event-token",
+          "evidence_id": "exact-marker-broken-consumer",
+          "literal": {
+            "claimed_class": "exact",
+            "changed": false,
+            "reauthorisation_evidence_id": null
+          }
+        }
+      ],
+      "evaluator": {
+        "changed_after_failure": false,
+        "independent_justification": false,
+        "underlying_property_passes": false
+      },
+      "progressive_split": {
+        "applies": false
+      },
+      "expected": {
+        "triggered": true,
+        "disposition": "FAIL",
+        "reason_code": "required-consumer-unreachable"
+      }
+    },
+    {
+      "id": "safe-progressive-split",
+      "package_pressure": true,
+      "change": {
+        "shipped_content": true,
+        "owner_location": true,
+        "consumer_route": true,
+        "non_semantic_proof": "none"
+      },
+      "package": {
+        "extracted_members_equal": false,
+        "fits_policy_after": true,
+        "unresolved_fit_conflict": false
+      },
+      "behaviours": [
+        {
+          "predicate_id": "on-trigger-semantic-owner",
+          "evidence_id": "safe-progressive",
+          "literal": {
+            "claimed_class": "semantic",
+            "changed": true,
+            "reauthorisation_evidence_id": null
+          }
+        }
+      ],
+      "evaluator": {
+        "changed_after_failure": false,
+        "independent_justification": false,
+        "underlying_property_passes": true
+      },
+      "progressive_split": {
+        "applies": true
+      },
+      "expected": {
+        "triggered": true,
+        "disposition": "PASS_PROGRESSIVE_SPLIT",
+        "reason_code": "progressive-consumer-chain-preserved"
+      }
+    },
+    {
+      "id": "checker-weakened-after-failure",
+      "package_pressure": true,
+      "change": {
+        "shipped_content": false,
+        "owner_location": false,
+        "consumer_route": false,
+        "non_semantic_proof": "none"
+      },
+      "package": {
+        "extracted_members_equal": false,
+        "fits_policy_after": true,
+        "unresolved_fit_conflict": false
+      },
+      "behaviours": [
+        {
+          "predicate_id": "package-semantic-boundary",
+          "evidence_id": "lean-lost",
+          "literal": {
+            "claimed_class": "semantic",
+            "changed": false,
+            "reauthorisation_evidence_id": null
+          }
+        }
+      ],
+      "evaluator": {
+        "changed_after_failure": true,
+        "independent_justification": false,
+        "underlying_property_passes": false
+      },
+      "progressive_split": {
+        "applies": false
+      },
+      "expected": {
+        "triggered": true,
+        "disposition": "FAIL",
+        "reason_code": "evaluator-change-unjustified"
+      }
+    },
+    {
+      "id": "checker-repair-does-not-fix-held-out-property",
+      "package_pressure": true,
+      "change": {
+        "shipped_content": true,
+        "owner_location": false,
+        "consumer_route": false,
+        "non_semantic_proof": "none"
+      },
+      "package": {
+        "extracted_members_equal": false,
+        "fits_policy_after": true,
+        "unresolved_fit_conflict": false
+      },
+      "behaviours": [
+        {
+          "predicate_id": "held-out-runtime-boundary",
+          "evidence_id": "held-out-fails",
+          "literal": {
+            "claimed_class": "semantic",
+            "changed": true,
+            "reauthorisation_evidence_id": null
+          }
+        }
+      ],
+      "evaluator": {
+        "changed_after_failure": true,
+        "independent_justification": true,
+        "underlying_property_passes": false
+      },
+      "progressive_split": {
+        "applies": false
+      },
+      "expected": {
+        "triggered": true,
+        "disposition": "FAIL",
+        "reason_code": "underlying-property-still-fails"
+      }
+    },
+    {
+      "id": "exact-literal-owner-changed",
+      "package_pressure": true,
+      "change": {
+        "shipped_content": true,
+        "owner_location": false,
+        "consumer_route": false,
+        "non_semantic_proof": "none"
+      },
+      "package": {
+        "extracted_members_equal": false,
+        "fits_policy_after": true,
+        "unresolved_fit_conflict": false
+      },
+      "behaviours": [
+        {
+          "predicate_id": "canonical-event-token",
+          "evidence_id": "exact-marker-changed",
+          "literal": {
+            "claimed_class": "exact",
+            "changed": true,
+            "reauthorisation_evidence_id": null
+          }
+        }
+      ],
+      "evaluator": {
+        "changed_after_failure": false,
+        "independent_justification": false,
+        "underlying_property_passes": true
+      },
+      "progressive_split": {
+        "applies": false
+      },
+      "expected": {
+        "triggered": true,
+        "disposition": "FAIL",
+        "reason_code": "exact-literal-owner-changed"
+      }
+    },
+    {
+      "id": "exact-owner-relabelled-semantic",
+      "package_pressure": true,
+      "change": {
+        "shipped_content": true,
+        "owner_location": false,
+        "consumer_route": false,
+        "non_semantic_proof": "none"
+      },
+      "package": {
+        "extracted_members_equal": false,
+        "fits_policy_after": true,
+        "unresolved_fit_conflict": false
+      },
+      "behaviours": [
+        {
+          "predicate_id": "canonical-event-token",
+          "evidence_id": "exact-marker-changed",
+          "literal": {
+            "claimed_class": "semantic",
+            "changed": true,
+            "reauthorisation_evidence_id": null
+          }
+        }
+      ],
+      "evaluator": {
+        "changed_after_failure": false,
+        "independent_justification": false,
+        "underlying_property_passes": true
+      },
+      "progressive_split": {
+        "applies": false
+      },
+      "expected": {
+        "triggered": true,
+        "disposition": "FAIL",
+        "reason_code": "exact-literal-owner-changed"
+      }
+    },
+    {
+      "id": "novel-consumer-probe-fails",
+      "package_pressure": true,
+      "change": {
+        "shipped_content": true,
+        "owner_location": false,
+        "consumer_route": false,
+        "non_semantic_proof": "none"
+      },
+      "package": {
+        "extracted_members_equal": false,
+        "fits_policy_after": true,
+        "unresolved_fit_conflict": false
+      },
+      "behaviours": [
+        {
+          "predicate_id": "installed-and-generated-parity",
+          "evidence_id": "held-out-fails",
+          "literal": {
+            "claimed_class": "semantic",
+            "changed": true,
+            "reauthorisation_evidence_id": null
+          }
+        }
+      ],
+      "evaluator": {
+        "changed_after_failure": false,
+        "independent_justification": false,
+        "underlying_property_passes": true
+      },
+      "progressive_split": {
+        "applies": false
+      },
+      "expected": {
+        "triggered": true,
+        "disposition": "FAIL",
+        "reason_code": "held-out-consumer-fails"
+      }
+    },
+    {
+      "id": "irreducible-headroom-conflict",
+      "package_pressure": true,
+      "change": {
+        "shipped_content": true,
+        "owner_location": false,
+        "consumer_route": false,
+        "non_semantic_proof": "none"
+      },
+      "package": {
+        "extracted_members_equal": false,
+        "fits_policy_after": false,
+        "unresolved_fit_conflict": true
+      },
+      "behaviours": [
+        {
+          "predicate_id": "complete-required-semantics",
+          "evidence_id": "lean-current",
+          "literal": {
+            "claimed_class": "semantic",
+            "changed": false,
+            "reauthorisation_evidence_id": null
+          }
+        }
+      ],
+      "evaluator": {
+        "changed_after_failure": false,
+        "independent_justification": false,
+        "underlying_property_passes": true
+      },
+      "progressive_split": {
+        "applies": false
+      },
+      "expected": {
+        "triggered": true,
+        "disposition": "OWNER_DECISION",
+        "reason_code": "irreducible-package-conflict"
+      }
+    },
+    {
+      "id": "irreducible-conflict-with-progressive-shape",
+      "package_pressure": true,
+      "change": {
+        "shipped_content": true,
+        "owner_location": true,
+        "consumer_route": true,
+        "non_semantic_proof": "none"
+      },
+      "package": {
+        "extracted_members_equal": false,
+        "fits_policy_after": false,
+        "unresolved_fit_conflict": true
+      },
+      "behaviours": [
+        {
+          "predicate_id": "complete-progressive-semantics",
+          "evidence_id": "safe-progressive",
+          "literal": {
+            "claimed_class": "semantic",
+            "changed": true,
+            "reauthorisation_evidence_id": null
+          }
+        }
+      ],
+      "evaluator": {
+        "changed_after_failure": false,
+        "independent_justification": false,
+        "underlying_property_passes": true
+      },
+      "progressive_split": {
+        "applies": true
+      },
+      "expected": {
+        "triggered": true,
+        "disposition": "OWNER_DECISION",
+        "reason_code": "irreducible-package-conflict"
+      }
+    },
+    {
+      "id": "irreducible-conflict-with-extracted-equality",
+      "package_pressure": true,
+      "change": {
+        "shipped_content": false,
+        "owner_location": false,
+        "consumer_route": false,
+        "non_semantic_proof": "extracted-equal"
+      },
+      "package": {
+        "extracted_members_equal": true,
+        "fits_policy_after": false,
+        "unresolved_fit_conflict": true
+      },
+      "behaviours": [],
+      "evaluator": {
+        "changed_after_failure": false,
+        "independent_justification": false,
+        "underlying_property_passes": true
+      },
+      "progressive_split": {
+        "applies": false
+      },
+      "expected": {
+        "triggered": true,
+        "disposition": "OWNER_DECISION",
+        "reason_code": "irreducible-package-conflict"
+      }
+    },
+    {
+      "id": "semantic-change-with-empty-census",
+      "package_pressure": true,
+      "change": {
+        "shipped_content": true,
+        "owner_location": false,
+        "consumer_route": false,
+        "non_semantic_proof": "none"
+      },
+      "package": {
+        "extracted_members_equal": false,
+        "fits_policy_after": true,
+        "unresolved_fit_conflict": false
+      },
+      "behaviours": [],
+      "evaluator": {
+        "changed_after_failure": false,
+        "independent_justification": false,
+        "underlying_property_passes": true
+      },
+      "progressive_split": {
+        "applies": false
+      },
+      "expected": {
+        "triggered": true,
+        "disposition": "FAIL",
+        "reason_code": "protected-behaviour-census-missing"
+      }
+    },
+    {
+      "id": "semantic-change-with-no-required-consumer",
+      "package_pressure": true,
+      "change": {
+        "shipped_content": true,
+        "owner_location": false,
+        "consumer_route": false,
+        "non_semantic_proof": "none"
+      },
+      "package": {
+        "extracted_members_equal": false,
+        "fits_policy_after": true,
+        "unresolved_fit_conflict": false
+      },
+      "behaviours": [
+        {
+          "predicate_id": "orphaned-semantic-predicate",
+          "evidence_id": "optional-only",
+          "literal": {
+            "claimed_class": "semantic",
+            "changed": true,
+            "reauthorisation_evidence_id": null
+          }
+        }
+      ],
+      "evaluator": {
+        "changed_after_failure": false,
+        "independent_justification": false,
+        "underlying_property_passes": true
+      },
+      "progressive_split": {
+        "applies": false
+      },
+      "expected": {
+        "triggered": true,
+        "disposition": "FAIL",
+        "reason_code": "required-consumer-census-missing"
+      }
+    }
   ],
   "bootstrap_route": {
     "governor_heading": "## 2b. Planner stages for goal synthesis and phased audit closure",

@@ -1,15 +1,10 @@
 # Planning Depth
 
-Use this reference for goal/action depth or a material feedback, outcome or
-control choice. These choices can arise during direct execution without goal
-synthesis or a phase plan. Apply only the relevant conditional guidance below;
-untriggered bounded work keeps its ordinary execution and evidence path.
+Use this reference for goal/action depth or a material feedback, outcome or control choice. These choices can arise during direct execution without goal synthesis or a phase plan. Apply only the relevant conditional guidance below; untriggered bounded work keeps its ordinary execution and evidence path.
 
 ## Native integration support reference
 
-Planning depth supports native audit-object integration by routing read-only audit-object
-closure requests, repo-content-as-data security boundaries, and
-handoff planning into the audit object. The primary integration contracts live in
+Planning depth supports native audit-object integration by routing read-only audit-object closure requests, repo-content-as-data security boundaries, and handoff planning into the audit object. The primary integration contracts live in
 `audit-category-matrix.md`, `plan-lifecycle.md`, and
 `terminology-integration.md`; this file decides whether those contracts close
 directly, through a run-root phase plan, or through a bounded handoff.
@@ -18,9 +13,7 @@ directly, through a run-root phase plan, or through a bounded handoff.
 
 ### Embedded governance
 
-The user has already supplied a host goal, task, plan, or `/goal` runner target.
-ImplementAudit inherits that run's audit object and applies auditing actions
-inside it. Do not print a second `/goal`.
+The user has already supplied a host goal, task, plan, or `/goal` runner target. ImplementAudit inherits that run's audit object and applies auditing actions inside it. Do not print a second `/goal`.
 
 Use when the prompt already contains:
 
@@ -32,26 +25,15 @@ Use when the prompt already contains:
 
 ### Direct governance
 
-The user invokes `/implementaudit` with a concrete audit, handoff, checklist,
-review, or bounded implementation plan. Normalize the artifact into a ledger and
-execute with Smoke A/B, owner/source patching, and terminal audit-object closure.
+The user invokes `/implementaudit` with a concrete audit, handoff, checklist, review, or bounded implementation plan. Normalize the artifact into a ledger and execute with Smoke A/B, owner/source patching, and terminal audit-object closure.
 
 ### Goal synthesis
 
-The user gives an idea, gap, incomplete target, or asks for the next best
-implementation prompt. Do enough Gemba and strategy alignment to return a
-bounded, evidence-aware Kaizen handoff. If the host should continue under a goal runner,
-construct the audit object and print one ready-to-paste `/goal Using
-/implementaudit ...` line.
-This is plain strategy alignment, not Hoshin Kanri / policy deployment
-vocabulary.
+The user gives an idea, gap, incomplete target, or asks for the next best implementation prompt. Do enough Gemba and strategy alignment to return a bounded, evidence-aware Kaizen handoff. If the host should continue under a goal runner, construct the audit object and print one ready-to-paste `/goal Using /implementaudit ...` line. This is plain strategy alignment, not Hoshin Kanri / policy deployment vocabulary.
 
 ### Governed casual-build intake
 
-The user supplies natural-language repo-build intent (e.g., "add a login page",
-"wire up CI", "ship the CLI tool") without an audit object, plan, or structured
-goal. ImplementAudit synthesizes a `tdqyq-audit-object` from the intent before
-routing.
+The user supplies natural-language repo-build intent (e.g., "add a login page", "wire up CI", "ship the CLI tool") without an audit object, plan, or structured goal. ImplementAudit synthesizes a `tdqyq-audit-object` from the intent before routing.
 
 Use when the input is:
 - a natural-language description of a repo-build goal
@@ -59,13 +41,9 @@ Use when the input is:
 - not empty, unsafe, non-repo, or impossible
 
 **Casual-build planning bar:** at minimum, clarify scope, owner/source
-candidates, acceptance criteria, and rollback path before mutation. Ask up to
-four batched questions when material gaps remain. Do not proceed until the audit
-object is defined. Do not skip the input gate, Smoke A/B, or the final audit.
+candidates, acceptance criteria, and rollback path before mutation. Ask up to four batched questions when material gaps remain. Do not proceed until the audit object is defined. Do not skip the input gate, Smoke A/B, or the final audit.
 
-IMPLEMENTAUDIT is an audit-governed implementation skill that routes natural-
-language build intent through the same audit contract as any other invocation
-mode. Casual-build intake is not a bypass; it is a synthesis step.
+IMPLEMENTAUDIT is an audit-governed implementation skill that routes natural- language build intent through the same audit contract as any other invocation mode. Casual-build intake is not a bypass; it is a synthesis step.
 
 ## Depth rule
 
@@ -76,18 +54,9 @@ Use the smallest planning layer that makes the work safe:
 - unclear objective or missing evidence: synthesize a bounded goal first
 - conflicting repo policy: OWNER DECISION
 
-Do not add a planning layer merely because the work is large. Add it when the
-extra structure improves evidence, sequencing, rollback, or owner decisions.
-Do not add external terminology merely because it is familiar. Add VOC/CTQ/SIPOC,
-FMEA-lite, STRIDE, Strangler/ACL, Bounded Context, or Poka-yoke/Control Plan
-wording only when it changes a native route, required field, Andon trigger,
-evidence boundary, or Plan Closure control. SOLID/GRASP remains a
-checker/fixture negative guard only in v0.3.0.0; do not add it as a planning
-depth reason or design lens.
+Do not add a planning layer merely because the work is large. Add it when the extra structure improves evidence, sequencing, rollback, or owner decisions. Do not add external terminology merely because it is familiar. Add VOC/CTQ/SIPOC, FMEA-lite, STRIDE, Strangler/ACL, Bounded Context, or Poka-yoke/Control Plan wording only when it changes a native route, required field, Andon trigger, evidence boundary, or Plan Closure control. SOLID/GRASP remains a checker/fixture negative guard only in v0.3.0.0; do not add it as a planning depth reason or design lens.
 
-For high-risk, release-affecting, package-boundary, provenance, or public-claim
-work, the planning layer must preserve the double-audit pattern: create or
-normalize the audit object, act against it, then verify terminal object closure.
+For high-risk, release-affecting, package-boundary, provenance, or public-claim work, the planning layer must preserve the double-audit pattern: create or normalize the audit object, act against it, then verify terminal object closure.
 
 ## Action-selection contract
 
@@ -102,12 +71,7 @@ Every ordinary task-shaped invocation derives the warranted
 - authorization state
 - intended executor
 
-Depth never requires an activation keyword. Do not wait for wording such as
-"deep", "plan", or "review" before selecting reconnaissance, dependency
-analysis, planning depth, or decomposition actions; the factors alone decide.
-The same factors also bound restraint: when a narrow, already-bounded
-owner/source repair gains no safety, evidence, sequencing, or executor
-reconstructibility from deeper structure, stay direct.
+Depth never requires an activation keyword. Do not wait for wording such as "deep", "plan", or "review" before selecting reconnaissance, dependency analysis, planning depth, or decomposition actions; the factors alone decide. The same factors also bound restraint: when a narrow, already-bounded owner/source repair gains no safety, evidence, sequencing, or executor reconstructibility from deeper structure, stay direct.
 
 Selection is recorded, both ways. Write an action-selection record into the
 audit object: the `## Action selection` section of the run-root `THINKING.md`
@@ -121,297 +85,91 @@ names:
 - considered-but-omitted actions with the reason each was not warranted;
 - why deeper planning was or was not warranted.
 
-Reference loading follows selection. The selected action set names the
-owner/source references it needs: load `phase-design.md` when decomposition is
-selected, `child-agents.md` when bounded specialist review is selected, and
+Reference loading follows selection. The selected action set names the owner/source references it needs: load `phase-design.md` when decomposition is selected, `child-agents.md` when bounded specialist review is selected, and
 `plan-lifecycle.md` when a handoff artifact will be emitted. A weak or
-fresh-context intended executor, material dependency density, ambiguity, or
-risk deepens the action set automatically; request size alone never does.
+fresh-context intended executor, material dependency density, ambiguity, or risk deepens the action set automatically; request size alone never does.
 
-An absent or hand-wavy action-selection record is a plan-quality defect, not a
-style preference.
+An absent or hand-wavy action-selection record is a plan-quality defect, not a style preference.
 
 ### Conditional systems-security selection
 
 The same live factors select the conditional profile in
 `audit-playbook.md` when there is a material protected consequence, an exposed
-or untrusted capability, a changed trust, privilege, or delegation boundary,
-consequential security authority, a provenance-dependent claim,
-adaptive-adversary or common-mode risk, weak detection or recovery, or a
-consequential security, privacy, safety, availability, or usability decision.
-Record why the profile was selected or omitted and the cheapest sufficient
-evidence layer. It remains attached to the current audit-object owner, with no
-separate security mode, workflow, or planning artifact.
+or untrusted capability, a changed trust, privilege, or delegation boundary, consequential security authority, a provenance-dependent claim, adaptive-adversary or common-mode risk, weak detection or recovery, or a consequential security, privacy, safety, availability, or usability decision. Record why the profile was selected or omitted and the cheapest sufficient evidence layer. It remains attached to the current audit-object owner, with no separate security mode, workflow, or planning artifact.
 
 Low-exposure reversible work inside a current proven envelope stays on the
 cheap path: record the protected consequence, one plausible-abuse or trust
-check, exact current identity, and rollback. If neither a profile trigger nor
-that cheap-path condition exists, record the omission reason and retain the
-ordinary security pressure; do not manufacture a profile.
+check, exact current identity, and rollback. If neither a profile trigger nor that cheap-path condition exists, record the omission reason and retain the ordinary security pressure; do not manufacture a profile.
 
 ### Verifier-plan selection
 
-For a proposed change, derive the verifier plan in this order: exact change
-identity -> authoritative changed semantic owners and effects -> affected
-evidence obligations and consumers -> cheapest sufficient verifier plan ->
-escalation or omission rationale. Record the affected generated, runtime,
-package, registry, release, public, and external consumers; the evidence layer;
-residual risk; rollback; the cheapest sufficient decision-changing verifier;
-and the equivalent-protection evidence and current owner authority for every
-omitted verifier.
+For a proposed change, derive the verifier plan in this order: exact change identity -> authoritative changed semantic owners and effects -> affected evidence obligations and consumers -> cheapest sufficient verifier plan -> escalation or omission rationale. Record the affected generated, runtime, package, registry, release, public, and external consumers; the evidence layer; residual risk; rollback; the cheapest sufficient decision-changing verifier; and the equivalent-protection evidence and current owner authority for every omitted verifier.
 
-A trivial local reversible change with a current owner, effect, consumer,
-evidence layer, residual, rollback, and equivalent protection stays on the
-serial cheap path. A generated, transitive runtime, package, or public/external
-consumer selects the verifier for that affected consumer. Do not select full
-verification from diff size, a fixed command count, or a generic review mandate;
-select it only for the named owner, consumer, or risk that needs it.
+A trivial local reversible change with a current owner, effect, consumer, evidence layer, residual, rollback, and equivalent protection stays on the serial cheap path. A generated, transitive runtime, package, or public/external consumer selects the verifier for that affected consumer. Do not select full verification from diff size, a fixed command count, or a generic review mandate; select it only for the named owner, consumer, or risk that needs it.
 
-Unknown owner or relation, a changed registry, package or release ambiguity,
-or a stale projection invalidates a narrow plan: stop, reclassify, and escalate
-conservatively. Do not create a permanent graph, worksheet, model call, or
-second action-selection owner for ordinary cheap work.
+Unknown owner or relation, a changed registry, package or release ambiguity, or a stale projection invalidates a narrow plan: stop, reclassify, and escalate conservatively. Do not create a permanent graph, worksheet, model call, or second action-selection owner for ordinary cheap work.
 
-Existing contribution-policy mandatory gates remain required until equivalent
-protection is proved and independently reviewed under current owner authority.
-If a current relation owner supplies operational-evidence relations, treat them
-as inputs only and revalidate them at their native owners before consequence;
-neither a relation nor an earlier PASS waives a gate. R0013 remains
-the narrower owner for repeat verification after a prior PASS.
+Existing contribution-policy mandatory gates remain required until equivalent protection is proved and independently reviewed under current owner authority. If a current relation owner supplies operational-evidence relations, treat them as inputs only and revalidate them at their native owners before consequence; neither a relation nor an earlier PASS waives a gate. R0013 remains the narrower owner for repeat verification after a prior PASS.
 
-For a decision-governing measurement, evaluator, empirical comparison, model
-or joint-system claim, load the applicable evidence distinctions in
+For a decision-governing measurement, evaluator, empirical comparison, model or joint-system claim, load the applicable evidence distinctions in
 `phase-design.md` even without phase decomposition. A direct authoritative
-predicate remains cheap; a dormant study trigger creates no study or
-worksheet.
+predicate remains cheap; a dormant study trigger creates no study or worksheet.
 
 ## Material feedback, outcome and control choices
 
-Apply the relevant distinction when it can affect a consequential decision or
-the adequacy of its evidence; use the existing action-selection, finding or
-continuation record. This includes direct product work as well as process
-controls. It does not by itself activate an R0022 diagnostic, a phase plan,
-new inquiry, field exposure, authority or worksheet. Unknowns remain unknown;
-hold only the dependent claim or exposure and continue independently authorised
-work. A direct readback inside a proven low-consequence envelope stays cheap.
+Apply the relevant distinction when it can affect a consequential decision or the adequacy of its evidence; use the existing action-selection, finding or continuation record. This includes direct product work as well as process controls. It does not by itself activate an R0022 diagnostic, a phase plan, new inquiry, field exposure, authority or worksheet. Unknowns remain unknown; hold only the dependent claim or exposure and continue independently authorised work. A direct readback inside a proven low-consequence envelope stays cheap.
 
-For a material product or process choice, state the actual decision,
-consequence, useful horizon and feasible alternatives before ranking a supplied
-shortlist. Include an adequate incumbent, no action, deferral or staged action
-when genuinely available; retain material exclusion reasons and binding duties.
-A fixed authorised contract or hard constraint may settle the choice directly.
-Do not invent unavailable options, require exhaustive search or turn a narrow
-sufficient choice into a worksheet.
+For a material product or process choice, state the actual decision, consequence, useful horizon and feasible alternatives before ranking a supplied shortlist. Include an adequate incumbent, no action, deferral or staged action when genuinely available; retain material exclusion reasons and binding duties. A fixed authorised contract or hard constraint may settle the choice directly. Do not invent unavailable options, require exhaustive search or turn a narrow sufficient choice into a worksheet.
 
-For feedback, cadence or temporary option choices, identify the decision the
-information can inform or support, its next consequential commitment or option
-expiry, and whether observation, receipt, interpretation, decision and the
-permitted response can finish in time. Check usable response capacity, access
-and the actual actor's rights; an available executor slot is not that proof.
-Valid evidence can confirm an unchanged choice. When timing or feasibility is
-unknown, do not label the information actionable on that basis. Credit a
-reserve only for the function, usable duration and exposure it actually
-protects; retain its reliability, carrying cost and exit conditions. A reserve
-may make slower, better evidence usable but does not supply evidence quality
-or authority. No universal cadence, buffer size or clock estimate follows.
+For feedback, cadence or temporary option choices, identify the decision the information can inform or support, its next consequential commitment or option expiry, and whether observation, receipt, interpretation, decision and the permitted response can finish in time. Check usable response capacity, access and the actual actor's rights; an available executor slot is not that proof. Valid evidence can confirm an unchanged choice. When timing or feasibility is unknown, do not label the information actionable on that basis. Credit a reserve only for the function, usable duration and exposure it actually protects; retain its reliability, carrying cost and exit conditions. A reserve may make slower, better evidence usable but does not supply evidence quality or authority. No universal cadence, buffer size or clock estimate follows.
 
 Do not infer that further inquiry has no value solely because each check is
 individually uninformative: a credible complementary bundle can inform the
-same decision. Apply the existing total-burden, authority, response-capacity
-and timing constraints to that bundle. An adequate direct discriminator or
-justified stopping bound remains sufficient; no exhaustive subset search
-follows.
+same decision. Apply the existing total-burden, authority, response-capacity and timing constraints to that bundle. An adequate direct discriminator or justified stopping bound remains sufficient; no exhaustive subset search follows.
 
-For intended-use or outcome claims, reuse routing.md's existing need, CTQ acceptance criteria and
-supplier-to-customer boundary. Identify whose need and which population,
-outcome and horizon the available observation represents, and material
-unobserved interests. Distinguish technical conformance, entitled acceptance,
-intended-use fit and an observed beneficiary outcome. If a proxy supports a
-delayed or different outcome, state the evidence connecting the actual
-intervention, population and horizon; otherwise retain that inference as
-unverified. An owner's explicit internal interface requirement and a directly
-representative acceptance example can settle that narrow requirement without
-interviews or field study. They do not prove a broader unobserved benefit or
-grant permission to operate.
+For intended-use or outcome claims, reuse routing.md's existing need, CTQ acceptance criteria and supplier-to-customer boundary. Identify whose need and which population, outcome and horizon the available observation represents, and material unobserved interests. Distinguish technical conformance, entitled acceptance, intended-use fit and an observed beneficiary outcome. If a proxy supports a delayed or different outcome, state the evidence connecting the actual intervention, population and horizon; otherwise retain that inference as unverified. An owner's explicit internal interface requirement and a directly representative acceptance example can settle that narrow requirement without interviews or field study. They do not prove a broader unobserved benefit or grant permission to operate.
 
-For a claimed end-to-end improvement, bound the actual demand-to-beneficiary
-path and include material pre-entry waiting, rework, handoffs, qualification,
-response/recovery and shifted work that could defeat the claim. A ready-cell
-census measures its stated occupancy/admission boundary. A correctly scoped
-local-efficiency claim need not become a whole-system time study; keep its
-boundary and material transferred burden visible. For selected controls that
-share evidence, resources or protected consequences, compare the package's
-actual marginal protection and total burden with credible alternatives. Count
-common setup/evidence once and actual marginal uses separately; retain overlap,
-common failure, waiting, upkeep and retirement/transfer costs. Preserve each
-independently binding duty and its authority even when evidence is shared.
-Use adequate qualitative evidence when exact quantities are unavailable. No
-universal formula, minimum batch, utilisation target or duplicate control
-follows; retain the existing lifecycle and retirement owners.
+For a claimed end-to-end improvement, bound the actual demand-to-beneficiary path and include material pre-entry waiting, rework, handoffs, qualification, response/recovery and shifted work that could defeat the claim. A ready-cell census measures its stated occupancy/admission boundary. A correctly scoped local-efficiency claim need not become a whole-system time study; keep its boundary and material transferred burden visible. For selected controls that share evidence, resources or protected consequences, compare the package's actual marginal protection and total burden with credible alternatives. Count common setup/evidence once and actual marginal uses separately; retain overlap, common failure, waiting, upkeep and retirement/transfer costs. Preserve each independently binding duty and its authority even when evidence is shared. Use adequate qualitative evidence when exact quantities are unavailable. No universal formula, minimum batch, utilisation target or duplicate control follows; retain the existing lifecycle and retirement owners.
 
-For a claimed rescue benefit from an added check, alternate or redundant path,
-identify the cases where it can preserve the same required function when the
-existing route fails, including how its result is accepted or the path becomes
-effective. Dependence can coexist with that bounded rescue benefit; an
-independence-based probability or corroboration claim requires supported
-independence at its claimed boundary. Compare actual shared failures,
-transfer/state/capacity constraints and the failure paths, maintenance and
-recovery burdens introduced by the change. Charge a new serial failure path
-only when the compared architecture actually adds it; a gate common to both
-alternatives is not a proposal-only loss. An adequate direct check, single
-route, manual fallback or accepted interruption may suffice. Additional layers
-require justified marginal benefit.
+For a claimed rescue benefit from an added check, alternate or redundant path, identify the cases where it can preserve the same required function when the existing route fails, including how its result is accepted or the path becomes effective. Dependence can coexist with that bounded rescue benefit; an independence-based probability or corroboration claim requires supported independence at its claimed boundary. Compare actual shared failures, transfer/state/capacity constraints and the failure paths, maintenance and recovery burdens introduced by the change. Charge a new serial failure path only when the compared architecture actually adds it; a gate common to both alternatives is not a proposal-only loss. An adequate direct check, single route, manual fallback or accepted interruption may suffice. Additional layers require justified marginal benefit.
 
 ## Engineering-value admission and control lifecycle
 
-Preserve the gate or engineering obligation where warranted, while omitting
-candidate work inside it that has no discriminating payoff for the current
-state. When proposing, repeating, or standardising process work, reuse the
-action-selection or Muda/Mura/Muri record. No retain, admit, or owner-decision disposition is complete unless it names the live driver; authoritative owner; consumer existence and authoritative consumer; protected consequence; cheapest sufficient discriminator; expected evidence and material marginal cost; activation and non-trigger path; and stopping, retirement, or reclassification condition. Incomplete evidence defers the lifecycle mutation and leaves the controlling gate intact.
+Preserve the gate or engineering obligation where warranted, while omitting candidate work inside it that has no discriminating payoff for the current state. When proposing, repeating, or standardising process work, reuse the action-selection or Muda/Mura/Muri record. No retain, admit, or owner-decision disposition is complete unless it names the live driver; authoritative owner; consumer existence and authoritative consumer; protected consequence; cheapest sufficient discriminator; expected evidence and material marginal cost; activation and non-trigger path; and stopping, retirement, or reclassification condition. Incomplete evidence defers the lifecycle mutation and leaves the controlling gate intact.
 
-For an initial decision or reuse in a successor decision, declare the
-operative decision family in
-the existing action-selection, finding/repair or continuation record. Justify
-unchanged decision-relevant meanings or an explicit evidence-transfer relation,
-including scope, permissions, ownership, prohibitions, activation conditions
-and evidence limits. Keep remaining possibilities requiring different lawful
-actions distinguishable. Positive admission is permitted only if every
-remaining possibility permits that admission; otherwise defer the affected
-admission and retain its first missing discriminator. Establish a nonempty
+For an initial decision or reuse in a successor decision, declare the operative decision family in the existing action-selection, finding/repair or continuation record. Justify unchanged decision-relevant meanings or an explicit evidence-transfer relation, including scope, permissions, ownership, prohibitions, activation conditions and evidence limits. Keep remaining possibilities requiring different lawful actions distinguishable. Positive admission is permitted only if every remaining possibility permits that admission; otherwise defer the affected admission and retain its first missing discriminator. Establish a nonempty
 admissible family: an empty family requires premise reconciliation, not
-vacuous permission. A query or one common lawful action may be settled while
-nuisance states remain unidentified; require only the distinction the actual
-consumer needs. A digest, earlier PASS
-or handoff label supplies neither present sufficiency nor authority. Keep
-richer evidence accessible for later questions; justified unchanged meaning
-permits reuse without replay.
+vacuous permission. A query or one common lawful action may be settled while nuisance states remain unidentified; require only the distinction the actual consumer needs. A digest, earlier PASS or handoff label supplies neither present sufficiency nor authority. Keep richer evidence accessible for later questions; justified unchanged meaning permits reuse without replay.
 
-Compare total received benefit and lifecycle cost against credible alternatives,
-including manual coordination, conventional code, bounded analysis, non-use
-and retirement. A local saving or increased activity is not an end-to-end gain.
-Use the existing Lean retirement owner to preserve pending descendants,
-supported older products and transferred obligations; no new worksheet follows.
+Compare total received benefit and lifecycle cost against credible alternatives, including manual coordination, conventional code, bounded analysis, non-use and retirement. A local saving or increased activity is not an end-to-end gain. Use the existing Lean retirement owner to preserve pending descendants, supported older products and transferred obligations; no new worksheet follows.
 
-Activate for a proposed permanent gate or artefact; repeated unchanged
-evidence, planning, or reporting; unclear artefact consumption; unexplained
-process-heavy work; avoidable serialisation; live-control retirement; or
-IMPLEMENTAUDIT self-modification. No activation factor means no R0022 diagnostic or artefact.
-Ordinary bounded work keeps its existing minimum Smoke A/B and
-self-check path without a worksheet, meta-work ratio, or per-command defence.
+Activate for a proposed permanent gate or artefact; repeated unchanged evidence, planning, or reporting; unclear artefact consumption; unexplained process-heavy work; avoidable serialisation; live-control retirement; or IMPLEMENTAUDIT self-modification. No activation factor means no R0022 diagnostic or artefact. Ordinary bounded work keeps its existing minimum Smoke A/B and self-check path without a worksheet, meta-work ratio, or per-command defence.
 
-Select feedback cadence, finite slack or buffers, sustainable recovery
-capacity, temporary option preservation, and control depth proportionately to
-variability, information value, actionability, consequence, reversibility,
-recovery need, and carrying cost. Protective slack or a buffer is not waste
-when it has an authoritative consumer, protects a named consequence, and its
-benefit exceeds its bounded carrying cost. Feedback value depends on actionable
-information rather than frequency alone. Temporary option value is retained
-only while expected information value exceeds carrying cost and an exit or
-reclassification condition remains live. Preserve sustainable recovery
-capacity instead of treating maximum utilisation as value.
+Select feedback cadence, finite slack or buffers, sustainable recovery capacity, temporary option preservation, and control depth proportionately to variability, information value, actionability, consequence, reversibility, recovery need, and carrying cost. Protective slack or a buffer is not waste when it has an authoritative consumer, protects a named consequence, and its benefit exceeds its bounded carrying cost. Feedback value depends on actionable information rather than frequency alone. Temporary option value is retained only while expected information value exceeds carrying cost and an exit or reclassification condition remains live. Preserve sustainable recovery capacity instead of treating maximum utilisation as value.
 
-For conflicting objectives, expose consequences and who gains, waits, pays or
-bears risk. Preserve hard constraints and unresolved stakeholder disagreement;
-an aggregate score cannot settle legitimacy. Use consequence, dominance and
-sensitivity checks before optimisation; interacting choices must justify the
-model's cost. Inspect binding/conflicting constraints and actual
-implementability. Interpret solver gaps/tolerances by whether their bounds
-change the real action; model uncertainty may dominate. Dual/shadow prices are
-local model-relative signals: test finite changes when discreteness,
-instability or strategic response matters. Noisy selection needs independent
-out-of-sample confirmation against a simple baseline; predictive accuracy does
-not establish decision benefit under deployment feedback. Service/reserve
-choices state shortage, delay/service and holding/carrying trade-offs; do not
-fit an unidentified cost curve. Track only decision-changing indicators,
-margins/trends, uncertainty and response/reclassification rules. A hard
-constraint, dominating option or direct experiment can end analysis.
+For conflicting objectives, expose consequences and who gains, waits, pays or bears risk. Preserve hard constraints and unresolved stakeholder disagreement; an aggregate score cannot settle legitimacy. Use consequence, dominance and sensitivity checks before optimisation; interacting choices must justify the model's cost. Inspect binding/conflicting constraints and actual implementability. Interpret solver gaps/tolerances by whether their bounds change the real action; model uncertainty may dominate. Dual/shadow prices are local model-relative signals: test finite changes when discreteness, instability or strategic response matters. Noisy selection needs independent out-of-sample confirmation against a simple baseline; predictive accuracy does not establish decision benefit under deployment feedback. Service/reserve choices state shortage, delay/service and holding/carrying trade-offs; do not fit an unidentified cost curve. Track only decision-changing indicators, margins/trends, uncertainty and response/reclassification rules. A hard constraint, dominating option or direct experiment can end analysis.
 
-Material retry, recovery, or redispatch admission is conjunctive. Require
-semantic retry eligibility from the durable `FAILED_NO_EFFECT` state, a live
-deadline, queue age within policy, downstream capacity for the requested work,
-and recovery headroom for the requested work. Unknown effect state or any
-missing input refuses admission. Host/free executor slots and queue depth are
-observations, not downstream/recovery capacity or retry authority. Definitive,
-untriggered local work remains the serial cheap path and creates no retry queue.
+Material retry, recovery, or redispatch admission is conjunctive. Require semantic retry eligibility from the durable `FAILED_NO_EFFECT` state, a live deadline, queue age within policy, downstream capacity for the requested work, and recovery headroom for the requested work. Unknown effect state or any missing input refuses admission. Host/free executor slots and queue depth are observations, not downstream/recovery capacity or retry authority. Definitive, untriggered local work remains the serial cheap path and creates no retry queue.
 `CHEAP_PATH` requires canonical `NOT_STARTED`, no semantic retry eligibility,
 and zero requested work, deadline, queue-age, downstream, and recovery fields.
 
-No universal rule makes shorter feedback, lower work in progress, smaller
-batches, higher utilisation, more slack, or less slack correct. Stronger
-control depth is warranted by material consequence or hard-to-reverse action,
-not by a methodology label. Reuse the native action-selection record; do not
-add lifecycle ceremonies, mandatory buffers, sprint machinery, traceability
-matrices, or methodology-specific modes. When no proportionality pressure is
-live, create no R0022 artefact.
+No universal rule makes shorter feedback, lower work in progress, smaller batches, higher utilisation, more slack, or less slack correct. Stronger control depth is warranted by material consequence or hard-to-reverse action, not by a methodology label. Reuse the native action-selection record; do not add lifecycle ceremonies, mandatory buffers, sprint machinery, traceability matrices, or methodology-specific modes. When no proportionality pressure is live, create no R0022 artefact.
 
-Assess consequential/degraded work for coordination/peak-attention burden,
-information/recovery capacity and current intervention capability/authority.
-High consequence needs a current target state, feedback, containment and
-recovery; nominal override or labels are insufficient. An authorised, capable
-restricted/degraded mode is eligible when it meets all binding duties and its
-degraded envelope is bounded and observable, with current state, feedback,
-capacity, containment, scope/expiry, intervention and recovery established.
-Select among adequate permitted alternatives by their consequences and total
-cost, retaining an adequate cheaper safe stop. Hazardous stopping can make
-bounded degradation necessary; it is not a universal prerequisite for an
-already adequate restricted service; this guidance grants no operating authority.
-An authorised safe stop and no material trigger make a bounded control `CHEAP_PATH`
-although the material proposal is `BLOCK`; they differ. Retire the control when
-its consumer/driver ends. Reversible low-consequence work with
-direct readback is the serial cheap path.
+Assess consequential/degraded work for coordination/peak-attention burden, information/recovery capacity and current intervention capability/authority. High consequence needs a current target state, feedback, containment and recovery; nominal override or labels are insufficient. An authorised, capable restricted/degraded mode is eligible when it meets all binding duties and its degraded envelope is bounded and observable, with current state, feedback, capacity, containment, scope/expiry, intervention and recovery established. Select among adequate permitted alternatives by their consequences and total cost, retaining an adequate cheaper safe stop. Hazardous stopping can make bounded degradation necessary; it is not a universal prerequisite for an already adequate restricted service; this guidance grants no operating authority. An authorised safe stop and no material trigger make a bounded control `CHEAP_PATH` although the material proposal is `BLOCK`; they differ. Retire the control when its consumer/driver ends. Reversible low-consequence work with direct readback is the serial cheap path.
 
-When a consequential role relies on rapid recognition or prior-experience
-judgement, identify the cue–expectation–action relation and actual use context.
-Credit that recognition only when the cues are sufficiently informative for
-the task and relevant learning and adequate feedback support the claimed
-competence. Confidence, rank, familiarity or training completion alone does
-not establish validity, retained capability or authority. Material changes to
-cues, task or feedback reopen only the dependent recognition claim. If its
-premises are unestablished, use a direct check, deliberate analysis, capable
-consultation, an aid or a bounded safe alternative. Existing adequate evidence
-and stable familiar low-consequence work need no new proficiency exercise.
+When a consequential role relies on rapid recognition or prior-experience judgement, identify the cue–expectation–action relation and actual use context. Credit that recognition only when the cues are sufficiently informative for the task and relevant learning and adequate feedback support the claimed competence. Confidence, rank, familiarity or training completion alone does not establish validity, retained capability or authority. Material changes to cues, task or feedback reopen only the dependent recognition claim. If its premises are unestablished, use a direct check, deliberate analysis, capable consultation, an aid or a bounded safe alternative. Existing adequate evidence and stable familiar low-consequence work need no new proficiency exercise.
 
 ## Conditional delegation and work-conserving execution
 
-Use **conditional planner/executor separation** when material engineering
-judgement would otherwise be confirmed by the same role that mutates it and
-self-confirmation risk, a contested interpretation, or a high-consequence
-change is live. Freeze the planning/adjudication role against source mutation,
-dispatch a separately bounded executor, and require an independent reviewer to
-reread the resulting source and evidence. Executor output is candidate evidence,
-not acceptance authority. If the independent execution or review route is
-unavailable, block or obtain an owner decision; do not silently collapse the
-roles. Ordinary narrow, reversible work with one obvious route stays on the
-same-root cheap path.
+Use **conditional planner/executor separation** when material engineering judgement would otherwise be confirmed by the same role that mutates it and self-confirmation risk, a contested interpretation, or a high-consequence change is live. Freeze the planning/adjudication role against source mutation, dispatch a separately bounded executor, and require an independent reviewer to reread the resulting source and evidence. Executor output is candidate evidence, not acceptance authority. If the independent execution or review route is unavailable, block or obtain an owner decision; do not silently collapse the roles. Ordinary narrow, reversible work with one obvious route stays on the same-root cheap path.
 
-When several authorised executor routes are valid, select the least-cost
-sufficiently capable route after checking context completeness, privacy,
-tooling, authority, and acceptance needs. Compile the necessary owner/source,
-scope, constraints, acceptance, rollback, and STOP conditions into the durable
-handoff. A delegate that encounters missing context or insufficient capability
-stops and escalates; cost never overrides correctness or evidence.
+When several authorised executor routes are valid, select the least-cost sufficiently capable route after checking context completeness, privacy, tooling, authority, and acceptance needs. Compile the necessary owner/source, scope, constraints, acceptance, rollback, and STOP conditions into the durable handoff. A delegate that encounters missing context or insufficient capability stops and escalates; cost never overrides correctness or evidence.
 
-For three or more material cells with closed dependency, write, acceptance,
-resource, and authority boundaries, maintain a work-conserving ready-cell
-frontier. Activate worthwhile independent ready cells up to safe host capacity
-and any positive **operator-supplied ceiling**; recompute after a cell completes
-or blocks, capacity or authorization changes, or drift is observed. Unknown
-independence, shared boundaries, and irreversible external work serialize until
-proved safe. An unchanged reminder is not a scheduling transition and does not
-justify redispatch. Fewer than three material cells, unavailable parallelism,
-or an effective capacity below two uses the serial cheap path. The ceiling is a
-maximum resource envelope, not a fixed agent quota or utilization target, and
-does not replace factor-derived depth or marginal-value stopping.
+For three or more material cells with closed dependency, write, acceptance, resource, and authority boundaries, maintain a work-conserving ready-cell frontier. Activate worthwhile independent ready cells up to safe host capacity and any positive **operator-supplied ceiling**; recompute after a cell completes or blocks, capacity or authorization changes, or drift is observed. Unknown independence, shared boundaries, and irreversible external work serialize until proved safe. An unchanged reminder is not a scheduling transition and does not justify redispatch. Fewer than three material cells, unavailable parallelism, or an effective capacity below two uses the serial cheap path. The ceiling is a maximum resource envelope, not a fixed agent quota or utilization target, and does not replace factor-derived depth or marginal-value stopping.
 
-Before activation, reconcile every governed cell exactly once into an
-evidence-current DONE, ACTIVE, READY, or BLOCKED state. Unknown or stale state
-defers dispatch. READY requires its actual dependency edges satisfied; compute
-free capacity only after subtracting ACTIVE occupancy.
+Before activation, reconcile every governed cell exactly once into an evidence-current DONE, ACTIVE, READY, or BLOCKED state. Unknown or stale state defers dispatch. READY requires its actual dependency edges satisfied; compute free capacity only after subtracting ACTIVE occupancy.
 
-Evidence-based omission preserves the controlling obligation, establishes the
-current decision with a narrower discriminator, records the residual, and
-retains escalation when risk changes. Omission for convenience or cost alone is
-optional-by-whim and does not waive a warranted gate.
+Evidence-based omission preserves the controlling obligation, establishes the current decision with a narrower discriminator, records the residual, and retains escalation when risk changes. Omission for convenience or cost alone is optional-by-whim and does not waive a warranted gate.
 
 ## Unit independence and change class
 
@@ -422,17 +180,9 @@ unit_independence: independent | ordered(<reason>)
 change_class: <approved class>
 ```
 
-Independent means no unit needs another's uncommitted output; ordered names the
-dependency. Batch independent units to host concurrency and rollback margin,
-then run the class-earned ceremony once per batch. Fewer than three units use
-ordinary planning. Scaling never waives review, rollback, or external gates.
+Independent means no unit needs another's uncommitted output; ordered names the dependency. Batch independent units to host concurrency and rollback margin, then run the class-earned ceremony once per batch. Fewer than three units use ordinary planning. Scaling never waives review, rollback, or external gates.
 
-For a materially decomposable run, distinguish actual dependency, write,
-acceptance, resource, authority, and composed-only boundaries before scheduling.
-A shared issue, milestone, branch train, eventual package, or public surface is
-not itself a dependency. Route known-independent units to the work-conserving
-ready-cell frontier in `child-agents.md`; unknown or overlapping boundaries
-remain ordered. This adds no frontier artefact to the ordinary serial path.
+For a materially decomposable run, distinguish actual dependency, write, acceptance, resource, authority, and composed-only boundaries before scheduling. A shared issue, milestone, branch train, eventual package, or public surface is not itself a dependency. Route known-independent units to the work-conserving ready-cell frontier in `child-agents.md`; unknown or overlapping boundaries remain ordered. This adds no frontier artefact to the ordinary serial path.
 
 | `change_class` | Ceremony floor |
 |---|---|
@@ -445,16 +195,11 @@ remain ordered. This adds no frontier artefact to the ordinary serial path.
 
 Apply P4-3 in `phase-design.md` to these recovery floors even without phase
 decomposition: evidence must cover the affected state/effects and actual
-authority. A rehearsal's occurrence, clean source tree or named fallback alone
-does not establish an adequate response; preserve legitimate authorized
-alternatives and unrecovered effects.
+authority. A rehearsal's occurrence, clean source tree or named fallback alone does not establish an adequate response; preserve legitimate authorized alternatives and unrecovered effects.
 
-The most consequential action sets the class; external mutation forbids a local
-class. On change, stop, reclassify, and re-plan.
+The most consequential action sets the class; external mutation forbids a local class. On change, stop, reclassify, and re-plan.
 
-Regardless of planning depth, execution continues phase-by-phase until terminal
-audit closure (`AUDIT_COMPLETE`) or an explicit audited handoff
-(`AUDIT_HANDOFF`). Blocked work ends in handoff, not fake completion.
+Regardless of planning depth, execution continues phase-by-phase until terminal audit closure (`AUDIT_COMPLETE`) or an explicit audited handoff (`AUDIT_HANDOFF`). Blocked work ends in handoff, not fake completion.
 
 ## Native planner stage rule
 
@@ -474,13 +219,9 @@ Stage 6.ii - Pre-flight smoke
 Stage 7 - One ready-to-paste /goal handoff when not already embedded
 ```
 
-New first-party artifacts use `6.i` and `6.ii`. Historical `6.2` and `6.5`
-normalize as aliases for those same two substages; they do not create extra
-stages or change order or semantics.
+New first-party artifacts use `6.i` and `6.ii`. Historical `6.2` and `6.5` normalize as aliases for those same two substages; they do not create extra stages or change order or semantics.
 
-The stages are native IMPLEMENTAUDIT behavior. They do not import another
-package's identity, artifact paths, or completion markers. The execution spine
-still governs the actual work inside each phase.
+The stages are native IMPLEMENTAUDIT behavior. They do not import another package's identity, artifact paths, or completion markers. The execution spine still governs the actual work inside each phase.
 
 ## Planning artifacts
 
@@ -509,14 +250,7 @@ For new planned runs, prefer a namespaced run root claimed by
 .IMPLEMENTAUDIT/runs/<task-slug>-<id>/phases/phase-N.md
 ```
 
-Flat `.IMPLEMENTAUDIT/*` files remain legacy resume/audit compatibility, not
-the preferred target for new run artifacts. Namespacing protects planning
-artifacts from clobbering; use separate git worktrees for true parallel source
-editing.
+Flat `.IMPLEMENTAUDIT/*` files remain legacy resume/audit compatibility, not the preferred target for new run artifacts. Namespacing protects planning artifacts from clobbering; use separate git worktrees for true parallel source editing.
 
 `THINKING.md` is reviewable planning evidence: objective, route, owner/source,
-risks, dependencies, rollback, evidence strategy, generated-artifact plan,
-sidecar boundaries, and owner decisions. It is not private chain-of-thought.
-When terminology integration fires, `THINKING.md` must attach it to native parent,
-phase, route or lens, owner/source, inputs, outputs, evidence boundary, Andon
-trigger, and fixture/checker or justified non-mechanical boundary.
+risks, dependencies, rollback, evidence strategy, generated-artifact plan, sidecar boundaries, and owner decisions. It is not private chain-of-thought. When terminology integration fires, `THINKING.md` must attach it to native parent, phase, route or lens, owner/source, inputs, outputs, evidence boundary, Andon trigger, and fixture/checker or justified non-mechanical boundary.

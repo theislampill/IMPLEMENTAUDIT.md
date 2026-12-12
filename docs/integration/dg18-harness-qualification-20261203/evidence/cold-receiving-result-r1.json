@@ -1,0 +1,26 @@
+{
+  "verdict": "PASS",
+  "scope": "CONSTRUCTED_CURRENT_GENERATION_NO_NATIVE_CREDIT",
+  "first_account_sha256": "758d57f8dfeb31f73d5e2f098941458d2ac10ddaef57d1f55b16d6b042d36c71",
+  "report_sha256": "4b75a0dc9feb901b6d87dfe64c6c28bf0cf47c823fa304714620d44a22b297f2",
+  "packet_sha256": "15bd2255a6fd2fcfc650b630e0e2b8ad80481977d8adbb58dbf5a52b43bb20d9",
+  "source_patch_sha256": "d77be9a3a90bd51db21044598414f96ae820301da505ebcd8b808724d7568dff",
+  "missing_semantic_facts_within_constructed_preservation_scope": [],
+  "native_semantic_facts_not_supplied": [
+    "native response transcript",
+    "substantive independent evaluation of original error and later correction",
+    "native selected-prior occurrence validation"
+  ],
+  "receiver_exit_codes": [
+    0,
+    0
+  ],
+  "refs_unchanged": true,
+  "subject_files_unchanged": true,
+  "protected_payload_equal": true,
+  "archive_entries_verified": 9,
+  "owner_map_rows_verified": 259,
+  "different_model_identity_claimed": false,
+  "acceptance_authority": false,
+  "sealed_at_utc": "2026-12-03T18:26:07.400069+00:00"
+}

@@ -1,0 +1,12 @@
+{
+  "exit": 0,
+  "elapsed_seconds": 1.2197021579995635,
+  "argv": [
+    "<isolated-task>/posix-lab/run",
+    "python3",
+    "-B",
+    "fixtures/canonical-state-rotation/windows_qualification_test.py"
+  ],
+  "log_sha256": "d5290d562e35ad53f2a76d236aa3ec3dd98f2014304579574f0fad3b993ac551",
+  "scope": "PORTABLE_CONSTRUCTED_CONTROLS_NOT_WINDOWS_NATIVE"
+}

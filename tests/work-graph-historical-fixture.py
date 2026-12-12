@@ -23,6 +23,23 @@ assert MANIFEST["scope"] == "HISTORICAL_INPUTS_ONLY_NOT_CURRENT_ACCEPTANCE"
 # Previously unchanged files absent from the original fixture manifest.
 # Retain exact cbb616cc bytes without editing that manifest or its source pins.
 SUPPLEMENTAL = {
+    "tests/cold-review-contract.test.sh": {
+        "specimen": "original73-review/tests/cold-review-contract.test.sh", "bytes": 13130,
+        "sha256": "a8ae7ee4004f594ef05be735e8e4ec702354ee1ff3b6adcef5b2e8d3f5e97d52", "mode": 0o644,
+    },
+    "scripts/check-cold-review-contract.sh": {
+        "specimen": "original73-review/scripts/check-cold-review-contract.sh", "bytes": 23652,
+        "sha256": "9f762b1e602154bd37d561b3564ad58720934467f26a760a8cffec29727e55d1", "mode": 0o644,
+    },
+    # Exact original73 programs before the G08 process-history evidence correction.
+    "scripts/check-audit-object-routing-contract.sh": {
+        "specimen": "original73-audit-object-contract/scripts/check-audit-object-routing-contract.sh", "bytes": 22071,
+        "sha256": "def461d7fea840fcbed399b3c278fcae3307c5013ea14e47539e6744dde39a50", "mode": 0o644,
+    },
+    "tests/audit-object-routing-contract.test.sh": {
+        "specimen": "original73-audit-object-contract/tests/audit-object-routing-contract.test.sh", "bytes": 18135,
+        "sha256": "7b816cf5a9fc1f346d9dfd098972fa71f65019511321f3b58f6229f91d1565a9", "mode": 0o644,
+    },
     # Exact checker/wrapper before generated standalone inventory metadata handling.
     "scripts/check-installed-payload-self-contained.sh": {
         "specimen": "standalone-inventory-scanner-v1/scripts/check-installed-payload-self-contained.sh", "bytes": 4372,
@@ -66,6 +83,18 @@ SUPPLEMENTAL = {
         "specimen": "original117-completion/work-graph-completion.py", "bytes": 27353,
         "sha256": "1a73009c7085c66797d9310258b2b1d723f304a0034cbc6a7ce16e1c97283b92", "mode": 0o644,
     },
+    "tests/lean-discipline.test.sh": {
+        "specimen": "original117-qualification/tests/lean-discipline.test.sh", "bytes": 9724,
+        "sha256": "bef7d7bda08172f7a8aa709db10003a8709d9448bf552bf8b2fba157c1a30b3c", "mode": 0o644,
+    },
+    "fixtures/semantic-preservation/test-cases.sh": {
+        "specimen": "original117-qualification/fixtures/semantic-preservation/test-cases.sh", "bytes": 3388,
+        "sha256": "d1e398c230f2762c10580409d4ffb6a47ce64075dff6b641ea1d322b769c7194", "mode": 0o644,
+    },
+    "fixtures/e2e-mini-audit-loop/phase-1.md": {
+        "specimen": "original117-qualification/fixtures/e2e-mini-audit-loop/phase-1.md", "bytes": 5194,
+        "sha256": "44a48a1a22e8bb7a783aa0b4c3608e2d75afe4ad4d74ac720931f759b7cde06b", "mode": 0o644,
+    },
 }
 # The original105 source tuple selected this exact runner before the default
 # carrier descriptor repair. It remains separate from both original117 and
@@ -79,9 +108,10 @@ ORIGINAL96_CLAIM_CHECKER = dict(
 BOUNDED_HISTORICAL_PORTAL = dict(
     specimen="composite-prefix23-before-evolved-docs/portal-source.tar.gz",
     bytes=150273, sha256="fb484664547f782b2bf50e48facf07b7c75780fe781ea0dfbe21158c5b222d21")
-# The complete original117 fixtures Git tree is selected only by TerminalAdmission.
-# Other operands/current engines remain separately selected; this is no checkout
-# reconstruction or current-source acceptance.
+# The complete original117 fixtures Git tree is selected explicitly by
+# TerminalAdmission and native-integration AdmissionCases. Artifact names and
+# validation remain unchanged. Other operands/current engines stay separately
+# selected; this is no checkout reconstruction or current-source acceptance.
 ORIGINAL117_TERMINAL_FIXTURES = dict(
     manifest=dict(specimen="original117-terminal-fixtures-manifest.json", bytes=187407,
                   sha256="cd0f17b447d922368f8f50b750c91bef2df9e83e0214ac727cda04333822a288"),
@@ -247,8 +277,8 @@ def _terminal_fixture_population(manifest, body):
     return directories, files, contents
 
 
-def copy_original117_terminal_fixtures(destination):
-    """Construct a fresh complete historical tree, never repair an acquired one."""
+def copy_original117_admission_fixtures(destination):
+    """Construct the complete tree for explicit source-admission consumers only."""
     destination = Path(destination)
     target = destination / "fixtures"
     if destination.is_symlink() or not destination.is_dir() or target.exists() or target.is_symlink():
@@ -266,6 +296,19 @@ def copy_original117_terminal_fixtures(destination):
         path.chmod(int(files[name]["mode"], 8) & 0o777)
 
 
+def copy_original117_terminal_fixtures(destination):
+    """Preserve the existing terminal construction entry and all its guards."""
+    return copy_original117_admission_fixtures(destination)
+
+
+# Runtime 0.4.1 moved these programs; historical selections keep the exact predecessor bytes.
+V041_PREDECESSORS = {
+    ('scripts/verify-package.sh', 'ea132140d64d2714f5a54356c4b79cd05dd2b32017c38cd2307115adc7ec6978'): 'test-support/v041-predecessor/scripts/verify-package.sh',
+    ('scripts/check-skill-layout-contract.sh', 'b73e014aa4727d064108515fd959f1d9efb799b2afa1d02f0e7677bd51d02988'): 'test-support/v041-predecessor/scripts/check-skill-layout-contract.sh',
+    ('tests/skill-layout-contract.test.sh', '1139d5406839aec5ebdfd82eb0ad63ec9f3c5404cabf3a6c377af0db4a546a7e'): 'test-support/v041-predecessor/tests/skill-layout-contract.test.sh',
+}
+
+
 def selected_input_bytes(name, expected):
     """Use retained specimens only for their explicit source selections."""
     if name == "scripts/run-work-graph-verifier.sh" and expected == ORIGINAL105_RUNNER["sha256"]:
@@ -277,6 +320,8 @@ def selected_input_bytes(name, expected):
             raw = stream.read(ORIGINAL96_CLAIM_CHECKER["bytes"] + 1)
         if len(raw) != ORIGINAL96_CLAIM_CHECKER["bytes"]:
             raise ValueError("fixture does not supply selected source pin: " + name)
+    elif (name, expected) in V041_PREDECESSORS:
+        raw = (ROOT / V041_PREDECESSORS[name, expected]).read_bytes()
     else:
         raw = input_bytes(name)
     if hashlib.sha256(raw).hexdigest() != expected:

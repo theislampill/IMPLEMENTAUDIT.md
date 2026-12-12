@@ -128,18 +128,19 @@ assert groups["Research & Engineering Lineage"] == [
     "research-lineage-statistical-engineering",
     "research-lineage-systems-safety",
     "research-lineage-evolved-css",
+    "research-lineage-s3e",
     "research-lineage-software-architecture",
     "research-lineage-software-maintenance-and-evolution",
     "research-lineage-software-product-line-engineering",
     "research-lineage-evolved-sss",
-    "research-lineage-evolved-bwp",
     "research-lineage-evolved-bwp-business-process-management",
     "research-lineage-evolved-bwp-workflow-management",
     "research-lineage-evolved-bwp-process-mining",
-    "research-lineage-evolved-ama",
+    "research-lineage-evolved-bwp",
     "research-lineage-autonomous-agents",
     "research-lineage-multi-agent-systems",
     "research-lineage-agent-oriented-software-engineering",
+    "research-lineage-evolved-ama",
     "research-lineage-system-identification",
     "research-lineage-programming-language-theory",
     "research-lineage-requirements-engineering",
@@ -148,8 +149,29 @@ assert groups["Research & Engineering Lineage"] == [
     "research-lineage-conceptual-and-model-based-engineering",
     "research-lineage-knowledge-centered-design-and-evaluation",
     "research-lineage-evolved-imke",
-    "research-lineage-s3e",
 ]
+# Keep independent navigation surfaces in the same scientific reading order.
+import html
+import re
+lineage = groups["Research & Engineering Lineage"]
+pages = site["pages"]
+links = [(pages[k]["path"], pages[k]["title"]) for k in lineage]
+assert not any(title.endswith(" — canonical") for _, title in links)
+assert [links[i][1] for i in (5, 9, 13, 17, 18, 22, 26, 30, 34, 38)] == [
+    "Evolved-LAW", "Evolved-SSD", "Evolved-DRF", "Evolved-CSS", "S³E",
+    "Evolved-SSS", "Evolved-BWP", "Evolved-AMA", "Evolved-SPR", "IMKE synthesis"]
+source = Path("docs/portal/pages")
+cards = (source / "reference-index.html").read_text(encoding="utf-8")
+assert [(url, html.unescape(title)) for url, title in re.findall(
+    r'href="\.\./(research-engineering-lineage/[^"]*)"><b>([^<]+)</b>', cards)] == links
+programme = (source / "research-programme.html").read_text(encoding="utf-8")
+table = programme.split('id="current-family-accounts">', 1)[1].split("</table>", 1)[0]
+assert re.findall(r"<strong>([A-Z]+)</strong>", table) == "LAW SSD DRF CSS SSS BWP AMA SPR IMKE".split()
+assert [("research-engineering-lineage/" + url, html.unescape(title)) for url, title
+        in re.findall(r'href="\.\./([^"]+)">([^<]+)</a>', table)] == links[2:]
+overview = (source / "research-lineage-overview.html").read_text(encoding="utf-8")
+reading = overview.split("<ol>", 1)[1].split("</ol>", 1)[0]
+assert re.findall(r'href="([^"]+)"', reading) == [url.split("/", 1)[1] for url, _ in links[2:]]
 assert groups["References"] == ["terminology", "reference-index"]
 assert len(ordered) == meta["page_count"]
 assert meta["portal_version"] == "v2-multipage"
@@ -173,10 +195,14 @@ assert meta["package_identity"]["generated_projections"] == {
     "standalone_compatibility": {"artifact": "IMPLEMENTAUDIT.skill", "layout": "flattened-skill"},
 }
 assert meta["release_url"] == site["release"]["url"]
-assert meta["release_publication_state"] == "published"
-assert site["release"]["milestone"] == "v0.4.0.0"
-assert site["release"]["manifest_version"] == "0.4.0"
-assert site["release"]["audit_ledger_url"].endswith("/v0.4.0.0-release-report.md")
+assert meta["release_publication_state"] == site["release"]["publication_state"]
+assert site["release"]["publication_state"] in {"candidate", "published"}
+shown_label, other_label = (("Release", "Candidate release")
+                            if site["release"]["publication_state"] == "published"
+                            else ("Candidate release", "Release"))
+assert site["release"]["milestone"] == "v0.4.1.0"
+assert site["release"]["manifest_version"] == "0.4.1"
+assert site["release"]["audit_ledger_url"].endswith("/v0.4.1.0-release-report.md")
 audit_trail_source = Path("docs/portal/pages/audit-trail.html").read_text(encoding="utf-8")
 assert "39bf3006df81a12d3c2a32e956cab00c3b3384d9" in audit_trail_source
 assert "e7a733be10338a398d0112454088ae3dc2b56f60" in audit_trail_source
@@ -215,11 +241,11 @@ for page_id in ordered:
     assert 'class="page-context"' not in text
     assert 'class="page-proof-strip"' in text
     assert text.find('class="page-proof-strip"') > text.find("<footer>")
-    assert "<dt>Release</dt>" in text
-    assert "<dt>Candidate release</dt>" not in text
+    assert f"<dt>{shown_label}</dt>" in text
+    assert f"<dt>{other_label}</dt>" not in text
 overview = (out / "index.html").read_text(encoding="utf-8")
-assert "<em>Release</em>" in overview
-assert "<em>Candidate release</em>" not in overview
+assert f"<em>{shown_label}</em>" in overview
+assert f"<em>{other_label}</em>" not in overview
 PY
 then
   ok "metadata, site nav, and page shell agree"
@@ -322,11 +348,15 @@ from pathlib import Path
 
 site = json.loads(Path("docs/portal/site.json").read_text(encoding="utf-8"))
 release = site["release"]
-assert release["publication_state"] == "published"
 status = release["status"].lower()
-assert "published" in status and "independently read back" in status
-for stale in ("candidate public identity", "prepublication", "remain pending"):
-    assert stale not in status, stale
+if release["publication_state"] == "published":
+    assert "published" in status and "independently read back" in status
+    for stale in ("candidate public identity", "prepublication", "remain pending"):
+        assert stale not in status, stale
+else:
+    # Only the current unpublished identity may be a candidate.
+    assert release["publication_state"] == "candidate" and release["milestone"] == "v0.4.1.0"
+    assert "candidate" in status and "published" not in status.replace("unpublished", "")
 
 for path, forbidden in {
     "README.md": (
@@ -342,7 +372,7 @@ for path, forbidden in {
     ),
     "docs/portal/pages/overview.html": (
         "v0.4.0.0 candidate",
-        "Candidate release",
+        *(("Candidate release",) if release["publication_state"] == "published" else ()),
     ),
     "docs/portal/pages/installation.html": (
         "candidate release routes, not evidence that a public release already exists",
@@ -398,13 +428,17 @@ for rel in rel_sources:
     target.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(source, target)
 
-site["release"]["milestone"] = "v0.4.0.0"
-site["release"]["manifest_version"] = "0.4.0"
+# The fixture simulates publication; project a candidate hero label to its published form.
+fixture_overview = fixture_root / "docs" / "portal" / "pages" / "overview.html"
+fixture_overview.write_text(fixture_overview.read_text(encoding="utf-8").replace(
+    "<em>Candidate release</em>", "<em>Release</em>"), encoding="utf-8")
+site["release"]["milestone"] = "v0.4.1.0"
+site["release"]["manifest_version"] = "0.4.1"
 site["release"]["publication_state"] = "published"
-site["release"]["status"] = "v0.4.0.0 is published and independently read back"
+site["release"]["status"] = "v0.4.1.0 is published and independently read back"
 site["release"]["audit_ledger_url"] = (
     "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/main/"
-    "docs/audits/archive/v0.4.0.0-release-report.md"
+    "docs/audits/archive/v0.4.1.0-release-report.md"
 )
 site_path.write_text(json.dumps(site, indent=2) + "\n", encoding="utf-8")
 valid = subprocess.run(
@@ -415,7 +449,7 @@ valid = subprocess.run(
 )
 assert valid.returncode == 0, valid.stderr
 metadata = json.loads((fixture_root / "dist" / "docs-portal" / "docs-metadata.json").read_text(encoding="utf-8"))
-assert metadata["project_milestone"] == "v0.4.0.0", metadata["project_milestone"]
+assert metadata["project_milestone"] == "v0.4.1.0", metadata["project_milestone"]
 assert metadata["package_identity"]["required_skills"] == [
     "implementaudit", "audit-state", "audit-assess", "audit-implement", "audit-andon"
 ]
@@ -467,7 +501,7 @@ assert claude_extension_check.returncode == 0, claude_extension_check.stderr
 shutil.copy2(source_root / ".claude-plugin" / "plugin.json", claude_path)
 
 published_status = site["release"]["status"]
-site["release"]["status"] = "v0.4.0.0 is the candidate public identity"
+site["release"]["status"] = "v0.4.1.0 is the candidate public identity"
 site_path.write_text(json.dumps(site, indent=2) + "\n", encoding="utf-8")
 wrong_publication_status = run_build()
 assert wrong_publication_status.returncode != 0
@@ -492,7 +526,7 @@ assert contract_drift.returncode != 0
 assert "package contract runtime version" in contract_drift.stderr
 shutil.copy2(source_root / "package" / "implementaudit-package.json", contract_path)
 
-site["release"]["milestone"] = "v0.4.1.0"
+site["release"]["milestone"] = "v0.4.2.0"
 site_path.write_text(json.dumps(site, indent=2) + "\n", encoding="utf-8")
 wrong_family = subprocess.run(
     [sys.executable, str(fixture_root / "scripts" / "build-docs-portal.py"), "--out", str(fixture_root / "dist" / "docs-portal")],
@@ -501,9 +535,9 @@ wrong_family = subprocess.run(
     stderr=subprocess.PIPE,
 )
 assert wrong_family.returncode != 0
-assert "does not belong to runtime family 0.4.0" in wrong_family.stderr
+assert "does not belong to runtime family 0.4.1" in wrong_family.stderr
 
-site["release"]["milestone"] = "v0.4.0.0"
+site["release"]["milestone"] = "v0.4.1.0"
 site["release"]["audit_ledger_url"] = (
     "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/main/"
     "docs/audits/archive/v0.3.3.3-release-report.md"
@@ -515,8 +549,8 @@ stale_ledger = subprocess.run(
     stdout=subprocess.PIPE,
     stderr=subprocess.PIPE,
 )
-assert stale_ledger.returncode != 0, "generator accepted a v0.3.3.3 audit ledger for v0.4.0.0"
-assert "must name a non-placeholder v0.4.0.0 markdown ledger" in stale_ledger.stderr
+assert stale_ledger.returncode != 0, "generator accepted a v0.3.3.3 audit ledger for v0.4.1.0"
+assert "must name a non-placeholder v0.4.1.0 markdown ledger" in stale_ledger.stderr
 
 site["release"]["audit_ledger_url"] = "unknown"
 site_path.write_text(json.dumps(site, indent=2) + "\n", encoding="utf-8")
@@ -527,11 +561,11 @@ placeholder_ledger = subprocess.run(
     stderr=subprocess.PIPE,
 )
 assert placeholder_ledger.returncode != 0, "generator accepted a placeholder audit ledger"
-assert "must name a non-placeholder v0.4.0.0 markdown ledger" in placeholder_ledger.stderr
+assert "must name a non-placeholder v0.4.1.0 markdown ledger" in placeholder_ledger.stderr
 
 site["release"]["audit_ledger_url"] = (
     "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/main/"
-    "docs/audits/archive/placeholder-v0.4.0.0-TBD.md"
+    "docs/audits/archive/placeholder-v0.4.1.0-TBD.md"
 )
 site_path.write_text(json.dumps(site, indent=2) + "\n", encoding="utf-8")
 exact_tag_placeholder_ledger = subprocess.run(
@@ -541,13 +575,13 @@ exact_tag_placeholder_ledger = subprocess.run(
     stderr=subprocess.PIPE,
 )
 assert exact_tag_placeholder_ledger.returncode != 0, (
-    "generator accepted placeholder-v0.4.0.0-TBD.md instead of the canonical ledger basename"
+    "generator accepted placeholder-v0.4.1.0-TBD.md instead of the canonical ledger basename"
 )
-assert "must name a non-placeholder v0.4.0.0 markdown ledger" in exact_tag_placeholder_ledger.stderr
+assert "must name a non-placeholder v0.4.1.0 markdown ledger" in exact_tag_placeholder_ledger.stderr
 
 site["release"]["audit_ledger_url"] = (
     "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/main/"
-    "docs/audits/archive/v0.4.0.00-release-report.md"
+    "docs/audits/archive/v0.4.1.00-release-report.md"
 )
 site_path.write_text(json.dumps(site, indent=2) + "\n", encoding="utf-8")
 prefix_collision_ledger = subprocess.run(
@@ -556,8 +590,8 @@ prefix_collision_ledger = subprocess.run(
     stdout=subprocess.PIPE,
     stderr=subprocess.PIPE,
 )
-assert prefix_collision_ledger.returncode != 0, "generator accepted a v0.4.0.00 ledger for v0.4.0.0"
-assert "must name a non-placeholder v0.4.0.0 markdown ledger" in prefix_collision_ledger.stderr
+assert prefix_collision_ledger.returncode != 0, "generator accepted a v0.4.1.00 ledger for v0.4.1.0"
+assert "must name a non-placeholder v0.4.1.0 markdown ledger" in prefix_collision_ledger.stderr
 PY
 then
   ok "explicit portal milestone and matching non-placeholder ledger control release metadata"
@@ -796,17 +830,24 @@ cp -R "$out" "$bad_release_label"
 import sys
 from pathlib import Path
 
+import json
+
 root = Path(sys.argv[1])
+# Swap to the label of the opposite publication state.
+published = json.loads(Path("docs/portal/site.json").read_text(encoding="utf-8"))["release"]["publication_state"] == "published"
+shown, wrong = ("Release", "Candidate release") if published else ("Candidate release", "Release")
+changed = 0
 for path in root.rglob("*.html"):
     text = path.read_text(encoding="utf-8")
-    text = text.replace("<dt>Release</dt>", "<dt>Candidate release</dt>")
-    text = text.replace("<em>Release</em>", "<em>Candidate release</em>")
-    path.write_text(text, encoding="utf-8")
+    mutated = text.replace(f"<dt>{shown}</dt>", f"<dt>{wrong}</dt>").replace(f"<em>{shown}</em>", f"<em>{wrong}</em>")
+    changed += mutated != text
+    path.write_text(mutated, encoding="utf-8")
+assert changed
 PY
 if "${py_cmd[@]}" scripts/check-docs-portal.py "$bad_release_label" >/dev/null 2>&1; then
-  fail_check "check-docs-portal.py accepted a candidate label for published output"
+  fail_check "check-docs-portal.py accepted a label of the opposite publication state"
 else
-  ok "check-docs-portal.py rejects a candidate label for published output"
+  ok "check-docs-portal.py rejects a label of the opposite publication state"
 fi
 
 cp -R "$out" "$bad_overview_release"
@@ -1318,6 +1359,23 @@ with tempfile.TemporaryDirectory(prefix="claim-language-") as directory:
         elif not allowed and (relative not in result.stderr or reason not in result.stderr):
             failures.append((number, "wrong failure boundary", result.stderr))
         fixture.unlink()
+
+    # Keep rule-major diagnostics even when raw matches occur out of order.
+    relative = "docs/reviews/claim-language-mixed.md"
+    third = "current release-gate-verified public release is " + chr(96) + "v0.3.3.0" + chr(96)
+    sixth = "live public " + "v0.2.9.0 release"
+    mit, apache = "MIT " + "License", "Apache " + "License"
+    (fixture_root / relative).write_text(
+        f"{sixth}\nordinary text\n{third}\n{mit} and {apache}\n", encoding="utf-8")
+    result = subprocess.run(["bash", "scripts/check-public-claim-boundaries.sh"],
+                            cwd=fixture_root, capture_output=True, text=True)
+    license_reason = "license claim requires a LICENSE file or owner-selected license evidence"
+    expected = (
+        f"{relative}:3: current release claim must not pin the superseded v0.3.3.0 public release: {third}\n"
+        f"{relative}:1: current release install example must not point at the prior public release: {sixth}\n"
+        f"{relative}:4: {license_reason}: {mit.lower()}\n"
+        f"{relative}:4: {license_reason}: {apache.lower()}\n")
+    assert (result.returncode, result.stdout, result.stderr) == (1, "", expected), result
 assert not failures, failures
 print(f"public claim language controls: {len(checks)} passed")
 PY
@@ -1333,7 +1391,11 @@ from pathlib import Path
 
 Path(sys.argv[1]).write_text("Local installs do not " + "auto-" + "update.\n", encoding="utf-8")
 PY
+# Both adjacent assertions concern the same unmodified benign fixture.
+unset benign_claim_scan_ok
+benign_claim_scan_ok=0
 if bash scripts/check-public-claim-boundaries.sh >/dev/null 2>&1; then
+  benign_claim_scan_ok=1
   ok "check-public-claim-boundaries.sh allows negative local install update context"
 else
   fail_check "check-public-claim-boundaries.sh rejected negative local install update context"
@@ -1341,7 +1403,7 @@ fi
 
 if grep -Fq 'S³E held-out source mutation false-passed' \
      scripts/check-public-claim-boundaries.sh &&
-   bash scripts/check-public-claim-boundaries.sh >/dev/null 2>&1; then
+   [ "$benign_claim_scan_ok" = 1 ]; then
   ok "public-claim acceptance guards S³E title/no-mode/cheap-path held-outs"
 else
   fail_check "public-claim acceptance lacks S³E source-coupled held-outs"
