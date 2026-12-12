@@ -19,6 +19,21 @@ require_python() {
 
 # Every caller takes its own fresh read. The descriptor checks and byte
 # limits are shared, never a prior observation or authorization.
+live_record_syntax() {
+  cat <<'PY'
+def live_lines(text):
+    fence=""
+    for line in text.splitlines():
+        m=re.match(r"^\s*(\x60{3,}|~{3,})(.*)$",line)
+        if fence:
+            if m and m[1].startswith(fence) and not m[2].strip():
+                fence=""
+        elif m:
+            fence=m[1]
+        else:
+            yield line
+PY
+}
 record_reader() {
   cat <<'PY'
 import hashlib,os,stat
@@ -62,10 +77,31 @@ PY
 # Both disposition and DONE consume logical phase rows from the same
 # pinned validator. The standalone continuity transport has no phase helper.
 phase_parser() {
+  live_record_syntax
   cat <<'PY'
 import os,re,shlex,sys
 
 from pathlib import Path
+
+def table_rows(text, *, unique_headers=False, decision_columns=(), cell_padding=' \t`',phases=False):
+    header=None
+    for line in text.splitlines():
+        if not line.startswith('|'): header=None;continue
+        cells=[c.strip(cell_padding) for c in line.split('|')[1:-1]]
+        if cells and all(re.fullmatch(r':?-+:?',c) for c in cells):continue
+        if header is None:
+            if phases and not (cells[:1]==["Phase"] or cells[:2]==["#","Phase"]):continue
+            # Require unique decision keys without changing explanatory tables.
+            names=set(cells)
+            decision=any(set(columns)<=names for columns in decision_columns)
+            if (phases or unique_headers or decision) and len(cells)!=len(names):raise ValueError('duplicate record table header')
+            header=cells;continue
+        if len(cells)!=len(header):raise ValueError('malformed record table')
+        yield dict(zip(header,cells))
+
+
+def phase_rows(text):
+    return table_rows("\n".join(live_lines(text)),phases=True)
 
 def phase_status(text):
     parts=re.split(r"(?m)^IMPLEMENTAUDIT_PHASE_DONE[ \t]*\r?$",text)
@@ -83,10 +119,8 @@ def family(status):
         return "open"
 
 def live_review(text):
-    fenced=False
-    for line in text.splitlines():
-        if line.startswith("```"):fenced=not fenced
-        elif not fenced and re.match(r"^\s*(successor-review|lane-status)\s*:",line,re.I):
+    for line in live_lines(text):
+        if re.match(r"^\s*(successor-review|lane-status)\s*:",line,re.I):
             if not re.fullmatch(r"lane-status:\s*executed\s*",line):return True
     return False
 
@@ -298,22 +332,6 @@ def needed(mapping,key):
     if not concrete(value): refuse('missing concrete '+key)
     return value
 
-def table_rows(text, *, unique_headers=False, decision_columns=(), cell_padding=' \t`'):
-    header=None
-    for line in text.splitlines():
-        if not line.startswith('|'): header=None;continue
-        cells=[c.strip(cell_padding) for c in line.split('|')[1:-1]]
-        if cells and all(re.fullmatch(r':?-+:?',c) for c in cells):continue
-        if header is None:
-            # Require unique decision keys without changing explanatory tables.
-            names=set(cells)
-            decision=any(set(columns)<=names for columns in decision_columns)
-            if (unique_headers or decision) and len(cells)!=len(names):refuse('duplicate record table header')
-            header=cells;continue
-        if len(cells)!=len(header):refuse('malformed record table')
-        yield dict(zip(header,cells))
-
-
 def current_andon_rows(state):
     sections=[body for title,_,body in
               (part.partition('\n') for part in re.split(r'(?m)^## ',state)[1:])
@@ -482,7 +500,7 @@ try:
             declared=[] if raw=='none' else [contained(p.strip(' `')) for p in raw.split(',')]
             if sorted(map(str,evidence))!=sorted(map(str,declared)) or len(set(evidence))!=len(evidence):refuse('applicable closure evidence inventory differs from supplied inputs')
             if inventory_fields.get('Steer directory') not in {str(root),'<run-root>'}:refuse('closure steer inventory does not select this run root')
-            phases=[row for row in table_rows(roadmap, decision_columns=(('Status','Phase'),('Status','#'))) if 'Status' in row and ('Phase' in row or '#' in row)]
+            phases=list(phase_rows(roadmap))
             if not phases:refuse('no declared phase population')
             numbers=set()
             for row in phases:
@@ -493,25 +511,38 @@ try:
                 if number in numbers:refuse("duplicate terminal phase")
                 numbers.add(number)
                 phase=contained('phases/phase-'+number+'.md');phase_text=safe_read(phase)[0].decode('utf-8')
+                phase_text="\n".join(live_lines(phase_text))
                 ids=re.findall(r"(?m)^(?:Phase:[ \t]*|# Phase[ \t]+)(\d+)(?=\s|$)",phase_text)
-                if any(n!=number for n in ids):refuse("phase identity differs")
+                if set(ids)!={number}:refuse("phase identity differs")
                 if any(value.strip() not in {'','none'} for value in re.findall(r'(?m)^Scarce resource budget:(.*)$',safe_read(phase)[0].decode('utf-8'))):refuse('unsupported active rehearsal dependency')
                 run(['bash',str(owner/'validate-phase.sh'),str(phase)])
-                status=row["Status"].lower()
+                status=row.get("Status","").lower()
                 completed={"done","changed","verified","pass","complete","completed","closed"}
                 local=phase_status(phase_text)
                 if status=="deferred" and local==status:
                     tail=re.split(r"(?m)^IMPLEMENTAUDIT_PHASE_DONE[ \t]*\r?$",phase_text)[-1]
-                    decision=fields(tail).get("Owner decision")
+                    decision=fields(re.split(r"(?m)^#+\s",tail)[0]).get("Owner decision")
                     if not concrete(decision) or "{{" in decision:refuse("deferred phase lacks owner decision")
                 elif status not in completed or local not in completed:
                     refuse("nonterminal declared phase or mismatched disposition")
                 else:
-                    verification=re.split(r"(?m)^IMPLEMENTAUDIT_PHASE_VERIFY[ \t]*\r?$",phase_text)
-                    if len(verification)<2:refuse("phase lacks verification")
-                    verification=re.split(r"(?m)^(?:AGENTS_UPDATE_DECISION|IMPLEMENTAUDIT_PHASE_DONE)[ \t]*\r?$",verification[-1])[0]
-                    if re.search(r'(?m)^\s*- \[ \]',phase_text) or re.search(r'(?im)^\s*-\s*\[(?:pass\|)?fail\]',verification):
-                        refuse('phase has unverified required criterion')
+                    markers=re.findall(r"(?m)^(IMPLEMENTAUDIT_PHASE_(?:START|VERIFY|DONE)|AGENTS_UPDATE_DECISION|CONTINUITY_DECISION)[ \t]*$",phase_text)
+                    if markers!="IMPLEMENTAUDIT_PHASE_START IMPLEMENTAUDIT_PHASE_VERIFY AGENTS_UPDATE_DECISION CONTINUITY_DECISION IMPLEMENTAUDIT_PHASE_DONE".split():
+                        refuse("phase verification order")
+                    results=phase_text.split(markers[1],1)[1].split(markers[2],1)[0]
+                    criteria=re.split(r"(?m)^## Acceptance criteria\b.*$",phase_text)
+                    if len(criteria)!=2:refuse("missing or duplicate acceptance criteria")
+                    section=re.split(r"(?m)^## |^---$",criteria[1])[0]
+                    items=re.findall(r"(?m)^\s*-\s+(.+)$",section)
+                    verdicts=re.findall(r"(?im)^\s*-\s*\[([^]]+)\][ \t]*(.*)$",results)
+                    if not items or len(items)!=len(verdicts):refuse("phase has unverified required criterion")
+                    for item,(verdict,detail) in zip(items,verdicts):
+                        label=re.sub(r"^\[[xX]\]\s*","",item).strip()+":"
+                        if item.startswith("[ ]") or verdict.lower()!="pass" or not detail.startswith(label) or not concrete(detail[len(label):].strip()) or "{{" in detail:
+                            refuse("phase has unverified required criterion")
+            cursor=current.get("Phase","")
+            if cursor.isdigit() and cursor not in numbers and (int(cursor)!=max(map(int,numbers))+1 or (root/"phases"/("phase-"+cursor+".md")).exists()):
+                refuse("undeclared current phase")
             for verdict in re.findall(r'(?m)^cold-review: disposition: ([^|]+)',state):
                 if verdict.strip()!='PASS':refuse('nonterminal current cold-review disposition')
             for section,allowed in (('AGENTS_UPDATE_DECISION',{'updated','not warranted','OWNER DECISION'}),('CONTINUITY_DECISION',{'none','updated','deferred','OWNER DECISION'})):
@@ -1185,20 +1216,16 @@ check_background_chains() {
 check_done_phase_captures() {
   local phase capture target expected_line snapshot
   { phase_parser; cat <<'PY'
-root,roadmap=map(Path,sys.argv[1:])
+root,roadmap=map(Path,sys.argv[1:3])
+root=root.absolute()
 fallback={}
-column=None
 if roadmap.is_file():
-    for line in roadmap.read_text(encoding="utf-8").splitlines():
-        if not line.startswith("|"):
-            if line.strip():column=None
-            continue
-        cells=[c.strip().lower() for c in line.split("|")[1:-1]]
-        if not cells:continue
-        if cells[0]=="phase" or cells[:2]==["#","phase"]:
-            column=cells.index("status") if "status" in cells else None
-        elif column is not None and column<len(cells):
-            fallback.setdefault(cells[0],family(cells[column]))
+    for row in phase_rows(roadmap.read_text(encoding="utf-8")):
+        n=row.get("#",row.get("Phase",""))
+        if n.isdigit() and not (root/"phases"/("phase-"+n+".md")).is_file():
+            raise ValueError("ROADMAP names phase "+n+" but phases/phase-"+n+".md is missing")
+        fallback.setdefault(n,family(row.get("Status","").lower()))
+if sys.argv[3]!="full":sys.exit(0)
 captures=set()
 for phase in sorted((root/"phases").rglob("phase-*.md")):
     if not phase.is_file() or phase.is_symlink():continue
@@ -1211,7 +1238,7 @@ for phase in sorted((root/"phases").rglob("phase-*.md")):
                 if "\0" in value:raise ValueError("invalid phase evidence")
                 sys.stdout.buffer.write(value.encode()+b"\0")
 PY
-  } | "${reader_py[@]}" - "$run_root" "$roadmap" > "$validation_snapshots/captures" ||
+  } | "${reader_py[@]}" - "$run_root" "$roadmap" "$mode" > "$validation_snapshots/captures" ||
     { err "invalid phase evidence"; return; }
   while IFS= read -r -d '' phase && IFS= read -r -d '' capture &&
         IFS= read -r -d '' target && IFS= read -r -d '' expected_line; do
@@ -1312,7 +1339,7 @@ esac
 # not controller/host currentness. Legacy records otherwise have no final pair
 # token, so a stable individual late read would miss earlier structural drift.
 yield_read_identity() {
-  { record_reader; cat <<'PYIDENTITY'
+  { record_reader; live_record_syntax; cat <<'PYIDENTITY'
 import hashlib,json,os,re,stat,sys
 from contextlib import nullcontext
 from pathlib import Path,PurePosixPath
@@ -1381,10 +1408,7 @@ def successor_review(path,snapshot=None,*,capture=False):
     for source in direct:
         text=read(source,snapshot=snapshot/source.name if snapshot is not None and capture else None)
         expected[source.name]=records[str(source.absolute())][1]
-        fenced=False
-        for line in text.splitlines():
-            if line.startswith('```'):fenced=not fenced;continue
-            if fenced:continue
+        for line in live_lines(text):
             if line.startswith('successor-review:'):
                 file_fields={'predecessor_packet_scope_file','packet_scope_file'}
                 finding_fields={'provisional_findings_carried'}
@@ -1426,7 +1450,7 @@ try:
             try:read(path,snapshot=snapshot)
             except (OSError,ValueError) as exc:
                 raise Unsupported('repository successor review owner unavailable: '+str(exc))
-            if records[str(path.absolute())][1]!='bb037b616f9e499bcccd2432f00b4467c831068b3681f924d9911efee4cfdee3':
+            if records[str(path.absolute())][1]!='c2f4a7bae548d0daa70c60b8b726544636be77be06ca912a6c5abb139d6689a9':
                 raise Unsupported('repository successor review owner bytes are not qualified')
         elif kind in {'--successor-review','--successor-review-current'}:
             if snapshot is None:raise ValueError('successor snapshot destination is required')
@@ -1603,9 +1627,8 @@ else
   done
 fi
 
-if [ "$mode" = full ] && [ -d "$run_root/phases" ]; then
+if [ -d "$run_root/phases" ]; then
   check_done_phase_captures
-
 fi
 
 if [ -f "$state" ]; then
@@ -1822,57 +1845,8 @@ fi
 # #87 execution identity is prospective. Legacy roots without a row remain
 # valid. New rows use the sibling-harness vocabulary exactly once; a requested
 # versus actual mismatch is transport, never an independent/bound executor.
-if [ -f "$state" ] && grep -qi '^[[:space:]]*model-identity:' "$state"; then
-  identity_total="$(grep -Eic '^[[:space:]]*model-identity:' "$state")"
-  identity_valid="$(grep -Ec '^model-identity: requested_model: [^|[:space:]][^|]* \| actual_model: [^|[:space:]][^|]* \| evidence: (self-report|host-event:[^|[:space:]][^|]*) \| claims: (bound|IDENTITY_UNBOUND)$' "$state" || true)"
-  [ "$identity_total" -eq "$identity_valid" ] \
-    || err "STATE.md model-identity row must use exact requested_model / actual_model / evidence / claims grammar"
-  has_transport="$(awk -F'|' '
-    /^## Andon log/ { f=1; next }
-    f && /^## / { f=0 }
-    f && /^\|/ {
-      c=$5; gsub(/^[ \t]+|[ \t]+$/, "", c)
-      if (c == "transport-infrastructure") found=1
-    }
-    END { print found ? "yes" : "no" }
-  ' "$state")"
-  while IFS= read -r identity_line; do
-    [ -n "$identity_line" ] || continue
-    requested="$(printf '%s\n' "$identity_line" | sed -E 's/^model-identity: requested_model: ([^|]+) \|.*/\1/; s/[[:space:]]+$//')"
-    actual="$(printf '%s\n' "$identity_line" | sed -E 's/.*\| actual_model: ([^|]+) \|.*/\1/; s/[[:space:]]+$//')"
-    identity_evidence="$(printf '%s\n' "$identity_line" | sed -E 's/.*\| evidence: ([^|]+) \|.*/\1/; s/[[:space:]]+$//')"
-    claims="$(printf '%s\n' "$identity_line" | sed -E 's/.*\| claims: ([^|]+)$/\1/; s/[[:space:]]+$//')"
-    if [ "$requested" = "$actual" ]; then
-      [ "$claims" = bound ] \
-        || err "STATE.md equal requested_model/actual_model must keep claims bound"
-    else
-      [ "$claims" = IDENTITY_UNBOUND ] \
-        || err "STATE.md model substitution must mark claims IDENTITY_UNBOUND"
-      [ "$has_transport" = yes ] \
-        || err "STATE.md model substitution requires a transport-infrastructure Andon row"
-      event_bound="$(TOKEN="$identity_evidence" INCIDENT="model substitution: $requested -> $actual" awk -F'|' '
-        /^## Andon log/ { f=1; next }
-        f && /^## / { f=0 }
-        f && /^\|/ {
-          c=$5; gsub(/^[ \t]+|[ \t]+$/, "", c)
-          e=$8; gsub(/^[ \t]+|[ \t]+$/, "", e)
-          a=$6; gsub(/^[ \t]+|[ \t]+$/, "", a)
-          if (c == "transport-infrastructure" && e == ENVIRON["TOKEN"] &&
-              (e != "self-report" || a == ENVIRON["INCIDENT"])) found=1
-        }
-        END { print found ? "yes" : "no" }
-      ' "$state")"
-      [ "$event_bound" = yes ] \
-        || err "STATE.md model substitution evidence must bind the transport-infrastructure Andon evidence cell"
-    fi
-  done < <(grep -E '^model-identity:' "$state" || true)
-fi
-
-# #86 cold-review provenance is prospective. Legacy roots without a row stay
-# valid. Once declared, every disposition resolves a contained attestation;
-# an authoring-context report is retained as self-critique but cannot satisfy
-# the independent cold-review gate.
-if [ -f "$state" ] && grep -qi '^[[:space:]]*cold-review[[:space:]]*:' "$state"; then
+# #86 receives the same canonical identity rows for cold attestations.
+if [ -f "$state" ] && grep -Eqi '^[[:space:]]*(model-identity:|cold-review[[:space:]]*:)' "$state"; then
   {
     if [ "$nonterminal_yield" = yes ]; then
       while IFS= read -r attestation; do
@@ -1897,6 +1871,41 @@ def die(message):
     raise SystemExit(1)
 
 
+identity_re = re.compile(
+    r"model-identity: requested_model: ([^|\s][^|]*) \| actual_model: ([^|\s][^|]*) \| "
+    r"evidence: (self-report|host-event:[^|\s][^|]*) \| claims: (bound|IDENTITY_UNBOUND)")
+transport = []
+in_log = False
+for line in lines:
+    if line.startswith("## "):
+        in_log = line == "## Andon log"
+    if in_log and line.startswith("|"):
+        cells = [c.strip() for c in line.split("|")]
+        if len(cells) >= 9 and cells[4] == "transport-infrastructure":
+            transport.append((cells[7], cells[5]))
+
+identities = []
+for line in lines:
+    if not re.match(r"^\s*model-identity\s*:", line, re.I):
+        continue
+    parsed = identity_re.fullmatch(line)
+    if not parsed:
+        die("STATE.md model-identity row must use exact requested_model / actual_model / evidence / claims grammar")
+    requested, actual, evidence, claims = (v.strip() for v in parsed.groups())
+    if requested == actual:
+        if claims != "bound":
+            die("STATE.md equal requested_model/actual_model must keep claims bound")
+    else:
+        if claims != "IDENTITY_UNBOUND":
+            die("STATE.md model substitution must mark claims IDENTITY_UNBOUND")
+        if not transport:
+            die("STATE.md model substitution requires a transport-infrastructure Andon row")
+        incident = f"model substitution: {requested} -> {actual}"
+        if not any(token == evidence and (token != "self-report" or why == incident)
+                   for token, why in transport):
+            die("STATE.md model substitution evidence must bind the transport-infrastructure Andon evidence cell")
+    identities.append((requested, actual, claims))
+
 near = [line for line in lines if re.match(r"^\s*cold-review\s*:", line, re.I)]
 exact = [line for line in lines if line.startswith("cold-review:")]
 if len(near) != len(exact):
@@ -1917,10 +1926,7 @@ for line in exact:
     match = row_re.fullmatch(line)
     if not match:
         die("STATE.md cold-review row must use exact disposition and attestation grammar")
-    disposition = match.group(1)
-    rel = match.group(2)
-    declared_base = match.group(3)
-    declared_head = match.group(4)
+    disposition, rel, declared_base, declared_head = match.groups()
     pure = pathlib.PurePosixPath(rel)
     if pure.is_absolute() or ".." in pure.parts or "." in pure.parts or ":" in rel or "\\" in rel:
         die("cold-review attestation path must be safe and run-root-relative")
@@ -1951,15 +1957,12 @@ for line in exact:
         if not value:
             die(f"cold-review attestation {key} is empty")
         values[key] = value
-    if values["authoring_context_reuse"] not in {"yes", "no"}:
-        die("cold-review authoring_context_reuse must be yes or no")
-    if values["other_reviewer_output_seen"] not in {"yes", "no"}:
-        die("cold-review other_reviewer_output_seen must be yes or no")
+    for key in ("authoring_context_reuse", "other_reviewer_output_seen"):
+        if values[key] not in {"yes", "no"}:
+            die(f"cold-review {key} must be yes or no")
     if values["authoring_context_reuse"] == "yes":
         die("authoring-context reuse labels self-critique and cannot discharge cold review")
-    for key in ("base_sha", "head_sha"):
-        if not re.fullmatch(r"[0-9a-f]{40}", values[key]):
-            die(f"cold-review {key} must be full lowercase 40-hex")
+    # The exact STATE row already requires full lowercase commit IDs.
     if values["base_sha"] != declared_base or values["head_sha"] != declared_head:
         die("cold-review attestation base/head must match the STATE review identity")
 
@@ -1968,27 +1971,11 @@ for line in exact:
     if len(report_state_near) != 1 or len(report_state_exact) != 1:
         die("cold-review artifact requires exactly one Report state: FINAL")
 
-    identity_re = re.compile(
-        r"^model-identity: requested_model: ([^|\s][^|]*) \| "
-        r"actual_model: ([^|\s][^|]*) \| evidence: "
-        r"(?:self-report|host-event:[^|\s][^|]*) \| "
-        r"claims: (bound|IDENTITY_UNBOUND)$"
-    )
-    identities = []
-    for state_line in lines:
-        identity_match = identity_re.fullmatch(state_line)
-        if identity_match:
-            identities.append(tuple(item.strip() for item in identity_match.groups()))
-    matching_identity = [
-        item for item in identities
-        if item[0] == values["requested_model"] and item[1] == values["actual_model"]
-    ]
-    if len(matching_identity) != 1:
+    matches = [claims for requested,actual,claims in identities
+               if requested==values["requested_model"] and actual==values["actual_model"]]
+    if len(matches)!=1:
         die("cold-review attestation model pair must match one canonical STATE model-identity row")
-    expected_claims = "bound" if values["requested_model"] == values["actual_model"] else "IDENTITY_UNBOUND"
-    if matching_identity[0][2] != expected_claims:
-        die("cold-review attestation model pair conflicts with STATE identity claims")
-    if disposition == "PASS" and expected_claims != "bound":
+    if disposition=="PASS" and matches[0]!="bound":
         die("cold-review PASS requires bound requested_model and actual_model identity")
 
     allowed = {"PASS", "GAP-REVISE", "BLOCKED", "OWNER DECISION"}
@@ -1996,14 +1983,12 @@ for line in exact:
     terminal = [item for item in report if item in allowed]
     if len(terminal) != 1 or not nonempty or nonempty[-1] != disposition:
         die("cold-review artifact requires one exact final disposition matching STATE")
-    for prefix in ("Verdict:", "Disposition:", "cold-review-disposition:"):
-        near_rows = [item for item in report if re.match(rf"^\s*{re.escape(prefix[:-1])}\s*:", item, re.I)]
-        exact_rows = [item for item in report if item.startswith(prefix)]
-        if len(near_rows) != len(exact_rows):
-            die(f"cold-review artifact {prefix[:-1]} rows require exact grammar")
-        for item in exact_rows:
-            value = item.split(":", 1)[1].strip()
-            if value not in allowed or value != disposition:
+    for item in report:
+        match = re.match(r"^\s*(Verdict|Disposition|cold-review-disposition)\s*:", item, re.I)
+        if match:
+            if not item.startswith(("Verdict:", "Disposition:", "cold-review-disposition:")):
+                die(f"cold-review artifact {match[1]} rows require exact grammar")
+            if item.partition(":")[2].strip()!=disposition:
                 die("cold-review artifact contains a contradictory disposition")
 
     def git(*args):
@@ -2083,84 +2068,51 @@ if [ "$review_required" = 1 ]; then
   fi
 fi
 
-if [ -f "$state" ] && grep -qi '^## Context epochs and instruction applicability' "$state"; then
-  current_epoch="$(sed -n 's/^Current epoch: //p' "$state")"
-  if ! printf '%s\n' "$current_epoch" | grep -Eq '^(e[1-9][0-9]*|G[0-9A-F]{4})$' \
-      || [ "$current_epoch" = G0000 ]; then
-    err "STATE.md Current epoch must be a positive legacy eNN identity or canonical G plus uppercase HEX4"
-  fi
-  bad_epoch_id="$(awk -F'|' '
-    /^## Context epochs and instruction applicability/ { f=1; next }
-    f && /^## / { f=0 }
-    f && /^\|/ {
-      e=$2; gsub(/^[ \t]+|[ \t]+$/, "", e)
-      if (e ~ /^[eGg]/ &&
-          (e !~ /^(e[1-9][0-9]*|G[0-9A-F]{4})$/ || e == "G0000")) print e
-    }' "$state")"
-  if [ -n "$bad_epoch_id" ]; then
-    err "STATE.md epoch row(s) use malformed durable generation identities: $(printf '%s' "$bad_epoch_id" | tr '\n' ' ')"
-  fi
-  native_rotation_epoch=""
-  [ "$selection_rc" -ne 0 ] || native_rotation_epoch="$current_epoch"
-  bad_prov="$(awk -F'|' -v native_epoch="$native_rotation_epoch" '
-    /^## Context epochs and instruction applicability/ { f=1; next }
-    f && /^## / { f=0 }
-    f && /^\|[[:space:]]*(e[1-9][0-9]*|G[0-9A-F]{4})[[:space:]]*\|/ {
-      p=$3; gsub(/^[ \t]+|[ \t]+$/, "", p)
-      e=$2; gsub(/^[ \t]+|[ \t]+$/, "", e)
-      note=$7; gsub(/^[ \t]+|[ \t]+$/, "", note)
-      bound_rotation=(native_epoch != "" && p == "canonical-state-rotation" &&
-                      (e != native_epoch || note == "native pointer JOIN"))
-      bound_correction=(native_epoch != "" && p == "erroneous-invalidation-correction" &&
-                        e == native_epoch && note == "native pointer JOIN")
-      # Structural validation only. Claim owns the progress intent and receipt.
-      progress=(p == "ordinary-progress" && e ~ /^G[0-9A-F]{4}$/ && e != "G0000" && e != "G0001")
-      if (!progress && p !~ /^(host-reported-compaction|new-session|handoff-resume|manual-resume|inferred-context-gap)$/ && !bound_rotation && !bound_correction) print e
-    }' "$state")"
-  if [ -n "$bad_prov" ]; then
-    err "STATE.md epoch row(s) with invalid boundary provenance: $(printf '%s' "$bad_prov" | tr '\n' ' ') (allowed: host-reported-compaction / new-session / handoff-resume / manual-resume / inferred-context-gap / ordinary-progress for typed updates; never fabricate a compaction)"
-  fi
-  bad_instr="$(awk -F'|' '
-    /^## Context epochs and instruction applicability/ { f=1; next }
-    f && /^## / { f=0 }
-    f && /^\|[[:space:]]*i[0-9]+[[:space:]]*\|/ {
-      k=$4; gsub(/^[ \t]+|[ \t]+$/, "", k)
-      s=$8; gsub(/^[ \t]+|[ \t]+$/, "", s)
-      n=$2; gsub(/^[ \t]+|[ \t]+$/, "", n)
-      okk = (k ~ /^(one-shot-action|standing-constraint|standing-authorization|persistent-objective|query-or-information-request)$/)
-      oks = (s ~ /^(active|satisfied|superseded|revoked|expired|ambiguous)$/)
-      if (!okk || !oks) print n
-    }' "$state")"
-  if [ -n "$bad_instr" ]; then
-    err "STATE.md instruction row(s) with invalid kind/status token: $(printf '%s' "$bad_instr" | tr '\n' ' ') (kind: one-shot-action / standing-constraint / standing-authorization / persistent-objective / query-or-information-request; status: active / satisfied / superseded / revoked / expired / ambiguous)"
-  fi
-  no_ev="$(awk -F'|' '
-    /^## Context epochs and instruction applicability/ { f=1; next }
-    f && /^## / { f=0 }
-    f && /^\|[[:space:]]*i[0-9]+[[:space:]]*\|/ {
-      s=$8; gsub(/^[ \t]+|[ \t]+$/, "", s)
-      ev=$9; gsub(/^[ \t]+|[ \t]+$/, "", ev)
-      n=$2; gsub(/^[ \t]+|[ \t]+$/, "", n)
-      if (s ~ /^(satisfied|superseded|revoked|expired)$/ &&
-          (ev == "" || ev ~ /^-+$/)) print n
-    }' "$state")"
-  if [ -n "$no_ev" ]; then
-    err "STATE.md instruction row(s) with terminal status but no status evidence: $(printf '%s' "$no_ev" | tr '\n' ' ') (satisfied/superseded/revoked/expired require evidence — a bare terminal claim is the replay hazard #35 forbids)"
-  fi
-fi
-
+# Check the selected epoch, instruction records and anchor lengths in one
+# structural observation. Claim still owns progress intent and receipt.
 if [ -f "$state" ]; then
-  short_anchors="$(grep -oE '@[0-9a-f]{7,}' "$state" 2>/dev/null \
-    | grep -vE '^@[0-9a-f]{40}$' || true)"
-  if [ -n "$short_anchors" ]; then
-    err "STATE.md evidence anchor(s) not full 40-hex SHAs: $(printf '%s' "$short_anchors" | tr '\n' ' ')"
-  fi
-fi
-
-if [ -f "$roadmap" ] && [ -d "$run_root/phases" ]; then
-  while IFS= read -r n; do
-    [ -f "$run_root/phases/phase-$n.md" ] || err "ROADMAP names phase $n but phases/phase-$n.md is missing"
-  done < <(grep -oE '^\| *[0-9]+ *\|' "$roadmap" 2>/dev/null | grep -oE '[0-9]+' | sort -un)
+  awk -F'|' -v native="$selection_rc" '
+    BEGIN {id_count=0}
+    function trim(v) {gsub(/^[ \t]+|[ \t]+$/, "", v);return v}
+    function bad(msg,id) {print "validate-run-root: STATE.md " msg ": " id > "/dev/stderr";failed=1}
+    {
+      line=$0
+      while (match(line,/@[0-9a-f]{7,}/)) {
+        if (RLENGTH!=41) bad("evidence anchor(s) not full 40-hex SHAs",substr(line,RSTART,RLENGTH))
+        line=substr(line,RSTART+RLENGTH)
+      }
+    }
+    /^Current epoch: / {epoch=substr($0,16);epochs++}
+    /^## / {active=($0~/^## Context epochs and instruction applicability/);if(tolower($0)~/^## context epochs and instruction applicability/)required=1;next}
+    active && /^\|/ {
+      id=trim($2)
+      if (id~/^[eGg]/) {
+        if (id!~/^(e[1-9][0-9]*|G[0-9A-F]{4})$/ || id=="G0000") bad("malformed durable generation identities",id)
+        else {owner[id_count]=trim($3);note[id_count]=trim($7);ids[id_count++]=id}
+      }
+      if (id~/^i[0-9]+$/) {
+        k=trim($4);s=trim($8)
+        if (k!~/^(one-shot-action|standing-constraint|standing-authorization|persistent-objective|query-or-information-request)$/ ||
+            s!~/^(active|satisfied|superseded|revoked|expired|ambiguous)$/) bad("instruction row(s) with invalid kind/status token",id)
+        if (s~/^(satisfied|superseded|revoked|expired)$/ && trim($9)~/^-*$/)
+          bad("instruction row(s) with terminal status but no status evidence",id)
+      }
+    }
+    END {
+      if (required && (epochs!=1 || epoch!~/^(e[1-9][0-9]*|G[0-9A-F]{4})$/ || epoch=="G0000"))
+        bad("Current epoch must be a positive legacy eNN identity or canonical G plus uppercase HEX4",epoch)
+      for (i=0;i<id_count;i++) {
+        e=ids[i];p=owner[i]
+        if (p~/^(host-reported-compaction|new-session|handoff-resume|manual-resume|inferred-context-gap)$/)continue
+        if (p=="ordinary-progress" && e~/^G/ && e!="G0001")continue
+        if (native==0) {
+          if (p=="canonical-state-rotation" && (e!=epoch || note[i]=="native pointer JOIN"))continue
+          if (p=="erroneous-invalidation-correction" && e==epoch && note[i]=="native pointer JOIN")continue
+        }
+        bad("epoch row(s) with invalid boundary provenance",e)
+      }
+      if (failed) exit 1
+    }' "$state" || err "state evidence validation failed"
 fi
 
 check_background_chains "$run_root" "$state"

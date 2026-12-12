@@ -227,6 +227,7 @@ class MutationCanonicalTests(reader.CanonicalReaderTests):
         self.target_before = records.producer_identity(target)
         phase = self.write_phase()
         phase_bytes = phase.read_bytes().replace(b'- [ ]', b'- [x]').replace(b'Status recorded here.', b'Status: done')
+        phase_bytes = phase_bytes.replace(b'Criteria results, mandatory command outputs, cleanliness readback recorded here.', b"- [pass] app.txt first line reads 'Hello': constructed greeting fixture first-line check")
         phase.write_bytes(phase_bytes)
         argv = ['bash', self.scripts / 'validate-phase.sh', '--mutation-authority', phase,
                 '--phase', '1', '--step', '1', '--repo-root', self.repo, '--run-root', self.run]
@@ -277,6 +278,7 @@ class MutationCanonicalTests(reader.CanonicalReaderTests):
         (out / 'candidate.bin').write_bytes(b'Hello\n')
         phase = self.write_phase()
         phase_bytes = phase.read_bytes().replace(b'- [ ]', b'- [x]').replace(b'Status recorded here.', b'Status: done')
+        phase_bytes = phase_bytes.replace(b'Criteria results, mandatory command outputs, cleanliness readback recorded here.', b"- [pass] app.txt first line reads 'Hello': constructed greeting fixture first-line check")
         phase.write_bytes(phase_bytes)
         argv = ['bash', self.scripts / 'validate-phase.sh', '--mutation-authority', phase,
                 '--phase', '1', '--step', '1', '--repo-root', self.repo, '--run-root', self.run]

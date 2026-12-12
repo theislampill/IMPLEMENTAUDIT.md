@@ -111,6 +111,9 @@ cases = {
     "duplicate-capture": s.replace("evidence/settings.log", "evidence/build.log"),
     "no-array": s.replace("npm run build", "X=(one two)"),
     "no-array-append": s.replace("npm run build", "X+=(one two)"),
+    "no-expansion": s.replace("npm run build", "X=\x24{v:-a b}"),
+    "no-expansion-stdin": s.replace("npm run build", "X=\x24{v:-a b}< input.txt"),
+    "valid-expansion": s.replace("npm run build", 'X="\x24{v:-a b}" producer'),
     "no-adjacent": s.replace("npm run build", "X=ok< input.txt"),
     "no-spaced": s.replace("npm run build", "X=ok < input.txt"),
     "no-offset": s.replace("npm run build", "X[0 + 0]=ok"),
@@ -145,7 +148,7 @@ cases = {
 for name, data in cases.items():
     p.with_name(name + ".md").write_text(data)
 PY
-for name in no-adjacent no-spaced no-offset valid-adjacent valid-data no-array no-array-append valid-leading no-append no-index no-stdin valid-stdin duplicate-alias duplicate-slash duplicate-expected argument-only no-command no-first-stage assignment-only duplicate-capture valid-assignment negated timed-negation time-end-options negated-pipe wrong-recorder valid-bang literal-path comment-status quoted-setup wrong-case inert-status argument-property argument-controls duplicate-property valid-literal valid-controls; do
+for name in no-expansion no-expansion-stdin valid-expansion no-adjacent no-spaced no-offset valid-adjacent valid-data no-array no-array-append valid-leading no-append no-index no-stdin valid-stdin duplicate-alias duplicate-slash duplicate-expected argument-only no-command no-first-stage assignment-only duplicate-capture valid-assignment negated timed-negation time-end-options negated-pipe wrong-recorder valid-bang literal-path comment-status quoted-setup wrong-case inert-status argument-property argument-controls duplicate-property valid-literal valid-controls; do
   if bash "$phase_validator" "$tmp/$name.md" >"$out" 2>&1; then
     if [[ $name == valid-* ]]; then ok; else not_ok "$name accepted"; fi
   elif [[ $name == valid-* ]]; then not_ok "$name rejected"

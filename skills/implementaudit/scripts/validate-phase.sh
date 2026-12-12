@@ -74,7 +74,16 @@ except OSError: die('claim metadata is missing')
 ids=[x.split('=',1)[1] for x in claim if x.startswith('claim_id=')]
 if len(ids)!=1 or not re.fullmatch(r'[0-9a-f]{32}',ids[0]): die('claim metadata lacks one v2 claim_id')
 roadmap=Path(roadmap_input)
-if not roadmap.is_file() or len(re.findall(rf'(?m)^\|\s*{phase_no}\s*\|',roadmap.read_text(encoding='utf-8')))!=1: die('ROADMAP does not contain exactly one matching phase row')
+count=0
+lines=roadmap.read_text(encoding="utf-8").splitlines() if roadmap.is_file() else []
+# Retain the isolated headerless number/objective pair.
+active=len(lines)==1 and bool(re.fullmatch(r"\|\s*\d+\s*\|[^|]+\|",lines[0]))
+for line in lines:
+ cells=[c.strip() for c in line.split("|")[1:-1]]
+ if not line.startswith("|"):active=False
+ elif cells[:1]==["Phase"] or cells[:2]==["#","Phase"]:active=True
+ elif active and cells[:1]==[str(phase_no)]:count+=1
+if count!=1:die('ROADMAP does not contain exactly one matching phase row')
 def pathok(x):
  return isinstance(x,str) and bool(x) and not x.endswith('/') and not x.startswith('/') and '\\' not in x and not re.match(r'^[A-Za-z]:',x) and not any(ord(c)<32 for c in x) and all(y not in ('','.','..') for y in x.split('/'))
 sm=re.search(r'(?ms)^##\s+Scope boundaries\b(.*?)(?=^##\s+|^---\s*$|\Z)',text)
@@ -513,6 +522,8 @@ def check_commands():
             prefix = re.compile(rf"(?:[A-Za-z_]\w*(?:\[[^\]]*\])?\+?={atom}*|\d*<\s*{atom}+)\s*")
             pos = 0
             while part := prefix.match(producer, pos):
+                if re.search(r"\$\{",re.sub(r"""'[^']*'|"(?:\\.|[^"\\])*" """.rstrip(),"",part[0])):
+                    die("full capture requires a verification producer outside expansion prefixes")
                 pos = part.end()
             if not re.match(atom, producer[pos:]) or not shlex.split(producer[pos:])[0]:
                 die("full capture requires a verification producer")

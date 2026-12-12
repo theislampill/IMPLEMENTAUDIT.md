@@ -81,16 +81,20 @@ if path.is_dir():
     )
 else:
     sources = [path]
+def live_lines(text):
+    fence=""
+    for line in text.splitlines():
+        m=re.match(r"^\s*(\x60{3,}|~{3,})(.*)$",line)
+        if fence:
+            if m and m[1].startswith(fence) and not m[2].strip():
+                fence=""
+        elif m:
+            fence=m[1]
+        else:
+            yield line
+
 def contract_lines(source):
-    result = []
-    fenced = False
-    for line in source.read_text(encoding="utf-8").splitlines():
-        if line.startswith("```"):
-            fenced = not fenced
-            continue
-        if not fenced:
-            result.append(line)
-    return result
+    return list(live_lines(source.read_text(encoding="utf-8")))
 
 
 source_text = {source: contract_lines(source) for source in sources}

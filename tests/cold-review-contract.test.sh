@@ -104,6 +104,20 @@ sed -i 's/transport-infrastructure/failed-criterion/g' "$successor_root/STATE.md
 if out=$(bash scripts/check-cold-review-contract.sh --run-root "$successor_root" 2>&1) ||
    [[ $out != *"must resolve to a transport-infrastructure Andon row"* ]]; then fail "missing transport class"; fi
 cp "$successor_root/original.txt" "$successor_root/STATE.md"
+# A shorter literal does not close a longer fence. An indented closer does.
+(
+  cp "$packet" "$successor_root/matched.txt"
+  for opener in '````' '~~~'; do
+    printf '%s\n```\n %s\nsuccessor-review: malformed\n' "$opener" "$opener" >> "$packet"
+    rc=0
+    out=$(bash scripts/check-cold-review-contract.sh --run-root "$successor_root" 2>&1) || rc=$?
+    if [[ $rc != 1 || $out != *"successor-review malformed field: malformed"* ]]; then
+      fail "live row after closed fence"
+    fi
+    cp "$successor_root/matched.txt" "$packet"
+  done
+)
+
 # The attempt group must remain coherent even without a runtime lane row.
 cp "$packet" "$successor_root/baseline.txt"
 for mode in absent executed; do

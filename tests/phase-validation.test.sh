@@ -477,6 +477,19 @@ else
   fail=$((fail + 1))
 fi
 
+# A numbered issue is not a second mutation-authority phase.
+(
+  spec="$authority_run/ROADMAP.md"
+  cp "$spec" "$tmp/headerless.md"
+  printf '| Phase | Objective | Status |\n|---|---|---|\n| 2 | repair | open |\n\n' > "$spec"
+  printf '| # | Issue | Status |\n|---|---|---|\n| 2 | distinct | done |\n' >> "$spec"
+  bash skills/implementaudit/scripts/validate-phase.sh --mutation-authority "$authority_phase" --phase 2 --step 1 --repo-root "$repo_root" --run-root "$authority_run" >/dev/null
+  sed -i '1,4d' "$spec"
+  if output=$(bash skills/implementaudit/scripts/validate-phase.sh --mutation-authority "$authority_phase" --phase 2 --step 1 --repo-root "$repo_root" --run-root "$authority_run" 2>&1) ||
+     [[ $output != *"exactly one matching phase"* ]]; then exit 1; fi
+  cp "$tmp/headerless.md" "$spec"
+)
+
 authority_saved="$tmp/authority-saved.md"
 cp "$authority_phase" "$authority_saved"
 sed -i 's|"src/routes/settings.ts"],"out"|"tests/settings.test.ts"],"out"|' "$authority_phase"

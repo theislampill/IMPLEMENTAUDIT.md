@@ -192,6 +192,7 @@ class DeferralCanonicalTests(reader.CanonicalReaderTests):
         self.evidence, late = author_inputs(self.run, self.git('rev-parse', 'HEAD'))
         phase = self.write_phase()
         phase_bytes = phase.read_bytes().replace(b'- [ ]', b'- [x]').replace(b'Status recorded here.', b'Status: done')
+        phase_bytes = phase_bytes.replace(b'Criteria results, mandatory command outputs, cleanliness readback recorded here.', b"- [pass] app.txt first line reads 'Hello': constructed greeting fixture first-line check")
         change = (lambda text: text.replace('| received-source-17 |', '| different-source |')) if wrong_selected else None
         self.resolution = self.make_real_generation(native=True, native_status='DONE', state_edit=change,
                                                    extra_artifacts={'phases/phase-1.md': phase_bytes})

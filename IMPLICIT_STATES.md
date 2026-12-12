@@ -1500,6 +1500,25 @@ limit. It cannot determine why an author edited packaged text.
 
 ## DG17-PHASE-OUTPUT-ADMISSION
 
+The decision table needs a Phase header. The scope-creep register can
+carry the same numbers without declaring phases. Legacy single-row mutation
+input remains distinct. Portable completion needs live, ordered markers,
+matched criterion/result records and evidence. The readback checks record
+shape. The governor still evaluates sufficiency and authority. See
+tests/phase-validation.test.sh and tests/turn-disposition-cases.py.
+
+- Phase identity comes from a phase table, not another numbered register.
+  Receive the matching numbered file and the bounded current cursor.
+  The protocol also permits advancement to the next number after the
+  last completed phase. An actual outstanding next file is not that
+  empty cursor. Keep phase-less nonterminal states separate.
+- For portable closure the selected live phase needs one ordered
+  verification interval. Bind each declared criterion to its corresponding
+  pass and evidence before DONE. An empty later verification, unrelated
+  decision or fenced example grants nothing. Evidence truth and actual
+  owner authority remain separate. See tests/turn-disposition-cases.py
+  and the original phase grammar in templates/phase-goal.txt.
+
 - Descriptive historical states can require capture checks. Terminal
   admission separately needs an exact selection, one corresponding phase,
   and no unverified current criterion. Receive a deferral decision from
@@ -2410,6 +2429,20 @@ Standalone CAP and Windows retain their own operation boundaries. See
 rotate-canonical-state.py, token_admission_test.py and dg18_claim_discharge_test.py.
 
 ## Evidence receiving across replacement and terminal boundaries (EV-041)
+
+Review examples retain their fence character and opening width until
+closed. Live and illustrative evidence use the same rules at discovery,
+snapshot and review. See tests/cold-review-contract.test.sh and
+tests/run-root-validation.test.sh. Producer prefixes with unsupported
+unquoted braced expansions refuse. Actual execution and exit are separate.
+
+Unquoted braced expansions in a producer prefix do not supply a command.
+Quote literal data or use a simple, explicit producer. Fence recognition
+tracks opener type and width through closure. Direct, retained and
+installed inputs have distinct custody. Reconcile mixed newlines and
+repository-relative captures against the actual repository anchor.
+See tests/lossless-evidence-capture.test.sh, tests/cold-review-contract.test.sh
+and tests/run-root-validation.test.sh.
 
 Logical capture names are distinct across completed phases. A foreign
 repository prefix cannot be discarded to make a local file appear to match.

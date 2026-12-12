@@ -353,6 +353,8 @@ bash "$helper" "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example" >/dev/null || {
   printf 'run-root-validation.test: repo-relative capture from absolute run root must pass\n' >&2
   exit 1
 }
+(cd "$tmp" && bash "$repo_root/$helper" repo-relative/.IMPLEMENTAUDIT/runs/example)
+(cd "$tmp/repo-relative" && bash "$repo_root/$helper" .IMPLEMENTAUDIT/runs/example)
 spec="$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example/phases/phase-1.md"
 sed -i 's@../repo-relative/@../OTHER/@g' "$spec"
 if output=$(bash "$helper" "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example" 2>&1) ||
@@ -1178,6 +1180,10 @@ expect_cold_review_fail "$live_deterministic" \
   bash "$helper" "$root"
   sed -n 's/^lane-status: /lane-status:  /p' fixtures/cold-review/issue-86-runtime-non-verdict-replacement.md > "$root/.record.md"
   expect_cold_review_fail "$root" "require the repository cold-review checker" "unpaired non-verdict"
+  for fence in '````' '~~~'; do
+    printf '%s\n```\n %s\nsuccessor-review: live\n' "$fence" "$fence" > "$root/.record.md"
+    expect_cold_review_fail "$root" "require the repository cold-review checker" "after fence"
+  done
 )
 
 (

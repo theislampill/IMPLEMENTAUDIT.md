@@ -38,6 +38,9 @@ def write_case(root, changes=None, *, omit=(), suffix="", phase=True, legacy_and
         "Last completed step": "Smoke A input validation",
     }
     values.update(changes or {})
+    if phase and values["Status"] == "DONE":
+        path = root / "phases/phase-1.md"
+        path.write_text(path.read_text().replace('Criteria results, mandatory command outputs, cleanliness readback recorded here.', "- [pass] app.txt first line reads 'Hello': constructed greeting fixture first-line check"))
     rows = [f"| {key} | {value} |" for key, value in values.items() if key not in omit]
     (root / "STATE.md").write_text(
         "# State\n\n## Current phase\n\n| Field | Value |\n|---|---|\n"

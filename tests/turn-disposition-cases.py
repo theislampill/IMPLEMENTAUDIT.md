@@ -391,7 +391,7 @@ def main():
             elif mode=='identity':replace(path,'# Phase 1','# Phase 2')
             elif mode in ('failed','unfilled','verified'):
                 result={'failed':'fail','unfilled':'pass|fail','verified':'pass'}[mode]
-                replace(path,'IMPLEMENTAUDIT_PHASE_VERIFY','IMPLEMENTAUDIT_PHASE_VERIFY\n- ['+result+'] greeting')
+                replace(path,'- [pass] app.txt','- ['+result+'] app.txt')
             else:
                 terminal_pair(root,record,'deferred','deferred',False)
                 text=path.read_text().replace('Decision recorded here.','Decision: none')
@@ -403,6 +403,37 @@ def main():
                             ('verified',''),('outside','deferred phase lacks owner decision'),
                             ('empty','deferred phase lacks owner decision'),('template','')]:
             case('terminal-'+name,'TERMINAL_CLOSURE',not reason,lambda r,p:terminal_mutation(r,p,name),
+                 contains=reason,expected_exit=1 if reason else 0)
+        def eligibility(root,record,mode):
+            phase=root/'phases/phase-1.md'
+            road=root/'ROADMAP.md'
+            if mode.startswith('issue'):
+                header='\n## Scope-creep register\n\n| # | Issue | Location | Recommendation | Status |\n|---|---|---|---|---|\n'
+                road.write_text(('' if mode=='issueOnly' else road.read_text())+header+f'| {9 if mode=="issue9" else 1} | sample | line | keep | done |\n')
+            elif mode.startswith('cursor'):
+                replace(root/'STATE.md','| Phase | 1 |','| Phase | '+('9' if mode=='cursor9' else '2')+' |')
+                if mode=='cursorBlocked':
+                    (root/'phases/phase-2.md').write_text(phase.read_text().replace('Phase 1','Phase 2').replace('Status: done','Status: blocked'))
+            elif mode.startswith('defer'):
+                terminal_pair(root,record,'deferred','deferred',False)
+                reason='Owner decision: defer unrelated work'
+                text='\x60\x60\x60\n'+reason+'\n\x60\x60\x60' if mode=='deferFenced' else '## Other\n'+reason
+                phase.write_text(phase.read_text()+'\n'+text+'\n')
+            elif mode=='missingId':replace(phase,'# Phase 1','# Greeting')
+            elif mode=='outOfOrder':phase.write_text(phase.read_text()+'\nIMPLEMENTAUDIT_PHASE_VERIFY\n')
+            else:
+                result="- [pass] app.txt first line reads 'Hello': constructed greeting fixture first-line check"
+                replace(phase,result,{'empty':'','wrong':'- [pass] unrelated: mismatched result',
+                    'duplicateVerify':'- [fail] mismatch\nIMPLEMENTAUDIT_PHASE_VERIFY',
+                    'blank':result.split(':')[0]+': '}[mode])
+        for mode,reason in (
+            ('issue1',''),('issue9',''),('issueOnly','no declared phase population'),
+            ('cursorNext',''),('cursor9','undeclared current phase'),('cursorBlocked','undeclared current phase'),
+            ('deferFenced','deferred phase lacks owner decision'),('deferOther','deferred phase lacks owner decision'),
+            ('missingId','phase identity differs'),('duplicateVerify','phase verification order'),
+            ('outOfOrder','phase verification order'),('empty','unverified required criterion'),
+            ('wrong','unverified required criterion'),('blank','unverified required criterion')):
+            case('eligibility-'+mode,'TERMINAL_CLOSURE',not reason,lambda r,p:eligibility(r,p,mode),
                  contains=reason,expected_exit=1 if reason else 0)
         def nested_capture(root,record):
             child=root/'phases/archive'
